@@ -9942,6 +9942,8 @@
    "pages": 11,
    "layout": "no-text",
    "scan_pages": 11,
+   "items": 11,
+   "stage": "extracted",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -9965,7 +9967,8 @@
    "pages": 11,
    "layout": "no-text",
    "scan_pages": 11,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Same pages as 10035-KVIS-2568-11.pdf (KVIS round 1, 30 พ.ย. 2567); digest 10035 instead."
   },
   {
    "path": "mathematics/exam-venue/kvis/8515-KVIS-2566-Luckdee.pdf",
@@ -10001,6 +10004,8 @@
    "pages": 17,
    "text_chars": 374,
    "layout": "no-text",
+   "items": 31,
+   "stage": "extracted",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -10022,6 +10027,8 @@
    "pages": 22,
    "text_chars": 484,
    "layout": "no-text",
+   "items": 26,
+   "stage": "extracted",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -10032,6 +10039,8 @@
    "pages": 14,
    "text_chars": 308,
    "layout": "no-text",
+   "items": 26,
+   "stage": "extracted",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -10095,6 +10104,8 @@
    "text_chars": 167,
    "layout": "no-text",
    "scan_pages": 6,
+   "items": 26,
+   "stage": "extracted",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -10334,6 +10345,8 @@
    "pages": 21,
    "layout": "no-text",
    "scan_pages": 21,
+   "items": 25,
+   "stage": "extracted",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -10376,7 +10389,8 @@
    "pages": 13,
    "layout": "no-text",
    "scan_pages": 13,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Same question pages as 3220-1-2565-1-2022-TutorDD.pdf (PCSHS 2565) with different handwritten notes; digest 3220 instead."
   },
   {
    "path": "mathematics/exam-venue/princess-chulabhorn-science-high-schools/3225-1-2560-1-2560.pdf",
@@ -10416,7 +10430,8 @@
    "pages": 41,
    "layout": "no-text",
    "scan_pages": 41,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Same PCSHS 2565 maths paper as 3220-1-2565-1-2022-TutorDD.pdf, here with Tutor P' TOM's worked solutions; digest 3220 instead."
   },
   {
    "path": "mathematics/exam-venue/roi-et-wittayalai/30904-Pre-test-.1-PRE-RW-Pre-Gifted-2568.pdf",
@@ -11191,7 +11206,8 @@
    "pages": 16,
    "layout": "no-text",
    "scan_pages": 16,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Scan of the MathForTU 2564 paper already transcribed from 8550-MATHFORTU64_problem.pdf."
   },
   {
    "path": "mathematics/exam-venue/triam-udom-suksa/23498-4-2565-38-MathForTU.pdf",
@@ -11201,7 +11217,8 @@
    "pages": 15,
    "layout": "no-text",
    "scan_pages": 15,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Scan of the MathForTU 2565 paper already transcribed from 8548-MATHFORTU65_problem.pdf."
   },
   {
    "path": "mathematics/exam-venue/triam-udom-suksa/3843-2569-TU89-temporary-ver.-6.pdf",
@@ -11224,6 +11241,8 @@
    "pages": 31,
    "layout": "no-text",
    "scan_pages": 31,
+   "items": 30,
+   "stage": "extracted",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -11260,6 +11279,8 @@
    "pages": 13,
    "layout": "no-text",
    "scan_pages": 13,
+   "items": 38,
+   "stage": "generated",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
