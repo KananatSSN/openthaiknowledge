@@ -328,3 +328,36 @@ class GroupsAndLeftoverP2(_Hinted):
         return (f"มี{thing} {total} {cl} จัดเป็น{box} {box}ละ {size} {cl} "
                 f"จะได้กี่{box} และเหลือ{thing}กี่{cl}",
                 label(groups, left), [label(g, r) for g, r in wrongs])
+
+
+@question_type("math.pool_then_pack_p2", display_name={"th": "รวมของสองกองแล้วจัดใส่ถุงเท่า ๆ กัน"}, level={"th": "ป.2"}, topic="การหาร")
+class PoolThenPackP2(_Hinted):
+    PROVENANCE = Provenance("adapted", sources=("openthaiknowledge-bank/mathematics/level/primary-2/4151-2-2564-2-3.pdf, ข้อ 17",))
+    HINT = "รวมของทั้งสองตะกร้าก่อน แล้วจึงหารด้วยจำนวนต่อถุง ถุงที่ไม่เต็มไม่นับ"
+
+    def compose(self, rng):
+        while True:
+            size = rng.randint(3, 9)
+            a, b = rng.randint(11, 60), rng.randint(11, 60)
+            if (a + b > 99 or a % size == 0 or b % size == 0 or a % size + b % size < size
+                    or a % 10 + b % 10 < 10):
+                continue
+            bags = (a + b) // size
+            separate = a // size + b // size
+            # Below: each basket packed on its own with both leftovers thrown
+            # away; only the bigger basket packed; the carry dropped when adding
+            # the baskets. Above: each basket packed on its own with a bag for
+            # each leftover; an extra ten carried when adding.
+            below = [separate, max(a, b) // size, (a + b - 10) // size]
+            above = [separate + 2, (a + b + 10) // size]
+            below = [v for v in dict.fromkeys(below) if v < bags]
+            above = [v for v in dict.fromkeys(above) if v > bags]
+            counts = [k for k in (1, 2, 3) if k <= len(below) and 3 - k <= len(above)]
+            if counts:
+                k = rng.choice(counts)
+                wrongs = below[:k] + above[:3 - k]
+                break
+        thing, cl = rng.choice((("มังคุด", "ผล"), ("ส้ม", "ผล"), ("ไข่ไก่", "ฟอง"), ("มะนาว", "ลูก")))
+        label = lambda v: f"{v} ถุง"
+        return (f"ตะกร้าแรกมี{thing} {a} {cl} ตะกร้าที่สองมี {b} {cl} นำมารวมกันแล้วจัดใส่ถุง "
+                f"ถุงละ {size} {cl} จะจัดได้เต็มถุงกี่ถุง", label(bags), [label(v) for v in wrongs])

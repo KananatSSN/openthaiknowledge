@@ -594,6 +594,38 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-03 — Two Primary 2 discount and pooled-packing sets
+
+- With ป.1 to ป.5 level at 162 maths sets, continued at ป.2 with two Salesian
+  word-problem papers:
+  - `mathematics/level/primary-2/4172-2-2565-1-3.pdf` (midterm 1/2565): 20
+    three-choice three-digit add and subtract stories.
+  - `mathematics/level/primary-2/4151-2-2564-2-3.pdf` (final 2/2564): 20
+    three-choice division and two-step stories, and a five-part pictograph
+    fill-in, digest items 21–25.
+
+  All 45 answers were recomputed and agree with the printed keys.
+- **Sets.** `price_after_discount_p2` (pay after a discount, or the tag price
+  from the paid amount) and `pool_then_pack_p2` (two baskets pooled, then
+  packed), placed in `math_stages.py`.
+  - Both first drafts had a numeric `rank` cue: every authored mistake fell
+    on one side of the answer, or straddled it as ±1. The discount set now
+    pairs an operation swap with a slip on the other side. The packing set
+    draws how many of its named slips fall below the answer: packing each
+    basket on its own, one basket only, or a dropped or extra carried ten.
+    The answer's commonest sorted position is now at most 56%.
+  - `test_math_bank_primary2_six.py` recomputes the answers by filling bags
+    one at a time and stepping the price a baht at a time, and checks the rank
+    spread.
+- **Claims.** `docs/for_admin/sheet_digestion_primary2_six.py` claims all 45
+  items exactly once, adding three units and reusing fifteen. 4151 item 16
+  (several items, then change) is covered by `mixed_ops_word_problem_p2`.
+  Knowledge validation: 2,132 units, zero problems. Both papers reach
+  generated.
+- ป.2 rises from 162 to 164 sets.
+- **Validation.** The targeted batch passed (32,998 passed, 15 skipped), and
+  all earlier golden draws are unchanged. Ruff passes.
+
 ### 2026-12-03 — Two Primary 1 twins and dozen sets
 
 - Continued at ป.1, thinnest at 160 maths sets, with two Salesian

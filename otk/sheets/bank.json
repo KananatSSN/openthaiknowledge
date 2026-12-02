@@ -21525,6 +21525,8 @@
    "text_chars": 4636,
    "layout": "numbered",
    "glyph_damage": 3,
+   "items": 25,
+   "stage": "generated",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -21772,6 +21774,8 @@
    "text_chars": 3316,
    "layout": "numbered",
    "scan_pages": 1,
+   "items": 20,
+   "stage": "generated",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {

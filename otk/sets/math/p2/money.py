@@ -362,3 +362,51 @@ class CompareSalePricesP2(ChoiceType):
                 [f"ร้าน {dear} ถูกกว่า {gap} บาท",
                  f"ร้าน {cheap} ถูกกว่า {discount_a + discount_b} บาท",
                  f"ร้าน {cheap} ถูกกว่า {net_a + net_b} บาท"])
+
+
+# ── Salesian ป.2 word-problem midterm 4172 (1/2565), 2026-12 ──
+from otk.core import content as _content  # noqa: E402
+from otk.kit import math_problems as _mp  # noqa: E402
+
+
+class _Hinted(_mp.ChoiceType):
+    HINT = ""
+
+    def build(self, rng, **params):
+        question = super().build(rng, **params)
+        question.hint = [_content.text(self.HINT)]
+        return question
+
+
+@question_type("math.price_after_discount_p2", display_name={"th": "ราคาหลังลดและราคาก่อนลด"}, level={"th": "ป.2"}, topic="เงิน")
+class PriceAfterDiscountP2(_Hinted):
+    PROVENANCE = Provenance("adapted", sources=("openthaiknowledge-bank/mathematics/level/primary-2/4172-2-2565-1-3.pdf, ข้อ 18",))
+    HINT = "ลดราคา หมายถึงจ่ายน้อยลง: ราคาที่จ่าย = ราคาเดิม − ส่วนที่ลด และราคาเดิม = ราคาที่จ่าย + ส่วนที่ลด"
+
+    def compose(self, rng):
+        thing = rng.choice(("ของเล่น", "กระเป๋า", "รองเท้า", "หมวก", "ตุ๊กตา"))
+        paying = rng.random() < 0.5
+        while True:
+            d = rng.randint(12, 95)
+            if paying:
+                price = rng.randint(120, 900)
+                answer = price - d
+                # Added the discount; took a second ten off after borrowing;
+                # took off only the tens of the discount.
+                wrongs = [price + d, answer - 10, price - d // 10 * 10]
+                ok = d % 10 > price % 10
+            else:
+                price = rng.randint(100, 880)
+                answer = price + d
+                # Subtracted the discount; carried two tens instead of one;
+                # added only the tens of the discount.
+                wrongs = [price - d, answer + 10, price + d // 10 * 10]
+                ok = price % 10 + d % 10 >= 10
+            if ok and answer <= 999 and len({answer, *wrongs}) == 4:
+                break
+        if paying:
+            stem = f"{thing}ชิ้นหนึ่งราคา {price} บาท คนขายลดราคาให้ {d} บาท ต้องจ่ายเงินกี่บาท"
+        else:
+            stem = f"ซื้อ{thing}ชิ้นหนึ่ง คนขายลดราคาให้ {d} บาท จึงจ่ายเงินไป {price} บาท เดิม{thing}ราคากี่บาท"
+        label = lambda v: f"{v} บาท"
+        return stem, label(answer), [label(v) for v in wrongs]

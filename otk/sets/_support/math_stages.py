@@ -121,7 +121,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("multiply_divide_relation_p2", "division_remainder_p2", "missing_dividend_p2",
          "fact_family_p2", "largest_quotient_p2"),
         ("division_word_problem_p2", "division_leftover_word_p2", "equal_packs_p2",
-         "unit_price_p2", "quotient_remainder_story_p2", "least_remainder_p2", "groups_and_leftover_p2"),
+         "unit_price_p2", "quotient_remainder_story_p2", "least_remainder_p2", "groups_and_leftover_p2",
+         "pool_then_pack_p2"),
     ),
     (B, "ป.2", "บวก ลบ คูณ หารระคน"): (
         ("mixed_ops_p2",),
@@ -154,7 +155,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("money_picture_p2", "fifty_satang_p2"),
         ("money_count_p2", "money_exchange_p2", "coins_make_amount_p2", "total_three_items_p2"),
         ("baht_satang_p2", "money_word_p2", "change_from_note_p2", "cheaper_by_p2",
-         "payment_from_change_p2", "purchase_from_change_p2", "compare_sale_prices_p2"),
+         "payment_from_change_p2", "purchase_from_change_p2", "compare_sale_prices_p2",
+         "price_after_discount_p2"),
     ),
     (B, "ป.2", "เวลา"): (
         ("clock_read_p2", "time_notation_p2", "months_p2", "weeks_days_p2"),

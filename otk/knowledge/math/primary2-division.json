@@ -69,6 +69,34 @@
     {
      "sheet": "mathematics/level/primary-2/4166-2-2565-2-3.pdf",
      "item": 20
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4151-2-2564-2-3.pdf",
+     "item": 1
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4151-2-2564-2-3.pdf",
+     "item": 2
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4151-2-2564-2-3.pdf",
+     "item": 3
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4151-2-2564-2-3.pdf",
+     "item": 4
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4151-2-2564-2-3.pdf",
+     "item": 5
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4151-2-2564-2-3.pdf",
+     "item": 7
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4151-2-2564-2-3.pdf",
+     "item": 8
     }
    ],
    "covered_by": [
@@ -98,6 +126,10 @@
     {
      "sheet": "mathematics/level/primary-2/4166-2-2565-2-3.pdf",
      "item": 1
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4151-2-2564-2-3.pdf",
+     "item": 6
     }
    ],
    "covered_by": [
@@ -194,6 +226,14 @@
     {
      "sheet": "mathematics/level/primary-2/4175-2-2567-2-3.pdf",
      "item": 14
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4151-2-2564-2-3.pdf",
+     "item": 9
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4151-2-2564-2-3.pdf",
+     "item": 12
     }
    ],
    "covered_by": [
@@ -292,10 +332,50 @@
     {
      "sheet": "mathematics/level/primary-2/4166-2-2565-2-3.pdf",
      "item": 10
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4151-2-2564-2-3.pdf",
+     "item": 10
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4151-2-2564-2-3.pdf",
+     "item": 11
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4151-2-2564-2-3.pdf",
+     "item": 13
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4151-2-2564-2-3.pdf",
+     "item": 14
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4151-2-2564-2-3.pdf",
+     "item": 15
     }
    ],
    "covered_by": [
     "math.groups_and_leftover_p2"
+   ]
+  },
+  {
+   "id": "math.primary2.pool-then-pack",
+   "kind": "procedure",
+   "title": "รวมจำนวนของทุกกองก่อน แล้วหารด้วยจำนวนต่อถุงเพื่อหาจำนวนถุงที่เต็ม",
+   "statement": "รวมจำนวนของทุกกองก่อน แล้วหารด้วยจำนวนต่อถุงเพื่อหาจำนวนถุงที่เต็ม",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "รวมจำนวนของทุกกองก่อน แล้วหารด้วยจำนวนต่อถุงเพื่อหาจำนวนถุงที่เต็ม",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-2/4151-2-2564-2-3.pdf",
+     "item": 17
+    }
+   ],
+   "covered_by": [
+    "math.pool_then_pack_p2"
    ]
   }
  ]
