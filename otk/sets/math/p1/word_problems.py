@@ -763,3 +763,48 @@ class AgeYearsAgoP1(_Hinted):
         label = lambda v: f"{v} ปี"
         return (f"{name}อายุ {now} ปี เมื่อ {years} ปีที่แล้ว {name}อายุกี่ปี", label(past),
                 [label(v) for v in wrongs])
+
+
+# ── Salesian ป.1 word-problem midterm 3996 (2/2564), 2026-12 ──
+_P1_3996 = "openthaiknowledge-bank/mathematics/level/primary-1/3996-1-2564-2-3.pdf"
+
+
+@question_type("math.twin_ages_total_p1", display_name={"th": "อายุรวมของฝาแฝด"}, level={"th": "ป.1"}, topic="โจทย์ปัญหา")
+class TwinAgesTotalP1(_Hinted):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P1_3996}, ข้อ 2",))
+    HINT = "ฝาแฝดเกิดพร้อมกัน จึงอายุเท่ากัน อายุรวม = อายุของคนหนึ่ง + อายุของอีกคน"
+
+    def compose(self, rng):
+        pair = rng.choice((("แก้ม", "กุ้ง"), ("ต้นข้าว", "ต้นกล้า"), ("ปุยฝ้าย", "ปุยเมฆ"), ("ภูผา", "ภูฟ้า")))
+        first, second = pair if rng.random() < 0.5 else pair[::-1]
+        age = rng.randint(11, 32)
+        total = age + age
+        # Only one twin counted; the carry dropped (or an extra ten carried when
+        # none was due); a third person counted.
+        carry_slip = total - 10 if age % 10 >= 5 else total + 10
+        wrongs = [age, carry_slip, 3 * age]
+        label = lambda v: f"{v} ปี"
+        return (f"{first}กับ{second}เป็นฝาแฝดกัน {first}อายุ {age} ปี สองคนรวมกันอายุกี่ปี",
+                label(total), [label(v) for v in wrongs])
+
+
+@question_type("math.one_dozen_and_more_p1", display_name={"th": "หนึ่งโหลกับจำนวนสองหลัก"}, level={"th": "ป.1"}, topic="โจทย์ปัญหา")
+class OneDozenAndMoreP1(_Hinted):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P1_3996}, ข้อ 4",))
+    HINT = "1 โหล = 12 เปลี่ยนโหลเป็น 12 ก่อน แล้วจึงบวกหรือลบ"
+
+    def compose(self, rng):
+        thing, unit = rng.choice((("จาน", "ใบ"), ("ไข่ไก่", "ฟอง"), ("ดินสอ", "แท่ง"), ("แก้วน้ำ", "ใบ")))
+        if rng.random() < 0.5:
+            more = rng.randint(13, 75)
+            answer = 12 + more
+            prompt = f"แม่มี{thing} 1 โหล ซื้อมาเพิ่มอีก {more} {unit} แม่มี{thing}ทั้งหมดกี่{unit}"
+            # A dozen read as ten, as one, or counted twice.
+            wrongs = [10 + more, 1 + more, 24 + more]
+        else:
+            have = rng.randint(30, 99)
+            answer = have - 12
+            prompt = f"ร้านมี{thing} {have} {unit} ขายไป 1 โหล ร้านเหลือ{thing}กี่{unit}"
+            wrongs = [have - 10, have - 1, have - 24]
+        label = lambda v: f"{v} {unit}"
+        return prompt, label(answer), [label(v) for v in wrongs]

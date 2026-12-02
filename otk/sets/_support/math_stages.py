@@ -62,7 +62,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
     (B, "ป.1", "โจทย์ปัญหา"): (
         ("add_word_problem", "sub_word_problem", "money_left_p1", "tens_bundles_word_p1"),
         ("word_problem_number_sentence", "compare_word_problem", "more_needed_p1", "age_word_p1",
-         "age_years_ago_p1"),
+         "age_years_ago_p1", "twin_ages_total_p1", "one_dozen_and_more_p1"),
         ("missing_part_word_problem", "line_position_p1", "dozen_change_p1",
          "equal_amount_total_p1", "calendar_date_shift_p1", "compare_spending_totals_p1",
          "purchase_from_balance_p1", "budget_conclusion_p1", "multi_dozen_total_p1",

@@ -594,6 +594,29 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-03 — Two Primary 1 twins and dozen sets
+
+- Continued at ป.1, thinnest at 160 maths sets, with two Salesian
+  word-problem midterms. Each has 20 three-choice items:
+  - `mathematics/level/primary-1/4002-1-2564-1-3.pdf` (1/2564): one-digit
+    stories.
+  - `mathematics/level/primary-1/3996-1-2564-2-3.pdf` (2/2564): two-digit
+    stories.
+
+  All 40 answers were recomputed and agree with the printed keys.
+- **Sets.** Existing sets cover all of 4002 and most of 3996. The new ones are
+  `twin_ages_total_p1` (the stem says only "twins", so the equal ages must be
+  inferred) and `one_dozen_and_more_p1` (1 โหล plus or minus a two-digit
+  amount), placed in `math_stages.py`. The twins draft had the answer always
+  the largest choice. A "third person counted" distractor fixes that.
+  `test_math_bank_primary1_three.py` recomputes both answers by counting.
+- **Claims.** `docs/for_admin/sheet_digestion_primary1_three.py` claims all 40
+  items exactly once, adding two units and reusing seven. Knowledge
+  validation: 2,129 units, zero problems. Both papers reach generated.
+- ป.1 rises from 160 to 162 sets. ป.1 to ป.5 now all stand at 162.
+- **Validation.** The targeted batch passed (32,108 passed, 15 skipped), and
+  all earlier golden draws are unchanged. Ruff passes.
+
 ### 2026-12-02 — Three Primary 4 time and pack-sales sets
 
 - Continued at ป.4, thinnest at 159 maths sets, with two Salesian

@@ -2,7 +2,7 @@
 
 # Problem sets by unit
 
-6,066 sets in 1,316 unit files. Each subject's `README.md` lists its units with their indicators.
+6,068 sets in 1,316 unit files. Each subject's `README.md` lists its units with their indicators.
 
 ## math — คณิตศาสตร์
 
@@ -20,7 +20,7 @@
 | [`plane_shapes.py`](math/p1/plane_shapes.py) | เรขาคณิต 2 มิติ | `math.shape_2d_picture_p1`, `math.classify_2d_shape`, `math.polygon_sides`, `math.shape_corners_p1`, `math.shape_total_sides_p1`, `math.shape_odd_one_p1`, `math.shape_description_p1`, `math.shape_objects_p1`, `math.fold_cut_shape_p1`, `math.shape_sides_compare_p1`, `math.seven_segment_removal_p1`, `math.grid_path_check_p1` |
 | [`solids.py`](math/p1/solids.py) | เรขาคณิต 3 มิติ | `math.classify_3d_solid`, `math.solid_count_p1`, `math.solid_objects_p1`, `math.solid_picture_p1`, `math.solid_roll_stack_p1`, `math.solid_face_shape_p1`, `math.solid_trace_p1`, `math.solid_sum_p1`, `math.solid_odd_one_p1`, `math.solid_which_object_p1` |
 | [`subtraction.py`](math/p1/subtraction.py) | การลบ | `math.one_digit_subtraction`, `math.subtract_pictures_p1`, `math.two_digit_subtraction_no_borrow`, `math.subtract_within_20_p1`, `math.two_digit_subtraction_with_borrow`, `math.missing_subtrahend`, `math.subtract_word_p1`, `math.subtract_tens_p1`, `math.add_sub_inverse_p1`, `math.number_line_back_p1`, `math.missing_minuend_p1`, `math.match_difference_expression_p1` |
-| [`word_problems.py`](math/p1/word_problems.py) | โจทย์ปัญหา | `math.add_word_problem`, `math.sub_word_problem`, `math.compare_word_problem`, `math.word_problem_number_sentence`, `math.missing_part_word_problem`, `math.money_left_p1`, `math.more_needed_p1`, `math.age_word_p1`, `math.tens_bundles_word_p1`, `math.line_position_p1`, `math.dozen_change_p1`, `math.equal_amount_total_p1`, `math.calendar_date_shift_p1`, `math.compare_spending_totals_p1`, `math.purchase_from_balance_p1`, `math.budget_conclusion_p1`, `math.multi_dozen_total_p1`, `math.story_matches_sentence_p1`, `math.ordered_sharing_p1`, `math.grid_relative_position_p1`, `math.pair_absence_p1`, `math.balance_ball_swaps_p1`, `math.overlap_circle_sums_p1`, `math.knockout_matches_p1`, `math.reverse_double_balance_p1`, `math.post_interval_distance_p1`, `math.rank_both_ends_p1`, `math.possible_nth_weekday_p1`, `math.minimum_coins_p1`, `math.minimum_bags_p1`, `math.distinct_fruit_assignment_p1`, `math.equalize_piles_p1`, `math.amount_before_using_p1`, `math.age_years_ago_p1` |
+| [`word_problems.py`](math/p1/word_problems.py) | โจทย์ปัญหา | `math.add_word_problem`, `math.sub_word_problem`, `math.compare_word_problem`, `math.word_problem_number_sentence`, `math.missing_part_word_problem`, `math.money_left_p1`, `math.more_needed_p1`, `math.age_word_p1`, `math.tens_bundles_word_p1`, `math.line_position_p1`, `math.dozen_change_p1`, `math.equal_amount_total_p1`, `math.calendar_date_shift_p1`, `math.compare_spending_totals_p1`, `math.purchase_from_balance_p1`, `math.budget_conclusion_p1`, `math.multi_dozen_total_p1`, `math.story_matches_sentence_p1`, `math.ordered_sharing_p1`, `math.grid_relative_position_p1`, `math.pair_absence_p1`, `math.balance_ball_swaps_p1`, `math.overlap_circle_sums_p1`, `math.knockout_matches_p1`, `math.reverse_double_balance_p1`, `math.post_interval_distance_p1`, `math.rank_both_ends_p1`, `math.possible_nth_weekday_p1`, `math.minimum_coins_p1`, `math.minimum_bags_p1`, `math.distinct_fruit_assignment_p1`, `math.equalize_piles_p1`, `math.amount_before_using_p1`, `math.age_years_ago_p1`, `math.twin_ages_total_p1`, `math.one_dozen_and_more_p1` |
 
 ### p2 — ป.2
 
