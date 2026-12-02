@@ -344,3 +344,86 @@ class SatangLedgerQueryP3(ChoiceType):
                           for day, name, kind, value in rows)
         return ("เริ่มต้นมีเงิน 0 บาท บัญชี (วัน | รายการ | รับหรือจ่าย | จำนวนบาท): " + data + " " + question,
                 self.money(answer) + " บาท", [self.money(v) + " บาท" for v in wrongs])
+
+
+# ── Salesian ป.3 word-problem final 4345 (2/2565), 2026-12 ──
+_P3_4345 = "openthaiknowledge-bank/mathematics/level/primary-3/4345-3-2565-2-3.pdf"
+
+
+def _baht_satang(satang: int) -> str:
+    baht, rest = divmod(satang, 100)
+    return f"{baht:,} บาท {rest} สตางค์" if rest else f"{baht:,} บาท"
+
+
+def _balanced(rng: Random, answer: int, below, above):
+    """Three wrong values with a drawn number below the answer, or None."""
+    below = [v for v in dict.fromkeys(below) if 0 < v < answer]
+    above = [v for v in dict.fromkeys(above) if v > answer]
+    counts = [k for k in (1, 2) if k <= len(below) and 3 - k <= len(above)]
+    if not counts:
+        return None
+    k = rng.choice(counts)
+    return below[:k] + above[:3 - k]
+
+
+class _HintedMoneyP3(ChoiceType):
+    HINT = ""
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+
+@question_type("math.subtract_baht_satang_p3", display_name={"th": "ลบเงินบาทและสตางค์ที่มีการกระจาย"}, level={"th": "ป.3"}, topic="เงิน")
+class SubtractBahtSatangP3(_HintedMoneyP3):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P3_4345}, ข้อ 14, 21",))
+    HINT = "ลบสตางค์ก่อน ถ้าลบไม่พอให้กระจาย 1 บาทเป็น 100 สตางค์ แล้วจึงลบบาทที่เหลือ"
+
+    def compose(self, rng: Random):
+        while True:
+            a = rng.randint(1200, 9999) * 100 + rng.choice((0, 25, 50))
+            b = rng.randint(300, a // 100 - 300) * 100 + rng.choice((25, 50, 75))
+            if a % 100 >= b % 100:
+                continue
+            answer = a - b
+            # Below: a baht borrowed twice; the satang left off; a ten-baht slip.
+            # Above: the smaller satang taken from the larger with no borrowing;
+            # the borrowed baht never taken off; the ten-baht slip the other way.
+            no_borrow = (a // 100 - b // 100) * 100 + (b % 100 - a % 100)
+            wrongs = _balanced(rng, answer, [answer - 100, answer // 100 * 100, answer - 1000],
+                               [no_borrow, answer + 100, answer + 1000])
+            if wrongs:
+                break
+        who = rng.choice(("เก่ง", "ฝ้าย", "ภูมิ"))
+        stem = rng.choice((
+            "{w}มีเงิน {a} ซื้อของใช้ส่วนตัว {b} {w}เหลือเงินเท่าไร",
+            "ค่าไฟฟ้าและค่าน้ำประปารวมกัน {a} เป็นค่าไฟฟ้า {b} ค่าน้ำประปาเท่าไร",
+        ))
+        return stem.format(w=who, a=_baht_satang(a), b=_baht_satang(b)), _baht_satang(answer), \
+            [_baht_satang(v) for v in wrongs]
+
+
+@question_type("math.share_bill_satang_p3", display_name={"th": "แบ่งจ่ายเงินที่มีสตางค์คนละเท่า ๆ กัน"}, level={"th": "ป.3"}, topic="เงิน")
+class ShareBillSatangP3(_HintedMoneyP3):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P3_4345}, ข้อ 15",))
+    HINT = "หารบาทก่อน บาทที่เหลือเปลี่ยนเป็นสตางค์ (1 บาท = 100 สตางค์) รวมกับสตางค์เดิม แล้วหารต่อ"
+
+    def compose(self, rng: Random):
+        while True:
+            people = rng.randint(3, 9)
+            each = rng.randint(45, 400) * 100 + rng.choice((25, 50, 75))
+            total = each * people
+            if total % 100 == 0:
+                continue
+            # Below: the satang dropped from the share; a ten-baht slip in the
+            # long division; a one-baht slip. Above: only the baht divided, with
+            # the bill's satang copied on unchanged; the slips the other way.
+            copied = total // 100 // people * 100 + total % 100
+            wrongs = _balanced(rng, each, [each // 100 * 100, each - 1000, each - 100],
+                               [copied, each + 1000, each + 100])
+            if wrongs:
+                break
+        money = lambda v: f"{v // 100:,}.{v % 100:02d} บาท"
+        return (f"นักท่องเที่ยว {people} คน รับประทานอาหารร่วมกันเป็นเงิน {money(total)} "
+                "แบ่งจ่ายคนละเท่า ๆ กัน ต้องจ่ายคนละเท่าไร", money(each), [money(v) for v in wrongs])

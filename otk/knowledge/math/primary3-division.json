@@ -45,11 +45,76 @@
     {
      "sheet": "mathematics/level/primary-3/4351-3-2565-1-3.pdf",
      "item": 20
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4339-3-2564-1-3.pdf",
+     "item": 17
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4339-3-2564-1-3.pdf",
+     "item": 22
     }
    ],
    "covered_by": [
     "math.division_word_problem_p3",
     "math.share_equally_p3"
+   ]
+  },
+  {
+   "id": "math.primary3.pack-count-large",
+   "kind": "procedure",
+   "title": "จัดของจำนวนมากเป็นกลุ่มละเท่า ๆ กัน หาจำนวนกลุ่มด้วยการหารยาว",
+   "statement": "จัดของจำนวนมากเป็นกลุ่มละเท่า ๆ กัน หาจำนวนกลุ่มด้วยการหารยาว",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "จัดของจำนวนมากเป็นกลุ่มละเท่า ๆ กัน หาจำนวนกลุ่มด้วยการหารยาว",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-3/4339-3-2564-1-3.pdf",
+     "item": 15
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4339-3-2564-1-3.pdf",
+     "item": 16
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4339-3-2564-1-3.pdf",
+     "item": 18
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4345-3-2565-2-3.pdf",
+     "item": 8
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4345-3-2565-2-3.pdf",
+     "item": 10
+    }
+   ],
+   "covered_by": [
+    "math.division_word_problem_p3",
+    "math.division_long"
+   ]
+  },
+  {
+   "id": "math.primary3.per-month-from-period",
+   "kind": "procedure",
+   "title": "เปลี่ยนครึ่งปีเป็น 6 เดือน หรือ 1 สัปดาห์เป็น 7 วัน แล้วหารจำนวนทั้งหมด",
+   "statement": "เปลี่ยนครึ่งปีเป็น 6 เดือน หรือ 1 สัปดาห์เป็น 7 วัน แล้วหารจำนวนทั้งหมด",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "เปลี่ยนครึ่งปีเป็น 6 เดือน หรือ 1 สัปดาห์เป็น 7 วัน แล้วหารจำนวนทั้งหมด",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-3/4345-3-2565-2-3.pdf",
+     "item": 9
+    }
+   ],
+   "covered_by": [
+    "math.per_month_from_period_p3"
    ]
   }
  ]

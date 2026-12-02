@@ -594,6 +594,40 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-03 — Six Primary 3 capacity, money and multi-step sets
+
+- Continued at ป.3 (162 maths sets) with two Salesian word-problem finals.
+  Each has 20 four-choice items and two fill-ins, digest items 21–22:
+  - `mathematics/level/primary-3/4339-3-2564-1-3.pdf` (1/2564): weight,
+    capacity, ×, ÷, and sentence-to-story.
+  - `mathematics/level/primary-3/4345-3-2565-2-3.pdf` (2/2565): ×, ÷, baht and
+    satang, multi-step.
+
+  All 44 answers were recomputed and agree with the printed keys.
+  - 4345 item 18 reads as "week 3 = 2 × (weeks 1 and 2 combined); how many in
+    week 3", which gives the key's 7,012. The transcriber's literal reading
+    (all three weeks, week 3 = 2 × week 1) gives 6,300, which is not offered.
+    The transcript notes both readings.
+- **Sets.** All six are placed in `math_stages.py`:
+  - `litre_ml_difference_p3`: litres and millilitres, with borrowing.
+  - `per_month_from_period_p3`: half a year as 6 months, a week as 7 days.
+  - `packs_items_price_p3`: packs × items per pack × price each.
+  - `story_for_sentence_p3`: the story for a single × or ÷ sentence. The
+    other choices tell ÷/×, −, + with the same numbers.
+  - `subtract_baht_satang_p3`: baht and satang, with borrowing.
+  - `share_bill_satang_p3`: a decimal-baht bill shared equally.
+
+  Every numeric set draws how many of its named slips fall below the answer;
+  `test_math_bank_primary3_four.py` checks that no sorted position exceeds
+  60%. Two first drafts failed that check: candidates collided, which left
+  one side short. A ten-baht slip on each side fixed them.
+- **Claims.** `docs/for_admin/sheet_digestion_primary3_four.py` claims all 44
+  items exactly once, adding nine units and reusing fourteen. Knowledge
+  validation: 2,141 units, zero problems. Both papers reach generated.
+- ป.3 rises from 162 to 168 sets.
+- **Validation.** The targeted batch passed (35,068 passed, 15 skipped), and
+  all earlier golden draws are unchanged. Ruff passes.
+
 ### 2026-12-03 — Two Primary 2 discount and pooled-packing sets
 
 - With ป.1 to ป.5 level at 162 maths sets, continued at ป.2 with two Salesian

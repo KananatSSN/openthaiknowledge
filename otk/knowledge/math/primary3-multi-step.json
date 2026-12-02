@@ -104,6 +104,14 @@
     {
      "sheet": "mathematics/level/primary-3/4357-3-2567-2-3.pdf",
      "item": 19
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4345-3-2565-2-3.pdf",
+     "item": 16
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4345-3-2565-2-3.pdf",
+     "item": 22
     }
    ],
    "covered_by": [
@@ -124,6 +132,10 @@
     {
      "sheet": "mathematics/level/primary-3/4357-3-2567-2-3.pdf",
      "item": 20
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4345-3-2565-2-3.pdf",
+     "item": 17
     }
    ],
    "covered_by": [
@@ -196,6 +208,50 @@
    ],
    "covered_by": [
     "math.purchase_sentence_models_p3"
+   ]
+  },
+  {
+   "id": "math.primary3.story-for-sentence",
+   "kind": "procedure",
+   "title": "เลือกโจทย์ที่ใช้การดำเนินการเดียวกับประโยคสัญลักษณ์: × รวมกลุ่มเท่ากัน ÷ แบ่งเท่า ๆ กัน",
+   "statement": "เลือกโจทย์ที่ใช้การดำเนินการเดียวกับประโยคสัญลักษณ์: × รวมกลุ่มเท่ากัน ÷ แบ่งเท่า ๆ กัน",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "เลือกโจทย์ที่ใช้การดำเนินการเดียวกับประโยคสัญลักษณ์: × รวมกลุ่มเท่ากัน ÷ แบ่งเท่า ๆ กัน",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-3/4339-3-2564-1-3.pdf",
+     "item": 19
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4339-3-2564-1-3.pdf",
+     "item": 20
+    }
+   ],
+   "covered_by": [
+    "math.story_for_sentence_p3"
+   ]
+  },
+  {
+   "id": "math.primary3.packs-items-price",
+   "kind": "procedure",
+   "title": "หาจำนวนชิ้นทั้งหมดด้วยการคูณจำนวนห่อกับจำนวนต่อห่อ แล้วคูณด้วยราคาต่อชิ้น",
+   "statement": "หาจำนวนชิ้นทั้งหมดด้วยการคูณจำนวนห่อกับจำนวนต่อห่อ แล้วคูณด้วยราคาต่อชิ้น",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "หาจำนวนชิ้นทั้งหมดด้วยการคูณจำนวนห่อกับจำนวนต่อห่อ แล้วคูณด้วยราคาต่อชิ้น",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-3/4345-3-2565-2-3.pdf",
+     "item": 20
+    }
+   ],
+   "covered_by": [
+    "math.packs_items_price_p3"
    ]
   }
  ]

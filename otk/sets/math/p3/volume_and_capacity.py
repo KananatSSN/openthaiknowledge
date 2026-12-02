@@ -349,3 +349,44 @@ class CapacityTopUpP3(ChoiceType):
                     "ขวดทั้งสองใบมีความจุต่างกันเท่าไร", _l_ml(need), wrongs)
         return (f"ถังใบหนึ่งมีน้ำอยู่ {said} ถังมีความจุ {_l_ml(capacity)} "
                 "ต้องเติมน้ำอีกเท่าไรน้ำจึงจะเต็มถัง", _l_ml(need), wrongs)
+
+
+# ── Salesian ป.3 word-problem final 4339 (1/2564), 2026-12 ──
+_P3_4339 = "openthaiknowledge-bank/mathematics/level/primary-3/4339-3-2564-1-3.pdf"
+
+
+@question_type("math.litre_ml_difference_p3", display_name={"th": "ผลต่างของปริมาตรเป็นลิตรและมิลลิลิตร"}, level={"th": "ป.3"}, topic="ปริมาตรและความจุ")
+class LitreMlDifferenceP3(ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P3_4339}, ข้อ 7",))
+    HINT = "ลบมิลลิลิตรก่อน ถ้าลบไม่พอให้กระจาย 1 ลิตรเป็น 1,000 มิลลิลิตร แล้วจึงลบลิตรที่เหลือ"
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+    def compose(self, rng: Random):
+        while True:
+            a = rng.randint(8, 40) * 1000 + rng.randrange(10, 1000, 10)
+            b = rng.randint(1, a // 1000 - 2) * 1000 + rng.randrange(10, 1000, 10)
+            if a % 1000 >= b % 1000:
+                continue
+            answer = a - b
+            # Below: a litre borrowed twice; only the litres written. Above:
+            # the smaller มิลลิลิตร taken from the larger with no borrowing; the
+            # borrowed litre never taken off.
+            no_borrow = (a // 1000 - b // 1000) * 1000 + (b % 1000 - a % 1000)
+            below = [v for v in (answer - 1000, answer // 1000 * 1000) if 0 < v < answer]
+            above = [v for v in (no_borrow, answer + 1000) if v > answer]
+            below, above = list(dict.fromkeys(below)), list(dict.fromkeys(above))
+            counts = [k for k in (1, 2) if k <= len(below) and 3 - k <= len(above)]
+            if counts:
+                k = rng.choice(counts)
+                wrongs = below[:k] + above[:3 - k]
+                break
+        story = rng.choice((
+            "ตวงแป้งครั้งแรกได้ {a} ตวงครั้งที่สองได้ {b} ครั้งแรกได้มากกว่าครั้งที่สองเท่าไร",
+            "ถังใบแรกมีน้ำ {a} ถังใบที่สองมีน้ำ {b} ถังใบแรกมีน้ำมากกว่าถังใบที่สองเท่าไร",
+            "วันจันทร์ขายน้ำมะพร้าวได้ {a} วันอังคารขายได้ {b} วันจันทร์ขายได้มากกว่าวันอังคารเท่าไร",
+        ))
+        return story.format(a=_l_ml(a), b=_l_ml(b)), _l_ml(answer), [_l_ml(v) for v in wrongs]

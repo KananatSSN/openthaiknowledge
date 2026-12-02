@@ -187,7 +187,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("division_remainder", "divide_by_ten_p3", "half_of_p3"),
         ("division_long", "division_check_p3", "missing_divisor_p3", "divides_evenly_p3",
          "largest_quotient_p3"),
-        ("division_word_problem_p3", "share_equally_p3"),
+        ("division_word_problem_p3", "share_equally_p3", "per_month_from_period_p3"),
     ),
     (B, "ป.3", "เศษส่วน"): (
         ("fraction_picture_p3", "read_fraction", "unit_fraction_of_p3"),
@@ -205,7 +205,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("two_step_sentence_p3", "buy_two_kinds_p3", "two_rooms_compare_p3"),
         ("two_step_word_problem_p3", "buy_then_share_p3", "save_then_spend_p3", "empty_seats_p3",
          "loads_delivered_p3", "pages_left_p3", "half_then_daily_budget_p3",
-         "resale_profit_unit_price_p3", "unit_price_from_balance_p3", "purchase_sentence_models_p3"),
+         "resale_profit_unit_price_p3", "unit_price_from_balance_p3", "purchase_sentence_models_p3",
+         "packs_items_price_p3", "story_for_sentence_p3"),
     ),
     (B, "ป.3", "การบวกและการลบ"): (
         ("add_sub_large_p3", "add_three_four_digit_p3"),
@@ -224,7 +225,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("kitchen_measures_p3", "bottles_total_ml_p3", "largest_capacity_p3"),
         ("capacity_word_problem_p3", "pours_to_fill_p3", "pour_left_p3",
          "capacity_comparison_statement_p3", "capacity_estimation_error_p3", "share_decimal_litres_p3",
-         "mixed_capacity_sum_p3", "capacity_top_up_p3"),
+         "mixed_capacity_sum_p3", "capacity_top_up_p3", "litre_ml_difference_p3"),
     ),
     (B, "ป.3", "รูปสมมาตร"): (
         ("symmetry_picture_p3", "symmetry_axes", "symmetric_shape_p3", "symmetry_fold_p3"),
@@ -235,7 +236,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("baht_satang_p3", "money_total", "buy_several_p3"),
         ("change_picture_p3", "income_expense_record_p3", "unit_price_p3", "baht_satang_add_p3"),
         ("make_change", "money_change_left", "daily_saving_p3", "buy_several_satang_p3",
-         "money_purse_comparison_p3", "money_odd_purse_p3", "satang_ledger_query_p3"),
+         "money_purse_comparison_p3", "money_odd_purse_p3", "satang_ledger_query_p3",
+         "subtract_baht_satang_p3", "share_bill_satang_p3"),
     ),
     (B, "ป.3", "เวลา"): (
         ("clock_24h_p3", "year_facts_p3", "hours_to_minutes_p3"),

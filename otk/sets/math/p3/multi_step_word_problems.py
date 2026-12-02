@@ -343,3 +343,80 @@ class PurchaseSentenceModelsP3(QuestionType):
             wrongs = [rf"{total}-({paid}\div {months})", rf"({total}-{paid})-{months}",
                       rf"({total}-{paid})\times {months}"]
         return _maths([text(prompt)], correct + r"=\square", [w + r"=\square" for w in wrongs], self.topic)
+
+
+# ── Salesian ป.3 word-problem finals 4345 (2/2565) and 4339 (1/2564), 2026-12 ──
+from otk.kit.math_problems import ChoiceType as _ChoiceType  # noqa: E402
+
+_P3_4345 = "openthaiknowledge-bank/mathematics/level/primary-3/4345-3-2565-2-3.pdf"
+_P3_4339 = "openthaiknowledge-bank/mathematics/level/primary-3/4339-3-2564-1-3.pdf"
+
+
+class _HintedP3(_ChoiceType):
+    HINT = ""
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+
+@question_type("math.packs_items_price_p3", display_name={"th": "หลายห่อ ห่อละหลายชิ้น ขายชิ้นละเท่ากัน"}, level={"th": "ป.3"}, topic="โจทย์ปัญหาระคน")
+class PacksItemsPriceP3(_HintedP3):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P3_4345}, ข้อ 20",))
+    HINT = "หาจำนวนชิ้นทั้งหมดก่อน (จำนวนห่อ × จำนวนชิ้นต่อห่อ) แล้วคูณด้วยราคาต่อชิ้น"
+
+    def compose(self, rng: Random):
+        while True:
+            packs, per, price = rng.randint(12, 30), rng.randint(12, 30), rng.randint(3, 9)
+            items = packs * per
+            answer = items * price
+            # Below: stopped at the number of items; packs and items added
+            # instead of multiplied; a thousand dropped. Above: an extra
+            # thousand carried.
+            below = [v for v in (items, (packs + per) * price, answer - 1000) if 0 < v < answer]
+            above = [answer + 1000]
+            below = list(dict.fromkeys(below))
+            counts = [k for k in (2, 3) if k <= len(below)]
+            if counts and answer > 1500:
+                k = rng.choice(counts)
+                wrongs = below[:k] + above[:3 - k]
+                break
+        thing, pack, cl = rng.choice((("วารสาร", "ห่อ", "เล่ม"), ("ดินสอ", "กล่อง", "แท่ง"),
+                                      ("ไข่เค็ม", "ลัง", "ฟอง")))
+        label = lambda v: f"{v:,} บาท"
+        return (f"มี{thing} {packs} {pack} {pack}ละ {per} {cl} นำไปขาย{cl}ละ {price} บาท "
+                "ขายหมดจะได้เงินทั้งหมดกี่บาท", label(answer), [label(v) for v in wrongs])
+
+
+_SENTENCE_STORIES = {
+    "×": ("{p}ได้เงินเดือนละ {a} บาท ทำงาน {b} เดือน จะได้เงินทั้งหมดกี่บาท",
+          "กระเป๋าใบหนึ่งราคา {a} บาท ถ้าซื้อ {b} ใบ จะต้องจ่ายเงินกี่บาท"),
+    "÷": ("{p}มีเงิน {a} บาท แบ่งให้ลูก {b} คน คนละเท่า ๆ กัน ลูกได้เงินคนละกี่บาท",
+          "{p}มีข้าวเปลือก {a} กิโลกรัม แบ่งใส่ {b} กระสอบเท่า ๆ กัน ได้กระสอบละกี่กิโลกรัม"),
+    "−": ("{p}มีเงิน {a} บาท ซื้อดินสอไป {b} บาท {p}เหลือเงินกี่บาท",
+          "{p}มีเงาะ {a} กิโลกรัม แบ่งให้เพื่อนไป {b} กิโลกรัม {p}เหลือเงาะกี่กิโลกรัม"),
+    "+": ("{p}มีเงิน {a} บาท แม่ให้อีก {b} บาท {p}มีเงินทั้งหมดกี่บาท",
+          "{p}มีข้าวเปลือก {a} กิโลกรัม ซื้อมาเพิ่ม {b} กิโลกรัม {p}มีข้าวเปลือกกี่กิโลกรัม"),
+}
+
+
+@question_type("math.story_for_sentence_p3", display_name={"th": "เลือกโจทย์ปัญหาที่ตรงกับประโยคสัญลักษณ์การคูณหรือการหาร"}, level={"th": "ป.3"}, topic="โจทย์ปัญหาระคน")
+class StoryForSentenceP3(_HintedP3):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P3_4339}, ข้อ 19, 20",))
+    HINT = "× คือรวมกลุ่มที่มีจำนวนเท่ากัน ÷ คือแบ่งออกเท่า ๆ กัน − คือเอาออกไป + คือได้เพิ่ม"
+
+    def compose(self, rng: Random):
+        op = rng.choice(("×", "÷"))
+        b = rng.randint(3, 9)
+        if op == "×":
+            a = rng.randint(12, 1999) * (10 if rng.random() < 0.5 else 1)
+        else:
+            a = rng.randint(120, 2400) * b
+        p = rng.choice(_story.NAMES)
+        others = [o for o in ("×", "÷", "−", "+") if o != op]
+        tell = lambda o: rng.choice(_SENTENCE_STORIES[o]).format(p=p, a=f"{a:,}", b=b)
+        # The other operations told with the same two numbers: dividing for
+        # multiplying (or the reverse), taking away, adding on.
+        return (f"{a:,} {op} {b} = ☐ ประโยคสัญลักษณ์นี้ตรงกับโจทย์ปัญหาข้อใด",
+                tell(op), [tell(o) for o in others])
