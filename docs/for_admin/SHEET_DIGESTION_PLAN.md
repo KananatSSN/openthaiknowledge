@@ -5,7 +5,7 @@ newest entry of §6 (session log), then pick up the first unchecked item.
 
 | | |
 |---|---|
-| **Branch / worktree** | `worktree-sheet-digestion` at `.claude/worktrees/sheet-digestion` |
+| **Current working branches** | Main: `digest/math-entrance-scans`; private bank: `feat/primary2-text-first` (status reconciled 2026-12-02) |
 | **Existing pipeline guide** | [`DIGESTING_EXAM_SHEETS.md`](DIGESTING_EXAM_SHEETS.md) (`sheetpipe`, exam path) |
 | **Agent recipe** | [`.agents/skills/sheet-to-generator/SKILL.md`](../../.agents/skills/sheet-to-generator/SKILL.md) |
 | **Code** | [`otk/tools/sheetpipe/`](../../otk/tools/sheetpipe/) |
@@ -128,6 +128,20 @@ Phases in build order. Check an item only when its tests pass.
 Maintainer cadence (2026-11-16): for sets-only sheet digestion, implement roughly ten new generators before running the combined checks and reporting the batch. Verify source answers while digesting; keep the existing required checks.
 
 ### Physics POSN bank — 2026-10-17
+
+**Current status — 2026-12-02:** 31 of 33 manifest papers complete.
+
+| Paper group | Status | Verified generators / variants | Remaining work |
+|---|---|---|---|
+| Nine camp-1 selection papers, 2560–2562 and 2564–2569 | Complete | See individual records below | None |
+| TPhO 2545–2565 | Complete | See individual records below | None |
+| TPhO 2566 | Complete; both question entries green | 48 / 144 | None; full-suite issues resolved by focused reruns |
+| TPhO 2567 | Partial; theory entry remains `converted` | 20 / 60; 20/20 reviewed items claimed | Theory problem 3, then experimental paper and completed-paper full suite |
+| TPhO 2569 | Pending | — | Review and digest the paper |
+
+Next source pages: TPhO 2567 theory problem 3 (properties of matter),
+question pp. 7–10. The counts for 2567 cover reviewed items only, not the
+whole paper. Wave-by-wave evidence and validation follow below and in §6.
 
 - Scope: `physics/level/upper-secondary/posn-physics/MANIFEST.json` lists 33 papers (135 PDF components,
   including national theory/practical papers and answer files).
@@ -3091,3 +3105,9 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Added eight knowledge units through a byte-idempotent mapping script; no earlier claims or generators are widened. Knowledge validation: 2,054 units in 1,103 topic files, zero problems. Catalog: 6,042 sets, with all 6,033 earlier golden records unchanged. New Z-pinch draws use local half-up three-significant-figure formatting after removing floating-point noise beyond twelve significant figures; the exact 562.5 T tie and negative counterpart are regression-tested. Earlier piston formatting/draws are preserved.
 - Validation: 47 focused tests across both waves passed (22 Z-pinch checks, including 100-seed visible-stem checks for each addition); all 20 per-set checks passed. `sheetpipe verify`: 20/20 solvers green, 60 variant runs, no missing independent checks. Combined wave integration passed 30,773 checks, 6 skipped, with 53 existing PDF/font warnings. Ruff and whitespace checks pass. The completed-paper full suite is deferred until the remaining theory and experimental parts are solved, generated and claimed.
 - No source artwork or copied full question text ships. Private review: `_notes/tpho2567-wave2/`; the canonical theory digest retains its source hash/stems/page fields. Temporary downloads and renders are removed; canonical PDFs remain LFS pointers. Existing uncommitted mathematics/transcript work is preserved separately. Next: theory problem 3 (properties of matter), question pp. 7–10, then the experimental paper. Manifest completion remains 31/33.
+
+### 2026-12-02 — Physics progress and documentation reconciliation
+
+- Added a current-status table above the historical physics wave records and corrected the obsolete branch/worktree reference. Completion remains 31/33 manifest papers; TPhO 2567 remains partial at 20 generators, 60 variants and 20/20 reviewed-item claims. Next is theory problem 3, then the experimental paper; TPhO 2569 is pending.
+- Reconciled the private bank README with these records and linked the latest source reviews. Generated set guides already list 48 TPhO 2566 and 20 TPhO 2567 generators, so they need no regeneration. This update changes documentation only; prior wave validation remains the evidence for the generators.
+- Publication scope: the existing physics commits and these documentation updates on the current main and bank branches. Unfinished mathematics/transcript changes remain uncommitted.
