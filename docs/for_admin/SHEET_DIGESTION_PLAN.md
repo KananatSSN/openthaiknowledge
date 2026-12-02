@@ -594,6 +594,41 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-02 — University course exams (exam-venue)
+
+- **Scope.** All 93 university files, transcribed by `sheet-transcriber`
+  subagents with every value answer recomputed (SymPy or brute force).
+  Proofs, sketches and items with two readings have no `=` line.
+  - KKU NETSAT and PSU PMC: claimed in `sheet_digestion_university1.py`.
+  - Suranaree (15 calculus papers): `sheet_digestion_university2.py` and
+    `sheet_digestion_university3.py`.
+  - Burapha (39 papers, 885 questions): calculus I for health science and
+    engineering, Engineering Mathematics II, the differential-equations
+    courses and contemporary mathematics (finance). `..._university4.py`.
+  - Suan Sunandha (26 papers, 500 questions): calculus I-II in Thai,
+    abstract algebra and mathematical analysis. `..._university5.py`.
+    Papers printed in several versions (Set A/B, or four versions per item)
+    have their first version transcribed.
+- **Parser.** `transcript.py` now ends a shared lead at the last item its
+  "ข้อ a-b" names, starts a new lead between items, splits dotted sub-items
+  ("25.1", "13.1.") under their item, and gives a sub-item its own tag.
+  Earlier digests whose leads had trailed were re-converted.
+- **Units.** 28 new calculus, ODE, transform and finance units in part 4
+  (four new topic files: integral applications and polar coordinates at
+  แคลคูลัส 2, Fourier series and PDEs at แคลคูลัส 3, everyday finance at ม.5),
+  and 16 in part 5 in two new topic files at the level อุดมศึกษา:
+  `abstract-algebra` and `real-analysis`. No new sets.
+- **Printed keys found wrong.** Suan Sunandha MAC3310 1/2566 final item 8
+  (the key's n = 5 makes ℤ₅ × ℤ₅ ≅ ℤ₂₅, which is false) and item 9 (the
+  key leaves out the zero polynomial); item 5 has two true choices.
+  Suranaree 72901/44 (Calculus II) has four correct choices, and 73103/16
+  and 73114/12, 14-16 (Calculus III) have none.
+- **Validation.** Knowledge validation: 2,098 units in 1,109 topic files,
+  zero problems; 885/885 Burapha and 500/500 Suan Sunandha questions are
+  claimed. Full suite: 49,823 passed, 15 skipped. Ruff passes.
+- **Disk.** Each university's PDFs were evicted after its bank commit.
+- **Left.** No exam-venue maths files remain unclaimed.
+
 ### 2026-12-02 — Scanned school entrance papers (exam-venue), scans waves 1-3
 
 - **Scope.** The 31 school-entrance files whose pages are photos or scans,
