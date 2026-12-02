@@ -575,6 +575,39 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-02 — Scanned school entrance papers (exam-venue), scans waves 1-3
+
+- **Scope.** The 31 school-entrance files whose pages are photos or scans,
+  transcribed by `sheet-transcriber` subagents with every answer recomputed.
+  - Wave 1: KVIS 2568, the four MWIT scans (ครูตั้ม's three are tagged by
+    entry year), Triam Udom 2566, Yasothon 2569 and PCSHS 2568.
+  - Wave 2: PCSHS 2565, 2560 and the two 2559 papers, Samsen 2558, Patumwan
+    2555 and 2560, and สอวน. 2561. The Big Brain practice set inside the
+    Patumwan 2560 file repeats Patumwan 2555 items 1-8 and has its own tag.
+  - Wave 3: PCSHS 2566 (the second half of 8441), six Satri Withaya papers
+    and eight Suankularb papers, including the round 11 and 12 GATE papers.
+- **Skipped as not maths or repeated.** These are marked `ignored` with a note:
+  - 29919 and 73140 are PCSHS science papers.
+  - 3824 and 3825 are full Satri 2569 booklets whose maths is 23486 and 23488.
+  - Five wave-1 scans that repeat papers already in the bank.
+- **No answer.** Items with two readings that both give a printed choice,
+  and items whose figure or digits are unreadable, keep their stem with no
+  `=` line and a comment saying why. Examples are Samsen 2558/18, PCSHS
+  2565/13, Suankularb GATE 2568/2 and GATE 2569/8 and 21.
+- **Claims.** These scripts in `docs/for_admin/` use the wave-2b `extend`
+  pattern:
+  - `sheet_digestion_entrance_scans1.py` adds four new units.
+  - `sheet_digestion_entrance_scans2.py` adds thirteen: divisor counting,
+    Latin-square fill, grid paths, logic deduction, calendar weekdays, the
+    units digit of powers, Venn regions and others.
+  - `sheet_digestion_entrance_scans3.py` adds no units.
+  
+  All 1656 converted exam-venue questions are claimed. No new sets.
+- **Disk.** Each wave's PDFs were evicted with `sheetpipe bank evict` after
+  the bank commit.
+- **Left.** The 93 remaining exam-venue files are university course exams:
+  Burapha, KKU NETSAT, PSU PMC, Suan Sunandha and Suranaree.
+
 ### 2026-11-25 — Maths entrance papers (exam-venue), wave 2c
 
 - **Scope.** The remaining readable entrance files. 295 questions, 287
