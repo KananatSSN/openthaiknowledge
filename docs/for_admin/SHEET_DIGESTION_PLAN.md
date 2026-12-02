@@ -594,6 +594,32 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-03 — Four Salesian 2/2563 finals (ป.3, ป.5, ป.6), four sets
+
+- Transcribed and digested four finals, 85 items in all:
+  - `mathematics/level/primary-3/4321-3-2563-2-3.pdf`: 20 items and fill-ins 21–23.
+  - `mathematics/level/primary-5/4686-5-2563-2-2.pdf`: 20 items.
+  - `mathematics/level/primary-6/4867-6-2563-2-3.pdf`: 20 items and fill-ins 21–22.
+  - `mathematics/level/primary-6/4868-6-2563-2-2.pdf`: 20 items.
+
+  Every answer was recomputed and agrees with the printed keys. Two
+  oddities, both kept as printed:
+  - The 4867 item 18 pie chart adds up to 105%.
+  - 4321 item 23 shares 3,400 baht among 3 and prints 1,133.33.
+- **Sets.** Four new sets:
+  - `repeating_nth_term_p3` (ป.3 แบบรูป)
+  - `ratio_from_difference_p6` (ป.6 อัตราส่วนและมาตราส่วน)
+  - `resale_chain_price_p6` and `interest_for_days_p6` (ป.6 ร้อยละ)
+
+  `test_math_bank_salesian_2563_ratio.py` checks each by an independent
+  route.
+- **Claims.** `docs/for_admin/sheet_digestion_salesian_2563_four.py` claims
+  all 85 items. 4686, 4867 and 4868 reach generated. 4321 stays extracted:
+  its unit `pattern-kind-judgement` (telling a repeating pattern from a
+  constant-step one, items 5–6) has no set yet.
+- **Validation.** The targeted batch passed (38,472 passed, 15 skipped) and
+  Ruff passes. The catalog now has 6,089 sets.
+
 ### 2026-12-03 — ASMOPSS 2022 ป.1 and ป.5 selection papers, four puzzle sets
 
 - Transcribed two ASMOPSS Thailand 2022 national selection papers, 30

@@ -17,6 +17,10 @@
     {
      "sheet": "mathematics/level/primary-6/4904-6-2567-2-2.pdf",
      "item": 1
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4868-6-2563-2-2.pdf",
+     "item": 1
     }
    ],
    "covered_by": [
@@ -37,6 +41,30 @@
     {
      "sheet": "mathematics/level/primary-6/4904-6-2567-2-2.pdf",
      "item": 2
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4867-6-2563-2-3.pdf",
+     "item": 1
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4867-6-2563-2-3.pdf",
+     "item": 3
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4868-6-2563-2-2.pdf",
+     "item": 2
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4868-6-2563-2-2.pdf",
+     "item": 4
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4868-6-2563-2-2.pdf",
+     "item": 5
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4868-6-2563-2-2.pdf",
+     "item": 6
     }
    ],
    "covered_by": [
@@ -81,6 +109,10 @@
     {
      "sheet": "mathematics/level/primary-6/4904-6-2567-2-2.pdf",
      "item": 5
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4868-6-2563-2-2.pdf",
+     "item": 3
     }
    ],
    "covered_by": [
@@ -161,10 +193,116 @@
     {
      "sheet": "mathematics/level/primary-6/4904-6-2567-2-2.pdf",
      "item": 11
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4868-6-2563-2-2.pdf",
+     "item": 11
     }
    ],
    "covered_by": [
     "math.principal_interest_ratio_p6"
+   ]
+  },
+  {
+   "id": "math.primary6.equivalent-ratio",
+   "kind": "procedure",
+   "title": "หาอัตราส่วนที่เท่ากันโดยคูณหรือหารทั้งสองจำนวนด้วยจำนวนเดียวกัน",
+   "statement": "หาอัตราส่วนที่เท่ากันโดยคูณหรือหารทั้งสองจำนวนด้วยจำนวนเดียวกัน",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "หาอัตราส่วนที่เท่ากันโดยคูณหรือหารทั้งสองจำนวนด้วยจำนวนเดียวกัน",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-6/4867-6-2563-2-3.pdf",
+     "item": 2
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4867-6-2563-2-3.pdf",
+     "item": 4
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4868-6-2563-2-2.pdf",
+     "item": 7
+    }
+   ],
+   "covered_by": [
+    "math.equivalent_ratio_p6"
+   ]
+  },
+  {
+   "id": "math.primary6.other-part",
+   "kind": "procedure",
+   "title": "หาค่าของ 1 ส่วนจากปริมาณที่รู้ แล้วคูณกับจำนวนส่วนของอีกปริมาณ",
+   "statement": "หาค่าของ 1 ส่วนจากปริมาณที่รู้ แล้วคูณกับจำนวนส่วนของอีกปริมาณ",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "หาค่าของ 1 ส่วนจากปริมาณที่รู้ แล้วคูณกับจำนวนส่วนของอีกปริมาณ",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-6/4867-6-2563-2-3.pdf",
+     "item": 7
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4867-6-2563-2-3.pdf",
+     "item": 10
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4868-6-2563-2-2.pdf",
+     "item": 10
+    }
+   ],
+   "covered_by": [
+    "math.ratio_other_part_p6"
+   ]
+  },
+  {
+   "id": "math.primary6.map-scale",
+   "kind": "procedure",
+   "title": "ใช้มาตราส่วนเปลี่ยนระยะในแผนผังเป็นระยะจริง หรือระยะจริงเป็นระยะในแผนผัง",
+   "statement": "ใช้มาตราส่วนเปลี่ยนระยะในแผนผังเป็นระยะจริง หรือระยะจริงเป็นระยะในแผนผัง",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "ใช้มาตราส่วนเปลี่ยนระยะในแผนผังเป็นระยะจริง หรือระยะจริงเป็นระยะในแผนผัง",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-6/4867-6-2563-2-3.pdf",
+     "item": 8
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4867-6-2563-2-3.pdf",
+     "item": 9
+    }
+   ],
+   "covered_by": [
+    "math.scale_to_map_p6",
+    "math.scale_to_km_p6",
+    "math.map_scale"
+   ]
+  },
+  {
+   "id": "math.primary6.ratio-from-difference",
+   "kind": "procedure",
+   "title": "ผลต่างของจำนวนส่วนเท่ากับผลต่างที่โจทย์ให้ จึงหาค่าของ 1 ส่วนแล้วคูณกับส่วนที่ถาม",
+   "statement": "ผลต่างของจำนวนส่วนเท่ากับผลต่างที่โจทย์ให้ จึงหาค่าของ 1 ส่วนแล้วคูณกับส่วนที่ถาม",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "ผลต่างของจำนวนส่วนเท่ากับผลต่างที่โจทย์ให้ จึงหาค่าของ 1 ส่วนแล้วคูณกับส่วนที่ถาม",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-6/4867-6-2563-2-3.pdf",
+     "item": 11
+    }
+   ],
+   "covered_by": [
+    "math.ratio_from_difference_p6"
    ]
   }
  ]

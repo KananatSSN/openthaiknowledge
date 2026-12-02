@@ -37,6 +37,14 @@
     {
      "sheet": "mathematics/level/primary-6/4904-6-2567-2-2.pdf",
      "item": 18
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4867-6-2563-2-3.pdf",
+     "item": 18
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4868-6-2563-2-2.pdf",
+     "item": 19
     }
    ],
    "covered_by": [
@@ -57,6 +65,22 @@
     {
      "sheet": "mathematics/level/primary-6/4904-6-2567-2-2.pdf",
      "item": 19
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4867-6-2563-2-3.pdf",
+     "item": 19
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4867-6-2563-2-3.pdf",
+     "item": 20
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4867-6-2563-2-3.pdf",
+     "item": 22
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4868-6-2563-2-2.pdf",
+     "item": 20
     }
    ],
    "covered_by": [
@@ -81,6 +105,51 @@
    ],
    "covered_by": [
     "math.table_order_p3"
+   ]
+  },
+  {
+   "id": "math.primary6.sector-sum-difference",
+   "kind": "procedure",
+   "title": "รวมจำนวนของหลายส่วนในแผนภูมิ แล้วเปรียบเทียบกับอีกส่วน",
+   "statement": "รวมจำนวนของหลายส่วนในแผนภูมิ แล้วเปรียบเทียบกับอีกส่วน",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "รวมจำนวนของหลายส่วนในแผนภูมิ แล้วเปรียบเทียบกับอีกส่วน",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-6/4867-6-2563-2-3.pdf",
+     "item": 17
+    }
+   ],
+   "covered_by": [
+    "math.pie_two_parts_p6"
+   ]
+  },
+  {
+   "id": "math.primary6.pie-true-statement",
+   "kind": "procedure",
+   "title": "อ่านจำนวนของแต่ละส่วนในแผนภูมิ เปรียบเทียบ และรวมเพื่อตรวจข้อความ",
+   "statement": "อ่านจำนวนของแต่ละส่วนในแผนภูมิ เปรียบเทียบ และรวมเพื่อตรวจข้อความ",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "อ่านจำนวนของแต่ละส่วนในแผนภูมิ เปรียบเทียบ และรวมเพื่อตรวจข้อความ",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-6/4868-6-2563-2-2.pdf",
+     "item": 17
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4868-6-2563-2-2.pdf",
+     "item": 18
+    }
+   ],
+   "covered_by": [
+    "math.pie_chart",
+    "math.pie_two_parts_p6"
    ]
   }
  ]

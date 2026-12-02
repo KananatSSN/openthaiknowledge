@@ -17,6 +17,14 @@
     {
      "sheet": "mathematics/level/primary-6/4904-6-2567-2-2.pdf",
      "item": 8
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4867-6-2563-2-3.pdf",
+     "item": 5
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4868-6-2563-2-2.pdf",
+     "item": 8
     }
    ],
    "covered_by": [
@@ -36,6 +44,14 @@
    "sources": [
     {
      "sheet": "mathematics/level/primary-6/4904-6-2567-2-2.pdf",
+     "item": 9
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4867-6-2563-2-3.pdf",
+     "item": 6
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4868-6-2563-2-2.pdf",
      "item": 9
     }
    ],
@@ -77,6 +93,10 @@
     {
      "sheet": "mathematics/level/primary-6/4904-6-2567-2-2.pdf",
      "item": 13
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4867-6-2563-2-3.pdf",
+     "item": 14
     }
    ],
    "covered_by": [
@@ -117,6 +137,10 @@
     {
      "sheet": "mathematics/level/primary-6/4904-6-2567-2-2.pdf",
      "item": 15
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4868-6-2563-2-2.pdf",
+     "item": 16
     }
    ],
    "covered_by": [
@@ -141,6 +165,187 @@
    ],
    "covered_by": [
     "math.cost_from_loss_sentence_p5"
+   ]
+  },
+  {
+   "id": "math.primary6.discount-rate",
+   "kind": "procedure",
+   "title": "หาส่วนลดเป็นบาทก่อน แล้วเทียบกับราคาที่ติดไว้เป็นร้อยละ",
+   "statement": "หาส่วนลดเป็นบาทก่อน แล้วเทียบกับราคาที่ติดไว้เป็นร้อยละ",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "หาส่วนลดเป็นบาทก่อน แล้วเทียบกับราคาที่ติดไว้เป็นร้อยละ",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-6/4867-6-2563-2-3.pdf",
+     "item": 12
+    }
+   ],
+   "covered_by": [
+    "math.discount_percent_p6"
+   ]
+  },
+  {
+   "id": "math.primary6.profit-loss-percent",
+   "kind": "procedure",
+   "title": "หากำไรหรือขาดทุนเป็นบาทจากผลต่างของราคาขายกับทุน แล้วเทียบกับทุนเป็นร้อยละ",
+   "statement": "หากำไรหรือขาดทุนเป็นบาทจากผลต่างของราคาขายกับทุน แล้วเทียบกับทุนเป็นร้อยละ",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "หากำไรหรือขาดทุนเป็นบาทจากผลต่างของราคาขายกับทุน แล้วเทียบกับทุนเป็นร้อยละ",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-6/4867-6-2563-2-3.pdf",
+     "item": 13
+    }
+   ],
+   "covered_by": [
+    "math.profit_loss_p6"
+   ]
+  },
+  {
+   "id": "math.primary6.resale-chain",
+   "kind": "procedure",
+   "title": "คิดกำไรหรือขาดทุนทีละทอด โดยราคาขายทอดแรกเป็นทุนของทอดถัดไป",
+   "statement": "คิดกำไรหรือขาดทุนทีละทอด โดยราคาขายทอดแรกเป็นทุนของทอดถัดไป",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "คิดกำไรหรือขาดทุนทีละทอด โดยราคาขายทอดแรกเป็นทุนของทอดถัดไป",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-6/4867-6-2563-2-3.pdf",
+     "item": 15
+    }
+   ],
+   "covered_by": [
+    "math.resale_chain_price_p6"
+   ]
+  },
+  {
+   "id": "math.primary6.interest-for-days",
+   "kind": "procedure",
+   "title": "คิดดอกเบี้ยต่อปีแล้วคูณด้วยจำนวนวันส่วน 365 จากนั้นบวกเงินต้น",
+   "statement": "คิดดอกเบี้ยต่อปีแล้วคูณด้วยจำนวนวันส่วน 365 จากนั้นบวกเงินต้น",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "คิดดอกเบี้ยต่อปีแล้วคูณด้วยจำนวนวันส่วน 365 จากนั้นบวกเงินต้น",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-6/4867-6-2563-2-3.pdf",
+     "item": 16
+    }
+   ],
+   "covered_by": [
+    "math.interest_for_days_p6"
+   ]
+  },
+  {
+   "id": "math.primary6.discounted-price",
+   "kind": "procedure",
+   "title": "ราคาที่ต้องจ่าย = ราคาที่ติดไว้ − ส่วนลดที่เป็นร้อยละของราคาที่ติดไว้",
+   "statement": "ราคาที่ต้องจ่าย = ราคาที่ติดไว้ − ส่วนลดที่เป็นร้อยละของราคาที่ติดไว้",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "ราคาที่ต้องจ่าย = ราคาที่ติดไว้ − ส่วนลดที่เป็นร้อยละของราคาที่ติดไว้",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-6/4867-6-2563-2-3.pdf",
+     "item": 21
+    }
+   ],
+   "covered_by": [
+    "math.discount"
+   ]
+  },
+  {
+   "id": "math.primary6.two-discounts-sentence",
+   "kind": "procedure",
+   "title": "ราคาหลังลด = (100 − ร้อยละที่ลด)/100 × ราคาเต็ม คิดแต่ละชิ้นแล้วนำมารวมกัน",
+   "statement": "ราคาหลังลด = (100 − ร้อยละที่ลด)/100 × ราคาเต็ม คิดแต่ละชิ้นแล้วนำมารวมกัน",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "ราคาหลังลด = (100 − ร้อยละที่ลด)/100 × ราคาเต็ม คิดแต่ละชิ้นแล้วนำมารวมกัน",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-6/4868-6-2563-2-2.pdf",
+     "item": 12
+    }
+   ],
+   "covered_by": [
+    "math.percent_part_sentence_p5",
+    "math.discount"
+   ]
+  },
+  {
+   "id": "math.primary6.vat-sentence",
+   "kind": "procedure",
+   "title": "ราคารวมภาษี = ราคาสินค้า + ร้อยละของภาษีคูณราคาสินค้า",
+   "statement": "ราคารวมภาษี = ราคาสินค้า + ร้อยละของภาษีคูณราคาสินค้า",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "ราคารวมภาษี = ราคาสินค้า + ร้อยละของภาษีคูณราคาสินค้า",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-6/4868-6-2563-2-2.pdf",
+     "item": 13
+    }
+   ],
+   "covered_by": [
+    "math.vat_p6"
+   ]
+  },
+  {
+   "id": "math.primary6.whole-from-percent",
+   "kind": "procedure",
+   "title": "ถ้าร้อยละ p ของทั้งหมดเป็น a ทั้งหมดเท่ากับ a/p × 100",
+   "statement": "ถ้าร้อยละ p ของทั้งหมดเป็น a ทั้งหมดเท่ากับ a/p × 100",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "ถ้าร้อยละ p ของทั้งหมดเป็น a ทั้งหมดเท่ากับ a/p × 100",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-6/4868-6-2563-2-2.pdf",
+     "item": 14
+    }
+   ],
+   "covered_by": [
+    "math.whole_from_percent_p6"
+   ]
+  },
+  {
+   "id": "math.primary6.complement-percent-sentence",
+   "kind": "procedure",
+   "title": "หาร้อยละของส่วนที่เหลือด้วย 100 ลบร้อยละที่กำหนด แล้วคูณกับจำนวนทั้งหมด",
+   "statement": "หาร้อยละของส่วนที่เหลือด้วย 100 ลบร้อยละที่กำหนด แล้วคูณกับจำนวนทั้งหมด",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "หาร้อยละของส่วนที่เหลือด้วย 100 ลบร้อยละที่กำหนด แล้วคูณกับจำนวนทั้งหมด",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-6/4868-6-2563-2-2.pdf",
+     "item": 15
+    }
+   ],
+   "covered_by": [
+    "math.percent_remainder_sentence_p5"
    ]
   }
  ]

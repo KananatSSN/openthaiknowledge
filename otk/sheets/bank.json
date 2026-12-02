@@ -22413,6 +22413,8 @@
    "text_chars": 6246,
    "layout": "numbered",
    "scan_pages": 2,
+   "items": 23,
+   "stage": "extracted",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -24541,6 +24543,8 @@
    "text_chars": 4870,
    "layout": "numbered",
    "scan_pages": 1,
+   "items": 20,
+   "stage": "generated",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -26118,6 +26122,8 @@
    "text_chars": 5620,
    "layout": "numbered",
    "scan_pages": 2,
+   "items": 22,
+   "stage": "generated",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -26129,6 +26135,8 @@
    "text_chars": 5509,
    "layout": "numbered",
    "scan_pages": 1,
+   "items": 20,
+   "stage": "generated",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {

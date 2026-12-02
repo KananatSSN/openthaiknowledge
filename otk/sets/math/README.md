@@ -2,7 +2,7 @@
 
 # คณิตศาสตร์ (`math`)
 
-2,747 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
+2,751 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
 
 ## p1 — ป.1
 
@@ -48,7 +48,7 @@
 | [`multi_step_word_problems`](p3/multi_step_word_problems.py) | โจทย์ปัญหาระคน | ค 1.1 ป.3/* | 16 |
 | [`multiplication`](p3/multiplication.py) | การคูณ | ค 1.1 ป.3/6 | 11 |
 | [`one_way_tables`](p3/one_way_tables.py) | ตารางทางเดียว | ค 3.1 ป.3/* | 10 |
-| [`patterns`](p3/patterns.py) | แบบรูป | ค 1.2 ป.3/1 | 10 |
+| [`patterns`](p3/patterns.py) | แบบรูป | ค 1.2 ป.3/1 | 11 |
 | [`place_value`](p3/place_value.py) | ค่าประจำหลัก | ค 1.1 ป.3/1, ค 1.1 ป.3/2 | 14 |
 | [`symmetry`](p3/symmetry.py) | รูปสมมาตร | ค 2.2 ป.3/* | 10 |
 | [`time`](p3/time.py) | เวลา | ค 2.1 ป.3/* | 11 |
@@ -99,10 +99,10 @@
 | [`gcd_and_lcm`](p6/gcd_and_lcm.py) | ห.ร.ม. และ ค.ร.น. | ค 1.1 ป.6/* | 12 |
 | [`order_of_ops`](p6/order_of_ops.py) | ลำดับการดำเนินการ | ค 1.1 ป.6/* | 12 |
 | [`patterns`](p6/patterns.py) | แบบรูป | ค 1.2 ป.6/1 | 14 |
-| [`percentages`](p6/percentages.py) | ร้อยละ | ค 1.1 ป.6/* | 12 |
+| [`percentages`](p6/percentages.py) | ร้อยละ | ค 1.1 ป.6/* | 14 |
 | [`pie_chart`](p6/pie_chart.py) | แผนภูมิรูปวงกลม | ค 3.1 ป.6/1 | 10 |
 | [`prime_numbers`](p6/prime_numbers.py) | จำนวนเฉพาะ | ค 1.1 ป.6/* | 10 |
-| [`ratio_and_scale`](p6/ratio_and_scale.py) | อัตราส่วนและมาตราส่วน | ค 1.1 ป.6/* | 12 |
+| [`ratio_and_scale`](p6/ratio_and_scale.py) | อัตราส่วนและมาตราส่วน | ค 1.1 ป.6/* | 13 |
 | [`solids`](p6/solids.py) | รูปเรขาคณิต 3 มิติ | ค 2.2 ป.6/* | 11 |
 | [`triangle_area`](p6/triangle_area.py) | พื้นที่รูปสามเหลี่ยม | ค 2.1 ป.6/* | 10 |
 | [`types_of_triangles`](p6/types_of_triangles.py) | ชนิดของรูปสามเหลี่ยม | ค 2.2 ป.6/* | 10 |

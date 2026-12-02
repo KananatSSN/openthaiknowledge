@@ -188,3 +188,40 @@ class PatternMemberP3(_QT):
         # Numbers one or two off the pattern, never on it (step ≥ 3).
         wrongs = _story.keep(right + 1, right - 1, right + step + 1, right - 2, answer=right, lo=1)
         return _fixed_maths([_text_block(f"แบบรูป {terms}, ... จำนวนใดอยู่ในแบบรูปนี้")], str(right), wrongs, self.topic)
+
+# ── Salesian ป.3 word-problem final 4321 (2/2563), 2026-12 ──
+from otk.core.content import text as _hint_text  # noqa: E402
+from otk.kit.math_problems import ChoiceType as _ChoiceType  # noqa: E402
+
+_P3_4321 = "openthaiknowledge-bank/mathematics/level/primary-3/4321-3-2563-2-3.pdf"
+
+
+@question_type("math.repeating_nth_term_p3", display_name={"th": "จำนวนลำดับที่กำหนดของแบบรูปซ้ำ"}, level=LEVEL, topic="แบบรูป")
+class RepeatingNthTermP3(_ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P3_4321}, ข้อ 7–8",))
+    HINT = ("หาว่าชุดที่ซ้ำมีกี่จำนวน แล้วหารลำดับที่ถามด้วยจำนวนในชุด "
+            "เศษบอกตำแหน่งในชุด (เศษ 0 คือจำนวนสุดท้ายของชุด)")
+
+    def build(self, rng, **params):
+        question = super().build(rng, **params)
+        question.hint = [_hint_text(self.HINT)]
+        return question
+
+    def compose(self, rng):
+        size = rng.choice((3, 4))
+        if rng.random() < 0.5:
+            start, step = rng.randrange(100, 900), rng.choice((1, 5, 10, 20))
+            unit = [start + i * step for i in range(size)]
+        else:
+            unit = rng.sample(range(1, 10), size)
+        position = rng.randint(13, 60)
+        answer = unit[(position - 1) % size]
+        shown = unit * 2 + unit[:2]
+        # The remainder read one place late; the other members of the unit;
+        # for a three-number unit, the sequence continued as if it kept going.
+        steps = {b - a for a, b in zip(unit, unit[1:])}
+        grown = unit[-1] + steps.pop() if len(steps) == 1 else max(unit) + 1
+        pool = [unit[position % size]] + [v for v in unit if v != answer] + [grown]
+        wrongs = [v for v in dict.fromkeys(pool) if v != answer][:3]
+        return (f"{' '.join(map(str, shown))} ... จากแบบรูปที่กำหนดให้ จำนวนที่ {position} คือจำนวนใด",
+                str(answer), [str(v) for v in wrongs])

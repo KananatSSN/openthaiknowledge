@@ -199,7 +199,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("number_pattern_p3", "pattern_next_p3"),
         ("pattern_rule_p3", "growing_pattern_picture_p3", "pattern_far_term_p3",
          "pattern_two_missing_p3", "pattern_four_shapes_p3"),
-        ("growing_pattern_p3", "pattern_spending_p3", "pattern_member_p3"),
+        ("growing_pattern_p3", "pattern_spending_p3", "pattern_member_p3", "repeating_nth_term_p3"),
     ),
     (B, "ป.3", "โจทย์ปัญหาระคน"): (
         ("mixed_ops_p3",),
@@ -447,13 +447,15 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
     (B, "ป.6", "ร้อยละ"): (
         ("ratio_to_percent", "percent_to_ratio", "vat_p6"),
         ("profit_loss_p6", "simple_interest", "whole_from_percent_p6", "discount_percent_p6"),
-        ("percent_change_p6", "cost_from_profit_p6", "compare_offers_p6", "calendar_percent_sentence_p6", "percent_after_adding_p6"),
+        ("percent_change_p6", "cost_from_profit_p6", "compare_offers_p6", "calendar_percent_sentence_p6", "percent_after_adding_p6",
+         "resale_chain_price_p6", "interest_for_days_p6"),
     ),
     (B, "ป.6", "อัตราส่วนและมาตราส่วน"): (
         ("write_ratio_p6", "equivalent_ratio_p6", "ratio_lowest_terms_p6"),
         ("map_scale", "ratio_word_problem_p6", "scale_to_km_p6", "scale_to_map_p6",
          "ratio_other_part_p6"),
-        ("ratio_share_p6", "share_three_ways_p6", "non_equivalent_ratio_p6", "principal_interest_ratio_p6"),
+        ("ratio_share_p6", "share_three_ways_p6", "non_equivalent_ratio_p6", "principal_interest_ratio_p6",
+         "ratio_from_difference_p6"),
     ),
     (B, "ป.6", "แบบรูป"): (
         ("pattern_nth_term_p6", "pattern_next_term_p6", "repeating_colour_p6"),
