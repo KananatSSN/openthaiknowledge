@@ -25,6 +25,50 @@
     {
      "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
      "item": 8
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 1
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 2
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 3
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 4
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 5
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 6
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 7
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 10
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 16
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 19
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 20
     }
    ],
    "covered_by": [
@@ -46,6 +90,10 @@
     {
      "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
      "item": 3
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 18
     }
    ],
    "covered_by": [
@@ -86,6 +134,22 @@
     {
      "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
      "item": 5
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 11
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 12
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 13
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 17
     }
    ],
    "covered_by": [
@@ -110,6 +174,14 @@
     {
      "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
      "item": 7
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 8
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 9
     }
    ],
    "covered_by": [
@@ -139,6 +211,30 @@
    ],
    "covered_by": [
     "math.volume_capacity_p5"
+   ]
+  },
+  {
+   "id": "math.primary5.partial-fill-litres",
+   "kind": "procedure",
+   "title": "ใช้ความสูงของน้ำคูณความกว้างและความยาว แล้วหารด้วย 1,000 เพื่อได้ลิตร",
+   "statement": "ใช้ความสูงของน้ำคูณความกว้างและความยาว แล้วหารด้วย 1,000 เพื่อได้ลิตร",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "ใช้ความสูงของน้ำคูณความกว้างและความยาว แล้วหารด้วย 1,000 เพื่อได้ลิตร",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 14
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 15
+    }
+   ],
+   "covered_by": [
+    "math.partial_fill_litres_p5"
    ]
   }
  ]

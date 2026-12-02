@@ -334,6 +334,38 @@
     "math.two_step_sentence_p3",
     "math.buy_then_share_p3"
    ]
+  },
+  {
+   "id": "math.primary3.two-step-sentence-story",
+   "kind": "procedure",
+   "title": "อ่านประโยคสัญลักษณ์ทีละขั้น (ในวงเล็บก่อน) แล้วเลือกเรื่องที่ทำตามขั้นเดียวกัน",
+   "statement": "อ่านประโยคสัญลักษณ์ทีละขั้น (ในวงเล็บก่อน) แล้วเลือกเรื่องที่ทำตามขั้นเดียวกัน",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "อ่านประโยคสัญลักษณ์ทีละขั้น (ในวงเล็บก่อน) แล้วเลือกเรื่องที่ทำตามขั้นเดียวกัน",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-3/4322-3-2563-2-2.pdf",
+     "item": 17
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4322-3-2563-2-2.pdf",
+     "item": 18
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4322-3-2563-2-2.pdf",
+     "item": 19
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4322-3-2563-2-2.pdf",
+     "item": 20
+    }
+   ],
+   "covered_by": [
+    "math.two_step_sentence_p3"
+   ]
   }
  ]
 }

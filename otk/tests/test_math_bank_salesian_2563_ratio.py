@@ -143,3 +143,23 @@ def test_repeated_duration_rank_is_spread():
         values = [_duration(c, base) for c in choices]
         ranks[sorted(values).index(values[answer])] += 1
     assert max(ranks.values()) < 0.6 * 200, ranks
+
+
+@pytest.mark.parametrize('seed', SEEDS)
+def test_partial_fill_litres(seed):
+    stem, choices, answer = draw('partial_fill_litres_p5', seed)
+    w, length, h = map(int, re.search(r'กว้าง (\d+) เซนติเมตร ยาว (\d+) เซนติเมตร สูง (\d+)', stem).groups())
+    depth = Fraction(h, 2) if 'ครึ่งหนึ่ง' in stem else int(re.search(r'ใส่น้ำสูง (\d+)', stem).group(1))
+    # Count litre cubes (10 × 10 × 10 cm) layer by layer of 1 cm.
+    cm3 = sum(w * length for _ in range(int(depth))) + (w * length * (depth - int(depth)))
+    litres = Fraction(cm3, 1000)
+    assert litres.denominator == 1
+    keyed(choices, answer, f'{int(litres):,} ลิตร')
+
+
+def test_partial_fill_rank_is_spread():
+    ranks = Counter()
+    for seed in range(200):
+        _, choices, answer = draw('partial_fill_litres_p5', seed)
+        ranks[sorted(choices, key=lambda c: number(c.split()[0])).index(choices[answer])] += 1
+    assert max(ranks.values()) < 0.6 * 200, ranks

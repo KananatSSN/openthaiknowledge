@@ -400,7 +400,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
     (B, "ป.5", "ปริมาตร"): (
         ("unit_cubes_p5", "rectangular_prism_volume", "cube_volume_p5", "litres_cubic_cm_p5"),
         ("cube_units_p5", "largest_box_volume_p5", "cubes_in_box_p5"),
-        ("volume_capacity_p5", "water_rise_volume_p5", "fill_tank_time_p5", "boxes_for_liquid_p5"),
+        ("volume_capacity_p5", "water_rise_volume_p5", "fill_tank_time_p5", "boxes_for_liquid_p5",
+         "partial_fill_litres_p5"),
     ),
     (B, "ป.5", "การนำเสนอข้อมูล"): (
         ("line_graph_picture_p5", "line_graph_total_p5", "line_graph_highest_p5"),

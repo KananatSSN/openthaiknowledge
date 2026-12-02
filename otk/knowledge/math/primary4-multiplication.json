@@ -94,6 +94,39 @@
    "covered_by": [
     "math.boxes_total_p4"
    ]
+  },
+  {
+   "id": "math.primary4.multiplication-sentence",
+   "kind": "procedure",
+   "title": "เมื่อมีหลายกลุ่มที่มีจำนวนเท่ากัน ให้เขียนเป็นการคูณจำนวนกลุ่มกับจำนวนในแต่ละกลุ่ม",
+   "statement": "เมื่อมีหลายกลุ่มที่มีจำนวนเท่ากัน ให้เขียนเป็นการคูณจำนวนกลุ่มกับจำนวนในแต่ละกลุ่ม",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "เมื่อมีหลายกลุ่มที่มีจำนวนเท่ากัน ให้เขียนเป็นการคูณจำนวนกลุ่มกับจำนวนในแต่ละกลุ่ม",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4510-4-2563-1-2.pdf",
+     "item": 6
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4510-4-2563-1-2.pdf",
+     "item": 7
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4510-4-2563-1-2.pdf",
+     "item": 8
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4510-4-2563-1-2.pdf",
+     "item": 9
+    }
+   ],
+   "covered_by": [
+    "math.story_for_sentence_p4",
+    "math.boxes_total_p4"
+   ]
   }
  ]
 }

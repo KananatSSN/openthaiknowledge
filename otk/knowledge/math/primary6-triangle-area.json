@@ -21,6 +21,14 @@
     {
      "sheet": "mathematics/level/primary-6/4871-6-2563-2-2.pdf",
      "item": 6
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4870-6-2563-2-3.pdf",
+     "item": 3
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4870-6-2563-2-3.pdf",
+     "item": 4
     }
    ],
    "covered_by": [
@@ -66,6 +74,50 @@
    ],
    "covered_by": [
     "math.triangle_missing_side_p6"
+   ]
+  },
+  {
+   "id": "math.primary6.rectangle-minus-triangle",
+   "kind": "procedure",
+   "title": "พื้นที่ที่ตัดทิ้ง = พื้นที่รูปสี่เหลี่ยม − พื้นที่รูปสามเหลี่ยมที่ตัดออก",
+   "statement": "พื้นที่ที่ตัดทิ้ง = พื้นที่รูปสี่เหลี่ยม − พื้นที่รูปสามเหลี่ยมที่ตัดออก",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "พื้นที่ที่ตัดทิ้ง = พื้นที่รูปสี่เหลี่ยม − พื้นที่รูปสามเหลี่ยมที่ตัดออก",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-6/4870-6-2563-2-3.pdf",
+     "item": 1
+    }
+   ],
+   "covered_by": [
+    "math.rectangle_minus_triangle_p6"
+   ]
+  },
+  {
+   "id": "math.primary6.right-triangle-area",
+   "kind": "procedure",
+   "title": "พื้นที่รูปสามเหลี่ยมมุมฉาก = 1/2 × ด้านประกอบมุมฉากด้านหนึ่ง × อีกด้านหนึ่ง",
+   "statement": "พื้นที่รูปสามเหลี่ยมมุมฉาก = 1/2 × ด้านประกอบมุมฉากด้านหนึ่ง × อีกด้านหนึ่ง",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "พื้นที่รูปสามเหลี่ยมมุมฉาก = 1/2 × ด้านประกอบมุมฉากด้านหนึ่ง × อีกด้านหนึ่ง",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-6/4870-6-2563-2-3.pdf",
+     "item": 2
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4870-6-2563-2-3.pdf",
+     "item": 5
+    }
+   ],
+   "covered_by": [
+    "math.right_triangle_area_p6"
    ]
   }
  ]

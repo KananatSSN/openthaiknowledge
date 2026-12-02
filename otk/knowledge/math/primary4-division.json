@@ -55,6 +55,39 @@
     "math.share_large_p4",
     "math.full_trays_p4"
    ]
+  },
+  {
+   "id": "math.primary4.division-sentence",
+   "kind": "procedure",
+   "title": "แบ่งเท่า ๆ กันหรือจัดเป็นกลุ่มละเท่า ๆ กัน ให้เขียนเป็นการหาร",
+   "statement": "แบ่งเท่า ๆ กันหรือจัดเป็นกลุ่มละเท่า ๆ กัน ให้เขียนเป็นการหาร",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "แบ่งเท่า ๆ กันหรือจัดเป็นกลุ่มละเท่า ๆ กัน ให้เขียนเป็นการหาร",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4510-4-2563-1-2.pdf",
+     "item": 10
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4510-4-2563-1-2.pdf",
+     "item": 11
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4510-4-2563-1-2.pdf",
+     "item": 12
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4510-4-2563-1-2.pdf",
+     "item": 13
+    }
+   ],
+   "covered_by": [
+    "math.story_for_sentence_p4",
+    "math.share_large_p4"
+   ]
   }
  ]
 }

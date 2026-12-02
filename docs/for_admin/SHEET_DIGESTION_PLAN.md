@@ -594,6 +594,20 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-03 — Four Salesian 2563 papers (ป.3–ป.6), a partial-fill set
+
+- Transcribed and digested four papers, 20 items each:
+  - `mathematics/level/primary-3/4322-3-2563-2-2.pdf`: money with a decimal point, patterns, two-step sentences.
+  - `mathematics/level/primary-4/4510-4-2563-1-2.pdf`: sentences for large-number stories, multiplicative patterns, reflex angles.
+  - `mathematics/level/primary-5/4688-5-2563-2-3.pdf`: box volume and capacity.
+  - `mathematics/level/primary-6/4870-6-2563-2-3.pdf`: triangle, quadrilateral and circle stories.
+- **Answers.** All 80 were recomputed and agree with the printed keys.
+  - In 4510 item 17, the stem prints a third blank that no choice fills.
+  - 4870 item 10 (a dormitory with a corridor) only works when the corridor runs the full length of the building.
+- **Sets.** One new set, `partial_fill_litres_p5` (ป.5 ปริมาตร). It asks for the litres in a box filled to a given depth or half full.
+- **Claims.** `docs/for_admin/sheet_digestion_salesian_2563_third.py` claims all 80 items. All four papers reach generated.
+- **Validation.** The targeted batch passed (36,052 passed, 15 skipped) and Ruff passes. The catalog now has 6,092 sets.
+
 ### 2026-12-03 — Four more Salesian 2/2563 papers (ป.2, ป.4, ป.5, ป.6), two sets
 
 - Transcribed and digested four papers, 89 items in all:

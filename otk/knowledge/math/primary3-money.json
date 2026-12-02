@@ -135,6 +135,10 @@
     {
      "sheet": "mathematics/level/primary-3/4358-3-2567-2-2.pdf",
      "item": 2
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4322-3-2563-2-2.pdf",
+     "item": 1
     }
    ],
    "covered_by": [
@@ -212,6 +216,14 @@
     {
      "sheet": "mathematics/level/primary-3/4358-3-2567-2-2.pdf",
      "item": 9
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4322-3-2563-2-2.pdf",
+     "item": 5
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4322-3-2563-2-2.pdf",
+     "item": 6
     }
    ],
    "covered_by": [
@@ -256,6 +268,10 @@
     {
      "sheet": "mathematics/level/primary-3/4345-3-2565-2-3.pdf",
      "item": 21
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4322-3-2563-2-2.pdf",
+     "item": 7
     }
    ],
    "covered_by": [
@@ -280,6 +296,51 @@
    ],
    "covered_by": [
     "math.share_bill_satang_p3"
+   ]
+  },
+  {
+   "id": "math.primary3.baht-satang-notation",
+   "kind": "procedure",
+   "title": "เขียนจำนวนเงินบาทและสตางค์ด้วยจุด: บาทอยู่หน้าจุด สตางค์สองหลักอยู่หลังจุด",
+   "statement": "เขียนจำนวนเงินบาทและสตางค์ด้วยจุด: บาทอยู่หน้าจุด สตางค์สองหลักอยู่หลังจุด",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "เขียนจำนวนเงินบาทและสตางค์ด้วยจุด: บาทอยู่หน้าจุด สตางค์สองหลักอยู่หลังจุด",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-3/4322-3-2563-2-2.pdf",
+     "item": 2
+    }
+   ],
+   "covered_by": [
+    "math.baht_satang_p3"
+   ]
+  },
+  {
+   "id": "math.primary3.baht-satang-comparison",
+   "kind": "procedure",
+   "title": "เปลี่ยนให้เป็นหน่วยเดียวกันก่อน (100 สตางค์ = 1 บาท) แล้วจึงเปรียบเทียบ",
+   "statement": "เปลี่ยนให้เป็นหน่วยเดียวกันก่อน (100 สตางค์ = 1 บาท) แล้วจึงเปรียบเทียบ",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "เปลี่ยนให้เป็นหน่วยเดียวกันก่อน (100 สตางค์ = 1 บาท) แล้วจึงเปรียบเทียบ",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-3/4322-3-2563-2-2.pdf",
+     "item": 3
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4322-3-2563-2-2.pdf",
+     "item": 4
+    }
+   ],
+   "covered_by": [
+    "math.baht_satang_p3",
+    "math.compare_decimals"
    ]
   }
  ]
