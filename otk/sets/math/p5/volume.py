@@ -269,3 +269,45 @@ class FillTankTimeP5(WordProblem):
         return MathDraw("", _g(right), prompt=prompt,
                         distractors=_gk(litres, w * length * h // rate, litres * rate, right + 1,
                                         answer=right, lo=1))
+
+
+# ── Salesian ป.5 word-problem midterm 4712 (2/2565), 2026-12 ──
+_P5_4712 = "openthaiknowledge-bank/mathematics/level/primary-5/4712-5-2565-2-3.pdf"
+
+
+@question_type("math.boxes_for_liquid_p5", display_name={"th": "ต้องใช้กล่องอย่างน้อยกี่ใบจึงบรรจุของเหลวได้หมด"}, level={"th": "ป.5"}, topic="ปริมาตร")
+class BoxesForLiquidP5(ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P5_4712}, ข้อ 3",))
+    HINT = ("หาปริมาตรกล่อง = กว้าง × ยาว × สูง เปลี่ยนลิตรเป็นลูกบาศก์เซนติเมตร (1 ลิตร = 1,000) "
+            "แล้วหาร ถ้ามีเศษต้องใช้กล่องเพิ่มอีก 1 ใบ")
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+    def compose(self, rng: Random):
+        while True:
+            w, length, h = rng.choice((5, 10)), rng.choice((10, 15, 20)), rng.choice((10, 15, 20))
+            box = w * length * h
+            litres = rng.randint(2, 15)
+            liquid = litres * 1000
+            answer = -(-liquid // box)
+            if not 4 <= answer <= 40:
+                continue
+            # Below: the leftover not given a box (or one box too few); 1 litre
+            # taken as 100 cubic centimetres. Above: an extra box; 1 litre taken
+            # as 10,000 cubic centimetres.
+            pool_below = [answer - 1, -(-litres * 100 // box)]
+            pool_above = [answer + 1, -(-litres * 10000 // box)]
+            below = [v for v in dict.fromkeys(pool_below) if 0 < v < answer]
+            above = [v for v in dict.fromkeys(pool_above) if v > answer]
+            counts = [k for k in (1, 2) if k <= len(below) and 3 - k <= len(above)]
+            if counts:
+                k = rng.choice(counts)
+                wrongs = below[:k] + above[:3 - k]
+                break
+        drink = rng.choice(("น้ำหวาน", "นมสด", "น้ำผลไม้"))
+        label = lambda v: f"{v} ใบ"
+        return (f"มี{drink} {litres} ลิตร ต้องการบรรจุลงในกล่องขนาดกว้าง {w} เซนติเมตร ยาว {length} เซนติเมตร "
+                f"สูง {h} เซนติเมตร จะต้องใช้กล่องอย่างน้อยกี่ใบ", label(answer), [label(v) for v in wrongs])

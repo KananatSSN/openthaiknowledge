@@ -1,0 +1,80 @@
+{
+ "subject": "คณิตศาสตร์",
+ "topic": "เศษส่วน",
+ "level": "ป.4",
+ "units": [
+  {
+   "id": "math.primary4.fraction-story-addsub",
+   "kind": "procedure",
+   "title": "บวกหรือลบเศษส่วน ถ้าตัวส่วนไม่เท่ากันให้ทำตัวส่วนให้เท่ากันก่อน แล้วบวกหรือลบตัวเศษ",
+   "statement": "บวกหรือลบเศษส่วน ถ้าตัวส่วนไม่เท่ากันให้ทำตัวส่วนให้เท่ากันก่อน แล้วบวกหรือลบตัวเศษ",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "บวกหรือลบเศษส่วน ถ้าตัวส่วนไม่เท่ากันให้ทำตัวส่วนให้เท่ากันก่อน แล้วบวกหรือลบตัวเศษ",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 1
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 2
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 3
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 4
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 5
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 6
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 7
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 9
+    }
+   ],
+   "covered_by": [
+    "math.fraction_word_problem_p4",
+    "math.fraction_addsub_multiple_p4"
+   ]
+  },
+  {
+   "id": "math.primary4.fraction-three-step",
+   "kind": "procedure",
+   "title": "ตัวส่วนเท่ากัน บวกและลบตัวเศษตามลำดับเหตุการณ์ทีละขั้น ตัวส่วนคงเดิม",
+   "statement": "ตัวส่วนเท่ากัน บวกและลบตัวเศษตามลำดับเหตุการณ์ทีละขั้น ตัวส่วนคงเดิม",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "ตัวส่วนเท่ากัน บวกและลบตัวเศษตามลำดับเหตุการณ์ทีละขั้น ตัวส่วนคงเดิม",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 8
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 10
+    }
+   ],
+   "covered_by": [
+    "math.fraction_three_step_p4"
+   ]
+  }
+ ]
+}

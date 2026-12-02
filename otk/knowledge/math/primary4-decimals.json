@@ -1,0 +1,95 @@
+{
+ "subject": "คณิตศาสตร์",
+ "topic": "ทศนิยม",
+ "level": "ป.4",
+ "units": [
+  {
+   "id": "math.primary4.decimal-story-addsub",
+   "kind": "procedure",
+   "title": "ตั้งจุดทศนิยมให้ตรงกัน แล้วบวกหรือลบตามเรื่องราว",
+   "statement": "ตั้งจุดทศนิยมให้ตรงกัน แล้วบวกหรือลบตามเรื่องราว",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "ตั้งจุดทศนิยมให้ตรงกัน แล้วบวกหรือลบตามเรื่องราว",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 11
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 13
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 15
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 16
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 17
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 19
+    }
+   ],
+   "covered_by": [
+    "math.decimal_word_problem_p4"
+   ]
+  },
+  {
+   "id": "math.primary4.decimal-two-step",
+   "kind": "procedure",
+   "title": "บวกหรือลบทศนิยมสองขั้นตอนขึ้นไป เช่น รวมหลายจำนวน หรือหักค่าใช้จ่ายหลายรายการ",
+   "statement": "บวกหรือลบทศนิยมสองขั้นตอนขึ้นไป เช่น รวมหลายจำนวน หรือหักค่าใช้จ่ายหลายรายการ",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "บวกหรือลบทศนิยมสองขั้นตอนขึ้นไป เช่น รวมหลายจำนวน หรือหักค่าใช้จ่ายหลายรายการ",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 12
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 18
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 20
+    }
+   ],
+   "covered_by": [
+    "math.decimal_two_step_word_p4"
+   ]
+  },
+  {
+   "id": "math.primary4.decimal-related-total",
+   "kind": "procedure",
+   "title": "หาจำนวนของคนที่สองจากคำว่ามากกว่าหรือน้อยกว่า แล้วรวมกับจำนวนของคนแรก",
+   "statement": "หาจำนวนของคนที่สองจากคำว่ามากกว่าหรือน้อยกว่า แล้วรวมกับจำนวนของคนแรก",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "หาจำนวนของคนที่สองจากคำว่ามากกว่าหรือน้อยกว่า แล้วรวมกับจำนวนของคนแรก",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 14
+    }
+   ],
+   "covered_by": [
+    "math.decimal_related_total_p4"
+   ]
+  }
+ ]
+}

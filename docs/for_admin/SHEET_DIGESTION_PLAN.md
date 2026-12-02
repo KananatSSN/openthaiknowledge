@@ -594,6 +594,44 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-03 — Three Primary 4 and 5 fraction, decimal and volume sets
+
+- With ป.4 and ป.5 thinnest at 162 maths sets, digested four Salesian
+  word-problem midterms of 20 multiple-choice items each:
+  - `mathematics/level/primary-4/4530-4-2565-2-3.pdf` (2/2565): fractions and
+    decimals.
+  - `mathematics/level/primary-4/4536-4-2565-1-3.pdf` (1/2565): large
+    numbers, ×, ÷.
+  - `mathematics/level/primary-5/4718-5-2565-1-3.pdf` (1/2565): fractions,
+    decimal lengths and weights.
+  - `mathematics/level/primary-5/4712-5-2565-2-3.pdf` (2/2565): box volume,
+    percent as decimals.
+
+  All 80 answers were recomputed and agree with the printed keys. Oddities
+  kept as printed and noted in the transcripts:
+  - 4536 item 13 says "เสื้อโหล" but counts ตัว with no dozen conversion.
+  - 4712 items 15–16 have garbled distractors.
+- **Sets.** `fraction_three_step_p4` (same-denominator have / give / get
+  stories), `decimal_related_total_p4` (B has x more or less than A; find the
+  total) and `boxes_for_liquid_p5` (litres into boxes, rounding up), placed in
+  `math_stages.py`. Existing sets cover everything else.
+  - Each set draws how many named slips fall below the answer.
+  - The decimal set's first draft always put the answer in the same sorted
+    place. The fraction set's put it in one place 65% of the time. Ten-baht
+    and one-part slips on both sides fixed them; the commonest place is now
+    at most 53%.
+  - `test_math_bank_primary45_three.py` recomputes the answers (parts counted
+    one at a time, satang summed, boxes filled one by one) and checks the rank
+    spread.
+- **Claims.** `docs/for_admin/sheet_digestion_primary45_four.py` claims all
+  80 items exactly once. It adds `primary4-fractions.json`,
+  `primary4-decimals.json` and `primary5-volume.json`. Knowledge validation:
+  2,155 units, zero problems. All four papers reach generated.
+- ป.4 rises from 162 to 164 sets and ป.5 from 162 to 163.
+- **Validation.** The targeted batch passed (34,529 passed, 15 skipped, plus
+  904 in the new test file), and all earlier golden draws are unchanged. Ruff
+  passes.
+
 ### 2026-12-03 — Six Primary 3 capacity, money and multi-step sets
 
 - Continued at ป.3 (162 maths sets) with two Salesian word-problem finals.

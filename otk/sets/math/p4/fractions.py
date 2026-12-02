@@ -297,3 +297,56 @@ class MakeOneWholeP4(ChoiceType):
         # The same fraction again; the numbers turned over; one part off.
         wrongs = [f"{n}/{d}", f"{d}/{d - n}", f"{d - n + 1}/{d}", f"{d - n - 1}/{d}" if d - n > 1 else f"{d - n}/{d + 1}"]
         return f"{n}/{d} + □ = 1 จำนวนใดเติมใน □ ได้", right, [w for w in dict.fromkeys(wrongs) if w != right][:3]
+
+
+# ── Salesian ป.4 word-problem midterm 4530 (2/2565), 2026-12 ──
+_P4_4530 = "openthaiknowledge-bank/mathematics/level/primary-4/4530-4-2565-2-3.pdf"
+
+
+@question_type("math.fraction_three_step_p4", display_name={"th": "โจทย์เศษส่วนสามจำนวนตัวส่วนเท่ากัน"}, level={"th": "ป.4"}, topic="เศษส่วน")
+class FractionThreeStepP4(ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P4_4530}, ข้อ 8, 10",))
+    HINT = "ตัวส่วนเท่ากัน ให้บวกหรือลบเฉพาะตัวเศษตามลำดับเหตุการณ์ ตัวส่วนคงเดิม"
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+    def compose(self, rng: Random):
+        while True:
+            d = rng.randint(7, 15)
+            a, b, c = rng.randint(3, d - 1), rng.randint(1, d - 2), rng.randint(1, d - 2)
+            gave_first = rng.random() < 0.5
+            s1, s2 = (-1, 1) if gave_first else (1, -1)
+            answer = Fraction(a + s1 * b + s2 * c, d)
+            if not (0 < a + s1 * b and 0 < answer < 1):
+                continue
+            # Below or above, by the draw: the last step left out; the last step
+            # done the wrong way; the first step done the wrong way; every amount
+            # added; the denominators added on the adding step; one part
+            # miscounted either way.
+            pool = [Fraction(a + s1 * b, d), Fraction(a + s1 * b - s2 * c, d),
+                    Fraction(a - s1 * b + s2 * c, d), Fraction(a + b + c, d),
+                    Fraction(a + s1 * b + s2 * c, 2 * d), answer - Fraction(1, d), answer + Fraction(1, d)]
+            below = [v for v in dict.fromkeys(pool) if 0 < v < answer]
+            above = [v for v in dict.fromkeys(pool) if v > answer]
+            counts = [k for k in (1, 2, 3) if k <= len(below) and 3 - k <= len(above)]
+            if counts:
+                k = rng.choice(counts)
+                wrongs = below[:k] + above[:3 - k]
+                break
+        # Show each value over the story's denominator where it can be (the
+        # added-denominators slip keeps its own).
+        show = lambda v: f"{v.numerator * (d // v.denominator)}/{d}" if d % v.denominator == 0 else \
+            f"{v.numerator * (2 * d // v.denominator)}/{2 * d}"
+        p = rng.choice(_story.NAMES)
+        thing, unit = rng.choice((("ส้ม", "กิโลกรัม"), ("ที่ดิน", "ไร่"), ("ผ้า", "เมตร")))
+        if gave_first:
+            stem = (f"{p}มี{thing} {a}/{d} {unit} แบ่งให้น้อง {b}/{d} {unit} "
+                    f"แล้วได้มาเพิ่มอีก {c}/{d} {unit} ตอนนี้{p}มี{thing}กี่{unit}")
+        else:
+            stem = (f"{p}มี{thing} {a}/{d} {unit} ได้มาเพิ่มอีก {b}/{d} {unit} "
+                    f"แล้วแบ่งให้น้อง {c}/{d} {unit} {p}เหลือ{thing}กี่{unit}")
+        label = lambda v: f"{show(v)} {unit}"
+        return stem, label(answer), [label(v) for v in wrongs]

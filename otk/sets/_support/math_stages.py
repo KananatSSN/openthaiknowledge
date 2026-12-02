@@ -293,12 +293,12 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("fraction_bars_p4", "fraction_kinds_p4", "improper_mixed_p4", "equivalent_missing_p4"),
         ("compare_fractions_multiple_p4", "fraction_addsub_multiple_p4", "fraction_of_amount_p4",
          "make_one_whole_p4"),
-        ("fraction_word_problem_p4", "amount_left_fraction_p4"),
+        ("fraction_word_problem_p4", "amount_left_fraction_p4", "fraction_three_step_p4"),
     ),
     (B, "ป.4", "ทศนิยม"): (
         ("decimal_grid_p4", "decimal_reading_p4", "decimal_place_value", "decimal_as_fraction_p4"),
         ("decimal_compare_p4", "decimal_addsub_p4", "round_decimal_whole_p4", "decimal_between_p4"),
-        ("decimal_word_problem_p4", "decimal_two_step_word_p4"),
+        ("decimal_word_problem_p4", "decimal_two_step_word_p4", "decimal_related_total_p4"),
     ),
     (B, "ป.4", "เวลา"): (
         ("time_units_p4", "decade_century_p4", "leap_year_p4"),
@@ -396,7 +396,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
     (B, "ป.5", "ปริมาตร"): (
         ("unit_cubes_p5", "rectangular_prism_volume", "cube_volume_p5", "litres_cubic_cm_p5"),
         ("cube_units_p5", "largest_box_volume_p5", "cubes_in_box_p5"),
-        ("volume_capacity_p5", "water_rise_volume_p5", "fill_tank_time_p5"),
+        ("volume_capacity_p5", "water_rise_volume_p5", "fill_tank_time_p5", "boxes_for_liquid_p5"),
     ),
     (B, "ป.5", "การนำเสนอข้อมูล"): (
         ("line_graph_picture_p5", "line_graph_total_p5", "line_graph_highest_p5"),

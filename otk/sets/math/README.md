@@ -2,7 +2,7 @@
 
 # คณิตศาสตร์ (`math`)
 
-2,738 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
+2,741 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
 
 ## p1 — ป.1
 
@@ -61,10 +61,10 @@
 | [`addition_and_subtraction`](p4/addition_and_subtraction.py) | การบวกและการลบ | ค 1.1 ป.4/8 | 11 |
 | [`bar_chart`](p4/bar_chart.py) | แผนภูมิแท่ง | ค 3.1 ป.4/1 | 11 |
 | [`data_presentation`](p4/data_presentation.py) | การนำเสนอข้อมูล | ค 3.1 ป.4/1 | 11 |
-| [`decimals`](p4/decimals.py) | ทศนิยม | ค 1.1 ป.4/* | 10 |
+| [`decimals`](p4/decimals.py) | ทศนิยม | ค 1.1 ป.4/* | 11 |
 | [`division`](p4/division.py) | การหาร | ค 1.1 ป.4/9 | 10 |
 | [`estimation`](p4/estimation.py) | การประมาณค่า | ค 1.1 ป.4/7 | 11 |
-| [`fractions`](p4/fractions.py) | เศษส่วน | ค 1.1 ป.4/* | 10 |
+| [`fractions`](p4/fractions.py) | เศษส่วน | ค 1.1 ป.4/* | 11 |
 | [`lines_and_angles`](p4/lines_and_angles.py) | เส้นตรงและมุม | ค 2.2 ป.4/*, ค 2.1 ป.4/2 | 12 |
 | [`multi_step_word_problems`](p4/multi_step_word_problems.py) | โจทย์ปัญหาระคน | ค 1.1 ป.4/* | 19 |
 | [`multiply`](p4/multiply.py) | การคูณยาว | ค 1.1 ป.4/9 | 11 |
@@ -87,7 +87,7 @@
 | [`quadrilateral_area`](p5/quadrilateral_area.py) | พื้นที่รูปสี่เหลี่ยม | ค 2.1 ป.5/* | 17 |
 | [`types_of_quadrilaterals`](p5/types_of_quadrilaterals.py) | ชนิดของรูปสี่เหลี่ยม | ค 2.2 ป.5/* | 10 |
 | [`unitary_method`](p5/unitary_method.py) | บัญญัติไตรยางศ์ | ค 1.1 ป.5/* | 14 |
-| [`volume`](p5/volume.py) | ปริมาตร | ค 2.1 ป.5/* | 10 |
+| [`volume`](p5/volume.py) | ปริมาตร | ค 2.1 ป.5/* | 11 |
 
 ## p6 — ป.6
 
