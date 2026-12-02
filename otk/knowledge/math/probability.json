@@ -124,6 +124,18 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/13-probability/(สสวท) ท้ายบท ความน่าจะเป็น🍒.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 32
+    },
+    {
+     "tag": "NETSAT 2/2569 (30346)/31"
+    },
+    {
+     "tag": "NETSAT ส.ค. 2567 (52)/14"
+    },
+    {
+     "tag": "PMC 2567 ม.ต้น/2"
+    },
+    {
+     "tag": "PMC 2569 ม.ต้น/21"
     }
    ],
    "covered_by": [
@@ -253,6 +265,9 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/13-probability/(สสวท) ท้ายบท ความน่าจะเป็น🍒.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 45
+    },
+    {
+     "tag": "PMC 2568 ม.ปลาย/35"
     }
    ],
    "covered_by": [
@@ -296,6 +311,12 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/13-probability/(สสวท) 2 ความน่าจะเป็น 🍒.pdf",
      "section": "แบบฝึกหัด 3.2",
      "number": 24
+    },
+    {
+     "tag": "PMC 2567 ม.ต้น/11"
+    },
+    {
+     "tag": "PMC 2569 ม.ต้น/20"
     }
    ],
    "note": "A-level 1 (มี.ค. 2567/25): ตัวเลือกใน digest อ่านผิด ($ = 1, & = 0 ในฟอนต์คณิตของไฟล์นั้น) — คำตอบ 3 คือ 1/100",
@@ -340,6 +361,12 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/13-probability/(สสวท) ท้ายบท ความน่าจะเป็น🍒.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 12
+    },
+    {
+     "tag": "NETSAT 2567 (30593)/26"
+    },
+    {
+     "tag": "NETSAT ก.พ. 2567 (74498)/30"
     }
    ],
    "covered_by": [
@@ -411,6 +438,9 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/13-probability/(สสวท) ท้ายบท ความน่าจะเป็น🍒.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 44
+    },
+    {
+     "tag": "PMC 2568 ม.ปลาย/9"
     }
    ],
    "note": "A-level 1 (มี.ค. 2566/19) ถามว่าไม่เสีย 'อย่างน้อย 1 เครื่อง' = 1 − P(A ∩ B) ไม่ใช่ 1 − P(A ∪ B); P(A ∩ B) = 0.11 + 0.15 − 0.18 = 0.08 → 0.92",
@@ -549,6 +579,9 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/13-probability/(สสวท) ท้ายบท ความน่าจะเป็น🍒.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 36
+    },
+    {
+     "tag": "PMC 2567 ม.ปลาย/7"
     }
    ],
    "covered_by": [
@@ -614,6 +647,9 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/13-probability/(สสวท) ท้ายบท ความน่าจะเป็น🍒.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 29
+    },
+    {
+     "tag": "PMC 2567 ม.ปลาย/24"
     }
    ],
    "note": "คำตอบเท่ากับการหยิบพร้อมกันเสมอเมื่อไม่สนลำดับ — ใช้ตรวจคำตอบข้ามวิธีได้",
@@ -669,6 +705,12 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/13-probability/(สสวท) ท้ายบท ความน่าจะเป็น🍒.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 9
+    },
+    {
+     "tag": "NETSAT 2/2569 (30346)/28"
+    },
+    {
+     "tag": "PMC 2568 ม.ต้น/25"
     }
    ],
    "covered_by": [

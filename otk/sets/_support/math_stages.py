@@ -294,7 +294,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
          "age_year_month_difference_p4", "monthly_reading_duration_p4",
          "average_task_duration_p4", "repeated_seconds_duration_p4",
          "clock_hands_from_minutes_p4", "inclusive_date_weeks_p4", "approximate_months_days_p4",
-         "schedule_duration_p4", "departure_cutoff_p4", "fractional_year_weeks_p4"),
+         "schedule_duration_p4", "departure_cutoff_p4", "fractional_year_weeks_p4", "periodic_schedule_p4"),
     ),
     (B, "ป.4", "เส้นตรงและมุม"): (
         ("classify_line", "line_ray_picture_p4", "classify_angle", "angle_kind_picture_p4", "name_angle_p4"),
@@ -410,13 +410,13 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
     (B, "ป.6", "ห.ร.ม. และ ค.ร.น."): (
         ("gcd", "lcm", "common_multiple_p6"),
         ("gcd_word_problem_p6", "lcm_word", "common_factors_count_p6", "buses_together_p6"),
-        ("gcd_lcm_relation_p6", "gcd_lcm_three_p6", "tiles_to_square_p6", "gcd_lcm_product_model_p6"),
+        ("gcd_lcm_relation_p6", "gcd_lcm_three_p6", "tiles_to_square_p6", "gcd_lcm_product_model_p6", "count_multiples_either_p6"),
     ),
     (B, "ป.6", "ลำดับการดำเนินการ"): (
         ("order_of_ops_integers", "ooo_true_statement_p6"),
         ("order_of_ops_powers", "ooo_division_first_p6", "ooo_nested_p6", "ooo_decimal_p6",
          "ooo_missing_number_p6"),
-        ("order_of_ops", "order_of_ops_word_p6", "change_after_shopping_p6"),
+        ("order_of_ops", "order_of_ops_word_p6", "change_after_shopping_p6", "work_backwards_p6", "defined_operation_p6"),
     ),
     (B, "ป.6", "ทศนิยม"): (
         ("fraction_to_decimal", "decimal_missing_factor_p6"),
@@ -427,7 +427,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
     (B, "ป.6", "ร้อยละ"): (
         ("ratio_to_percent", "percent_to_ratio", "vat_p6"),
         ("profit_loss_p6", "simple_interest", "whole_from_percent_p6", "discount_percent_p6"),
-        ("percent_change_p6", "cost_from_profit_p6", "compare_offers_p6", "calendar_percent_sentence_p6"),
+        ("percent_change_p6", "cost_from_profit_p6", "compare_offers_p6", "calendar_percent_sentence_p6", "percent_after_adding_p6"),
     ),
     (B, "ป.6", "อัตราส่วนและมาตราส่วน"): (
         ("write_ratio_p6", "equivalent_ratio_p6", "ratio_lowest_terms_p6"),
@@ -439,7 +439,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("pattern_nth_term_p6", "pattern_next_term_p6", "repeating_colour_p6"),
         ("pattern_rule_expression_p6", "pattern_missing_middle_p6", "pattern_multiply_p6",
          "square_numbers_p6", "growing_difference_p6"),
-        ("matchstick_pattern_p6", "pattern_which_term_p6", "quadratic_product_pattern_p6", "square_grid_perimeter_p6"),
+        ("matchstick_pattern_p6", "pattern_which_term_p6", "quadratic_product_pattern_p6", "square_grid_perimeter_p6", "number_group_relation_p6", "row_pattern_position_p6"),
     ),
     (B, "ป.6", "ชนิดของรูปสามเหลี่ยม"): (
         ("triangle_type_picture_p6", "classify_by_sides_p6", "triangle_facts_p6",
@@ -459,13 +459,13 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("circle_area_circumference", "circumference_from_diameter_p6", "semicircle_area_p6",
          "wheel_turns_p6"),
         ("circle_radius_from_circumference", "circle_word_problem_p6", "semicircle_perimeter_p6",
-         "ring_area_p6"),
+         "ring_area_p6", "circle_petal_area_p6"),
     ),
     (B, "ป.6", "เศษส่วนและจำนวนคละ"): (
         ("order_mixed_numbers_p6", "mixed_to_improper_p6", "reciprocal_p6"),
         ("mixed_number_ops_p6", "mixed_times_whole_p6", "mixed_divide_whole_p6", "largest_fraction_p6",
          "fraction_missing_factor_p6"),
-        ("fraction_multistep_word_p6", "part_of_part_p6", "mixed_remaining_model_p6", "two_fraction_purchases_model_p6", "fraction_order_statement_p6"),
+        ("fraction_multistep_word_p6", "part_of_part_p6", "mixed_remaining_model_p6", "two_fraction_purchases_model_p6", "fraction_order_statement_p6", "continued_fraction_p6"),
     ),
     (B, "ป.6", "รูปเรขาคณิต 3 มิติ"): (
         ("solid_counts_picture_p6", "solid_from_description_p6", "objects_as_solids_p6",
@@ -495,7 +495,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
          "integer_order_of_operations_m1",
          "integer_missing_number_m1", "integer_product_four_m1"),
         ("integer_four_ops", "integer_word_problem_m1",
-         "integer_run_sum_m1"),
+         "integer_run_sum_m1", "consecutive_product_m1", "number_base_m1"),
     ),
     (B, "ม.1", "เลขยกกำลัง"): (
         ("power_of_2", "power_of_negative", "zero_exponent",
@@ -519,7 +519,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
          "nearest_integer_m1"),
         ("signed_fraction_ops", "signed_number_context_m1",
          "rational_mixed_ops_m1", "fraction_of_amount_m1",
-         "portions_m1", "mixed_number_sum_m1"),
+         "portions_m1", "mixed_number_sum_m1", "telescoping_product_m1"),
     ),
     (B, "ม.1", "ทศนิยมและเศษส่วน"): (
         ("terminating_or_repeating_m1",
@@ -530,7 +530,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
          "decimal_multiply_m1", "decimal_divide_m1", "fraction_percent_m1"),
         ("repeating_decimal_to_fraction_m1",
          "decimal_money_m1",
-         "decimal_measure_m1"),
+         "decimal_measure_m1", "digit_position_m1"),
     ),
     (B, "ม.1", "นิพจน์พีชคณิต"): (
         ("evaluate_expression",
@@ -552,7 +552,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("linear_equation_setup_m1", "linear_word_problem_m1",
          "linear_fee_comparison_m1", "linear_remaining_fraction_m1", "linear_transfer_m1",
          "consecutive_numbers_m1", "age_problem_m1", "rectangle_equation_m1",
-         "literal_equation_area", "formula_context_m2"),
+         "literal_equation_area", "formula_context_m2", "catch_up_time_m1", "sum_quotient_numbers_m1"),
     ),
     (B, "ม.1", "อัตราส่วนและสัดส่วน"): (
         ("simplify_ratio", "solve_proportion",
@@ -563,7 +563,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("percent_word_problem_m1", "inverse_work_proportion_m1", "map_area_scale_m1",
          "ratio_after_adding_m1",
          "better_buy_m1",
-         "map_distance_m1"),
+         "map_distance_m1", "ratio_after_removal_m1"),
     ),
     (B, "ม.1", "กราฟความสัมพันธ์เชิงเส้น"): (
         ("linear_graph_read_m1", "linear_graph_point",
@@ -618,7 +618,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
          "square_root_context_m2", "sqrt_estimate_m2",
          "cube_root_between_m2"),
         ("simplify_sqrt", "sqrt_product", "sqrt_measure_context_m2",
-         "compare_surds_m2"),
+         "compare_surds_m2", "real_power_roots_m2"),
     ),
     (B, "ม.2", "เลขยกกำลัง"): (
         ("power_of_product", "power_of_quotient", "negative_exponent",
@@ -653,7 +653,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
          "pythagoras_rhombus_m2", "pythagoras_triangle_perimeter_m2"),
         ("pythagoras_grid_distance_m2", "pythagoras_word_problem_m2", "pythagoras_ladder_m2",
          "pythagoras_box_diagonal_m2",
-         "pythagoras_trapezoid_m2", "pythagoras_two_step_m2"),
+         "pythagoras_trapezoid_m2", "pythagoras_two_step_m2", "british_flag_m2"),
     ),
     (B, "ม.2", "การแปลงทางเรขาคณิต"): (
         ("reflect_point", "translate_point", "transformation_property_m2",
@@ -719,7 +719,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("expand_binomials", "difference_of_squares_ax_m3", "mental_product_m3"),
         ("expand_formula", "square_of_ax_plus_b_m3", "binomial_x_coefficient_m3",
          "expand_two_variables_m3", "mental_square_m3"),
-        ("expand_three_terms", "product_minus_square_m3"),
+        ("expand_three_terms", "product_minus_square_m3", "reciprocal_power_sum_m3"),
     ),
     (B, "ม.3", "แยกตัวประกอบ"): (
         ("factor_special", "factor_perfect_square_m3"),
@@ -751,7 +751,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("simultaneous_2var", "system_substitution", "system_sum_difference_m3", "system_which_pair_m3"),
         ("system_setup_m3", "system_x_plus_y_m3", "system_coins_m3", "system_ages_m3"),
         ("system_word_problem", "system_two_prices_m3", "system_solution_count_m3",
-         "system_basket_target_m3", "two_rate_allocation_m3", "system_parameter_difference_m3", "mixture_mass_ratio_m3", "joint_worker_time_m3", "reversed_digit_system_m3"),
+         "system_basket_target_m3", "two_rate_allocation_m3", "system_parameter_difference_m3", "mixture_mass_ratio_m3", "joint_worker_time_m3", "reversed_digit_system_m3", "train_passing_m3"),
     ),
     (B, "ม.3", "ความคล้าย"): (
         ("similar_triangle_picture_m3", "similar_triangle", "similar_corresponding_angle_m3"),
@@ -770,7 +770,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("central_inscribed_angle", "inscribed_angle_semicircle", "inscribed_from_central_m3",
          "angles_same_arc_m3"),
         ("cyclic_quadrilateral", "circle_angle_picture_m3", "two_tangents_m3"),
-        ("tangent_picture_m3", "tangent_length_m3", "chord_from_distance_m3", "tangent_chord_angle_m3"),
+        ("tangent_picture_m3", "tangent_length_m3", "chord_from_distance_m3", "tangent_chord_angle_m3", "square_circle_radius_m3"),
     ),
     (B, "ม.3", "พื้นที่ผิวและปริมาตร"): (
         ("pyramid_volume_m3", "cone_volume", "square_pyramid_volume_m3"),
@@ -924,7 +924,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("polynomial_division", "coefficient_from_factor_m4"),
         ("synthetic_division", "polynomial_equation_m4", "polynomial_inequality_m4",
          "polynomial_unknown_coefficients_m4", "polynomial_long_division_m4", "remainder_arithmetic_m4",
-         "coefficient_from_remainder_m4"),
+         "coefficient_from_remainder_m4", "conjugate_root_cubic_m4"),
     ),
     (A, "ม.4", "แยกตัวประกอบ"): (
         ("factor_by_grouping", "common_then_squares_m4"),
@@ -1025,12 +1025,12 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
          "probability_union_m5", "probability_digit_numbers_m5"),
         ("probability_independent", "probability_counting_m5",
          "probability_without_replacement_m5", "probability_random_arrangement_m5",
-         "probability_grid_route_m5"),
+         "probability_grid_route_m5", "probability_transfer_m5"),
     ),
     (A, "ม.5", "อัตราส่วนตรีโกณมิติ"): (
         ("trig_ratio", "right_triangle_ratio_picture_m5", "tan_from_sides_m5"),
         ("trig_ratio_triangle_m5", "right_triangle_relations_m5", "shadow_length_m5", "tan_from_sin_m5"),
-        ("angle_of_elevation_m5", "two_angle_height_m5", "angle_of_depression_m5"),
+        ("angle_of_elevation_m5", "two_angle_height_m5", "angle_of_depression_m5", "tangential_trapezoid_m5"),
     ),
     (A, "ม.5", "ฟังก์ชันตรีโกณมิติ"): (
         ("unit_circle_quadrant_sign", "reference_angle", "unit_circle_picture_m5"),

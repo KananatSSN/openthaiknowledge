@@ -80,6 +80,15 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/17-random-variables-and-probability-distributions/(สสวท) ท้ายบท ตัวแปรสุ่มและการแจกแจง.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 16
+    },
+    {
+     "tag": "NETSAT 2569 (23631)/17"
+    },
+    {
+     "tag": "NETSAT 2569/1 (46)/22"
+    },
+    {
+     "tag": "PMC 2567 ม.ปลาย/8"
     }
    ],
    "covered_by": [
@@ -185,6 +194,12 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/17-random-variables-and-probability-distributions/(สสวท) ท้ายบท ตัวแปรสุ่มและการแจกแจง.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 27
+    },
+    {
+     "tag": "PMC 2567 ม.ปลาย/10"
+    },
+    {
+     "tag": "PMC 2568 ม.ปลาย/10"
     }
    ],
    "note": "math.normal_distribution_m6 / math.normal_curve_picture_m6 ใช้กฎ 68–95–99.7 เท่านั้น",

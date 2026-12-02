@@ -1,0 +1,221 @@
+{
+ "subject": "ฟิสิกส์",
+ "topic": "ปรากฏการณ์ฟาราเดย์",
+ "level": "โอลิมปิก (สอวน.)",
+ "units": [
+  {
+   "id": "phys.faraday.left_field",
+   "kind": "procedure",
+   "title": "สนามของโหมดวงกลมซ้าย",
+   "statement": "ที่ z=0: Ex=E0 cos(ωt), Ey=-E0 sin(ωt); เมื่อมองย้อนทิศคลื่นสนามหมุนตามเข็มนาฬิกา",
+   "steps": [
+    "กำหนดทิศคลื่น ประจุและเครื่องหมายให้ตรงกัน",
+    "ใช้สมการแบบจำลองและตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 10
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q10"
+   ]
+  },
+  {
+   "id": "phys.faraday.electron_acceleration",
+   "kind": "procedure",
+   "title": "สมการอิเล็กตรอนที่ถูกขับ",
+   "statement": "a=-ω0²r-(e/m)(E+v×B)-(b/m)v โดยประจุอิเล็กตรอนคือ -e",
+   "steps": [
+    "กำหนดทิศคลื่น ประจุและเครื่องหมายให้ตรงกัน",
+    "ใช้สมการแบบจำลองและตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 11
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q11"
+   ]
+  },
+  {
+   "id": "phys.faraday.signed_cyclotron",
+   "kind": "procedure",
+   "title": "พารามิเตอร์ไซโคลตรอนมีเครื่องหมาย",
+   "statement": "Ωc=-eB0/m ในแบบจำลองการสั่นของอิเล็กตรอน; แยกจากขนาดความถี่ |eB0/m|",
+   "steps": [
+    "กำหนดทิศคลื่น ประจุและเครื่องหมายให้ตรงกัน",
+    "ใช้สมการแบบจำลองและตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 12
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q12"
+   ]
+  },
+  {
+   "id": "phys.faraday.left_index",
+   "kind": "procedure",
+   "title": "ดัชนีโหมดวงกลมซ้าย",
+   "statement": "nL²=1+A/(Δ-b), A=Ne²/(mε0), Δ=ω0²-ω², b=eB0ω/m; ใช้ P=-Ner",
+   "steps": [
+    "กำหนดทิศคลื่น ประจุและเครื่องหมายให้ตรงกัน",
+    "ใช้สมการแบบจำลองและตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 13
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q13"
+   ]
+  },
+  {
+   "id": "phys.faraday.right_field",
+   "kind": "procedure",
+   "title": "สนามของโหมดวงกลมขวา",
+   "statement": "ที่ z=0: Ex=E0 cos(ωt), Ey=+E0 sin(ωt); หมุนตรงข้ามโหมด L",
+   "steps": [
+    "กำหนดทิศคลื่น ประจุและเครื่องหมายให้ตรงกัน",
+    "ใช้สมการแบบจำลองและตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 14
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q14"
+   ]
+  },
+  {
+   "id": "phys.faraday.right_index",
+   "kind": "procedure",
+   "title": "ดัชนีโหมดวงกลมขวา",
+   "statement": "nR²=1+A/(Δ+b); เมื่อกลับสนามแม่เหล็ก nL และ nR สลับกัน",
+   "steps": [
+    "กำหนดทิศคลื่น ประจุและเครื่องหมายให้ตรงกัน",
+    "ใช้สมการแบบจำลองและตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 15
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q15"
+   ]
+  },
+  {
+   "id": "phys.faraday.circular_decomposition",
+   "kind": "procedure",
+   "title": "แยกแสงเชิงเส้นเป็นวงกลม",
+   "statement": "สองโหมดวงกลมตรงข้ามมีแอมพลิจูดองค์ประกอบ E0/2 เท่ากัน ผลรวมเป็น Ex=E0 cosψ และ Ey=0",
+   "steps": [
+    "กำหนดทิศคลื่น ประจุและเครื่องหมายให้ตรงกัน",
+    "ใช้สมการแบบจำลองและตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 16
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q16"
+   ]
+  },
+  {
+   "id": "phys.faraday.rotation_carrier",
+   "kind": "procedure",
+   "title": "การหมุนกับเฟสพาหะ",
+   "statement": "φ=π(nL-nR)ℓ/λ โดย +x ไป +y เป็นบวก และ kT=(nL+nR)k/2; มุมหมุนเป็นครึ่งหนึ่งของผลต่างเฟส",
+   "steps": [
+    "กำหนดทิศคลื่น ประจุและเครื่องหมายให้ตรงกัน",
+    "ใช้สมการแบบจำลองและตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 17
+    },
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 18
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q17",
+    "phys.tpho2566_q18"
+   ]
+  },
+  {
+   "id": "phys.faraday.verdet_prefactor",
+   "kind": "procedure",
+   "title": "ตัวคูณคงที่เวอร์เดต์",
+   "statement": "สนามอ่อนให้ V0=e/(2mc), V=V0[(n0²-1)/n0]ω²/(ω0²-ω²)",
+   "steps": [
+    "กำหนดทิศคลื่น ประจุและเครื่องหมายให้ตรงกัน",
+    "ใช้สมการแบบจำลองและตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 19
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q19"
+   ]
+  },
+  {
+   "id": "phys.faraday.glass_verdet",
+   "kind": "procedure",
+   "title": "ค่าคงที่เวอร์เดต์ของแก้ว",
+   "statement": "V=γ[e/(2mc)][(n0²-1)/n0]ω²/(ω0²-ω²); แปลง λ เป็นเมตรก่อนหา ω และระบุ γ ที่ใช้",
+   "steps": [
+    "กำหนดทิศคลื่น ประจุและเครื่องหมายให้ตรงกัน",
+    "ใช้สมการแบบจำลองและตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 20
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q20"
+   ]
+  },
+  {
+   "id": "phys.faraday.rotation_degrees",
+   "kind": "procedure",
+   "title": "มุมหมุนจากสนามและความยาว",
+   "statement": "φ=VℓB ในเรเดียน; คูณ 180/π เมื่อต้องการองศา และคงเครื่องหมายของสนาม",
+   "steps": [
+    "กำหนดทิศคลื่น ประจุและเครื่องหมายให้ตรงกัน",
+    "ใช้สมการแบบจำลองและตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 21
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q21"
+   ]
+  }
+ ]
+}

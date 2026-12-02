@@ -11,8 +11,8 @@
     knowledge validate|coverage stage 3: check otk/knowledge/, and what it accounts for
     plan     [topic]            stage 4: knowledge units that no problem set practises
     ocr      <pdf>              OCR a scanned PDF (extract does this per scanned page)
-    bank scan|status|set|fetch|prune  the openthaiknowledge-bank/ index (otk/sheets/bank.json);
-                                fetch downloads PDFs from Git LFS on demand
+    bank scan|status|set|fetch|evict|prune  the openthaiknowledge-bank/ index (otk/sheets/bank.json);
+                                fetch downloads PDFs from Git LFS on demand, evict frees them again
 
 Stage 3 — actually solving — is the part you do by hand (or with a model); the
 stubs raise ``NotImplementedError`` so ``verify`` counts them as unfinished
@@ -441,6 +441,31 @@ def cmd_bank_fetch(args) -> int:
     return 0
 
 
+def cmd_bank_evict(args) -> int:
+    """Free the disk space of digested bank PDFs: back to LFS pointers."""
+    import subprocess
+
+    root = bk.default_root()
+    if not (root / ".git").exists():
+        print(f"no bank repository at {root}; see README → The source bank")
+        return 1
+    bank = bk.load_bank()
+    paths = [e.path for e in bk.select(bank, args.pattern)]
+    if not paths:
+        print("no bank record matches", args.pattern)
+        return 1
+    try:
+        done, skipped = bk.evict(root, paths, dry_run=args.dry_run)
+    except subprocess.CalledProcessError as err:     # git lfs push failed: nothing deleted
+        print("evict failed, nothing deleted:", (err.stderr or b"").decode(errors="replace"))
+        return 1
+    for rel, why in skipped:
+        print(f"  ! kept {rel}: {why}")
+    print(f"{'would evict' if args.dry_run else 'evicted'} {len(done)} file(s), "
+          f"kept {len(skipped)}; `bank fetch` brings them back")
+    return 0
+
+
 def cmd_bank_prune(args) -> int:
     root = Path(args.root) if args.root else bk.default_root()
     if not args.force and not bk.has_private_bank(root):
@@ -573,6 +598,10 @@ def main(argv: list[str] | None = None) -> int:
     p = bank.add_parser("fetch", help="download bank PDFs from Git LFS on demand")
     p.add_argument("pattern", help='glob under openthaiknowledge-bank/, e.g. "mathematics/level/upper-secondary/rathcenter/13-*"')
     p.set_defaults(fn=cmd_bank_fetch)
+    p = bank.add_parser("evict", help="free the disk space of digested bank PDFs (fetch brings them back)")
+    p.add_argument("pattern", help="bank path, or a glob over bank paths")
+    p.add_argument("--dry-run", action="store_true", help="list what would be evicted")
+    p.set_defaults(fn=cmd_bank_evict)
     p = bank.add_parser("prune")
     p.add_argument("--root", default="")
     p.add_argument("--force", action="store_true",

@@ -1,0 +1,178 @@
+{
+ "subject": "ฟิสิกส์",
+ "topic": "กลศาสตร์การสัมผัส",
+ "level": "โอลิมปิก (สอวน.)",
+ "units": [
+  {
+   "id": "phys.contact_mechanics.part_a",
+   "kind": "procedure",
+   "title": "รัศมีผิวสัมผัส",
+   "statement": "แบบจำลองการยุบตัวน้อย: sqrt(2*radius*depth)",
+   "steps": [
+    "ระบุสมมติฐานและหน่วย SI",
+    "ใช้เรขาคณิต อินทิกรัล สมดุลแรงหรือพลังงานตามแบบจำลอง"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 1
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q01"
+   ]
+  },
+  {
+   "id": "phys.contact_mechanics.part_b",
+   "kind": "procedure",
+   "title": "แรงตั้งฉากจากความดัน",
+   "statement": "แบบจำลองการยุบตัวน้อย: 4/3*modulus*sqrt(radius)*depth**1.5",
+   "steps": [
+    "ระบุสมมติฐานและหน่วย SI",
+    "ใช้เรขาคณิต อินทิกรัล สมดุลแรงหรือพลังงานตามแบบจำลอง"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 2
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q02"
+   ]
+  },
+  {
+   "id": "phys.contact_mechanics.part_c",
+   "kind": "procedure",
+   "title": "พลังงานยืดหยุ่นของผิวสัมผัส",
+   "statement": "แบบจำลองการยุบตัวน้อย: 8/15*modulus*sqrt(radius)*depth**2.5",
+   "steps": [
+    "ระบุสมมติฐานและหน่วย SI",
+    "ใช้เรขาคณิต อินทิกรัล สมดุลแรงหรือพลังงานตามแบบจำลอง"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 3
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q03"
+   ]
+  },
+  {
+   "id": "phys.contact_mechanics.part_d",
+   "kind": "procedure",
+   "title": "ระยะยุบมากสุดในการชน",
+   "statement": "แบบจำลองการยุบตัวน้อย: (5*pi/4)**.4*(speed/sound)**.8*radius",
+   "steps": [
+    "ระบุสมมติฐานและหน่วย SI",
+    "ใช้เรขาคณิต อินทิกรัล สมดุลแรงหรือพลังงานตามแบบจำลอง"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 4
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q04"
+   ]
+  },
+  {
+   "id": "phys.contact_mechanics.part_e",
+   "kind": "procedure",
+   "title": "เวลาสัมผัสกำแพง",
+   "statement": "แบบจำลองการยุบตัวน้อย: 2*1.47*depth/speed",
+   "steps": [
+    "ระบุสมมติฐานและหน่วย SI",
+    "ใช้เรขาคณิต อินทิกรัล สมดุลแรงหรือพลังงานตามแบบจำลอง"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 5
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q05"
+   ]
+  },
+  {
+   "id": "phys.contact_mechanics.part_f",
+   "kind": "procedure",
+   "title": "ความดันสูงสุดขณะชน",
+   "statement": "แบบจำลองการยุบตัวน้อย: (5/(4*pi**4))**.2*(speed/sound)**.4*modulus",
+   "steps": [
+    "ระบุสมมติฐานและหน่วย SI",
+    "ใช้เรขาคณิต อินทิกรัล สมดุลแรงหรือพลังงานตามแบบจำลอง"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 6
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q06"
+   ]
+  },
+  {
+   "id": "phys.contact_mechanics.part_g",
+   "kind": "procedure",
+   "title": "รัศมียังผลของล้อ",
+   "statement": "แบบจำลองการยุบตัวน้อย: radius-depth/3",
+   "steps": [
+    "ระบุสมมติฐานและหน่วย SI",
+    "ใช้เรขาคณิต อินทิกรัล สมดุลแรงหรือพลังงานตามแบบจำลอง"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 7
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q07"
+   ]
+  },
+  {
+   "id": "phys.contact_mechanics.part_h",
+   "kind": "procedure",
+   "title": "แรงรองรับส่วนหน้าของล้อ",
+   "statement": "แบบจำลองการยุบตัวน้อย: weight/(2-eta)",
+   "steps": [
+    "ระบุสมมติฐานและหน่วย SI",
+    "ใช้เรขาคณิต อินทิกรัล สมดุลแรงหรือพลังงานตามแบบจำลอง"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 8
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q08"
+   ]
+  },
+  {
+   "id": "phys.contact_mechanics.part_i",
+   "kind": "procedure",
+   "title": "สัมประสิทธิ์ความต้านทานการกลิ้ง",
+   "statement": "แบบจำลองการยุบตัวน้อย: eta*offset/((2-eta)*(radius-depth))",
+   "steps": [
+    "ระบุสมมติฐานและหน่วย SI",
+    "ใช้เรขาคณิต อินทิกรัล สมดุลแรงหรือพลังงานตามแบบจำลอง"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 9
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q09"
+   ]
+  }
+ ]
+}

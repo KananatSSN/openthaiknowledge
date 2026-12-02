@@ -182,6 +182,12 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/1-sets/(สสวท) ท้ายบท เซต 🍒.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 9
+    },
+    {
+     "tag": "NETSAT 2569 (23631)/33"
+    },
+    {
+     "tag": "NETSAT 2569/1 (46)/12"
     }
    ],
    "note": "ข้อสอบใช้รูปแรเงา; ชุดโจทย์ใช้สมาชิกจริงในแต่ละส่วนแทนรูป เพื่อให้ตรวจคำตอบได้โดยไม่ต้องมีภาพ",
@@ -319,6 +325,12 @@
     },
     {
      "tag": "A-level 2 (มี.ค. 2566/28)"
+    },
+    {
+     "tag": "NETSAT 2569 (23631)/12"
+    },
+    {
+     "tag": "NETSAT 2569/1 (46)/11"
     }
    ],
    "covered_by": [
@@ -385,6 +397,12 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/1-sets/(สสวท) ท้ายบท เซต 🍒.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 21
+    },
+    {
+     "tag": "PMC 2567 ม.ปลาย/11"
+    },
+    {
+     "tag": "PMC 2568 ม.ปลาย/11"
     }
    ],
    "covered_by": [
@@ -483,6 +501,9 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/1-sets/(สสวท) ท้ายบท เซต 🍒.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 22
+    },
+    {
+     "tag": "NETSAT 2/2569 (30346)/9"
     }
    ],
    "covered_by": [
@@ -580,6 +601,9 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/1-sets/(สสวท) ท้ายบท เซต 🍒.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 5
+    },
+    {
+     "tag": "NETSAT 2/2569 (30346)/5"
     }
    ],
    "covered_by": [

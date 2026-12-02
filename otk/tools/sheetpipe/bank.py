@@ -377,3 +377,86 @@ def status_table(bank: dict[str, BankEntry]) -> str:
     fmt = lambda r: "  ".join(v.ljust(w) if i == 0 else v.rjust(w)
                               for i, (v, w) in enumerate(zip(r, widths)))
     return "\n".join([fmt(head)] + [fmt(r) for r in lines])
+
+
+# ── Freeing disk space after a digest ───────────────────────────────────────
+
+def _git(root: Path, *args: str, check: bool = True):
+    import subprocess
+    return subprocess.run(["git", *args], cwd=root, capture_output=True, check=check)
+
+
+def _pointer_oid(pointer: bytes) -> str | None:
+    m = re.search(rb"^oid sha256:([0-9a-f]{64})$", pointer, re.M)
+    return m.group(1).decode() if m else None
+
+
+def evict(root: Path, paths: list[str], *, dry_run: bool = False,
+          remote: str = "origin") -> tuple[list[str], list[tuple[str, str]]]:
+    """Give back the disk space of fetched bank PDFs once they are digested.
+
+    Each file goes back to the LFS pointer git has committed for it (as if it
+    had never been fetched), and its copy in the LFS object store and any page
+    renders from ``transcript pages --render`` are deleted. ``bank fetch``
+    brings it back.
+
+    A file is only evicted when it is safe to:
+
+    * its content is exactly the version in git's index (a new or edited PDF is
+      skipped: it may exist nowhere else), and
+    * the LFS object is on ``remote``: ``git lfs push --object-id`` uploads it
+      first if it is missing there, and nothing is deleted if that fails.
+
+    Returns (evicted paths, [(skipped path, reason)]).
+    """
+    import shutil
+    import tempfile
+
+    todo: list[tuple[str, str, bytes]] = []
+    skipped: list[tuple[str, str]] = []
+    for rel in paths:
+        p = root / rel
+        if not rel.lower().endswith(".pdf") or not present(p):
+            continue                                   # not in LFS, or already a pointer
+        shown = _git(root, "cat-file", "blob", f":{rel}", check=False)
+        oid = _pointer_oid(shown.stdout) if shown.returncode == 0 else None
+        if oid is None:
+            skipped.append((rel, "not committed as an LFS file"))
+            continue
+        h = hashlib.sha256()
+        with p.open("rb") as fh:
+            for block in iter(lambda: fh.read(1 << 20), b""):
+                h.update(block)
+        if h.hexdigest() != oid:
+            skipped.append((rel, "differs from the committed version"))
+            continue
+        todo.append((rel, oid, shown.stdout))
+    if dry_run or not todo:
+        return [rel for rel, _, _ in todo], skipped
+
+    store = Path(_git(root, "rev-parse", "--path-format=absolute", "--git-common-dir")
+                 .stdout.decode().strip()) / "lfs" / "objects"
+    obj = lambda oid: store / oid[:2] / oid[2:4] / oid
+    # `git lfs push` uploads from the LFS store. After `git lfs prune` the store
+    # may lack an object whose file is still checked out; the file's hash was
+    # checked above, so a hard link (no extra disk) puts it back.
+    for rel, oid, _ in todo:
+        if not obj(oid).is_file():
+            obj(oid).parent.mkdir(parents=True, exist_ok=True)
+            os.link(root / rel, obj(oid))
+    oids = sorted({oid for _, oid, _ in todo})
+    for i in range(0, len(oids), 200):                 # keep the command line short
+        _git(root, "lfs", "push", "--object-id", remote, *oids[i:i + 200])
+
+    renders = Path(tempfile.gettempdir()) / "sheetpipe_pages"
+    for rel, oid, pointer in todo:
+        obj(oid).unlink(missing_ok=True)
+        (root / rel).unlink()                          # may share an inode with the object
+        (root / rel).write_bytes(pointer)
+        shutil.rmtree(renders / hashlib.sha1(rel.encode()).hexdigest()[:8], ignore_errors=True)
+    # The pointer is the blob already staged, so this changes nothing; it only
+    # stops git from reporting the files as modified because their size changed.
+    done = [rel for rel, _, _ in todo]
+    for i in range(0, len(done), 200):
+        _git(root, "add", "--", *done[i:i + 200])
+    return done, skipped

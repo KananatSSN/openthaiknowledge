@@ -31,8 +31,12 @@ sheetpipe bank status               # per-folder summary
 sheetpipe transcript todo           # picture-maths files with no transcript yet
 ```
 
-PDFs are Git LFS objects, not downloaded by default:
-`sheetpipe bank fetch "<bank path or glob>"`.
+PDFs are Git LFS objects, not downloaded by default, and the maintainer's disk
+is small. Fetch **only the sheets you are digesting this session**, never a
+whole subject or the whole bank:
+`sheetpipe bank fetch "<bank path or glob>"`. Use the narrowest glob that
+covers the target (one file, or one chapter), plus its answer-key file if it
+has one. Step 6 frees them again.
 
 ## 1. Text → digest
 
@@ -154,3 +158,21 @@ For transcripts alone, `otk/tests/test_sheetpipe*.py` (~3 min) is enough.
 Commit one chapter at a time (transcripts + digests + bank.json, then the
 knowledge and sets). Update the plan doc's progress lines and session log.
 Commit locally; push only when the user asks.
+
+## 6. Free the disk space
+
+Once a sheet (or chapter) is digested and committed, give its PDFs back:
+
+```bash
+sheetpipe bank evict "<the same glob you fetched>"
+```
+
+This turns each PDF back into its LFS pointer, deletes its copy in the LFS
+store, and deletes its page renders from `transcript pages --render`. It is
+safe to run: it first makes sure GitHub has each file (uploading it if not),
+and keeps any PDF that is new or differs from what is committed (listed as
+`! kept …`). Report kept files to the user rather than forcing them out.
+`sheetpipe bank fetch` brings a file back if it is needed again.
+
+Do this for every sheet you finish, also when a session stops partway: evict
+the sheets that are done, and keep only the one still in progress.

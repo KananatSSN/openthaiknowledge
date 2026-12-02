@@ -301,3 +301,46 @@ def test_prune_refuses_without_the_private_bank(tmp_path, monkeypatch):
     monkeypatch.setattr(bk, "save_bank", lambda bank, path=bk.BANK_FILE: saved.append(bank))
     assert main(["bank", "prune", "--root", str(tmp_path)]) == 1
     assert not saved
+
+
+@pytest.mark.skipif(__import__("shutil").which("git-lfs") is None, reason="needs git-lfs")
+def test_evict_returns_digested_pdfs_to_pointers(tmp_path, monkeypatch):
+    import subprocess
+
+    def git(cwd, *args):
+        return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True)
+
+    remote, root = tmp_path / "remote.git", tmp_path / "bank"
+    git(tmp_path, "init", "-q", "--bare", str(remote))
+    git(tmp_path, "init", "-q", str(root))
+    for k, v in [("user.email", "t@t"), ("user.name", "t"), ("commit.gpgsign", "false")]:
+        git(root, "config", k, v)
+    git(root, "lfs", "install", "--local")
+    (root / ".gitattributes").write_text("*.pdf filter=lfs diff=lfs merge=lfs -text\n")
+    (root / "a.pdf").write_bytes(b"%PDF-a" * 100)
+    (root / "edited.pdf").write_bytes(b"%PDF-e" * 100)
+    git(root, "add", ".")
+    git(root, "commit", "-q", "-m", "sheets")
+    git(root, "remote", "add", "origin", remote.as_uri())
+    (root / "edited.pdf").write_bytes(b"%PDF-changed")
+    (root / "new.pdf").write_bytes(b"%PDF-new")
+
+    done, skipped = bk.evict(root, ["a.pdf", "edited.pdf", "new.pdf"], dry_run=True)
+    assert done == ["a.pdf"] and bk.present(root / "a.pdf")
+    assert dict(skipped) == {"edited.pdf": "differs from the committed version",
+                             "new.pdf": "not committed as an LFS file"}
+
+    # As after `git lfs prune`: the file is checked out but not in the LFS store.
+    for p in (root / ".git" / "lfs" / "objects").rglob("*"):
+        if p.is_file():
+            p.unlink()
+    done, _ = bk.evict(root, ["a.pdf", "edited.pdf", "new.pdf"])
+    assert done == ["a.pdf"]
+    assert bk.is_lfs_pointer(root / "a.pdf")
+    assert bk.present(root / "edited.pdf") and bk.present(root / "new.pdf")
+    assert not list((root / ".git" / "lfs" / "objects").rglob(
+        bk._pointer_oid((root / "a.pdf").read_bytes())))
+    assert git(root, "status", "--porcelain", "a.pdf").stdout == b""
+    # The object went to the remote, so a fetch brings the file back.
+    git(root, "lfs", "pull", "--include", "a.pdf", "--exclude", "")
+    assert (root / "a.pdf").read_bytes() == b"%PDF-a" * 100

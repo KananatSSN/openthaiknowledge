@@ -1,0 +1,164 @@
+{
+ "subject": "ฟิสิกส์",
+ "topic": "สมดุลพลาสมาแบบแซดพินช์",
+ "level": "โอลิมปิก (สอวน.)",
+ "units": [
+  {
+   "id": "phys.z_pinch.internal_field",
+   "kind": "procedure",
+   "title": "สนามภายในกระแสสม่ำเสมอ",
+   "statement": "ลำยาวรัศมี a กระแสรวม I กระจายสม่ำเสมอมี Ienc=Ir²/a² และ B=mu0 I r/(2pi a²) ภายใน r≤a; สนามที่แกนเป็นศูนย์",
+   "steps": [
+    "ระบุเงื่อนไขกระแสสม่ำเสมอและทิศพิกัด",
+    "ใช้กฎแอมแปร์ สมดุลแรง หรือค่าเฉลี่ยเชิงปริมาตร พร้อมตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 12
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q12"
+   ]
+  },
+  {
+   "id": "phys.z_pinch.cell_force",
+   "kind": "procedure",
+   "title": "แรงบีบแม่เหล็กต่อเซลล์พลาสมา",
+   "statement": "เซลล์เล็กมี dV=r dtheta dr dell, dI=I r dtheta dr/(pi a²); dF=dI dell B=mu0 I² r² dr dtheta dell/(2pi²a⁴) ชี้เข้าแกนจาก J×B",
+   "steps": [
+    "ระบุเงื่อนไขกระแสสม่ำเสมอและทิศพิกัด",
+    "ใช้กฎแอมแปร์ สมดุลแรง หรือค่าเฉลี่ยเชิงปริมาตร พร้อมตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 13
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q13"
+   ]
+  },
+  {
+   "id": "phys.z_pinch.pressure_gradient",
+   "kind": "procedure",
+   "title": "สมดุลกราเดียนต์ความดันพลาสมา",
+   "statement": "พิกัด r ชี้ออก ให้ dp/dr=-JB=-beta I²r/a⁴ โดย beta=mu0/(2pi²); C=beta I²/a⁴ เป็นสัมประสิทธิ์ของ -r",
+   "steps": [
+    "ระบุเงื่อนไขกระแสสม่ำเสมอและทิศพิกัด",
+    "ใช้กฎแอมแปร์ สมดุลแรง หรือค่าเฉลี่ยเชิงปริมาตร พร้อมตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 14
+    },
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 15
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q14",
+    "phys.tpho2567_q15"
+   ]
+  },
+  {
+   "id": "phys.z_pinch.profile",
+   "kind": "procedure",
+   "title": "โปรไฟล์ความดันที่ขอบเป็นศูนย์",
+   "statement": "p(a)=0 และ dp/dr=-mu0 I²r/(2pi²a⁴) ให้ p(r)=mu0 I²(a²-r²)/(4pi²a⁴)",
+   "steps": [
+    "ระบุเงื่อนไขกระแสสม่ำเสมอและทิศพิกัด",
+    "ใช้กฎแอมแปร์ สมดุลแรง หรือค่าเฉลี่ยเชิงปริมาตร พร้อมตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 16
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q16"
+   ]
+  },
+  {
+   "id": "phys.z_pinch.volume_mean",
+   "kind": "procedure",
+   "title": "ค่าเฉลี่ยความดันเชิงปริมาตร",
+   "statement": "ใช้ dV=2pi r ell dr ให้ mean(p)=mu0 I²/(8pi²a²)=p(0)/2; ไม่ใช่ค่าเฉลี่ยตาม dr อย่างเดียว",
+   "steps": [
+    "ระบุเงื่อนไขกระแสสม่ำเสมอและทิศพิกัด",
+    "ใช้กฎแอมแปร์ สมดุลแรง หรือค่าเฉลี่ยเชิงปริมาตร พร้อมตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 17
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q17"
+   ]
+  },
+  {
+   "id": "phys.z_pinch.classical_barrier",
+   "kind": "procedure",
+   "title": "เกณฑ์อุณหภูมิแบบกำแพงคูลอมบ์",
+   "statement": "ในแบบจำลองที่กำหนดให้ผลรวมพลังงานจลน์เฉลี่ยของนิวเคลียสสองตัว 3kT เท่ากับ e²/(4pi eps0 s) จะได้ T=e²/(12pi eps0 k s); เป็นเกณฑ์ประมาณที่กำหนด ไม่ใช่เงื่อนไขฟิวชันสากล",
+   "steps": [
+    "ระบุเงื่อนไขกระแสสม่ำเสมอและทิศพิกัด",
+    "ใช้กฎแอมแปร์ สมดุลแรง หรือค่าเฉลี่ยเชิงปริมาตร พร้อมตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 18
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q18"
+   ]
+  },
+  {
+   "id": "phys.z_pinch.thermal_pressure",
+   "kind": "procedure",
+   "title": "ความดันเฉลี่ยของพลาสมาไฮโดรเจน",
+   "statement": "พลาสมาไฮโดรเจนแตกตัวสมบูรณ์และเป็นกลางมีจำนวนไอออนเท่าอิเล็กตรอน; mean(p)=2lambda_e kT/(pi a²) เมื่อ lambda_e ใช้หน่วยต่อเมตร; cm^-1 ต้องคูณ 100",
+   "steps": [
+    "ระบุเงื่อนไขกระแสสม่ำเสมอและทิศพิกัด",
+    "ใช้กฎแอมแปร์ สมดุลแรง หรือค่าเฉลี่ยเชิงปริมาตร พร้อมตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 19
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q19"
+   ]
+  },
+  {
+   "id": "phys.z_pinch.balance_current",
+   "kind": "procedure",
+   "title": "กระแสสมดุลความดันเฉลี่ย",
+   "statement": "สมดุล mu0 I²/(8pi²a²)=2lambda_e kT/(pi a²) ให้ I=sqrt(16pi lambda_e kT/mu0); กระแสไม่ขึ้นกับรัศมีเมื่อกำหนด lambda_e และ T",
+   "steps": [
+    "ระบุเงื่อนไขกระแสสม่ำเสมอและทิศพิกัด",
+    "ใช้กฎแอมแปร์ สมดุลแรง หรือค่าเฉลี่ยเชิงปริมาตร พร้อมตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 20
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q20"
+   ]
+  }
+ ]
+}

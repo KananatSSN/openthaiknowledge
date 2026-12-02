@@ -1,0 +1,150 @@
+{
+ "subject": "ฟิสิกส์",
+ "topic": "แรงดันบนลูกสูบ",
+ "level": "โอลิมปิก (สอวน.)",
+ "units": [
+  {
+   "id": "phys.isothermal_piston.force",
+   "kind": "procedure",
+   "title": "แรงดันไอโซเทอร์มอล",
+   "statement": "แก๊สอุดมคติอุณหภูมิคงที่ในกระบอกมี P=NkT/(Ax) จึง F=PA=NkT/x เมื่อภายนอกเป็นสุญญากาศ",
+   "steps": [
+    "ระบุเงื่อนไขไอโซเทอร์มอลและขอบเขตการประมาณ",
+    "ใช้แรง งานหรือสมการเชิงอนุพันธ์พร้อมตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 1
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q01"
+   ]
+  },
+  {
+   "id": "phys.isothermal_piston.work",
+   "kind": "procedure",
+   "title": "งานของแก๊สอุณหภูมิคงที่",
+   "statement": "W=integral_a^x NkT dx/x=NkT ln(x/a); งานที่ x=2a คือ NkT ln2 ไม่ใช่แรงเริ่มต้นคูณระยะ",
+   "steps": [
+    "ระบุเงื่อนไขไอโซเทอร์มอลและขอบเขตการประมาณ",
+    "ใช้แรง งานหรือสมการเชิงอนุพันธ์พร้อมตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 2
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q02"
+   ]
+  },
+  {
+   "id": "phys.isothermal_piston.speed",
+   "kind": "procedure",
+   "title": "อัตราเร็วลูกสูบแนวนอน",
+   "statement": "ลูกสูบแนวนอนเริ่มหยุดนิ่ง ไม่มีแรงเสียดทานและแรงภายนอก ได้ v²=2NkT ln(x/a)/M จากงานของแก๊สที่คง T",
+   "steps": [
+    "ระบุเงื่อนไขไอโซเทอร์มอลและขอบเขตการประมาณ",
+    "ใช้แรง งานหรือสมการเชิงอนุพันธ์พร้อมตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 3
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q03"
+   ]
+  },
+  {
+   "id": "phys.isothermal_piston.vertical",
+   "kind": "procedure",
+   "title": "สมดุลและการสั่นเล็กของลูกสูบแนวดิ่ง",
+   "statement": "M xddot=NkT/x-Mg; b=NkT/(Mg), omega²=NkT/(Mb²)=g/b สำหรับ T คงที่; เมื่อมีแรงหน่วงบวกและไม่มีแรงขับ x→b",
+   "steps": [
+    "ระบุเงื่อนไขไอโซเทอร์มอลและขอบเขตการประมาณ",
+    "ใช้แรง งานหรือสมการเชิงอนุพันธ์พร้อมตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 4
+    },
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 5
+    },
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 11
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q04",
+    "phys.tpho2567_q05",
+    "phys.tpho2567_q11"
+   ]
+  },
+  {
+   "id": "phys.isothermal_piston.dynamic_work",
+   "kind": "procedure",
+   "title": "งานจากความดันไดนามิกอันดับแรก",
+   "statement": "เมื่อ r=Mgas/M<<1 ใช้ความเร็วจากแรงสมดุลในแรงแก้ F′=(NkT/x)[1-(4/sqrt(pi))sqrt(r)sqrt(ln(x/a))]; ขยาย a→lambda*a ให้ W′=NkT ln(lambda)[1-(8/3)sqrt(ln(lambda)/pi)sqrt(r)]",
+   "steps": [
+    "ระบุเงื่อนไขไอโซเทอร์มอลและขอบเขตการประมาณ",
+    "ใช้แรง งานหรือสมการเชิงอนุพันธ์พร้อมตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 8
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q08"
+   ]
+  },
+  {
+   "id": "phys.isothermal_piston.damping",
+   "kind": "procedure",
+   "title": "แฟกเตอร์หน่วงของลูกสูบ",
+   "statement": "ลิเนียไรซ์แรง P′A=PA[1-8xdot/(pi vg)] รอบสมดุล ให้ delta_ddot+2gamma*omega*delta_dot+omega²delta=0 และ gamma=sqrt(2r/pi); แยกจากสัมประสิทธิ์เต็ม 2gamma*omega",
+   "steps": [
+    "ระบุเงื่อนไขไอโซเทอร์มอลและขอบเขตการประมาณ",
+    "ใช้แรง งานหรือสมการเชิงอนุพันธ์พร้อมตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 9
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q09"
+   ]
+  },
+  {
+   "id": "phys.isothermal_piston.envelope",
+   "kind": "procedure",
+   "title": "ซองการสั่นหน่วงอ่อน",
+   "statement": "A_dot=-gamma*omega*A ให้ A(t)=A0 exp(-gamma*omega*t); ซองนี้ไม่อ้างว่าใช้ความถี่ไม่หน่วงแทนความถี่หน่วงได้อย่างแม่นตรงทุกอันดับ",
+   "steps": [
+    "ระบุเงื่อนไขไอโซเทอร์มอลและขอบเขตการประมาณ",
+    "ใช้แรง งานหรือสมการเชิงอนุพันธ์พร้อมตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 10
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q10"
+   ]
+  }
+ ]
+}

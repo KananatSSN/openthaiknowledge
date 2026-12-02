@@ -4764,6 +4764,178 @@ SCIENCE_PLACEMENTS.update({
     "phys.tpho2565_q22": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), 'แม่เหล็กถาวรและสนามแม่เหล็ก', "outside_scope"),
 })
 # END TPhO 2565
+
+# TPhO 2567: Z-pinch wave.
+SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
+    "phys.tpho2567_q12",
+    "phys.tpho2567_q13",
+    "phys.tpho2567_q14",
+    "phys.tpho2567_q15",
+    "phys.tpho2567_q16",
+    "phys.tpho2567_q17",
+    "phys.tpho2567_q18",
+    "phys.tpho2567_q19",
+    "phys.tpho2567_q20",
+})
+SCIENCE_PLACEMENTS.update({
+    "phys.tpho2567_q12": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมดุลพลาสมาแบบแซดพินช์", "outside_scope"),
+    "phys.tpho2567_q13": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมดุลพลาสมาแบบแซดพินช์", "outside_scope"),
+    "phys.tpho2567_q14": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมดุลพลาสมาแบบแซดพินช์", "outside_scope"),
+    "phys.tpho2567_q15": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมดุลพลาสมาแบบแซดพินช์", "outside_scope"),
+    "phys.tpho2567_q16": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมดุลพลาสมาแบบแซดพินช์", "outside_scope"),
+    "phys.tpho2567_q17": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมดุลพลาสมาแบบแซดพินช์", "outside_scope"),
+    "phys.tpho2567_q18": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมดุลพลาสมาแบบแซดพินช์", "outside_scope"),
+    "phys.tpho2567_q19": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมดุลพลาสมาแบบแซดพินช์", "outside_scope"),
+    "phys.tpho2567_q20": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมดุลพลาสมาแบบแซดพินช์", "outside_scope"),
+})
+
+# TPhO 2567: first piston wave.
+SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
+    "phys.tpho2567_q01",
+    "phys.tpho2567_q02",
+    "phys.tpho2567_q03",
+    "phys.tpho2567_q04",
+    "phys.tpho2567_q05",
+    "phys.tpho2567_q06",
+    "phys.tpho2567_q07",
+    "phys.tpho2567_q08",
+    "phys.tpho2567_q09",
+    "phys.tpho2567_q10",
+    "phys.tpho2567_q11",
+})
+SCIENCE_PLACEMENTS.update({
+    "phys.tpho2567_q01": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงดันบนลูกสูบ", "outside_scope"),
+    "phys.tpho2567_q02": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงดันบนลูกสูบ", "outside_scope"),
+    "phys.tpho2567_q03": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงดันบนลูกสูบ", "outside_scope"),
+    "phys.tpho2567_q04": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงดันบนลูกสูบ", "outside_scope"),
+    "phys.tpho2567_q05": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงดันบนลูกสูบ", "outside_scope"),
+    "phys.tpho2567_q06": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงดันบนลูกสูบ", "outside_scope"),
+    "phys.tpho2567_q07": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงดันบนลูกสูบ", "outside_scope"),
+    "phys.tpho2567_q08": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงดันบนลูกสูบ", "outside_scope"),
+    "phys.tpho2567_q09": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงดันบนลูกสูบ", "outside_scope"),
+    "phys.tpho2567_q10": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงดันบนลูกสูบ", "outside_scope"),
+    "phys.tpho2567_q11": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงดันบนลูกสูบ", "outside_scope"),
+})
+
+# TPhO 2566: slinky and coupled-pendulum laboratory.
+SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
+    "phys.tpho2566_q35",
+    "phys.tpho2566_q36",
+    "phys.tpho2566_q37",
+    "phys.tpho2566_q38",
+    "phys.tpho2566_q39",
+    "phys.tpho2566_q40",
+    "phys.tpho2566_q41",
+    "phys.tpho2566_q42",
+    "phys.tpho2566_q43",
+    "phys.tpho2566_q44",
+    "phys.tpho2566_q45",
+    "phys.tpho2566_q46",
+    "phys.tpho2566_q47",
+    "phys.tpho2566_q48",
+})
+SCIENCE_PLACEMENTS.update({
+    "phys.tpho2566_q35": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q36": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q37": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q38": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q39": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q40": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q41": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q42": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q43": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q44": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q45": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q46": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q47": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q48": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+})
+
+# TPhO 2566: quantum-capacitance wave.
+SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
+    "phys.tpho2566_q22",
+    "phys.tpho2566_q23",
+    "phys.tpho2566_q24",
+    "phys.tpho2566_q25",
+    "phys.tpho2566_q26",
+    "phys.tpho2566_q27",
+    "phys.tpho2566_q28",
+    "phys.tpho2566_q29",
+    "phys.tpho2566_q30",
+    "phys.tpho2566_q31",
+    "phys.tpho2566_q32",
+    "phys.tpho2566_q33",
+    "phys.tpho2566_q34",
+})
+SCIENCE_PLACEMENTS.update({
+    "phys.tpho2566_q22": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q23": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q24": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q25": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q26": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q27": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q28": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q29": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q30": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q31": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q32": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q33": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q34": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+})
+
+# TPhO 2566: Faraday-effect wave.
+SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
+    "phys.tpho2566_q10",
+    "phys.tpho2566_q11",
+    "phys.tpho2566_q12",
+    "phys.tpho2566_q13",
+    "phys.tpho2566_q14",
+    "phys.tpho2566_q15",
+    "phys.tpho2566_q16",
+    "phys.tpho2566_q17",
+    "phys.tpho2566_q18",
+    "phys.tpho2566_q19",
+    "phys.tpho2566_q20",
+    "phys.tpho2566_q21",
+})
+SCIENCE_PLACEMENTS.update({
+    "phys.tpho2566_q10": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+    "phys.tpho2566_q11": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+    "phys.tpho2566_q12": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+    "phys.tpho2566_q13": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+    "phys.tpho2566_q14": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+    "phys.tpho2566_q15": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+    "phys.tpho2566_q16": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+    "phys.tpho2566_q17": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+    "phys.tpho2566_q18": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+    "phys.tpho2566_q19": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+    "phys.tpho2566_q20": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+    "phys.tpho2566_q21": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+})
+
+# TPhO 2566: first mechanics wave.
+SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
+    "phys.tpho2566_q01",
+    "phys.tpho2566_q02",
+    "phys.tpho2566_q03",
+    "phys.tpho2566_q04",
+    "phys.tpho2566_q05",
+    "phys.tpho2566_q06",
+    "phys.tpho2566_q07",
+    "phys.tpho2566_q08",
+    "phys.tpho2566_q09",
+})
+SCIENCE_PLACEMENTS.update({
+    "phys.tpho2566_q01": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กลศาสตร์การสัมผัส", "outside_scope"),
+    "phys.tpho2566_q02": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กลศาสตร์การสัมผัส", "outside_scope"),
+    "phys.tpho2566_q03": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กลศาสตร์การสัมผัส", "outside_scope"),
+    "phys.tpho2566_q04": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กลศาสตร์การสัมผัส", "outside_scope"),
+    "phys.tpho2566_q05": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กลศาสตร์การสัมผัส", "outside_scope"),
+    "phys.tpho2566_q06": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กลศาสตร์การสัมผัส", "outside_scope"),
+    "phys.tpho2566_q07": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กลศาสตร์การสัมผัส", "outside_scope"),
+    "phys.tpho2566_q08": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กลศาสตร์การสัมผัส", "outside_scope"),
+    "phys.tpho2566_q09": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กลศาสตร์การสัมผัส", "outside_scope"),
+})
 SCIENCE_KEYS = frozenset(SCIENCE_PLACEMENTS)
 
 # Cohorts whose review gate is still open, under the name the reviewer knows them

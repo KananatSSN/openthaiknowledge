@@ -5,7 +5,7 @@ newest entry of §6 (session log), then pick up the first unchecked item.
 
 | | |
 |---|---|
-| **Branch / worktree** | `worktree-sheet-digestion` at `.claude/worktrees/sheet-digestion` |
+| **Current working branches** | Main: `digest/math-entrance-scans`; private bank: `feat/primary2-text-first` (status reconciled 2026-12-02) |
 | **Existing pipeline guide** | [`DIGESTING_EXAM_SHEETS.md`](DIGESTING_EXAM_SHEETS.md) (`sheetpipe`, exam path) |
 | **Agent recipe** | [`.agents/skills/sheet-to-generator/SKILL.md`](../../.agents/skills/sheet-to-generator/SKILL.md) |
 | **Code** | [`otk/tools/sheetpipe/`](../../otk/tools/sheetpipe/) |
@@ -129,6 +129,20 @@ Maintainer cadence (2026-11-16): for sets-only sheet digestion, implement roughl
 
 ### Physics POSN bank — 2026-10-17
 
+**Current status — 2026-12-02:** 31 of 33 manifest papers complete.
+
+| Paper group | Status | Verified generators / variants | Remaining work |
+|---|---|---|---|
+| Nine camp-1 selection papers, 2560–2562 and 2564–2569 | Complete | See individual records below | None |
+| TPhO 2545–2565 | Complete | See individual records below | None |
+| TPhO 2566 | Complete; both question entries green | 48 / 144 | None; full-suite issues resolved by focused reruns |
+| TPhO 2567 | Partial; theory entry remains `converted` | 20 / 60; 20/20 reviewed items claimed | Theory problem 3, then experimental paper and completed-paper full suite |
+| TPhO 2569 | Pending | — | Review and digest the paper |
+
+Next source pages: TPhO 2567 theory problem 3 (properties of matter),
+question pp. 7–10. The counts for 2567 cover reviewed items only, not the
+whole paper. Wave-by-wave evidence and validation follow below and in §6.
+
 - Scope: `physics/level/upper-secondary/posn-physics/MANIFEST.json` lists 33 papers (135 PDF components,
   including national theory/practical papers and answer files).
 - `physics/level/upper-secondary/posn-physics/posn1-60-physics.pdf`: all 30 questions transcribed,
@@ -231,8 +245,13 @@ Maintainer cadence (2026-11-16): for sets-only sheet digestion, implement roughl
   experiment parts → 29 generators in `otk/sets/physics/olympiad/tpho2564.py`.
 - `physics/level/upper-secondary/posn-physics/tpho-65-physics/` (TPhO 21, 2565): 17 theory items and 5
   experiment parts → 22 generators in `otk/sets/physics/olympiad/tpho2565.py`.
-- Next source: `physics/level/upper-secondary/posn-physics/tpho-66-physics/`. Thirty of 33 papers are
-  digested; 3 remain pending.
+- TPhO 2566 first wave (2026-12-02): theory problem 1 a–i has nine independently checked solvers, 27 variants, nine seeded generators and nine knowledge claims. Questions pp. 1–3 and solutions pp. 1–4 were rendered and reviewed. The public question/solution mirrors match the bank LFS SHA-256 objects exactly. The entry remains `converted` and explicitly PARTIAL; theory problems 2–3 and the experimental paper are pending.
+- TPhO 2566 second wave (2026-12-02): all Faraday-effect parts 2 a–k are reviewed, with twelve further generators (part h splits rotation and carrier wave number). Total: 21 verified solvers/generators, 63 numerical variants and 20 knowledge units. Source question pp. 4–10 and solution pp. 5–9 were rendered and reviewed. The paper remains explicitly PARTIAL at converted stage.
+- TPhO 2566 third wave (2026-12-02): all Quantum Capacitance parts 3 a–l are reviewed, with thirteen new generators (part j splits n0 and n(V)). All three theory problems now have 34 verified solvers/generators and 102 numerical variants. Question pp. 11–14 and solution pp. 10–13 were rendered and reviewed. The whole paper remains explicitly PARTIAL because experimental parts are pending.
+- TPhO 2566 experimental wave (2026-12-02): all 9 question pages and 11 solution pages reviewed; fourteen generators cover static self-weight/uncertainty, normal/beat fits, and effective-mass design/analysis. **TPhO 2566 complete:** 48 verified solvers/generators, 144 variants and 48/48 knowledge claims. Synthetic readings, hand-line versus OLS fits, and ideal versus measured beta are explicitly distinguished. Full repository validation and focused repairs are complete; both question bank entries are green.
+- TPhO 2567 first wave (2026-12-02): theory problem 1 a–j has eleven independently checked solvers/generators (f splits reflected speed and impulse), 33 variants and 11/11 knowledge claims. Question pp. 1–3 and solution pp. 1–5 were rendered and reviewed; both mirrors match bank SHA-256 objects. The paper stays explicitly PARTIAL at converted stage.
+- TPhO 2567 Z-pinch wave (2026-12-02): all parts 2 a–g reviewed, with nine further generators (c splits the gradient coefficient and signed gradient; g splits thermal pressure and current). Total: 20 independently checked solvers/generators, 60 variants and 20/20 knowledge claims. Question pp. 4–6 and solution pp. 6–11 reviewed. The paper remains explicitly PARTIAL at converted stage.
+- **31 of 33 manifest papers complete. Next: TPhO 2567 theory problem 3 (properties of matter), question pp. 7–10**, then the experimental paper. TPhO 2569 remains pending.
 
 ### Phase 1 — bank index & status board ✅ (session 1)
 - [x] `sheetpipe/bank.py`: scan, classify, PDF probe (pages, text chars, layout guess, glyph-damage count), duplicate detection
@@ -574,6 +593,199 @@ TOTAL         338   316     17     4   66      255      6     11
   stdout to UTF-8 (the CLI's `main` does) or set `PYTHONIOENCODING=utf-8`.
 
 ## 6. Session log
+
+### 2026-12-02 — University course exams (exam-venue)
+
+- **Scope.** All 93 university files, transcribed by `sheet-transcriber`
+  subagents with every value answer recomputed (SymPy or brute force).
+  Proofs, sketches and items with two readings have no `=` line.
+  - KKU NETSAT and PSU PMC: claimed in `sheet_digestion_university1.py`.
+  - Suranaree (15 calculus papers): `sheet_digestion_university2.py` and
+    `sheet_digestion_university3.py`.
+  - Burapha (39 papers, 885 questions): calculus I for health science and
+    engineering, Engineering Mathematics II, the differential-equations
+    courses and contemporary mathematics (finance). `..._university4.py`.
+  - Suan Sunandha (26 papers, 500 questions): calculus I-II in Thai,
+    abstract algebra and mathematical analysis. `..._university5.py`.
+    Papers printed in several versions (Set A/B, or four versions per item)
+    have their first version transcribed.
+- **Parser.** `transcript.py` now ends a shared lead at the last item its
+  "ข้อ a-b" names, starts a new lead between items, splits dotted sub-items
+  ("25.1", "13.1.") under their item, and gives a sub-item its own tag.
+  Earlier digests whose leads had trailed were re-converted.
+- **Units.** 28 new calculus, ODE, transform and finance units in part 4
+  (four new topic files: integral applications and polar coordinates at
+  แคลคูลัส 2, Fourier series and PDEs at แคลคูลัส 3, everyday finance at ม.5),
+  and 16 in part 5 in two new topic files at the level อุดมศึกษา:
+  `abstract-algebra` and `real-analysis`. No new sets.
+- **Printed keys found wrong.** Suan Sunandha MAC3310 1/2566 final item 8
+  (the key's n = 5 makes ℤ₅ × ℤ₅ ≅ ℤ₂₅, which is false) and item 9 (the
+  key leaves out the zero polynomial); item 5 has two true choices.
+  Suranaree 72901/44 (Calculus II) has four correct choices, and 73103/16
+  and 73114/12, 14-16 (Calculus III) have none.
+- **Validation.** Knowledge validation: 2,098 units in 1,109 topic files,
+  zero problems; 885/885 Burapha and 500/500 Suan Sunandha questions are
+  claimed. Full suite: 49,823 passed, 15 skipped. Ruff passes.
+- **Disk.** Each university's PDFs were evicted after its bank commit.
+- **Left.** No exam-venue maths files remain unclaimed.
+
+### 2026-12-02 — Scanned school entrance papers (exam-venue), scans waves 1-3
+
+- **Scope.** The 31 school-entrance files whose pages are photos or scans,
+  transcribed by `sheet-transcriber` subagents with every answer recomputed.
+  - Wave 1: KVIS 2568, the four MWIT scans (ครูตั้ม's three are tagged by
+    entry year), Triam Udom 2566, Yasothon 2569 and PCSHS 2568.
+  - Wave 2: PCSHS 2565, 2560 and the two 2559 papers, Samsen 2558, Patumwan
+    2555 and 2560, and สอวน. 2561. The Big Brain practice set inside the
+    Patumwan 2560 file repeats Patumwan 2555 items 1-8 and has its own tag.
+  - Wave 3: PCSHS 2566 (the second half of 8441), six Satri Withaya papers
+    and eight Suankularb papers, including the round 11 and 12 GATE papers.
+- **Skipped as not maths or repeated.** These are marked `ignored` with a note:
+  - 29919 and 73140 are PCSHS science papers.
+  - 3824 and 3825 are full Satri 2569 booklets whose maths is 23486 and 23488.
+  - Five wave-1 scans that repeat papers already in the bank.
+- **No answer.** Items with two readings that both give a printed choice,
+  and items whose figure or digits are unreadable, keep their stem with no
+  `=` line and a comment saying why. Examples are Samsen 2558/18, PCSHS
+  2565/13, Suankularb GATE 2568/2 and GATE 2569/8 and 21.
+- **Claims.** These scripts in `docs/for_admin/` use the wave-2b `extend`
+  pattern:
+  - `sheet_digestion_entrance_scans1.py` adds four new units.
+  - `sheet_digestion_entrance_scans2.py` adds thirteen: divisor counting,
+    Latin-square fill, grid paths, logic deduction, calendar weekdays, the
+    units digit of powers, Venn regions and others.
+  - `sheet_digestion_entrance_scans3.py` adds no units.
+  
+  All 1656 converted exam-venue questions are claimed. No new sets.
+- **Disk.** Each wave's PDFs were evicted with `sheetpipe bank evict` after
+  the bank commit.
+- **Left.** The 93 remaining exam-venue files are university course exams:
+  Burapha, KKU NETSAT, PSU PMC, Suan Sunandha and Suranaree.
+
+### 2026-11-25 — Maths entrance papers (exam-venue), wave 2c
+
+- **Scope.** The remaining readable entrance files. 295 questions, 287
+  answered.
+  - Satri Siriket's เยาวชนคนเก่งคณิตศาสตร์ 2566 papers: ป.3-4, ป.5-6, ม.1,
+    ม.2 and ม.3. The files named `.1/.2/.3` are ม.1-ม.3 by their covers, not
+    ป.1-ป.3. Their legacy font encoding means they were read from the renders.
+  - The two Patumwan ม.1 entrance recollections (2568, 2569). Every answer
+    matches the teacher's worked key printed in the file.
+  - The 71-page MWIT 2566 rounds 1-2 compilation, maths items only.
+- **Review fixes.**
+  - Satri ม.1 had its exam tags at the end of the choice lines, so they
+    parsed as choice text. The tags were moved to the stems.
+  - In MWIT 2566 item 24, the area notation `[ABC] + [DEF]` parsed as the
+    exam tag. It was reworded.
+- **Claims.** `docs/for_admin/sheet_digestion_entrance_wave2c.py` uses the
+  same `extend` pattern as wave 2b. All 863 entrance questions are claimed.
+- **Sets.**
+  - Five recurring skills now point at sets that already existed.
+  - Nine new stage-3 sets cover others, checked in `test_math_bank_entrance.py`:
+    `sum_quotient_numbers_m1`, `telescoping_product_m1`,
+    `row_pattern_position_p6`, `reciprocal_power_sum_m3`,
+    `ratio_after_removal_m1`, `periodic_schedule_p4`,
+    `percent_after_adding_p6`, `count_multiples_either_p6` and
+    `british_flag_m2`.
+  - Six recurring skills are left without a set because they depend on 3-D
+    pictures or differ too much between papers for one generator. They are
+    views and surface area of stacked cubes, digit-triple counts,
+    ratio-power relations, number-triple conditions, the isosceles-trapezoid
+    figures and the circle tangent to semicircles.
+- **Next.** The 49 scanned entrance papers.
+
+### 2026-11-25 — Maths entrance papers (exam-venue), wave 2b
+
+- **Scope.** The MWIT and KVIS ม.4 entrance papers with a readable but
+  handwritten or garbled text layer, read from the page renders:
+  - MWIT round 1 for 2567, 2568 (รุ่น 35) and 2569;
+  - the near-verbatim MWIT 2563 paper;
+  - KVIS 2566 and 2569;
+  - a KVIS/MWIT exponents compilation.
+
+  That is 144 questions, 112 answered. Most are recollections: items that
+  are forgotten, inconsistent or illegible have no answer and a comment
+  saying why. Review removed one answer, MWIT 2567/23, whose stated
+  condition cannot hold. 10512 is a page-for-page copy of 8355 and is marked
+  ignored.
+- **Claims.** `docs/for_admin/sheet_digestion_entrance_wave2b.py`. A skill
+  already claimed in waves 1 and 2a gets these tags on the same unit
+  (`extend`), so recurring skills show up across papers. Two loose set
+  matches were dropped.
+- **New sets.** Eight stage-3 sets cover the skills that recur across two
+  or three entrance papers:
+  - `digit_position_m1`, `catch_up_time_m1`, `consecutive_product_m1` and
+    `number_base_m1`;
+  - `defined_operation_p6`, `square_circle_radius_m3`,
+    `circle_petal_area_p6` and `real_power_roots_m2`.
+
+  `test_math_bank_entrance.py` checks each answer independently. All 568
+  entrance questions are claimed.
+- **Next.** The five garbled Satri Siriket papers (primary), the 71-page
+  MWIT 2566 file and the two Patumwan answer files, then the scans.
+
+### 2026-11-25 — Maths entrance papers (exam-venue), wave 2a
+
+- **Scope.** The readable primary-level entrance papers: Samsen Pre-Test 2568
+  and the two 2567 papers (2 and 3 ธ.ค. 66), Roi-et Pre-Gifted 2568 and NUD
+  Prep Test 2019. 172 questions, 167 answered. None of the papers prints a
+  key. Five items are left unanswered because their printed choices cannot
+  hold the correct value, and each has a note.
+- **Set aside (marked ignored for maths, with notes):**
+  - The three PCSHS "Science Mathematics Test" papers (2566–2568) are science
+    only. The two scanned 2568 PCSHS files may hold the maths paper.
+  - Triam Udom Phatthanakan 106401 is a programme brochure.
+  - 8520 is a second export of MWIT35 round 1.
+- **Claims.** `docs/for_admin/sheet_digestion_entrance_wave2.py`, with units
+  in `entrance-primary-*.json`. The two Samsen 2567 papers share one template,
+  and their items 12 and 13 swap places, so one unit claims the item in both.
+  Three sampled set matches were dropped because they did not practise their
+  skill.
+- **New sets.** The skills that recur across papers got stage-3 ป.6 sets:
+  `math.continued_fraction_p6`, `math.work_backwards_p6` and
+  `math.number_group_relation_p6`. `test_math_bank_entrance.py` checks their
+  answers independently. 23 one-off skills remain without a set.
+- **Next.** The 16 readable but garbled or handwritten papers (Satri Siriket,
+  KVIS, the MWIT recollections, Patumwan), then the scans.
+
+### 2026-11-25 — Maths entrance papers (exam-venue), wave 1
+
+- **Scope.** The maths school-entrance papers under
+  `mathematics/exam-venue/`: 74 papers from 14 venues. 25 have a text layer;
+  49 are scans. Wave 1 is the eight readable papers: POSN Bangkok camp-1
+  selection 2566–2569, the Triam Udom ม.4 recollections 2564, 2565 and 2569,
+  and MWIT ม.4 2569 round 2.
+- **Transcription.** One `sheet-transcriber` per paper, then a spot-check of
+  every paper against its renders and a recomputation of a sample of answers.
+  None of the papers prints a key, so every answer is derived. The review
+  fixed POSN 2566/4 (4624), 2568/12 (a misread word), 2567/3 (5^(y/2)) and
+  2566/15 (the largest member of S, 9640). It also removed eight Triam Udom
+  2569 answers that had been copied from the file's highlighted key or that
+  depend on an unreadable figure. 257 questions, 233 answered.
+- **Duplicates.** POSN camp-1 2566–2569 had already been digested from
+  `posn-math/posn1-6x-math.pdf`, with a set per question. These copies are
+  claimed by those sets' units. Comparing the two digests against the
+  originals' renders and text:
+  - Three existing sets misread their originals and were corrected, with the
+    maintainer's agreement (their draws change):
+    - `math.posn2568_q10`: (x − y)ᶻ is a power, so the answer is 16807, not 35.
+    - `math.constrained_race_rank_pairs_olympiad` (2569/26): F finishes after
+      D and A but before C.
+    - `math.conditional_switch_passes_olympiad` (2569/29): the passes switch
+      on, off, on; the answer is 1182.
+  - 2569/5 (−5P²) and 2569/20 (EA = 8) were right in the originals; the
+    Bangkok copy has the typos.
+- **Claims.** `docs/for_admin/sheet_digestion_entrance_wave1.py`: all 257
+  questions are claimed. The non-POSN papers use 105 units in
+  `entrance-*.json`, each pointing only at sets sampled to practise it.
+  Decision (user): reuse existing sets, and add sets only for skills that
+  recur across papers.
+- **New sets.** The four recurring skills got stage-3 sets:
+  `math.train_passing_m3`, `math.probability_transfer_m5`,
+  `math.tangential_trapezoid_m5` and `math.conjugate_root_cubic_m4`. Their
+  answers are re-derived in `test_math_bank_entrance.py`. 43 one-off skills
+  remain without a set (`sheetpipe plan`).
+- **Next.** The other 17 readable papers, then the 49 scans.
 
 ### 2026-10-21 — POSN chemistry 2560, eleventh octet and liquids batch
 
@@ -2878,3 +3090,59 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - All 22 focused checks pass, including 300-seed catalog checks and independent visible-choice checks using symbolic systems/rates, mass/value conservation, exhaustive digit pairs, integer coverage bounds, admissible pyramid geometry, exact cube roots, sphere/pyramid integration and 3D triangular face cross-products. Both directions, worker cases, all polygon/tiling cases and cup-fill rules are covered. All 5,169 prior golden records, seeds and retirements remain identical. All 8,685 bank entries remain; only this paper gains item/stage fields.
 - ม.3 increases 151→162. Next thinnest: ป.3 (154), then ป.5 (156). Across this continuation: 234 new generators, 47 fully covered papers plus one partial paper, 1,060 converted digest items. Full catalog: 5,180 sets.
 - Validation: all 22 focused checks passed. Integration: 22,800 passed, 9 skipped, 33 pre-existing font warnings in 217.60 s. Ruff and whitespace checks pass. All earlier seeded draws remain unchanged.
+
+### 2026-12-02 — TPhO 2566 contact-mechanics first wave
+
+- Continued the existing physics sequence with TPhO 22 (2566). Private LFS fetch lacked GitHub credentials; the public question and official-solution mirrors linked by Tonsonphysics matched both bank SHA-256 objects exactly. Reviewed rendered question pp. 1–3 and solution pp. 1–4, including the contact-radius, flattened-wheel and force-distribution figures.
+- Theory problem 1 a–i now has nine solvers with three variants each, independent checks, nine registered generators (`phys.tpho2566_q01`–`q09`), named misconceptions, supplemental olympiad curriculum/stage filing and nine knowledge claims. Original answers are symbolic; numerical constants are authored adaptations. The generator for 1h asks the front normal force. All required figure conditions are stated in text; source artwork is not shipped.
+- The collision-time question explicitly uses the supplied integral 1.47 (full duration 2.94 hmax/u); numerical quadrature gives 2.943275184 hmax/u. The rolling-radius question explicitly requests first-order approximation and five significant figures so its close choices remain distinguishable. Independent visible-stem checks rederive answers for 100 seeds per generator; symbolic pressure/work integrals and solver variants are also checked.
+- `sheetpipe verify`: 9/9 solvers green, 27 variant runs, no missing independent checks. Knowledge validation: 2,008 units in 1,098 topic files, zero problems. Wave integration: 30,142 passed, 5 skipped; the sole failure was the prior frozen sheet inventory, updated together with the catalog count and confirmed by all three characterization checks passing. Ruff and whitespace checks pass. All 5,974 earlier golden records remain unchanged; catalog now 5,983.
+- Paper remains explicitly PARTIAL at converted stage: theory problems 2–3 and the experimental paper remain. Next: Faraday-effect theory problem 2, question pp. 4–10. Full-suite completion gate is deferred until the entire paper is digested. Private review/digest records are under `_notes/tpho2566-wave1/` and `_digest/physics/level/upper-secondary/posn-physics/tpho-66-physics/`. Source downloads/renders used temporary storage; canonical bank PDFs remain LFS pointers. Existing uncommitted mathematics/transcript work is preserved separately.
+
+### 2026-12-02 — TPhO 2566 Faraday-effect wave
+
+- Reviewed question pp. 4–10 and official solution pp. 5–9, including the slab, field directions, solenoid and BK7 anomaly graph. Both public source mirrors again matched the bank LFS SHA-256 objects exactly. Parts 2 a–k now have twelve numerical generators (`phys.tpho2566_q10`–`q21`); part h is split into signed rotation and carrier wave number. Theory problems 1–2 total 21 solvers/generators with 63 variants. Theory problem 3 (Quantum Capacitance) and the experimental paper remain pending, so the entry stays explicitly PARTIAL at converted stage.
+- The generated questions state wave definitions and positive rotation (+x toward +y). The signed cyclotron parameter is Ωc=-eB/m. Circular-field parts ask the signed y component at varied times; source quarter-period directions are pinned. The acceleration generator asks ax and checks the vector Lorentz force independently. Varied charge-to-mass ratios explicitly belong to an idealized carrier with effective mass. Refractive-index questions retain distinct circular-mode denominators; Jones-vector, oscillator-matrix and carrier-node checks cross-check the formulas.
+- BK7 gamma at 510 nm reads approximately 0.788; generators supply gamma explicitly, including authored gamma/wavelength pairs. Direct evaluation with their stated parameters gives V=7.4275789021 rad/(m T), compared with the printed approximately 7.41. This rounding discrepancy is preserved in public sheet metadata and private review notes. The source part k calculation with supplied V=7.415 gives approximately 0.212424 degrees. No source artwork or copied full question text ships.
+- Added eleven knowledge units through idempotent `sheet_digestion_tpho2566_faraday.py`. Knowledge validation: 2,019 units in 1,099 topic files, zero problems. All twelve additions have named distractors, hints, supplemental olympiad curriculum/stage filing and golden records. Catalog: 5,995 sets; all 5,983 earlier golden records remain unchanged.
+- Validation: 47 focused solver, symbolic, source-direction and 100-seed visible-stem checks passed; all 21 per-set checks passed. Combined integration passed 30,298 checks, 5 skipped, with the existing font/PDF-library warnings. Ruff and whitespace checks pass. Final wording and guide checks passed 6,030 golden/layout/visible-stem tests; the three sets with clarified carrier wording also passed their per-set checks. Completed-sheet full suite remains deferred until all theory and experimental parts are digested.
+- Private records: `_notes/tpho2566-wave2/` and the existing theory digest. Temporary source downloads and renders are removed; canonical PDFs remain LFS pointers. Next: Quantum Capacitance, question pp. 11–14. Existing uncommitted mathematics/transcript work is preserved separately.
+
+### 2026-12-02 — TPhO 2566 Quantum Capacitance wave
+
+- Reviewed question pp. 11–14 and official solution pp. 10–13, including the grounded lower plate, negative upper plate, separation and box boundary conditions. Both source mirrors again matched bank SHA-256 objects exactly. All parts 3 a–l now have thirteen generators (`phys.tpho2566_q22`–`q34`): j splits n0 and n(V), and l compares the metal/graphene densities. All three theory problems total 34 solvers/generators and 102 numerical variants. The whole paper remains explicitly PARTIAL because the experimental paper is pending.
+- Box solvers cover both spin states and even/odd particle counts, with enumeration and a wavefunction Rayleigh quotient as independent checks. The thermal question asks the equality threshold acrit and explicitly requires a<acrit for resolution; the strict condition has no attained maximum. Grounded source-metal energy is zero; generated reference-potential questions explicitly use E=-eφ with fixed zero reference kinetic energy. Graphene density uses the rationalized positive quadratic root to avoid cancellation and checks the original energy equation by bisection. Quantum capacitance is checked with an independent numerical derivative.
+- Source regressions reproduce CG≈1.15e-4 F/m², acrit≈6.60 nm at 300 K, nmetal≈7.18e12 and ngraphene≈5.02e12 m⁻². The paper rounds h and hbar separately, so each equation uses its stated constant. Numerical-edge checks retain a positive stable density at V=1e-12 V and zero density at V=0. No source artwork or full copied question text ships.
+- Added eleven knowledge units and reused the existing parallel-plate dielectric unit for CG through the idempotent `sheet_digestion_tpho2566_quantum.py`. Earlier claims and metadata are preserved. Knowledge validation: 2,030 units in 1,100 topic files, zero problems. Catalog now 6,008 sets; all 5,995 earlier golden records remain unchanged.
+- Validation: 30 focused source/solver/symbolic/100-seed visible-stem checks and all 34 per-set checks passed. Combined integration passed 30,467 checks, 5 skipped, with existing font/PDF-library warnings. Final explicit CG wording and mapping-format cleanup passed 6,042 golden/visible-stem checks, plus the affected per-set check. Ruff and whitespace checks pass. Whole-paper full suite remains pending until the experimental questions are solved, generated and claimed.
+- Private records: `_notes/tpho2566-wave3/` and the existing theory digest. Temporary PDF downloads and rendered pages are removed; canonical bank PDFs remain LFS pointers. Next: the TPhO 2566 experimental paper. Existing uncommitted mathematics/transcript work is preserved separately.
+
+### 2026-12-02 — Complete TPhO 2566 with the slinky/coupled-pendulum laboratory
+
+- Reviewed all 9 question and 11 solution pages; both public mirrors match the bank LFS SHA-256 objects. Fourteen laboratory generators (`phys.tpho2566_q35`–`q48`) cover coil scaling, static self-weight fits, uncertainty, normal and beat timing, folded-coil experimental design, measured effective mass and the ideal continuous-spring model. The entire paper now has 48 independently checked solvers/generators, 144 variants and 48/48 source claims. Both question entries are green; the official solutions are supporting ignored entries. **31/33 physics manifest papers complete.**
+- All laboratory stems explicitly identify hypothetical data; practical assembly/measurement is reviewed as protocol and is not claimed to have been performed. Source hand-line values are distinguished from explicit OLS: static intercept 1.5293 mm versus the text's 1.55±0.15; pendulum g=10.7267 and c=17.7227 versus hand-line 10.7 and 17.7. Beat data give mean c=19.801. Source vertical-spring observations match the printed beta values. The ideal continuum relation rx tan x=1 and beta=1/x²-r is derived separately and checked by a finite-element eigenproblem; it is not substituted for the measured beta curve.
+- Added nine knowledge units and reused the earlier effective-spring-mass unit. The mapping script is byte-idempotent and preserves earlier metadata/claims. Knowledge validation: 2,039 units in 1,101 topic files, zero problems. Catalog: 6,022 sets; all 6,008 earlier golden records remain unchanged. No source artwork or full copied text ships.
+- Validation: all 30 focused laboratory tests pass; all 48 solvers pass with independent checks and 144 variants. The completed-paper full run had 49,567 passes, 14 skips, one private-digest schema failure and two sandbox localhost setup errors. Added canonical hash/stem/pages fields to both private digests; bank/lab rerun passed 53 tests. The PDF-server tests passed all 27 checks with localhost binding permission. All reported issues are resolved without generator/runtime changes after the full run. The final bank/knowledge state also passed 36 consistency checks. Ruff and whitespace checks pass.
+- Private records: `_notes/tpho2566-wave4/` and theory/experiment digests under the existing folder. Source downloads and page renders are removed; canonical bank PDFs remain LFS pointers. Existing uncommitted mathematics/transcript work is preserved separately. Next: TPhO 2567.
+
+### 2026-12-02 — TPhO 2567 first piston wave
+
+- Started TPhO 23 (2567) with theory problem 1 a–j. Question PDF (10 pages) and official solution (15 pages) downloaded from public mirrors match bank LFS SHA-256 objects exactly. Reviewed rendered question pp. 1–3 and solution pp. 1–5, including horizontal/vertical piston geometry and the molecular collision diagram. All numerical constants are authored examples for symbolic source answers.
+- Added eleven solvers/generators (`phys.tpho2567_q01`–`q11`), splitting f into reflected speed and impulse. Each has three real variants and an independent derivative, quadrature, force balance, finite-mass collision, RK4 or effective-potential check. The source's leftward reflected-speed interpretation additionally requires u>2v in the heavy-wall limit; generated questions state this alongside M≫m. Isothermal stiffness is distinguished from adiabatic stiffness. Dynamic work explicitly keeps only first order in sqrt(Mgas/M), with small corrections. The exponential envelope is not presented as an exact sinusoid at the undamped frequency.
+- Added seven knowledge units and reused the existing one-dimensional elastic-collision unit for both f outputs. Mapping is byte-idempotent and preserves earlier claims/metadata. Canonical private digest fields include source hash, stems, page lists and concise source-part references. All 11 reviewed items are claimed. Knowledge validation: 2,046 units in 1,102 topic files, zero problems. Catalog: 6,033 sets; all 6,022 earlier golden records remain unchanged.
+- Validation: 25 focused independent-solver, source-relation, approximation-domain, symbolic-integral and 100-seed visible-stem checks passed; all 11 per-set checks passed. `sheetpipe verify`: 11/11 solvers green, 33 variant runs, no missing independent checks. Combined wave integration passed 30,669 checks, 6 skipped, with 53 existing PDF/font warnings. Ruff and whitespace checks pass. Whole-paper full suite remains deferred until all remaining theory and experimental parts are digested.
+- The paper remains explicitly PARTIAL at converted stage; only theory problem 1 is claimed/reviewed in public sheet metadata. No source artwork or copied full question text ships. Private review: `_notes/tpho2567-wave1/`; digest under the paper's existing bank folder. Temporary downloads/renders are removed and canonical PDFs remain LFS pointers. Existing uncommitted mathematics/transcript work is preserved separately. Next: theory problem 2 (Z-pinch), question p. 4 onward, then theory problem 3 and the experimental paper. Manifest completion remains 31/33.
+
+### 2026-12-02 — TPhO 2567 Z-pinch wave
+
+- Reviewed theory problem 2 a–g, question pp. 4–6 and official solution pp. 6–11, including the enclosed-current loop, local cell and pressure-balance figures. Both mirrors match bank LFS SHA-256 objects. Nine generators (`phys.tpho2567_q12`–`q20`) cover all seven parts: c splits C=beta I²/a⁴ and the signed gradient; g splits thermal pressure and current. Theory problems 1–2 now have 20 independently checked solvers/generators, 60 variants and 20/20 source claims. The paper remains explicitly PARTIAL at converted stage.
+- Checks use enclosed-current quadrature, inward vector J×B, local force balance, pressure differentiation/integration, cylindrical volume weighting, Coulomb-force work integration, finite-slice electron/ion counts and numerical pressure-balance roots. Boundary regressions retain B(0)=0, p(a)=0, mean pressure=p(0)/2, and radius-independent balance current at fixed electron line density and T. The source classical 3kT barrier criterion is explicit and is not described as a universal fusion threshold. Values reproduce the source's approximately 5.56e7 K and 5.5e5 A; rounded temperature input explains the slight intermediate-pressure rounding difference.
+- Added eight knowledge units through a byte-idempotent mapping script; no earlier claims or generators are widened. Knowledge validation: 2,054 units in 1,103 topic files, zero problems. Catalog: 6,042 sets, with all 6,033 earlier golden records unchanged. New Z-pinch draws use local half-up three-significant-figure formatting after removing floating-point noise beyond twelve significant figures; the exact 562.5 T tie and negative counterpart are regression-tested. Earlier piston formatting/draws are preserved.
+- Validation: 47 focused tests across both waves passed (22 Z-pinch checks, including 100-seed visible-stem checks for each addition); all 20 per-set checks passed. `sheetpipe verify`: 20/20 solvers green, 60 variant runs, no missing independent checks. Combined wave integration passed 30,773 checks, 6 skipped, with 53 existing PDF/font warnings. Ruff and whitespace checks pass. The completed-paper full suite is deferred until the remaining theory and experimental parts are solved, generated and claimed.
+- No source artwork or copied full question text ships. Private review: `_notes/tpho2567-wave2/`; the canonical theory digest retains its source hash/stems/page fields. Temporary downloads and renders are removed; canonical PDFs remain LFS pointers. Existing uncommitted mathematics/transcript work is preserved separately. Next: theory problem 3 (properties of matter), question pp. 7–10, then the experimental paper. Manifest completion remains 31/33.
+
+### 2026-12-02 — Physics progress and documentation reconciliation
+
+- Added a current-status table above the historical physics wave records and corrected the obsolete branch/worktree reference. Completion remains 31/33 manifest papers; TPhO 2567 remains partial at 20 generators, 60 variants and 20/20 reviewed-item claims. Next is theory problem 3, then the experimental paper; TPhO 2569 is pending.
+- Reconciled the private bank README with these records and linked the latest source reviews. Generated set guides already list 48 TPhO 2566 and 20 TPhO 2567 generators, so they need no regeneration. This update changes documentation only; prior wave validation remains the evidence for the generators.
+- Publication scope: the existing physics commits and these documentation updates on the current main and bank branches. Unfinished mathematics/transcript changes remain uncommitted.

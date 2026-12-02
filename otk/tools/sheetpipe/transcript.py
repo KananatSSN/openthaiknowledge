@@ -10,16 +10,20 @@ transcript to any splitter, needs no PDF to do so, and marks the digest
 The format, one line per thing::
 
     # แบบฝึกหัด 3.3                      a section title: numbering restarts under it
-    > จงหาเซตคำตอบของอสมการต่อไปนี้        a lead, put in front of every item of the section
+    > จงหาเซตคำตอบของอสมการต่อไปนี้        a lead, put in front of the items after it
     @p2                                  the page the following items are on
     1. ให้ p(x) = 3x⁴ + 2x² − ax + 3 ...  an item; [O-NET 61/3] at the end is its tag
        จงหา a, b และ c                    an indented line continues the stem
        = a = 5, b = 3, c = 0              the answer of the item above
     2. ให้ p(x) = x² − 1 จงหา
-       1) p(x) + q(x)                     a sub-item, numbered k)
+       1) p(x) + q(x)                     a sub-item, numbered k) (or n.k under item n)
           = 2x² − 2x + 2                  the answer of the sub-item
        (1) 5   (2) 6                       choices (one per line or several)
     {figure}                             anywhere in a stem: the item has a picture
+
+A lead holds until the next lead or section title: a lead between items (the
+"ใช้ข้อมูลต่อไปนี้ตอบข้อ 5-8" of a shared stem) replaces the one before it, and
+a lead line that names its items ("ข้อ 5-8") is dropped after the last of them.
 
 Each sub-item becomes its own question, with the parent's stem in front and
 ``section`` ``"<title> <n>.<k>"`` (an item without subs gets ``"<title> <n>"``).
@@ -46,10 +50,13 @@ LEAD = re.compile(r"^>\s*(.*)$")
 PAGE = re.compile(r"^@p(\d+)\s*$")
 ITEM = re.compile(r"^(\d{1,3})\.\s+(.*)$")
 SUB = re.compile(r"^(\d{1,2})\)\s+(.*)$")
+SUB_DOTTED = re.compile(r"^(\d{1,3})\.(\d{1,2})\.?\s+(.*)$")
 ANSWER = re.compile(r"^=\s*(.*)$")
 CHOICE = re.compile(r"\((\d)\)\s*(.*?)(?=\s+\(\d\)\s|$)")
 TAG = re.compile(r"[ \t]*\[([^\]\n]*(?:[ก-๙]|[A-Z]{2})[^\]\n]*)\][ \t]*$", re.MULTILINE)
 FIGURE = "{figure}"
+#: "ใช้ข้อมูลต่อไปนี้ตอบข้อ 5 – 8": a lead that names the items it serves
+LEAD_RANGE = re.compile(r"ข้อ\s*(\d{1,3})\.?\s*[-–]\s*(\d{1,3})")
 
 
 def path_for(bank_path: str) -> Path:
@@ -63,6 +70,7 @@ class _Node:
     answer: list[str] = field(default_factory=list)
     choices: dict[int, str] = field(default_factory=dict)
     page: int = 0
+    lead: list[str] = field(default_factory=list)
     subs: list["_Node"] = field(default_factory=list)
 
     @property
@@ -76,7 +84,9 @@ class TranscriptError(ValueError):
 
 def parse(text: str) -> list[Item]:
     """Transcript text → digest items, in order."""
-    sections: list[tuple[str, list[_Node], list[str]]] = [("", [], [])]
+    sections: list[tuple[str, list[_Node]]] = [("", [])]
+    lead: list[str] = []                  # the lead in force for new items
+    in_lead = False                       # the previous line was a lead line
     page = 0
     item: _Node | None = None
     node: _Node | None = None             # the item or sub-item lines now belong to
@@ -85,16 +95,26 @@ def parse(text: str) -> list[Item]:
         if not line or line.startswith("<!--"):
             continue
         indented = raw[:1].isspace()
+        was_lead, in_lead = in_lead, False
         if (m := TITLE.match(line)) and not indented:
-            sections.append((m.group(1), [], []))
+            sections.append((m.group(1), []))
             item = node = None
-        elif (m := LEAD.match(line)) and not indented and item is None:
-            sections[-1][2].append(m.group(1))
+            lead = []
+        elif (m := LEAD.match(line)) and not indented:
+            lead = [*lead, m.group(1)] if was_lead or item is None else [m.group(1)]
+            in_lead = True
         elif m := PAGE.match(line):
             page = int(m.group(1))
+            in_lead = was_lead
         elif (m := ITEM.match(line)) and not indented:
-            item = node = _Node(int(m.group(1)), [m.group(2)], page=page)
+            number = int(m.group(1))
+            item = node = _Node(number, [m.group(2)], page=page,
+                                lead=[x for x in lead if _serves(x, number)])
             sections[-1][1].append(item)
+        elif ((m := SUB_DOTTED.match(line)) and item is not None
+              and int(m.group(1)) == item.number):
+            node = _Node(int(m.group(2)), [m.group(3)], page=page)
+            item.subs.append(node)
         elif node is None:
             raise TranscriptError(f"line {n}: text before the first item: {line!r}")
         elif m := ANSWER.match(line):
@@ -110,10 +130,17 @@ def parse(text: str) -> list[Item]:
     return _items(sections)
 
 
+def _serves(lead: str, number: int) -> bool:
+    """False for a lead whose own "ข้อ a-b" range ends before item ``number``."""
+    m = LEAD_RANGE.search(lead)
+    return not m or number <= int(m.group(2))
+
+
 def _item(number: int, stem: str, node: _Node, section: str, page: int) -> Item:
     tag = ""
-    if m := TAG.search(stem):
-        tag, stem = m.group(1).strip(), stem[:m.start()] + stem[m.end():]
+    if tags := list(TAG.finditer(stem)):      # a sub-item's own tag is the last; drop its parent's
+        tag = tags[-1].group(1).strip()
+        stem = TAG.sub("", stem)
     figure = FIGURE in stem
     stem = re.sub(r"\s*\{figure\}\s*", " ", stem).strip()
     return Item(number=number, stem=stem, choices=dict(node.choices), tag=tag,
@@ -123,12 +150,12 @@ def _item(number: int, stem: str, node: _Node, section: str, page: int) -> Item:
 
 def _items(sections) -> list[Item]:
     out: list[Item] = []
-    for title, nodes, lead in sections:
+    for title, nodes in sections:
         if not nodes:
             continue
         prefix = f"{title} " if title else ""
         for it in nodes:
-            head = "\n".join([*lead, it.text])
+            head = "\n".join([*it.lead, it.text])
             if not it.subs:
                 out.append(_item(len(out) + 1, head, it, f"{prefix}{it.number}", it.page))
                 continue
