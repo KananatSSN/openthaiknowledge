@@ -45,6 +45,14 @@
     {
      "sheet": "mathematics/level/primary-5/4703-5-2564-1-3.pdf",
      "item": 6
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4715-5-2565-1-3.pdf",
+     "item": 6
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4715-5-2565-1-3.pdf",
+     "item": 8
     }
    ],
    "covered_by": [
@@ -77,6 +85,22 @@
     {
      "sheet": "mathematics/level/primary-5/4703-5-2564-1-3.pdf",
      "item": 8
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4715-5-2565-1-3.pdf",
+     "item": 1
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4715-5-2565-1-3.pdf",
+     "item": 2
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4715-5-2565-1-3.pdf",
+     "item": 7
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4715-5-2565-1-3.pdf",
+     "item": 21
     }
    ],
    "covered_by": [
@@ -114,6 +138,22 @@
     {
      "sheet": "mathematics/level/primary-5/4703-5-2564-1-3.pdf",
      "item": 21
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4715-5-2565-1-3.pdf",
+     "item": 10
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4715-5-2565-1-3.pdf",
+     "item": 11
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4715-5-2565-1-3.pdf",
+     "item": 12
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4715-5-2565-1-3.pdf",
+     "item": 14
     }
    ],
    "covered_by": [
@@ -144,6 +184,10 @@
     {
      "sheet": "mathematics/level/primary-5/4703-5-2564-1-3.pdf",
      "item": 22
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4715-5-2565-1-3.pdf",
+     "item": 20
     }
    ],
    "covered_by": [
@@ -164,10 +208,19 @@
     {
      "sheet": "mathematics/level/primary-5/4703-5-2564-1-3.pdf",
      "item": 14
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4715-5-2565-1-3.pdf",
+     "item": 16
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4715-5-2565-1-3.pdf",
+     "item": 22
     }
    ],
    "covered_by": [
-    "math.quadrilateral_repetition_p5"
+    "math.quadrilateral_repetition_p5",
+    "math.repeated_quad_area_p5"
    ]
   },
   {
@@ -184,6 +237,22 @@
     {
      "sheet": "mathematics/level/primary-5/4703-5-2564-1-3.pdf",
      "item": 15
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4715-5-2565-1-3.pdf",
+     "item": 13
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4715-5-2565-1-3.pdf",
+     "item": 17
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4715-5-2565-1-3.pdf",
+     "item": 18
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4715-5-2565-1-3.pdf",
+     "item": 19
     }
    ],
    "covered_by": [
@@ -209,6 +278,10 @@
     {
      "sheet": "mathematics/level/primary-5/4703-5-2564-1-3.pdf",
      "item": 17
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4715-5-2565-1-3.pdf",
+     "item": 15
     }
    ],
    "covered_by": [
@@ -253,6 +326,71 @@
    ],
    "covered_by": [
     "math.square_area_from_perimeter_p5"
+   ]
+  },
+  {
+   "id": "math.primary5.rhombus-strip-perimeter",
+   "kind": "procedure",
+   "title": "นับด้านรอบนอกของรูปสี่เหลี่ยมขนมเปียกปูนที่ต่อกันเป็นแถว ไม่นับด้านที่ต่อชนกัน",
+   "statement": "นับด้านรอบนอกของรูปสี่เหลี่ยมขนมเปียกปูนที่ต่อกันเป็นแถว ไม่นับด้านที่ต่อชนกัน",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "นับด้านรอบนอกของรูปสี่เหลี่ยมขนมเปียกปูนที่ต่อกันเป็นแถว ไม่นับด้านที่ต่อชนกัน",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-5/4715-5-2565-1-3.pdf",
+     "item": 3
+    }
+   ],
+   "covered_by": [
+    "math.rhombus_strip_perimeter_p5"
+   ]
+  },
+  {
+   "id": "math.primary5.trapezoid-perimeter",
+   "kind": "procedure",
+   "title": "บวกความยาวด้านทั้งสี่ของรูปสี่เหลี่ยมคางหมู",
+   "statement": "บวกความยาวด้านทั้งสี่ของรูปสี่เหลี่ยมคางหมู",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "บวกความยาวด้านทั้งสี่ของรูปสี่เหลี่ยมคางหมู",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-5/4715-5-2565-1-3.pdf",
+     "item": 4
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4715-5-2565-1-3.pdf",
+     "item": 5
+    }
+   ],
+   "covered_by": [
+    "math.trapezoid_perimeter_p5"
+   ]
+  },
+  {
+   "id": "math.primary5.diagonal-area",
+   "kind": "procedure",
+   "title": "พื้นที่รูปสี่เหลี่ยมขนมเปียกปูน = ½ × ผลคูณของความยาวเส้นทแยงมุม",
+   "statement": "พื้นที่รูปสี่เหลี่ยมขนมเปียกปูน = ½ × ผลคูณของความยาวเส้นทแยงมุม",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "พื้นที่รูปสี่เหลี่ยมขนมเปียกปูน = ½ × ผลคูณของความยาวเส้นทแยงมุม",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-5/4715-5-2565-1-3.pdf",
+     "item": 9
+    }
+   ],
+   "covered_by": [
+    "math.rhombus_from_diagonals_p5",
+    "math.rhombus_kite_area_p5"
    ]
   }
  ]

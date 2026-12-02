@@ -346,3 +346,88 @@ class SquareAreaFromPerimeterP5(WordProblem):
                         # Answer with the side or perimeter; halve the perimeter; square the perimeter.
                         distractors=_dk(side * 10, perimeter * 10, 4 * side * side, perimeter * perimeter,
                                         answer=answer, places=2, lo=1))
+
+
+# ── Salesian ป.5 word-problem final 1/2565 (2026-12) ──
+_P5_4715 = "openthaiknowledge-bank/mathematics/level/primary-5/4715-5-2565-1-3.pdf"
+
+
+class _HintedP5(ChoiceType):
+    HINT = ""
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+
+@question_type("math.trapezoid_perimeter_p5", display_name={"th": "หาความยาวรอบรูปสี่เหลี่ยมคางหมูจากความยาวด้าน"}, level={"th": "ป.5"}, topic="พื้นที่รูปสี่เหลี่ยม")
+class TrapezoidPerimeterP5(_HintedP5):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P5_4715}, ข้อ 4–5",))
+    HINT = "ความยาวรอบรูปคือผลบวกของความยาวด้านทั้งสี่ด้าน"
+
+    def compose(self, rng: Random):
+        while True:
+            a, b = sorted(rng.sample(range(8, 80), 2))
+            c, d = rng.sample(range(5, 40), 2)
+            total = a + b + c + d
+            # Only the parallel sides; one slanted side left out; the parallel
+            # sides doubled as if it were a parallelogram.
+            wrongs = [a + b, a + b + max(c, d), 2 * (a + b)]
+            if len({total, *wrongs}) == 4:
+                break
+        return (f"สี่เหลี่ยมคางหมูมีด้านคู่ขนานยาว {a} เซนติเมตร และ {b} เซนติเมตร "
+                f"ส่วนอีกสองด้านยาว {c} เซนติเมตร และ {d} เซนติเมตร มีความยาวรอบรูปกี่เซนติเมตร",
+                f"{total} เซนติเมตร", [f"{v} เซนติเมตร" for v in wrongs])
+
+
+@question_type("math.rhombus_strip_perimeter_p5", display_name={"th": "ความยาวรอบรูปของแถบรูปสี่เหลี่ยมขนมเปียกปูนที่ต่อกัน"}, level={"th": "ป.5"}, topic="พื้นที่รูปสี่เหลี่ยม")
+class RhombusStripPerimeterP5(_HintedP5):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P5_4715}, ข้อ 3",))
+    HINT = ("ด้านที่ต่อชนกันอยู่ข้างในแถบ ไม่นับเป็นความยาวรอบรูป "
+            "นับเฉพาะด้านบน ด้านล่าง และด้านปลายสองข้าง")
+
+    def compose(self, rng: Random):
+        n = rng.randint(3, 15)
+        side = rng.randint(2, 9)
+        # n rhombi joined side to side in a row: n sides along the top, n along
+        # the bottom and one at each end.
+        right = (2 * n + 2) * side
+        wrongs = [4 * side * n, (2 * n + 1) * side, 2 * n * side]
+        return (f"ป้ายผ้าผืนหนึ่งทำจากผ้ารูปสี่เหลี่ยมขนมเปียกปูน {n} ผืน เย็บต่อกันเป็นแถวตามแนวนอน "
+                f"โดยแต่ละผืนใช้ด้านหนึ่งต่อกับผืนถัดไป ถ้าผ้าแต่ละผืนมีความยาวรอบรูป {4 * side} ฟุต "
+                "ป้ายผ้ามีความยาวรอบรูปกี่ฟุต", f"{right} ฟุต", [f"{v} ฟุต" for v in wrongs])
+
+
+@question_type("math.repeated_quad_area_p5", display_name={"th": "หาพื้นที่รวมของรูปสี่เหลี่ยมที่เท่ากันหลายรูป"}, level={"th": "ป.5"}, topic="พื้นที่รูปสี่เหลี่ยม")
+class RepeatedQuadAreaP5(_HintedP5):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P5_4715}, ข้อ 16 และตอนที่ 2 ข้อ 2",))
+    HINT = "หาพื้นที่ของหนึ่งแผ่นหรือหนึ่งแปลงก่อน แล้วคูณด้วยจำนวนแผ่นหรือจำนวนแปลง"
+
+    def compose(self, rng: Random):
+        while True:
+            stem, right, wrongs = self._compose_once(rng)
+            if len({right, *wrongs}) == 4:
+                return stem, right, wrongs
+
+    def _compose_once(self, rng: Random):
+        count = rng.randint(3, 30)
+        if rng.choice((True, False)):
+            p, q = rng.sample(range(6, 30, 2), 2)
+            one = p * q // 2
+            stem = (f"กระเบื้องรูปสี่เหลี่ยมขนมเปียกปูนมีเส้นทแยงมุมยาว {p} เซนติเมตร และ {q} เซนติเมตร "
+                    f"ปูพื้นห้องน้ำเต็มพอดีโดยใช้กระเบื้อง {count} แผ่น ห้องน้ำมีพื้นที่กี่ตารางเซนติเมตร")
+            unit = "ตารางเซนติเมตร"
+            # Diagonals multiplied without halving; one tile only; the
+            # diagonals added.
+            wrongs = [p * q * count, one, (p + q) * count]
+        else:
+            base, height = rng.randrange(50, 400, 10), rng.randrange(20, 150, 5)
+            one = base * height
+            stem = (f"ที่ดินรูปสี่เหลี่ยมด้านขนานแปลงหนึ่งมีด้านติดถนนยาว {base} เมตร และระยะห่างระหว่างด้านคู่ขนาน "
+                    f"{height} เมตร ที่ดินแบบนี้ {count} แปลงมีพื้นที่รวมกี่ตารางเมตร")
+            unit = "ตารางเมตร"
+            # Halved as if a triangle; one plot only; base plus height.
+            wrongs = [one * count // 2, one, (base + height) * count]
+        right = one * count
+        return stem, f"{right:,} {unit}", [f"{v:,} {unit}" for v in wrongs if v != right]

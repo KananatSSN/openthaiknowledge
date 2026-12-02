@@ -493,3 +493,89 @@ class CostFromLossSentenceP5(ChoiceType):
         return (f"ขายสินค้าราคา {sale} บาท ขาดทุน {p}% ของราคาทุน ราคาทุนกี่บาท เลือกวิธีคำนวณ",
                 f"(100 ÷ (100 − {p})) × {sale}",
                 [f"((100 − {p}) ÷ 100) × {sale}",f"((100 + {p}) ÷ 100) × {sale}",f"(100 ÷ (100 + {p})) × {sale}"])
+
+
+# ── Salesian ป.5 word-problem final 2/2565 (2026-12) ──
+from otk.kit.math_problems import ChoiceType  # noqa: E402
+
+_P5_4709 = "openthaiknowledge-bank/mathematics/level/primary-5/4709-5-2565-2-3.pdf"
+
+
+def _baht(value: int) -> str:
+    return f"{value:,} บาท"
+
+
+@question_type("math.profit_loss_price_p5", display_name={"th": "หากำไรหรือราคาขายจากร้อยละของราคาทุน"}, level={"th": "ป.5"}, topic="ร้อยละ")
+class ProfitLossPriceP5(ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P5_4709}, ข้อ 5–6, 10 และตอนที่ 2 ข้อ 1",))
+    HINT = "กำไรหรือขาดทุน = ร้อยละที่กำหนด × ราคาทุน ÷ 100 ราคาขาย = ราคาทุน + กำไร หรือ ราคาทุน − ขาดทุน"
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+    def compose(self, rng: Random):
+        name = rng.choice(("ลุง", "แม่ค้า", "พี่ต้น", "ป้าศรี"))
+        item = rng.choice(("โทรทัศน์", "นาฬิกา", "จักรยาน", "หม้ออบไฟฟ้า"))
+        rate = rng.choice((5, 10, 12, 15, 20, 25, 30, 35, 40, 45))
+        while True:
+            cost = rng.randrange(400, 30000, 10)
+            if cost * rate % 100 == 0:
+                break
+        change = cost * rate // 100
+        ask = rng.choice(("profit", "sale_profit", "sale_loss"))
+        if ask == "profit":
+            stem = (f"{name}ซื้อ{item}มาราคา {cost:,} บาท ขายไปได้กำไร {rate}% ของราคาทุน "
+                    f"{name}ได้กำไรกี่บาท")
+            # The sale price instead of the profit; the cost less the profit;
+            # the rate read as baht.
+            return stem, _baht(change), [_baht(cost + change), _baht(cost - change), _baht(cost + rate)]
+        loss = ask == "sale_loss"
+        right = cost - change if loss else cost + change
+        word = "ขาดทุน" if loss else "ได้กำไร"
+        stem = f"{name}ซื้อ{item}มาราคา {cost:,} บาท ขาย{word}ร้อยละ {rate} ของราคาทุน {name}ขาย{item}ราคากี่บาท"
+        # Profit and loss swapped; only the profit or loss; the rate taken off
+        # as baht instead of percent.
+        return stem, _baht(right), [_baht(cost + change if loss else cost - change), _baht(change),
+                                    _baht(cost - rate if loss else cost + rate)]
+
+
+@question_type("math.rate_from_two_amounts_p5", display_name={"th": "หาร้อยละของส่วนลด กำไร หรือดอกเบี้ยจากจำนวนสองจำนวน"}, level={"th": "ป.5"}, topic="ร้อยละ")
+class RateFromTwoAmountsP5(ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P5_4709}, ข้อ 11–14",))
+    HINT = "หาส่วนที่ลด กำไร หรือดอกเบี้ยก่อน แล้วเทียบกับราคาเดิมหรือเงินต้นเป็นร้อย"
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+    def compose(self, rng: Random):
+        while True:
+            rate = rng.choice((5, 10, 15, 20, 25, 30, 40, 60))
+            base = rng.randrange(60, 40000, 10)
+            if base * rate % 100 == 0:
+                break
+        part = base * rate // 100
+        form = rng.choice(("discount", "interest", "profit"))
+        label = lambda v: f"ร้อยละ {v}"
+        if form == "discount":
+            sale = base - part
+            stem = f"ร้านค้าติดราคาสินค้า {base:,} บาท ขายจริง {sale:,} บาท ร้านค้าลดราคาร้อยละเท่าไร"
+            # The sale price compared with the tag (the percent paid), the
+            # discount compared with the sale price, and the fraction never
+            # multiplied by 100.
+            wrongs = [100 - rate, round(100 * part / sale, 2), rate / 100]
+        elif form == "interest":
+            stem = f"มะนาวฝากเงิน {base:,} บาท สิ้นปีได้ดอกเบี้ย {part:,} บาท ได้ดอกเบี้ยร้อยละเท่าไร"
+            # Interest compared with the total after a year; principal over
+            # interest; the fraction never multiplied by 100.
+            wrongs = [round(100 * part / (base + part), 2), round(100 * base / part, 2), rate / 100]
+        else:
+            stem = f"ซื้อกระเป๋ามาราคา {base:,} บาท ขายไปได้กำไร {part:,} บาท ได้กำไรร้อยละเท่าไรของราคาทุน"
+            # Profit compared with the sale price; the sale price as a percent of
+            # cost; the fraction never multiplied by 100.
+            wrongs = [round(100 * part / (base + part), 2), 100 + rate, rate / 100]
+        fmt = lambda v: label(int(v) if float(v).is_integer() else v)
+        return stem, fmt(rate), [fmt(v) for v in wrongs if v != rate]

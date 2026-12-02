@@ -45,6 +45,26 @@
     {
      "sheet": "mathematics/level/primary-5/4722-5-2567-2-2.pdf",
      "item": 4
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
+     "item": 15
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
+     "item": 16
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
+     "item": 17
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
+     "item": 18
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
+     "item": 20
     }
    ],
    "covered_by": [
@@ -52,7 +72,9 @@
     "math.recipe_scaling_p5",
     "math.printing_time_p5",
     "math.unit_price_p5",
-    "math.proportion_sentence_p5"
+    "math.proportion_sentence_p5",
+    "math.how_many_for_money_p5",
+    "math.fuel_for_trip_p5"
    ]
   },
   {
@@ -93,6 +115,26 @@
    ],
    "covered_by": [
     "math.proportional_reward_difference_p5"
+   ]
+  },
+  {
+   "id": "math.primary5.dozen-price-count",
+   "kind": "procedure",
+   "title": "เปลี่ยนราคาต่อโหลเป็นราคาต่อชิ้น (1 โหล = 12 ชิ้น) แล้วหาจำนวนชิ้นที่ซื้อได้",
+   "statement": "เปลี่ยนราคาต่อโหลเป็นราคาต่อชิ้น (1 โหล = 12 ชิ้น) แล้วหาจำนวนชิ้นที่ซื้อได้",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "เปลี่ยนราคาต่อโหลเป็นราคาต่อชิ้น (1 โหล = 12 ชิ้น) แล้วหาจำนวนชิ้นที่ซื้อได้",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
+     "item": 19
+    }
+   ],
+   "covered_by": [
+    "math.dozen_price_count_p5"
    ]
   }
  ]

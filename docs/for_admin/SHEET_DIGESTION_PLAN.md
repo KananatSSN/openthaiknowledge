@@ -594,6 +594,36 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-02 — Six Primary 5 percent, perimeter and area sets
+
+- Continued at ป.5, thinnest at 156 maths sets, with two Salesian
+  word-problem finals. Each has 20 multiple-choice items and 2 fill-ins
+  (digest items 21-22):
+  - `mathematics/level/primary-5/4709-5-2565-2-3.pdf` (2/2565): percent,
+    profit and loss, unitary method.
+  - `mathematics/level/primary-5/4715-5-2565-1-3.pdf` (1/2565): perimeter and
+    area of quadrilaterals.
+  
+  All 44 answers were recomputed and agree with the image answer sheets.
+  4709's worked solution to fill-in 2 prints 25,000 × 5/100 where it means
+  25/100; its result, 18,750, is right. 4715's "เซติเมตร" typos are
+  normalised. 4715 item 3 assumes the rhombi share one side each.
+- **Sets:**
+  - `profit_loss_price_p5`, `rate_from_two_amounts_p5`: percent.
+  - `trapezoid_perimeter_p5`, `rhombus_strip_perimeter_p5`,
+    `repeated_quad_area_p5`: quadrilaterals.
+  - `dozen_price_count_p5`: unitary method.
+  
+  All are placed in `math_stages.py`, so earlier draws are unchanged.
+  `test_math_bank_primary5_six.py` recomputes every visible answer by a
+  separate route: Fractions, counted boundary edges, repeated addition.
+- **Claims.** `docs/for_admin/sheet_digestion_primary5_six.py` claims all 44
+  items exactly once, adding six units and reusing twelve. Knowledge
+  validation: 2,111 units, zero problems. Both papers reach generated.
+- ป.5 rises from 156 to 162 sets. Next thinnest: ป.2 (157), then ป.1 (158).
+- **Validation.** The targeted batch passed and all earlier golden draws are
+  unchanged. Ruff passes.
+
 ### 2026-12-02 — Eight Primary 3 weight, capacity and add-subtract story sets
 
 - Continued the text-first strand at ป.3, thinnest at 154 maths sets. Two
