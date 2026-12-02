@@ -98,6 +98,30 @@
     {
      "sheet": "mathematics/level/primary-5/4718-5-2565-1-3.pdf",
      "item": 16
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4706-5-2564-1-3.pdf",
+     "item": 13
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4706-5-2564-1-3.pdf",
+     "item": 14
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4706-5-2564-1-3.pdf",
+     "item": 15
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4706-5-2564-1-3.pdf",
+     "item": 16
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4706-5-2564-1-3.pdf",
+     "item": 17
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4706-5-2564-1-3.pdf",
+     "item": 19
     }
    ],
    "covered_by": [
@@ -149,6 +173,10 @@
     {
      "sheet": "mathematics/level/primary-5/4724-5-2567-2-3.pdf",
      "item": 19
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4706-5-2564-1-3.pdf",
+     "item": 18
     }
    ],
    "covered_by": [
@@ -194,6 +222,26 @@
    "covered_by": [
     "math.two_cuts_metres_to_cm_p5",
     "math.measure_decimal_word_p5"
+   ]
+  },
+  {
+   "id": "math.primary5.related-weights-chain",
+   "kind": "procedure",
+   "title": "เปลี่ยนขีดเป็นกิโลกรัม หาน้ำหนักแต่ละสิ่งตามลำดับความสัมพันธ์ แล้วรวมเฉพาะสิ่งที่ถาม",
+   "statement": "เปลี่ยนขีดเป็นกิโลกรัม หาน้ำหนักแต่ละสิ่งตามลำดับความสัมพันธ์ แล้วรวมเฉพาะสิ่งที่ถาม",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "เปลี่ยนขีดเป็นกิโลกรัม หาน้ำหนักแต่ละสิ่งตามลำดับความสัมพันธ์ แล้วรวมเฉพาะสิ่งที่ถาม",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-5/4706-5-2564-1-3.pdf",
+     "item": 20
+    }
+   ],
+   "covered_by": [
+    "math.related_weights_chain_p5"
    ]
   }
  ]

@@ -2,7 +2,7 @@
 
 # คณิตศาสตร์ (`math`)
 
-2,741 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
+2,742 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
 
 ## p1 — ป.1
 
@@ -80,7 +80,7 @@
 | [`decimals`](p5/decimals.py) | ทศนิยม | ค 1.1 ป.5/* | 13 |
 | [`fraction_word_problems`](p5/fraction_word_problems.py) | โจทย์ปัญหาเศษส่วน | ค 1.1 ป.5/* | 13 |
 | [`fractions`](p5/fractions.py) | เศษส่วน | ค 1.1 ป.5/* | 12 |
-| [`length_and_weight`](p5/length_and_weight.py) | ความยาวและน้ำหนัก | ค 2.1 ป.5/1, ค 2.1 ป.5/2 | 18 |
+| [`length_and_weight`](p5/length_and_weight.py) | ความยาวและน้ำหนัก | ค 2.1 ป.5/1, ค 2.1 ป.5/2 | 19 |
 | [`parallel_lines`](p5/parallel_lines.py) | เส้นขนาน | ค 2.2 ป.5/1 | 10 |
 | [`percentages`](p5/percentages.py) | ร้อยละ | ค 1.1 ป.5/* | 24 |
 | [`prism`](p5/prism.py) | ปริซึม | ค 2.2 ป.5/4 | 10 |

@@ -416,7 +416,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
          "weight_difference_grams_p5", "add_mixed_units_p5"),
         ("measure_decimal_word_p5", "ribbon_left_p5", "equal_pieces_cm_to_mm_p5", "two_cuts_metres_to_cm_p5",
          "mixed_weight_remaining_kg_p5", "price_per_khit_from_grams_p5", "length_equivalence_statement_p5",
-         "odd_length_equivalence_p5", "length_rate_sentence_p5", "khit_cost_sentence_p5"),
+         "odd_length_equivalence_p5", "length_rate_sentence_p5", "khit_cost_sentence_p5",
+         "related_weights_chain_p5"),
     ),
     # ── ป.6 ──────────────────────────────────────────────────────────────
     (B, "ป.6", "จำนวนเฉพาะ"): (

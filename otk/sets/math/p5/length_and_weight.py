@@ -381,3 +381,48 @@ class KhitCostSentenceP5(ChoiceType):
         return (f"ผักชีราคาขีดละ {price} บาท ซื้อ {_dec(kg)} กิโลกรัม ราคารวมหาได้ด้วยนิพจน์ใด",
                 f"({_dec(kg)} × 10) × {price}",
                 [f"({_dec(kg)} × 1) × {price}",f"({_dec(kg)} ÷ 10) × {price}",f"({_dec(kg)} ÷ 100) × {price}"])
+
+
+# ── Salesian ป.5 word-problem final 4706 (1/2564), 2026-12 ──
+from otk.core.content import text as _text  # noqa: E402
+
+_P5_4706 = "openthaiknowledge-bank/mathematics/level/primary-5/4706-5-2564-1-3.pdf"
+
+
+def _kg(grams: int) -> str:
+    return f"{Decimal(grams) / 1000:f}".rstrip("0").rstrip(".") + " กิโลกรัม"
+
+
+@question_type("math.related_weights_chain_p5", display_name={"th": "น้ำหนักที่สัมพันธ์กันเป็นทอด ๆ"}, level={"th": "ป.5"}, topic="ความยาวและน้ำหนัก")
+class RelatedWeightsChainP5(ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P5_4706}, ข้อ 20",))
+    HINT = "เปลี่ยนขีดเป็นกิโลกรัม (1 ขีด = 0.1 กิโลกรัม) หาน้ำหนักทีละตัวตามลำดับ แล้วรวมเฉพาะสิ่งที่โจทย์ถาม"
+
+    def build(self, rng: Random, **params):
+        question = super().build(rng, **params)
+        question.hint = [_text(self.HINT)]
+        return question
+
+    def compose(self, rng: Random):
+        while True:
+            base, khit, times = rng.randint(1, 9) * 100, rng.randint(2, 9), rng.choice((2, 3))
+            middle = base + 100 * khit
+            answer = middle * (times + 1)
+            # Below: the last animal only; ขีด read as 10 grams; the multiple
+            # taken of the first animal instead. Above: ขีด read as a kilogram;
+            # all three animals added.
+            pool_below = [middle * times, (base + 10 * khit) * (times + 1), base * times + middle]
+            pool_above = [(base + 1000 * khit) * (times + 1), answer + base]
+            below = [v for v in dict.fromkeys(pool_below) if 0 < v < answer]
+            above = [v for v in dict.fromkeys(pool_above) if v > answer]
+            counts = [k for k in (1, 2, 3) if k <= len(below) and 3 - k <= len(above)]
+            if counts:
+                k = rng.choice(counts)
+                wrongs = below[:k] + above[:3 - k]
+                break
+        first, second, third = rng.choice((("กุ้ง", "ปู", "ปลา"), ("มะนาว", "ส้ม", "มะม่วง"),
+                                          ("ลูกแมว", "ลูกสุนัข", "ลูกแพะ")))
+        word = {2: "สองเท่า", 3: "สามเท่า"}[times]
+        return (f"{second}หนักกว่า{first} {khit} ขีด และ{third}หนักเป็น{word}ของ{second} "
+                f"ถ้า{first}หนัก {_kg(base)} {third}และ{second}หนักรวมกันกี่กิโลกรัม",
+                _kg(answer), [_kg(v) for v in wrongs])

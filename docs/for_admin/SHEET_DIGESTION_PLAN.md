@@ -594,6 +594,34 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-03 — Four Primary 1 and 5 papers, one weight-chain set
+
+- Continued at the thinnest grades, ป.1 (162) and ป.5 (163), with four
+  Salesian word-problem finals:
+  - `mathematics/level/primary-1/3987-1-2563-1-3.pdf` (1/2563): 20 items and a
+    fill-in, digest item 21.
+  - `mathematics/level/primary-1/3990-1-2563-1-3.pdf` (1/2563): 20 items.
+  - `mathematics/level/primary-5/4706-5-2564-1-3.pdf` (1/2564): fractions and
+    decimal measures, 20 items.
+  - `mathematics/level/primary-5/4697-5-2564-2-3.pdf` (2/2564): percent and
+    the unitary method, 20 items and two fill-ins.
+
+  All 83 answers were recomputed and agree with the printed keys.
+- **Sets.** Existing units cover both ป.1 papers and all but one ป.5 item.
+  The one new set is `related_weights_chain_p5`, from 4706 item 20: B is k ขีด
+  heavier than A, C is 2 or 3 times B, and the question asks for C + B.
+  - Its named slips are: ขีด read as 10 g or as 1 kg, the multiple taken of
+    A, C alone, and all three added.
+  - The set draws how many slips fall below the answer, and
+    `test_math_bank_primary5_chain.py` rebuilds the weights in grams and
+    checks the rank spread.
+- **Claims.** `docs/for_admin/sheet_digestion_primary15_four.py` claims all
+  83 items exactly once. Knowledge validation: 2,156 units, zero problems.
+  All four papers reach generated.
+- ป.5 rises from 163 to 164 sets; ป.1 stays at 162.
+- **Validation.** The targeted batch passed (35,187 passed, 15 skipped), and
+  all earlier golden draws are unchanged. Ruff passes.
+
 ### 2026-12-03 — Three Primary 4 and 5 fraction, decimal and volume sets
 
 - With ป.4 and ป.5 thinnest at 162 maths sets, digested four Salesian
