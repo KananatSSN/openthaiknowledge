@@ -4764,6 +4764,30 @@ SCIENCE_PLACEMENTS.update({
     "phys.tpho2565_q22": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), 'แม่เหล็กถาวรและสนามแม่เหล็ก', "outside_scope"),
 })
 # END TPhO 2565
+
+# TPhO 2566: first mechanics wave.
+SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
+    "phys.tpho2566_q01",
+    "phys.tpho2566_q02",
+    "phys.tpho2566_q03",
+    "phys.tpho2566_q04",
+    "phys.tpho2566_q05",
+    "phys.tpho2566_q06",
+    "phys.tpho2566_q07",
+    "phys.tpho2566_q08",
+    "phys.tpho2566_q09",
+})
+SCIENCE_PLACEMENTS.update({
+    "phys.tpho2566_q01": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กลศาสตร์การสัมผัส", "outside_scope"),
+    "phys.tpho2566_q02": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กลศาสตร์การสัมผัส", "outside_scope"),
+    "phys.tpho2566_q03": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กลศาสตร์การสัมผัส", "outside_scope"),
+    "phys.tpho2566_q04": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กลศาสตร์การสัมผัส", "outside_scope"),
+    "phys.tpho2566_q05": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กลศาสตร์การสัมผัส", "outside_scope"),
+    "phys.tpho2566_q06": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กลศาสตร์การสัมผัส", "outside_scope"),
+    "phys.tpho2566_q07": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กลศาสตร์การสัมผัส", "outside_scope"),
+    "phys.tpho2566_q08": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กลศาสตร์การสัมผัส", "outside_scope"),
+    "phys.tpho2566_q09": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กลศาสตร์การสัมผัส", "outside_scope"),
+})
 SCIENCE_KEYS = frozenset(SCIENCE_PLACEMENTS)
 
 # Cohorts whose review gate is still open, under the name the reviewer knows them
