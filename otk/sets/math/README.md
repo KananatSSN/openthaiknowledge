@@ -2,7 +2,7 @@
 
 # คณิตศาสตร์ (`math`)
 
-2,742 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
+2,743 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
 
 ## p1 — ป.1
 
@@ -70,7 +70,7 @@
 | [`multiply`](p4/multiply.py) | การคูณยาว | ค 1.1 ป.4/9 | 11 |
 | [`place_value`](p4/place_value.py) | ค่าประจำหลัก | ค 1.1 ป.4/* | 11 |
 | [`rectangles`](p4/rectangles.py) | สี่เหลี่ยมมุมฉาก | ค 2.2 ป.4/* | 12 |
-| [`time`](p4/time.py) | เวลา | ค 2.1 ป.4/* | 23 |
+| [`time`](p4/time.py) | เวลา | ค 2.1 ป.4/* | 24 |
 
 ## p5 — ป.5
 

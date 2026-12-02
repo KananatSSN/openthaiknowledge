@@ -21,6 +21,10 @@
     {
      "sheet": "mathematics/level/primary-1/4012-1-2565-1-2.pdf",
      "item": 20
+    },
+    {
+     "sheet": "mathematics/level/primary-1/3988-1-2563-1-2.pdf",
+     "item": 20
     }
    ],
    "covered_by": [
@@ -45,6 +49,26 @@
     }
    ],
    "covered_by": []
+  },
+  {
+   "id": "math.primary1.solid-identification",
+   "kind": "procedure",
+   "title": "บอกชื่อรูปเรขาคณิตสามมิติจากภาพ เช่น กรวย ทรงกระบอก ทรงกลม",
+   "statement": "บอกชื่อรูปเรขาคณิตสามมิติจากภาพ เช่น กรวย ทรงกระบอก ทรงกลม",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "บอกชื่อรูปเรขาคณิตสามมิติจากภาพ เช่น กรวย ทรงกระบอก ทรงกลม",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-1/3991-1-2563-1-2.pdf",
+     "item": 20
+    }
+   ],
+   "covered_by": [
+    "math.solid_picture_p1"
+   ]
   }
  ]
 }

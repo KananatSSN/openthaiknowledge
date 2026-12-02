@@ -509,3 +509,67 @@ class TasksInHoursP4(_ChoiceType):
         label = lambda v: f"{v} {unit}"
         return (f"{maker}{thing} 1 {unit} ใช้เวลา {each} นาที ถ้า{maker}ใช้เวลา{thing}ทั้งหมด {hours} ชั่วโมง "
                 f"จะ{thing}ได้กี่{unit}", label(answer), [label(v) for v in wrongs])
+
+
+# ── Salesian ป.4 concept final 4504 (2/2563), 2026-12 ──
+_P4_4504 = "openthaiknowledge-bank/mathematics/level/primary-4/4504-4-2563-2-2.pdf"
+_STATIONS = ("กรุงเทพฯ", "อยุธยา", "ลพบุรี", "นครสวรรค์", "พิษณุโลก")
+_TRAINS = ("เร็ว 109", "ด่วน 7", "ด่วนพิเศษ 9", "ธรรมดา 201")
+
+
+@question_type("math.train_timetable_p4", display_name={"th": "อ่านตารางเวลาเดินรถไฟ"}, level={"th": "ป.4"}, topic="เวลา")
+class TrainTimetableP4(_ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P4_4504}, ข้อ 7–10",))
+    HINT = "อ่านแถวของสถานีและคอลัมน์ของขบวนรถให้ตรงกัน เครื่องหมาย - หมายถึงขบวนนั้นไม่จอดสถานีนั้น"
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+    def compose(self, rng: Random):
+        trains = list(_TRAINS)
+        rng.shuffle(trains)
+        while True:
+            starts = sorted(rng.sample(range(330, 720, 5), 4))
+            times = {}
+            for train, start in zip(trains, starts):
+                t = start
+                for station in _STATIONS:
+                    times[train, station] = t
+                    t += rng.randrange(35, 125, 5)
+            if len({times[tr, _STATIONS[-1]] for tr in trains}) == 4:
+                break
+        # One middle station where only one train stops.
+        lone_station = rng.choice(_STATIONS[1:-1])
+        lone_train = rng.choice(trains)
+        for train in trains:
+            if train != lone_train:
+                times[train, lone_station] = None
+
+        def clock(t):
+            return f"{t // 60:02d}.{t % 60:02d} น."
+
+        rows = " ; ".join(station + " | " + " | ".join(clock(times[tr, station]) if times[tr, station] is not None
+                                                      else "-" for tr in trains)
+                          for station in _STATIONS)
+        table = f"ตารางเวลาเดินรถไฟ (สถานี | {' | '.join(trains)}): {rows} (เครื่องหมาย - คือไม่จอดสถานีนั้น) "
+        kind = rng.randrange(3)
+        if kind == 0:
+            train = rng.choice(trains)
+            station = rng.choice([s for s in _STATIONS[1:] if times[train, s] is not None])
+            answer = times[train, station]
+            # The row read for a neighbouring station, or the column for
+            # another train.
+            pool = [times[train, s] for s in _STATIONS if s != station]
+            pool += [times[t, station] for t in trains if t != train]
+            pool = [v for v in dict.fromkeys(pool) if v is not None and v != answer]
+            rng.shuffle(pool)
+            return (table + f"รถไฟขบวน{train}ออกจากสถานี{station}เวลาใด", clock(answer),
+                    [clock(v) for v in pool[:3]])
+        others = [t for t in trains if t != lone_train]
+        if kind == 1:
+            return (table + f"รถไฟขบวนใดจอดสถานี{lone_station}", lone_train, others)
+        last = _STATIONS[-1]
+        first = min(trains, key=lambda t: times[t, last])
+        return (table + f"รถไฟขบวนใดถึงสถานี{last}เร็วที่สุด", first, [t for t in trains if t != first])

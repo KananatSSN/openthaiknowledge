@@ -90,6 +90,95 @@
    "covered_by": [
     "math.decimal_related_total_p4"
    ]
+  },
+  {
+   "id": "math.primary4.decimal-reading",
+   "kind": "procedure",
+   "title": "อ่านทศนิยมโดยอ่านจำนวนนับหน้าจุด แล้วอ่านเลขโดดหลังจุดทีละตัว",
+   "statement": "อ่านทศนิยมโดยอ่านจำนวนนับหน้าจุด แล้วอ่านเลขโดดหลังจุดทีละตัว",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "อ่านทศนิยมโดยอ่านจำนวนนับหน้าจุด แล้วอ่านเลขโดดหลังจุดทีละตัว",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4507-4-2563-2-2.pdf",
+     "item": 11
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4507-4-2563-2-2.pdf",
+     "item": 12
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4507-4-2563-2-2.pdf",
+     "item": 13
+    }
+   ],
+   "covered_by": [
+    "math.decimal_reading_p4"
+   ]
+  },
+  {
+   "id": "math.primary4.decimal-place-value",
+   "kind": "procedure",
+   "title": "บอกหลักและค่าของเลขโดดในทศนิยม และเขียนทศนิยมในรูปกระจาย",
+   "statement": "บอกหลักและค่าของเลขโดดในทศนิยม และเขียนทศนิยมในรูปกระจาย",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "บอกหลักและค่าของเลขโดดในทศนิยม และเขียนทศนิยมในรูปกระจาย",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4507-4-2563-2-2.pdf",
+     "item": 14
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4507-4-2563-2-2.pdf",
+     "item": 15
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4507-4-2563-2-2.pdf",
+     "item": 18
+    }
+   ],
+   "covered_by": [
+    "math.decimal_place_value"
+   ]
+  },
+  {
+   "id": "math.primary4.decimal-order",
+   "kind": "procedure",
+   "title": "เปรียบเทียบทศนิยมทีละหลักจากซ้ายไปขวา ศูนย์ท้ายทศนิยมไม่เปลี่ยนค่า",
+   "statement": "เปรียบเทียบทศนิยมทีละหลักจากซ้ายไปขวา ศูนย์ท้ายทศนิยมไม่เปลี่ยนค่า",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "เปรียบเทียบทศนิยมทีละหลักจากซ้ายไปขวา ศูนย์ท้ายทศนิยมไม่เปลี่ยนค่า",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4507-4-2563-2-2.pdf",
+     "item": 16
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4507-4-2563-2-2.pdf",
+     "item": 17
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4507-4-2563-2-2.pdf",
+     "item": 19
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4507-4-2563-2-2.pdf",
+     "item": 20
+    }
+   ],
+   "covered_by": [
+    "math.decimal_compare_p4",
+    "math.decimal_between_p4"
+   ]
   }
  ]
 }

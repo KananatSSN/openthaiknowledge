@@ -594,6 +594,36 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-03 — Four Salesian concept papers, a train-timetable set
+
+- Word-problem papers had stopped adding sets, so I moved on to the ฉบับที่ 2
+  ความเข้าใจ (concept) papers. All four are finals with 20 multiple-choice
+  items each:
+  - `mathematics/level/primary-1/3988-1-2563-1-2.pdf` (1/2563)
+  - `mathematics/level/primary-1/3991-1-2563-1-2.pdf` (1/2563)
+  - `mathematics/level/primary-4/4504-4-2563-2-2.pdf` (2/2563)
+  - `mathematics/level/primary-4/4507-4-2563-2-2.pdf` (2/2563)
+
+  The transcripts describe the pictures in brackets: counted birds, ordinal
+  rows, shapes, and a Bangkok–Hat Yai timetable. All 80 answers were
+  recomputed and agree with the printed keys.
+- **Sets.** The only gap is the timetable (4504 items 7–10). The new set is
+  `train_timetable_p4`, placed in `math_stages.py`.
+  - It builds a four-train, five-station table with one station where only
+    one train stops.
+  - It asks for one of three things: a train's time at a station (the
+    distractors are row and column slips), which train stops there, or which
+    train arrives first.
+  - `test_math_bank_primary4_timetable.py` parses the printed table back
+    into a grid and answers from it.
+- **Claims.** `docs/for_admin/sheet_digestion_concepts14_four.py` claims all
+  80 items exactly once, adding fourteen units. Knowledge validation: 2,170
+  units, zero problems. All four papers reach generated.
+- ป.4 rises from 164 to 165 sets.
+- **Validation.** The targeted batch passed (34,275 passed, 15 skipped, plus
+  the 302 timetable checks), and all earlier golden draws are unchanged. Ruff
+  passes.
+
 ### 2026-12-03 — Four Primary 1 and 5 papers, one weight-chain set
 
 - Continued at the thinnest grades, ป.1 (162) and ป.5 (163), with four

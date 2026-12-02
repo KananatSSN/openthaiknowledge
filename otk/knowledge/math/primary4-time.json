@@ -345,6 +345,10 @@
     {
      "sheet": "mathematics/level/primary-4/4540-4-2567-2-2.pdf",
      "item": 6
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4504-4-2563-2-2.pdf",
+     "item": 4
     }
    ],
    "covered_by": [
@@ -433,10 +437,111 @@
     {
      "sheet": "mathematics/level/primary-4/4527-4-2565-2-3.pdf",
      "item": 10
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4504-4-2563-2-2.pdf",
+     "item": 2
     }
    ],
    "covered_by": [
     "math.end_time_after_duration_p4"
+   ]
+  },
+  {
+   "id": "math.primary4.days-weeks-sentence",
+   "kind": "procedure",
+   "title": "เปลี่ยนวันเป็นสัปดาห์และวันโดยหารด้วย 7 เศษคือจำนวนวันที่เหลือ",
+   "statement": "เปลี่ยนวันเป็นสัปดาห์และวันโดยหารด้วย 7 เศษคือจำนวนวันที่เหลือ",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "เปลี่ยนวันเป็นสัปดาห์และวันโดยหารด้วย 7 เศษคือจำนวนวันที่เหลือ",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4504-4-2563-2-2.pdf",
+     "item": 1
+    }
+   ],
+   "covered_by": [
+    "math.days_to_weeks_p4"
+   ]
+  },
+  {
+   "id": "math.primary4.before-noon",
+   "kind": "procedure",
+   "title": "เวลาก่อนเที่ยงวันคือเวลาตั้งแต่ 0.00 น. ถึงก่อน 12.00 น.",
+   "statement": "เวลาก่อนเที่ยงวันคือเวลาตั้งแต่ 0.00 น. ถึงก่อน 12.00 น.",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "เวลาก่อนเที่ยงวันคือเวลาตั้งแต่ 0.00 น. ถึงก่อน 12.00 น.",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4504-4-2563-2-2.pdf",
+     "item": 3
+    }
+   ],
+   "covered_by": [
+    "math.clock_period_to_24h_p2"
+   ]
+  },
+  {
+   "id": "math.primary4.mixed-unit-duration-statement",
+   "kind": "procedure",
+   "title": "เปลี่ยนอายุหรือระยะเวลาเป็นหน่วยเดียวกัน (เดือน หรือ นาที) แล้วจึงเปรียบเทียบ",
+   "statement": "เปลี่ยนอายุหรือระยะเวลาเป็นหน่วยเดียวกัน (เดือน หรือ นาที) แล้วจึงเปรียบเทียบ",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "เปลี่ยนอายุหรือระยะเวลาเป็นหน่วยเดียวกัน (เดือน หรือ นาที) แล้วจึงเปรียบเทียบ",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4504-4-2563-2-2.pdf",
+     "item": 5
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4504-4-2563-2-2.pdf",
+     "item": 6
+    }
+   ],
+   "covered_by": [
+    "math.longest_duration_p4",
+    "math.time_units_p4"
+   ]
+  },
+  {
+   "id": "math.primary4.train-timetable",
+   "kind": "procedure",
+   "title": "อ่านตารางเวลาเดินรถไฟ: จับแถวสถานีกับคอลัมน์ขบวนรถ เครื่องหมาย - คือไม่จอด",
+   "statement": "อ่านตารางเวลาเดินรถไฟ: จับแถวสถานีกับคอลัมน์ขบวนรถ เครื่องหมาย - คือไม่จอด",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "อ่านตารางเวลาเดินรถไฟ: จับแถวสถานีกับคอลัมน์ขบวนรถ เครื่องหมาย - คือไม่จอด",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4504-4-2563-2-2.pdf",
+     "item": 7
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4504-4-2563-2-2.pdf",
+     "item": 8
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4504-4-2563-2-2.pdf",
+     "item": 9
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4504-4-2563-2-2.pdf",
+     "item": 10
+    }
+   ],
+   "covered_by": [
+    "math.train_timetable_p4"
    ]
   }
  ]

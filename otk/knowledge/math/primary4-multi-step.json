@@ -414,6 +414,22 @@
     {
      "sheet": "mathematics/level/primary-4/4540-4-2567-2-2.pdf",
      "item": 20
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4504-4-2563-2-2.pdf",
+     "item": 11
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4504-4-2563-2-2.pdf",
+     "item": 12
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4504-4-2563-2-2.pdf",
+     "item": 13
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4504-4-2563-2-2.pdf",
+     "item": 20
     }
    ],
    "covered_by": [
@@ -483,6 +499,46 @@
    ],
    "covered_by": [
     "math.two_step_word_problem_p4"
+   ]
+  },
+  {
+   "id": "math.primary4.two-step-story-sentence",
+   "kind": "procedure",
+   "title": "เขียนประโยคสัญลักษณ์สองขั้นตอนจากโจทย์ โดยใส่วงเล็บรอบขั้นที่ทำก่อน",
+   "statement": "เขียนประโยคสัญลักษณ์สองขั้นตอนจากโจทย์ โดยใส่วงเล็บรอบขั้นที่ทำก่อน",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "เขียนประโยคสัญลักษณ์สองขั้นตอนจากโจทย์ โดยใส่วงเล็บรอบขั้นที่ทำก่อน",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4504-4-2563-2-2.pdf",
+     "item": 14
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4504-4-2563-2-2.pdf",
+     "item": 15
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4504-4-2563-2-2.pdf",
+     "item": 16
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4504-4-2563-2-2.pdf",
+     "item": 17
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4504-4-2563-2-2.pdf",
+     "item": 18
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4504-4-2563-2-2.pdf",
+     "item": 19
+    }
+   ],
+   "covered_by": [
+    "math.two_step_sentence_p4"
    ]
   }
  ]

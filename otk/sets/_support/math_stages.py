@@ -308,7 +308,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
          "average_task_duration_p4", "repeated_seconds_duration_p4",
          "clock_hands_from_minutes_p4", "inclusive_date_weeks_p4", "approximate_months_days_p4",
          "schedule_duration_p4", "departure_cutoff_p4", "fractional_year_weeks_p4", "periodic_schedule_p4",
-         "end_time_after_duration_p4", "tasks_in_hours_p4"),
+         "end_time_after_duration_p4", "tasks_in_hours_p4", "train_timetable_p4"),
     ),
     (B, "ป.4", "เส้นตรงและมุม"): (
         ("classify_line", "line_ray_picture_p4", "classify_angle", "angle_kind_picture_p4", "name_angle_p4"),
