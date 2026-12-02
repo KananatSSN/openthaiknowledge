@@ -263,3 +263,89 @@ class ShareDecimalLitresP3(ChoiceType):
         return (f"น้ำส้ม {litres} ลิตร แบ่งใส่แก้ว {cups} ใบเท่า ๆ กัน หมดพอดี "
                 "แต่ละแก้วมีน้ำส้มกี่มิลลิลิตร",str(total//cups),
                 [str(total),str(each*10),str(each//10)])
+
+
+_P3_4351 = "openthaiknowledge-bank/mathematics/level/primary-3/4351-3-2565-1-3.pdf"
+
+
+def _l_ml(ml: int) -> str:
+    litres, rest = divmod(ml, 1000)
+    if not litres:
+        return f"{rest} มิลลิลิตร"
+    return f"{litres} ลิตร {rest} มิลลิลิตร" if rest else f"{litres} ลิตร"
+
+
+@question_type("math.mixed_capacity_sum_p3", display_name={"th": "รวมปริมาตรลิตรมิลลิลิตรที่มีการทด"}, level={"th": "ป.3"}, topic="ปริมาตรและความจุ")
+class MixedCapacitySumP3(ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P3_4351}, ข้อ 6, 9",))
+    HINT = "บวกมิลลิลิตรก่อน ถ้าเกิน 1,000 มิลลิลิตรให้ทดเป็น 1 ลิตร แล้วจึงบวกลิตร"
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+    def compose(self, rng: Random):
+        while True:
+            a = rng.randint(1, 40) * 1000 + rng.randrange(10, 1000, 10)
+            b = rng.randint(1, 30) * 1000 + rng.randrange(10, 1000, 10)
+            if a % 1000 + b % 1000 > 1000:
+                break
+        total = a + b
+        litres, rest = divmod(total, 1000)
+        # Carry forgotten, carried twice, and the leftover มิลลิลิตร written one
+        # place too high (20 read as 200).
+        candidates = [total - 1000, total + 1000]
+        candidates.append(litres * 1000 + (rest * 10 if rest < 100 else rest // 10))
+        wrongs = [_l_ml(v) for v in candidates if v != total]
+        if rng.choice((False, True)):
+            stem = (f"โอ่งใบหนึ่งใส่น้ำครั้งแรก {_l_ml(a)} ครั้งที่สอง {_l_ml(b)} "
+                    "แล้วน้ำเต็มโอ่งพอดี โอ่งใบนี้มีความจุกี่ลิตร กี่มิลลิลิตร")
+        else:
+            stem = (f"ผสมน้ำองุ่น {_l_ml(a)} กับน้ำส้ม {_l_ml(b)} ลงในภาชนะใบเดียวกัน "
+                    "ภาชนะต้องมีความจุอย่างน้อยกี่ลิตร กี่มิลลิลิตร")
+        return stem, _l_ml(total), wrongs
+
+
+@question_type("math.capacity_top_up_p3", display_name={"th": "หาปริมาตรที่ต้องเติมให้เต็มภาชนะ"}, level={"th": "ป.3"}, topic="ปริมาตรและความจุ")
+class CapacityTopUpP3(ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P3_4351}, ข้อ 7–8, 10",))
+    HINT = "ความจุ − ปริมาตรที่มีอยู่ = ส่วนที่ต้องเติม ถ้ามิลลิลิตรลบไม่พอให้กระจาย 1 ลิตรเป็น 1,000 มิลลิลิตร"
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+    def compose(self, rng: Random):
+        while True:
+            stem, right, wrongs = self._compose_once(rng)
+            if len({right, *wrongs}) == 4:
+                return stem, right, wrongs
+
+    def _compose_once(self, rng: Random):
+        form = rng.choice(("mixed", "half", "ml"))
+        if form == "ml":
+            capacity = rng.randint(1, 2) * 1000
+            have = rng.choice((150, 200, 250, 300, 400, 450))
+            said = f"{have} มิลลิลิตร"
+        else:
+            while True:
+                capacity = rng.randint(4, 15) * 1000 + rng.randrange(100, 500, 100)
+                have = (rng.randint(2, capacity // 1000 - 1) * 1000
+                        + (500 if form == "half" else rng.randrange(600, 1000, 100)))
+                if have < capacity and have % 1000 > capacity % 1000:
+                    break
+            said = (f"{have // 1000} ลิตรครึ่ง" if form == "half" else _l_ml(have))
+        need = capacity - have
+        # Borrow forgotten (parts subtracted the other way), a whole litre too
+        # many, and the two amounts added (or, for a bare มิลลิลิตร amount, the
+        # given amount read back as the answer).
+        no_borrow = (capacity // 1000 - have // 1000) * 1000 + abs(capacity % 1000 - have % 1000)
+        candidates = [no_borrow, need + 1000, capacity + have if form != "ml" else have]
+        wrongs = [_l_ml(v) for v in candidates if v > 0 and v != need]
+        if form == "ml":
+            return (f"ขวดใบใหญ่จุนม {_l_ml(capacity)} ขวดใบเล็กจุนม {said} "
+                    "ขวดทั้งสองใบมีความจุต่างกันเท่าไร", _l_ml(need), wrongs)
+        return (f"ถังใบหนึ่งมีน้ำอยู่ {said} ถังมีความจุ {_l_ml(capacity)} "
+                "ต้องเติมน้ำอีกเท่าไรน้ำจึงจะเต็มถัง", _l_ml(need), wrongs)

@@ -594,6 +594,39 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-02 — Eight Primary 3 weight, capacity and add-subtract story sets
+
+- Continued the text-first strand at ป.3, thinnest at 154 maths sets. Two
+  word-problem papers with a readable text layer:
+  - `mathematics/level/primary-3/4351-3-2565-1-3.pdf`: Salesian joint final
+    1/2565, 20 multiple-choice items and 2 fill-ins (digest items 21-22).
+  - `mathematics/level/primary-3/4360-3-2567-2-3.pdf`: 2/2567, 20 items.
+  
+  Transcribed by `sheet-transcriber` subagents against the renders, with the
+  image-only answer sheets read visually. All 42 answers were recomputed and
+  agree with the printed keys. 4351's `(จ.33)` indicator codes were removed
+  from its stems, as 4360's were. 4351 item 15 "มากกว่า 5 เท่าของ" is keyed as
+  plain 5 times; the new set says "เป็น 5 เท่าของ".
+- **Sets.** Eight new generators, each placed in `math_stages.py` so no
+  existing set changes stage or draws:
+  - `mixed_weight_result_p3`, `khit_gram_total_p3`: kg-g with carry or borrow,
+    ขีด/กรัม/decimal kg.
+  - `mixed_capacity_sum_p3`, `capacity_top_up_p3`: L-mL with carry, filling up
+    to capacity, "ลิตรครึ่ง".
+  - `which_larger_by_how_much_p3`, `cheaper_then_total_p3`,
+    `income_then_expense_p3`: large-number stories.
+  - `times_as_much_p3`.
+  
+  Distractors are the forgotten carry or borrow, the wrong unit factor, the
+  opposite operation and one-step answers. `test_math_bank_primary3_eight.py`
+  recomputes every visible answer from the stem by a separate route.
+- **Claims.** `docs/for_admin/sheet_digestion_primary3_eight.py` claims all 42
+  items exactly once, adding seven units and reusing seven. Knowledge
+  validation: 2,105 units, zero problems. Both papers reach generated.
+- ป.3 rises from 154 to 162 sets. Next thinnest: ป.5 (156), then ป.2 (157).
+- **Validation.** The targeted batch passed (33,196 passed, 15 skipped), and
+  all earlier golden draws are unchanged. Ruff passes.
+
 ### 2026-12-02 — University course exams (exam-venue)
 
 - **Scope.** All 93 university files, transcribed by `sheet-transcriber`

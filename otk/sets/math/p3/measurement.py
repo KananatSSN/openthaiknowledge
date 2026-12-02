@@ -380,3 +380,85 @@ class LengthEstimationErrorP3(ChoiceType):
         wrongs=list(dict.fromkeys(label(v) for v in values if v!=error))
         return (f"คาดคะเนเชือกยาว {estimate} เมตร วัดจริงได้ {m} เมตร {cm} เซนติเมตร "
                 "คาดคะเนคลาดเคลื่อนไปเท่าใด",label(error),wrongs)
+
+
+_P3_4351 = "openthaiknowledge-bank/mathematics/level/primary-3/4351-3-2565-1-3.pdf"
+
+
+def _kg_g(grams: int) -> str:
+    kg, g = divmod(grams, 1000)
+    return f"{kg} กิโลกรัม {g} กรัม" if g else f"{kg} กิโลกรัม"
+
+
+@question_type("math.mixed_weight_result_p3", display_name={"th": "บวกหรือลบน้ำหนักกิโลกรัมกรัมแล้วตอบหน่วยผสม"}, level={"th": "ป.3"}, topic="การวัด")
+class MixedWeightResultP3(ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P3_4351}, ข้อ 1, 4–5",))
+    HINT = "เปลี่ยนน้ำหนักทั้งหมดเป็นกรัมก่อน (1 กิโลกรัม = 1,000 กรัม) คำนวณ แล้วแยกกลับเป็นกิโลกรัมกับกรัม"
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+    def compose(self, rng: Random):
+        first, second = rng.sample(("ถั่วลิสง", "เนื้อหมู", "ไก่", "ข้าวสาร", "แป้ง", "น้ำตาล"), 2)
+        add = rng.choice((False, True))
+        while True:
+            a = rng.randint(2, 8) * 1000 + rng.randrange(100, 1000, 50)
+            b = rng.randint(1, 3) * 1000 + rng.randrange(100, 1000, 50)
+            # Every draw needs a carry or a borrow across กิโลกรัม/กรัม.
+            if a - b > 1500 and ((a % 1000 + b % 1000 >= 1000) if add else (a % 1000 < b % 1000)):
+                break
+        total = a + b if add else a - b
+        # Carry/borrow forgotten, the opposite operation, and the carry or
+        # borrow applied the wrong way (one กิโลกรัม too many).
+        candidates = (total - 1000 if add else total + 1000, a - b if add else a + b,
+                      total + 1000 if add else total - 1000)
+        wrongs = [_kg_g(v) for v in candidates if v > 0 and v != total]
+        if add:
+            stem = (f"{first}หนัก {_kg_g(a)} {second}หนัก {_kg_g(b)} "
+                    "ทั้งสองอย่างหนักรวมกันกี่กิโลกรัม กี่กรัม")
+        else:
+            stem = (f"ซื้อ{first}และ{second}หนักรวม {_kg_g(a)} {second}หนัก {_kg_g(b)} "
+                    f"{first}หนักกี่กิโลกรัม กี่กรัม")
+        return stem, _kg_g(total), wrongs
+
+
+@question_type("math.khit_gram_total_p3", display_name={"th": "รวมหรือเปรียบเทียบน้ำหนักที่ใช้ขีด กรัม และกิโลกรัม"}, level={"th": "ป.3"}, topic="การวัด")
+class KhitGramTotalP3(ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P3_4351}, ข้อ 2–3",))
+    HINT = "จำว่า 1 ขีด = 100 กรัม และ 1 กิโลกรัม = 10 ขีด เปลี่ยนให้เป็นหน่วยเดียวกันก่อนคำนวณ"
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+    def compose(self, rng: Random):
+        while True:
+            stem, right, wrongs = self._compose_once(rng)
+            if len({right, *wrongs}) == 4:
+                return stem, right, wrongs
+
+    def _compose_once(self, rng: Random):
+        if rng.choice((False, True)):
+            khit = rng.sample(range(1, 10), 2)
+            grams = rng.randrange(100, 1000, 100)
+            names = rng.sample(("เกลือ", "พริกไทย", "กระเทียม", "น้ำตาล", "หอมแดง"), 3)
+            total = 100 * sum(khit) + grams
+            # ขีด taken as 10 กรัม or 1,000 กรัม, or the กรัม item left out.
+            wrongs = [10 * sum(khit) + grams, 1000 * sum(khit) + grams, 100 * sum(khit)]
+            stem = (f"แม่ใช้{names[0]} {khit[0]} ขีด {names[1]} {grams} กรัม "
+                    f"และ{names[2]} {khit[1]} ขีด ชั่งรวมกันได้กี่กรัม")
+            label = lambda v: f"{v:,} กรัม"
+            return stem, label(total), [label(v) for v in wrongs if v != total]
+        big, small = sorted(rng.sample(range(2, 10), 2), reverse=True)
+        half = rng.choice((0, 5))
+        # Both weights share the decimal part, so the difference is whole kg.
+        diff = (big - small) * 10
+        # Answered in กิโลกรัม, 1 กิโลกรัม taken as 100 ขีด, or the weights added.
+        wrongs = [big - small, (big - small) * 100, (big + small) * 10 + (10 if half else 0)]
+        label = lambda v: f"{v} ขีด"
+        a, b = (f"{big}.{half}", f"{small}.{half}") if half else (str(big), str(small))
+        return (f"ปลาทูหนัก {a} กิโลกรัม กุ้งหนัก {b} กิโลกรัม ปลาทูหนักกว่ากุ้งกี่ขีด",
+                label(diff), [label(v) for v in wrongs if v != diff and v > 0])

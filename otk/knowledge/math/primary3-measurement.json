@@ -144,6 +144,26 @@
     {
      "sheet": "mathematics/level/primary-3/4354-3-2565-1-3.pdf",
      "item": 20
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4360-3-2567-2-3.pdf",
+     "item": 16
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4360-3-2567-2-3.pdf",
+     "item": 17
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4360-3-2567-2-3.pdf",
+     "item": 18
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4360-3-2567-2-3.pdf",
+     "item": 19
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4360-3-2567-2-3.pdf",
+     "item": 20
     }
    ],
    "covered_by": [
@@ -212,6 +232,58 @@
    ],
    "covered_by": [
     "math.length_estimation_error_p3"
+   ]
+  },
+  {
+   "id": "math.primary3.mixed-weight-result",
+   "kind": "procedure",
+   "title": "บวกหรือลบน้ำหนักกิโลกรัมกับกรัมโดยทดหรือกระจาย 1 กิโลกรัม = 1,000 กรัม แล้วตอบเป็นหน่วยผสม",
+   "statement": "บวกหรือลบน้ำหนักกิโลกรัมกับกรัมโดยทดหรือกระจาย 1 กิโลกรัม = 1,000 กรัม แล้วตอบเป็นหน่วยผสม",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "บวกหรือลบน้ำหนักกิโลกรัมกับกรัมโดยทดหรือกระจาย 1 กิโลกรัม = 1,000 กรัม แล้วตอบเป็นหน่วยผสม",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-3/4351-3-2565-1-3.pdf",
+     "item": 1
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4351-3-2565-1-3.pdf",
+     "item": 4
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4351-3-2565-1-3.pdf",
+     "item": 5
+    }
+   ],
+   "covered_by": [
+    "math.mixed_weight_result_p3"
+   ]
+  },
+  {
+   "id": "math.primary3.khit-gram-kilogram",
+   "kind": "procedure",
+   "title": "เปลี่ยนขีดเป็นกรัม (1 ขีด = 100 กรัม) หรือกิโลกรัมเป็นขีด (1 กิโลกรัม = 10 ขีด) ก่อนรวมหรือหาผลต่าง",
+   "statement": "เปลี่ยนขีดเป็นกรัม (1 ขีด = 100 กรัม) หรือกิโลกรัมเป็นขีด (1 กิโลกรัม = 10 ขีด) ก่อนรวมหรือหาผลต่าง",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "เปลี่ยนขีดเป็นกรัม (1 ขีด = 100 กรัม) หรือกิโลกรัมเป็นขีด (1 กิโลกรัม = 10 ขีด) ก่อนรวมหรือหาผลต่าง",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-3/4351-3-2565-1-3.pdf",
+     "item": 2
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4351-3-2565-1-3.pdf",
+     "item": 3
+    }
+   ],
+   "covered_by": [
+    "math.khit_gram_total_p3"
    ]
   }
  ]

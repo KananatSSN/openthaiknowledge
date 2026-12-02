@@ -174,7 +174,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
     (B, "ป.3", "การคูณ"): (
         ("times_table", "multiplication", "multiply_by_tens_p3"),
         ("area_model_p3", "one_digit_multiply", "multiply_2x1", "multiply_3x1_p3", "largest_product_p3"),
-        ("multiply_4x1_p3", "multiplication_word_problem_p3"),
+        ("multiply_4x1_p3", "multiplication_word_problem_p3", "times_as_much_p3"),
     ),
     (B, "ป.3", "การหาร"): (
         ("division_remainder", "divide_by_ten_p3", "half_of_p3"),
@@ -203,18 +203,21 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
     (B, "ป.3", "การบวกและการลบ"): (
         ("add_sub_large_p3", "add_three_four_digit_p3"),
         ("missing_addsub_large_p3", "check_addsub_p3", "missing_digit_add_p3", "largest_result_p3"),
-        ("addsub_word_large_p3", "how_many_more_p3", "money_left_two_buys_p3", "compare_two_sums_p3", "comparison_amount_large_p3", "three_revenues_large_p3", "bracket_missing_number_p3"),
+        ("addsub_word_large_p3", "how_many_more_p3", "money_left_two_buys_p3", "compare_two_sums_p3", "comparison_amount_large_p3", "three_revenues_large_p3", "bracket_missing_number_p3",
+         "which_larger_by_how_much_p3", "cheaper_then_total_p3", "income_then_expense_p3"),
     ),
     (B, "ป.3", "การวัด"): (
         ("measuring_tool_p3", "estimate_measure_p3", "convert_length_p3", "km_m_to_m_p3"),
-        ("convert_weight_p3", "metric_ton_p3", "length_word_problem_p3", "cm_mm_to_mm_p3"),
-        ("weight_word_problem_p3", "route_distance_p3", "weight_comparison_statement_p3", "weight_estimation_error_p3", "mixed_length_result_p3", "longer_than_reference_p3", "length_estimation_error_p3"),
+        ("convert_weight_p3", "khit_gram_total_p3", "metric_ton_p3", "length_word_problem_p3", "cm_mm_to_mm_p3"),
+        ("weight_word_problem_p3", "route_distance_p3", "weight_comparison_statement_p3", "weight_estimation_error_p3", "mixed_length_result_p3", "longer_than_reference_p3", "length_estimation_error_p3",
+         "mixed_weight_result_p3"),
     ),
     (B, "ป.3", "ปริมาตรและความจุ"): (
         ("jug_picture_p3", "convert_volume_p3", "capacity_unit_p3", "l_ml_to_ml_p3"),
         ("kitchen_measures_p3", "bottles_total_ml_p3", "largest_capacity_p3"),
         ("capacity_word_problem_p3", "pours_to_fill_p3", "pour_left_p3",
-         "capacity_comparison_statement_p3", "capacity_estimation_error_p3", "share_decimal_litres_p3"),
+         "capacity_comparison_statement_p3", "capacity_estimation_error_p3", "share_decimal_litres_p3",
+         "mixed_capacity_sum_p3", "capacity_top_up_p3"),
     ),
     (B, "ป.3", "รูปสมมาตร"): (
         ("symmetry_picture_p3", "symmetry_axes", "symmetric_shape_p3", "symmetry_fold_p3"),
