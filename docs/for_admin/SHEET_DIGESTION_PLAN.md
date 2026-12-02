@@ -594,6 +594,238 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-03 — Six Primary 3 capacity, money and multi-step sets
+
+- Continued at ป.3 (162 maths sets) with two Salesian word-problem finals.
+  Each has 20 four-choice items and two fill-ins, digest items 21–22:
+  - `mathematics/level/primary-3/4339-3-2564-1-3.pdf` (1/2564): weight,
+    capacity, ×, ÷, and sentence-to-story.
+  - `mathematics/level/primary-3/4345-3-2565-2-3.pdf` (2/2565): ×, ÷, baht and
+    satang, multi-step.
+
+  All 44 answers were recomputed and agree with the printed keys.
+  - 4345 item 18 reads as "week 3 = 2 × (weeks 1 and 2 combined); how many in
+    week 3", which gives the key's 7,012. The transcriber's literal reading
+    (all three weeks, week 3 = 2 × week 1) gives 6,300, which is not offered.
+    The transcript notes both readings.
+- **Sets.** All six are placed in `math_stages.py`:
+  - `litre_ml_difference_p3`: litres and millilitres, with borrowing.
+  - `per_month_from_period_p3`: half a year as 6 months, a week as 7 days.
+  - `packs_items_price_p3`: packs × items per pack × price each.
+  - `story_for_sentence_p3`: the story for a single × or ÷ sentence. The
+    other choices tell ÷/×, −, + with the same numbers.
+  - `subtract_baht_satang_p3`: baht and satang, with borrowing.
+  - `share_bill_satang_p3`: a decimal-baht bill shared equally.
+
+  Every numeric set draws how many of its named slips fall below the answer;
+  `test_math_bank_primary3_four.py` checks that no sorted position exceeds
+  60%. Two first drafts failed that check: candidates collided, which left
+  one side short. A ten-baht slip on each side fixed them.
+- **Claims.** `docs/for_admin/sheet_digestion_primary3_four.py` claims all 44
+  items exactly once, adding nine units and reusing fourteen. Knowledge
+  validation: 2,141 units, zero problems. Both papers reach generated.
+- ป.3 rises from 162 to 168 sets.
+- **Validation.** The targeted batch passed (35,068 passed, 15 skipped), and
+  all earlier golden draws are unchanged. Ruff passes.
+
+### 2026-12-03 — Two Primary 2 discount and pooled-packing sets
+
+- With ป.1 to ป.5 level at 162 maths sets, continued at ป.2 with two Salesian
+  word-problem papers:
+  - `mathematics/level/primary-2/4172-2-2565-1-3.pdf` (midterm 1/2565): 20
+    three-choice three-digit add and subtract stories.
+  - `mathematics/level/primary-2/4151-2-2564-2-3.pdf` (final 2/2564): 20
+    three-choice division and two-step stories, and a five-part pictograph
+    fill-in, digest items 21–25.
+
+  All 45 answers were recomputed and agree with the printed keys.
+- **Sets.** `price_after_discount_p2` (pay after a discount, or the tag price
+  from the paid amount) and `pool_then_pack_p2` (two baskets pooled, then
+  packed), placed in `math_stages.py`.
+  - Both first drafts had a numeric `rank` cue: every authored mistake fell
+    on one side of the answer, or straddled it as ±1. The discount set now
+    pairs an operation swap with a slip on the other side. The packing set
+    draws how many of its named slips fall below the answer: packing each
+    basket on its own, one basket only, or a dropped or extra carried ten.
+    The answer's commonest sorted position is now at most 56%.
+  - `test_math_bank_primary2_six.py` recomputes the answers by filling bags
+    one at a time and stepping the price a baht at a time, and checks the rank
+    spread.
+- **Claims.** `docs/for_admin/sheet_digestion_primary2_six.py` claims all 45
+  items exactly once, adding three units and reusing fifteen. 4151 item 16
+  (several items, then change) is covered by `mixed_ops_word_problem_p2`.
+  Knowledge validation: 2,132 units, zero problems. Both papers reach
+  generated.
+- ป.2 rises from 162 to 164 sets.
+- **Validation.** The targeted batch passed (32,998 passed, 15 skipped), and
+  all earlier golden draws are unchanged. Ruff passes.
+
+### 2026-12-03 — Two Primary 1 twins and dozen sets
+
+- Continued at ป.1, thinnest at 160 maths sets, with two Salesian
+  word-problem midterms. Each has 20 three-choice items:
+  - `mathematics/level/primary-1/4002-1-2564-1-3.pdf` (1/2564): one-digit
+    stories.
+  - `mathematics/level/primary-1/3996-1-2564-2-3.pdf` (2/2564): two-digit
+    stories.
+
+  All 40 answers were recomputed and agree with the printed keys.
+- **Sets.** Existing sets cover all of 4002 and most of 3996. The new ones are
+  `twin_ages_total_p1` (the stem says only "twins", so the equal ages must be
+  inferred) and `one_dozen_and_more_p1` (1 โหล plus or minus a two-digit
+  amount), placed in `math_stages.py`. The twins draft had the answer always
+  the largest choice. A "third person counted" distractor fixes that.
+  `test_math_bank_primary1_three.py` recomputes both answers by counting.
+- **Claims.** `docs/for_admin/sheet_digestion_primary1_three.py` claims all 40
+  items exactly once, adding two units and reusing seven. Knowledge
+  validation: 2,129 units, zero problems. Both papers reach generated.
+- ป.1 rises from 160 to 162 sets. ป.1 to ป.5 now all stand at 162.
+- **Validation.** The targeted batch passed (32,108 passed, 15 skipped), and
+  all earlier golden draws are unchanged. Ruff passes.
+
+### 2026-12-02 — Three Primary 4 time and pack-sales sets
+
+- Continued at ป.4, thinnest at 159 maths sets, with two Salesian
+  word-problem finals. Each has 20 four-choice items and two fill-ins, digest
+  items 21–22:
+  - `mathematics/level/primary-4/4527-4-2565-2-3.pdf` (2/2565): time and
+    multi-step money stories.
+  - `mathematics/level/primary-4/4533-4-2565-1-3.pdf` (1/2565): large-number
+    operations and rectangles.
+  
+  All 44 answers were recomputed and agree with the printed keys. Two
+  oddities:
+  - 4527 item 6 keys "June 2555 to December 2564" as 9 ปี 7 เดือน, counting
+    both end months. Because that convention is questionable, it is claimed
+    under the existing year-and-month unit and no set copies it.
+  - 4533 item 12 prints "ผล" for a leftover in kilograms.
+- **Sets.** `pack_then_sell_p4`, `end_time_after_duration_p4` and
+  `tasks_in_hours_p4`, placed in `math_stages.py`.
+  - The pack-sales distractors are close-magnitude slips: carries dropped,
+    quotient digits swapped, the ones partial product left out. A first draft
+    had ×10 outliers, which made the answer guessable.
+  - `test_math_bank_primary4_three.py` recomputes each answer by filling packs
+    one at a time, stepping a clock minute by minute, and laying pieces end to
+    end.
+- **Claims.** `docs/for_admin/sheet_digestion_primary4_three.py` claims all 44
+  items exactly once, adding nine units (including a new
+  `primary4-division.json`) and reusing seven. Knowledge validation: 2,127
+  units, zero problems. Both papers reach generated.
+- ป.4 rises from 159 to 162 sets.
+- **Validation.** The targeted batch passed (31,748 passed, 15 skipped), and
+  all earlier golden draws are unchanged. Ruff passes.
+
+### 2026-12-02 — Two Primary 1 story sets
+
+- Continued at ป.1, thinnest at 158 maths sets, with two Salesian
+  word-problem midterms. Each has 20 three-choice items:
+  - `mathematics/level/primary-1/4008-1-2565-2-3.pdf` (2/2565): two-digit
+    stories.
+  - `mathematics/level/primary-1/4014-1-2565-1-3.pdf` (1/2565): one-digit
+    stories.
+  
+  All 40 answers were recomputed and agree with the printed keys.
+- **Sets.** Existing sets already cover most of both papers. The new ones are
+  `amount_before_using_p1` ("used some, some left, how many at first") and
+  `age_years_ago_p1`, placed in `math_stages.py`. `test_math_bank_primary1_two.py`
+  recomputes their answers by counting on from the leftover and counting back
+  from the present age.
+- **Claims.** `docs/for_admin/sheet_digestion_primary1_two.py` claims all 40
+  items exactly once, adding two units and reusing eight. Knowledge
+  validation: 2,118 units, zero problems. Both papers reach generated.
+- ป.1 rises from 158 to 160 sets. Next thinnest: ป.4 (159), then ป.1 (160).
+- **Validation.** The targeted batch passed (31,492 passed, 15 skipped), and
+  all earlier golden draws are unchanged. Ruff passes.
+
+### 2026-12-02 — Five Primary 2 grouping, fill-up and time sets
+
+- Continued at ป.2, thinnest at 157 maths sets, with two Salesian
+  word-problem papers. Both have three choices per item:
+  - `mathematics/level/primary-2/4166-2-2565-2-3.pdf`: midterm 2/2565, 20
+    items.
+  - `mathematics/level/primary-2/4169-2-2565-1-3.pdf`: final 1/2565, 20 items
+    and a fill-in, digest item 21.
+  
+  All 41 answers were recomputed and agree with the printed keys. 4166's cover
+  heading and instructions were dropped from the transcript, because as `>`
+  leads they would have been prepended to every stem. 4169 item 4 prints
+  "บาท" for a count of animals; the transcript says "ตัว".
+- **Sets.** `groups_and_leftover_p2`, `amount_before_selling_p2`,
+  `litres_to_fill_p2`, `times_then_total_p2` and `elapsed_hours_minutes_p2`.
+  All are placed in `math_stages.py`, so earlier draws are unchanged.
+  `test_math_bank_primary2_five.py` recomputes each answer by repeated
+  subtraction, counting up to the brim, repeated addition or walking the clock
+  minute by minute.
+- **Claims.** `docs/for_admin/sheet_digestion_primary2_five.py` claims all 41
+  items exactly once, adding five units and reusing eleven. Knowledge
+  validation: 2,116 units, zero problems. Both papers reach generated.
+- ป.2 rises from 157 to 162 sets. Next thinnest: ป.1 (158), then ป.4 (159).
+- **Validation.** The targeted batch passed (32,368 passed, 15 skipped), and
+  all earlier golden draws are unchanged. Ruff passes.
+
+### 2026-12-02 — Six Primary 5 percent, perimeter and area sets
+
+- Continued at ป.5, thinnest at 156 maths sets, with two Salesian
+  word-problem finals. Each has 20 multiple-choice items and 2 fill-ins
+  (digest items 21-22):
+  - `mathematics/level/primary-5/4709-5-2565-2-3.pdf` (2/2565): percent,
+    profit and loss, unitary method.
+  - `mathematics/level/primary-5/4715-5-2565-1-3.pdf` (1/2565): perimeter and
+    area of quadrilaterals.
+  
+  All 44 answers were recomputed and agree with the image answer sheets.
+  4709's worked solution to fill-in 2 prints 25,000 × 5/100 where it means
+  25/100; its result, 18,750, is right. 4715's "เซติเมตร" typos are
+  normalised. 4715 item 3 assumes the rhombi share one side each.
+- **Sets:**
+  - `profit_loss_price_p5`, `rate_from_two_amounts_p5`: percent.
+  - `trapezoid_perimeter_p5`, `rhombus_strip_perimeter_p5`,
+    `repeated_quad_area_p5`: quadrilaterals.
+  - `dozen_price_count_p5`: unitary method.
+  
+  All are placed in `math_stages.py`, so earlier draws are unchanged.
+  `test_math_bank_primary5_six.py` recomputes every visible answer by a
+  separate route: Fractions, counted boundary edges, repeated addition.
+- **Claims.** `docs/for_admin/sheet_digestion_primary5_six.py` claims all 44
+  items exactly once, adding six units and reusing twelve. Knowledge
+  validation: 2,111 units, zero problems. Both papers reach generated.
+- ป.5 rises from 156 to 162 sets. Next thinnest: ป.2 (157), then ป.1 (158).
+- **Validation.** The targeted batch passed and all earlier golden draws are
+  unchanged. Ruff passes.
+
+### 2026-12-02 — Eight Primary 3 weight, capacity and add-subtract story sets
+
+- Continued the text-first strand at ป.3, thinnest at 154 maths sets. Two
+  word-problem papers with a readable text layer:
+  - `mathematics/level/primary-3/4351-3-2565-1-3.pdf`: Salesian joint final
+    1/2565, 20 multiple-choice items and 2 fill-ins (digest items 21-22).
+  - `mathematics/level/primary-3/4360-3-2567-2-3.pdf`: 2/2567, 20 items.
+  
+  Transcribed by `sheet-transcriber` subagents against the renders, with the
+  image-only answer sheets read visually. All 42 answers were recomputed and
+  agree with the printed keys. 4351's `(จ.33)` indicator codes were removed
+  from its stems, as 4360's were. 4351 item 15 "มากกว่า 5 เท่าของ" is keyed as
+  plain 5 times; the new set says "เป็น 5 เท่าของ".
+- **Sets.** Eight new generators, each placed in `math_stages.py` so no
+  existing set changes stage or draws:
+  - `mixed_weight_result_p3`, `khit_gram_total_p3`: kg-g with carry or borrow,
+    ขีด/กรัม/decimal kg.
+  - `mixed_capacity_sum_p3`, `capacity_top_up_p3`: L-mL with carry, filling up
+    to capacity, "ลิตรครึ่ง".
+  - `which_larger_by_how_much_p3`, `cheaper_then_total_p3`,
+    `income_then_expense_p3`: large-number stories.
+  - `times_as_much_p3`.
+  
+  Distractors are the forgotten carry or borrow, the wrong unit factor, the
+  opposite operation and one-step answers. `test_math_bank_primary3_eight.py`
+  recomputes every visible answer from the stem by a separate route.
+- **Claims.** `docs/for_admin/sheet_digestion_primary3_eight.py` claims all 42
+  items exactly once, adding seven units and reusing seven. Knowledge
+  validation: 2,105 units, zero problems. Both papers reach generated.
+- ป.3 rises from 154 to 162 sets. Next thinnest: ป.5 (156), then ป.2 (157).
+- **Validation.** The targeted batch passed (33,196 passed, 15 skipped), and
+  all earlier golden draws are unchanged. Ruff passes.
+
 ### 2026-12-02 — University course exams (exam-venue)
 
 - **Scope.** All 93 university files, transcribed by `sheet-transcriber`

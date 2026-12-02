@@ -702,3 +702,109 @@ class EqualizePilesP1(ChoiceType):
         return (f"ขนมในจานที่ 1 ถึง 4 มีจำนวน {', '.join(map(str, counts))} ชิ้นตามลำดับ "
                 "หนึ่งครั้งย้ายขนมหนึ่งชิ้นจากจานหนึ่งไปอีกจาน ต้องย้ายน้อยที่สุดกี่ครั้งจึงเท่ากันทุกจาน", str(answer),
                 [str(n) for n in dict.fromkeys(pool) if n != answer])
+
+
+# ── Salesian ป.1 word-problem midterms 4008 (2/2565) and 4014 (1/2565), 2026-12 ──
+from otk.core import content as _content  # noqa: E402
+from otk.kit import math_problems as _mp  # noqa: E402
+
+_P1_4008 = "openthaiknowledge-bank/mathematics/level/primary-1/4008-1-2565-2-3.pdf"
+
+
+class _Hinted(_mp.ChoiceType):
+    HINT = ""
+
+    def build(self, rng, **params):
+        question = super().build(rng, **params)
+        question.hint = [_content.text(self.HINT)]
+        return question
+
+
+@question_type("math.amount_before_using_p1", display_name={"th": "หาจำนวนเดิมเมื่อรู้ส่วนที่ใช้ไปและส่วนที่เหลือ"}, level={"th": "ป.1"}, topic="โจทย์ปัญหา")
+class AmountBeforeUsingP1(_Hinted):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P1_4008}, ข้อ 3, 5, 10",))
+    HINT = "ของเดิม = ส่วนที่ใช้หรือขายไปแล้ว + ส่วนที่ยังเหลือ"
+
+    def compose(self, rng):
+        stories = (
+            ("พี่กินลำไยไปแล้ว {a} ผล เหลืออีก {b} ผล เดิมมีลำไยทั้งหมดกี่ผล", "ผล"),
+            ("ฉันอ่านการ์ตูนไปแล้ว {a} หน้า เหลือที่ยังไม่ได้อ่านอีก {b} หน้า การ์ตูนเล่มนี้มีกี่หน้า", "หน้า"),
+            ("ร้านค้าขายรองเท้าไป {a} คู่ ยังเหลือรองเท้าอีก {b} คู่ เดิมร้านค้ามีรองเท้ากี่คู่", "คู่"),
+        )
+        story, unit = rng.choice(stories)
+        while True:
+            a, b = rng.randint(11, 59), rng.randint(11, 39)
+            total = a + b
+            # Subtracted instead of added; the carry forgotten; only one part.
+            no_carry = (a // 10 + b // 10) * 10 + total % 10
+            wrongs = [abs(a - b), no_carry, max(a, b)]
+            if total <= 99 and len({total, *wrongs}) == 4:
+                break
+        label = lambda v: f"{v} {unit}"
+        return story.format(a=a, b=b), label(total), [label(v) for v in wrongs]
+
+
+@question_type("math.age_years_ago_p1", display_name={"th": "หาอายุเมื่อหลายปีที่แล้ว"}, level={"th": "ป.1"}, topic="โจทย์ปัญหา")
+class AgeYearsAgoP1(_Hinted):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P1_4008}, ข้อ 20",))
+    HINT = "เมื่อหลายปีที่แล้วอายุน้อยลง ให้ลบ อีกหลายปีข้างหน้าอายุมากขึ้น ให้บวก"
+
+    def compose(self, rng):
+        name = rng.choice(("โต๋", "ปู่", "ลุงชัย", "ป้านิด"))
+        while True:
+            now, years = rng.randint(25, 89), rng.choice((5, 10, 12, 15, 20, 21))
+            past = now - years
+            # Added instead of subtracted; the tens taken away but not the
+            # ones (for years that are not whole tens, one ten too few); the
+            # years themselves.
+            wrongs = [now + years, past + 10, years]
+            if past > 0 and now + years <= 99 and len({past, *wrongs}) == 4:
+                break
+        label = lambda v: f"{v} ปี"
+        return (f"{name}อายุ {now} ปี เมื่อ {years} ปีที่แล้ว {name}อายุกี่ปี", label(past),
+                [label(v) for v in wrongs])
+
+
+# ── Salesian ป.1 word-problem midterm 3996 (2/2564), 2026-12 ──
+_P1_3996 = "openthaiknowledge-bank/mathematics/level/primary-1/3996-1-2564-2-3.pdf"
+
+
+@question_type("math.twin_ages_total_p1", display_name={"th": "อายุรวมของฝาแฝด"}, level={"th": "ป.1"}, topic="โจทย์ปัญหา")
+class TwinAgesTotalP1(_Hinted):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P1_3996}, ข้อ 2",))
+    HINT = "ฝาแฝดเกิดพร้อมกัน จึงอายุเท่ากัน อายุรวม = อายุของคนหนึ่ง + อายุของอีกคน"
+
+    def compose(self, rng):
+        pair = rng.choice((("แก้ม", "กุ้ง"), ("ต้นข้าว", "ต้นกล้า"), ("ปุยฝ้าย", "ปุยเมฆ"), ("ภูผา", "ภูฟ้า")))
+        first, second = pair if rng.random() < 0.5 else pair[::-1]
+        age = rng.randint(11, 32)
+        total = age + age
+        # Only one twin counted; the carry dropped (or an extra ten carried when
+        # none was due); a third person counted.
+        carry_slip = total - 10 if age % 10 >= 5 else total + 10
+        wrongs = [age, carry_slip, 3 * age]
+        label = lambda v: f"{v} ปี"
+        return (f"{first}กับ{second}เป็นฝาแฝดกัน {first}อายุ {age} ปี สองคนรวมกันอายุกี่ปี",
+                label(total), [label(v) for v in wrongs])
+
+
+@question_type("math.one_dozen_and_more_p1", display_name={"th": "หนึ่งโหลกับจำนวนสองหลัก"}, level={"th": "ป.1"}, topic="โจทย์ปัญหา")
+class OneDozenAndMoreP1(_Hinted):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P1_3996}, ข้อ 4",))
+    HINT = "1 โหล = 12 เปลี่ยนโหลเป็น 12 ก่อน แล้วจึงบวกหรือลบ"
+
+    def compose(self, rng):
+        thing, unit = rng.choice((("จาน", "ใบ"), ("ไข่ไก่", "ฟอง"), ("ดินสอ", "แท่ง"), ("แก้วน้ำ", "ใบ")))
+        if rng.random() < 0.5:
+            more = rng.randint(13, 75)
+            answer = 12 + more
+            prompt = f"แม่มี{thing} 1 โหล ซื้อมาเพิ่มอีก {more} {unit} แม่มี{thing}ทั้งหมดกี่{unit}"
+            # A dozen read as ten, as one, or counted twice.
+            wrongs = [10 + more, 1 + more, 24 + more]
+        else:
+            have = rng.randint(30, 99)
+            answer = have - 12
+            prompt = f"ร้านมี{thing} {have} {unit} ขายไป 1 โหล ร้านเหลือ{thing}กี่{unit}"
+            wrongs = [have - 10, have - 1, have - 24]
+        label = lambda v: f"{v} {unit}"
+        return prompt, label(answer), [label(v) for v in wrongs]

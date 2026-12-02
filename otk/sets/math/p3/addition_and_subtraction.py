@@ -39,6 +39,9 @@ class AddSubWordLargeP3(_AddSubWordLarge):
 # how many more, a missing digit, the largest result, money left after two buys, and two sums compared ──
 from random import Random  # noqa: E402
 
+from otk.core.content import text  # noqa: E402
+from otk.core.question import GeneratedQuestion  # noqa: E402
+
 from otk.core.registry import question_type  # noqa: E402
 from otk.kit import story as _story  # noqa: E402
 from otk.kit.math_problems import ChoiceType, MathDraw, MathType, WordProblem  # noqa: E402
@@ -222,3 +225,125 @@ class BracketMissingNumberP3(ChoiceType):
         values=(answer+b,abs(answer-b),answer+a,abs(answer-a),answer+a+b)
         wrongs=list(dict.fromkeys(str(v) for v in values if v!=answer))
         return f"จงหาจำนวนที่แทน □ ในประโยค {shown}",str(answer),wrongs
+
+
+_P3_4360 = "openthaiknowledge-bank/mathematics/level/primary-3/4360-3-2567-2-3.pdf"
+
+
+def _no_borrow_difference(a: int, b: int) -> int:
+    """Column-wise |digit difference|, the borrow never taken: 12756 − 12104 → 652,
+    but 4,515 − 1,782 → 3,273 rather than 2,733."""
+    out, place = 0, 1
+    while a or b:
+        out += abs(a % 10 - b % 10) * place
+        a, b, place = a // 10, b // 10, place * 10
+    return out
+
+
+# (thing compared, unit, larger-is word, the two objects).
+_LARGER = (
+    ("เส้นผ่านศูนย์กลาง", "กิโลเมตร", "ใหญ่กว่า", ("โลก", "ดาวศุกร์")),
+    ("จำนวนประชากร", "คน", "มีประชากรมากกว่า", ("อำเภอเหนือ", "อำเภอใต้")),
+    ("ความสูง", "เมตร", "สูงกว่า", ("ภูเขาลูกแรก", "ภูเขาลูกที่สอง")),
+    ("ราคา", "บาท", "แพงกว่า", ("รถจักรยานยนต์", "ตู้เย็น")),
+)
+
+
+@question_type("math.which_larger_by_how_much_p3", display_name={"th": "บอกว่าสิ่งใดมากกว่าและมากกว่ากันเท่าไร"}, level={"th": "ป.3"}, topic="การบวกและการลบ")
+class WhichLargerByHowMuchP3(ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P3_4360}, ข้อ 7",))
+    HINT = "เทียบหลักจากซ้ายเพื่อหาว่าจำนวนใดมากกว่า แล้วนำจำนวนมากลบจำนวนน้อย ระวังการกระจายหลัก"
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+    def compose(self, rng: Random):
+        what, unit, verb, objects = rng.choice(_LARGER)
+        while True:
+            big = rng.randint(2000, 60000)
+            small = big - rng.randint(150, 1999)
+            diff = big - small
+            slip = _no_borrow_difference(big, small)
+            # The borrow mistake must change the answer, so every draw has one.
+            if slip != diff and small > 1000:
+                break
+        winner, loser = rng.sample(objects, 2)
+        values = {winner: big, loser: small}
+        label = lambda a, b, d: f"{a}{verb} {b} อยู่ {d:,} {unit}"
+        # Right winner with the borrow forgotten; the loser named with the
+        # right difference or the borrow-free one.
+        wrongs = [label(winner, loser, slip), label(loser, winner, diff), label(loser, winner, slip)]
+        first, second = objects
+        return (f"{first}มี{what} {values[first]:,} {unit} {second}มี{what} {values[second]:,} {unit} "
+                f"ข้อใดบอกได้ถูกต้องว่าสิ่งใด{verb}และมากกว่ากันเท่าไร",
+                label(winner, loser, diff), wrongs)
+
+
+@question_type("math.cheaper_then_total_p3", display_name={"th": "หาราคาจากการเปรียบเทียบแล้วรวมสองรายการ"}, level={"th": "ป.3"}, topic="การบวกและการลบ")
+class CheaperThenTotalP3(ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P3_4360}, ข้อ 14",))
+    HINT = "หาราคาแบบ B จากคำว่าถูกกว่าหรือแพงกว่าก่อน แล้วจึงรวมราคาแบบ A กับแบบ B"
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+    def compose(self, rng: Random):
+        name = rng.choice(("บาส", "ฝน", "ต้น", "แพร"))
+        item = rng.choice(("คอร์สเรียนออนไลน์", "แพ็กเกจทัวร์", "เครื่องดนตรี"))
+        a = rng.randrange(8000, 40000, 100)
+        d = rng.randrange(1000, 7000, 100)
+        cheaper = rng.choice((True, False))
+        b = a - d if cheaper else a + d
+        total = a + b
+        # Only B's price; A plus the difference (one step); the comparison
+        # read the other way round.
+        wrongs = [b, a + d if cheaper else a - d, 2 * a + d if cheaper else 2 * a - d]
+        word = "ถูกกว่า" if cheaper else "แพงกว่า"
+        label = lambda v: f"{v:,} บาท"
+        return (f"{name}ดู{item} 2 แบบ แบบ A ราคา {a:,} บาท แบบ B ราคา{word}แบบ A อยู่ {d:,} บาท "
+                f"ถ้า{name}ซื้อทั้งสองแบบต้องจ่ายเงินทั้งหมดเท่าไร",
+                label(total), [label(v) for v in wrongs if v != total])
+
+
+@question_type("math.income_then_expense_p3", display_name={"th": "โจทย์บวกลบสามจำนวนที่มีทั้งรับเพิ่มและจ่ายออก"}, level={"th": "ป.3"}, topic="การบวกและการลบ")
+class IncomeThenExpenseP3(ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P3_4360}, ข้อ 12–13, 15",))
+    HINT = "เงินหรือของที่ได้เพิ่มให้บวก ที่จ่ายหรือขายออกไปให้ลบ ทำตามลำดับเหตุการณ์ในโจทย์"
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+    def compose(self, rng: Random):
+        while True:
+            stem, right, wrongs = self._compose_once(rng)
+            if len({right, *wrongs}) == 4:
+                return stem, right, wrongs
+
+    def _compose_once(self, rng: Random):
+        a = rng.randrange(5000, 40000, 1)
+        b = rng.randrange(1000, 12000, 1)
+        c = rng.randrange(1000, min(a, 9000), 1)
+        if rng.choice((True, False)):
+            # Two incomes, then one payment: a + b − c.
+            name = rng.choice(("พลอย", "ป้าแมว", "ลุงชัย"))
+            stem = (f"{name}ได้เงินเดือน {a:,} บาท และได้ค่าทำงานล่วงเวลาอีก {b:,} บาท "
+                    f"ถ้าจ่ายค่าผ่อนรถไป {c:,} บาท {name}จะมีเงินเหลือเท่าไร")
+            right = a + b - c
+            # All three added, the payment forgotten, the overtime taken away.
+            wrongs = [a + b + c, a + b, a - b - c]
+            unit = "บาท"
+        else:
+            # Stock, sold, then made again: a − c + b.
+            stem = (f"โรงงานผลิตแป้ง {a:,} กิโลกรัม ขายไป {c:,} กิโลกรัม แล้วผลิตเพิ่มอีก {b:,} กิโลกรัม "
+                    "ขณะนี้โรงงานมีแป้งกี่กิโลกรัม")
+            right = a - c + b
+            wrongs = [a + b + c, a - c, a - c - b]
+            unit = "กิโลกรัม"
+        label = lambda v: f"{v:,} {unit}"
+        return stem, label(right), [label(v) for v in wrongs if v > 0 and v != right]

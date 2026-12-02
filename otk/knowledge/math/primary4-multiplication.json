@@ -34,6 +34,46 @@
    "covered_by": [
     "math.product_model_statement_p4"
    ]
+  },
+  {
+   "id": "math.primary4.multiplication-word",
+   "kind": "procedure",
+   "title": "หาจำนวนทั้งหมดของหลายกลุ่มที่เท่ากันด้วยการคูณ",
+   "statement": "หาจำนวนทั้งหมดของหลายกลุ่มที่เท่ากันด้วยการคูณ",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "หาจำนวนทั้งหมดของหลายกลุ่มที่เท่ากันด้วยการคูณ",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4533-4-2565-1-3.pdf",
+     "item": 6
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4533-4-2565-1-3.pdf",
+     "item": 7
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4533-4-2565-1-3.pdf",
+     "item": 8
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4533-4-2565-1-3.pdf",
+     "item": 9
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4533-4-2565-1-3.pdf",
+     "item": 10
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4533-4-2565-1-3.pdf",
+     "item": 11
+    }
+   ],
+   "covered_by": [
+    "math.boxes_total_p4"
+   ]
   }
  ]
 }

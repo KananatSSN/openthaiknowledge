@@ -37,6 +37,14 @@
     {
      "sheet": "mathematics/level/primary-5/4722-5-2567-2-2.pdf",
      "item": 10
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
+     "item": 1
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
+     "item": 9
     }
    ],
    "covered_by": [
@@ -75,6 +83,14 @@
     {
      "sheet": "mathematics/level/primary-5/4722-5-2567-2-2.pdf",
      "item": 14
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
+     "item": 2
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
+     "item": 7
     }
    ],
    "covered_by": [
@@ -188,6 +204,18 @@
     },
     {
      "tag": "มบ. 30210159 กลางภาค 3/2560/2"
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
+     "item": 3
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
+     "item": 8
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
+     "item": 22
     }
    ],
    "covered_by": [
@@ -215,6 +243,10 @@
     },
     {
      "tag": "มบ. 30210159 กลางภาค 3/2560/1"
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
+     "item": 4
     }
    ],
    "covered_by": [
@@ -364,6 +396,70 @@
    ],
    "covered_by": [
     "math.cost_from_loss_sentence_p5"
+   ]
+  },
+  {
+   "id": "math.primary5.profit-loss-price",
+   "kind": "procedure",
+   "title": "หากำไรหรือขาดทุนเป็นร้อยละของราคาทุน แล้วบวกหรือลบกับราคาทุนเพื่อหาราคาขาย",
+   "statement": "หากำไรหรือขาดทุนเป็นร้อยละของราคาทุน แล้วบวกหรือลบกับราคาทุนเพื่อหาราคาขาย",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "หากำไรหรือขาดทุนเป็นร้อยละของราคาทุน แล้วบวกหรือลบกับราคาทุนเพื่อหาราคาขาย",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
+     "item": 5
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
+     "item": 6
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
+     "item": 10
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
+     "item": 21
+    }
+   ],
+   "covered_by": [
+    "math.profit_loss_price_p5"
+   ]
+  },
+  {
+   "id": "math.primary5.rate-from-two-amounts",
+   "kind": "procedure",
+   "title": "หาส่วนที่ลด กำไร หรือดอกเบี้ย แล้วเทียบกับราคาเดิมหรือเงินต้นเป็นร้อยละ",
+   "statement": "หาส่วนที่ลด กำไร หรือดอกเบี้ย แล้วเทียบกับราคาเดิมหรือเงินต้นเป็นร้อยละ",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "หาส่วนที่ลด กำไร หรือดอกเบี้ย แล้วเทียบกับราคาเดิมหรือเงินต้นเป็นร้อยละ",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
+     "item": 11
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
+     "item": 12
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
+     "item": 13
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
+     "item": 14
+    }
+   ],
+   "covered_by": [
+    "math.rate_from_two_amounts_p5"
    ]
   }
  ]

@@ -184,3 +184,38 @@ class LargestProductP3(ChoiceType):
         most = rng.random() < 0.5
         right = (max if most else min)(exprs, key=exprs.get)
         return f"ข้อใดมีผลคูณ{'มากที่สุด' if most else 'น้อยที่สุด'}", right, [e for e in exprs if e != right]
+
+
+def _no_carry_product(a: int, n: int) -> int:
+    """a × n with every carry dropped: 1,290 × 5 → 5,050 (each digit's product
+    kept to its last digit)."""
+    out, place = 0, 1
+    while a:
+        out += (a % 10 * n % 10) * place
+        a, place = a // 10, place * 10
+    return out
+
+
+@question_type("math.times_as_much_p3", display_name={"th": "หาจำนวนที่เป็นกี่เท่าของอีกจำนวน"}, level={"th": "ป.3"}, topic="การคูณ")
+class TimesAsMuchP3(ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=("openthaiknowledge-bank/mathematics/level/primary-3/4351-3-2565-1-3.pdf, ข้อ 15",))
+    HINT = "คำว่า \"เป็น n เท่าของ\" หมายถึงนำจำนวนนั้นคูณด้วย n ระวังการทดในแต่ละหลัก"
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+    def compose(self, rng: Random):
+        while True:
+            x = rng.randint(120, 1999)
+            n = rng.randint(3, 9)
+            if _no_carry_product(x, n) != x * n:
+                break
+        small, big = rng.sample(("นัท", "พี่", "แม่", "ลุง", "ป้า"), 2)
+        right = x * n
+        # Added n instead of multiplying, one group too many, carries dropped.
+        wrongs = [x + n, x * (n + 1), _no_carry_product(x, n)]
+        label = lambda v: f"{v:,} บาท"
+        return (f"{small}มีเงิน {x:,} บาท {big}มีเงินเป็น {n} เท่าของ{small} {big}มีเงินเท่าไร",
+                label(right), [label(v) for v in wrongs if v != right])

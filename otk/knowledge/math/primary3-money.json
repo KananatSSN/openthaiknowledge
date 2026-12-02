@@ -37,6 +37,10 @@
     {
      "sheet": "mathematics/level/primary-3/4357-3-2567-2-3.pdf",
      "item": 12
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4345-3-2565-2-3.pdf",
+     "item": 11
     }
    ],
    "covered_by": [
@@ -57,6 +61,10 @@
    "sources": [
     {
      "sheet": "mathematics/level/primary-3/4357-3-2567-2-3.pdf",
+     "item": 13
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4345-3-2565-2-3.pdf",
      "item": 13
     }
    ],
@@ -99,6 +107,10 @@
     {
      "sheet": "mathematics/level/primary-3/4357-3-2567-2-3.pdf",
      "item": 15
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4345-3-2565-2-3.pdf",
+     "item": 12
     }
    ],
    "covered_by": [
@@ -204,6 +216,70 @@
    ],
    "covered_by": [
     "math.satang_ledger_query_p3"
+   ]
+  },
+  {
+   "id": "math.primary3.unit-price-from-total",
+   "kind": "procedure",
+   "title": "หาราคาต่อชิ้นโดยนำราคารวมหารด้วยจำนวนชิ้น",
+   "statement": "หาราคาต่อชิ้นโดยนำราคารวมหารด้วยจำนวนชิ้น",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "หาราคาต่อชิ้นโดยนำราคารวมหารด้วยจำนวนชิ้น",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-3/4345-3-2565-2-3.pdf",
+     "item": 7
+    }
+   ],
+   "covered_by": [
+    "math.unit_price_p3"
+   ]
+  },
+  {
+   "id": "math.primary3.subtract-baht-satang",
+   "kind": "procedure",
+   "title": "ลบสตางค์ก่อน ถ้าไม่พอให้กระจาย 1 บาทเป็น 100 สตางค์ แล้วลบบาท",
+   "statement": "ลบสตางค์ก่อน ถ้าไม่พอให้กระจาย 1 บาทเป็น 100 สตางค์ แล้วลบบาท",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "ลบสตางค์ก่อน ถ้าไม่พอให้กระจาย 1 บาทเป็น 100 สตางค์ แล้วลบบาท",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-3/4345-3-2565-2-3.pdf",
+     "item": 14
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4345-3-2565-2-3.pdf",
+     "item": 21
+    }
+   ],
+   "covered_by": [
+    "math.subtract_baht_satang_p3"
+   ]
+  },
+  {
+   "id": "math.primary3.share-bill-satang",
+   "kind": "procedure",
+   "title": "หารจำนวนเงินที่มีสตางค์ด้วยจำนวนคน เปลี่ยนบาทที่เหลือเป็นสตางค์แล้วหารต่อ",
+   "statement": "หารจำนวนเงินที่มีสตางค์ด้วยจำนวนคน เปลี่ยนบาทที่เหลือเป็นสตางค์แล้วหารต่อ",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "หารจำนวนเงินที่มีสตางค์ด้วยจำนวนคน เปลี่ยนบาทที่เหลือเป็นสตางค์แล้วหารต่อ",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-3/4345-3-2565-2-3.pdf",
+     "item": 15
+    }
+   ],
+   "covered_by": [
+    "math.share_bill_satang_p3"
    ]
   }
  ]

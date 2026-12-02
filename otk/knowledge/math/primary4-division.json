@@ -1,0 +1,40 @@
+{
+ "subject": "คณิตศาสตร์",
+ "topic": "การหาร",
+ "level": "ป.4",
+ "units": [
+  {
+   "id": "math.primary4.division-word",
+   "kind": "procedure",
+   "title": "แบ่งเท่า ๆ กันหรือจัดเป็นกลุ่มละเท่า ๆ กันด้วยการหาร บอกผลหารและเศษ",
+   "statement": "แบ่งเท่า ๆ กันหรือจัดเป็นกลุ่มละเท่า ๆ กันด้วยการหาร บอกผลหารและเศษ",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "แบ่งเท่า ๆ กันหรือจัดเป็นกลุ่มละเท่า ๆ กันด้วยการหาร บอกผลหารและเศษ",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4533-4-2565-1-3.pdf",
+     "item": 12
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4533-4-2565-1-3.pdf",
+     "item": 13
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4533-4-2565-1-3.pdf",
+     "item": 14
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4533-4-2565-1-3.pdf",
+     "item": 15
+    }
+   ],
+   "covered_by": [
+    "math.share_large_p4",
+    "math.full_trays_p4"
+   ]
+  }
+ ]
+}

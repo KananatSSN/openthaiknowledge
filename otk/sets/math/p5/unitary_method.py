@@ -311,3 +311,38 @@ class ProportionSentenceP5(ChoiceType):
             right = f"({n} ÷ {total}) × {target}"
             wrongs = [f"({total} ÷ {n}) × {target}",f"({n} ÷ {target}) × {total}",f"({n} ÷ {total}) + {target}"]
         return prompt,right,wrongs
+
+
+# ── Salesian ป.5 word-problem final 2/2565 (2026-12) ──
+from otk.core.content import text  # noqa: E402
+from otk.core.question import GeneratedQuestion  # noqa: E402
+
+
+@question_type("math.dozen_price_count_p5", display_name={"th": "หาจำนวนชิ้นที่ซื้อได้เมื่อราคาบอกเป็นโหล"}, level={"th": "ป.5"}, topic="บัญญัติไตรยางศ์")
+class DozenPriceCountP5(ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=("openthaiknowledge-bank/mathematics/level/primary-5/4709-5-2565-2-3.pdf, ข้อ 19",))
+    HINT = "1 โหลมี 12 ชิ้น หาราคาต่อชิ้นก่อน แล้วนำเงินที่มีหารด้วยราคาต่อชิ้น"
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+    def compose(self, rng: Random):
+        while True:
+            unit = rng.randint(8, 95)
+            items = rng.randint(25, 70)
+            money = unit * items
+            # Every mistake must differ from the answer and from each other.
+            if items % 12 and len({items, money // (unit * 12), money * 10 // (unit * 12),
+                                   money // (unit * 12) * 12}) == 4:
+                break
+        dozen = unit * 12
+        money = unit * items
+        thing = rng.choice(("หนังสือการ์ตูน", "ปากกา", "สมุด", "ถ้วยกาแฟ"))
+        cl = {"หนังสือการ์ตูน": "เล่ม", "ปากกา": "ด้าม", "สมุด": "เล่ม", "ถ้วยกาแฟ": "ใบ"}[thing]
+        # The number of dozens, not items; a dozen taken as 10; only the whole
+        # dozens counted, the loose items left out.
+        wrongs = [money // dozen, money * 10 // dozen, money // dozen * 12]
+        return (f"{thing}ราคาโหลละ {dozen:,} บาท มีเงิน {money:,} บาท จะซื้อ{thing}ได้กี่{cl}",
+                f"{items} {cl}", [f"{v} {cl}" for v in wrongs if v != items])

@@ -2,7 +2,7 @@
 
 # คณิตศาสตร์ (`math`)
 
-2,704 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
+2,738 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
 
 ## p1 — ป.1
 
@@ -18,41 +18,41 @@
 | [`plane_shapes`](p1/plane_shapes.py) | เรขาคณิต 2 มิติ | ค 2.2 ป.1/* | 12 |
 | [`solids`](p1/solids.py) | เรขาคณิต 3 มิติ | ค 2.2 ป.1/* | 10 |
 | [`subtraction`](p1/subtraction.py) | การลบ | ค 1.1 ป.1/4 | 12 |
-| [`word_problems`](p1/word_problems.py) | โจทย์ปัญหา | ค 1.1 ป.1/5 | 32 |
+| [`word_problems`](p1/word_problems.py) | โจทย์ปัญหา | ค 1.1 ป.1/5 | 36 |
 
 ## p2 — ป.2
 
 | File | Unit | Indicators | Sets |
 |---|---|---|---:|
-| [`addition_and_subtraction`](p2/addition_and_subtraction.py) | การบวกและการลบ | ค 1.1 ป.2/4 | 15 |
-| [`division`](p2/division.py) | การหาร | ค 1.1 ป.2/* | 14 |
-| [`measurement`](p2/measurement.py) | การวัด | ค 2.1 ป.2/* | 22 |
+| [`addition_and_subtraction`](p2/addition_and_subtraction.py) | การบวกและการลบ | ค 1.1 ป.2/4 | 16 |
+| [`division`](p2/division.py) | การหาร | ค 1.1 ป.2/* | 16 |
+| [`measurement`](p2/measurement.py) | การวัด | ค 2.1 ป.2/* | 23 |
 | [`mixed_operations`](p2/mixed_operations.py) | บวก ลบ คูณ หารระคน | ค 1.1 ป.2/* | 13 |
-| [`money`](p2/money.py) | เงิน | ค 2.1 ป.2/* | 13 |
-| [`multiplication`](p2/multiplication.py) | การคูณ | ค 1.1 ป.2/5 | 13 |
+| [`money`](p2/money.py) | เงิน | ค 2.1 ป.2/* | 14 |
+| [`multiplication`](p2/multiplication.py) | การคูณ | ค 1.1 ป.2/5 | 14 |
 | [`numbers_to_1000`](p2/numbers_to_1000.py) | จำนวนนับไม่เกิน 1,000 | ค 1.1 ป.2/1, ค 1.1 ป.2/2, ค 1.1 ป.2/3 | 12 |
 | [`patterns`](p2/patterns.py) | แบบรูป | — | 12 |
 | [`pictograph`](p2/pictograph.py) | แผนภูมิรูปภาพ | ค 3.1 ป.2/1 | 14 |
 | [`shapes`](p2/shapes.py) | รูปเรขาคณิต | ค 2.2 ป.2/* | 10 |
-| [`time`](p2/time.py) | เวลา | ค 2.1 ป.2/* | 19 |
+| [`time`](p2/time.py) | เวลา | ค 2.1 ป.2/* | 20 |
 
 ## p3 — ป.3
 
 | File | Unit | Indicators | Sets |
 |---|---|---|---:|
-| [`addition_and_subtraction`](p3/addition_and_subtraction.py) | การบวกและการลบ | ค 1.1 ป.3/5 | 13 |
-| [`division`](p3/division.py) | การหาร | ค 1.1 ป.3/7 | 10 |
+| [`addition_and_subtraction`](p3/addition_and_subtraction.py) | การบวกและการลบ | ค 1.1 ป.3/5 | 16 |
+| [`division`](p3/division.py) | การหาร | ค 1.1 ป.3/7 | 11 |
 | [`fractions`](p3/fractions.py) | เศษส่วน | ค 1.1 ป.3/* | 10 |
-| [`measurement`](p3/measurement.py) | การวัด | ค 2.1 ป.3/* | 15 |
-| [`money`](p3/money.py) | เงิน | ค 2.1 ป.3/* | 14 |
-| [`multi_step_word_problems`](p3/multi_step_word_problems.py) | โจทย์ปัญหาระคน | ค 1.1 ป.3/* | 14 |
-| [`multiplication`](p3/multiplication.py) | การคูณ | ค 1.1 ป.3/6 | 10 |
+| [`measurement`](p3/measurement.py) | การวัด | ค 2.1 ป.3/* | 17 |
+| [`money`](p3/money.py) | เงิน | ค 2.1 ป.3/* | 16 |
+| [`multi_step_word_problems`](p3/multi_step_word_problems.py) | โจทย์ปัญหาระคน | ค 1.1 ป.3/* | 16 |
+| [`multiplication`](p3/multiplication.py) | การคูณ | ค 1.1 ป.3/6 | 11 |
 | [`one_way_tables`](p3/one_way_tables.py) | ตารางทางเดียว | ค 3.1 ป.3/* | 10 |
 | [`patterns`](p3/patterns.py) | แบบรูป | ค 1.2 ป.3/1 | 10 |
 | [`place_value`](p3/place_value.py) | ค่าประจำหลัก | ค 1.1 ป.3/1, ค 1.1 ป.3/2 | 14 |
 | [`symmetry`](p3/symmetry.py) | รูปสมมาตร | ค 2.2 ป.3/* | 10 |
 | [`time`](p3/time.py) | เวลา | ค 2.1 ป.3/* | 11 |
-| [`volume_and_capacity`](p3/volume_and_capacity.py) | ปริมาตรและความจุ | ค 2.1 ป.3/* | 13 |
+| [`volume_and_capacity`](p3/volume_and_capacity.py) | ปริมาตรและความจุ | ค 2.1 ป.3/* | 16 |
 
 ## p4 — ป.4
 
@@ -66,11 +66,11 @@
 | [`estimation`](p4/estimation.py) | การประมาณค่า | ค 1.1 ป.4/7 | 11 |
 | [`fractions`](p4/fractions.py) | เศษส่วน | ค 1.1 ป.4/* | 10 |
 | [`lines_and_angles`](p4/lines_and_angles.py) | เส้นตรงและมุม | ค 2.2 ป.4/*, ค 2.1 ป.4/2 | 12 |
-| [`multi_step_word_problems`](p4/multi_step_word_problems.py) | โจทย์ปัญหาระคน | ค 1.1 ป.4/* | 18 |
+| [`multi_step_word_problems`](p4/multi_step_word_problems.py) | โจทย์ปัญหาระคน | ค 1.1 ป.4/* | 19 |
 | [`multiply`](p4/multiply.py) | การคูณยาว | ค 1.1 ป.4/9 | 11 |
 | [`place_value`](p4/place_value.py) | ค่าประจำหลัก | ค 1.1 ป.4/* | 11 |
 | [`rectangles`](p4/rectangles.py) | สี่เหลี่ยมมุมฉาก | ค 2.2 ป.4/* | 12 |
-| [`time`](p4/time.py) | เวลา | ค 2.1 ป.4/* | 21 |
+| [`time`](p4/time.py) | เวลา | ค 2.1 ป.4/* | 23 |
 
 ## p5 — ป.5
 
@@ -82,11 +82,11 @@
 | [`fractions`](p5/fractions.py) | เศษส่วน | ค 1.1 ป.5/* | 12 |
 | [`length_and_weight`](p5/length_and_weight.py) | ความยาวและน้ำหนัก | ค 2.1 ป.5/1, ค 2.1 ป.5/2 | 18 |
 | [`parallel_lines`](p5/parallel_lines.py) | เส้นขนาน | ค 2.2 ป.5/1 | 10 |
-| [`percentages`](p5/percentages.py) | ร้อยละ | ค 1.1 ป.5/* | 22 |
+| [`percentages`](p5/percentages.py) | ร้อยละ | ค 1.1 ป.5/* | 24 |
 | [`prism`](p5/prism.py) | ปริซึม | ค 2.2 ป.5/4 | 10 |
-| [`quadrilateral_area`](p5/quadrilateral_area.py) | พื้นที่รูปสี่เหลี่ยม | ค 2.1 ป.5/* | 14 |
+| [`quadrilateral_area`](p5/quadrilateral_area.py) | พื้นที่รูปสี่เหลี่ยม | ค 2.1 ป.5/* | 17 |
 | [`types_of_quadrilaterals`](p5/types_of_quadrilaterals.py) | ชนิดของรูปสี่เหลี่ยม | ค 2.2 ป.5/* | 10 |
-| [`unitary_method`](p5/unitary_method.py) | บัญญัติไตรยางศ์ | ค 1.1 ป.5/* | 13 |
+| [`unitary_method`](p5/unitary_method.py) | บัญญัติไตรยางศ์ | ค 1.1 ป.5/* | 14 |
 | [`volume`](p5/volume.py) | ปริมาตร | ค 2.1 ป.5/* | 10 |
 
 ## p6 — ป.6

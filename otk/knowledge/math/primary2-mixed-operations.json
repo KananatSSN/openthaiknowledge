@@ -85,6 +85,10 @@
     {
      "sheet": "mathematics/level/primary-2/4175-2-2567-2-3.pdf",
      "item": 17
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4151-2-2564-2-3.pdf",
+     "item": 18
     }
    ],
    "covered_by": [
@@ -145,6 +149,14 @@
     {
      "sheet": "mathematics/level/primary-2/4175-2-2567-2-3.pdf",
      "item": 19
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4151-2-2564-2-3.pdf",
+     "item": 19
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4151-2-2564-2-3.pdf",
+     "item": 20
     }
    ],
    "covered_by": [
@@ -169,6 +181,26 @@
    ],
    "covered_by": [
     "math.two_purchase_total_p2"
+   ]
+  },
+  {
+   "id": "math.primary2.several-items-change",
+   "kind": "procedure",
+   "title": "หาราคารวมของของหลายชิ้นด้วยการคูณ แล้วนำเงินที่จ่ายลบด้วยราคารวมเพื่อหาเงินทอน",
+   "statement": "หาราคารวมของของหลายชิ้นด้วยการคูณ แล้วนำเงินที่จ่ายลบด้วยราคารวมเพื่อหาเงินทอน",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "หาราคารวมของของหลายชิ้นด้วยการคูณ แล้วนำเงินที่จ่ายลบด้วยราคารวมเพื่อหาเงินทอน",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-2/4151-2-2564-2-3.pdf",
+     "item": 16
+    }
+   ],
+   "covered_by": [
+    "math.mixed_ops_word_problem_p2"
    ]
   }
  ]

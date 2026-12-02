@@ -200,3 +200,41 @@ class HalfOfP3(WordProblem):
         # Doubled instead; each digit halved and the carry lost; one off.
         return MathDraw("", str(right), prompt=f"ครึ่งหนึ่งของ {n} คือจำนวนใด",
                         distractors=_story.keep(n * 2, n - 2, right + 10, right - 1, answer=right, lo=1))
+
+
+# ── Salesian ป.3 word-problem final 4345 (2/2565), 2026-12 ──
+from otk.core.provenance import Provenance as _Provenance  # noqa: E402
+
+_P3_4345 = "openthaiknowledge-bank/mathematics/level/primary-3/4345-3-2565-2-3.pdf"
+
+
+@question_type("math.per_month_from_period_p3", display_name={"th": "หาจำนวนต่อเดือนหรือต่อวันจากครึ่งปีหรือหนึ่งสัปดาห์"}, level={"th": "ป.3"}, topic="การหาร")
+class PerMonthFromPeriodP3(ChoiceType):
+    PROVENANCE = _Provenance("adapted", sources=(f"{_P3_4345}, ข้อ 9",))
+    HINT = "ครึ่งปีมี 6 เดือน และ 1 สัปดาห์มี 7 วัน หารจำนวนทั้งหมดด้วยจำนวนเดือนหรือวัน"
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+    def compose(self, rng: Random):
+        period, n, each = rng.choice((("ครึ่งปี", 6, "เดือน"), ("1 สัปดาห์", 7, "วัน")))
+        while True:
+            q = rng.randint(210, 1650)
+            total = q * n
+            # Below: a hundreds or tens slip in the long division. Above: one
+            # month or day too few in the period; the same slips the other way.
+            below = [q - 100, q - 10]
+            above = [total // (n - 1), q + 100, q + 10]
+            k = rng.choice((1, 2))
+            wrongs = below[:k] + above[:3 - k]
+            if len({q, *wrongs}) == 4:
+                break
+        story, unit = rng.choice((
+            ("{p}ร้านขายของได้เงิน {t} บาท ได้{e}ละเท่า ๆ กัน ร้านขายของได้เงิน{e}ละกี่บาท", "บาท"),
+            ("{p}โรงงานผลิตเสื้อได้ {t} ตัว ผลิตได้{e}ละเท่า ๆ กัน โรงงานผลิตเสื้อได้{e}ละกี่ตัว", "ตัว"),
+            ("{p}ฟาร์มเก็บไข่ไก่ได้ {t} ฟอง เก็บได้{e}ละเท่า ๆ กัน ฟาร์มเก็บไข่ไก่ได้{e}ละกี่ฟอง", "ฟอง"),
+        ))
+        label = lambda v: f"{v:,} {unit}"
+        return story.format(p=period, t=f"{total:,}", e=each), label(q), [label(v) for v in wrongs]

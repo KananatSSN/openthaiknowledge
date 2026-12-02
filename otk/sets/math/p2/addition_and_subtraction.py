@@ -340,3 +340,38 @@ class BalanceThreeDigitDifferencesP2(ChoiceType):
         answer=c-(a-b)
         return (f"{a} − {b} = {c} − □ ควรเติมจำนวนใดในช่องว่าง",str(answer),
                 [str(answer+100),str(answer+10),str(answer-10)])
+
+# ── Salesian ป.2 word-problem papers 4166 (2/2565) and 4169 (1/2565), 2026-12 ──
+from otk.core import content as _content  # noqa: E402
+from otk.kit import math_problems as _mp  # noqa: E402
+
+
+class _Hinted(_mp.ChoiceType):
+    HINT = ""
+
+    def build(self, rng, **params):
+        question = super().build(rng, **params)
+        question.hint = [_content.text(self.HINT)]
+        return question
+
+
+@question_type("math.amount_before_selling_p2", display_name={"th": "หาจำนวนเดิมเมื่อรู้ส่วนที่ขายไปและส่วนที่เหลือ"}, level={"th": "ป.2"}, topic="การบวกและการลบ")
+class AmountBeforeSellingP2(_Hinted):
+    PROVENANCE = Provenance("adapted", sources=("openthaiknowledge-bank/mathematics/level/primary-2/4166-2-2565-2-3.pdf, ข้อ 17",))
+    HINT = "ของเดิม = ส่วนที่ขายไป + ส่วนที่ยังเหลือ"
+
+    def compose(self, rng):
+        while True:
+            sold = rng.randint(120, 600)
+            left = rng.randint(20, 300)
+            if sold > left and sold + left <= 999 and (sold % 10 + left % 10 >= 10):
+                break
+        total = sold + left
+        name = rng.choice(("มานะ", "ป้าแดง", "ลุงชม", "แม่ค้า"))
+        thing = rng.choice(("ส้ม", "มะม่วง", "ข้าวสาร"))
+        label = lambda v: f"{v} กิโลกรัม"
+        # Subtracted instead of added; the carry forgotten; only what was sold.
+        no_carry = (sold // 10 + left // 10) * 10 + (sold + left) % 10
+        return (f"{name}ขาย{thing}ไป {sold} กิโลกรัม แล้วยังเหลือ{thing} {left} กิโลกรัม "
+                f"เดิม{name}มี{thing}กี่กิโลกรัม",
+                label(total), [label(sold - left), label(no_carry), label(sold)])

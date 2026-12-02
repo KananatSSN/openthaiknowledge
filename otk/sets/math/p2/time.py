@@ -411,3 +411,41 @@ class MonthPairDaysP2(ChoiceType):
         wrongs = [x, y, 60, 61, total - 1, total + 1, abs(x - y)]
         return (f"ในปี ค.ศ. {year} เดือนลำดับที่ {a} และ {b} รวมมีกี่วัน", str(total),
                 [str(n) for n in dict.fromkeys(wrongs) if n != total])
+
+# ── Salesian ป.2 word-problem papers 4166 (2/2565) and 4169 (1/2565), 2026-12 ──
+from otk.core import content as _content  # noqa: E402
+from otk.kit import math_problems as _mp  # noqa: E402
+
+
+class _Hinted(_mp.ChoiceType):
+    HINT = ""
+
+    def build(self, rng, **params):
+        question = super().build(rng, **params)
+        question.hint = [_content.text(self.HINT)]
+        return question
+
+
+@question_type("math.elapsed_hours_minutes_p2", display_name={"th": "หาระยะเวลาระหว่างสองเวลาเป็นชั่วโมงและนาที"}, level={"th": "ป.2"}, topic="เวลา")
+class ElapsedHoursMinutesP2(_Hinted):
+    PROVENANCE = Provenance("adapted", sources=("openthaiknowledge-bank/mathematics/level/primary-2/4169-2-2565-1-3.pdf, ข้อ 19",))
+    HINT = "นับชั่วโมงเต็มจากเวลาเริ่มก่อน แล้วนับนาทีที่เหลือจนถึงเวลาเลิก"
+
+    def compose(self, rng):
+        clock = lambda t: f"{t // 60} นาฬิกา {t % 60} นาที"
+        label = lambda h, m: f"{h} ชั่วโมง {m} นาที" if h else f"{m} นาที"
+        while True:
+            start = rng.randint(7 * 60, 16 * 60) // 5 * 5
+            end = start + rng.randint(30, 200) // 5 * 5
+            if end >= 21 * 60 or not start % 60 or not end % 60:
+                continue
+            hours, minutes = divmod(end - start, 60)
+            sh, sm, eh, em = start // 60, start % 60, end // 60, end % 60
+            # Hours and minutes subtracted separately with no borrow (|em − sm|);
+            # an hour too many; the minutes of both times added.
+            wrongs = [label(eh - sh, abs(em - sm)), label(hours + 1, minutes), label(eh - sh, (em + sm) % 60)]
+            if len({label(hours, minutes), *wrongs}) == 4:
+                break
+        name = rng.choice(("สุภา", "ต้นกล้า", "มะลิ"))
+        return (f"{name}เริ่มอ่านหนังสือเวลา {clock(start)} จนถึงเวลา {clock(end)} "
+                f"{name}อ่านหนังสือนานเท่าไร", label(hours, minutes), wrongs)
