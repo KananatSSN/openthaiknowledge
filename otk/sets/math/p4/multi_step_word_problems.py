@@ -397,3 +397,47 @@ class DiscountFeeSentenceP4(ChoiceType):
         return (f"รถราคา {price} บาท ได้ส่วนลด {discount} บาท และจ่ายค่าประกันเพิ่ม {fee} บาท "
                 "เงินที่จ่ายทั้งหมดหาได้ด้วยนิพจน์ใด",f"({price} − {discount}) + {fee}",
                 [f"({price} + {discount}) − {fee}",f"({price} + {discount}) + {fee}",f"({price} − {discount}) − {fee}"])
+
+
+# ── Salesian ป.4 word-problem finals 4527 (2/2565) and 4533 (1/2565), 2026-12 ──
+_P4_4527 = "openthaiknowledge-bank/mathematics/level/primary-4/4527-4-2565-2-3.pdf"
+_P4_4533 = "openthaiknowledge-bank/mathematics/level/primary-4/4533-4-2565-1-3.pdf"
+
+
+def _no_carry_product(a: int, b: int) -> int:
+    """Long multiplication with every carry forgotten: each partial product keeps
+    only the ones digit of each digit-by-digit product, then the partials add up."""
+    total = 0
+    for shift, d in enumerate(reversed(str(b))):
+        partial = int("".join(str(int(x) * int(d) % 10) for x in str(a)))
+        total += partial * 10 ** shift
+    return total
+
+
+@question_type("math.pack_then_sell_p4", display_name={"th": "จัดของเป็นชุดแล้วขายเป็นชุด หาเงินที่ได้"},
+               level={"th": "ป.4"}, topic="โจทย์ปัญหาระคน")
+class PackThenSellP4(ChoiceType):
+    """Divide the items into full packs, then multiply the packs by the price of one pack."""
+    PROVENANCE = Provenance("adapted", sources=(f"{_P4_4527}, ข้อ 11, 12, 17, 18", f"{_P4_4533}, ข้อ 21"))
+
+    def compose(self, rng: Random):
+        seller, thing, unit, pack = rng.choice((
+            ("แม่ค้า", "ดอกดาวเรือง", "ดอก", "ถุง"), ("พ่อค้า", "ไข่ไก่", "ฟอง", "แพ็ค"),
+            ("โรงงาน", "น้ำเต้าหู้", "ขวด", "กล่อง"), ("ร้านค้า", "น้ำผลไม้", "กระป๋อง", "ลัง")))
+        while True:
+            size = rng.choice((12, 15, 24, 25, 50))
+            packs = rng.randint(45, 360)
+            price = rng.randint(21, 280)
+            total = size * packs
+            answer = packs * price
+            # The carries dropped in the long multiplication; the quotient's last two
+            # digits swapped; the ones partial product left out.
+            q = str(packs)
+            swapped = int(q[:-2] + q[-1] + q[-2])
+            wrongs = [_no_carry_product(packs, price), swapped * price, packs * (price // 10 * 10)]
+            if price % 10 and q[-1] != q[-2] and len({answer, *wrongs}) == 4:
+                break
+        label = lambda v: f"{v:,} บาท"
+        return (f"{seller}มี{thing} {total:,} {unit} จัดใส่{pack} {pack}ละ {size} {unit} "
+                f"นำไปขาย{pack}ละ {price} บาท จะได้เงินทั้งหมดกี่บาท",
+                label(answer), [label(v) for v in wrongs])

@@ -67,6 +67,47 @@
    "covered_by": [
     "math.square_summary_statement_p4"
    ]
+  },
+  {
+   "id": "math.primary4.rectangle-perimeter-area",
+   "kind": "procedure",
+   "title": "ความยาวรอบรูปสี่เหลี่ยมมุมฉาก = 2 × (กว้าง + ยาว) และพื้นที่ = กว้าง × ยาว",
+   "statement": "ความยาวรอบรูปสี่เหลี่ยมมุมฉาก = 2 × (กว้าง + ยาว) และพื้นที่ = กว้าง × ยาว",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "ความยาวรอบรูปสี่เหลี่ยมมุมฉาก = 2 × (กว้าง + ยาว) และพื้นที่ = กว้าง × ยาว",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4533-4-2565-1-3.pdf",
+     "item": 16
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4533-4-2565-1-3.pdf",
+     "item": 17
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4533-4-2565-1-3.pdf",
+     "item": 18
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4533-4-2565-1-3.pdf",
+     "item": 19
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4533-4-2565-1-3.pdf",
+     "item": 20
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4533-4-2565-1-3.pdf",
+     "item": 22
+    }
+   ],
+   "covered_by": [
+    "math.rectangle_area_perimeter",
+    "math.rectangle_word_problem_p4"
+   ]
   }
  ]
 }

@@ -452,3 +452,60 @@ class PeriodicScheduleP4(ChoiceType):
         stem = (f"วันแรกของช่วงนี้เป็นวัน{_DAYS[start]} ตลอด {days} วัน (นับวันแรกด้วย) "
                 f"น้องเขียนจดหมายวันละ {each} ฉบับเฉพาะ{busy_days} น้องเขียนจดหมายทั้งหมดกี่ฉบับ")
         return stem, str(answer), [str(w) for w in wrongs][:4]
+
+
+# ── Salesian ป.4 word-problem final 4527 (2/2565), 2026-12 ──
+from otk.kit.math_problems import ChoiceType as _ChoiceType  # noqa: E402
+
+_P4_4527 = "openthaiknowledge-bank/mathematics/level/primary-4/4527-4-2565-2-3.pdf"
+
+
+def _clock(minutes: int) -> str:
+    return f"{minutes // 60:02d}.{minutes % 60:02d} น."
+
+
+@question_type("math.end_time_after_duration_p4", display_name={"th": "หาเวลาสิ้นสุดเมื่อรู้เวลาเริ่มและระยะเวลา"},
+               level={"th": "ป.4"}, topic=_TIME_TOPIC)
+class EndTimeAfterDurationP4(_ChoiceType):
+    """Add the hours and the minutes of the duration to the start time, carrying 60
+    minutes into one hour."""
+    PROVENANCE = Provenance("adapted", sources=(f"{_P4_4527}, ข้อ 5, 10",))
+
+    def compose(self, rng: Random):
+        task = rng.choice(("ทำข้อสอบ", "รับประทานอาหาร", "ซ้อมดนตรี", "ประชุม"))
+        while True:
+            start = rng.randint(7 * 60, 18 * 60)
+            dh, dm = rng.randint(1, 3), rng.randint(10, 55)
+            if start % 60 + dm < 60:          # the minutes must carry into an hour
+                continue
+            end = start + dh * 60 + dm
+            # The carried hour forgotten; the duration taken away; only the hours added.
+            wrongs = [end - 60, start - dh * 60 - dm, start + dh * 60]
+            if len({end, *wrongs}) == 4:
+                break
+        return (f"{task}ใช้เวลา {dh} ชั่วโมง {dm} นาที ถ้าเริ่ม{task}เวลา {_clock(start)} "
+                f"จะ{task}เสร็จเวลาใด", _clock(end), [_clock(v) for v in wrongs])
+
+
+@question_type("math.tasks_in_hours_p4", display_name={"th": "หาจำนวนชิ้นงานที่ทำได้ในเวลาหลายชั่วโมง"},
+               level={"th": "ป.4"}, topic=_TIME_TOPIC)
+class TasksInHoursP4(_ChoiceType):
+    """Change the hours to minutes, then divide by the minutes one piece takes."""
+    PROVENANCE = Provenance("adapted", sources=(f"{_P4_4527}, ข้อ 4",))
+
+    def compose(self, rng: Random):
+        maker, thing, unit = rng.choice((("หญิง", "ถักหมวกไหมพรม", "ชิ้น"), ("แม่", "เย็บกระเป๋า", "ใบ"),
+                                         ("พี่", "วาดภาพ", "ภาพ"), ("ช่าง", "ซ่อมพัดลม", "เครื่อง")))
+        while True:
+            each = rng.choice((12, 15, 20, 24, 30, 36, 40, 45, 48, 50))
+            hours = rng.randint(2, 9)
+            if hours * 60 % each:
+                continue
+            answer = hours * 60 // each
+            # A hundred minutes to the hour; one piece an hour; one hour's pieces only.
+            wrongs = [hours * 100 // each, hours, 60 // each]
+            if len({answer, *wrongs}) == 4 and min(wrongs) > 0:
+                break
+        label = lambda v: f"{v} {unit}"
+        return (f"{maker}{thing} 1 {unit} ใช้เวลา {each} นาที ถ้า{maker}ใช้เวลา{thing}ทั้งหมด {hours} ชั่วโมง "
+                f"จะ{thing}ได้กี่{unit}", label(answer), [label(v) for v in wrongs])

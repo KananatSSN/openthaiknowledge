@@ -41,6 +41,14 @@
     {
      "sheet": "mathematics/level/primary-4/4539-4-2567-2-3.pdf",
      "item": 10
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4527-4-2565-2-3.pdf",
+     "item": 3
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4527-4-2565-2-3.pdf",
+     "item": 6
     }
    ],
    "covered_by": [
@@ -61,6 +69,14 @@
     {
      "sheet": "mathematics/level/primary-4/4539-4-2567-2-3.pdf",
      "item": 3
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4527-4-2565-2-3.pdf",
+     "item": 2
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4527-4-2565-2-3.pdf",
+     "item": 21
     }
    ],
    "covered_by": [
@@ -130,6 +146,22 @@
     {
      "sheet": "mathematics/level/primary-4/4540-4-2567-2-2.pdf",
      "item": 10
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4527-4-2565-2-3.pdf",
+     "item": 1
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4527-4-2565-2-3.pdf",
+     "item": 7
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4527-4-2565-2-3.pdf",
+     "item": 8
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4527-4-2565-2-3.pdf",
+     "item": 9
     }
    ],
    "covered_by": [
@@ -361,6 +393,50 @@
    ],
    "covered_by": [
     "math.departure_cutoff_p4"
+   ]
+  },
+  {
+   "id": "math.primary4.tasks-in-hours",
+   "kind": "procedure",
+   "title": "เปลี่ยนชั่วโมงเป็นนาที แล้วหารด้วยเวลาที่ใช้ทำงานหนึ่งชิ้น",
+   "statement": "เปลี่ยนชั่วโมงเป็นนาที แล้วหารด้วยเวลาที่ใช้ทำงานหนึ่งชิ้น",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "เปลี่ยนชั่วโมงเป็นนาที แล้วหารด้วยเวลาที่ใช้ทำงานหนึ่งชิ้น",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4527-4-2565-2-3.pdf",
+     "item": 4
+    }
+   ],
+   "covered_by": [
+    "math.tasks_in_hours_p4"
+   ]
+  },
+  {
+   "id": "math.primary4.end-time-after-duration",
+   "kind": "procedure",
+   "title": "บวกชั่วโมงและนาทีของระยะเวลาเข้ากับเวลาเริ่ม เมื่อนาทีครบ 60 ให้ทดเป็น 1 ชั่วโมง",
+   "statement": "บวกชั่วโมงและนาทีของระยะเวลาเข้ากับเวลาเริ่ม เมื่อนาทีครบ 60 ให้ทดเป็น 1 ชั่วโมง",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "บวกชั่วโมงและนาทีของระยะเวลาเข้ากับเวลาเริ่ม เมื่อนาทีครบ 60 ให้ทดเป็น 1 ชั่วโมง",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4527-4-2565-2-3.pdf",
+     "item": 5
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4527-4-2565-2-3.pdf",
+     "item": 10
+    }
+   ],
+   "covered_by": [
+    "math.end_time_after_duration_p4"
    ]
   }
  ]

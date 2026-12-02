@@ -594,6 +594,38 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-02 — Three Primary 4 time and pack-sales sets
+
+- Continued at ป.4, thinnest at 159 maths sets, with two Salesian
+  word-problem finals. Each has 20 four-choice items and two fill-ins, digest
+  items 21–22:
+  - `mathematics/level/primary-4/4527-4-2565-2-3.pdf` (2/2565): time and
+    multi-step money stories.
+  - `mathematics/level/primary-4/4533-4-2565-1-3.pdf` (1/2565): large-number
+    operations and rectangles.
+  
+  All 44 answers were recomputed and agree with the printed keys. Two
+  oddities:
+  - 4527 item 6 keys "June 2555 to December 2564" as 9 ปี 7 เดือน, counting
+    both end months. Because that convention is questionable, it is claimed
+    under the existing year-and-month unit and no set copies it.
+  - 4533 item 12 prints "ผล" for a leftover in kilograms.
+- **Sets.** `pack_then_sell_p4`, `end_time_after_duration_p4` and
+  `tasks_in_hours_p4`, placed in `math_stages.py`.
+  - The pack-sales distractors are close-magnitude slips: carries dropped,
+    quotient digits swapped, the ones partial product left out. A first draft
+    had ×10 outliers, which made the answer guessable.
+  - `test_math_bank_primary4_three.py` recomputes each answer by filling packs
+    one at a time, stepping a clock minute by minute, and laying pieces end to
+    end.
+- **Claims.** `docs/for_admin/sheet_digestion_primary4_three.py` claims all 44
+  items exactly once, adding nine units (including a new
+  `primary4-division.json`) and reusing seven. Knowledge validation: 2,127
+  units, zero problems. Both papers reach generated.
+- ป.4 rises from 159 to 162 sets.
+- **Validation.** The targeted batch passed (31,748 passed, 15 skipped), and
+  all earlier golden draws are unchanged. Ruff passes.
+
 ### 2026-12-02 — Two Primary 1 story sets
 
 - Continued at ป.1, thinnest at 158 maths sets, with two Salesian
