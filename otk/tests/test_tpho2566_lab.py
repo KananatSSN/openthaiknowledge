@@ -143,6 +143,10 @@ def test_visible_synthetic_stems(number):
             mantissa, exponent = re.match(r"([0-9.]+)\\times10\^\{(-?\d+)\}", d.answer_tex).groups()
             assert float(mantissa) * 10 ** int(exponent) == pytest.approx(expected, rel=0.002)
             continue
-        assert d.answer_tex == optical_number(expected)
+        # The answer is rounded from the generator's own fit; this one is
+        # numpy's. They agree except on an exact half (seed 54 of item 37 is
+        # 1.435), where BLAS libraries round the last bit either way, so a
+        # nudge of 1e-12 accepts either side of a tie and nothing else.
+        assert d.answer_tex in {optical_number(expected * (1 + k * 1e-12)) for k in (-1, 0, 1)}
         q = generate(f"phys.tpho2566_q{number:02}", rng=Random(seed))
         assert len(q.choices) == REGISTRY[f"phys.tpho2566_q{number:02}"].max_choices
