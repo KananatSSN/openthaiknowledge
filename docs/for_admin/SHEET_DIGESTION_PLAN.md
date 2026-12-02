@@ -594,6 +594,32 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-02 — Five Primary 2 grouping, fill-up and time sets
+
+- Continued at ป.2, thinnest at 157 maths sets, with two Salesian
+  word-problem papers. Both have three choices per item:
+  - `mathematics/level/primary-2/4166-2-2565-2-3.pdf`: midterm 2/2565, 20
+    items.
+  - `mathematics/level/primary-2/4169-2-2565-1-3.pdf`: final 1/2565, 20 items
+    and a fill-in, digest item 21.
+  
+  All 41 answers were recomputed and agree with the printed keys. 4166's cover
+  heading and instructions were dropped from the transcript, because as `>`
+  leads they would have been prepended to every stem. 4169 item 4 prints
+  "บาท" for a count of animals; the transcript says "ตัว".
+- **Sets.** `groups_and_leftover_p2`, `amount_before_selling_p2`,
+  `litres_to_fill_p2`, `times_then_total_p2` and `elapsed_hours_minutes_p2`.
+  All are placed in `math_stages.py`, so earlier draws are unchanged.
+  `test_math_bank_primary2_five.py` recomputes each answer by repeated
+  subtraction, counting up to the brim, repeated addition or walking the clock
+  minute by minute.
+- **Claims.** `docs/for_admin/sheet_digestion_primary2_five.py` claims all 41
+  items exactly once, adding five units and reusing eleven. Knowledge
+  validation: 2,116 units, zero problems. Both papers reach generated.
+- ป.2 rises from 157 to 162 sets. Next thinnest: ป.1 (158), then ป.4 (159).
+- **Validation.** The targeted batch passed (32,368 passed, 15 skipped), and
+  all earlier golden draws are unchanged. Ruff passes.
+
 ### 2026-12-02 — Six Primary 5 percent, perimeter and area sets
 
 - Continued at ป.5, thinnest at 156 maths sets, with two Salesian

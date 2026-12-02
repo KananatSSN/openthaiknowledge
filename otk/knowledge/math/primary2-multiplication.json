@@ -29,6 +29,38 @@
     {
      "sheet": "mathematics/level/primary-2/4157-2-2564-1-3.pdf",
      "item": 15
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4169-2-2565-1-3.pdf",
+     "item": 11
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4169-2-2565-1-3.pdf",
+     "item": 12
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4169-2-2565-1-3.pdf",
+     "item": 13
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4169-2-2565-1-3.pdf",
+     "item": 14
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4169-2-2565-1-3.pdf",
+     "item": 15
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4169-2-2565-1-3.pdf",
+     "item": 16
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4169-2-2565-1-3.pdf",
+     "item": 17
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4169-2-2565-1-3.pdf",
+     "item": 20
     }
    ],
    "covered_by": [
@@ -93,6 +125,26 @@
    ],
    "covered_by": [
     "math.pack_price_irrelevant_p2"
+   ]
+  },
+  {
+   "id": "math.primary2.times-then-total",
+   "kind": "procedure",
+   "title": "หาจำนวนที่เป็นกี่เท่าด้วยการคูณ แล้วบวกกับจำนวนเดิมเพื่อหาผลรวม",
+   "statement": "หาจำนวนที่เป็นกี่เท่าด้วยการคูณ แล้วบวกกับจำนวนเดิมเพื่อหาผลรวม",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "หาจำนวนที่เป็นกี่เท่าด้วยการคูณ แล้วบวกกับจำนวนเดิมเพื่อหาผลรวม",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-2/4169-2-2565-1-3.pdf",
+     "item": 18
+    }
+   ],
+   "covered_by": [
+    "math.times_then_total_p2"
    ]
   }
  ]

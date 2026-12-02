@@ -49,10 +49,31 @@
     {
      "sheet": "mathematics/level/primary-2/4175-2-2567-2-3.pdf",
      "item": 7
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4166-2-2565-2-3.pdf",
+     "item": 2
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4166-2-2565-2-3.pdf",
+     "item": 3
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4166-2-2565-2-3.pdf",
+     "item": 4
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4166-2-2565-2-3.pdf",
+     "item": 5
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4166-2-2565-2-3.pdf",
+     "item": 20
     }
    ],
    "covered_by": [
-    "math.equal_packs_p2"
+    "math.equal_packs_p2",
+    "math.division_word_problem_p2"
    ]
   },
   {
@@ -73,6 +94,10 @@
     {
      "sheet": "mathematics/level/primary-2/4175-2-2567-2-3.pdf",
      "item": 5
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4166-2-2565-2-3.pdf",
+     "item": 1
     }
    ],
    "covered_by": [
@@ -235,6 +260,42 @@
    "covered_by": [
     "math.largest_quotient_p2",
     "math.division_remainder_p2"
+   ]
+  },
+  {
+   "id": "math.primary2.groups-and-leftover",
+   "kind": "procedure",
+   "title": "จัดเป็นกลุ่มละเท่า ๆ กันด้วยการหาร บอกจำนวนกลุ่มและเศษที่น้อยกว่าขนาดกลุ่ม",
+   "statement": "จัดเป็นกลุ่มละเท่า ๆ กันด้วยการหาร บอกจำนวนกลุ่มและเศษที่น้อยกว่าขนาดกลุ่ม",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "จัดเป็นกลุ่มละเท่า ๆ กันด้วยการหาร บอกจำนวนกลุ่มและเศษที่น้อยกว่าขนาดกลุ่ม",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-2/4166-2-2565-2-3.pdf",
+     "item": 6
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4166-2-2565-2-3.pdf",
+     "item": 7
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4166-2-2565-2-3.pdf",
+     "item": 8
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4166-2-2565-2-3.pdf",
+     "item": 9
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4166-2-2565-2-3.pdf",
+     "item": 10
+    }
+   ],
+   "covered_by": [
+    "math.groups_and_leftover_p2"
    ]
   }
  ]

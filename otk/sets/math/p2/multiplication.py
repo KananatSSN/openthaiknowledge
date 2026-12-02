@@ -271,3 +271,37 @@ class PackPriceIrrelevantP2(WordProblem):
                         # Add colour count; count colours rather than cost; add packs to price.
                         distractors=[str(right + colours), str(colours * packs), str(price + packs)],
                         hint=rf"{price} \times {packs} = {right}")
+
+# ── Salesian ป.2 word-problem papers 4166 (2/2565) and 4169 (1/2565), 2026-12 ──
+from otk.core import content as _content  # noqa: E402
+from otk.kit import math_problems as _mp  # noqa: E402
+
+
+class _Hinted(_mp.ChoiceType):
+    HINT = ""
+
+    def build(self, rng, **params):
+        question = super().build(rng, **params)
+        question.hint = [_content.text(self.HINT)]
+        return question
+
+
+@question_type("math.times_then_total_p2", display_name={"th": "หาจำนวนที่เป็นกี่เท่าแล้วรวมกับจำนวนเดิม"}, level={"th": "ป.2"}, topic="การคูณ")
+class TimesThenTotalP2(_Hinted):
+    PROVENANCE = Provenance("adapted", sources=("openthaiknowledge-bank/mathematics/level/primary-2/4169-2-2565-1-3.pdf, ข้อ 18",))
+    HINT = "หาของคนที่สองก่อนด้วยการคูณ แล้วนำมาบวกกับของคนแรก"
+
+    def compose(self, rng):
+        while True:
+            a = rng.randint(2, 9)
+            n = rng.randint(2, 5)
+            total = a + a * n
+            # Only the second person's; the factor added instead of multiplied;
+            # the total of n + 1 counted as n.
+            wrongs = [a * n, a + a + n, a * (n + 2)]
+            if len({total, *wrongs}) == 4:
+                break
+        p, q = rng.sample(("ตุ้ม", "ยุ้ย", "ต้น", "แพร", "ภู"), 2)
+        label = lambda v: f"{v} ชั่วโมง"
+        return (f"{p}ทำงาน {a} ชั่วโมง {q}ทำงานเป็น {n} เท่าของ{p} "
+                f"{p}และ{q}ทำงานรวมกันกี่ชั่วโมง", label(total), [label(v) for v in wrongs])

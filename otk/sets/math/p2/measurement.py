@@ -478,3 +478,42 @@ class WeightExtremeP2(ChoiceType):
         pick = (max if maximum else min)(range(4), key=lambda i: amounts[i])
         return (f"น้ำหนักใด{'หนักที่สุด' if maximum else 'เบาที่สุด'} (1 ขีด เท่ากับ 100 กรัม)",
                 labels[pick], [label for i, label in enumerate(labels) if i != pick])
+
+# ── Salesian ป.2 word-problem papers 4166 (2/2565) and 4169 (1/2565), 2026-12 ──
+from otk.core import content as _content  # noqa: E402
+from otk.kit import math_problems as _mp  # noqa: E402
+
+
+class _Hinted(_mp.ChoiceType):
+    HINT = ""
+
+    def build(self, rng, **params):
+        question = super().build(rng, **params)
+        question.hint = [_content.text(self.HINT)]
+        return question
+
+
+@question_type("math.litres_to_fill_p2", display_name={"th": "หาจำนวนลิตรที่ต้องเติมให้เต็มภาชนะ"}, level={"th": "ป.2"}, topic="การวัด")
+class LitresToFillP2(_Hinted):
+    PROVENANCE = Provenance("adapted", sources=(
+        "openthaiknowledge-bank/mathematics/level/primary-2/4166-2-2565-2-3.pdf, ข้อ 19",
+        "openthaiknowledge-bank/mathematics/level/primary-2/4169-2-2565-1-3.pdf, ข้อ 9",
+    ))
+    HINT = "น้ำที่ต้องเติม = ความจุของภาชนะ − น้ำที่มีอยู่แล้ว"
+
+    def compose(self, rng):
+        vessel = rng.choice(("โอ่ง", "ถังน้ำ", "แท็งก์น้ำ"))
+        label = lambda v: f"{v} ลิตร"
+        while True:
+            capacity = rng.randrange(30, 200, 10)
+            have = rng.randint(11, capacity - 5)
+            if not have % 10:      # the subtraction needs a borrow
+                continue
+            need = capacity - have
+            # The ten borrowed but never taken from the tens; the amounts added;
+            # the amount already there.
+            wrongs = [need + 10, capacity + have, have]
+            if len({need, *wrongs}) == 4:
+                break
+        return (f"{vessel}ใบหนึ่งจุน้ำได้ {capacity} ลิตร ถ้ามีน้ำอยู่ {have} ลิตร "
+                f"ต้องเติมน้ำอีกกี่ลิตรจึงจะเต็ม{vessel}พอดี", label(need), [label(v) for v in wrongs])

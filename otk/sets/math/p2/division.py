@@ -289,3 +289,42 @@ class LeastRemainderP2(ChoiceType):
         return (f"มีลูกอม {total} เม็ด แบ่งให้เพื่อนคนละเท่า ๆ กันและมากที่สุด "
                 "เลือกแบ่งให้กี่คนจึงเหลือเศษน้อยที่สุด",
                 f"{best} คน", [f"{n} คน" for n in people if n != best])
+
+# ── Salesian ป.2 word-problem papers 4166 (2/2565) and 4169 (1/2565), 2026-12 ──
+from otk.core import content as _content  # noqa: E402
+from otk.kit import math_problems as _mp  # noqa: E402
+
+
+class _Hinted(_mp.ChoiceType):
+    HINT = ""
+
+    def build(self, rng, **params):
+        question = super().build(rng, **params)
+        question.hint = [_content.text(self.HINT)]
+        return question
+
+
+@question_type("math.groups_and_leftover_p2", display_name={"th": "จัดเป็นกลุ่มเท่า ๆ กันแล้วบอกจำนวนกลุ่มและเศษ"}, level={"th": "ป.2"}, topic="การหาร")
+class GroupsAndLeftoverP2(_Hinted):
+    PROVENANCE = Provenance("adapted", sources=("openthaiknowledge-bank/mathematics/level/primary-2/4166-2-2565-2-3.pdf, ข้อ 6–10",))
+    HINT = "หาว่ากลุ่มละเท่านี้ได้กี่กลุ่มโดยใช้สูตรคูณ ที่เหลือซึ่งไม่ครบหนึ่งกลุ่มคือเศษ และเศษต้องน้อยกว่าขนาดกลุ่ม"
+
+    def compose(self, rng):
+        while True:
+            size = rng.randint(3, 9)
+            groups = rng.randint(4, 9)
+            left = rng.randint(1, size - 1)
+            total = size * groups + left
+            # One group too many (and the leftover forced negative is skipped);
+            # one group too few, so the leftover is a whole group too big; the
+            # leftover miscounted by one.
+            wrongs = [(groups - 1, left + size), (groups, left + 1 if left + 1 < size else left - 1),
+                      (groups + 1, left)]
+            if len({(groups, left), *wrongs}) == 4:
+                break
+        thing, cl, box = rng.choice((("น้อยหน่า", "ผล", "ถุง"), ("ดอกบัว", "ดอก", "กำ"),
+                                     ("ขนม", "ชิ้น", "ถุง"), ("นักเรียน", "คน", "กลุ่ม")))
+        label = lambda g, r: f"{g} {box} เหลือ {r} {cl}"
+        return (f"มี{thing} {total} {cl} จัดเป็น{box} {box}ละ {size} {cl} "
+                f"จะได้กี่{box} และเหลือ{thing}กี่{cl}",
+                label(groups, left), [label(g, r) for g, r in wrongs])
