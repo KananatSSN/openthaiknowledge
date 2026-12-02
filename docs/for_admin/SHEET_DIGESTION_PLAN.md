@@ -594,6 +594,38 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-03 — ASMOPSS 2022 ป.1 and ป.5 selection papers, four puzzle sets
+
+- Transcribed two ASMOPSS Thailand 2022 national selection papers, 30
+  multiple-choice items each:
+  - `mathematics/level/primary-1/3538-ASMOPSS-2565-.1.pdf`
+  - `mathematics/level/primary-5/3434-ASMOPSS-2565-.5.pdf`
+
+  Both have a printed key, and all 60 answers were recomputed. Some items
+  rest on the figures, so their answers follow the key:
+  - ป.1: the hidden cube in item 9, the tangram in item 23 and the bricks in
+    item 24.
+  - ป.5: the figure sequence in item 12.
+  - ป.5 item 20 assumes posts 0.7 m apart, which is the only spacing that
+    gives the key.
+- **Sets.** Four new sets:
+  - `related_amounts_total_p1`, `digit_sum_count_p1` and
+    `double_plus_equation_p1`, in ป.1 โจทย์ปัญหา.
+  - `bounce_distance_p5`, in ป.5 โจทย์ปัญหาเศษส่วน.
+
+  `test_math_bank_asmopss_2565.py` checks them by brute force and by
+  simulating the bounce.
+- **Claims.** `docs/for_admin/sheet_digestion_asmopss_2565.py` claims all 60
+  items. Puzzle units with no IPST ป.5 home are in
+  `primary5-problem-solving.json`, marked `new_topic`.
+- **Status.** Both papers stay at extracted. Many competition units have no
+  set yet. In ป.1 these are figure counting, tangram, stacking and parity. In
+  ป.5 they are cryptarithms, the snail, the letter cycle, pair averages, the
+  magic square and the digit deduction. Those units are where to add sets
+  later.
+- **Validation.** The targeted batch passed (35,502 passed, 15 skipped) and
+  Ruff passes. The catalog now has 6,085 sets.
+
 ### 2026-12-03 — Four Salesian concept papers, a train-timetable set
 
 - Word-problem papers had stopped adding sets, so I moved on to the ฉบับที่ 2

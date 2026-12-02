@@ -1528,6 +1528,10 @@
     {
      "sheet": "mathematics/level/primary-1/10257-LPMC-Math-G1-No26-2568.pdf",
      "item": 10
+    },
+    {
+     "sheet": "mathematics/level/primary-1/3538-ASMOPSS-2565-.1.pdf",
+     "item": 25
     }
    ],
    "covered_by": [
@@ -1701,6 +1705,10 @@
     {
      "sheet": "mathematics/level/primary-1/10257-LPMC-Math-G1-No26-2568.pdf",
      "item": 24
+    },
+    {
+     "sheet": "mathematics/level/primary-1/3538-ASMOPSS-2565-.1.pdf",
+     "item": 5
     }
    ],
    "covered_by": [
@@ -1741,10 +1749,15 @@
     {
      "sheet": "mathematics/level/primary-1/10257-LPMC-Math-G1-No26-2568.pdf",
      "item": 27
+    },
+    {
+     "sheet": "mathematics/level/primary-1/3538-ASMOPSS-2565-.1.pdf",
+     "item": 26
     }
    ],
    "covered_by": [
-    "math.add_sub_mixed_word_problem"
+    "math.add_sub_mixed_word_problem",
+    "math.related_amounts_total_p1"
    ]
   },
   {
@@ -1960,6 +1973,14 @@
     {
      "sheet": "mathematics/level/primary-1/11167-LPMC-Math-G1-No25-2567.pdf",
      "item": 22
+    },
+    {
+     "sheet": "mathematics/level/primary-1/3538-ASMOPSS-2565-.1.pdf",
+     "item": 6
+    },
+    {
+     "sheet": "mathematics/level/primary-1/3538-ASMOPSS-2565-.1.pdf",
+     "item": 8
     }
    ],
    "covered_by": [
@@ -2076,6 +2097,10 @@
     {
      "sheet": "mathematics/level/primary-1/3990-1-2563-1-3.pdf",
      "item": 9
+    },
+    {
+     "sheet": "mathematics/level/primary-1/3538-ASMOPSS-2565-.1.pdf",
+     "item": 4
     }
    ],
    "covered_by": [
@@ -2140,6 +2165,138 @@
    ],
    "covered_by": [
     "math.one_dozen_and_more_p1"
+   ]
+  },
+  {
+   "id": "math.primary1.points-per-item",
+   "kind": "procedure",
+   "title": "หาจำนวนข้อที่ตอบถูกจากคะแนนที่ได้และคะแนนของแต่ละข้อ",
+   "statement": "หาจำนวนข้อที่ตอบถูกจากคะแนนที่ได้และคะแนนของแต่ละข้อ",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "หาจำนวนข้อที่ตอบถูกจากคะแนนที่ได้และคะแนนของแต่ละข้อ",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-1/3538-ASMOPSS-2565-.1.pdf",
+     "item": 2
+    }
+   ],
+   "covered_by": []
+  },
+  {
+   "id": "math.primary1.group-price-max-count",
+   "kind": "procedure",
+   "title": "หาจำนวนชุดที่ซื้อได้จากเงินที่มีและราคาต่อชุด แล้วคูณด้วยจำนวนชิ้นในชุด",
+   "statement": "หาจำนวนชุดที่ซื้อได้จากเงินที่มีและราคาต่อชุด แล้วคูณด้วยจำนวนชิ้นในชุด",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "หาจำนวนชุดที่ซื้อได้จากเงินที่มีและราคาต่อชุด แล้วคูณด้วยจำนวนชิ้นในชุด",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-1/3538-ASMOPSS-2565-.1.pdf",
+     "item": 11
+    }
+   ],
+   "covered_by": []
+  },
+  {
+   "id": "math.primary1.queue-total",
+   "kind": "procedure",
+   "title": "จำนวนคนในแถว = คนข้างหน้า + ตัวเอง + คนข้างหลัง",
+   "statement": "จำนวนคนในแถว = คนข้างหน้า + ตัวเอง + คนข้างหลัง",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "จำนวนคนในแถว = คนข้างหน้า + ตัวเอง + คนข้างหลัง",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-1/3538-ASMOPSS-2565-.1.pdf",
+     "item": 17
+    }
+   ],
+   "covered_by": [
+    "math.line_position_p1"
+   ]
+  },
+  {
+   "id": "math.primary1.double-plus-equation",
+   "kind": "procedure",
+   "title": "นำจำนวนที่บวกเพิ่มออกจากผลลัพธ์ แล้วแบ่งครึ่งเพื่อหาค่าตัวอักษรที่บวกตัวเองสองครั้ง",
+   "statement": "นำจำนวนที่บวกเพิ่มออกจากผลลัพธ์ แล้วแบ่งครึ่งเพื่อหาค่าตัวอักษรที่บวกตัวเองสองครั้ง",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "นำจำนวนที่บวกเพิ่มออกจากผลลัพธ์ แล้วแบ่งครึ่งเพื่อหาค่าตัวอักษรที่บวกตัวเองสองครั้ง",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-1/3538-ASMOPSS-2565-.1.pdf",
+     "item": 18
+    }
+   ],
+   "covered_by": [
+    "math.double_plus_equation_p1"
+   ]
+  },
+  {
+   "id": "math.primary1.shadow-direction",
+   "kind": "procedure",
+   "title": "ดวงอาทิตย์ขึ้นทางทิศตะวันออก เงาจึงทอดไปทางตรงข้ามกับดวงอาทิตย์",
+   "statement": "ดวงอาทิตย์ขึ้นทางทิศตะวันออก เงาจึงทอดไปทางตรงข้ามกับดวงอาทิตย์",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "ดวงอาทิตย์ขึ้นทางทิศตะวันออก เงาจึงทอดไปทางตรงข้ามกับดวงอาทิตย์",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-1/3538-ASMOPSS-2565-.1.pdf",
+     "item": 20
+    }
+   ],
+   "covered_by": []
+  },
+  {
+   "id": "math.primary1.match-by-buying",
+   "kind": "procedure",
+   "title": "หาผลต่างของแต่ละชนิดระหว่างสองกลุ่ม แล้วรวมผลต่างเป็นจำนวนที่ต้องซื้อเพิ่ม",
+   "statement": "หาผลต่างของแต่ละชนิดระหว่างสองกลุ่ม แล้วรวมผลต่างเป็นจำนวนที่ต้องซื้อเพิ่ม",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "หาผลต่างของแต่ละชนิดระหว่างสองกลุ่ม แล้วรวมผลต่างเป็นจำนวนที่ต้องซื้อเพิ่ม",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-1/3538-ASMOPSS-2565-.1.pdf",
+     "item": 27
+    }
+   ],
+   "covered_by": []
+  },
+  {
+   "id": "math.primary1.floor-chain",
+   "kind": "procedure",
+   "title": "หาชั้นของแต่ละคนตามลำดับ: สูงกว่าให้บวก ต่ำกว่าให้ลบ",
+   "statement": "หาชั้นของแต่ละคนตามลำดับ: สูงกว่าให้บวก ต่ำกว่าให้ลบ",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "หาชั้นของแต่ละคนตามลำดับ: สูงกว่าให้บวก ต่ำกว่าให้ลบ",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-1/3538-ASMOPSS-2565-.1.pdf",
+     "item": 30
+    }
+   ],
+   "covered_by": [
+    "math.add_sub_mixed_word_problem"
    ]
   }
  ]

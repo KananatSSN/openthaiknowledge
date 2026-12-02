@@ -69,7 +69,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
          "story_matches_sentence_p1", "ordered_sharing_p1", "grid_relative_position_p1",
          "pair_absence_p1", "balance_ball_swaps_p1", "overlap_circle_sums_p1",
          "knockout_matches_p1", "reverse_double_balance_p1", "post_interval_distance_p1", "rank_both_ends_p1", "possible_nth_weekday_p1", "minimum_coins_p1", "minimum_bags_p1", "distinct_fruit_assignment_p1", "equalize_piles_p1",
-         "amount_before_using_p1"),
+         "amount_before_using_p1", "related_amounts_total_p1", "digit_sum_count_p1",
+         "double_plus_equation_p1"),
     ),
     (B, "ป.1", "การวัด"): (
         ("count_units_nonstandard", "compare_nonstandard_length", "choose_unit_p1"),
@@ -344,7 +345,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("fraction_word_addsub_p5", "whole_from_part_p5", "pieces_from_length_p5",
          "share_among_people_p5", "increase_by_fraction_p5"),
         ("fraction_word_muldiv_p5", "two_shares_compare_p5", "who_further_p5",
-         "reserve_fraction_daily_budget_p5", "fraction_story_sentence_p5", "fraction_discount_sentence_p5"),
+         "reserve_fraction_daily_budget_p5", "fraction_story_sentence_p5", "fraction_discount_sentence_p5",
+         "bounce_distance_p5"),
     ),
     (B, "ป.5", "ทศนิยม"): (
         ("compare_decimals", "decimal_times_power_of_ten", "decimal_digit_value_p5"),
