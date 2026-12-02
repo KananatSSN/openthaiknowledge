@@ -1,0 +1,198 @@
+{
+ "subject": "ฟิสิกส์",
+ "topic": "สลิงกี้และลูกตุ้มควบคู่",
+ "level": "โอลิมปิก (สอวน.)",
+ "units": [
+  {
+   "id": "phys.slinky_lab.coil_scaling",
+   "kind": "procedure",
+   "title": "สมบัติส่วนสปริงสม่ำเสมอ",
+   "statement": "m1=mN/N; ส่วนยืด n ขดมี m=nm1, k=k1/n; รวบ N-n ขดเป็นมวลปลายให้ m′/m=(N-n)/n โดยไม่นับมวลอุปกรณ์อื่น",
+   "steps": [
+    "ระบุหน่วยและวิธีอ่านหรือฟิตข้อมูล",
+    "ใช้สมการแบบจำลองและวิธีวิเคราะห์ความไม่แน่นอนที่ระบุ"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Experiment_Question.pdf",
+     "item": 35
+    },
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Experiment_Question.pdf",
+     "item": 46
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q35",
+    "phys.tpho2566_q46"
+   ]
+  },
+  {
+   "id": "phys.slinky_lab.division_uncertainty",
+   "kind": "procedure",
+   "title": "ความไม่แน่นอนเมื่อหารจำนวนขด",
+   "statement": "ถ้า N แน่นอน L1=L/N และ ΔL1=ΔL/N; สำหรับกราฟ y_n/n มี Δ(y_n/n)=Δy_n/n",
+   "steps": [
+    "ระบุหน่วยและวิธีอ่านหรือฟิตข้อมูล",
+    "ใช้สมการแบบจำลองและวิธีวิเคราะห์ความไม่แน่นอนที่ระบุ"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Experiment_Question.pdf",
+     "item": 36
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q36"
+   ]
+  },
+  {
+   "id": "phys.slinky_lab.self_weight_fit",
+   "kind": "procedure",
+   "title": "สลิงกี้ยืดด้วยน้ำหนักตนเอง",
+   "statement": "y_n/n=L0,1+[m1g/(2k1)]n; ความชัน b=m1g/(2k1), จุดตัดแกน L0,1 และอัตราส่วน L0,1/LT,1 แยกความยาวธรรมชาติจากความหนาขด; ระบุวิธีฟิตและหน่วย",
+   "steps": [
+    "ระบุหน่วยและวิธีอ่านหรือฟิตข้อมูล",
+    "ใช้สมการแบบจำลองและวิธีวิเคราะห์ความไม่แน่นอนที่ระบุ"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Experiment_Question.pdf",
+     "item": 37
+    },
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Experiment_Question.pdf",
+     "item": 38
+    },
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Experiment_Question.pdf",
+     "item": 40
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q37",
+    "phys.tpho2566_q38",
+    "phys.tpho2566_q40"
+   ]
+  },
+  {
+   "id": "phys.slinky_lab.inverse_slope_error",
+   "kind": "procedure",
+   "title": "ความไม่แน่นอนจากความชันผกผัน",
+   "statement": "k1=m1g/(2b) ลดเมื่อ b เพิ่ม; คำนวณขอบ k จากขอบความชัน แล้วใช้ค่าคลาดเคลื่อนจากค่ากลางมากที่สุด",
+   "steps": [
+    "ระบุหน่วยและวิธีอ่านหรือฟิตข้อมูล",
+    "ใช้สมการแบบจำลองและวิธีวิเคราะห์ความไม่แน่นอนที่ระบุ"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Experiment_Question.pdf",
+     "item": 39
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q39"
+   ]
+  },
+  {
+   "id": "phys.slinky_lab.ratio_error",
+   "kind": "procedure",
+   "title": "ความไม่แน่นอนอันดับหนึ่งของอัตราส่วน",
+   "statement": "R=A/B มี ΔR≈ΔA/B+AΔB/B² แบบบวกค่าสูงสุดอันดับหนึ่ง ไม่ใช่ RSS หรือขอบเขตไม่เชิงเส้นที่แน่นอน",
+   "steps": [
+    "ระบุหน่วยและวิธีอ่านหรือฟิตข้อมูล",
+    "ใช้สมการแบบจำลองและวิธีวิเคราะห์ความไม่แน่นอนที่ระบุ"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Experiment_Question.pdf",
+     "item": 41
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q41"
+   ]
+  },
+  {
+   "id": "phys.slinky_lab.normal_period",
+   "kind": "procedure",
+   "title": "คาบนอร์มัลโหมดจากเวลา",
+   "statement": "จับเวลา N รอบหลายครั้ง หาค่าเฉลี่ยเวลาก่อนหาร N แล้ว ω²=(2π/T)²; ไม่ใช้เวลาหลายรอบเป็นคาบ",
+   "steps": [
+    "ระบุหน่วยและวิธีอ่านหรือฟิตข้อมูล",
+    "ใช้สมการแบบจำลองและวิธีวิเคราะห์ความไม่แน่นอนที่ระบุ"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Experiment_Question.pdf",
+     "item": 42
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q42"
+   ]
+  },
+  {
+   "id": "phys.slinky_lab.normal_fit",
+   "kind": "procedure",
+   "title": "กราฟนอร์มัลโหมดของลูกตุ้มควบคู่",
+   "statement": "เฟสตรงข้ามมี ω2²=g/ell+2k/M; กราฟ ω2² กับ 1/ell ให้ g เป็นความชันและ 2k/M เป็นจุดตัดแกน ต้องระบุฟิตจากข้อมูลแทนการยึด g จริง",
+   "steps": [
+    "ระบุหน่วยและวิธีอ่านหรือฟิตข้อมูล",
+    "ใช้สมการแบบจำลองและวิธีวิเคราะห์ความไม่แน่นอนที่ระบุ"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Experiment_Question.pdf",
+     "item": 43
+    },
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Experiment_Question.pdf",
+     "item": 44
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q43",
+    "phys.tpho2566_q44"
+   ]
+  },
+  {
+   "id": "phys.slinky_lab.beat_coupling",
+   "kind": "procedure",
+   "title": "การควบคู่จากการถ่ายพลังงาน",
+   "statement": "Tb คือเวลาจากลูกเดิมหยุดนิ่งจนกลับมาหยุดอีกครั้ง; Δω=2π/Tb, c=2k/M=(Δω)²+2Δω sqrt(g/ell); หาค่าจากแต่ละแถวแล้วเฉลี่ย",
+   "steps": [
+    "ระบุหน่วยและวิธีอ่านหรือฟิตข้อมูล",
+    "ใช้สมการแบบจำลองและวิธีวิเคราะห์ความไม่แน่นอนที่ระบุ"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Experiment_Question.pdf",
+     "item": 45
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q45"
+   ]
+  },
+  {
+   "id": "phys.slinky_lab.continuous_spring",
+   "kind": "procedure",
+   "title": "มวลยังผลของสปริงต่อเนื่อง",
+   "statement": "แบบจำลองสปริงสม่ำเสมอต่อเนื่องมี r=m′/m, rx tan x=1 สำหรับรากพื้นฐาน; β=1/x²-r, β(0)=4/π² และ β→1/3 เมื่อ r→∞; แยกแบบจำลองอุดมคติจากค่าที่วัดได้",
+   "steps": [
+    "ระบุหน่วยและวิธีอ่านหรือฟิตข้อมูล",
+    "ใช้สมการแบบจำลองและวิธีวิเคราะห์ความไม่แน่นอนที่ระบุ"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Experiment_Question.pdf",
+     "item": 48
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q48"
+   ]
+  }
+ ]
+}

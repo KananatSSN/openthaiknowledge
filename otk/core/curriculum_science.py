@@ -4765,6 +4765,40 @@ SCIENCE_PLACEMENTS.update({
 })
 # END TPhO 2565
 
+# TPhO 2566: slinky and coupled-pendulum laboratory.
+SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
+    "phys.tpho2566_q35",
+    "phys.tpho2566_q36",
+    "phys.tpho2566_q37",
+    "phys.tpho2566_q38",
+    "phys.tpho2566_q39",
+    "phys.tpho2566_q40",
+    "phys.tpho2566_q41",
+    "phys.tpho2566_q42",
+    "phys.tpho2566_q43",
+    "phys.tpho2566_q44",
+    "phys.tpho2566_q45",
+    "phys.tpho2566_q46",
+    "phys.tpho2566_q47",
+    "phys.tpho2566_q48",
+})
+SCIENCE_PLACEMENTS.update({
+    "phys.tpho2566_q35": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q36": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q37": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q38": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q39": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q40": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q41": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q42": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q43": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q44": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q45": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q46": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q47": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+    "phys.tpho2566_q48": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สลิงกี้และลูกตุ้มควบคู่", "outside_scope"),
+})
+
 # TPhO 2566: quantum-capacitance wave.
 SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
     "phys.tpho2566_q22",

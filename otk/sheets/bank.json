@@ -77665,14 +77665,18 @@
    "text_chars": 9925,
    "layout": "numbered",
    "glyph_damage": 516,
-   "note": "Git LFS content not downloaded; page/layout probing pending."
+   "note": "COMPLETE: 48 independently checked generators (34 theory, 14 laboratory), 144 variants and 48/48 knowledge claims. Full suite: 49,567 passed, 14 skipped; missing private digest metadata repaired and sandbox localhost setup errors resolved by focused reruns (80 passed). Laboratory readings are explicitly synthetic.",
+   "sheet_id": "tpho2566_physics",
+   "stage": "green",
+   "items": 14
   },
   {
    "path": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Experiment_Solution.pdf",
    "kind": "exam",
    "sha256": "f6b056a60fe68148",
    "size": 2190953,
-   "note": "Git LFS content not downloaded; page/layout probing pending."
+   "note": "Official solution reviewed against independent derivations for tpho2566_physics; indexed as supporting material, not a separate question paper.",
+   "stage": "ignored"
   },
   {
    "path": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
@@ -77683,9 +77687,9 @@
    "text_chars": 21249,
    "layout": "choice-block",
    "glyph_damage": 580,
-   "note": "PARTIAL PAPER: all three theory problems reviewed (34 generators); the experimental paper remains pending. Symbolic parts use authored numerical constants. Quantum part g is a strict width threshold; part j uses a numerically stable positive root. No completed-paper full suite until the experimental parts are digested.",
+   "note": "COMPLETE: 48 independently checked generators (34 theory, 14 laboratory), 144 variants and 48/48 knowledge claims. Full suite: 49,567 passed, 14 skipped; missing private digest metadata repaired and sandbox localhost setup errors resolved by focused reruns (80 passed). Laboratory readings are explicitly synthetic.",
    "sheet_id": "tpho2566_physics",
-   "stage": "converted",
+   "stage": "green",
    "items": 34
   },
   {
@@ -77693,7 +77697,8 @@
    "kind": "exam",
    "sha256": "baeed26c71a6a540",
    "size": 617096,
-   "note": "Git LFS content not downloaded; page/layout probing pending."
+   "note": "Official solution reviewed against independent derivations for tpho2566_physics; indexed as supporting material, not a separate question paper.",
+   "stage": "ignored"
   },
   {
    "path": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Experiment_Question.pdf",

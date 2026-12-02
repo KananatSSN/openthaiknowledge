@@ -28,12 +28,17 @@
         {
           "sheet": "physics/level/upper-secondary/posn-physics/tpho-55-physics/tpho_11_exp.pdf",
           "item": 6
+        },
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Experiment_Question.pdf",
+          "item": 47
         }
       ],
       "covered_by": [
         "phys.tpho2555_q16",
         "phys.tpho2555_q17",
-        "phys.tpho2555_q18"
+        "phys.tpho2555_q18",
+        "phys.tpho2566_q47"
       ],
       "note": "Synthetic readings."
     }

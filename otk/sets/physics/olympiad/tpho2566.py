@@ -1,4 +1,4 @@
-"""Reviewed TPhO 22 theory variants: mechanics, Faraday effect and quantum capacitance."""
+"""Reviewed TPhO 22 theory and laboratory variants; laboratory draws use synthetic readings."""
 
 from math import cos, floor, log10, pi, sqrt
 
@@ -23,6 +23,23 @@ from otk.sheets.tpho2566_physics import (
     q32,
     q33,
     q34,
+)
+
+from otk.sheets.tpho2566_physics import (
+    q35,
+    q36,
+    q37,
+    q38,
+    q39,
+    q40,
+    q41,
+    q42,
+    q43,
+    q44,
+    q45,
+    q46,
+    q47,
+    q48,
 )
 
 SOLVERS = (q01, q02, q03, q04, q05, q06, q07, q08, q09)
@@ -701,3 +718,282 @@ class QuantumPart33(ContactSheet):
 class QuantumPart34(ContactSheet):
     def expr(self, rng):
         return quantum_variant(34, rng)
+
+
+LAB_TOPIC = "สลิงกี้และลูกตุ้มควบคู่"
+LAB_SOLVERS = (q35, q36, q37, q38, q39, q40, q41, q42, q43, q44, q45, q46, q47, q48)
+
+
+def lab_variant(number, rng):
+    while True:
+        if number == 35:
+            mass = rng.choice((15.0, 18.1, 20.0, 24.0))
+            coils = rng.choice((24, 28, 29, 32))
+            params = dict(mass=mass, coils=coils)
+            prompt = f"สลิงกี้สม่ำเสมอมีมวลรวม m={mass:g} g จำนวน N={coils} ขด จงหามวลต่อขด (g)"
+            hint = r"m_1=m/N"
+            value = q35.solve(**params)
+            slips = (mass, mass / (coils - 1), value / 1000)
+        elif number == 36:
+            span = rng.choice((12.0, 16.0, 20.0, 24.0))
+            uncertainty = rng.choice((0.2, 0.4, 0.5))
+            coils = rng.choice((8, 10, 12))
+            params = dict(span=span, uncertainty=uncertainty, coils=coils)
+            prompt = f"ความหนารวมของสลิงกี้ N={coils} ขดคือ L={span:g}±{uncertainty:g} mm ถือว่าจำนวนขดไม่มีความไม่แน่นอน จงหาความไม่แน่นอนสัมบูรณ์ของความหนาต่อขด (mm)"
+            hint = r"\Delta L_1=\Delta L/N"
+            value = q36.solve(**params)
+            slips = (uncertainty, uncertainty / sqrt(coils), 2 * value)
+        elif number == 37:
+            coils = (2, 6, 10, 14, 18)
+            natural = rng.choice((1.2, 1.4, 1.6, 1.8))
+            slope = rng.choice((0.18, 0.22, 0.26, 0.3))
+            positions = tuple(
+                round(n * (natural + slope * n) + rng.choice((-0.1, 0, 0.1)), 3) for n in coils
+            )
+            params = dict(coils=coils, positions=positions)
+            data = "; ".join(f"{n}:{y:g}" for n, y in zip(coils, positions))
+            prompt = f"ข้อมูลสังเคราะห์การห้อยสลิงกี้ให้ n:y_n(mm) เป็น {data} ใช้ y_n/n=L₀,₁+bn จงหา L₀,₁ จาก OLS ไม่ถ่วงน้ำหนักของ y_n/n กับ n (mm)"
+            hint = r"L_{0,1}=\bar z-b\bar n,\quad z=y_n/n"
+            value = q37.solve(**params)
+            slips = (slope, 2 * value, value / 2)
+        elif number in (38, 39):
+            mass = rng.choice((0.4, 0.6, 0.62414, 0.8))
+            slope = rng.choice((0.18, 0.2329, 0.28, 0.35))
+            gravity = 9.78
+            params = dict(mass=mass, slope=slope, gravity=gravity)
+            common = f"กราฟ y_n/n กับ n ของสลิงกี้มีความชัน b={slope:g} mm และมวลต่อขด m₁={mass:g} g ใช้ b=m₁g/(2k₁), g=9.78 m/s² "
+            if number == 38:
+                prompt = common + "จงหา k₁ (N/m)"
+                hint = r"k_1=m_1g/(2b)"
+                value = q38.solve(**params)
+                slips = (2 * value, value / 2, value / 1000)
+            else:
+                low = round(slope * 0.94, 7)
+                high = round(slope * 1.04, 7)
+                params.update(low=low, high=high)
+                prompt = (
+                    common
+                    + f"ช่วงความชันคือ [{low:g},{high:g}] mm ถือว่ามวลและ g แน่นอน จงหาความไม่แน่นอนสัมบูรณ์แบบอนุรักษ์ Δk=max|k(bขอบ)−k(b)| (N/m)"
+                )
+                hint = r"k\propto1/b;\quad\Delta k=\max(|k_{\rm low}-k|,|k_{\rm high}-k|)"
+                value = q39.solve(**params)
+                slips = (value / 2, 2 * value, mass * gravity / (2 * slope))
+        elif number in (40, 41):
+            natural = rng.choice((1.2, 1.4, 1.55, 1.7))
+            thickness = rng.choice((1.6, 1.8, 2.0))
+            params = dict(natural=natural, thickness=thickness)
+            if number == 40:
+                prompt = f"สลิงกี้มีความยาวธรรมชาติต่อขด L₀={natural:g} mm และความหนาต่อขด LT={thickness:g} mm จงหาอัตราส่วน L₀/LT"
+                hint = r"R=L_0/L_T"
+                value = q40.solve(**params)
+                slips = (1 / value, value * 100, value**2)
+            else:
+                natural_error = rng.choice((0.1, 0.15, 0.2))
+                thickness_error = 0.05
+                params.update(natural_error=natural_error, thickness_error=thickness_error)
+                prompt = f"วัด L₀={natural:g}±{natural_error:g} mm และ LT={thickness:g}±{thickness_error:g} mm จงหาความไม่แน่นอนสัมบูรณ์อันดับหนึ่งของ R=L₀/LT โดยบวกค่าสูงสุดของแต่ละพจน์ ไม่ใช้ RSS"
+                hint = r"\Delta R=\Delta L_0/L_T+L_0\Delta L_T/L_T^2"
+                value = q41.solve(**params)
+                slips = (value / (natural / thickness), value / 2, value * 2)
+        elif number == 42:
+            cycles = rng.choice((8, 10, 12))
+            base = rng.choice((0.8, 0.9, 1.0, 1.1))
+            times = tuple(round(cycles * base + d, 3) for d in (-0.03, 0.01, 0.02))
+            params = dict(times=times, cycles=cycles)
+            prompt = f"จับเวลานอร์มัลโหมดเฟสตรงข้าม N={cycles} รอบ ได้ t(s)={','.join(f'{t:g}' for t in times)} จงหา ω₂² จากค่าเฉลี่ยเวลา (s⁻²)"
+            hint = r"T=\bar t/N,\quad\omega_2^2=(2\pi/T)^2"
+            value = q42.solve(**params)
+            slips = (value / cycles**2, value * cycles**2, value / (4 * pi * pi))
+        elif number in (43, 44):
+            lengths = (0.2, 0.25, 0.3, 0.4, 0.5)
+            g = rng.choice((9.2, 9.6, 9.8, 10.2))
+            coupling = rng.choice((12.0, 16.0, 20.0, 24.0))
+            cycles = 10
+            readings = tuple(
+                tuple(
+                    round(cycles * 2 * pi / sqrt(g / length + coupling) + noise, 4)
+                    for noise in (-0.01, 0, 0.01)
+                )
+                for length in lengths
+            )
+            params = dict(lengths=lengths, readings=readings, cycles=cycles)
+            data = "; ".join(
+                f"{length:g}:{'/'.join(f'{t:g}' for t in row)}"
+                for length, row in zip(lengths, readings)
+            )
+            common = f"ข้อมูลสังเคราะห์ให้ ℓ(m):เวลา {cycles} รอบสามครั้ง(s) เป็น {data} ใช้ค่าเฉลี่ยของแต่ละแถว แล้วฟิต OLS ไม่ถ่วงน้ำหนักของ ω₂² กับ 1/ℓ โดย ω₂²=g/ℓ+c, c=2k/M "
+            if number == 43:
+                prompt = common + "จงหา g (m/s²)"
+                hint = r"g=\frac{\sum(x-\bar x)(y-\bar y)}{\sum(x-\bar x)^2}"
+                value = q43.solve(**params)
+                slips = (coupling, 1 / value, value / (4 * pi * pi))
+            else:
+                prompt = common + "จงหา c (s⁻²)"
+                hint = r"c=\bar y-g\bar x"
+                value = q44.solve(**params)
+                slips = (g, 2 * value, value / 2)
+        elif number == 45:
+            lengths = (0.2, 0.25, 0.3, 0.4, 0.5)
+            gravity = rng.choice((9.2, 9.6, 9.8, 10.2))
+            c = rng.choice((12.0, 16.0, 20.0, 24.0))
+            periods = tuple(
+                round(2 * pi / (sqrt(gravity / length + c) - sqrt(gravity / length)), 5)
+                for length in lengths
+            )
+            params = dict(lengths=lengths, periods=periods, gravity=gravity)
+            data = "; ".join(f"{length:g}:{t:g}" for length, t in zip(lengths, periods))
+            prompt = f"ข้อมูลสังเคราะห์ให้ ℓ(m):Tb(s) เป็น {data} โดย Tb คือเวลาที่ลูกเดิมกลับมาหยุดนิ่งอีกครั้ง ใช้ g={gravity:g} m/s² และ 2π/Tb=√(g/ℓ+c)−√(g/ℓ) จงหา c=2k/M แยกแต่ละแถวแล้วหาค่าเฉลี่ย (s⁻²)"
+            hint = r"c=(2\pi/T_b)^2+(4\pi/T_b)\sqrt{g/\ell}"
+            value = q45.solve(**params)
+            slips = (sum((2 * pi / t) ** 2 for t in periods) / len(periods), value / 2, 2 * value)
+        elif number == 46:
+            total = rng.choice((24, 28, 30, 32))
+            active = rng.choice((10, 14, 18, 20))
+            params = dict(total=total, active=active)
+            prompt = f"สลิงกี้สม่ำเสมอมี N={total} ขด ปล่อยให้ยืดได้ n={active} ขด ขดที่เหลือถูกรวบแน่นแขวนเป็นมวลปลาย ถือว่าไม่มีมวลอุปกรณ์เพิ่ม จงหา m′/m โดย m คือมวลส่วนที่ยืดได้"
+            hint = r"m'/m=(N-n)/n"
+            value = q46.solve(**params)
+            slips = (1 / value, (total - active) / total, total / active)
+        elif number == 47:
+            mass_per_coil = 0.62414
+            stiffness_per_coil = 13.1
+            active = rng.choice((12, 16, 20, 24))
+            folded = rng.choice((0, 2, 4, 8))
+            cycles = 10
+            beta = rng.choice((0.36, 0.38, 0.4))
+            period = (
+                2
+                * pi
+                * sqrt(
+                    (folded + beta * active) * mass_per_coil * 1e-3 / (stiffness_per_coil / active)
+                )
+            )
+            times = (round(cycles * period - 0.01, 5), round(cycles * period + 0.01, 5))
+            params = dict(
+                mass_per_coil=mass_per_coil,
+                stiffness_per_coil=stiffness_per_coil,
+                active=active,
+                folded=folded,
+                times=times,
+                cycles=cycles,
+            )
+            prompt = f"ข้อมูลสังเคราะห์สลิงกี้ให้ m₁=0.62414 g, k₁=13.1 N/m ปล่อยยืด n={active} ขด รวบเป็นมวลปลาย n′={folded} ขด จับเวลา 10 รอบได้ {times[0]:g},{times[1]:g} s ใช้ k=k₁/n, m=nm₁, m′=n′m₁ และ T=2π√((m′+βm)/k) จงหา β"
+            hint = r"\beta=\frac{kT^2/(4\pi^2)-m'}{m}"
+            value = q47.solve(**params)
+            slips = (1 / 3, value * 2, value / 2)
+        else:
+            ratio = rng.choice((0.0, 0.1, 0.5, 1.0, 2.0, 5.0))
+            params = dict(ratio=ratio)
+            prompt = f"แบบจำลองสปริงต่อเนื่องสม่ำเสมออุดมคติมี r=m′/m={ratio:g} ถ้า r>0 ให้รากพื้นฐาน 0<x<π/2 ของ rx tan x=1 และ β=1/x²−r ถ้า r=0 ให้ x=π/2 จงหา β ซึ่งนิยามจาก ω²=k/(m′+βm)"
+            hint = r"\beta(0)=4/\pi^2,\quad\lim_{r\to\infty}\beta=1/3"
+            value = q48.solve(**params)
+            slips = (1 / 3, 0.5, 1 / value)
+        answer = LAB_SOLVERS[number - 35].solve(**params)
+        if any(v == 0 for v in (answer, *slips)):
+            continue
+        choices = [optical_number(v) for v in (answer, *slips)]
+        if len(set(choices)) != 4:
+            continue
+        return MathDraw(
+            "",
+            choices[0],
+            prompt="ข้อมูลสมมติสำหรับแบบฝึก: " + prompt + " (ตอบเลขนัยสำคัญ 3 ตัว)",
+            hint=hint,
+            distractors=[
+                named(f"phys.lab2566_q{number}_slip{i}", v) for i, v in enumerate(choices[1:], 1)
+            ],
+        )
+
+
+def lab_type(number, title):
+    return question_type(
+        f"phys.tpho2566_q{number:02}",
+        display_name={"th": title},
+        level={"th": "โอลิมปิก (สอวน.)"},
+        subject="ฟิสิกส์",
+        topic=LAB_TOPIC,
+    )
+
+
+@lab_type(35, "มวลต่อขดของสลิงกี้")
+class LaboratoryPart35(ContactSheet):
+    def expr(self, rng):
+        return lab_variant(35, rng)
+
+
+@lab_type(36, "ความไม่แน่นอนของความหนาต่อขด")
+class LaboratoryPart36(ContactSheet):
+    def expr(self, rng):
+        return lab_variant(36, rng)
+
+
+@lab_type(37, "ความยาวธรรมชาติต่อขดจากกราฟ")
+class LaboratoryPart37(ContactSheet):
+    def expr(self, rng):
+        return lab_variant(37, rng)
+
+
+@lab_type(38, "ค่าคงตัวสปริงหนึ่งขดจากความชัน")
+class LaboratoryPart38(ContactSheet):
+    def expr(self, rng):
+        return lab_variant(38, rng)
+
+
+@lab_type(39, "ความไม่แน่นอนของค่าคงตัวสปริง")
+class LaboratoryPart39(ContactSheet):
+    def expr(self, rng):
+        return lab_variant(39, rng)
+
+
+@lab_type(40, "อัตราส่วนความยาวธรรมชาติต่อความหนา")
+class LaboratoryPart40(ContactSheet):
+    def expr(self, rng):
+        return lab_variant(40, rng)
+
+
+@lab_type(41, "ความไม่แน่นอนอันดับหนึ่งของอัตราส่วน")
+class LaboratoryPart41(ContactSheet):
+    def expr(self, rng):
+        return lab_variant(41, rng)
+
+
+@lab_type(42, "ความถี่เชิงมุมกำลังสองจากการจับเวลา")
+class LaboratoryPart42(ContactSheet):
+    def expr(self, rng):
+        return lab_variant(42, rng)
+
+
+@lab_type(43, "ความเร่งโน้มถ่วงจากกราฟลูกตุ้มควบคู่")
+class LaboratoryPart43(ContactSheet):
+    def expr(self, rng):
+        return lab_variant(43, rng)
+
+
+@lab_type(44, "พจน์การควบคู่จากจุดตัดกราฟ")
+class LaboratoryPart44(ContactSheet):
+    def expr(self, rng):
+        return lab_variant(44, rng)
+
+
+@lab_type(45, "ค่าเฉลี่ยการควบคู่จากคาบถ่ายพลังงาน")
+class LaboratoryPart45(ContactSheet):
+    def expr(self, rng):
+        return lab_variant(45, rng)
+
+
+@lab_type(46, "ออกแบบอัตราส่วนมวลด้วยจำนวนขด")
+class LaboratoryPart46(ContactSheet):
+    def expr(self, rng):
+        return lab_variant(46, rng)
+
+
+@lab_type(47, "แฟกเตอร์มวลยังผลจากการสั่นแนวดิ่ง")
+class LaboratoryPart47(ContactSheet):
+    def expr(self, rng):
+        return lab_variant(47, rng)
+
+
+@lab_type(48, "แฟกเตอร์ของสปริงต่อเนื่องในแบบจำลองอุดมคติ")
+class LaboratoryPart48(ContactSheet):
+    def expr(self, rng):
+        return lab_variant(48, rng)
