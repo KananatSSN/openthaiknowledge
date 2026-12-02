@@ -3194,3 +3194,12 @@ phys.tpho2567_q08,ฟิสิกส์,โอลิมปิก (สอวน.)
 phys.tpho2567_q09,ฟิสิกส์,โอลิมปิก (สอวน.),แรงดันบนลูกสูบ,supplemental,โอลิมปิก (สอวน.),,,,แรงดันบนลูกสูบ,outside_scope,3,TPhO 2567 first wave; explicit isothermal/heavy-piston assumptions
 phys.tpho2567_q10,ฟิสิกส์,โอลิมปิก (สอวน.),แรงดันบนลูกสูบ,supplemental,โอลิมปิก (สอวน.),,,,แรงดันบนลูกสูบ,outside_scope,2,TPhO 2567 first wave; explicit isothermal/heavy-piston assumptions
 phys.tpho2567_q11,ฟิสิกส์,โอลิมปิก (สอวน.),แรงดันบนลูกสูบ,supplemental,โอลิมปิก (สอวน.),,,,แรงดันบนลูกสูบ,outside_scope,1,TPhO 2567 first wave; explicit isothermal/heavy-piston assumptions
+phys.tpho2567_q12,ฟิสิกส์,โอลิมปิก (สอวน.),สมดุลพลาสมาแบบแซดพินช์,supplemental,โอลิมปิก (สอวน.),,,,สมดุลพลาสมาแบบแซดพินช์,outside_scope,1,TPhO 2567 Z-pinch wave; prescribed uniform current and classical barrier model
+phys.tpho2567_q13,ฟิสิกส์,โอลิมปิก (สอวน.),สมดุลพลาสมาแบบแซดพินช์,supplemental,โอลิมปิก (สอวน.),,,,สมดุลพลาสมาแบบแซดพินช์,outside_scope,2,TPhO 2567 Z-pinch wave; prescribed uniform current and classical barrier model
+phys.tpho2567_q14,ฟิสิกส์,โอลิมปิก (สอวน.),สมดุลพลาสมาแบบแซดพินช์,supplemental,โอลิมปิก (สอวน.),,,,สมดุลพลาสมาแบบแซดพินช์,outside_scope,2,TPhO 2567 Z-pinch wave; prescribed uniform current and classical barrier model
+phys.tpho2567_q15,ฟิสิกส์,โอลิมปิก (สอวน.),สมดุลพลาสมาแบบแซดพินช์,supplemental,โอลิมปิก (สอวน.),,,,สมดุลพลาสมาแบบแซดพินช์,outside_scope,2,TPhO 2567 Z-pinch wave; prescribed uniform current and classical barrier model
+phys.tpho2567_q16,ฟิสิกส์,โอลิมปิก (สอวน.),สมดุลพลาสมาแบบแซดพินช์,supplemental,โอลิมปิก (สอวน.),,,,สมดุลพลาสมาแบบแซดพินช์,outside_scope,2,TPhO 2567 Z-pinch wave; prescribed uniform current and classical barrier model
+phys.tpho2567_q17,ฟิสิกส์,โอลิมปิก (สอวน.),สมดุลพลาสมาแบบแซดพินช์,supplemental,โอลิมปิก (สอวน.),,,,สมดุลพลาสมาแบบแซดพินช์,outside_scope,3,TPhO 2567 Z-pinch wave; prescribed uniform current and classical barrier model
+phys.tpho2567_q18,ฟิสิกส์,โอลิมปิก (สอวน.),สมดุลพลาสมาแบบแซดพินช์,supplemental,โอลิมปิก (สอวน.),,,,สมดุลพลาสมาแบบแซดพินช์,outside_scope,2,TPhO 2567 Z-pinch wave; prescribed uniform current and classical barrier model
+phys.tpho2567_q19,ฟิสิกส์,โอลิมปิก (สอวน.),สมดุลพลาสมาแบบแซดพินช์,supplemental,โอลิมปิก (สอวน.),,,,สมดุลพลาสมาแบบแซดพินช์,outside_scope,2,TPhO 2567 Z-pinch wave; prescribed uniform current and classical barrier model
+phys.tpho2567_q20,ฟิสิกส์,โอลิมปิก (สอวน.),สมดุลพลาสมาแบบแซดพินช์,supplemental,โอลิมปิก (สอวน.),,,,สมดุลพลาสมาแบบแซดพินช์,outside_scope,3,TPhO 2567 Z-pinch wave; prescribed uniform current and classical barrier model

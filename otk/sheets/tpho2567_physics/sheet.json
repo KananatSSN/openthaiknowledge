@@ -4,7 +4,7 @@
  "source_pdf": "openthaiknowledge-bank/physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
  "subject": "ฟิสิกส์",
  "level": "โอลิมปิก (สอวน.)",
- "note": "PARTIAL PAPER: theory problem 1 a-j reviewed, eleven generators (f split into reflected speed and impulse). Remaining theory problems 2-3 and the experimental paper are pending. Symbolic source parts use authored numerical SI constants. Isothermal, weak dynamic-pressure and heavy-piston limits are explicit; leftward reflection requires u>2v.",
+ "note": "PARTIAL PAPER: theory problems 1 and 2 reviewed (20 generators). Theory problem 3 and the experimental paper remain pending. Z-pinch assumes a long cylinder with prescribed uniform axial current and p(a)=0. The fusion-temperature item uses the source classical equality 3kT=e^2/(4 pi eps0 s), not a universal fusion threshold.",
  "items": [
   {
    "number": 1,
@@ -148,6 +148,123 @@
    "answer": "0.42244897959183675",
    "generator": "phys.tpho2567_q11",
    "note": "Source assumes T fixed. Dynamic-pressure work is first order in sqrt(Mgas/M). The damping envelope is treated independently of the small frequency shift."
+  },
+  {
+   "number": 12,
+   "solver": "q12",
+   "title": "สนามแม่เหล็กภายในลำพลาสมา",
+   "source": "Theory 2 a: สนามแม่เหล็กภายในลำพลาสมา. Numerical adaptation of the reviewed Z-pinch model.",
+   "page": 5,
+   "figure": "Long cylinder radius a with uniform axial current. Amperian loop r encloses I*r^2/a^2. A cell has volume r*dtheta*dr*dell. Magnetic force is radially inward; r increases outward. Mean pressure uses shell weight 2*pi*r*dell*dr and zero edge pressure. All needed geometry is restated in text.",
+   "figure_asset": "",
+   "topic": "สมดุลพลาสมาแบบแซดพินช์",
+   "answer": "500.00000000000006",
+   "generator": "phys.tpho2567_q12",
+   "note": "Part c split into C=beta*I^2/a^4 and signed dp/dr, with beta checked explicitly. Part g split into thermal pressure and balance current. Count both electrons and singly charged hydrogen ions; convert cm^-1 and mm to SI."
+  },
+  {
+   "number": 13,
+   "solver": "q13",
+   "title": "แรงแม่เหล็กต่อชิ้นปริมาตรพลาสมา",
+   "source": "Theory 2 b: แรงแม่เหล็กต่อชิ้นปริมาตรพลาสมา. Numerical adaptation of the reviewed Z-pinch model.",
+   "page": 5,
+   "figure": "Long cylinder radius a with uniform axial current. Amperian loop r encloses I*r^2/a^2. A cell has volume r*dtheta*dr*dell. Magnetic force is radially inward; r increases outward. Mean pressure uses shell weight 2*pi*r*dell*dr and zero edge pressure. All needed geometry is restated in text.",
+   "figure_asset": "",
+   "topic": "สมดุลพลาสมาแบบแซดพินช์",
+   "answer": "3.978873577297383",
+   "generator": "phys.tpho2567_q13",
+   "note": "Part c split into C=beta*I^2/a^4 and signed dp/dr, with beta checked explicitly. Part g split into thermal pressure and balance current. Count both electrons and singly charged hydrogen ions; convert cm^-1 and mm to SI."
+  },
+  {
+   "number": 14,
+   "solver": "q14",
+   "title": "สัมประสิทธิ์กราเดียนต์ความดัน",
+   "source": "Theory 2 c: สัมประสิทธิ์กราเดียนต์ความดัน. Numerical adaptation of the reviewed Z-pinch model.",
+   "page": 5,
+   "figure": "Long cylinder radius a with uniform axial current. Amperian loop r encloses I*r^2/a^2. A cell has volume r*dtheta*dr*dell. Magnetic force is radially inward; r increases outward. Mean pressure uses shell weight 2*pi*r*dell*dr and zero edge pressure. All needed geometry is restated in text.",
+   "figure_asset": "",
+   "topic": "สมดุลพลาสมาแบบแซดพินช์",
+   "answer": "1.591549430918953e+20",
+   "generator": "phys.tpho2567_q14",
+   "note": "Part c split into C=beta*I^2/a^4 and signed dp/dr, with beta checked explicitly. Part g split into thermal pressure and balance current. Count both electrons and singly charged hydrogen ions; convert cm^-1 and mm to SI."
+  },
+  {
+   "number": 15,
+   "solver": "q15",
+   "title": "กราเดียนต์ความดันแบบมีเครื่องหมาย",
+   "source": "Theory 2 c: กราเดียนต์ความดันแบบมีเครื่องหมาย. Numerical adaptation of the reviewed Z-pinch model.",
+   "page": 5,
+   "figure": "Long cylinder radius a with uniform axial current. Amperian loop r encloses I*r^2/a^2. A cell has volume r*dtheta*dr*dell. Magnetic force is radially inward; r increases outward. Mean pressure uses shell weight 2*pi*r*dell*dr and zero edge pressure. All needed geometry is restated in text.",
+   "figure_asset": "",
+   "topic": "สมดุลพลาสมาแบบแซดพินช์",
+   "answer": "-7957747154594766.0",
+   "generator": "phys.tpho2567_q15",
+   "note": "Part c split into C=beta*I^2/a^4 and signed dp/dr, with beta checked explicitly. Part g split into thermal pressure and balance current. Count both electrons and singly charged hydrogen ions; convert cm^-1 and mm to SI."
+  },
+  {
+   "number": 16,
+   "solver": "q16",
+   "title": "ความดันที่รัศมีภายในลำพลาสมา",
+   "source": "Theory 2 d: ความดันที่รัศมีภายในลำพลาสมา. Numerical adaptation of the reviewed Z-pinch model.",
+   "page": 5,
+   "figure": "Long cylinder radius a with uniform axial current. Amperian loop r encloses I*r^2/a^2. A cell has volume r*dtheta*dr*dell. Magnetic force is radially inward; r increases outward. Mean pressure uses shell weight 2*pi*r*dell*dr and zero edge pressure. All needed geometry is restated in text.",
+   "figure_asset": "",
+   "topic": "สมดุลพลาสมาแบบแซดพินช์",
+   "answer": "596831036594.6075",
+   "generator": "phys.tpho2567_q16",
+   "note": "Part c split into C=beta*I^2/a^4 and signed dp/dr, with beta checked explicitly. Part g split into thermal pressure and balance current. Count both electrons and singly charged hydrogen ions; convert cm^-1 and mm to SI."
+  },
+  {
+   "number": 17,
+   "solver": "q17",
+   "title": "ความดันเฉลี่ยเชิงปริมาตรของลำพลาสมา",
+   "source": "Theory 2 e: ความดันเฉลี่ยเชิงปริมาตรของลำพลาสมา. Numerical adaptation of the reviewed Z-pinch model.",
+   "page": 6,
+   "figure": "Long cylinder radius a with uniform axial current. Amperian loop r encloses I*r^2/a^2. A cell has volume r*dtheta*dr*dell. Magnetic force is radially inward; r increases outward. Mean pressure uses shell weight 2*pi*r*dell*dr and zero edge pressure. All needed geometry is restated in text.",
+   "figure_asset": "",
+   "topic": "สมดุลพลาสมาแบบแซดพินช์",
+   "answer": "397887357729.7384",
+   "generator": "phys.tpho2567_q17",
+   "note": "Part c split into C=beta*I^2/a^4 and signed dp/dr, with beta checked explicitly. Part g split into thermal pressure and balance current. Count both electrons and singly charged hydrogen ions; convert cm^-1 and mm to SI."
+  },
+  {
+   "number": 18,
+   "solver": "q18",
+   "title": "อุณหภูมิจากแบบจำลองกำแพงคูลอมบ์",
+   "source": "Theory 2 f: อุณหภูมิจากแบบจำลองกำแพงคูลอมบ์. Numerical adaptation of the reviewed Z-pinch model.",
+   "page": 6,
+   "figure": "Long cylinder radius a with uniform axial current. Amperian loop r encloses I*r^2/a^2. A cell has volume r*dtheta*dr*dell. Magnetic force is radially inward; r increases outward. Mean pressure uses shell weight 2*pi*r*dell*dr and zero edge pressure. All needed geometry is restated in text.",
+   "figure_asset": "",
+   "topic": "สมดุลพลาสมาแบบแซดพินช์",
+   "answer": "55601497.627562426",
+   "generator": "phys.tpho2567_q18",
+   "note": "Part c split into C=beta*I^2/a^4 and signed dp/dr, with beta checked explicitly. Part g split into thermal pressure and balance current. Count both electrons and singly charged hydrogen ions; convert cm^-1 and mm to SI."
+  },
+  {
+   "number": 19,
+   "solver": "q19",
+   "title": "ความดันแก๊สจากความหนาแน่นเชิงเส้นอิเล็กตรอน",
+   "source": "Theory 2 g: ความดันแก๊สจากความหนาแน่นเชิงเส้นอิเล็กตรอน. Numerical adaptation of the reviewed Z-pinch model.",
+   "page": 6,
+   "figure": "Long cylinder radius a with uniform axial current. Amperian loop r encloses I*r^2/a^2. A cell has volume r*dtheta*dr*dell. Magnetic force is radially inward; r increases outward. Mean pressure uses shell weight 2*pi*r*dell*dr and zero edge pressure. All needed geometry is restated in text.",
+   "figure_asset": "",
+   "topic": "สมดุลพลาสมาแบบแซดพินช์",
+   "answer": "488465618942.1978",
+   "generator": "phys.tpho2567_q19",
+   "note": "Part c split into C=beta*I^2/a^4 and signed dp/dr, with beta checked explicitly. Part g split into thermal pressure and balance current. Count both electrons and singly charged hydrogen ions; convert cm^-1 and mm to SI."
+  },
+  {
+   "number": 20,
+   "solver": "q20",
+   "title": "กระแสที่สมดุลความดันเฉลี่ยของพลาสมา",
+   "source": "Theory 2 g: กระแสที่สมดุลความดันเฉลี่ยของพลาสมา. Numerical adaptation of the reviewed Z-pinch model.",
+   "page": 6,
+   "figure": "Long cylinder radius a with uniform axial current. Amperian loop r encloses I*r^2/a^2. A cell has volume r*dtheta*dr*dell. Magnetic force is radially inward; r increases outward. Mean pressure uses shell weight 2*pi*r*dell*dr and zero edge pressure. All needed geometry is restated in text.",
+   "figure_asset": "",
+   "topic": "สมดุลพลาสมาแบบแซดพินช์",
+   "answer": "553996.3898799341",
+   "generator": "phys.tpho2567_q20",
+   "note": "Part c split into C=beta*I^2/a^4 and signed dp/dr, with beta checked explicitly. Part g split into thermal pressure and balance current. Count both electrons and singly charged hydrogen ions; convert cm^-1 and mm to SI."
   }
  ]
 }

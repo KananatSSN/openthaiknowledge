@@ -77727,10 +77727,10 @@
    "text_chars": 15261,
    "layout": "choice-block",
    "glyph_damage": 453,
-   "note": "PARTIAL PAPER: theory problem 1 a-j reviewed, eleven generators (f split into reflected speed and impulse). Remaining theory problems 2-3 and the experimental paper are pending. Symbolic source parts use authored numerical SI constants. Isothermal, weak dynamic-pressure and heavy-piston limits are explicit; leftward reflection requires u>2v.",
+   "note": "PARTIAL PAPER: theory problems 1 and 2 reviewed (20 generators). Theory problem 3 and the experimental paper remain pending. Z-pinch assumes a long cylinder with prescribed uniform axial current and p(a)=0. The fusion-temperature item uses the source classical equality 3kT=e^2/(4 pi eps0 s), not a universal fusion threshold.",
    "sheet_id": "tpho2567_physics",
    "stage": "converted",
-   "items": 11
+   "items": 20
   },
   {
    "path": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Solution.pdf",

@@ -4765,6 +4765,30 @@ SCIENCE_PLACEMENTS.update({
 })
 # END TPhO 2565
 
+# TPhO 2567: Z-pinch wave.
+SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
+    "phys.tpho2567_q12",
+    "phys.tpho2567_q13",
+    "phys.tpho2567_q14",
+    "phys.tpho2567_q15",
+    "phys.tpho2567_q16",
+    "phys.tpho2567_q17",
+    "phys.tpho2567_q18",
+    "phys.tpho2567_q19",
+    "phys.tpho2567_q20",
+})
+SCIENCE_PLACEMENTS.update({
+    "phys.tpho2567_q12": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมดุลพลาสมาแบบแซดพินช์", "outside_scope"),
+    "phys.tpho2567_q13": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมดุลพลาสมาแบบแซดพินช์", "outside_scope"),
+    "phys.tpho2567_q14": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมดุลพลาสมาแบบแซดพินช์", "outside_scope"),
+    "phys.tpho2567_q15": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมดุลพลาสมาแบบแซดพินช์", "outside_scope"),
+    "phys.tpho2567_q16": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมดุลพลาสมาแบบแซดพินช์", "outside_scope"),
+    "phys.tpho2567_q17": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมดุลพลาสมาแบบแซดพินช์", "outside_scope"),
+    "phys.tpho2567_q18": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมดุลพลาสมาแบบแซดพินช์", "outside_scope"),
+    "phys.tpho2567_q19": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมดุลพลาสมาแบบแซดพินช์", "outside_scope"),
+    "phys.tpho2567_q20": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมดุลพลาสมาแบบแซดพินช์", "outside_scope"),
+})
+
 # TPhO 2567: first piston wave.
 SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
     "phys.tpho2567_q01",
