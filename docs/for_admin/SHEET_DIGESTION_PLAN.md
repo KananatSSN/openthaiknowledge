@@ -594,6 +594,193 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-03 — Four Salesian 2563 papers (ป.3–ป.6), a partial-fill set
+
+- Transcribed and digested four papers, 20 items each:
+  - `mathematics/level/primary-3/4322-3-2563-2-2.pdf`: money with a decimal point, patterns, two-step sentences.
+  - `mathematics/level/primary-4/4510-4-2563-1-2.pdf`: sentences for large-number stories, multiplicative patterns, reflex angles.
+  - `mathematics/level/primary-5/4688-5-2563-2-3.pdf`: box volume and capacity.
+  - `mathematics/level/primary-6/4870-6-2563-2-3.pdf`: triangle, quadrilateral and circle stories.
+- **Answers.** All 80 were recomputed and agree with the printed keys.
+  - In 4510 item 17, the stem prints a third blank that no choice fills.
+  - 4870 item 10 (a dormitory with a corridor) only works when the corridor runs the full length of the building.
+- **Sets.** One new set, `partial_fill_litres_p5` (ป.5 ปริมาตร). It asks for the litres in a box filled to a given depth or half full.
+- **Claims.** `docs/for_admin/sheet_digestion_salesian_2563_third.py` claims all 80 items. All four papers reach generated.
+- **Validation.** The targeted batch passed (36,052 passed, 15 skipped) and Ruff passes. The catalog now has 6,092 sets.
+
+### 2026-12-03 — Four more Salesian 2/2563 papers (ป.2, ป.4, ป.5, ป.6), two sets
+
+- Transcribed and digested four papers, 89 items in all:
+  - `mathematics/level/primary-2/4139-2-2563-2-3.pdf`: 20 items, plus a pictograph with five parts (21–25).
+  - `mathematics/level/primary-4/4503-4-2563-2-3.pdf`: 20 items and fill-ins 21–22.
+  - `mathematics/level/primary-5/4685-5-2563-2-3.pdf`: 20 items and fill-ins 21–22.
+  - `mathematics/level/primary-6/4871-6-2563-2-2.pdf`: concept midterm, 20 items.
+- **Printed keys.** Every answer was recomputed. Two keys are wrong:
+  - **4503 item 21.** The worked solution multiplies 2 h 15 min by 7 as if it were the decimal 2.15. That gives 15 h 05 min; the right answer is 15 h 45 min. The transcript gives 15 h 45 min.
+  - **4871 item 4.** The key, ค, says an acute triangle is equilateral, which is false. ก and ข are both defensible. The transcript gives ก with a comment; the maintainer should decide.
+- **Sets.** Two new sets:
+  - `repeated_duration_p4` (ป.4 เวลา) multiplies an hours-and-minutes or a months-and-days duration and regroups. Its distractors include the paper's own decimal slip.
+  - `pattern_kind_choice_p3` (ป.3 แบบรูป) asks which pattern repeats, or which pattern's relation differs from the others. It covers 4321 items 5–6, so 4321 now reaches generated.
+- **Claims.** `docs/for_admin/sheet_digestion_salesian_2563_more.py` claims all 89 items. It creates four ป.6 knowledge files: triangles, triangle area, circles, and polygons (flagged `new_topic`, since ป.6 has no registry topic for it).
+- **Status.**
+  - 4139, 4503 and 4685 reach generated.
+  - 4871 stays extracted. Its polygon units have no set yet: reshaping wire, regular-polygon perimeter and polygon angle parts. Neither does circle radius scaling.
+- **Validation.** The targeted batch passed (41,207 passed, 15 skipped) and Ruff passes. The catalog now has 6,091 sets.
+
+### 2026-12-03 — Four Salesian 2/2563 finals (ป.3, ป.5, ป.6), four sets
+
+- Transcribed and digested four finals, 85 items in all:
+  - `mathematics/level/primary-3/4321-3-2563-2-3.pdf`: 20 items and fill-ins 21–23.
+  - `mathematics/level/primary-5/4686-5-2563-2-2.pdf`: 20 items.
+  - `mathematics/level/primary-6/4867-6-2563-2-3.pdf`: 20 items and fill-ins 21–22.
+  - `mathematics/level/primary-6/4868-6-2563-2-2.pdf`: 20 items.
+
+  Every answer was recomputed and agrees with the printed keys. Two
+  oddities, both kept as printed:
+  - The 4867 item 18 pie chart adds up to 105%.
+  - 4321 item 23 shares 3,400 baht among 3 and prints 1,133.33.
+- **Sets.** Four new sets:
+  - `repeating_nth_term_p3` (ป.3 แบบรูป)
+  - `ratio_from_difference_p6` (ป.6 อัตราส่วนและมาตราส่วน)
+  - `resale_chain_price_p6` and `interest_for_days_p6` (ป.6 ร้อยละ)
+
+  `test_math_bank_salesian_2563_ratio.py` checks each by an independent
+  route.
+- **Claims.** `docs/for_admin/sheet_digestion_salesian_2563_four.py` claims
+  all 85 items. 4686, 4867 and 4868 reach generated. 4321 stays extracted:
+  its unit `pattern-kind-judgement` (telling a repeating pattern from a
+  constant-step one, items 5–6) has no set yet.
+- **Validation.** The targeted batch passed (38,472 passed, 15 skipped) and
+  Ruff passes. The catalog now has 6,089 sets.
+
+### 2026-12-03 — ASMOPSS 2022 ป.1 and ป.5 selection papers, four puzzle sets
+
+- Transcribed two ASMOPSS Thailand 2022 national selection papers, 30
+  multiple-choice items each:
+  - `mathematics/level/primary-1/3538-ASMOPSS-2565-.1.pdf`
+  - `mathematics/level/primary-5/3434-ASMOPSS-2565-.5.pdf`
+
+  Both have a printed key, and all 60 answers were recomputed. Some items
+  rest on the figures, so their answers follow the key:
+  - ป.1: the hidden cube in item 9, the tangram in item 23 and the bricks in
+    item 24.
+  - ป.5: the figure sequence in item 12.
+  - ป.5 item 20 assumes posts 0.7 m apart, which is the only spacing that
+    gives the key.
+- **Sets.** Four new sets:
+  - `related_amounts_total_p1`, `digit_sum_count_p1` and
+    `double_plus_equation_p1`, in ป.1 โจทย์ปัญหา.
+  - `bounce_distance_p5`, in ป.5 โจทย์ปัญหาเศษส่วน.
+
+  `test_math_bank_asmopss_2565.py` checks them by brute force and by
+  simulating the bounce.
+- **Claims.** `docs/for_admin/sheet_digestion_asmopss_2565.py` claims all 60
+  items. Puzzle units with no IPST ป.5 home are in
+  `primary5-problem-solving.json`, marked `new_topic`.
+- **Status.** Both papers stay at extracted. Many competition units have no
+  set yet. In ป.1 these are figure counting, tangram, stacking and parity. In
+  ป.5 they are cryptarithms, the snail, the letter cycle, pair averages, the
+  magic square and the digit deduction. Those units are where to add sets
+  later.
+- **Validation.** The targeted batch passed (35,502 passed, 15 skipped) and
+  Ruff passes. The catalog now has 6,085 sets.
+
+### 2026-12-03 — Four Salesian concept papers, a train-timetable set
+
+- Word-problem papers had stopped adding sets, so I moved on to the ฉบับที่ 2
+  ความเข้าใจ (concept) papers. All four are finals with 20 multiple-choice
+  items each:
+  - `mathematics/level/primary-1/3988-1-2563-1-2.pdf` (1/2563)
+  - `mathematics/level/primary-1/3991-1-2563-1-2.pdf` (1/2563)
+  - `mathematics/level/primary-4/4504-4-2563-2-2.pdf` (2/2563)
+  - `mathematics/level/primary-4/4507-4-2563-2-2.pdf` (2/2563)
+
+  The transcripts describe the pictures in brackets: counted birds, ordinal
+  rows, shapes, and a Bangkok–Hat Yai timetable. All 80 answers were
+  recomputed and agree with the printed keys.
+- **Sets.** The only gap is the timetable (4504 items 7–10). The new set is
+  `train_timetable_p4`, placed in `math_stages.py`.
+  - It builds a four-train, five-station table with one station where only
+    one train stops.
+  - It asks for one of three things: a train's time at a station (the
+    distractors are row and column slips), which train stops there, or which
+    train arrives first.
+  - `test_math_bank_primary4_timetable.py` parses the printed table back
+    into a grid and answers from it.
+- **Claims.** `docs/for_admin/sheet_digestion_concepts14_four.py` claims all
+  80 items exactly once, adding fourteen units. Knowledge validation: 2,170
+  units, zero problems. All four papers reach generated.
+- ป.4 rises from 164 to 165 sets.
+- **Validation.** The targeted batch passed (34,275 passed, 15 skipped, plus
+  the 302 timetable checks), and all earlier golden draws are unchanged. Ruff
+  passes.
+
+### 2026-12-03 — Four Primary 1 and 5 papers, one weight-chain set
+
+- Continued at the thinnest grades, ป.1 (162) and ป.5 (163), with four
+  Salesian word-problem finals:
+  - `mathematics/level/primary-1/3987-1-2563-1-3.pdf` (1/2563): 20 items and a
+    fill-in, digest item 21.
+  - `mathematics/level/primary-1/3990-1-2563-1-3.pdf` (1/2563): 20 items.
+  - `mathematics/level/primary-5/4706-5-2564-1-3.pdf` (1/2564): fractions and
+    decimal measures, 20 items.
+  - `mathematics/level/primary-5/4697-5-2564-2-3.pdf` (2/2564): percent and
+    the unitary method, 20 items and two fill-ins.
+
+  All 83 answers were recomputed and agree with the printed keys.
+- **Sets.** Existing units cover both ป.1 papers and all but one ป.5 item.
+  The one new set is `related_weights_chain_p5`, from 4706 item 20: B is k ขีด
+  heavier than A, C is 2 or 3 times B, and the question asks for C + B.
+  - Its named slips are: ขีด read as 10 g or as 1 kg, the multiple taken of
+    A, C alone, and all three added.
+  - The set draws how many slips fall below the answer, and
+    `test_math_bank_primary5_chain.py` rebuilds the weights in grams and
+    checks the rank spread.
+- **Claims.** `docs/for_admin/sheet_digestion_primary15_four.py` claims all
+  83 items exactly once. Knowledge validation: 2,156 units, zero problems.
+  All four papers reach generated.
+- ป.5 rises from 163 to 164 sets; ป.1 stays at 162.
+- **Validation.** The targeted batch passed (35,187 passed, 15 skipped), and
+  all earlier golden draws are unchanged. Ruff passes.
+
+### 2026-12-03 — Three Primary 4 and 5 fraction, decimal and volume sets
+
+- With ป.4 and ป.5 thinnest at 162 maths sets, digested four Salesian
+  word-problem midterms of 20 multiple-choice items each:
+  - `mathematics/level/primary-4/4530-4-2565-2-3.pdf` (2/2565): fractions and
+    decimals.
+  - `mathematics/level/primary-4/4536-4-2565-1-3.pdf` (1/2565): large
+    numbers, ×, ÷.
+  - `mathematics/level/primary-5/4718-5-2565-1-3.pdf` (1/2565): fractions,
+    decimal lengths and weights.
+  - `mathematics/level/primary-5/4712-5-2565-2-3.pdf` (2/2565): box volume,
+    percent as decimals.
+
+  All 80 answers were recomputed and agree with the printed keys. Oddities
+  kept as printed and noted in the transcripts:
+  - 4536 item 13 says "เสื้อโหล" but counts ตัว with no dozen conversion.
+  - 4712 items 15–16 have garbled distractors.
+- **Sets.** `fraction_three_step_p4` (same-denominator have / give / get
+  stories), `decimal_related_total_p4` (B has x more or less than A; find the
+  total) and `boxes_for_liquid_p5` (litres into boxes, rounding up), placed in
+  `math_stages.py`. Existing sets cover everything else.
+  - Each set draws how many named slips fall below the answer.
+  - The decimal set's first draft always put the answer in the same sorted
+    place. The fraction set's put it in one place 65% of the time. Ten-baht
+    and one-part slips on both sides fixed them; the commonest place is now
+    at most 53%.
+  - `test_math_bank_primary45_three.py` recomputes the answers (parts counted
+    one at a time, satang summed, boxes filled one by one) and checks the rank
+    spread.
+- **Claims.** `docs/for_admin/sheet_digestion_primary45_four.py` claims all
+  80 items exactly once. It adds `primary4-fractions.json`,
+  `primary4-decimals.json` and `primary5-volume.json`. Knowledge validation:
+  2,155 units, zero problems. All four papers reach generated.
+- ป.4 rises from 162 to 164 sets and ป.5 from 162 to 163.
+- **Validation.** The targeted batch passed (34,529 passed, 15 skipped, plus
+  904 in the new test file), and all earlier golden draws are unchanged. Ruff
+  passes.
+
 ### 2026-12-03 — Six Primary 3 capacity, money and multi-step sets
 
 - Continued at ป.3 (162 maths sets) with two Salesian word-problem finals.

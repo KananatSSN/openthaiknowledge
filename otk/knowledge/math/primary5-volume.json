@@ -1,0 +1,241 @@
+{
+ "subject": "คณิตศาสตร์",
+ "topic": "ปริมาตร",
+ "level": "ป.5",
+ "units": [
+  {
+   "id": "math.primary5.box-volume",
+   "kind": "procedure",
+   "title": "ปริมาตรทรงสี่เหลี่ยมมุมฉาก = กว้าง × ยาว × สูง",
+   "statement": "ปริมาตรทรงสี่เหลี่ยมมุมฉาก = กว้าง × ยาว × สูง",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "ปริมาตรทรงสี่เหลี่ยมมุมฉาก = กว้าง × ยาว × สูง",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
+     "item": 1
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
+     "item": 2
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
+     "item": 8
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 1
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 2
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 3
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 4
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 5
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 6
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 7
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 10
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 16
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 19
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 20
+    }
+   ],
+   "covered_by": [
+    "math.rectangular_prism_volume",
+    "math.volume_capacity_p5"
+   ]
+  },
+  {
+   "id": "math.primary5.boxes-for-liquid",
+   "kind": "procedure",
+   "title": "เปลี่ยนลิตรเป็นลูกบาศก์เซนติเมตร หารด้วยปริมาตรกล่อง และใช้กล่องเพิ่มถ้ามีเศษ",
+   "statement": "เปลี่ยนลิตรเป็นลูกบาศก์เซนติเมตร หารด้วยปริมาตรกล่อง และใช้กล่องเพิ่มถ้ามีเศษ",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "เปลี่ยนลิตรเป็นลูกบาศก์เซนติเมตร หารด้วยปริมาตรกล่อง และใช้กล่องเพิ่มถ้ามีเศษ",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
+     "item": 3
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 18
+    }
+   ],
+   "covered_by": [
+    "math.boxes_for_liquid_p5"
+   ]
+  },
+  {
+   "id": "math.primary5.base-area-volume",
+   "kind": "procedure",
+   "title": "ปริมาตร = พื้นที่ฐาน × ความสูง",
+   "statement": "ปริมาตร = พื้นที่ฐาน × ความสูง",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "ปริมาตร = พื้นที่ฐาน × ความสูง",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
+     "item": 4
+    }
+   ],
+   "covered_by": [
+    "math.rectangular_prism_volume"
+   ]
+  },
+  {
+   "id": "math.primary5.repeated-box-volume",
+   "kind": "procedure",
+   "title": "หาปริมาตรหนึ่งชิ้น แล้วคูณด้วยจำนวนชิ้น",
+   "statement": "หาปริมาตรหนึ่งชิ้น แล้วคูณด้วยจำนวนชิ้น",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "หาปริมาตรหนึ่งชิ้น แล้วคูณด้วยจำนวนชิ้น",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
+     "item": 5
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 11
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 12
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 13
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 17
+    }
+   ],
+   "covered_by": [
+    "math.rectangular_prism_volume"
+   ]
+  },
+  {
+   "id": "math.primary5.litre-cubic-conversion",
+   "kind": "procedure",
+   "title": "1 ลิตร = 1,000 ลูกบาศก์เซนติเมตร และ 1 ลูกบาศก์เมตร = 1,000 ลิตร",
+   "statement": "1 ลิตร = 1,000 ลูกบาศก์เซนติเมตร และ 1 ลูกบาศก์เมตร = 1,000 ลิตร",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "1 ลิตร = 1,000 ลูกบาศก์เซนติเมตร และ 1 ลูกบาศก์เมตร = 1,000 ลิตร",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
+     "item": 6
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
+     "item": 7
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 8
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 9
+    }
+   ],
+   "covered_by": [
+    "math.litres_cubic_cm_p5",
+    "math.cube_units_p5"
+   ]
+  },
+  {
+   "id": "math.primary5.missing-box-dimension",
+   "kind": "procedure",
+   "title": "หาด้านที่ไม่รู้โดยนำปริมาตรหารด้วยผลคูณของอีกสองด้าน",
+   "statement": "หาด้านที่ไม่รู้โดยนำปริมาตรหารด้วยผลคูณของอีกสองด้าน",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "หาด้านที่ไม่รู้โดยนำปริมาตรหารด้วยผลคูณของอีกสองด้าน",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
+     "item": 9
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
+     "item": 10
+    }
+   ],
+   "covered_by": [
+    "math.volume_capacity_p5"
+   ]
+  },
+  {
+   "id": "math.primary5.partial-fill-litres",
+   "kind": "procedure",
+   "title": "ใช้ความสูงของน้ำคูณความกว้างและความยาว แล้วหารด้วย 1,000 เพื่อได้ลิตร",
+   "statement": "ใช้ความสูงของน้ำคูณความกว้างและความยาว แล้วหารด้วย 1,000 เพื่อได้ลิตร",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "ใช้ความสูงของน้ำคูณความกว้างและความยาว แล้วหารด้วย 1,000 เพื่อได้ลิตร",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 14
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4688-5-2563-2-3.pdf",
+     "item": 15
+    }
+   ],
+   "covered_by": [
+    "math.partial_fill_litres_p5"
+   ]
+  }
+ ]
+}

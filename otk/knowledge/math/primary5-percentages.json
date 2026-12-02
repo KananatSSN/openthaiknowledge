@@ -45,6 +45,74 @@
     {
      "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
      "item": 9
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4697-5-2564-2-3.pdf",
+     "item": 5
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4697-5-2564-2-3.pdf",
+     "item": 6
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4697-5-2564-2-3.pdf",
+     "item": 7
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4697-5-2564-2-3.pdf",
+     "item": 10
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4697-5-2564-2-3.pdf",
+     "item": 13
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4697-5-2564-2-3.pdf",
+     "item": 21
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4686-5-2563-2-2.pdf",
+     "item": 6
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4686-5-2563-2-2.pdf",
+     "item": 13
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4686-5-2563-2-2.pdf",
+     "item": 14
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4686-5-2563-2-2.pdf",
+     "item": 16
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4685-5-2563-2-3.pdf",
+     "item": 1
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4685-5-2563-2-3.pdf",
+     "item": 3
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4685-5-2563-2-3.pdf",
+     "item": 4
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4685-5-2563-2-3.pdf",
+     "item": 7
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4685-5-2563-2-3.pdf",
+     "item": 8
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4685-5-2563-2-3.pdf",
+     "item": 11
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4685-5-2563-2-3.pdf",
+     "item": 21
     }
    ],
    "covered_by": [
@@ -91,6 +159,10 @@
     {
      "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
      "item": 7
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4697-5-2564-2-3.pdf",
+     "item": 12
     }
    ],
    "covered_by": [
@@ -216,6 +288,42 @@
     {
      "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
      "item": 22
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4697-5-2564-2-3.pdf",
+     "item": 8
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4697-5-2564-2-3.pdf",
+     "item": 9
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4697-5-2564-2-3.pdf",
+     "item": 11
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4697-5-2564-2-3.pdf",
+     "item": 14
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4686-5-2563-2-2.pdf",
+     "item": 15
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4685-5-2563-2-3.pdf",
+     "item": 2
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4685-5-2563-2-3.pdf",
+     "item": 5
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4685-5-2563-2-3.pdf",
+     "item": 9
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4685-5-2563-2-3.pdf",
+     "item": 22
     }
    ],
    "covered_by": [
@@ -247,6 +355,30 @@
     {
      "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
      "item": 4
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4697-5-2564-2-3.pdf",
+     "item": 3
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4697-5-2564-2-3.pdf",
+     "item": 4
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4686-5-2563-2-2.pdf",
+     "item": 9
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4686-5-2563-2-2.pdf",
+     "item": 10
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4685-5-2563-2-3.pdf",
+     "item": 6
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4685-5-2563-2-3.pdf",
+     "item": 10
     }
    ],
    "covered_by": [
@@ -272,6 +404,26 @@
     {
      "sheet": "mathematics/level/primary-5/4722-5-2567-2-2.pdf",
      "item": 6
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
+     "item": 12
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
+     "item": 13
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
+     "item": 14
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4686-5-2563-2-2.pdf",
+     "item": 7
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4686-5-2563-2-2.pdf",
+     "item": 8
     }
    ],
    "covered_by": [
@@ -292,6 +444,10 @@
     {
      "sheet": "mathematics/level/primary-5/4722-5-2567-2-2.pdf",
      "item": 8
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4686-5-2563-2-2.pdf",
+     "item": 5
     }
    ],
    "covered_by": [
@@ -312,6 +468,14 @@
     {
      "sheet": "mathematics/level/primary-5/4722-5-2567-2-2.pdf",
      "item": 9
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4686-5-2563-2-2.pdf",
+     "item": 11
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4685-5-2563-2-3.pdf",
+     "item": 12
     }
    ],
    "covered_by": [
@@ -352,6 +516,10 @@
     {
      "sheet": "mathematics/level/primary-5/4722-5-2567-2-2.pdf",
      "item": 13
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4686-5-2563-2-2.pdf",
+     "item": 12
     }
    ],
    "covered_by": [
@@ -424,6 +592,10 @@
     {
      "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
      "item": 21
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4697-5-2564-2-3.pdf",
+     "item": 22
     }
    ],
    "covered_by": [
@@ -456,10 +628,70 @@
     {
      "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
      "item": 14
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4697-5-2564-2-3.pdf",
+     "item": 1
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4697-5-2564-2-3.pdf",
+     "item": 2
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4685-5-2563-2-3.pdf",
+     "item": 13
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4685-5-2563-2-3.pdf",
+     "item": 14
     }
    ],
    "covered_by": [
     "math.rate_from_two_amounts_p5"
+   ]
+  },
+  {
+   "id": "math.primary5.percent-to-decimal",
+   "kind": "procedure",
+   "title": "ร้อยละ n = n/100 เขียนเป็นทศนิยมโดยเลื่อนจุดไปทางซ้ายสองตำแหน่ง",
+   "statement": "ร้อยละ n = n/100 เขียนเป็นทศนิยมโดยเลื่อนจุดไปทางซ้ายสองตำแหน่ง",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "ร้อยละ n = n/100 เขียนเป็นทศนิยมโดยเลื่อนจุดไปทางซ้ายสองตำแหน่ง",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
+     "item": 11
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
+     "item": 15
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
+     "item": 16
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
+     "item": 17
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
+     "item": 18
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
+     "item": 19
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4712-5-2565-2-3.pdf",
+     "item": 20
+    }
+   ],
+   "covered_by": [
+    "math.percent_to_decimal_p5"
    ]
   }
  ]

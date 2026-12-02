@@ -69,7 +69,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
          "story_matches_sentence_p1", "ordered_sharing_p1", "grid_relative_position_p1",
          "pair_absence_p1", "balance_ball_swaps_p1", "overlap_circle_sums_p1",
          "knockout_matches_p1", "reverse_double_balance_p1", "post_interval_distance_p1", "rank_both_ends_p1", "possible_nth_weekday_p1", "minimum_coins_p1", "minimum_bags_p1", "distinct_fruit_assignment_p1", "equalize_piles_p1",
-         "amount_before_using_p1"),
+         "amount_before_using_p1", "related_amounts_total_p1", "digit_sum_count_p1",
+         "double_plus_equation_p1"),
     ),
     (B, "ป.1", "การวัด"): (
         ("count_units_nonstandard", "compare_nonstandard_length", "choose_unit_p1"),
@@ -198,7 +199,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("number_pattern_p3", "pattern_next_p3"),
         ("pattern_rule_p3", "growing_pattern_picture_p3", "pattern_far_term_p3",
          "pattern_two_missing_p3", "pattern_four_shapes_p3"),
-        ("growing_pattern_p3", "pattern_spending_p3", "pattern_member_p3"),
+        ("growing_pattern_p3", "pattern_spending_p3", "pattern_member_p3", "repeating_nth_term_p3",
+         "pattern_kind_choice_p3"),
     ),
     (B, "ป.3", "โจทย์ปัญหาระคน"): (
         ("mixed_ops_p3",),
@@ -293,12 +295,12 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("fraction_bars_p4", "fraction_kinds_p4", "improper_mixed_p4", "equivalent_missing_p4"),
         ("compare_fractions_multiple_p4", "fraction_addsub_multiple_p4", "fraction_of_amount_p4",
          "make_one_whole_p4"),
-        ("fraction_word_problem_p4", "amount_left_fraction_p4"),
+        ("fraction_word_problem_p4", "amount_left_fraction_p4", "fraction_three_step_p4"),
     ),
     (B, "ป.4", "ทศนิยม"): (
         ("decimal_grid_p4", "decimal_reading_p4", "decimal_place_value", "decimal_as_fraction_p4"),
         ("decimal_compare_p4", "decimal_addsub_p4", "round_decimal_whole_p4", "decimal_between_p4"),
-        ("decimal_word_problem_p4", "decimal_two_step_word_p4"),
+        ("decimal_word_problem_p4", "decimal_two_step_word_p4", "decimal_related_total_p4"),
     ),
     (B, "ป.4", "เวลา"): (
         ("time_units_p4", "decade_century_p4", "leap_year_p4"),
@@ -308,7 +310,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
          "average_task_duration_p4", "repeated_seconds_duration_p4",
          "clock_hands_from_minutes_p4", "inclusive_date_weeks_p4", "approximate_months_days_p4",
          "schedule_duration_p4", "departure_cutoff_p4", "fractional_year_weeks_p4", "periodic_schedule_p4",
-         "end_time_after_duration_p4", "tasks_in_hours_p4"),
+         "end_time_after_duration_p4", "tasks_in_hours_p4", "train_timetable_p4",
+         "repeated_duration_p4"),
     ),
     (B, "ป.4", "เส้นตรงและมุม"): (
         ("classify_line", "line_ray_picture_p4", "classify_angle", "angle_kind_picture_p4", "name_angle_p4"),
@@ -344,7 +347,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("fraction_word_addsub_p5", "whole_from_part_p5", "pieces_from_length_p5",
          "share_among_people_p5", "increase_by_fraction_p5"),
         ("fraction_word_muldiv_p5", "two_shares_compare_p5", "who_further_p5",
-         "reserve_fraction_daily_budget_p5", "fraction_story_sentence_p5", "fraction_discount_sentence_p5"),
+         "reserve_fraction_daily_budget_p5", "fraction_story_sentence_p5", "fraction_discount_sentence_p5",
+         "bounce_distance_p5"),
     ),
     (B, "ป.5", "ทศนิยม"): (
         ("compare_decimals", "decimal_times_power_of_ten", "decimal_digit_value_p5"),
@@ -396,7 +400,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
     (B, "ป.5", "ปริมาตร"): (
         ("unit_cubes_p5", "rectangular_prism_volume", "cube_volume_p5", "litres_cubic_cm_p5"),
         ("cube_units_p5", "largest_box_volume_p5", "cubes_in_box_p5"),
-        ("volume_capacity_p5", "water_rise_volume_p5", "fill_tank_time_p5"),
+        ("volume_capacity_p5", "water_rise_volume_p5", "fill_tank_time_p5", "boxes_for_liquid_p5",
+         "partial_fill_litres_p5"),
     ),
     (B, "ป.5", "การนำเสนอข้อมูล"): (
         ("line_graph_picture_p5", "line_graph_total_p5", "line_graph_highest_p5"),
@@ -416,7 +421,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
          "weight_difference_grams_p5", "add_mixed_units_p5"),
         ("measure_decimal_word_p5", "ribbon_left_p5", "equal_pieces_cm_to_mm_p5", "two_cuts_metres_to_cm_p5",
          "mixed_weight_remaining_kg_p5", "price_per_khit_from_grams_p5", "length_equivalence_statement_p5",
-         "odd_length_equivalence_p5", "length_rate_sentence_p5", "khit_cost_sentence_p5"),
+         "odd_length_equivalence_p5", "length_rate_sentence_p5", "khit_cost_sentence_p5",
+         "related_weights_chain_p5"),
     ),
     # ── ป.6 ──────────────────────────────────────────────────────────────
     (B, "ป.6", "จำนวนเฉพาะ"): (
@@ -444,13 +450,15 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
     (B, "ป.6", "ร้อยละ"): (
         ("ratio_to_percent", "percent_to_ratio", "vat_p6"),
         ("profit_loss_p6", "simple_interest", "whole_from_percent_p6", "discount_percent_p6"),
-        ("percent_change_p6", "cost_from_profit_p6", "compare_offers_p6", "calendar_percent_sentence_p6", "percent_after_adding_p6"),
+        ("percent_change_p6", "cost_from_profit_p6", "compare_offers_p6", "calendar_percent_sentence_p6", "percent_after_adding_p6",
+         "resale_chain_price_p6", "interest_for_days_p6"),
     ),
     (B, "ป.6", "อัตราส่วนและมาตราส่วน"): (
         ("write_ratio_p6", "equivalent_ratio_p6", "ratio_lowest_terms_p6"),
         ("map_scale", "ratio_word_problem_p6", "scale_to_km_p6", "scale_to_map_p6",
          "ratio_other_part_p6"),
-        ("ratio_share_p6", "share_three_ways_p6", "non_equivalent_ratio_p6", "principal_interest_ratio_p6"),
+        ("ratio_share_p6", "share_three_ways_p6", "non_equivalent_ratio_p6", "principal_interest_ratio_p6",
+         "ratio_from_difference_p6"),
     ),
     (B, "ป.6", "แบบรูป"): (
         ("pattern_nth_term_p6", "pattern_next_term_p6", "repeating_colour_p6"),

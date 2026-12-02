@@ -65,6 +65,70 @@
     {
      "sheet": "mathematics/level/primary-5/4709-5-2565-2-3.pdf",
      "item": 20
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4697-5-2564-2-3.pdf",
+     "item": 15
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4697-5-2564-2-3.pdf",
+     "item": 16
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4697-5-2564-2-3.pdf",
+     "item": 17
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4697-5-2564-2-3.pdf",
+     "item": 18
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4697-5-2564-2-3.pdf",
+     "item": 19
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4697-5-2564-2-3.pdf",
+     "item": 20
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4686-5-2563-2-2.pdf",
+     "item": 1
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4686-5-2563-2-2.pdf",
+     "item": 2
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4686-5-2563-2-2.pdf",
+     "item": 3
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4686-5-2563-2-2.pdf",
+     "item": 4
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4685-5-2563-2-3.pdf",
+     "item": 15
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4685-5-2563-2-3.pdf",
+     "item": 16
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4685-5-2563-2-3.pdf",
+     "item": 17
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4685-5-2563-2-3.pdf",
+     "item": 18
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4685-5-2563-2-3.pdf",
+     "item": 19
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4685-5-2563-2-3.pdf",
+     "item": 20
     }
    ],
    "covered_by": [
@@ -136,6 +200,24 @@
    "covered_by": [
     "math.dozen_price_count_p5"
    ]
+  },
+  {
+   "id": "math.primary5.cheapest-dozens-and-singles",
+   "kind": "procedure",
+   "title": "ซื้อเป็นโหลให้มากที่สุดเมื่อราคาโหลถูกกว่า แล้วซื้อส่วนที่เหลือเป็นชิ้น",
+   "statement": "ซื้อเป็นโหลให้มากที่สุดเมื่อราคาโหลถูกกว่า แล้วซื้อส่วนที่เหลือเป็นชิ้น",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "ซื้อเป็นโหลให้มากที่สุดเมื่อราคาโหลถูกกว่า แล้วซื้อส่วนที่เหลือเป็นชิ้น",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-5/3434-ASMOPSS-2565-.5.pdf",
+     "item": 3
+    }
+   ],
+   "covered_by": []
   }
  ]
 }

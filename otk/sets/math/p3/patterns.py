@@ -188,3 +188,79 @@ class PatternMemberP3(_QT):
         # Numbers one or two off the pattern, never on it (step ≥ 3).
         wrongs = _story.keep(right + 1, right - 1, right + step + 1, right - 2, answer=right, lo=1)
         return _fixed_maths([_text_block(f"แบบรูป {terms}, ... จำนวนใดอยู่ในแบบรูปนี้")], str(right), wrongs, self.topic)
+
+# ── Salesian ป.3 word-problem final 4321 (2/2563), 2026-12 ──
+from otk.core.content import text as _hint_text  # noqa: E402
+from otk.kit.math_problems import ChoiceType as _ChoiceType  # noqa: E402
+
+_P3_4321 = "openthaiknowledge-bank/mathematics/level/primary-3/4321-3-2563-2-3.pdf"
+
+
+@question_type("math.repeating_nth_term_p3", display_name={"th": "จำนวนลำดับที่กำหนดของแบบรูปซ้ำ"}, level=LEVEL, topic="แบบรูป")
+class RepeatingNthTermP3(_ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P3_4321}, ข้อ 7–8",))
+    HINT = ("หาว่าชุดที่ซ้ำมีกี่จำนวน แล้วหารลำดับที่ถามด้วยจำนวนในชุด "
+            "เศษบอกตำแหน่งในชุด (เศษ 0 คือจำนวนสุดท้ายของชุด)")
+
+    def build(self, rng, **params):
+        question = super().build(rng, **params)
+        question.hint = [_hint_text(self.HINT)]
+        return question
+
+    def compose(self, rng):
+        size = rng.choice((3, 4))
+        if rng.random() < 0.5:
+            start, step = rng.randrange(100, 900), rng.choice((1, 5, 10, 20))
+            unit = [start + i * step for i in range(size)]
+        else:
+            unit = rng.sample(range(1, 10), size)
+        position = rng.randint(13, 60)
+        answer = unit[(position - 1) % size]
+        shown = unit * 2 + unit[:2]
+        # The remainder read one place late; the other members of the unit;
+        # for a three-number unit, the sequence continued as if it kept going.
+        steps = {b - a for a, b in zip(unit, unit[1:])}
+        grown = unit[-1] + steps.pop() if len(steps) == 1 else max(unit) + 1
+        pool = [unit[position % size]] + [v for v in unit if v != answer] + [grown]
+        wrongs = [v for v in dict.fromkeys(pool) if v != answer][:3]
+        return (f"{' '.join(map(str, shown))} ... จากแบบรูปที่กำหนดให้ จำนวนที่ {position} คือจำนวนใด",
+                str(answer), [str(v) for v in wrongs])
+
+
+@question_type("math.pattern_kind_choice_p3", display_name={"th": "แยกแบบรูปซ้ำและแบบรูปที่มีความสัมพันธ์ต่างจากข้ออื่น"}, level=LEVEL, topic="แบบรูป")
+class PatternKindChoiceP3(_ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P3_4321}, ข้อ 5–6",))
+    HINT = ("หาผลต่างของจำนวนที่อยู่ติดกันในแต่ละข้อ แบบรูปที่เพิ่มหรือลดทีละเท่ากันมีผลต่างเท่ากันตลอด "
+            "ส่วนแบบรูปซ้ำจะมีชุดของจำนวนวนกลับมาซ้ำเดิม")
+
+    def build(self, rng, **params):
+        question = super().build(rng, **params)
+        question.hint = [_hint_text(self.HINT)]
+        return question
+
+    @staticmethod
+    def _run(start, step, length=7):
+        return " ".join(f"{start + i * step:,}" for i in range(length)) + " ..."
+
+    def compose(self, rng):
+        if rng.random() < 0.5:
+            # Which one repeats? The wrong choices grow or shrink by a constant
+            # step, the slip of reading "the same step every time" as a repeat.
+            unit = rng.sample(range(10, 99), rng.choice((3, 4)))
+            # Every choice shows seven numbers, so length gives nothing away.
+            answer = " ".join(map(str, (unit * 3)[:7])) + " ..."
+            wrongs = []
+            for step in rng.sample((-5, -4, -3, 3, 4, 5, 10, -10), 3):
+                start = rng.randint(70, 99) if step < 0 else rng.randint(10, 40)
+                wrongs.append(self._run(start, step))
+            return "แบบรูปของจำนวนข้อใด เป็นแบบรูปซ้ำ", answer, wrongs
+        # Which one has a different relation? Three share a step; the odd one
+        # out uses a step that a hurried reader takes for the same (double,
+        # half, or the step the other way).
+        step = rng.choice((25, 50, 100, 20))
+        odd = rng.choice((2 * step, step // 2 if step % 2 == 0 else step + 5, -step))
+        base = rng.randrange(10, 90) * 1000
+        starts = [base + v for v in rng.sample(range(100, 999), 4)]
+        answer = self._run(starts[0], odd, 4)
+        wrongs = [self._run(s, step, 4) for s in starts[1:]]
+        return "แบบรูปในข้อใด มีความสัมพันธ์ต่างจากข้ออื่น", answer, wrongs

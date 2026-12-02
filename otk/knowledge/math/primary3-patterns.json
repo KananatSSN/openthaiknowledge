@@ -69,6 +69,14 @@
     {
      "sheet": "mathematics/level/primary-3/4358-3-2567-2-2.pdf",
      "item": 16
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4321-3-2563-2-3.pdf",
+     "item": 1
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4321-3-2563-2-3.pdf",
+     "item": 21
     }
    ],
    "covered_by": [
@@ -97,6 +105,134 @@
    ],
    "covered_by": [
     "math.number_pattern_p3"
+   ]
+  },
+  {
+   "id": "math.primary3.constant-step-rule",
+   "kind": "procedure",
+   "title": "บอกว่าแบบรูปเพิ่มขึ้นหรือลดลงทีละเท่าใดจากผลต่างของจำนวนที่อยู่ติดกัน",
+   "statement": "บอกว่าแบบรูปเพิ่มขึ้นหรือลดลงทีละเท่าใดจากผลต่างของจำนวนที่อยู่ติดกัน",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "บอกว่าแบบรูปเพิ่มขึ้นหรือลดลงทีละเท่าใดจากผลต่างของจำนวนที่อยู่ติดกัน",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-3/4321-3-2563-2-3.pdf",
+     "item": 2
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4321-3-2563-2-3.pdf",
+     "item": 4
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4321-3-2563-2-3.pdf",
+     "item": 22
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4322-3-2563-2-2.pdf",
+     "item": 9
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4322-3-2563-2-2.pdf",
+     "item": 10
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4322-3-2563-2-2.pdf",
+     "item": 13
+    }
+   ],
+   "covered_by": [
+    "math.pattern_rule_p3"
+   ]
+  },
+  {
+   "id": "math.primary3.constant-step-choice",
+   "kind": "procedure",
+   "title": "เลือกแบบรูปที่เพิ่มขึ้นหรือลดลงทีละเท่า ๆ กันตามที่กำหนด",
+   "statement": "เลือกแบบรูปที่เพิ่มขึ้นหรือลดลงทีละเท่า ๆ กันตามที่กำหนด",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "เลือกแบบรูปที่เพิ่มขึ้นหรือลดลงทีละเท่า ๆ กันตามที่กำหนด",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-3/4321-3-2563-2-3.pdf",
+     "item": 3
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4322-3-2563-2-2.pdf",
+     "item": 11
+    }
+   ],
+   "covered_by": [
+    "math.number_pattern_p3"
+   ]
+  },
+  {
+   "id": "math.primary3.pattern-kind-judgement",
+   "kind": "procedure",
+   "title": "แยกแบบรูปซ้ำออกจากแบบรูปที่เพิ่มหรือลดทีละเท่ากัน และหาแบบรูปที่มีความสัมพันธ์ต่างจากข้ออื่น",
+   "statement": "แยกแบบรูปซ้ำออกจากแบบรูปที่เพิ่มหรือลดทีละเท่ากัน และหาแบบรูปที่มีความสัมพันธ์ต่างจากข้ออื่น",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "แยกแบบรูปซ้ำออกจากแบบรูปที่เพิ่มหรือลดทีละเท่ากัน และหาแบบรูปที่มีความสัมพันธ์ต่างจากข้ออื่น",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-3/4321-3-2563-2-3.pdf",
+     "item": 5
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4321-3-2563-2-3.pdf",
+     "item": 6
+    }
+   ],
+   "covered_by": [
+    "math.pattern_kind_choice_p3"
+   ]
+  },
+  {
+   "id": "math.primary3.repeating-nth-term",
+   "kind": "procedure",
+   "title": "หาจำนวนในชุดที่ซ้ำ แล้วใช้เศษจากการหารลำดับที่ถามด้วยจำนวนในชุดเพื่อหาคำตอบ",
+   "statement": "หาจำนวนในชุดที่ซ้ำ แล้วใช้เศษจากการหารลำดับที่ถามด้วยจำนวนในชุดเพื่อหาคำตอบ",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "หาจำนวนในชุดที่ซ้ำ แล้วใช้เศษจากการหารลำดับที่ถามด้วยจำนวนในชุดเพื่อหาคำตอบ",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-3/4321-3-2563-2-3.pdf",
+     "item": 7
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4321-3-2563-2-3.pdf",
+     "item": 8
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4322-3-2563-2-2.pdf",
+     "item": 12
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4322-3-2563-2-2.pdf",
+     "item": 14
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4322-3-2563-2-2.pdf",
+     "item": 15
+    },
+    {
+     "sheet": "mathematics/level/primary-3/4322-3-2563-2-2.pdf",
+     "item": 16
+    }
+   ],
+   "covered_by": [
+    "math.repeating_nth_term_p3"
    ]
   }
  ]

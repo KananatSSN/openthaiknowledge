@@ -326,3 +326,54 @@ class PrincipalInterestRatioP6(ChoiceType):
         return (f"แบบจำลองดอกเบี้ยอย่างง่ายให้อัตรา {percent}% ของเงินต้นในหนึ่งปี "
                 "อัตราส่วนเงินต้นต่อดอกเบี้ยหนึ่งปีในรูปอย่างต่ำตรงกับข้อใด",f"{a} : {b}",
                 [f"{b} : {a}",f"{a+b} : {b}",f"{a} : {a+b}"])
+
+
+# ── Salesian ป.6 word-problem final 4867 (2/2563), 2026-12 ──
+from otk.kit.math_problems import ChoiceType as _ChoiceType  # noqa: E402
+
+_P6_4867 = "openthaiknowledge-bank/mathematics/level/primary-6/4867-6-2563-2-3.pdf"
+
+
+def _spread(rng, answer, pool):
+    """Three wrong values, split between below and above the answer so its
+    rank among the choices varies."""
+    pool = [v for v in dict.fromkeys(pool) if v != answer and v > 0]
+    below = [v for v in pool if v < answer]
+    above = [v for v in pool if v > answer]
+    counts = [k for k in range(4) if k <= len(below) and 3 - k <= len(above)]
+    k = rng.choice(counts)
+    return below[:k] + above[:3 - k]
+
+
+@question_type("math.ratio_from_difference_p6", display_name={"th": "หาจำนวนจากอัตราส่วนและผลต่าง"}, level={"th": "ป.6"}, topic="อัตราส่วนและมาตราส่วน")
+class RatioFromDifferenceP6(_ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P6_4867}, ข้อ 11",))
+    HINT = ("ผลต่างของอัตราส่วนคือกี่ส่วน นำผลต่างที่โจทย์ให้หารด้วยจำนวนส่วนนั้นจะได้ค่าของ 1 ส่วน "
+            "แล้วคูณกับจำนวนส่วนของสิ่งที่ถาม")
+
+    def build(self, rng, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+    def compose(self, rng):
+        while True:
+            big, small = sorted(rng.sample(range(2, 20), 2), reverse=True)
+            if math.gcd(big, small) == 1 and big - small >= 2:
+                break
+        part = rng.randint(4, 30)
+        gap = (big - small) * part
+        first, second, unit = rng.choice((("นักเรียนชาย", "นักเรียนหญิง", "คน"), ("ต้นมะม่วง", "ต้นมะพร้าว", "ต้น"),
+                                          ("ไก่", "เป็ด", "ตัว"), ("เสื้อสีขาว", "เสื้อสีฟ้า", "ตัว")))
+        ask_small = rng.random() < 0.6
+        answer = (small if ask_small else big) * part
+        other = (big if ask_small else small) * part
+        # The other group; one part only; the whole total; the difference
+        # multiplied by the ratio number directly; the difference itself.
+        pool = [other, part, (big + small) * part, gap * (small if ask_small else big), gap]
+        rng.shuffle(pool)
+        wrongs = _spread(rng, answer, pool)
+        asked = second if ask_small else first
+        label = lambda v: f"{v:,} {unit}"
+        return (f"อัตราส่วนของจำนวน{first}ต่อจำนวน{second}เป็น {big} : {small} ถ้ามี{first}มากกว่า{second} "
+                f"{gap:,} {unit} จะมี{asked}กี่{unit}", label(answer), [label(v) for v in wrongs])

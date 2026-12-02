@@ -307,3 +307,97 @@ class PercentAfterAddingP6(ChoiceType):
             stem = (f"มีลูกปิงปอง {total:,} ลูก เป็นสีขาวร้อยละ {old} ที่เหลือเป็นสีแดง ถ้าซื้อลูกสีขาวมาเพิ่ม "
                     f"ทำให้มีลูกสีขาวเป็นร้อยละ {new} ของทั้งหมด ต้องซื้อลูกสีขาวเพิ่มกี่ลูก")
             return stem, str(answer), [str(w) for w in wrongs][:4]
+
+
+# ── Salesian ป.6 word-problem final 4867 (2/2563), 2026-12 ──
+from otk.core.content import text as _hint_text  # noqa: E402
+
+_P6_4867 = "openthaiknowledge-bank/mathematics/level/primary-6/4867-6-2563-2-3.pdf"
+
+
+class _HintedChoice(ChoiceType):
+    HINT = ""
+
+    def build(self, rng, **params):
+        question = super().build(rng, **params)
+        question.hint = [_hint_text(self.HINT)]
+        return question
+
+
+def _spread(rng, answer, pool):
+    """Three wrong values, split between below and above the answer so its
+    rank among the choices varies."""
+    pool = [v for v in dict.fromkeys(pool) if v != answer and v > 0]
+    below = [v for v in pool if v < answer]
+    above = [v for v in pool if v > answer]
+    counts = [k for k in range(4) if k <= len(below) and 3 - k <= len(above)]
+    k = rng.choice(counts)
+    return below[:k] + above[:3 - k]
+
+
+@question_type("math.resale_chain_price_p6", display_name={"th": "ราคาขายต่อสองทอดเมื่อกำไรหรือขาดทุนเป็นร้อยละ"}, level=LEVEL, topic="ร้อยละ")
+class ResaleChainPriceP6(_HintedChoice):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P6_4867}, ข้อ 15",))
+    HINT = ("คิดทีละทอด: ราคาขายทอดแรกคิดจากทุนของคนแรก "
+            "แล้วใช้ราคานั้นเป็นทุนของคนที่สองก่อนคิดกำไรหรือขาดทุนครั้งต่อไป")
+
+    def compose(self, rng):
+        while True:
+            cost = rng.randrange(1000, 10000, 100)
+            first, second = rng.randint(2, 20), rng.randint(2, 20)
+            first_sign, second_sign = rng.choice(((-1, 1), (1, -1), (1, 1), (-1, -1)))
+            middle = Fraction(cost * (100 + first_sign * first), 100)
+            final = middle * (100 + second_sign * second) / 100
+            combined = Fraction(cost * (100 + first_sign * first + second_sign * second), 100)
+            flipped = middle * (100 - second_sign * second) / 100
+            if all(v.denominator == 1 for v in (middle, final, combined, flipped)) and first != second:
+                break
+        answer = int(final)
+        # Both rates applied to the first cost; stopped after the first sale;
+        # the second rate taken the wrong way; the first rate taken the wrong
+        # way before the second sale.
+        other_first = Fraction(cost * (100 - first_sign * first), 100) * (100 + second_sign * second) / 100
+        pool = [int(combined), int(middle), int(flipped)]
+        if other_first.denominator == 1:
+            pool.append(int(other_first))
+        rng.shuffle(pool)
+        wrongs = _spread(rng, answer, pool)
+        word = lambda sign: "ได้กำไร" if sign > 0 else "ขาดทุน"
+        a, b = rng.sample(("โจ้", "โก้", "แพร", "ต้น", "มายด์"), 2)
+        item = rng.choice(("เครื่องปั่น", "จักรยาน", "พัดลม", "โทรศัพท์"))
+        label = lambda v: f"{v:,} บาท"
+        return (f"{a}ซื้อ{item}ราคา {cost:,} บาท แล้วขายให้{b}{word(first_sign)} {first}% "
+                f"{b}นำไปขายต่อ{word(second_sign)} {second}% {b}ขาย{item}ราคาเท่าใด",
+                label(answer), [label(v) for v in wrongs])
+
+
+@question_type("math.interest_for_days_p6", display_name={"th": "ดอกเบี้ยเงินฝากเป็นจำนวนวัน"}, level=LEVEL, topic="ร้อยละ")
+class InterestForDaysP6(_HintedChoice):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P6_4867}, ข้อ 16",))
+    HINT = ("ดอกเบี้ยต่อปีคิดจากร้อยละของเงินต้น แล้วคิดเป็นส่วนของปี (จำนวนวัน ÷ 365) "
+            "เงินที่ได้รับคืนทั้งหมด = เงินต้น + ดอกเบี้ย")
+
+    def compose(self, rng):
+        while True:
+            principal = rng.randrange(10000, 100001, 5000)
+            rate = rng.randint(1, 6)
+            days = rng.choice((73, 146, 219, 292))
+            interest = Fraction(principal * rate * days, 100 * 365)
+            yearly = Fraction(principal * rate, 100)
+            if interest.denominator == 1 and yearly.denominator == 1:
+                break
+        interest, yearly = int(interest), int(yearly)
+        answer = principal + interest
+        # The interest alone; a whole year's interest; the interest taken
+        # away; the interest forgotten; the days read as months.
+        months = Fraction(principal * rate * days, 1200)
+        pool = [interest, principal + yearly, principal - interest, principal]
+        if months.denominator == 1:
+            pool.append(principal + int(months))
+        rng.shuffle(pool)
+        wrongs = _spread(rng, answer, pool)
+        who = rng.choice(("ณภัทร", "ลิซ่า", "ภูมิ", "ใบเตย"))
+        label = lambda v: f"{v:,} บาท"
+        return (f"{who}นำเงินไปฝากธนาคาร {principal:,} บาท ธนาคารคิดอัตราดอกเบี้ยร้อยละ {rate} ต่อปี "
+                f"เมื่อฝากครบ {days} วัน {who}จะได้รับเงินคืนทั้งหมดกี่บาท (1 ปีมี 365 วัน)",
+                label(answer), [label(v) for v in wrongs])

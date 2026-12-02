@@ -58,6 +58,24 @@
    "covered_by": [
     "math.fraction_expression_extreme_p5"
    ]
+  },
+  {
+   "id": "math.primary5.mixed-inequality-numerator",
+   "kind": "procedure",
+   "title": "รวมจำนวนคละด้านหนึ่ง แล้วหาตัวเศษที่ทำให้อสมการเป็นจริงตามเงื่อนไข",
+   "statement": "รวมจำนวนคละด้านหนึ่ง แล้วหาตัวเศษที่ทำให้อสมการเป็นจริงตามเงื่อนไข",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "รวมจำนวนคละด้านหนึ่ง แล้วหาตัวเศษที่ทำให้อสมการเป็นจริงตามเงื่อนไข",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-5/3434-ASMOPSS-2565-.5.pdf",
+     "item": 4
+    }
+   ],
+   "covered_by": []
   }
  ]
 }

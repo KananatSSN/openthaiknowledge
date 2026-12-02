@@ -8,6 +8,7 @@ Sets moved here from: math, math_measure_pictures, math_p5.
 
 from __future__ import annotations
 
+from fractions import Fraction
 from random import Random
 
 from otk.core.content import image, text
@@ -269,3 +270,93 @@ class FillTankTimeP5(WordProblem):
         return MathDraw("", _g(right), prompt=prompt,
                         distractors=_gk(litres, w * length * h // rate, litres * rate, right + 1,
                                         answer=right, lo=1))
+
+
+# ── Salesian ป.5 word-problem midterm 4712 (2/2565), 2026-12 ──
+_P5_4712 = "openthaiknowledge-bank/mathematics/level/primary-5/4712-5-2565-2-3.pdf"
+
+
+@question_type("math.boxes_for_liquid_p5", display_name={"th": "ต้องใช้กล่องอย่างน้อยกี่ใบจึงบรรจุของเหลวได้หมด"}, level={"th": "ป.5"}, topic="ปริมาตร")
+class BoxesForLiquidP5(ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P5_4712}, ข้อ 3",))
+    HINT = ("หาปริมาตรกล่อง = กว้าง × ยาว × สูง เปลี่ยนลิตรเป็นลูกบาศก์เซนติเมตร (1 ลิตร = 1,000) "
+            "แล้วหาร ถ้ามีเศษต้องใช้กล่องเพิ่มอีก 1 ใบ")
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+    def compose(self, rng: Random):
+        while True:
+            w, length, h = rng.choice((5, 10)), rng.choice((10, 15, 20)), rng.choice((10, 15, 20))
+            box = w * length * h
+            litres = rng.randint(2, 15)
+            liquid = litres * 1000
+            answer = -(-liquid // box)
+            if not 4 <= answer <= 40:
+                continue
+            # Below: the leftover not given a box (or one box too few); 1 litre
+            # taken as 100 cubic centimetres. Above: an extra box; 1 litre taken
+            # as 10,000 cubic centimetres.
+            pool_below = [answer - 1, -(-litres * 100 // box)]
+            pool_above = [answer + 1, -(-litres * 10000 // box)]
+            below = [v for v in dict.fromkeys(pool_below) if 0 < v < answer]
+            above = [v for v in dict.fromkeys(pool_above) if v > answer]
+            counts = [k for k in (1, 2) if k <= len(below) and 3 - k <= len(above)]
+            if counts:
+                k = rng.choice(counts)
+                wrongs = below[:k] + above[:3 - k]
+                break
+        drink = rng.choice(("น้ำหวาน", "นมสด", "น้ำผลไม้"))
+        label = lambda v: f"{v} ใบ"
+        return (f"มี{drink} {litres} ลิตร ต้องการบรรจุลงในกล่องขนาดกว้าง {w} เซนติเมตร ยาว {length} เซนติเมตร "
+                f"สูง {h} เซนติเมตร จะต้องใช้กล่องอย่างน้อยกี่ใบ", label(answer), [label(v) for v in wrongs])
+
+
+# ── Salesian ป.5 word-problem final 4688 (2/2563), 2026-12 ──
+_P5_4688 = "openthaiknowledge-bank/mathematics/level/primary-5/4688-5-2563-2-3.pdf"
+
+
+@question_type("math.partial_fill_litres_p5", display_name={"th": "น้ำในภาชนะที่ใส่ไม่เต็มมีกี่ลิตร"}, level={"th": "ป.5"}, topic="ปริมาตร")
+class PartialFillLitresP5(ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P5_4688}, ข้อ 14–15",))
+    HINT = ("ใช้ความสูงของน้ำ (ไม่ใช่ความสูงของภาชนะ) คูณกับความกว้างและความยาว "
+            "ได้ปริมาตรน้ำเป็นลูกบาศก์เซนติเมตร แล้วหารด้วย 1,000 เพื่อเปลี่ยนเป็นลิตร")
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+    def compose(self, rng: Random):
+        while True:
+            width, length = rng.randrange(20, 110, 10), rng.randrange(30, 210, 10)
+            height = rng.randrange(30, 90, 5)
+            if rng.random() < 0.5:
+                depth = rng.randrange(10, height, 5)
+                told = f"ใส่น้ำสูง {depth} เซนติเมตร"
+            else:
+                depth = Fraction(height, 2)
+                told = "ใส่น้ำไว้ครึ่งหนึ่ง"
+            water = width * length * depth
+            full = width * length * height
+            if water % 1000 == 0 and full % 1000 == 0 and width != length:
+                break
+        answer = int(water) // 1000
+        # The container's height used; litres taken as ÷ 100 or ÷ 10,000;
+        # the empty part above the water.
+        empty = (full - water) / 1000
+        pool = [full // 1000, int(water) // 100, Fraction(int(water), 10000), empty]
+        pool = [v for v in dict.fromkeys(pool) if v != answer and v > 0 and Fraction(v).denominator == 1]
+        below = [int(v) for v in pool if v < answer]
+        above = [int(v) for v in pool if v > answer]
+        below.append(answer - answer // 10 if answer >= 10 else answer // 2)
+        above.append(answer + answer // 10 if answer >= 10 else answer * 2)
+        below, above = list(dict.fromkeys(below)), [v for v in dict.fromkeys(above) if v not in below]
+        k = rng.choice([k for k in range(4) if k <= len(below) and 3 - k <= len(above)])
+        wrongs = [v for v in below[:k] + above[:3 - k]]
+        thing = rng.choice(("ตู้ปลา", "ตู้กระจก", "ถังน้ำทรงสี่เหลี่ยมมุมฉาก", "กระบะพลาสติก"))
+        label = lambda v: f"{v:,} ลิตร"
+        return (f"{thing}กว้าง {width} เซนติเมตร ยาว {length} เซนติเมตร สูง {height} เซนติเมตร {told} "
+                f"น้ำใน{thing}มีปริมาตรกี่ลิตร", label(answer), [label(v) for v in wrongs])

@@ -2,7 +2,7 @@
 
 # คณิตศาสตร์ (`math`)
 
-2,738 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
+2,754 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
 
 ## p1 — ป.1
 
@@ -18,7 +18,7 @@
 | [`plane_shapes`](p1/plane_shapes.py) | เรขาคณิต 2 มิติ | ค 2.2 ป.1/* | 12 |
 | [`solids`](p1/solids.py) | เรขาคณิต 3 มิติ | ค 2.2 ป.1/* | 10 |
 | [`subtraction`](p1/subtraction.py) | การลบ | ค 1.1 ป.1/4 | 12 |
-| [`word_problems`](p1/word_problems.py) | โจทย์ปัญหา | ค 1.1 ป.1/5 | 36 |
+| [`word_problems`](p1/word_problems.py) | โจทย์ปัญหา | ค 1.1 ป.1/5 | 39 |
 
 ## p2 — ป.2
 
@@ -48,7 +48,7 @@
 | [`multi_step_word_problems`](p3/multi_step_word_problems.py) | โจทย์ปัญหาระคน | ค 1.1 ป.3/* | 16 |
 | [`multiplication`](p3/multiplication.py) | การคูณ | ค 1.1 ป.3/6 | 11 |
 | [`one_way_tables`](p3/one_way_tables.py) | ตารางทางเดียว | ค 3.1 ป.3/* | 10 |
-| [`patterns`](p3/patterns.py) | แบบรูป | ค 1.2 ป.3/1 | 10 |
+| [`patterns`](p3/patterns.py) | แบบรูป | ค 1.2 ป.3/1 | 12 |
 | [`place_value`](p3/place_value.py) | ค่าประจำหลัก | ค 1.1 ป.3/1, ค 1.1 ป.3/2 | 14 |
 | [`symmetry`](p3/symmetry.py) | รูปสมมาตร | ค 2.2 ป.3/* | 10 |
 | [`time`](p3/time.py) | เวลา | ค 2.1 ป.3/* | 11 |
@@ -61,16 +61,16 @@
 | [`addition_and_subtraction`](p4/addition_and_subtraction.py) | การบวกและการลบ | ค 1.1 ป.4/8 | 11 |
 | [`bar_chart`](p4/bar_chart.py) | แผนภูมิแท่ง | ค 3.1 ป.4/1 | 11 |
 | [`data_presentation`](p4/data_presentation.py) | การนำเสนอข้อมูล | ค 3.1 ป.4/1 | 11 |
-| [`decimals`](p4/decimals.py) | ทศนิยม | ค 1.1 ป.4/* | 10 |
+| [`decimals`](p4/decimals.py) | ทศนิยม | ค 1.1 ป.4/* | 11 |
 | [`division`](p4/division.py) | การหาร | ค 1.1 ป.4/9 | 10 |
 | [`estimation`](p4/estimation.py) | การประมาณค่า | ค 1.1 ป.4/7 | 11 |
-| [`fractions`](p4/fractions.py) | เศษส่วน | ค 1.1 ป.4/* | 10 |
+| [`fractions`](p4/fractions.py) | เศษส่วน | ค 1.1 ป.4/* | 11 |
 | [`lines_and_angles`](p4/lines_and_angles.py) | เส้นตรงและมุม | ค 2.2 ป.4/*, ค 2.1 ป.4/2 | 12 |
 | [`multi_step_word_problems`](p4/multi_step_word_problems.py) | โจทย์ปัญหาระคน | ค 1.1 ป.4/* | 19 |
 | [`multiply`](p4/multiply.py) | การคูณยาว | ค 1.1 ป.4/9 | 11 |
 | [`place_value`](p4/place_value.py) | ค่าประจำหลัก | ค 1.1 ป.4/* | 11 |
 | [`rectangles`](p4/rectangles.py) | สี่เหลี่ยมมุมฉาก | ค 2.2 ป.4/* | 12 |
-| [`time`](p4/time.py) | เวลา | ค 2.1 ป.4/* | 23 |
+| [`time`](p4/time.py) | เวลา | ค 2.1 ป.4/* | 25 |
 
 ## p5 — ป.5
 
@@ -78,16 +78,16 @@
 |---|---|---|---:|
 | [`data_presentation`](p5/data_presentation.py) | การนำเสนอข้อมูล | ค 3.1 ป.5/1, ค 3.1 ป.5/2 | 11 |
 | [`decimals`](p5/decimals.py) | ทศนิยม | ค 1.1 ป.5/* | 13 |
-| [`fraction_word_problems`](p5/fraction_word_problems.py) | โจทย์ปัญหาเศษส่วน | ค 1.1 ป.5/* | 13 |
+| [`fraction_word_problems`](p5/fraction_word_problems.py) | โจทย์ปัญหาเศษส่วน | ค 1.1 ป.5/* | 14 |
 | [`fractions`](p5/fractions.py) | เศษส่วน | ค 1.1 ป.5/* | 12 |
-| [`length_and_weight`](p5/length_and_weight.py) | ความยาวและน้ำหนัก | ค 2.1 ป.5/1, ค 2.1 ป.5/2 | 18 |
+| [`length_and_weight`](p5/length_and_weight.py) | ความยาวและน้ำหนัก | ค 2.1 ป.5/1, ค 2.1 ป.5/2 | 19 |
 | [`parallel_lines`](p5/parallel_lines.py) | เส้นขนาน | ค 2.2 ป.5/1 | 10 |
 | [`percentages`](p5/percentages.py) | ร้อยละ | ค 1.1 ป.5/* | 24 |
 | [`prism`](p5/prism.py) | ปริซึม | ค 2.2 ป.5/4 | 10 |
 | [`quadrilateral_area`](p5/quadrilateral_area.py) | พื้นที่รูปสี่เหลี่ยม | ค 2.1 ป.5/* | 17 |
 | [`types_of_quadrilaterals`](p5/types_of_quadrilaterals.py) | ชนิดของรูปสี่เหลี่ยม | ค 2.2 ป.5/* | 10 |
 | [`unitary_method`](p5/unitary_method.py) | บัญญัติไตรยางศ์ | ค 1.1 ป.5/* | 14 |
-| [`volume`](p5/volume.py) | ปริมาตร | ค 2.1 ป.5/* | 10 |
+| [`volume`](p5/volume.py) | ปริมาตร | ค 2.1 ป.5/* | 12 |
 
 ## p6 — ป.6
 
@@ -99,10 +99,10 @@
 | [`gcd_and_lcm`](p6/gcd_and_lcm.py) | ห.ร.ม. และ ค.ร.น. | ค 1.1 ป.6/* | 12 |
 | [`order_of_ops`](p6/order_of_ops.py) | ลำดับการดำเนินการ | ค 1.1 ป.6/* | 12 |
 | [`patterns`](p6/patterns.py) | แบบรูป | ค 1.2 ป.6/1 | 14 |
-| [`percentages`](p6/percentages.py) | ร้อยละ | ค 1.1 ป.6/* | 12 |
+| [`percentages`](p6/percentages.py) | ร้อยละ | ค 1.1 ป.6/* | 14 |
 | [`pie_chart`](p6/pie_chart.py) | แผนภูมิรูปวงกลม | ค 3.1 ป.6/1 | 10 |
 | [`prime_numbers`](p6/prime_numbers.py) | จำนวนเฉพาะ | ค 1.1 ป.6/* | 10 |
-| [`ratio_and_scale`](p6/ratio_and_scale.py) | อัตราส่วนและมาตราส่วน | ค 1.1 ป.6/* | 12 |
+| [`ratio_and_scale`](p6/ratio_and_scale.py) | อัตราส่วนและมาตราส่วน | ค 1.1 ป.6/* | 13 |
 | [`solids`](p6/solids.py) | รูปเรขาคณิต 3 มิติ | ค 2.2 ป.6/* | 11 |
 | [`triangle_area`](p6/triangle_area.py) | พื้นที่รูปสามเหลี่ยม | ค 2.1 ป.6/* | 10 |
 | [`types_of_triangles`](p6/types_of_triangles.py) | ชนิดของรูปสามเหลี่ยม | ค 2.2 ป.6/* | 10 |

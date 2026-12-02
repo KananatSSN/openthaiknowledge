@@ -86,6 +86,38 @@
    "covered_by": [
     "math.square_grid_perimeter_p6"
    ]
+  },
+  {
+   "id": "math.primary6.multiplicative-pattern",
+   "kind": "procedure",
+   "title": "หาว่าแต่ละจำนวนเป็นกี่เท่าของจำนวนก่อนหน้า (หรือถูกหารด้วยเท่าใด) แล้วใช้กฎนั้นต่อไป",
+   "statement": "หาว่าแต่ละจำนวนเป็นกี่เท่าของจำนวนก่อนหน้า (หรือถูกหารด้วยเท่าใด) แล้วใช้กฎนั้นต่อไป",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "หาว่าแต่ละจำนวนเป็นกี่เท่าของจำนวนก่อนหน้า (หรือถูกหารด้วยเท่าใด) แล้วใช้กฎนั้นต่อไป",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4510-4-2563-1-2.pdf",
+     "item": 14
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4510-4-2563-1-2.pdf",
+     "item": 15
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4510-4-2563-1-2.pdf",
+     "item": 16
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4510-4-2563-1-2.pdf",
+     "item": 17
+    }
+   ],
+   "covered_by": [
+    "math.pattern_multiply_p6"
+   ]
   }
  ]
 }

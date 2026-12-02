@@ -21,6 +21,10 @@
     {
      "sheet": "mathematics/level/primary-5/4722-5-2567-2-2.pdf",
      "item": 18
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4686-5-2563-2-2.pdf",
+     "item": 18
     }
    ],
    "covered_by": [
@@ -41,6 +45,10 @@
     {
      "sheet": "mathematics/level/primary-5/4722-5-2567-2-2.pdf",
      "item": 19
+    },
+    {
+     "sheet": "mathematics/level/primary-5/4686-5-2563-2-2.pdf",
+     "item": 20
     }
    ],
    "covered_by": [
@@ -65,6 +73,64 @@
    ],
    "covered_by": [
     "math.line_graph_problem_p5"
+   ]
+  },
+  {
+   "id": "math.primary5.hidden-bar-values",
+   "kind": "procedure",
+   "title": "หาข้อมูลที่ถูกบังจากผลรวมและผลต่างที่กำหนด แล้วเปรียบเทียบเป็นกี่เท่า",
+   "statement": "หาข้อมูลที่ถูกบังจากผลรวมและผลต่างที่กำหนด แล้วเปรียบเทียบเป็นกี่เท่า",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "หาข้อมูลที่ถูกบังจากผลรวมและผลต่างที่กำหนด แล้วเปรียบเทียบเป็นกี่เท่า",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-5/3434-ASMOPSS-2565-.5.pdf",
+     "item": 19
+    }
+   ],
+   "covered_by": []
+  },
+  {
+   "id": "math.primary5.bar-rank",
+   "kind": "procedure",
+   "title": "อ่านค่าของแต่ละแท่งแล้วเรียงลำดับเพื่อหาแท่งที่มากเป็นอันดับที่ถาม",
+   "statement": "อ่านค่าของแต่ละแท่งแล้วเรียงลำดับเพื่อหาแท่งที่มากเป็นอันดับที่ถาม",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "อ่านค่าของแต่ละแท่งแล้วเรียงลำดับเพื่อหาแท่งที่มากเป็นอันดับที่ถาม",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-5/4686-5-2563-2-2.pdf",
+     "item": 17
+    }
+   ],
+   "covered_by": [
+    "math.bar_order_p4"
+   ]
+  },
+  {
+   "id": "math.primary5.line-graph-read",
+   "kind": "procedure",
+   "title": "อ่านค่าจากกราฟเส้นที่ตำแหน่งที่ถาม",
+   "statement": "อ่านค่าจากกราฟเส้นที่ตำแหน่งที่ถาม",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "อ่านค่าจากกราฟเส้นที่ตำแหน่งที่ถาม",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-5/4686-5-2563-2-2.pdf",
+     "item": 19
+    }
+   ],
+   "covered_by": [
+    "math.line_graph_picture_p5"
    ]
   }
  ]

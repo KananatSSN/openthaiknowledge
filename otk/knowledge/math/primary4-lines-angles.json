@@ -110,11 +110,39 @@
     {
      "sheet": "mathematics/level/primary-4/4543-4-2567-2-2.pdf",
      "item": 16
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4510-4-2563-1-2.pdf",
+     "item": 19
     }
    ],
    "covered_by": [
     "math.classify_angle",
     "math.angle_kind_picture_p4"
+   ]
+  },
+  {
+   "id": "math.primary4.reflex-angle",
+   "kind": "procedure",
+   "title": "มุมกลับ = 360 องศา − มุมที่กำหนด",
+   "statement": "มุมกลับ = 360 องศา − มุมที่กำหนด",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "มุมกลับ = 360 องศา − มุมที่กำหนด",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4510-4-2563-1-2.pdf",
+     "item": 18
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4510-4-2563-1-2.pdf",
+     "item": 20
+    }
+   ],
+   "covered_by": [
+    "math.angles_around_point_p4"
    ]
   }
  ]

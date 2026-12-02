@@ -417,3 +417,49 @@ class FractionDiscountSentenceP5(ChoiceType):
         return (f"สินค้าขายในราคา {n}/{d} ของราคาเต็ม ราคาเต็ม {price} บาท ส่วนลดกี่บาทหาได้ด้วยนิพจน์ใด",
                 f"{price} × (1 − {n}/{d})",
                 [f"{price} × ({n}/{d})",f"{price} ÷ (1 − {n}/{d})",f"{price} ÷ ({n}/{d})"])
+
+
+# ── ASMOPSS Thailand 2022 ป.5 national selection round (3434), 2026-12 ──
+from otk.kit.math_problems import ChoiceType as _ChoiceType  # noqa: E402
+
+_P5_3434 = "openthaiknowledge-bank/mathematics/level/primary-5/3434-ASMOPSS-2565-.5.pdf"
+
+
+def _metres(value: Fraction) -> str:
+    whole = f"{value:,.2f}".rstrip("0").rstrip(".") if value.denominator != 1 else f"{int(value):,}"
+    return f"{whole} เมตร"
+
+
+@question_type("math.bounce_distance_p5", display_name={"th": "ระยะทางรวมของลูกบอลที่กระดอนครึ่งหนึ่ง"}, level={"th": "ป.5"}, topic="โจทย์ปัญหาเศษส่วน")
+class BounceDistanceP5(_ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P5_3434}, ข้อ 28",))
+    HINT = ("ลูกบอลตกลงมาครั้งแรกเต็มความสูง หลังจากนั้นทุกครั้งที่กระดอนขึ้นจะตกลงมาเท่าเดิม "
+            "จึงนับระยะกระดอนสองเท่า (ขึ้นและลง) จนถึงครั้งที่กระทบพื้นตามที่ถาม")
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+    def compose(self, rng: Random):
+        height = rng.choice((16, 24, 32, 40, 48, 64, 80, 96, 100, 120, 160, 200))
+        hits = rng.randint(3, 5)
+        ratio = Fraction(1, 2)
+
+        def total(n):
+            rises = [height * ratio ** i for i in range(1, n)]
+            return height + 2 * sum(rises, Fraction(0))
+
+        answer = total(hits)
+        rises = [height * ratio ** i for i in range(1, hits)]
+        # Rebounds counted one way only; one hit too few or too many; the
+        # rebound after the last hit added.
+        below = [height + sum(rises, Fraction(0)), total(hits - 1)]
+        above = [total(hits + 1), answer + height * ratio ** hits]
+        below = [v for v in dict.fromkeys(below) if v != answer]
+        above = [v for v in dict.fromkeys(above) if v != answer and v not in below]
+        k = rng.choice([k for k in (1, 2) if k <= len(below) and 3 - k <= len(above)])
+        wrongs = below[:k] + above[:3 - k]
+        return (f"ปล่อยลูกบอลลงมาจากที่สูง {height} เมตร ทุกครั้งที่กระทบพื้น ลูกบอลจะกระดอนขึ้นไปได้ครึ่งหนึ่งของระยะที่ตกลงมา "
+                f"ตั้งแต่เริ่มตกจนกระทบพื้นครั้งที่ {hits} ลูกบอลเคลื่อนที่ได้ทั้งหมดกี่เมตร",
+                _metres(answer), [_metres(v) for v in wrongs])

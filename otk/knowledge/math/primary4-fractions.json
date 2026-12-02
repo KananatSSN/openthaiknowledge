@@ -1,0 +1,185 @@
+{
+ "subject": "คณิตศาสตร์",
+ "topic": "เศษส่วน",
+ "level": "ป.4",
+ "units": [
+  {
+   "id": "math.primary4.fraction-story-addsub",
+   "kind": "procedure",
+   "title": "บวกหรือลบเศษส่วน ถ้าตัวส่วนไม่เท่ากันให้ทำตัวส่วนให้เท่ากันก่อน แล้วบวกหรือลบตัวเศษ",
+   "statement": "บวกหรือลบเศษส่วน ถ้าตัวส่วนไม่เท่ากันให้ทำตัวส่วนให้เท่ากันก่อน แล้วบวกหรือลบตัวเศษ",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "บวกหรือลบเศษส่วน ถ้าตัวส่วนไม่เท่ากันให้ทำตัวส่วนให้เท่ากันก่อน แล้วบวกหรือลบตัวเศษ",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 1
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 2
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 3
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 4
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 5
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 6
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 7
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 9
+    }
+   ],
+   "covered_by": [
+    "math.fraction_word_problem_p4",
+    "math.fraction_addsub_multiple_p4"
+   ]
+  },
+  {
+   "id": "math.primary4.fraction-three-step",
+   "kind": "procedure",
+   "title": "ตัวส่วนเท่ากัน บวกและลบตัวเศษตามลำดับเหตุการณ์ทีละขั้น ตัวส่วนคงเดิม",
+   "statement": "ตัวส่วนเท่ากัน บวกและลบตัวเศษตามลำดับเหตุการณ์ทีละขั้น ตัวส่วนคงเดิม",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "ตัวส่วนเท่ากัน บวกและลบตัวเศษตามลำดับเหตุการณ์ทีละขั้น ตัวส่วนคงเดิม",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 8
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4530-4-2565-2-3.pdf",
+     "item": 10
+    }
+   ],
+   "covered_by": [
+    "math.fraction_three_step_p4"
+   ]
+  },
+  {
+   "id": "math.primary4.fraction-kinds",
+   "kind": "procedure",
+   "title": "เศษส่วนแท้มีตัวเศษน้อยกว่าตัวส่วน เศษเกินมีตัวเศษมากกว่าหรือเท่ากับตัวส่วน",
+   "statement": "เศษส่วนแท้มีตัวเศษน้อยกว่าตัวส่วน เศษเกินมีตัวเศษมากกว่าหรือเท่ากับตัวส่วน",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "เศษส่วนแท้มีตัวเศษน้อยกว่าตัวส่วน เศษเกินมีตัวเศษมากกว่าหรือเท่ากับตัวส่วน",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4507-4-2563-2-2.pdf",
+     "item": 1
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4507-4-2563-2-2.pdf",
+     "item": 2
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4507-4-2563-2-2.pdf",
+     "item": 7
+    }
+   ],
+   "covered_by": [
+    "math.fraction_kinds_p4"
+   ]
+  },
+  {
+   "id": "math.primary4.improper-mixed",
+   "kind": "procedure",
+   "title": "เปลี่ยนเศษเกินเป็นจำนวนคละโดยหาร และเปลี่ยนจำนวนคละเป็นเศษเกินโดยคูณแล้วบวก",
+   "statement": "เปลี่ยนเศษเกินเป็นจำนวนคละโดยหาร และเปลี่ยนจำนวนคละเป็นเศษเกินโดยคูณแล้วบวก",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "เปลี่ยนเศษเกินเป็นจำนวนคละโดยหาร และเปลี่ยนจำนวนคละเป็นเศษเกินโดยคูณแล้วบวก",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4507-4-2563-2-2.pdf",
+     "item": 3
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4507-4-2563-2-2.pdf",
+     "item": 6
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4507-4-2563-2-2.pdf",
+     "item": 8
+    }
+   ],
+   "covered_by": [
+    "math.improper_mixed_p4"
+   ]
+  },
+  {
+   "id": "math.primary4.equivalent-lowest-terms",
+   "kind": "procedure",
+   "title": "ทำเศษส่วนให้เป็นเศษส่วนอย่างต่ำโดยหารทั้งตัวเศษและตัวส่วนด้วยจำนวนเดียวกัน",
+   "statement": "ทำเศษส่วนให้เป็นเศษส่วนอย่างต่ำโดยหารทั้งตัวเศษและตัวส่วนด้วยจำนวนเดียวกัน",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "ทำเศษส่วนให้เป็นเศษส่วนอย่างต่ำโดยหารทั้งตัวเศษและตัวส่วนด้วยจำนวนเดียวกัน",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4507-4-2563-2-2.pdf",
+     "item": 4
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4507-4-2563-2-2.pdf",
+     "item": 5
+    }
+   ],
+   "covered_by": [
+    "math.equivalent_missing_p4",
+    "math.reduce_fraction"
+   ]
+  },
+  {
+   "id": "math.primary4.compare-order-fractions",
+   "kind": "procedure",
+   "title": "ทำตัวส่วนให้เท่ากันแล้วเปรียบเทียบหรือเรียงลำดับตัวเศษ",
+   "statement": "ทำตัวส่วนให้เท่ากันแล้วเปรียบเทียบหรือเรียงลำดับตัวเศษ",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "ทำตัวส่วนให้เท่ากันแล้วเปรียบเทียบหรือเรียงลำดับตัวเศษ",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4507-4-2563-2-2.pdf",
+     "item": 9
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4507-4-2563-2-2.pdf",
+     "item": 10
+    }
+   ],
+   "covered_by": [
+    "math.compare_fractions_multiple_p4"
+   ]
+  }
+ ]
+}

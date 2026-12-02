@@ -528,6 +528,26 @@
    "covered_by": [
     "math.amount_before_selling_p2"
    ]
+  },
+  {
+   "id": "math.primary2.spend-then-earn",
+   "kind": "procedure",
+   "title": "ทำทีละขั้นตามเรื่อง: จ่ายไปให้ลบ ได้มาให้บวก",
+   "statement": "ทำทีละขั้นตามเรื่อง: จ่ายไปให้ลบ ได้มาให้บวก",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "ทำทีละขั้นตามเรื่อง: จ่ายไปให้ลบ ได้มาให้บวก",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-2/4139-2-2563-2-3.pdf",
+     "item": 17
+    }
+   ],
+   "covered_by": [
+    "math.add_sub_mixed_word_problem"
+   ]
   }
  ]
 }

@@ -808,3 +808,80 @@ class OneDozenAndMoreP1(_Hinted):
             wrongs = [have - 10, have - 1, have - 24]
         label = lambda v: f"{v} {unit}"
         return prompt, label(answer), [label(v) for v in wrongs]
+
+
+# ── ASMOPSS Thailand 2022 ป.1 national selection round (3538), 2026-12 ──
+_P1_3538 = "openthaiknowledge-bank/mathematics/level/primary-1/3538-ASMOPSS-2565-.1.pdf"
+
+
+def _balanced(rng, answer, below, above):
+    """Three wrong choices, some below and some above the answer, so the
+    answer does not sit at a fixed rank among the choices."""
+    below = [v for v in dict.fromkeys(below) if v != answer and v >= 0]
+    above = [v for v in dict.fromkeys(above) if v != answer and v not in below]
+    counts = [k for k in (0, 1, 2, 3) if k <= len(below) and 3 - k <= len(above)]
+    k = rng.choice(counts)
+    return below[:k] + above[:3 - k]
+
+
+@question_type("math.related_amounts_total_p1", display_name={"th": "หาจำนวนรวมของสามคนจากการเปรียบเทียบ"}, level={"th": "ป.1"}, topic="โจทย์ปัญหา")
+class RelatedAmountsTotalP1(_Hinted):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P1_3538}, ข้อ 26",))
+    HINT = "หาเงินของแต่ละคนก่อน: มากกว่าให้บวก น้อยกว่าคนอื่นแปลว่าคนอื่นมีมากกว่า จากนั้นนำเงินของทั้งสามคนมารวมกัน"
+
+    def compose(self, rng):
+        first, second, third = rng.sample(("ต้น", "ฝน", "ข้าว", "ภู", "ใบเตย", "ปลา"), 3)
+        a, b, c = rng.randint(5, 20), rng.randint(2, 9), rng.randint(2, 9)
+        answer = a + (a + b) + (a + c)
+        # One child left out; "less than" taken as subtract; "more than" taken
+        # as subtract; only the printed numbers added; a ten lost or added in
+        # the carry.
+        below = [answer - a, answer - 2 * c, answer - 2 * b, a + b + c, answer - 10]
+        above = [answer + 10, answer + a]
+        rng.shuffle(below)
+        wrongs = _balanced(rng, answer, below, above)
+        label = lambda v: f"{v} บาท"
+        return (f"แม่แบ่งเงินให้ลูก 3 คน จนหมด {first}ได้ {a} บาท {second}ได้มากกว่า{first} {b} บาท "
+                f"และ{first}ได้น้อยกว่า{third} {c} บาท ตอนแรกแม่มีเงินกี่บาท", label(answer), [label(v) for v in wrongs])
+
+
+@question_type("math.digit_sum_count_p1", display_name={"th": "นับจำนวนสองหลักจากผลบวกของเลขโดด"}, level={"th": "ป.1"}, topic="โจทย์ปัญหา")
+class DigitSumCountP1(_Hinted):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P1_3538}, ข้อ 29",))
+    HINT = "เขียนจำนวนสองหลักที่ผลบวกของเลขโดดเท่ากับที่กำหนดทีละจำนวน แล้วนับเฉพาะจำนวนที่ตรงเงื่อนไข"
+
+    def compose(self, rng):
+        while True:
+            total = rng.randint(6, 17)
+            bound = rng.choice(range(10, 90, 10))
+            matches = [n for n in range(10, 100) if n // 10 + n % 10 == total]
+            answer = sum(n > bound for n in matches)
+            if 1 <= answer < len(matches):
+                break
+        # Off by one in the listing, or the bound ignored.
+        below = [answer - 1, answer - 2]
+        above = [len(matches), answer + 1, answer + 2]
+        wrongs = _balanced(rng, answer, below, above)
+        return (f"จำนวนสองหลักที่มากกว่า {bound} และผลบวกของเลขโดดทั้งสองหลักเท่ากับ {total} มีกี่จำนวน",
+                str(answer), [str(v) for v in wrongs])
+
+
+@question_type("math.double_plus_equation_p1", display_name={"th": "หาค่าตัวอักษรที่บวกตัวเองสองครั้ง"}, level={"th": "ป.1"}, topic="โจทย์ปัญหา")
+class DoublePlusEquationP1(_Hinted):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P1_3538}, ข้อ 18",))
+    HINT = "นำจำนวนที่บวกเพิ่มไปลบออกจากผลลัพธ์ก่อน ส่วนที่เหลือคือ A สองตัวรวมกัน จึงแบ่งครึ่ง"
+
+    def compose(self, rng):
+        letter = rng.choice("ABKM")
+        value, extra = rng.randint(2, 9), rng.randint(1, 9)
+        result = 2 * value + extra
+        # The halving forgotten; the extra added instead of taken away; the
+        # extra ignored; an off-by-one in the subtraction.
+        above = [result - extra, (result + extra) // 2 if (result + extra) % 2 == 0 else None, value + 1]
+        below = [result // 2 if result % 2 == 0 else None, value - 1]
+        above = [v for v in above if v is not None and v != value]
+        below = [v for v in below if v is not None and v < value]
+        above += [v for v in [value + 2] if v not in above]
+        wrongs = _balanced(rng, value, below, above)
+        return (f"ถ้า {letter} + {letter} + {extra} = {result} แล้ว {letter} มีค่าเท่าใด", str(value),
+                [str(v) for v in wrongs])

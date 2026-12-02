@@ -322,3 +322,42 @@ class DecimalBetweenP4(QuestionType):
         wrongs = [f"{whole}.{t - 1}" if t > 1 else f"{whole - 1}.9" if whole > 1 else f"{whole}.0{t}",
                   f"{whole}.{t + 3}", f"{whole + 1}.{t + 1}"]
         return _fixed_maths([_text_block(f"ทศนิยมใดอยู่ระหว่าง {lo} กับ {hi}")], right, wrongs, self.topic)
+
+
+# ── Salesian ป.4 word-problem midterm 4530 (2/2565), 2026-12 ──
+from otk.kit.math_problems import ChoiceType as _ChoiceType  # noqa: E402
+
+_P4_4530 = "openthaiknowledge-bank/mathematics/level/primary-4/4530-4-2565-2-3.pdf"
+
+
+@question_type("math.decimal_related_total_p4", display_name={"th": "หาจำนวนที่มากกว่าหรือน้อยกว่า แล้วหาผลรวม (ทศนิยม)"}, level={"th": "ป.4"}, topic="ทศนิยม")
+class DecimalRelatedTotalP4(_ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P4_4530}, ข้อ 14",))
+    HINT = "หาจำนวนของคนที่สองก่อน (มากกว่าให้บวก น้อยกว่าให้ลบ) แล้วจึงนำมารวมกับจำนวนของคนแรก"
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+    def compose(self, rng: Random):
+        less = rng.random() < 0.5
+        while True:
+            x, y = rng.randint(10000, 90000), rng.randint(1000, 9999)   # satang
+            s = -1 if less else 1
+            answer = 2 * x + s * y
+            # The second person's amount only; the comparison read the wrong way;
+            # the difference put on both people; a ten-baht slip either way.
+            pool = [x + s * y, 2 * x - s * y, 2 * x + 2 * s * y, x, answer - 1000, answer + 1000]
+            below = [v for v in dict.fromkeys(pool) if 0 < v < answer]
+            above = [v for v in dict.fromkeys(pool) if v > answer]
+            counts = [k for k in (1, 2, 3) if k <= len(below) and 3 - k <= len(above)]
+            if counts:
+                k = rng.choice(counts)
+                wrongs = below[:k] + above[:3 - k]
+                break
+        p, q = _story.names(rng)
+        money = lambda v: f"{v // 100:,}.{v % 100:02d} บาท"
+        word = "น้อยกว่า" if less else "มากกว่า"
+        return (f"{p}มีเงิน {money(x)} {q}มีเงิน{word}{p} {money(y)} ทั้งสองคนมีเงินรวมกันกี่บาท",
+                money(answer), [money(v) for v in wrongs])

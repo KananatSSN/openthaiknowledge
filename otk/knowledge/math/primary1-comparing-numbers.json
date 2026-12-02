@@ -70,6 +70,18 @@
     {
      "sheet": "mathematics/level/primary-1/4009-1-2565-2-2.pdf",
      "item": 19
+    },
+    {
+     "sheet": "mathematics/level/primary-1/3988-1-2563-1-2.pdf",
+     "item": 9
+    },
+    {
+     "sheet": "mathematics/level/primary-1/3991-1-2563-1-2.pdf",
+     "item": 3
+    },
+    {
+     "sheet": "mathematics/level/primary-1/3991-1-2563-1-2.pdf",
+     "item": 8
     }
    ],
    "covered_by": [
@@ -102,6 +114,10 @@
     {
      "sheet": "mathematics/level/primary-1/4012-1-2565-1-2.pdf",
      "item": 10
+    },
+    {
+     "sheet": "mathematics/level/primary-1/3991-1-2563-1-2.pdf",
+     "item": 4
     }
    ],
    "covered_by": [
@@ -170,6 +186,14 @@
     {
      "sheet": "mathematics/level/primary-1/4009-1-2565-2-2.pdf",
      "item": 12
+    },
+    {
+     "sheet": "mathematics/level/primary-1/3991-1-2563-1-2.pdf",
+     "item": 9
+    },
+    {
+     "sheet": "mathematics/level/primary-1/3991-1-2563-1-2.pdf",
+     "item": 10
     }
    ],
    "covered_by": [
