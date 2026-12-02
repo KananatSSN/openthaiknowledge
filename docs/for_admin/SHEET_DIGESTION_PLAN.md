@@ -594,6 +594,28 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-02 — Two Primary 1 story sets
+
+- Continued at ป.1, thinnest at 158 maths sets, with two Salesian
+  word-problem midterms. Each has 20 three-choice items:
+  - `mathematics/level/primary-1/4008-1-2565-2-3.pdf` (2/2565): two-digit
+    stories.
+  - `mathematics/level/primary-1/4014-1-2565-1-3.pdf` (1/2565): one-digit
+    stories.
+  
+  All 40 answers were recomputed and agree with the printed keys.
+- **Sets.** Existing sets already cover most of both papers. The new ones are
+  `amount_before_using_p1` ("used some, some left, how many at first") and
+  `age_years_ago_p1`, placed in `math_stages.py`. `test_math_bank_primary1_two.py`
+  recomputes their answers by counting on from the leftover and counting back
+  from the present age.
+- **Claims.** `docs/for_admin/sheet_digestion_primary1_two.py` claims all 40
+  items exactly once, adding two units and reusing eight. Knowledge
+  validation: 2,118 units, zero problems. Both papers reach generated.
+- ป.1 rises from 158 to 160 sets. Next thinnest: ป.4 (159), then ป.1 (160).
+- **Validation.** The targeted batch passed (31,492 passed, 15 skipped), and
+  all earlier golden draws are unchanged. Ruff passes.
+
 ### 2026-12-02 — Five Primary 2 grouping, fill-up and time sets
 
 - Continued at ป.2, thinnest at 157 maths sets, with two Salesian

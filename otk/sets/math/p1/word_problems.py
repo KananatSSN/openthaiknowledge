@@ -702,3 +702,64 @@ class EqualizePilesP1(ChoiceType):
         return (f"ขนมในจานที่ 1 ถึง 4 มีจำนวน {', '.join(map(str, counts))} ชิ้นตามลำดับ "
                 "หนึ่งครั้งย้ายขนมหนึ่งชิ้นจากจานหนึ่งไปอีกจาน ต้องย้ายน้อยที่สุดกี่ครั้งจึงเท่ากันทุกจาน", str(answer),
                 [str(n) for n in dict.fromkeys(pool) if n != answer])
+
+
+# ── Salesian ป.1 word-problem midterms 4008 (2/2565) and 4014 (1/2565), 2026-12 ──
+from otk.core import content as _content  # noqa: E402
+from otk.kit import math_problems as _mp  # noqa: E402
+
+_P1_4008 = "openthaiknowledge-bank/mathematics/level/primary-1/4008-1-2565-2-3.pdf"
+
+
+class _Hinted(_mp.ChoiceType):
+    HINT = ""
+
+    def build(self, rng, **params):
+        question = super().build(rng, **params)
+        question.hint = [_content.text(self.HINT)]
+        return question
+
+
+@question_type("math.amount_before_using_p1", display_name={"th": "หาจำนวนเดิมเมื่อรู้ส่วนที่ใช้ไปและส่วนที่เหลือ"}, level={"th": "ป.1"}, topic="โจทย์ปัญหา")
+class AmountBeforeUsingP1(_Hinted):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P1_4008}, ข้อ 3, 5, 10",))
+    HINT = "ของเดิม = ส่วนที่ใช้หรือขายไปแล้ว + ส่วนที่ยังเหลือ"
+
+    def compose(self, rng):
+        stories = (
+            ("พี่กินลำไยไปแล้ว {a} ผล เหลืออีก {b} ผล เดิมมีลำไยทั้งหมดกี่ผล", "ผล"),
+            ("ฉันอ่านการ์ตูนไปแล้ว {a} หน้า เหลือที่ยังไม่ได้อ่านอีก {b} หน้า การ์ตูนเล่มนี้มีกี่หน้า", "หน้า"),
+            ("ร้านค้าขายรองเท้าไป {a} คู่ ยังเหลือรองเท้าอีก {b} คู่ เดิมร้านค้ามีรองเท้ากี่คู่", "คู่"),
+        )
+        story, unit = rng.choice(stories)
+        while True:
+            a, b = rng.randint(11, 59), rng.randint(11, 39)
+            total = a + b
+            # Subtracted instead of added; the carry forgotten; only one part.
+            no_carry = (a // 10 + b // 10) * 10 + total % 10
+            wrongs = [abs(a - b), no_carry, max(a, b)]
+            if total <= 99 and len({total, *wrongs}) == 4:
+                break
+        label = lambda v: f"{v} {unit}"
+        return story.format(a=a, b=b), label(total), [label(v) for v in wrongs]
+
+
+@question_type("math.age_years_ago_p1", display_name={"th": "หาอายุเมื่อหลายปีที่แล้ว"}, level={"th": "ป.1"}, topic="โจทย์ปัญหา")
+class AgeYearsAgoP1(_Hinted):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P1_4008}, ข้อ 20",))
+    HINT = "เมื่อหลายปีที่แล้วอายุน้อยลง ให้ลบ อีกหลายปีข้างหน้าอายุมากขึ้น ให้บวก"
+
+    def compose(self, rng):
+        name = rng.choice(("โต๋", "ปู่", "ลุงชัย", "ป้านิด"))
+        while True:
+            now, years = rng.randint(25, 89), rng.choice((5, 10, 12, 15, 20, 21))
+            past = now - years
+            # Added instead of subtracted; the tens taken away but not the
+            # ones (for years that are not whole tens, one ten too few); the
+            # years themselves.
+            wrongs = [now + years, past + 10, years]
+            if past > 0 and now + years <= 99 and len({past, *wrongs}) == 4:
+                break
+        label = lambda v: f"{v} ปี"
+        return (f"{name}อายุ {now} ปี เมื่อ {years} ปีที่แล้ว {name}อายุกี่ปี", label(past),
+                [label(v) for v in wrongs])

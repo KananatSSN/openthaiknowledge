@@ -2,7 +2,7 @@
 
 # คณิตศาสตร์ (`math`)
 
-2,723 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
+2,725 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
 
 ## p1 — ป.1
 
@@ -18,7 +18,7 @@
 | [`plane_shapes`](p1/plane_shapes.py) | เรขาคณิต 2 มิติ | ค 2.2 ป.1/* | 12 |
 | [`solids`](p1/solids.py) | เรขาคณิต 3 มิติ | ค 2.2 ป.1/* | 10 |
 | [`subtraction`](p1/subtraction.py) | การลบ | ค 1.1 ป.1/4 | 12 |
-| [`word_problems`](p1/word_problems.py) | โจทย์ปัญหา | ค 1.1 ป.1/5 | 32 |
+| [`word_problems`](p1/word_problems.py) | โจทย์ปัญหา | ค 1.1 ป.1/5 | 34 |
 
 ## p2 — ป.2
 

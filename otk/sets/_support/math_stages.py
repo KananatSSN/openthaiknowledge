@@ -61,13 +61,15 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
     ),
     (B, "ป.1", "โจทย์ปัญหา"): (
         ("add_word_problem", "sub_word_problem", "money_left_p1", "tens_bundles_word_p1"),
-        ("word_problem_number_sentence", "compare_word_problem", "more_needed_p1", "age_word_p1"),
+        ("word_problem_number_sentence", "compare_word_problem", "more_needed_p1", "age_word_p1",
+         "age_years_ago_p1"),
         ("missing_part_word_problem", "line_position_p1", "dozen_change_p1",
          "equal_amount_total_p1", "calendar_date_shift_p1", "compare_spending_totals_p1",
          "purchase_from_balance_p1", "budget_conclusion_p1", "multi_dozen_total_p1",
          "story_matches_sentence_p1", "ordered_sharing_p1", "grid_relative_position_p1",
          "pair_absence_p1", "balance_ball_swaps_p1", "overlap_circle_sums_p1",
-         "knockout_matches_p1", "reverse_double_balance_p1", "post_interval_distance_p1", "rank_both_ends_p1", "possible_nth_weekday_p1", "minimum_coins_p1", "minimum_bags_p1", "distinct_fruit_assignment_p1", "equalize_piles_p1"),
+         "knockout_matches_p1", "reverse_double_balance_p1", "post_interval_distance_p1", "rank_both_ends_p1", "possible_nth_weekday_p1", "minimum_coins_p1", "minimum_bags_p1", "distinct_fruit_assignment_p1", "equalize_piles_p1",
+         "amount_before_using_p1"),
     ),
     (B, "ป.1", "การวัด"): (
         ("count_units_nonstandard", "compare_nonstandard_length", "choose_unit_p1"),
