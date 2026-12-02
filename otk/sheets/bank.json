@@ -77683,10 +77683,10 @@
    "text_chars": 21249,
    "layout": "choice-block",
    "glyph_damage": 580,
-   "note": "PARTIAL: theory problems 1 and 2 reviewed (21 generators); theory problem 3 and the experiment remain pending. Numerical constants are authored for symbolic parts. Faraday rotation uses +x toward +y as positive. The BK7 generator supplies gamma explicitly; the source graph gives approximately 0.788 at 510 nm.",
+   "note": "PARTIAL PAPER: all three theory problems reviewed (34 generators); the experimental paper remains pending. Symbolic parts use authored numerical constants. Quantum part g is a strict width threshold; part j uses a numerically stable positive root. No completed-paper full suite until the experimental parts are digested.",
    "sheet_id": "tpho2566_physics",
    "stage": "converted",
-   "items": 21
+   "items": 34
   },
   {
    "path": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Solution.pdf",

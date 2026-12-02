@@ -4765,6 +4765,38 @@ SCIENCE_PLACEMENTS.update({
 })
 # END TPhO 2565
 
+# TPhO 2566: quantum-capacitance wave.
+SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
+    "phys.tpho2566_q22",
+    "phys.tpho2566_q23",
+    "phys.tpho2566_q24",
+    "phys.tpho2566_q25",
+    "phys.tpho2566_q26",
+    "phys.tpho2566_q27",
+    "phys.tpho2566_q28",
+    "phys.tpho2566_q29",
+    "phys.tpho2566_q30",
+    "phys.tpho2566_q31",
+    "phys.tpho2566_q32",
+    "phys.tpho2566_q33",
+    "phys.tpho2566_q34",
+})
+SCIENCE_PLACEMENTS.update({
+    "phys.tpho2566_q22": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q23": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q24": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q25": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q26": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q27": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q28": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q29": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q30": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q31": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q32": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q33": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+    "phys.tpho2566_q34": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความจุควอนตัม", "outside_scope"),
+})
+
 # TPhO 2566: Faraday-effect wave.
 SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
     "phys.tpho2566_q10",

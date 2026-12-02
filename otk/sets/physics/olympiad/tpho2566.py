@@ -1,4 +1,4 @@
-"""Reviewed TPhO 22 variants: contact mechanics and the Faraday effect."""
+"""Reviewed TPhO 22 theory variants: mechanics, Faraday effect and quantum capacitance."""
 
 from math import cos, floor, log10, pi, sqrt
 
@@ -8,6 +8,22 @@ from otk.kit.math_problems import MathDraw, WordProblem
 from otk.sheets.tpho2566_physics import q01, q02, q03, q04, q05, q06, q07, q08, q09
 
 from otk.sheets.tpho2566_physics import q10, q11, q12, q13, q14, q15, q16, q17, q18, q19, q20, q21
+
+from otk.sheets.tpho2566_physics import (
+    q22,
+    q23,
+    q24,
+    q25,
+    q26,
+    q27,
+    q28,
+    q29,
+    q30,
+    q31,
+    q32,
+    q33,
+    q34,
+)
 
 SOLVERS = (q01, q02, q03, q04, q05, q06, q07, q08, q09)
 TOPIC = "กลศาสตร์การสัมผัส"
@@ -438,3 +454,250 @@ class FaradayPart20(FaradaySheet):
 class FaradayPart21(FaradaySheet):
     def expr(self, rng):
         return faraday_variant(21, rng)
+
+
+QUANTUM_TOPIC = "ความจุควอนตัม"
+QUANTUM_SOLVERS = (q22, q23, q24, q25, q26, q27, q28, q29, q30, q31, q32, q33, q34)
+
+
+def quantum_variant(number, rng):
+    while True:
+        relative = rng.choice((2.0, 3.9, 5.0, 8.0))
+        depth = rng.choice((100e-9, 200e-9, 300e-9, 500e-9))
+        voltage = rng.choice((0.004, 0.008, 0.01, 0.02, 0.04))
+        length = rng.choice((1e-9, 2e-9, 3e-9, 5e-9))
+        count = rng.randint(4, 15)
+        mode = rng.randint(1, 6)
+        density = rng.choice((1e12, 2e12, 5e12, 8e12))
+        velocity = 1.15e6
+        capacitor = f"ตัวเก็บประจุแผ่นขนานละเลยขอบ มี εr={relative:g}, d={depth:g} m "
+        constants = "ใช้ e=1.602×10⁻¹⁹ C, ε₀=8.854×10⁻¹² F/m "
+        quantum_constants = "ใช้ h=6.626×10⁻³⁴ J s, m=9.11×10⁻³¹ kg "
+        graphene_constants = "ใช้ ℏ=1.055×10⁻³⁴ J s, vF=1.15×10⁶ m/s "
+        if number == 22:
+            params = dict(voltage=voltage, relative=relative, depth=depth)
+            prompt = (
+                capacitor
+                + f"ต่อ V={voltage:g} V แผ่นบนรับอิเล็กตรอนเพิ่ม จำนวนอิเล็กตรอนที่เพิ่มต่อพื้นที่ n เป็นเท่าใด (m⁻²) ใช้แบบจำลองโลหะคลาสสิก "
+                + constants
+            )
+            hint = r"ne=\epsilon_r\epsilon_0 V/d"
+            value = q22.solve(**params)
+            slips = (value * relative, value / relative, value * 2)
+        elif number == 23:
+            params = dict(relative=relative, depth=depth)
+            prompt = capacitor + "จงหาความจุเรขาคณิตต่อพื้นที่ CG (F/m²) " + constants
+            hint = r"C_G=\epsilon_r\epsilon_0/d"
+            value = q23.solve(**params)
+            slips = (value / relative, value * relative, value / 2)
+        elif number == 24:
+            params = dict(length=length, mode=mode)
+            prompt = f"อนุภาคในกล่องหนึ่งมิติยาว a={length:g} m เป็นคลื่นนิ่งที่ปลายทั้งสองเป็นบัพ จงหาความยาวคลื่นของโหมด j={mode} (m) โดย j เริ่มที่ 1"
+            hint = r"a=j\lambda_j/2"
+            value = q24.solve(**params)
+            slips = (value / 2, value * 2, length / (mode + 1))
+        elif number == 25:
+            params = dict(length=length, mode=mode)
+            prompt = (
+                f"อิเล็กตรอนในกล่องศักย์อนันต์หนึ่งมิติยาว a={length:g} m อยู่โหมด j={mode} มี λj=2a/j และ p=h/λj จงหาพลังงานจลน์ (J) "
+                + quantum_constants
+            )
+            hint = r"E_j=p_j^2/(2m)"
+            value = q25.solve(**params)
+            slips = (value * 2, value / 4, value * mode)
+        elif number == 26:
+            params = dict(count=count)
+            prompt = f"ที่ T=0 K มีอิเล็กตรอน N={count} ตัวในกล่องหนึ่งมิติ แต่ละระดับ j=1,2,… รับได้สองตัวต่างสปิน พลังงานเพิ่มตาม j จงหาระดับ j สูงสุดที่ถูกครอบครอง"
+            hint = r"j_F=\lceil N/2\rceil"
+            value = q26.solve(**params)
+            slips = (count, 2 * count, value - 1)
+        elif number == 27:
+            params = dict(length=length, count=count)
+            prompt = (
+                f"ที่ T=0 K มีอิเล็กตรอน N={count} ตัวในกล่องศักย์อนันต์หนึ่งมิติยาว a={length:g} m แต่ละระดับรับได้สองสปิน จงหาพลังงานสูงสุดที่ถูกครอบครอง (J) "
+                + quantum_constants
+            )
+            hint = r"E_F=\frac{h^2}{8ma^2}\lceil N/2\rceil^2"
+            value = q27.solve(**params)
+            base = 6.626e-34**2 / (8 * 9.11e-31 * length**2)
+            slips = (
+                base * count**2,
+                base * ((count + 1) // 2),
+                base * (((count + 1) // 2) + 1) ** 2,
+            )
+        elif number == 28:
+            temperature = rng.choice((100.0, 200.0, 300.0, 400.0, 600.0))
+            params = dict(temperature=temperature)
+            prompt = (
+                f"อิเล็กตรอนในกล่องหนึ่งมิติมี Ej=h²j²/(8ma²), j≥1 ที่ T={temperature:g} K ต้องการให้ทุกช่องว่างระดับติดกันมากกว่า kBT จงหาขีดแบ่ง acrit ที่ช่องว่างต่ำสุดเท่ากับ kBT โดยเงื่อนไขแยกระดับคือ a<acrit (m) "
+                + quantum_constants
+                + "และ kB=1.38×10⁻²³ J/K"
+            )
+            hint = r"E_2-E_1=3h^2/(8ma^2)"
+            value = q28.solve(**params)
+            slips = (value / sqrt(3), value * sqrt(3), value * sqrt(2))
+        elif number == 29:
+            potential = rng.choice((-0.02, -0.01, -0.005, 0.005, 0.01, 0.02))
+            params = dict(potential=potential)
+            prompt = f"แบบจำลองโลหะกำหนดพลังงานจลน์อ้างอิงของอิเล็กตรอนเป็นศูนย์ ระดับในโลหะไม่เปลี่ยนเมื่อถ่ายประจุ หากเลือกศักย์ของโลหะเทียบจุดอ้างอิงเป็น φ={potential:g} V จงหาพลังงานรวมต่ออิเล็กตรอนประจุ −e (J) ใช้ e=1.602×10⁻¹⁹ C"
+            hint = r"E_{\rm metal}=0+(-e)\phi"
+            value = q29.solve(**params)
+            slips = (-value, value / 2, value * 2)
+        elif number == 30:
+            params = dict(density=density, relative=relative, depth=depth)
+            prompt = (
+                capacitor
+                + f"แผ่นกราฟีนมีความหนาแน่นอิเล็กตรอนเพิ่ม n={density:g} m⁻² แผ่นตรงข้ามต่อกราวด์ จงหาพลังงานศักย์ไฟฟ้าต่ออิเล็กตรอนในกราฟีน (J) ละเลยพลังงานปฏิสัมพันธ์ภายในแผ่น "
+                + constants
+            )
+            hint = r"U_{\rm elec}=(-e)(-ne/C_G)"
+            value = q30.solve(**params)
+            slips = (-value, value / 2, value * relative)
+        elif number == 31:
+            params = dict(relative=relative, depth=depth, velocity=velocity)
+            prompt = (
+                capacitor
+                + "ในแบบจำลองกราฟีนกำหนด CG=εrε₀/d สมดุลให้ e²n/CG+ℏvF√(πn)=eV เขียนคำตอบเป็น n=(√(n₀+CGV/e)−√n₀)² จงหา n₀ (m⁻²) "
+                + constants
+                + graphene_constants
+            )
+            hint = r"y=\sqrt n,\quad (e^2/C_G)y^2+\hbar v_F\sqrt\pi\,y-eV=0"
+            value = q31.solve(**params)
+            slips = (4 * value, value / 4, value / pi)
+        elif number == 32:
+            params = dict(voltage=voltage, relative=relative, depth=depth, velocity=velocity)
+            prompt = (
+                capacitor
+                + f"กราฟีนรับอิเล็กตรอนภายใต้ V={voltage:g} V และมี EF=ℏvF√(πn) สมดุลให้ e²n/CG+EF=eV โดย CG=εrε₀/d จงหา n (m⁻²) "
+                + constants
+                + graphene_constants
+            )
+            hint = r"\text{Solve in }y=\sqrt n\ge0"
+            value = q32.solve(**params)
+            classical = relative * 8.854e-12 * voltage / (1.602e-19 * depth)
+            slips = (classical, value * 2, value / 2)
+        elif number == 33:
+            params = dict(density=density, velocity=velocity)
+            prompt = (
+                f"กราฟีนมี n={density:g} m⁻² และ EF=ℏvF√(πn) นิยาม 1/Ctot=(1/e)dV/dn=1/CG+1/CQ จาก eV=e²n/CG+EF จงหา CQ (F/m²) "
+                + constants
+                + graphene_constants
+            )
+            hint = r"C_Q=e^2\left(\frac{dE_F}{dn}\right)^{-1}"
+            value = q33.solve(**params)
+            slips = (value / 2, value * 2, value * pi)
+        else:
+            params = dict(voltage=voltage, relative=relative, depth=depth, velocity=velocity)
+            prompt = (
+                capacitor
+                + f"ที่ V={voltage:g} V โลหะคลาสสิกมี nm=CGV/e ส่วนกราฟีนมี e²ng/CG+ℏvF√(πng)=eV โดย CG=εrε₀/d จงหาอัตราส่วน nm/ng "
+                + constants
+                + graphene_constants
+            )
+            hint = r"n_g<n_m,\quad n_g\text{ follows the energy balance}"
+            value = q34.solve(**params)
+            slips = (1 / value, value**2, sqrt(value))
+        answer = QUANTUM_SOLVERS[number - 22].solve(**params)
+        if number == 26:
+            choices = [str(v) for v in (answer, *slips)]
+        else:
+            choices = [optical_number(v) for v in (answer, *slips)]
+        if len(set(choices)) != 4:
+            continue
+        return MathDraw(
+            "",
+            choices[0],
+            prompt=prompt + ("" if number == 26 else " (ตอบเลขนัยสำคัญ 3 ตัว)"),
+            hint=hint,
+            distractors=[
+                named(f"phys.quantum_q{number:02}_slip{i}", v) for i, v in enumerate(choices[1:], 1)
+            ],
+        )
+
+
+def quantum_type(number, title):
+    return question_type(
+        f"phys.tpho2566_q{number:02}",
+        display_name={"th": title},
+        level={"th": "โอลิมปิก (สอวน.)"},
+        subject="ฟิสิกส์",
+        topic=QUANTUM_TOPIC,
+    )
+
+
+@quantum_type(22, "ความหนาแน่นอิเล็กตรอนแบบคลาสสิก")
+class QuantumPart22(ContactSheet):
+    def expr(self, rng):
+        return quantum_variant(22, rng)
+
+
+@quantum_type(23, "ความจุเรขาคณิตต่อพื้นที่")
+class QuantumPart23(ContactSheet):
+    def expr(self, rng):
+        return quantum_variant(23, rng)
+
+
+@quantum_type(24, "ความยาวคลื่นในกล่องหนึ่งมิติ")
+class QuantumPart24(ContactSheet):
+    def expr(self, rng):
+        return quantum_variant(24, rng)
+
+
+@quantum_type(25, "พลังงานอิเล็กตรอนในกล่อง")
+class QuantumPart25(ContactSheet):
+    def expr(self, rng):
+        return quantum_variant(25, rng)
+
+
+@quantum_type(26, "ระดับสูงสุดจากการเติมสปิน")
+class QuantumPart26(ContactSheet):
+    def expr(self, rng):
+        return quantum_variant(26, rng)
+
+
+@quantum_type(27, "พลังงานเฟอร์มีในกล่องหนึ่งมิติ")
+class QuantumPart27(ContactSheet):
+    def expr(self, rng):
+        return quantum_variant(27, rng)
+
+
+@quantum_type(28, "ขีดแบ่งการแยกระดับพลังงาน")
+class QuantumPart28(ContactSheet):
+    def expr(self, rng):
+        return quantum_variant(28, rng)
+
+
+@quantum_type(29, "พลังงานอ้างอิงของแผ่นโลหะ")
+class QuantumPart29(ContactSheet):
+    def expr(self, rng):
+        return quantum_variant(29, rng)
+
+
+@quantum_type(30, "พลังงานไฟฟ้าของอิเล็กตรอนในกราฟีน")
+class QuantumPart30(ContactSheet):
+    def expr(self, rng):
+        return quantum_variant(30, rng)
+
+
+@quantum_type(31, "พารามิเตอร์ความหนาแน่นกราฟีน")
+class QuantumPart31(ContactSheet):
+    def expr(self, rng):
+        return quantum_variant(31, rng)
+
+
+@quantum_type(32, "ความหนาแน่นกราฟีนจากสมดุลพลังงาน")
+class QuantumPart32(ContactSheet):
+    def expr(self, rng):
+        return quantum_variant(32, rng)
+
+
+@quantum_type(33, "ความจุควอนตัมต่อพื้นที่ของกราฟีน")
+class QuantumPart33(ContactSheet):
+    def expr(self, rng):
+        return quantum_variant(33, rng)
+
+
+@quantum_type(34, "เปรียบเทียบความหนาแน่นโลหะกับกราฟีน")
+class QuantumPart34(ContactSheet):
+    def expr(self, rng):
+        return quantum_variant(34, rng)

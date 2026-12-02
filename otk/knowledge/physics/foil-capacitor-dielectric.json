@@ -28,11 +28,16 @@
         {
           "sheet": "physics/level/upper-secondary/posn-physics/tpho-48-physics/thpo_4_exp.pdf",
           "item": 4
+        },
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+          "item": 23
         }
       ],
       "covered_by": [
         "phys.tpho2548_q17",
-        "phys.tpho2548_q18"
+        "phys.tpho2548_q18",
+        "phys.tpho2566_q23"
       ],
       "note": "One synthetic reading of V, I and A."
     }

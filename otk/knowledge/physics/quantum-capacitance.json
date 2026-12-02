@@ -1,0 +1,221 @@
+{
+ "subject": "ฟิสิกส์",
+ "topic": "ความจุควอนตัม",
+ "level": "โอลิมปิก (สอวน.)",
+ "units": [
+  {
+   "id": "phys.quantum_capacitance.classical_density",
+   "kind": "procedure",
+   "title": "ความหนาแน่นประจุบนแผ่นโลหะ",
+   "statement": "n=εrε0V/(ed) คือจำนวนอิเล็กตรอนที่ถ่ายโอนต่อพื้นที่ ละเลยขอบแผ่น",
+   "steps": [
+    "ระบุแบบจำลองและจุดอ้างอิงพลังงาน",
+    "ใช้สมดุลพลังงานหรือการเติมสถานะ และตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 22
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q22"
+   ]
+  },
+  {
+   "id": "phys.quantum_capacitance.standing_wavelength",
+   "kind": "procedure",
+   "title": "คลื่นนิ่งในกล่องหนึ่งมิติ",
+   "statement": "ปลายทั้งสองเป็นบัพ: λj=2a/j โดย j=1,2,…",
+   "steps": [
+    "ระบุแบบจำลองและจุดอ้างอิงพลังงาน",
+    "ใช้สมดุลพลังงานหรือการเติมสถานะ และตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 24
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q24"
+   ]
+  },
+  {
+   "id": "phys.quantum_capacitance.box_energy",
+   "kind": "procedure",
+   "title": "พลังงานในกล่องหนึ่งมิติ",
+   "statement": "pj=hj/(2a), Ej=h²j²/(8ma²) สำหรับกล่องศักย์อนันต์",
+   "steps": [
+    "ระบุแบบจำลองและจุดอ้างอิงพลังงาน",
+    "ใช้สมดุลพลังงานหรือการเติมสถานะ และตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 25
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q25"
+   ]
+  },
+  {
+   "id": "phys.quantum_capacitance.pauli_filling",
+   "kind": "procedure",
+   "title": "การเติมอิเล็กตรอนสองสปิน",
+   "statement": "ที่ T=0 K แต่ละระดับรับได้สองตัวต่างสปิน ระดับสูงสุดคือ ceil(N/2)",
+   "steps": [
+    "ระบุแบบจำลองและจุดอ้างอิงพลังงาน",
+    "ใช้สมดุลพลังงานหรือการเติมสถานะ และตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 26
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q26"
+   ]
+  },
+  {
+   "id": "phys.quantum_capacitance.box_fermi",
+   "kind": "procedure",
+   "title": "พลังงานเฟอร์มีในกล่อง",
+   "statement": "EF=h²ceil(N/2)²/(8ma²); จำนวนคี่เติมระดับสุดท้ายเพียงหนึ่งตัว",
+   "steps": [
+    "ระบุแบบจำลองและจุดอ้างอิงพลังงาน",
+    "ใช้สมดุลพลังงานหรือการเติมสถานะ และตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 27
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q27"
+   ]
+  },
+  {
+   "id": "phys.quantum_capacitance.thermal_resolution",
+   "kind": "procedure",
+   "title": "เงื่อนไขแยกระดับพลังงาน",
+   "statement": "ช่องว่างต่ำสุดคือ E2-E1=3h²/(8ma²); ทุกช่องว่างมากกว่า kBT เมื่อ a<sqrt(3h²/(8mkBT)) โดยขีดแบ่งไม่ใช่ค่าสูงสุดที่ทำให้ strict inequality เป็นจริง",
+   "steps": [
+    "ระบุแบบจำลองและจุดอ้างอิงพลังงาน",
+    "ใช้สมดุลพลังงานหรือการเติมสถานะ และตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 28
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q28"
+   ]
+  },
+  {
+   "id": "phys.quantum_capacitance.metal_reference",
+   "kind": "procedure",
+   "title": "พลังงานอ้างอิงของโลหะ",
+   "statement": "ในแบบจำลองที่ละเลยการเปลี่ยนระดับจลน์และเลือกพลังงานจลน์อ้างอิงเป็นศูนย์ Emetal=-eφ; แผ่นโลหะต่อกราวด์มี φ=0 จึง Emetal=0",
+   "steps": [
+    "ระบุแบบจำลองและจุดอ้างอิงพลังงาน",
+    "ใช้สมดุลพลังงานหรือการเติมสถานะ และตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 29
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q29"
+   ]
+  },
+  {
+   "id": "phys.quantum_capacitance.electrical_energy",
+   "kind": "procedure",
+   "title": "พลังงานไฟฟ้าของอิเล็กตรอนกราฟีน",
+   "statement": "ศักย์กราฟีนเทียบโลหะต่อกราวด์คือ -ne/CG จึง Uelec=e²n/CG ไม่ใช่พลังงานสะสมเฉลี่ยต่อประจุ",
+   "steps": [
+    "ระบุแบบจำลองและจุดอ้างอิงพลังงาน",
+    "ใช้สมดุลพลังงานหรือการเติมสถานะ และตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 30
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q30"
+   ]
+  },
+  {
+   "id": "phys.quantum_capacitance.graphene_density",
+   "kind": "procedure",
+   "title": "สมดุลพลังงานกราฟีน",
+   "statement": "e²n/CG+ℏvF√(πn)=eV; n0=ℏ²vF²πCG²/(4e⁴), n=(sqrt(n0+CGV/e)-sqrt(n0))²; ใช้รากบวกและรูปที่หลีกเลี่ยงการลบจำนวนใกล้กัน",
+   "steps": [
+    "ระบุแบบจำลองและจุดอ้างอิงพลังงาน",
+    "ใช้สมดุลพลังงานหรือการเติมสถานะ และตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 31
+    },
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 32
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q31",
+    "phys.tpho2566_q32"
+   ]
+  },
+  {
+   "id": "phys.quantum_capacitance.quantum_capacitance",
+   "kind": "procedure",
+   "title": "ความจุควอนตัมของกราฟีน",
+   "statement": "CQ=e²/(dEF/dn)=2e²sqrt(n)/(ℏvF sqrt(π)); 1/Ctot=1/CG+1/CQ",
+   "steps": [
+    "ระบุแบบจำลองและจุดอ้างอิงพลังงาน",
+    "ใช้สมดุลพลังงานหรือการเติมสถานะ และตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 33
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q33"
+   ]
+  },
+  {
+   "id": "phys.quantum_capacitance.density_comparison",
+   "kind": "procedure",
+   "title": "เปรียบเทียบโลหะและกราฟีน",
+   "statement": "V>0 ให้ ngraphene<nmetal=CGV/e เพราะต้องใช้พลังงานเฟอร์มีเพิ่ม; เปรียบเทียบด้วยสมดุลพลังงานเดียวกัน",
+   "steps": [
+    "ระบุแบบจำลองและจุดอ้างอิงพลังงาน",
+    "ใช้สมดุลพลังงานหรือการเติมสถานะ และตรวจหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Question.pdf",
+     "item": 34
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2566_q34"
+   ]
+  }
+ ]
+}
