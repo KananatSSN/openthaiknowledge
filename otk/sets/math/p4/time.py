@@ -573,3 +573,58 @@ class TrainTimetableP4(_ChoiceType):
         last = _STATIONS[-1]
         first = min(trains, key=lambda t: times[t, last])
         return (table + f"รถไฟขบวนใดถึงสถานี{last}เร็วที่สุด", first, [t for t in trains if t != first])
+
+
+# ── Salesian ป.4 word-problem final 4503 (2/2563), 2026-12 ──
+_P4_4503 = "openthaiknowledge-bank/mathematics/level/primary-4/4503-4-2563-2-3.pdf"
+
+
+@question_type("math.repeated_duration_p4", display_name={"th": "คูณระยะเวลาที่มีสองหน่วยแล้วทด"}, level={"th": "ป.4"}, topic="เวลา")
+class RepeatedDurationP4(_ChoiceType):
+    PROVENANCE = Provenance("adapted", sources=(f"{_P4_4503}, ข้อ 9, 21",))
+    HINT = ("คูณแต่ละหน่วยด้วยจำนวนครั้ง แล้วทดหน่วยย่อยขึ้นเป็นหน่วยใหญ่ "
+            "(60 นาที = 1 ชั่วโมง, 30 วัน = 1 เดือน) อย่าคิดเหมือนทศนิยมที่ทดเมื่อครบ 100")
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        question = super().build(rng, **params)
+        question.hint = [text(self.HINT)]
+        return question
+
+    def compose(self, rng: Random):
+        if rng.random() < 0.6:
+            big_name, small_name, base = "ชั่วโมง", "นาที", 60
+            big, small = rng.randint(1, 4), rng.randrange(10, 60, 5)
+            times = rng.randint(3, 7)
+            who = rng.choice(("แมนต้า", "ฝน", "ภูมิ", "ใบเตย"))
+            stem = (f"{who}ฝึกซ้อมกีฬาวันละ {big} ชั่วโมง {small} นาที เป็นเวลา {times} วัน "
+                    f"{who}ใช้เวลาฝึกซ้อมทั้งหมดเท่าไร")
+        else:
+            big_name, small_name, base = "เดือน", "วัน", 30
+            big, small = rng.randint(1, 5), rng.randint(8, 28)
+            times = rng.randint(3, 6)
+            stem = (f"เรือสินค้าเดินทาง {times} เที่ยว เที่ยวละ {big} เดือน {small} วัน "
+                    f"เรือสินค้าเดินทางนานเท่าไร (1 เดือนมี 30 วัน)")
+        total = times * (big * base + small)
+
+        def label(units):
+            b, s = divmod(units, base)
+            return f"{b} {big_name} {s} {small_name}" if s else f"{b} {big_name}"
+
+        # Regrouped at 100 like a decimal; the carry dropped; only the small
+        # unit multiplied; only the big unit multiplied.
+        decimal = (times * big + times * small // 100) * base + times * small % 100
+        pool = [decimal, times * big * base + times * small % base,
+                big * base + times * small, times * big * base + small]
+        pool = [v for v in dict.fromkeys(pool) if v != total and v % base < base]
+        below = [v for v in pool if v < total]
+        above = [v for v in pool if v > total]
+        # Off by one regrouped unit; one period too many; the two units read as
+        # one number of small units (2 hours 15 minutes as 215 minutes).
+        below.append(total - base)
+        above += [total + base, total + big * base + small, times * (big * 100 + small)]
+        rng.shuffle(below)
+        rng.shuffle(above)
+        below, above = list(dict.fromkeys(below)), [v for v in dict.fromkeys(above) if v not in below]
+        k = rng.choice([k for k in (0, 1, 2, 3) if k <= len(below) and 3 - k <= len(above)])
+        wrongs = below[:k] + above[:3 - k]
+        return stem, label(total), [label(v) for v in wrongs]

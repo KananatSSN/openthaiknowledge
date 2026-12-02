@@ -175,7 +175,9 @@
      "item": 6
     }
    ],
-   "covered_by": []
+   "covered_by": [
+    "math.pattern_kind_choice_p3"
+   ]
   },
   {
    "id": "math.primary3.repeating-nth-term",

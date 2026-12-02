@@ -61,6 +61,10 @@
     {
      "sheet": "mathematics/level/primary-2/4178-2-2567-2-3.pdf",
      "item": 19
+    },
+    {
+     "sheet": "mathematics/level/primary-2/4139-2-2563-2-3.pdf",
+     "item": 16
     }
    ],
    "covered_by": [
@@ -125,6 +129,26 @@
    ],
    "covered_by": [
     "math.price_after_discount_p2"
+   ]
+  },
+  {
+   "id": "math.primary2.two-expenses-left",
+   "kind": "procedure",
+   "title": "รวมค่าใช้จ่ายทั้งสองอย่าง แล้วลบออกจากเงินที่มี",
+   "statement": "รวมค่าใช้จ่ายทั้งสองอย่าง แล้วลบออกจากเงินที่มี",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "รวมค่าใช้จ่ายทั้งสองอย่าง แล้วลบออกจากเงินที่มี",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-2/4139-2-2563-2-3.pdf",
+     "item": 18
+    }
+   ],
+   "covered_by": [
+    "math.money_left_two_buys_p3"
    ]
   }
  ]

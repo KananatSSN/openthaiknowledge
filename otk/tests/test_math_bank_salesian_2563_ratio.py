@@ -91,3 +91,55 @@ def test_answer_rank_is_spread(key):
         _, choices, answer = draw(key, seed)
         ranks[sorted(choices, key=lambda c: number(c.split()[0])).index(choices[answer])] += 1
     assert max(ranks.values()) < 0.6 * 200, ranks
+
+
+def _numbers(choice):
+    return [int(v.replace(',', '')) for v in choice.replace('...', '').split()]
+
+
+@pytest.mark.parametrize('seed', SEEDS)
+def test_pattern_kind_choice(seed):
+    stem, choices, answer = draw('pattern_kind_choice_p3', seed)
+    rows = [_numbers(c) for c in choices]
+    assert len({len(r) for r in rows}) == 1
+    steps = [{b - a for a, b in zip(r, r[1:])} for r in rows]
+    if 'แบบรูปซ้ำ' in stem:
+        repeating = [i for i, r in enumerate(rows)
+                     if len(steps[i]) > 1 and any(all(r[j] == r[j % p] for j in range(len(r))) for p in range(2, 5))]
+        assert repeating == [answer]
+        assert all(min(r) >= 0 for r in rows)
+    else:
+        assert all(len(s) == 1 for s in steps)
+        values = [next(iter(s)) for s in steps]
+        odd = [i for i, v in enumerate(values) if values.count(v) == 1]
+        assert odd == [answer]
+
+
+def _duration(text, base):
+    parts = re.findall(r'(\d+) (\S+)', text)
+    return sum(int(v) * (base if unit in ('ชั่วโมง', 'เดือน') else 1) for v, unit in parts)
+
+
+@pytest.mark.parametrize('seed', SEEDS)
+def test_repeated_duration(seed):
+    stem, choices, answer = draw('repeated_duration_p4', seed)
+    base = 60 if 'ชั่วโมง' in stem else 30
+    times = int(re.search(r'(?:เป็นเวลา|เดินทาง) (\d+) (?:วัน|เที่ยว)', stem).group(1))
+    big, small = map(int, re.search(r'(?:วันละ|เที่ยวละ) (\d+) \S+ (\d+)', stem).groups())
+    total = 0
+    for _ in range(times):  # add one period at a time, regrouping as we go
+        total += big * base + small
+    values = [_duration(c, base) for c in choices]
+    assert all(_duration(c, base) % base == int(re.findall(r'\d+', c)[1]) % base if len(re.findall(r'\d+', c)) > 1 else True
+               for c in choices)
+    assert [i for i, v in enumerate(values) if v == total] == [answer]
+
+
+def test_repeated_duration_rank_is_spread():
+    ranks = Counter()
+    for seed in range(200):
+        stem, choices, answer = draw('repeated_duration_p4', seed)
+        base = 60 if 'ชั่วโมง' in stem else 30
+        values = [_duration(c, base) for c in choices]
+        ranks[sorted(values).index(values[answer])] += 1
+    assert max(ranks.values()) < 0.6 * 200, ranks

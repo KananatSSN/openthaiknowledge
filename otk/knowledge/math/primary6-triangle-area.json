@@ -1,0 +1,72 @@
+{
+ "subject": "คณิตศาสตร์",
+ "topic": "พื้นที่รูปสามเหลี่ยม",
+ "level": "ป.6",
+ "units": [
+  {
+   "id": "math.primary6.triangle-perimeter",
+   "kind": "procedure",
+   "title": "ความยาวรอบรูปคือผลบวกของด้านทั้งสาม หาด้านที่ไม่รู้จากความยาวรอบรูป",
+   "statement": "ความยาวรอบรูปคือผลบวกของด้านทั้งสาม หาด้านที่ไม่รู้จากความยาวรอบรูป",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "ความยาวรอบรูปคือผลบวกของด้านทั้งสาม หาด้านที่ไม่รู้จากความยาวรอบรูป",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-6/4871-6-2563-2-2.pdf",
+     "item": 5
+    },
+    {
+     "sheet": "mathematics/level/primary-6/4871-6-2563-2-2.pdf",
+     "item": 6
+    }
+   ],
+   "covered_by": [
+    "math.isosceles_side_from_perimeter_p6"
+   ]
+  },
+  {
+   "id": "math.primary6.area-from-base-height",
+   "kind": "procedure",
+   "title": "พื้นที่รูปสามเหลี่ยม = 1/2 × ฐาน × สูง",
+   "statement": "พื้นที่รูปสามเหลี่ยม = 1/2 × ฐาน × สูง",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "พื้นที่รูปสามเหลี่ยม = 1/2 × ฐาน × สูง",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-6/4871-6-2563-2-2.pdf",
+     "item": 7
+    }
+   ],
+   "covered_by": [
+    "math.triangle_area",
+    "math.triangle_area_word_p6"
+   ]
+  },
+  {
+   "id": "math.primary6.base-from-area",
+   "kind": "procedure",
+   "title": "ฐาน = พื้นที่ × 2 ÷ ความสูง",
+   "statement": "ฐาน = พื้นที่ × 2 ÷ ความสูง",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "ฐาน = พื้นที่ × 2 ÷ ความสูง",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-6/4871-6-2563-2-2.pdf",
+     "item": 8
+    }
+   ],
+   "covered_by": [
+    "math.triangle_missing_side_p6"
+   ]
+  }
+ ]
+}

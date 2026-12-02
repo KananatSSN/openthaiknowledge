@@ -2,7 +2,7 @@
 
 # คณิตศาสตร์ (`math`)
 
-2,751 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
+2,753 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
 
 ## p1 — ป.1
 
@@ -48,7 +48,7 @@
 | [`multi_step_word_problems`](p3/multi_step_word_problems.py) | โจทย์ปัญหาระคน | ค 1.1 ป.3/* | 16 |
 | [`multiplication`](p3/multiplication.py) | การคูณ | ค 1.1 ป.3/6 | 11 |
 | [`one_way_tables`](p3/one_way_tables.py) | ตารางทางเดียว | ค 3.1 ป.3/* | 10 |
-| [`patterns`](p3/patterns.py) | แบบรูป | ค 1.2 ป.3/1 | 11 |
+| [`patterns`](p3/patterns.py) | แบบรูป | ค 1.2 ป.3/1 | 12 |
 | [`place_value`](p3/place_value.py) | ค่าประจำหลัก | ค 1.1 ป.3/1, ค 1.1 ป.3/2 | 14 |
 | [`symmetry`](p3/symmetry.py) | รูปสมมาตร | ค 2.2 ป.3/* | 10 |
 | [`time`](p3/time.py) | เวลา | ค 2.1 ป.3/* | 11 |
@@ -70,7 +70,7 @@
 | [`multiply`](p4/multiply.py) | การคูณยาว | ค 1.1 ป.4/9 | 11 |
 | [`place_value`](p4/place_value.py) | ค่าประจำหลัก | ค 1.1 ป.4/* | 11 |
 | [`rectangles`](p4/rectangles.py) | สี่เหลี่ยมมุมฉาก | ค 2.2 ป.4/* | 12 |
-| [`time`](p4/time.py) | เวลา | ค 2.1 ป.4/* | 24 |
+| [`time`](p4/time.py) | เวลา | ค 2.1 ป.4/* | 25 |
 
 ## p5 — ป.5
 

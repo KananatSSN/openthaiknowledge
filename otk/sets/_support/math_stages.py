@@ -199,7 +199,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("number_pattern_p3", "pattern_next_p3"),
         ("pattern_rule_p3", "growing_pattern_picture_p3", "pattern_far_term_p3",
          "pattern_two_missing_p3", "pattern_four_shapes_p3"),
-        ("growing_pattern_p3", "pattern_spending_p3", "pattern_member_p3", "repeating_nth_term_p3"),
+        ("growing_pattern_p3", "pattern_spending_p3", "pattern_member_p3", "repeating_nth_term_p3",
+         "pattern_kind_choice_p3"),
     ),
     (B, "ป.3", "โจทย์ปัญหาระคน"): (
         ("mixed_ops_p3",),
@@ -309,7 +310,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
          "average_task_duration_p4", "repeated_seconds_duration_p4",
          "clock_hands_from_minutes_p4", "inclusive_date_weeks_p4", "approximate_months_days_p4",
          "schedule_duration_p4", "departure_cutoff_p4", "fractional_year_weeks_p4", "periodic_schedule_p4",
-         "end_time_after_duration_p4", "tasks_in_hours_p4", "train_timetable_p4"),
+         "end_time_after_duration_p4", "tasks_in_hours_p4", "train_timetable_p4",
+         "repeated_duration_p4"),
     ),
     (B, "ป.4", "เส้นตรงและมุม"): (
         ("classify_line", "line_ray_picture_p4", "classify_angle", "angle_kind_picture_p4", "name_angle_p4"),

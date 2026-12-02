@@ -17,6 +17,10 @@
     {
      "sheet": "mathematics/level/primary-4/4539-4-2567-2-3.pdf",
      "item": 1
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4503-4-2563-2-3.pdf",
+     "item": 1
     }
    ],
    "covered_by": [
@@ -48,6 +52,14 @@
     },
     {
      "sheet": "mathematics/level/primary-4/4527-4-2565-2-3.pdf",
+     "item": 6
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4503-4-2563-2-3.pdf",
+     "item": 2
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4503-4-2563-2-3.pdf",
      "item": 6
     }
    ],
@@ -97,6 +109,10 @@
     {
      "sheet": "mathematics/level/primary-4/4539-4-2567-2-3.pdf",
      "item": 4
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4503-4-2563-2-3.pdf",
+     "item": 10
     }
    ],
    "covered_by": [
@@ -162,6 +178,14 @@
     {
      "sheet": "mathematics/level/primary-4/4527-4-2565-2-3.pdf",
      "item": 9
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4503-4-2563-2-3.pdf",
+     "item": 7
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4503-4-2563-2-3.pdf",
+     "item": 8
     }
    ],
    "covered_by": [
@@ -324,6 +348,10 @@
     {
      "sheet": "mathematics/level/primary-4/4540-4-2567-2-2.pdf",
      "item": 5
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4503-4-2563-2-3.pdf",
+     "item": 3
     }
    ],
    "covered_by": [
@@ -441,6 +469,10 @@
     {
      "sheet": "mathematics/level/primary-4/4504-4-2563-2-2.pdf",
      "item": 2
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4503-4-2563-2-3.pdf",
+     "item": 4
     }
    ],
    "covered_by": [
@@ -542,6 +574,50 @@
    ],
    "covered_by": [
     "math.train_timetable_p4"
+   ]
+  },
+  {
+   "id": "math.primary4.hours-to-days",
+   "kind": "procedure",
+   "title": "รวมชั่วโมง แล้วเปลี่ยนเป็นวันและชั่วโมงโดยหารด้วย 24",
+   "statement": "รวมชั่วโมง แล้วเปลี่ยนเป็นวันและชั่วโมงโดยหารด้วย 24",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "รวมชั่วโมง แล้วเปลี่ยนเป็นวันและชั่วโมงโดยหารด้วย 24",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4503-4-2563-2-3.pdf",
+     "item": 5
+    }
+   ],
+   "covered_by": [
+    "math.time_units_p4"
+   ]
+  },
+  {
+   "id": "math.primary4.repeated-duration",
+   "kind": "procedure",
+   "title": "คูณแต่ละหน่วยด้วยจำนวนครั้ง แล้วทดหน่วยย่อยเป็นหน่วยใหญ่ (60 นาที หรือ 30 วัน)",
+   "statement": "คูณแต่ละหน่วยด้วยจำนวนครั้ง แล้วทดหน่วยย่อยเป็นหน่วยใหญ่ (60 นาที หรือ 30 วัน)",
+   "steps": [
+    "อ่านข้อมูลและเงื่อนไขที่กำหนด",
+    "คูณแต่ละหน่วยด้วยจำนวนครั้ง แล้วทดหน่วยย่อยเป็นหน่วยใหญ่ (60 นาที หรือ 30 วัน)",
+    "ตรวจทุกตัวเลือกและหน่วย"
+   ],
+   "sources": [
+    {
+     "sheet": "mathematics/level/primary-4/4503-4-2563-2-3.pdf",
+     "item": 9
+    },
+    {
+     "sheet": "mathematics/level/primary-4/4503-4-2563-2-3.pdf",
+     "item": 21
+    }
+   ],
+   "covered_by": [
+    "math.repeated_duration_p4"
    ]
   }
  ]

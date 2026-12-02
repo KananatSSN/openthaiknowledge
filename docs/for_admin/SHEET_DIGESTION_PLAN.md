@@ -594,6 +594,25 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-03 — Four more Salesian 2/2563 papers (ป.2, ป.4, ป.5, ป.6), two sets
+
+- Transcribed and digested four papers, 89 items in all:
+  - `mathematics/level/primary-2/4139-2-2563-2-3.pdf`: 20 items, plus a pictograph with five parts (21–25).
+  - `mathematics/level/primary-4/4503-4-2563-2-3.pdf`: 20 items and fill-ins 21–22.
+  - `mathematics/level/primary-5/4685-5-2563-2-3.pdf`: 20 items and fill-ins 21–22.
+  - `mathematics/level/primary-6/4871-6-2563-2-2.pdf`: concept midterm, 20 items.
+- **Printed keys.** Every answer was recomputed. Two keys are wrong:
+  - **4503 item 21.** The worked solution multiplies 2 h 15 min by 7 as if it were the decimal 2.15. That gives 15 h 05 min; the right answer is 15 h 45 min. The transcript gives 15 h 45 min.
+  - **4871 item 4.** The key, ค, says an acute triangle is equilateral, which is false. ก and ข are both defensible. The transcript gives ก with a comment; the maintainer should decide.
+- **Sets.** Two new sets:
+  - `repeated_duration_p4` (ป.4 เวลา) multiplies an hours-and-minutes or a months-and-days duration and regroups. Its distractors include the paper's own decimal slip.
+  - `pattern_kind_choice_p3` (ป.3 แบบรูป) asks which pattern repeats, or which pattern's relation differs from the others. It covers 4321 items 5–6, so 4321 now reaches generated.
+- **Claims.** `docs/for_admin/sheet_digestion_salesian_2563_more.py` claims all 89 items. It creates four ป.6 knowledge files: triangles, triangle area, circles, and polygons (flagged `new_topic`, since ป.6 has no registry topic for it).
+- **Status.**
+  - 4139, 4503 and 4685 reach generated.
+  - 4871 stays extracted. Its polygon units have no set yet: reshaping wire, regular-polygon perimeter and polygon angle parts. Neither does circle radius scaling.
+- **Validation.** The targeted batch passed (41,207 passed, 15 skipped) and Ruff passes. The catalog now has 6,091 sets.
+
 ### 2026-12-03 — Four Salesian 2/2563 finals (ป.3, ป.5, ป.6), four sets
 
 - Transcribed and digested four finals, 85 items in all:
