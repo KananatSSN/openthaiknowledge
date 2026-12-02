@@ -1,0 +1,24 @@
+{
+ "subject": "คณิตศาสตร์",
+ "topic": "กฎการหาอนุพันธ์",
+ "level": "แคลคูลัส 1",
+ "units": [
+  {
+   "id": "math.calculus.hyperbolic-derivatives",
+   "kind": "procedure",
+   "title": "อนุพันธ์ของฟังก์ชันไฮเพอร์โบลิก",
+   "statement": "sinh x = (eˣ − e⁻ˣ)/2, cosh x = (eˣ + e⁻ˣ)/2; (sinh u)′ = cosh u · u′ และ (cosh u)′ = sinh u · u′ ใช้ร่วมกับกฎลูกโซ่",
+   "steps": [
+    "ระบุรูปแบบของโจทย์และเลือกวิธี",
+    "sinh x = (eˣ − e⁻ˣ)/2, cosh x = (eˣ + e⁻ˣ)/2; (sinh u)′ = cosh u · u′ และ (cosh u)′ = sinh u · u′ ใช้ร่วมกับกฎลูกโซ่",
+    "ตรวจคำตอบด้วยการหาอนุพันธ์หรือแทนค่ากลับ"
+   ],
+   "sources": [
+    {
+     "tag": "มทส. 103102 ปลายภาค 2/2548/10"
+    }
+   ],
+   "covered_by": []
+  }
+ ]
+}

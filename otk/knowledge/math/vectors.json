@@ -82,6 +82,9 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/10-vectors/(สสวท) ท้ายบท.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 33
+    },
+    {
+     "tag": "มทส. 103102 ปลายภาค 2/2548/11"
     }
    ],
    "covered_by": [
@@ -175,6 +178,12 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/10-vectors/(สสวท) ท้ายบท.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 39
+    },
+    {
+     "tag": "มทส. 103102 ปลายภาค 2/2548/12"
+    },
+    {
+     "tag": "มทส. 103102 ปลายภาค 2/2548/13"
     }
    ],
    "covered_by": [
@@ -223,6 +232,15 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/10-vectors/(สสวท) ท้ายบท.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 40
+    },
+    {
+     "tag": "PMC 2568 ม.ปลาย/22"
+    },
+    {
+     "tag": "มทส. 103102 ปลายภาค 2/2548/19"
+    },
+    {
+     "tag": "มทส. 103102 ปลายภาค 2/2548/20"
     }
    ],
    "covered_by": [
@@ -274,6 +292,12 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/10-vectors/(สสวท) 2 ผลคูณเชิงเวกเตอร์.pdf",
      "section": "แบบฝึกหัด 3.5",
      "number": 5
+    },
+    {
+     "tag": "PMC 2567 ม.ปลาย/22"
+    },
+    {
+     "tag": "PMC 2568 ม.ปลาย/21"
     }
    ],
    "covered_by": [
@@ -303,6 +327,12 @@
     },
     {
      "tag": "A-level 1 (มี.ค. 2566/16)"
+    },
+    {
+     "tag": "PMC 2568 ม.ปลาย/6"
+    },
+    {
+     "tag": "มทส. 103102 ปลายภาค 2/2548/18"
     }
    ],
    "note": "math.vector_cross_product_m5 / math.vector_dot_product_m5 ให้เวกเตอร์มาโดยตรง ไม่ได้เริ่มจากพิกัดของจุด",

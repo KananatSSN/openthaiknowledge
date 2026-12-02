@@ -28,6 +28,9 @@
     },
     {
      "tag": "กสพท คณิต1 (เม.ย. 2564/23)"
+    },
+    {
+     "tag": "PMC 2567 ม.ปลาย/19"
     }
    ],
    "note": "math.arc_length เป็นความยาวส่วนโค้งของกราฟในแคลคูลัส ไม่ใช่ของวงกลม",
@@ -100,6 +103,9 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/8-trigonometry/(สสวท) ท้ายบท ตรีโกณมิติ.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 24
+    },
+    {
+     "tag": "PMC 2568 ม.ปลาย/33"
     }
    ],
    "note": "math.trig_sum_formula_m5 ใช้สูตรมุมสองเท่าหาค่าโดยตรง ไม่ได้ให้ลดรูปนิพจน์",
@@ -179,6 +185,21 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/8-trigonometry/(สสวท) ท้ายบท ตรีโกณมิติ.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 8
+    },
+    {
+     "tag": "NETSAT 2569 (23631)/6"
+    },
+    {
+     "tag": "NETSAT 2567 (30593)/18"
+    },
+    {
+     "tag": "NETSAT 2569/1 (46)/5"
+    },
+    {
+     "tag": "NETSAT ก.พ. 2567 (74498)/5"
+    },
+    {
+     "tag": "PMC 2567 ม.ปลาย/17"
     }
    ],
    "covered_by": [
@@ -282,6 +303,18 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/8-trigonometry/(สสวท) ท้ายบท ตรีโกณมิติ.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 22
+    },
+    {
+     "tag": "NETSAT 2569 (23631)/31"
+    },
+    {
+     "tag": "NETSAT 2569/1 (46)/32"
+    },
+    {
+     "tag": "NETSAT ส.ค. 2567 (52)/24"
+    },
+    {
+     "tag": "PMC 2568 ม.ปลาย/16"
     }
    ],
    "covered_by": [
@@ -311,6 +344,9 @@
     {
      "sheet": "mathematics/level/upper-secondary/rathcenter/8-trigonometry/(rath) 6 แปลงผลคูณกับผลบวกลบ.pdf",
      "section": "สูตรแปลงผลคูณกับผลบวกลบ"
+    },
+    {
+     "tag": "PMC 2568 ม.ปลาย/40"
     }
    ],
    "note": "ก่อนหน้านี้ไม่มีชุดโจทย์ใดฝึกสูตรแปลงผลคูณกับผลบวกผลต่าง",

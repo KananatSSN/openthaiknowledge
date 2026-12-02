@@ -54,6 +54,12 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/9-matrices/(สสวท) ท้ายบท เมทริกซ์.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 8
+    },
+    {
+     "tag": "PMC 2567 ม.ปลาย/20"
+    },
+    {
+     "tag": "PMC 2568 ม.ปลาย/18"
     }
    ],
    "note": "math.determinant_2x2 / math.determinant_3x3_m5 คำนวณ det ของเมทริกซ์ที่ให้มาโดยตรง ไม่ได้ใช้สมบัติ",
@@ -71,6 +77,9 @@
    "sources": [
     {
      "tag": "กสพท คณิต1 (ธ.ค. 2558/5)"
+    },
+    {
+     "tag": "PMC 2567 ม.ปลาย/21"
     }
    ],
    "covered_by": [
@@ -179,6 +188,12 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/9-matrices/(สสวท) ท้ายบท เมทริกซ์.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 13
+    },
+    {
+     "tag": "PMC 2567 ม.ปลาย/25"
+    },
+    {
+     "tag": "PMC 2568 ม.ปลาย/19"
     }
    ],
    "covered_by": [
@@ -260,6 +275,9 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/9-matrices/(สสวท) ท้ายบท เมทริกซ์.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 5
+    },
+    {
+     "tag": "PMC 2568 ม.ปลาย/20"
     }
    ],
    "covered_by": [

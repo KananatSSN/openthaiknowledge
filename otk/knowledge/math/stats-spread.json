@@ -117,6 +117,9 @@
     {
      "sheet": "mathematics/level/upper-secondary/rathcenter/16-statistics/🍰 สถิติ พื้นฐาน 📝.pdf",
      "section": "สมบัติของส่วนเบี่ยงเบนมาตรฐาน"
+    },
+    {
+     "tag": "PMC 2567 ม.ปลาย/9"
     }
    ],
    "note": "math.variance / math.standard_deviation คำนวณจากข้อมูลดิบ ไม่ได้ใช้การแปลงหรือผลบวกกำลังสองที่ให้มา",

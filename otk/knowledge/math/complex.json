@@ -144,6 +144,9 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/11-complex-numbers/(สสวท) ท้ายบท จำนวนเชิงซ้อน.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 29
+    },
+    {
+     "tag": "PMC 2567 ม.ปลาย/36"
     }
    ],
    "note": "math.quadratic_complex แก้สมการที่ให้สัมประสิทธิ์มาแล้ว ไม่ได้สร้างสมการจากราก",
@@ -221,6 +224,12 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/11-complex-numbers/(สสวท) ท้ายบท จำนวนเชิงซ้อน.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 26
+    },
+    {
+     "tag": "PMC 2568 ม.ปลาย/23"
+    },
+    {
+     "tag": "PMC 2568 ม.ปลาย/24"
     }
    ],
    "note": "math.complex_modulus หาค่าสัมบูรณ์ของจำนวนเดียว ไม่ได้ใช้สมบัติการคูณหรือระยะทาง",
@@ -306,6 +315,15 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/11-complex-numbers/(สสวท) ท้ายบท จำนวนเชิงซ้อน.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 22
+    },
+    {
+     "tag": "NETSAT ส.ค. 2567 (52)/23"
+    },
+    {
+     "tag": "PMC 2567 ม.ปลาย/23"
+    },
+    {
+     "tag": "PMC 2568 ม.ปลาย/34"
     }
    ],
    "covered_by": [
@@ -394,6 +412,15 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/11-complex-numbers/(สสวท) ท้ายบท จำนวนเชิงซ้อน.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 23
+    },
+    {
+     "tag": "NETSAT 2569 (23631)/7"
+    },
+    {
+     "tag": "NETSAT 2/2569 (30346)/24"
+    },
+    {
+     "tag": "NETSAT 2569/1 (46)/6"
     }
    ],
    "covered_by": [
@@ -442,6 +469,15 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/11-complex-numbers/(สสวท) ท้ายบท จำนวนเชิงซ้อน.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 28
+    },
+    {
+     "tag": "NETSAT 2567 (30593)/21"
+    },
+    {
+     "tag": "NETSAT ก.พ. 2567 (74498)/11"
+    },
+    {
+     "tag": "NETSAT ก.พ. 2567 (74498)/23"
     }
    ],
    "covered_by": [

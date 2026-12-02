@@ -68,6 +68,12 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/15-calculus/(สสวท) ท้ายบท แคลคูลัส🍒.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 25
+    },
+    {
+     "tag": "PMC 2567 ม.ปลาย/39"
+    },
+    {
+     "tag": "PMC 2568 ม.ปลาย/29"
     }
    ],
    "note": "Found in the ฟังก์ชัน folder; its set was built with that chapter (math_bank_functions.py)",
@@ -94,6 +100,9 @@
     },
     {
      "tag": "กสพท คณิต1 (ธ.ค. 2559/24)"
+    },
+    {
+     "tag": "PMC 2567 ม.ปลาย/33"
     }
    ],
    "covered_by": [
@@ -217,6 +226,18 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/15-calculus/(สสวท) ท้ายบท แคลคูลัส🍒.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 32
+    },
+    {
+     "tag": "NETSAT 2567 (30593)/31"
+    },
+    {
+     "tag": "NETSAT 2567 (30593)/32"
+    },
+    {
+     "tag": "NETSAT ก.พ. 2567 (74498)/9"
+    },
+    {
+     "tag": "NETSAT ก.พ. 2567 (74498)/10"
     }
    ],
    "covered_by": [

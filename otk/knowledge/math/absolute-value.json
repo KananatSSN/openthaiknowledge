@@ -100,6 +100,9 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/3-real-numbers/(1) เพิ่มเติม_การหาร_เศษจากการหาร.pdf",
      "section": "เพิ่มเติม การหาร เศษจากการหาร",
      "number": 11
+    },
+    {
+     "tag": "PMC 2568 ม.ปลาย/31"
     }
    ],
    "note": "math.absolute_value_equation ฝึกเฉพาะ |x − a| = b ค่าสัมบูรณ์ตัวเดียว",
@@ -141,6 +144,12 @@
     },
     {
      "tag": "O-NET (ก.พ. 2560/1)"
+    },
+    {
+     "tag": "NETSAT ส.ค. 2567 (52)/22"
+    },
+    {
+     "tag": "PMC 2569 ม.ต้น/11"
     }
    ],
    "note": "math.absolute_value_inequality ฝึกเฉพาะ |x ± a| < b หรือ > b ค่าสัมบูรณ์ตัวเดียว",
@@ -216,6 +225,15 @@
      "sheet": "mathematics/level/upper-secondary/rathcenter/3-real-numbers/(สสวท) ท้ายบท จำนวนจริง🍒.pdf",
      "section": "แบบฝึกหัดท้ายบท",
      "number": 21
+    },
+    {
+     "tag": "NETSAT 2569 (23631)/4"
+    },
+    {
+     "tag": "NETSAT 2569/1 (46)/3"
+    },
+    {
+     "tag": "PMC 2567 ม.ปลาย/3"
     }
    ],
    "covered_by": [
