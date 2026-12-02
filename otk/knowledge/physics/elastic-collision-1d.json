@@ -16,11 +16,21 @@
         {
           "sheet": "physics/level/upper-secondary/posn-physics/tpho-48-physics/tpho_4_theory_with_solution.pdf",
           "item": 1
+        },
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+          "item": 6
+        },
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+          "item": 7
         }
       ],
       "covered_by": [
         "phys.tpho2548_q01",
-        "phys.tpho2548_q02"
+        "phys.tpho2548_q02",
+        "phys.tpho2567_q06",
+        "phys.tpho2567_q07"
       ],
       "note": "Numbers for the masses and initial speeds."
     }

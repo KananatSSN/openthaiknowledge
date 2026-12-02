@@ -73,6 +73,7 @@ def test_sheet_publication_manifest_is_frozen():
         "posn2562_chemistry": (66, 66, 66, 0),
         "tpho2565_physics": (22, 22, 22, 0),
         "tpho2566_physics": (48, 48, 48, 0),
+        "tpho2567_physics": (11, 11, 11, 0),
         "tpho2564_physics": (29, 29, 29, 0),
         "tpho2563_physics": (20, 20, 20, 0),
         "tpho2562_physics": (24, 24, 24, 0),
@@ -266,4 +267,5 @@ def test_sheet_publication_manifest_is_frozen():
     # Faraday-effect wave adds twelve generators.
     # Quantum-capacitance wave adds thirteen generators.
     # Slinky/coupled-pendulum laboratory adds fourteen generators.
-    assert len(REGISTRY) == 6022
+    # First TPhO 2567 piston wave adds eleven generators.
+    assert len(REGISTRY) == 6033

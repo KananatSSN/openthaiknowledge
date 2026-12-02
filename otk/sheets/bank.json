@@ -77727,7 +77727,10 @@
    "text_chars": 15261,
    "layout": "choice-block",
    "glyph_damage": 453,
-   "note": "Git LFS content not downloaded; page/layout probing pending."
+   "note": "PARTIAL PAPER: theory problem 1 a-j reviewed, eleven generators (f split into reflected speed and impulse). Remaining theory problems 2-3 and the experimental paper are pending. Symbolic source parts use authored numerical SI constants. Isothermal, weak dynamic-pressure and heavy-piston limits are explicit; leftward reflection requires u>2v.",
+   "sheet_id": "tpho2567_physics",
+   "stage": "converted",
+   "items": 11
   },
   {
    "path": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Solution.pdf",

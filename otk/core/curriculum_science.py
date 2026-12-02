@@ -4765,6 +4765,34 @@ SCIENCE_PLACEMENTS.update({
 })
 # END TPhO 2565
 
+# TPhO 2567: first piston wave.
+SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
+    "phys.tpho2567_q01",
+    "phys.tpho2567_q02",
+    "phys.tpho2567_q03",
+    "phys.tpho2567_q04",
+    "phys.tpho2567_q05",
+    "phys.tpho2567_q06",
+    "phys.tpho2567_q07",
+    "phys.tpho2567_q08",
+    "phys.tpho2567_q09",
+    "phys.tpho2567_q10",
+    "phys.tpho2567_q11",
+})
+SCIENCE_PLACEMENTS.update({
+    "phys.tpho2567_q01": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงดันบนลูกสูบ", "outside_scope"),
+    "phys.tpho2567_q02": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงดันบนลูกสูบ", "outside_scope"),
+    "phys.tpho2567_q03": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงดันบนลูกสูบ", "outside_scope"),
+    "phys.tpho2567_q04": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงดันบนลูกสูบ", "outside_scope"),
+    "phys.tpho2567_q05": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงดันบนลูกสูบ", "outside_scope"),
+    "phys.tpho2567_q06": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงดันบนลูกสูบ", "outside_scope"),
+    "phys.tpho2567_q07": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงดันบนลูกสูบ", "outside_scope"),
+    "phys.tpho2567_q08": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงดันบนลูกสูบ", "outside_scope"),
+    "phys.tpho2567_q09": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงดันบนลูกสูบ", "outside_scope"),
+    "phys.tpho2567_q10": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงดันบนลูกสูบ", "outside_scope"),
+    "phys.tpho2567_q11": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงดันบนลูกสูบ", "outside_scope"),
+})
+
 # TPhO 2566: slinky and coupled-pendulum laboratory.
 SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
     "phys.tpho2566_q35",
