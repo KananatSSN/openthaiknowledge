@@ -4765,6 +4765,36 @@ SCIENCE_PLACEMENTS.update({
 })
 # END TPhO 2565
 
+# TPhO 2566: Faraday-effect wave.
+SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
+    "phys.tpho2566_q10",
+    "phys.tpho2566_q11",
+    "phys.tpho2566_q12",
+    "phys.tpho2566_q13",
+    "phys.tpho2566_q14",
+    "phys.tpho2566_q15",
+    "phys.tpho2566_q16",
+    "phys.tpho2566_q17",
+    "phys.tpho2566_q18",
+    "phys.tpho2566_q19",
+    "phys.tpho2566_q20",
+    "phys.tpho2566_q21",
+})
+SCIENCE_PLACEMENTS.update({
+    "phys.tpho2566_q10": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+    "phys.tpho2566_q11": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+    "phys.tpho2566_q12": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+    "phys.tpho2566_q13": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+    "phys.tpho2566_q14": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+    "phys.tpho2566_q15": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+    "phys.tpho2566_q16": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+    "phys.tpho2566_q17": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+    "phys.tpho2566_q18": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+    "phys.tpho2566_q19": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+    "phys.tpho2566_q20": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+    "phys.tpho2566_q21": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ปรากฏการณ์ฟาราเดย์", "outside_scope"),
+})
+
 # TPhO 2566: first mechanics wave.
 SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
     "phys.tpho2566_q01",

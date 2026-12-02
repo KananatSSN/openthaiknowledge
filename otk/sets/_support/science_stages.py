@@ -1298,6 +1298,18 @@ PHYSICS_APPLICATION_KEYS = frozenset({
 
 REVIEWED_PHYSICS_STAGES = {
     # BEGIN TPhO 2565
+    "phys.tpho2566_q10": 1,
+    "phys.tpho2566_q11": 2,
+    "phys.tpho2566_q12": 1,
+    "phys.tpho2566_q13": 2,
+    "phys.tpho2566_q14": 1,
+    "phys.tpho2566_q15": 2,
+    "phys.tpho2566_q16": 1,
+    "phys.tpho2566_q17": 2,
+    "phys.tpho2566_q18": 2,
+    "phys.tpho2566_q19": 3,
+    "phys.tpho2566_q20": 3,
+    "phys.tpho2566_q21": 2,
     "phys.tpho2566_q01": 1,
     "phys.tpho2566_q02": 2,
     "phys.tpho2566_q03": 2,

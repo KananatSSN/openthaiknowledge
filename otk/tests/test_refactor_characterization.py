@@ -72,7 +72,7 @@ def test_sheet_publication_manifest_is_frozen():
         "posn2561_chemistry": (75, 75, 75, 0),
         "posn2562_chemistry": (66, 66, 66, 0),
         "tpho2565_physics": (22, 22, 22, 0),
-        "tpho2566_physics": (9, 9, 9, 0),
+        "tpho2566_physics": (21, 21, 21, 0),
         "tpho2564_physics": (29, 29, 29, 0),
         "tpho2563_physics": (20, 20, 20, 0),
         "tpho2562_physics": (24, 24, 24, 0),
@@ -263,4 +263,5 @@ def test_sheet_publication_manifest_is_frozen():
     # (TPhO 2545–2565) add the rest of the physics branch's 559.
     # POSN chemistry 2560, 2561 and 2562 add 70, 75 and 66 reviewed sets.
     # TPhO 2566 first mechanics wave adds nine generators.
-    assert len(REGISTRY) == 5983
+    # Faraday-effect wave adds twelve generators.
+    assert len(REGISTRY) == 5995

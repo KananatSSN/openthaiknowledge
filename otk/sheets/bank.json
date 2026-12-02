@@ -77683,10 +77683,10 @@
    "text_chars": 21249,
    "layout": "choice-block",
    "glyph_damage": 580,
-   "note": "PARTIAL: theory problem 1 a-i only (nine generators). Theory problems 2 and 3 and the experiment remain pending. Source symbolic answers are adapted numerically. Contact time uses the supplied integral 1.47; exact integral differs by about 0.11%.",
+   "note": "PARTIAL: theory problems 1 and 2 reviewed (21 generators); theory problem 3 and the experiment remain pending. Numerical constants are authored for symbolic parts. Faraday rotation uses +x toward +y as positive. The BK7 generator supplies gamma explicitly; the source graph gives approximately 0.788 at 510 nm.",
    "sheet_id": "tpho2566_physics",
    "stage": "converted",
-   "items": 9
+   "items": 21
   },
   {
    "path": "physics/level/upper-secondary/posn-physics/tpho-66-physics/TPhO2023_Theory_Solution.pdf",
