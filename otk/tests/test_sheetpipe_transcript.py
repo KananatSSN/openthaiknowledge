@@ -53,6 +53,32 @@ def test_a_lead_heads_every_item_of_its_section_only():
     assert items[0].tag == "O-NET 61/2"
 
 
+def test_a_lead_between_items_replaces_the_one_before():
+    items = tr.parse("> ให้ f(x) = x² (ใช้ตอบข้อ 1-2)\n1. หา f(1)\n2. หา f(2)\n@p2\n"
+                     "> ให้ g(x) = 2x (ใช้ตอบข้อ 3-4)\n> โดยที่ x > 0\n3. หา g(1)\n4. หา g(2)\n")
+    assert [i.stem.splitlines()[0] for i in items] == [
+        "ให้ f(x) = x² (ใช้ตอบข้อ 1-2)", "ให้ f(x) = x² (ใช้ตอบข้อ 1-2)",
+        "ให้ g(x) = 2x (ใช้ตอบข้อ 3-4)", "ให้ g(x) = 2x (ใช้ตอบข้อ 3-4)"]
+    assert items[2].stem == "ให้ g(x) = 2x (ใช้ตอบข้อ 3-4)\nโดยที่ x > 0\nหา g(1)"
+    assert "g(x)" not in items[1].stem
+
+
+def test_a_lead_naming_its_items_stops_after_the_last():
+    items = tr.parse("> ใช้ข้อมูลต่อไปนี้ตอบข้อ 1 – 2 ให้ f(x) = x²\n1. หา f(1)\n2. หา f(2)\n"
+                     "3. หาการแปลงลาปลาซของ eˣ\n")
+    assert [i.stem for i in items] == [
+        "ใช้ข้อมูลต่อไปนี้ตอบข้อ 1 – 2 ให้ f(x) = x²\nหา f(1)",
+        "ใช้ข้อมูลต่อไปนี้ตอบข้อ 1 – 2 ให้ f(x) = x²\nหา f(2)", "หาการแปลงลาปลาซของ eˣ"]
+
+
+def test_dotted_sub_items_split_under_their_item():
+    items = tr.parse("25. จงแสดงวิธีทำ\n25.1 หา lim x→0 x [ก 1/25.1]\n   = 0\n"
+                     "25.2 หา f′(0) [ก 1/25.2]\n   = 1\n26. ข้อถัดไป 26.1 ไม่ใช่ข้อย่อย\n")
+    assert [(i.section, i.tag, i.answer) for i in items] == [
+        ("25.1", "ก 1/25.1", "0"), ("25.2", "ก 1/25.2", "1"), ("26", "", "")]
+    assert items[0].stem == "จงแสดงวิธีทำ\nหา lim x→0 x"
+
+
 def test_a_bracketed_interval_is_not_a_tag():
     it = tr.parse("1. แก้สมการบนช่วง [0, 2π]\n")[0]
     assert it.tag == "" and it.stem.endswith("[0, 2π]")
