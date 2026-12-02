@@ -79,6 +79,11 @@ def test_dotted_sub_items_split_under_their_item():
     assert items[0].stem == "จงแสดงวิธีทำ\nหา lim x→0 x"
 
 
+def test_a_sub_item_takes_its_own_tag_not_its_parents():
+    items = tr.parse("1. ให้ f(x) = x² [ก 1/1]\n1.1 หา f(1) [ก 1/1.1]\n   = 1\n")
+    assert (items[0].tag, items[0].stem) == ("ก 1/1.1", "ให้ f(x) = x²\nหา f(1)")
+
+
 def test_a_bracketed_interval_is_not_a_tag():
     it = tr.parse("1. แก้สมการบนช่วง [0, 2π]\n")[0]
     assert it.tag == "" and it.stem.endswith("[0, 2π]")

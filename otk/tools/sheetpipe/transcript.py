@@ -50,7 +50,7 @@ LEAD = re.compile(r"^>\s*(.*)$")
 PAGE = re.compile(r"^@p(\d+)\s*$")
 ITEM = re.compile(r"^(\d{1,3})\.\s+(.*)$")
 SUB = re.compile(r"^(\d{1,2})\)\s+(.*)$")
-SUB_DOTTED = re.compile(r"^(\d{1,3})\.(\d{1,2})\s+(.*)$")
+SUB_DOTTED = re.compile(r"^(\d{1,3})\.(\d{1,2})\.?\s+(.*)$")
 ANSWER = re.compile(r"^=\s*(.*)$")
 CHOICE = re.compile(r"\((\d)\)\s*(.*?)(?=\s+\(\d\)\s|$)")
 TAG = re.compile(r"[ \t]*\[([^\]\n]*(?:[ก-๙]|[A-Z]{2})[^\]\n]*)\][ \t]*$", re.MULTILINE)
@@ -138,8 +138,9 @@ def _serves(lead: str, number: int) -> bool:
 
 def _item(number: int, stem: str, node: _Node, section: str, page: int) -> Item:
     tag = ""
-    if m := TAG.search(stem):
-        tag, stem = m.group(1).strip(), stem[:m.start()] + stem[m.end():]
+    if tags := list(TAG.finditer(stem)):      # a sub-item's own tag is the last; drop its parent's
+        tag = tags[-1].group(1).strip()
+        stem = TAG.sub("", stem)
     figure = FIGURE in stem
     stem = re.sub(r"\s*\{figure\}\s*", " ", stem).strip()
     return Item(number=number, stem=stem, choices=dict(node.choices), tag=tag,
