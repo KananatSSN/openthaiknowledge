@@ -470,7 +470,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("triangle_type_picture_p6", "classify_by_sides_p6", "triangle_facts_p6",
          "right_triangle_other_angle_p6"),
         ("classify_triangle_by_angle", "construct_triangle_p6", "isosceles_base_angle_p6",
-         "isosceles_top_angle_p6"),
+         "isosceles_top_angle_p6", "triangle_kind_statement_p6"),
         ("triangle_missing_angle", "isosceles_side_from_perimeter_p6"),
     ),
     (B, "ป.6", "พื้นที่รูปสามเหลี่ยม"): (

@@ -269,4 +269,5 @@ def test_sheet_publication_manifest_is_frozen():
     # Slinky/coupled-pendulum laboratory adds fourteen generators.
     # First TPhO 2567 piston wave adds eleven generators.
     # Z-pinch adds nine generators.
-    assert len(REGISTRY) == 6092
+    # Salesian 4871 ข้อ 4 adds the triangle-kind statements set.
+    assert len(REGISTRY) == 6093

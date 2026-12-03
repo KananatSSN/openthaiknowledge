@@ -272,6 +272,87 @@ class TriangleFactsP6(ConceptBankType):
     ]
 
 
+SIDE_KINDS = ("ด้านเท่า", "หน้าจั่ว", "ด้านไม่เท่า")
+ANGLE_KINDS = ("มุมแหลม", "มุมฉาก", "มุมป้าน")
+
+
+def _kinds(angles: tuple[int, int, int], isosceles_exactly_two: bool) -> set[str]:
+    """The kinds a triangle with these angles has: equal angles face equal sides."""
+    a, b, c = sorted(angles)
+    equal = (a == b) + (b == c)
+    kinds = {"มุมแหลม" if c < 90 else "มุมฉาก" if c == 90 else "มุมป้าน"}
+    if equal == 2:
+        kinds |= {"ด้านเท่า"} | (set() if isosceles_exactly_two else {"หน้าจั่ว"})
+    elif equal == 1:
+        kinds.add("หน้าจั่ว")
+    else:
+        kinds.add("ด้านไม่เท่า")
+    return kinds
+
+
+def _every_triangle(exactly_two: bool) -> list[set[str]]:
+    """The kinds of every triangle with whole-degree angles."""
+    return [_kinds((a, b, 180 - a - b), exactly_two) for a in range(1, 179) for b in range(1, 180 - a)]
+
+
+def _holds(quantifier: str, first: str, second: str, kinds: list[set[str]]) -> bool:
+    """Whether "every / some / no triangle of kind ``first`` is of kind ``second``" holds."""
+    of_first = [k for k in kinds if first in k]
+    hits = sum(second in k for k in of_first)
+    return {"all": hits == len(of_first), "some": hits > 0, "none": hits == 0}[quantifier]
+
+
+def _sentence(quantifier: str, first: str, second: str) -> str:
+    if quantifier == "none":
+        return f"ไม่มีรูปสามเหลี่ยม{first}ที่เป็นรูปสามเหลี่ยม{second}"
+    word = "ทุกรูป" if quantifier == "all" else "บางรูป"
+    return f"รูปสามเหลี่ยม{first}{word}เป็นรูปสามเหลี่ยม{second}"
+
+
+def _statements() -> dict[tuple[str, str, str], bool]:
+    """Every statement whose truth does not hang on whether an equilateral triangle
+    counts as isosceles (textbooks differ), with that truth."""
+    out = {}
+    rules = [_every_triangle(False), _every_triangle(True)]
+    for first, second in [(s, a) for s in SIDE_KINDS for a in ANGLE_KINDS] + \
+            [(a, s) for a in ANGLE_KINDS for s in SIDE_KINDS]:
+        for quantifier in ("all", "some", "none"):
+            truths = {_holds(quantifier, first, second, kinds) for kinds in rules}
+            if len(truths) == 1:
+                out[(quantifier, first, second)] = truths.pop()
+    return out
+
+
+STATEMENTS = _statements()
+
+
+@question_type("math.triangle_kind_statement_p6", display_name={"th": "ข้อความเกี่ยวกับชนิดของรูปสามเหลี่ยมตามด้านและตามมุม"},
+               level=LEVEL, topic="ชนิดของรูปสามเหลี่ยม")
+class TriangleKindStatementP6(ChoiceType):
+    """Which one statement linking a kind by sides to a kind by angles is true (or
+    false). The paper's own item had two true choices and a key that was neither;
+    here every choice says "every", "some" or "no", so exactly one is right."""
+    PROVENANCE = Provenance("adapted", sources=(
+        "openthaiknowledge-bank/mathematics/level/primary-6/4871-6-2563-2-2.pdf, ข้อ 4",))
+
+    def compose(self, rng: Random):
+        want_true = rng.random() < 0.6
+        odd = rng.choice(sorted(k for k, truth in STATEMENTS.items() if truth == want_true))
+        others = [k for k, truth in STATEMENTS.items() if truth != want_true and k[1:] != odd[1:]]
+        quantifier, first, second = odd
+        # The commonest slip: "some" read as "every" (an acute triangle can be
+        # equilateral, so all acute triangles are), or the other way about. It is
+        # offered first whenever the swapped statement has the other truth.
+        swap = {"some": "all", "all": "some", "none": "some"}[quantifier]
+        lead = [k for k in [(swap, first, second)] if STATEMENTS.get(k) is not None
+                and STATEMENTS[k] != want_true]
+        rest = sorted(set(others) - set(lead))
+        rng.shuffle(rest)
+        picked = lead + [k for k in rest if all(k[1:] != p[1:] for p in lead)][:3 - len(lead)]
+        ask = "ข้อใดถูกต้อง" if want_true else "ข้อใดไม่ถูกต้อง"
+        return ask, _sentence(*odd), [_sentence(*k) for k in picked]
+
+
 @question_type("math.isosceles_side_from_perimeter_p6", display_name={"th": "หาความยาวด้านจากความยาวรอบรูปสามเหลี่ยม"},
                level=LEVEL, topic="ชนิดของรูปสามเหลี่ยม")
 class IsoscelesSideFromPerimeterP6(WordProblem):

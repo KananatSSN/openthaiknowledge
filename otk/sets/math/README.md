@@ -2,7 +2,7 @@
 
 # คณิตศาสตร์ (`math`)
 
-2,754 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
+2,755 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
 
 ## p1 — ป.1
 
@@ -105,7 +105,7 @@
 | [`ratio_and_scale`](p6/ratio_and_scale.py) | อัตราส่วนและมาตราส่วน | ค 1.1 ป.6/* | 13 |
 | [`solids`](p6/solids.py) | รูปเรขาคณิต 3 มิติ | ค 2.2 ป.6/* | 11 |
 | [`triangle_area`](p6/triangle_area.py) | พื้นที่รูปสามเหลี่ยม | ค 2.1 ป.6/* | 10 |
-| [`types_of_triangles`](p6/types_of_triangles.py) | ชนิดของรูปสามเหลี่ยม | ค 2.2 ป.6/* | 10 |
+| [`types_of_triangles`](p6/types_of_triangles.py) | ชนิดของรูปสามเหลี่ยม | ค 2.2 ป.6/* | 11 |
 | [`volume_and_surface_area`](p6/volume_and_surface_area.py) | ปริมาตรและพื้นที่ผิว | ค 2.1 ป.6/* | 16 |
 
 ## m1 — ม.1
