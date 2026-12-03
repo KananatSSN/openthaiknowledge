@@ -623,9 +623,7 @@
 		<span class="board-hint glass"
 			>{#if query || subjectFilter !== 'all'}<strong>{resultCount}</strong>
 				{text('ชุดโจทย์ที่พบ', 'matching sets')} <span>·</span>{/if}{text('ลากหรือกด', 'Drag or press')}
-			<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd
-				>→</kbd
-			>
+			<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd>
 			{text('เพื่อเลื่อน', 'to pan')} <span>·</span> {text('หมุนล้อเมาส์เพื่อซูม', 'Scroll to zoom')}</span
 		>
 		<div class="zoom-controls glass">
