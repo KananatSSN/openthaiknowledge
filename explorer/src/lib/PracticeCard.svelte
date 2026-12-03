@@ -37,6 +37,7 @@
 	let picked = $state<number | null>(null);
 	let checked = $state(false);
 	let hinted = $state(false);
+	let hintOpen = $state(false);
 	let results = $state<Result[]>([]);
 	let started = $state(0);
 	let finished = $state(0);
@@ -98,6 +99,7 @@
 		picked = null;
 		checked = false;
 		hinted = false;
+		hintOpen = false;
 		started = Date.now();
 		finished = 0;
 		card?.focus();
@@ -105,16 +107,13 @@
 	function check() {
 		if (picked === null || checked || !question) return;
 		checked = true;
+		hintOpen = false;
 		results.push({
 			question: order[position],
 			picked,
 			correct: picked === question.answer,
 			hinted
 		});
-		// Bring the feedback into view inside the card, not the page.
-		tick().then(() =>
-			body?.querySelector('.feedback')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
-		);
 	}
 	function next() {
 		if (!checked) return;
@@ -122,6 +121,7 @@
 		picked = null;
 		checked = false;
 		hinted = false;
+		hintOpen = false;
 		if (position >= order.length) finished = Date.now();
 		body?.scrollTo({ top: 0 });
 		card?.focus();
@@ -137,7 +137,7 @@
 		const choice = '12345678'.indexOf(event.key) >= 0
 			? '12345678'.indexOf(event.key)
 			: LABELS.indexOf(event.key);
-		if (choice >= 0 && choice < question.choices.length && !checked) {
+		if (choice >= 0 && choice < question.choices.length && !checked && !hintOpen) {
 			picked = choice;
 			event.preventDefault();
 		} else if (event.key === 'Enter') {
@@ -299,50 +299,66 @@
 				</div>
 			{:else if question}
 				<div class="stem"><ContentBlocks blocks={question.stem} /></div>
-				<div class="choices">
-					{#each question.choices as choice, i (i)}
-						<button
-							class="choice"
-							class:picked={picked === i && !checked}
-							class:right={checked && i === question.answer}
-							class:wrong={checked && i === picked && i !== question.answer}
-							class:faded={checked && i !== question.answer && i !== picked}
-							disabled={checked}
-							onclick={() => (picked = i)}
-							aria-pressed={picked === i}
-						>
-							<span class="letter">{LABELS[i] ?? i + 1}</span>
-							<span class="content"><ContentBlocks blocks={choice.content} /></span>
-							{#if checked && i === question.answer}<span class="mark">✓</span>{/if}
-							{#if checked && i === picked && i !== question.answer}<span class="mark">✗</span>{/if}
-						</button>
-					{/each}
-				</div>
-
-				{#if checked}
-					<div class="feedback" class:good={picked === question.answer} aria-live="polite">
-						{#if picked === question.answer}<strong>{t('ถูกต้อง!', 'Correct!')}</strong>
-						{:else}<strong
-								>{t(
-									`ยังไม่ถูก คำตอบคือ ${LABELS[question.answer]}.`,
-									`Not quite. The answer is ${LABELS[question.answer]}.`
-								)}</strong
+				<!-- The feedback and the hint open over the choices, in the same space:
+				     the card never changes size while a question is answered. -->
+				<div class="answer-area">
+					<div class="choices" inert={checked || hintOpen}>
+						{#each question.choices as choice, i (i)}
+							<button
+								class="choice"
+								class:picked={picked === i && !checked}
+								class:right={checked && i === question.answer}
+								class:wrong={checked && i === picked && i !== question.answer}
+								disabled={checked}
+								onclick={() => (picked = i)}
+								aria-pressed={picked === i}
 							>
-							{#if picked !== null && mistakeName(question.mistakes[picked])}<p>
+								<span class="letter">{LABELS[i] ?? i + 1}</span>
+								<span class="content"><ContentBlocks blocks={choice.content} /></span>
+							</button>
+						{/each}
+					</div>
+
+					{#if checked && picked !== null}
+						<div class="layer feedback" class:good={picked === question.answer} aria-live="polite">
+							<strong class="verdict"
+								>{picked === question.answer
+									? `✓ ${t('ถูกต้อง!', 'Correct!')}`
+									: `✗ ${t('ยังไม่ถูก', 'Not quite')}`}</strong
+							>
+							<div class="answers">
+								{#if picked !== question.answer}<div class="answer-row wrong">
+										<span class="row-label">{t('คุณตอบ', 'You chose')}</span>
+										<span class="letter">{LABELS[picked]}</span>
+										<span class="content"><ContentBlocks blocks={question.choices[picked].content} /></span>
+									</div>{/if}
+								<div class="answer-row right">
+									<span class="row-label">{t('คำตอบที่ถูก', 'Answer')}</span>
+									<span class="letter">{LABELS[question.answer]}</span>
+									<span class="content"
+										><ContentBlocks blocks={question.choices[question.answer].content} /></span
+									>
+								</div>
+							</div>
+							{#if picked !== question.answer && mistakeName(question.mistakes[picked])}<p class="slip">
 									{t('ตัวเลือกที่เลือกมาจาก:', 'Your choice comes from:')}
 									<em>{mistakeName(question.mistakes[picked])}</em>
-								</p>{/if}{/if}
-						{#if question.hint?.length}<div class="hint">
-								<span>{t('วิธีคิด', 'How to think')}</span><ContentBlocks blocks={question.hint} />
-							</div>{/if}
-					</div>
-				{:else if hinted && question.hint?.length}
-					<div class="feedback hint-only">
-						<div class="hint">
-							<span>{t('คำใบ้', 'Hint')}</span><ContentBlocks blocks={question.hint} />
+								</p>{/if}
+							{#if question.hint?.length}<div class="hint">
+									<span>{t('วิธีคิด', 'How to think')}</span><ContentBlocks blocks={question.hint} />
+								</div>{/if}
 						</div>
-					</div>
-				{/if}
+					{:else if hintOpen && question.hint?.length}
+						<div class="layer hint-layer">
+							<div class="hint">
+								<span>{t('คำใบ้', 'Hint')}</span><ContentBlocks blocks={question.hint} />
+							</div>
+							<button class="secondary" onclick={() => (hintOpen = false)}
+								>{t('กลับไปเลือกคำตอบ', 'Back to the choices')}</button
+							>
+						</div>
+					{/if}
+				</div>
 
 			{/if}
 		</div>
@@ -350,9 +366,12 @@
 			<!-- Outside the scrolling body: the next step stays on screen however long
 			     the feedback grows. -->
 			<div class="controls">
-				{#if !checked && question.hint?.length && !hinted}<button
+				{#if !checked && question.hint?.length && !hintOpen}<button
 						class="ghost"
-						onclick={() => (hinted = true)}>💡 {t('ขอคำใบ้', 'Hint')}</button
+						onclick={() => {
+							hinted = true;
+							hintOpen = true;
+						}}>💡 {hinted ? t('ดูคำใบ้อีกครั้ง', 'Show the hint') : t('ขอคำใบ้', 'Hint')}</button
 					>{:else}<span></span>{/if}
 				{#if checked}<button class="primary" onclick={next}
 						>{position + 1 < order.length
@@ -383,7 +402,8 @@
 		display: flex;
 		flex-direction: column;
 		width: min(780px, 100%);
-		max-height: min(860px, 100%);
+		/* One height for every question and every state: nothing resizes. */
+		height: min(700px, 100%);
 		background: #fff;
 		border-radius: 20px;
 		box-shadow: 0 24px 70px rgba(40, 30, 80, 0.28);
@@ -478,7 +498,10 @@
 		color: #d9534f;
 	}
 	.body {
+		display: flex;
+		flex-direction: column;
 		flex: 1;
+		min-height: 0;
 		overflow-y: auto;
 		padding: 22px 22px 22px;
 	}
@@ -531,9 +554,6 @@
 		border-color: #d9534f;
 		background: #fdf0ef;
 	}
-	.choice.faded {
-		opacity: 0.55;
-	}
 	.choice:disabled {
 		cursor: default;
 	}
@@ -565,43 +585,74 @@
 		flex: 1;
 		min-width: 0;
 	}
-	.mark {
-		font-weight: 700;
-		font-size: 18px;
+	.answer-area {
+		position: relative;
+		flex: 1 0 auto;
 	}
-	.right .mark {
-		color: #2f9e6e;
-	}
-	.wrong .mark {
-		color: #d9534f;
-	}
-	.feedback {
-		margin-top: 16px;
-		padding: 14px 16px;
+	.layer {
+		position: absolute;
+		inset: 0;
+		overflow-y: auto;
+		padding: 16px 18px;
 		border-radius: 14px;
-		background: #fdf3f2;
 		border: 1px solid #f3d3d1;
+		background: #fdf6f5;
 		font-size: 15px;
 		line-height: 1.7;
+		animation: appear 0.15s ease-out;
+	}
+	@keyframes appear {
+		from {
+			opacity: 0;
+		}
 	}
 	.feedback.good {
-		background: #eef8f3;
+		background: #f1f9f5;
 		border-color: #cbe9da;
 	}
-	.feedback.hint-only {
-		background: #fffaeb;
+	.hint-layer {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 14px;
+		background: #fffbef;
 		border-color: #f2e3b3;
 	}
-	.feedback strong {
+	.verdict {
+		display: block;
+		font-size: 18px;
 		color: #b23b37;
 	}
-	.feedback.good strong {
+	.feedback.good .verdict {
 		color: #237a54;
 	}
-	.feedback p {
-		margin: 4px 0 0;
+	.answers {
+		display: grid;
+		gap: 6px;
+		margin: 10px 0;
 	}
-	.feedback em {
+	.answer-row {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 6px 12px;
+		border-radius: 10px;
+		background: #fff;
+		border: 1.5px solid #cbe9da;
+	}
+	.answer-row.wrong {
+		border-color: #f0c4c1;
+	}
+	.row-label {
+		flex-shrink: 0;
+		width: 6.5rem;
+		font-size: 12px;
+		color: #756b80;
+	}
+	.slip {
+		margin: 0 0 6px;
+	}
+	.slip em {
 		font-style: normal;
 		font-weight: 600;
 	}
@@ -611,9 +662,6 @@
 		align-items: center;
 		gap: 8px;
 		margin-top: 8px;
-	}
-	.hint-only .hint {
-		margin-top: 0;
 	}
 	.hint > span {
 		font-size: 12px;
