@@ -41,7 +41,11 @@
 	let results = $state<Result[]>([]);
 	let started = $state(0);
 	let finished = $state(0);
-	let showInfo = $state(false);
+	// The panel over the questions: the set's details, or the worksheet picker.
+	let panel = $state<'' | 'info' | 'sheet'>('');
+	// The sets a worksheet mixes: every set in the topic until the visitor chooses.
+	let chosen = $state<string[]>([]);
+	const topicKeys = $derived(topicItems.map((item) => item.key));
 	let card = $state<HTMLElement>();
 	let body = $state<HTMLElement>();
 
@@ -70,7 +74,7 @@
 		const key = set.key;
 		detail = null;
 		failed = false;
-		showInfo = false;
+		panel = '';
 		order = [];
 		loadSet(fetch, key)
 			.then((loaded) => {
@@ -84,6 +88,14 @@
 		tick().then(() => card?.focus());
 	});
 
+	$effect(() => {
+		chosen = [...topicKeys];
+	});
+	function toggleSet(key: string) {
+		chosen = chosen.includes(key)
+			? chosen.filter((other) => other !== key)
+			: topicKeys.filter((other) => other === key || chosen.includes(other));
+	}
 	function shuffle(list: number[]) {
 		const out = [...list];
 		for (let i = out.length - 1; i > 0; i--) {
@@ -129,11 +141,11 @@
 	function keys(event: KeyboardEvent) {
 		if (event.key === 'Escape') {
 			event.stopPropagation();
-			if (showInfo) showInfo = false;
+			if (panel) panel = '';
 			else onclose();
 			return;
 		}
-		if (!question || showInfo || event.metaKey || event.ctrlKey || event.altKey) return;
+		if (!question || panel || event.metaKey || event.ctrlKey || event.altKey) return;
 		const choice = '12345678'.indexOf(event.key) >= 0
 			? '12345678'.indexOf(event.key)
 			: LABELS.indexOf(event.key);
@@ -181,16 +193,23 @@
 					onclick={() => following && onselect(following.key)}
 					aria-label={t('ชุดถัดไปในหัวข้อนี้', 'Next set in this topic')}
 					title={following?.display_name}>›</button
-				><DownloadSheet setKey={set.key} compact /><button
-					class:on={showInfo}
-					onclick={() => (showInfo = !showInfo)}
-					aria-pressed={showInfo}
+				><button
+					class="sheet-button"
+					class:on={panel === 'sheet'}
+					onclick={() => (panel = panel === 'sheet' ? '' : 'sheet')}
+					aria-pressed={panel === 'sheet'}
+					aria-label={t('ดาวน์โหลดใบงาน PDF', 'Download worksheet PDF')}
+					title={t('ดาวน์โหลดใบงาน PDF', 'Download worksheet PDF')}>⤓</button
+				><button
+					class:on={panel === 'info'}
+					onclick={() => (panel = panel === 'info' ? '' : 'info')}
+					aria-pressed={panel === 'info'}
 					aria-label={t('รายละเอียดชุดโจทย์', 'Set details')}>ⓘ</button
 				><button onclick={onclose} aria-label={t('ปิด', 'Close')}>×</button>
 			</div>
 		</header>
 
-		{#if order.length && !showInfo}
+		{#if order.length && !panel}
 			<div class="progress" aria-hidden="true">
 				{#each order as _, i (i)}<span
 						class:now={i === position && !done}
@@ -209,7 +228,39 @@
 		{/if}
 
 		<div class="body" bind:this={body}>
-			{#if showInfo}
+			{#if panel === 'sheet'}
+				<div class="sheet">
+					<h3>{t('ดาวน์โหลดใบงาน PDF', 'Download a worksheet PDF')}</h3>
+					<p class="sheet-note">
+						{t(
+							'เลือกชุดโจทย์ที่จะรวมในใบงาน โจทย์จะสลับกันมาจากทุกชุดที่เลือก ได้โจทย์ 1 หน้า และเฉลย 1 หน้า',
+							'Choose the sets to mix. Questions take turns from each chosen set: a page of problems and a page of answers.'
+						)}
+					</p>
+					<div class="sheet-shortcuts">
+						<button class="link" onclick={() => (chosen = [...topicKeys])}
+							>{t('เลือกทั้งหมด', 'All sets')}</button
+						>
+						<button class="link" onclick={() => (chosen = [set.key])}
+							>{t('เฉพาะชุดนี้', 'Only this set')}</button
+						>
+						<span>{t(`เลือกแล้ว ${chosen.length} / ${topicKeys.length}`, `${chosen.length} of ${topicKeys.length} chosen`)}</span>
+					</div>
+					<ul class="sheet-sets">
+						{#each topicItems as item (item.key)}<li>
+								<label class:current={item.key === set.key}
+									><input
+										type="checkbox"
+										checked={chosen.includes(item.key)}
+										onchange={() => toggleSet(item.key)}
+									/><span class="set-name">{item.display_name}</span
+									>{#if item.key === set.key}<small class="this">{t('ชุดนี้', 'this set')}</small
+										>{/if}<small>{item.learning_stage_label}</small></label
+								>
+							</li>{/each}
+					</ul>
+				</div>
+			{:else if panel === 'info'}
 				<div class="info">
 					<dl>
 						<dt>{t('ระดับการเรียนรู้', 'Learning stage')}</dt>
@@ -246,7 +297,7 @@
 									><span>{item.display_name}</span><small>{item.learning_stage_label}</small></button
 								>{/each}
 						</div>{/if}
-					<button class="primary back" onclick={() => (showInfo = false)}
+					<button class="primary back" onclick={() => (panel = '')}
 						>{t('กลับไปทำโจทย์', 'Back to the questions')}</button
 					>
 				</div>
@@ -290,7 +341,9 @@
 								>{t('ชุดถัดไป', 'Next set')}: {following.display_name} →</button
 							>{/if}
 					</div>
-					<DownloadSheet setKey={set.key} />
+					<button class="secondary sheet-open" onclick={() => (panel = 'sheet')}
+						>⤓ {t('ดาวน์โหลดใบงาน PDF', 'Download a worksheet PDF')}</button
+					>
 				</div>
 			{:else if question}
 				<div class="stem"><ContentBlocks blocks={question.stem} /></div>
@@ -361,7 +414,11 @@
 
 			{/if}
 		</div>
-		{#if question && !showInfo}
+		{#if panel === 'sheet'}
+			<!-- Pinned like the answer buttons: always in view, however long the list. -->
+			<div class="controls sheet-footer"><DownloadSheet keys={chosen} /></div>
+		{/if}
+		{#if question && !panel}
 			<!-- Outside the scrolling body: the next step stays on screen however long
 			     the feedback grows. -->
 			<div class="controls">
@@ -813,6 +870,89 @@
 		color: #7560c9;
 		font-size: 13px;
 		font-weight: 600;
+	}
+	.sheet h3 {
+		margin: 0 0 4px;
+		font-size: 17px;
+		color: #4d425c;
+	}
+	.sheet-note {
+		margin: 0 0 14px;
+		font-size: 13px;
+		color: #756b80;
+		line-height: 1.7;
+	}
+	.sheet-shortcuts {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		margin-bottom: 8px;
+		font-size: 13px;
+	}
+	.sheet-shortcuts span {
+		margin-left: auto;
+		color: #9a90a8;
+	}
+	button.link {
+		padding: 0;
+		border: 0;
+		background: none;
+		font: inherit;
+		color: #7560c9;
+		font-weight: 600;
+		cursor: pointer;
+	}
+	.sheet-sets {
+		margin: 0 0 14px;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 2px;
+	}
+	.sheet-sets label {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 6px 10px;
+		border-radius: 8px;
+		font-size: 14px;
+		cursor: pointer;
+	}
+	.sheet-sets label:hover {
+		background: #f6f3fa;
+	}
+	.sheet-sets input {
+		width: 16px;
+		height: 16px;
+		accent-color: #7560c9;
+	}
+	.set-name {
+		flex: 1;
+	}
+	.sheet-sets small {
+		color: #9a90a8;
+		font-size: 12px;
+	}
+	.sheet-sets small.this {
+		color: #7560c9;
+		font-weight: 600;
+	}
+	.actions .sheet-button {
+		background: #18766f;
+		color: #fff;
+	}
+	.actions .sheet-button:hover,
+	.actions .sheet-button.on {
+		background: #136159;
+		color: #fff;
+	}
+	.sheet-footer {
+		display: block;
+		padding-top: 4px;
+		padding-bottom: 6px;
+	}
+	.sheet-open {
+		align-self: flex-start;
 	}
 	.related {
 		display: grid;

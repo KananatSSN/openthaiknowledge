@@ -17,9 +17,10 @@ a copy button on every code block, including the set-up prompt contributors
 paste into their agent. Edit the README, not the page.
 
 Each set's card has a **Download worksheet PDF** button (⤓ in its header, and on the
-round's summary). One click gives one
-PDF: a page of freshly drawn problems from that set, with the openthaiknowledge
-mark in the header, and a page of answers. There is nothing to configure.
+round's summary). It lists the sets in the topic, all ticked; untick any, or keep
+only this one. One click gives one PDF: a page of freshly drawn problems taken in
+turn from the chosen sets, with the openthaiknowledge mark in the header, and a
+page of answers.
 
 Practice here is a quick try of a set, not a course: there are no accounts and
 nothing is saved, so closing the card forgets the round. Progress, ranking and
@@ -28,9 +29,9 @@ real practice stay in TutorRank.
 The site itself is plain files: `python -m otk.tools.explorer_data` writes
 everything it shows into `static/data/` (git-ignored, about 170 MB; each set's file is loaded only when it is opened). The only
 server is the one behind the PDF button, `python -m otk.tools.explorer_pdf
---serve`, which draws each sheet with otk's own renderer. It takes nothing but a
-set key, draws one sheet at a time, and gives each visitor one sheet every 30
-seconds (by Cloudflare's `CF-Connecting-IP`, which nginx passes on); the button
+--serve`, which draws each sheet with otk's own renderer. It takes nothing but
+set keys (`?key=A&key=B`, at most 60), draws one sheet at a time, and gives each
+visitor one sheet every 10 seconds (by Cloudflare's `CF-Connecting-IP`, which nginx passes on); the button
 counts the wait down.
 
 ## Develop
@@ -50,6 +51,7 @@ forwards `/api/` to it:
 ```bash
 python -m otk.tools.explorer_pdf --serve           # http://127.0.0.1:8000
 python -m otk.tools.explorer_pdf KEY sheet.pdf     # or one sheet straight to a file
+python -m otk.tools.explorer_pdf KEY,KEY sheet.pdf # mixed from several sets
 ```
 
 ## Host it (Docker and Cloudflare Tunnel)
