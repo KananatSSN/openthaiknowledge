@@ -2,7 +2,7 @@
 
 # Problem sets by unit
 
-6,092 sets in 1,316 unit files. Each subject's `README.md` lists its units with their indicators.
+6,093 sets in 1,316 unit files. Each subject's `README.md` lists its units with their indicators.
 
 ## math — คณิตศาสตร์
 
@@ -107,7 +107,7 @@
 | [`ratio_and_scale.py`](math/p6/ratio_and_scale.py) | อัตราส่วนและมาตราส่วน | `math.write_ratio_p6`, `math.equivalent_ratio_p6`, `math.map_scale`, `math.ratio_word_problem_p6`, `math.ratio_share_p6`, `math.scale_to_km_p6`, `math.scale_to_map_p6`, `math.ratio_lowest_terms_p6`, `math.ratio_other_part_p6`, `math.share_three_ways_p6`, `math.non_equivalent_ratio_p6`, `math.principal_interest_ratio_p6`, `math.ratio_from_difference_p6` |
 | [`solids.py`](math/p6/solids.py) | รูปเรขาคณิต 3 มิติ | `math.solid_counts_picture_p6`, `math.solid_faces_edges_vertices`, `math.net_to_solid_p6`, `math.euler_formula`, `math.solid_from_description_p6`, `math.pyramid_counts_p6`, `math.curved_surface_p6`, `math.euler_missing_count_p6`, `math.objects_as_solids_p6`, `math.cross_section_p6`, `math.axial_cylinder_section_p6` |
 | [`triangle_area.py`](math/p6/triangle_area.py) | พื้นที่รูปสามเหลี่ยม | `math.triangle_area`, `math.triangle_area_figure_p6`, `math.triangle_missing_side_p6`, `math.composite_area_p6`, `math.triangle_area_word_p6`, `math.composite_area_figure_p6`, `math.right_triangle_area_p6`, `math.largest_triangle_area_p6`, `math.rectangle_minus_triangle_p6`, `math.two_triangles_one_base_p6` |
-| [`types_of_triangles.py`](math/p6/types_of_triangles.py) | ชนิดของรูปสามเหลี่ยม | `math.triangle_type_picture_p6`, `math.classify_triangle_by_angle`, `math.construct_triangle_p6`, `math.triangle_missing_angle`, `math.classify_by_sides_p6`, `math.isosceles_base_angle_p6`, `math.isosceles_top_angle_p6`, `math.right_triangle_other_angle_p6`, `math.triangle_facts_p6`, `math.isosceles_side_from_perimeter_p6` |
+| [`types_of_triangles.py`](math/p6/types_of_triangles.py) | ชนิดของรูปสามเหลี่ยม | `math.triangle_type_picture_p6`, `math.classify_triangle_by_angle`, `math.construct_triangle_p6`, `math.triangle_missing_angle`, `math.classify_by_sides_p6`, `math.isosceles_base_angle_p6`, `math.isosceles_top_angle_p6`, `math.right_triangle_other_angle_p6`, `math.triangle_facts_p6`, `math.triangle_kind_statement_p6`, `math.isosceles_side_from_perimeter_p6` |
 | [`volume_and_surface_area.py`](math/p6/volume_and_surface_area.py) | ปริมาตรและพื้นที่ผิว | `math.prism_volume`, `math.cube_surface_area`, `math.composite_box_volume_p6`, `math.water_level_p6`, `math.box_surface_area_p6`, `math.cube_edge_from_volume_p6`, `math.open_box_surface_p6`, `math.box_doubled_p6`, `math.height_from_base_area_p6`, `math.cube_edge_from_surface_p6`, `math.box_volume_sentence_p6`, `math.cube_litres_sentence_p6`, `math.box_dimension_sentence_p6`, `math.mixed_box_cost_sentence_p6`, `math.multiple_cube_volume_p6`, `math.cuboid_capacity_extreme_p6` |
 
 ### m1 — ม.1
