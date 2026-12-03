@@ -122,6 +122,28 @@ def test_tex_that_mathtext_lacks_is_renamed_or_printed_as_written():
     assert pieces == [(r"\begin{array}{c} 1 \end{array}", False)]   # no $: plain text
 
 
+@pytest.mark.parametrize("tex, expected", [
+    (r"\square - 11 = 45", "\u25a1 - 11 = 45"),        # the fill-in box, not the word
+    (r"\tfrac12mv^2", r"\frac{1}{2}mv^2"),
+    (r"\frac NV", r"\frac{N}{V}"),
+    (r"\frac\theta n", r"\frac{\theta}{n}"),
+    (r"\frac1{r^2}", r"\frac{1}{r^2}"),
+    (r"\sqrt2 + \sqrt[3]a", r"\sqrt{2} + \sqrt[3]{a}"),
+    (r"\frac{\frac12}{3}", r"\frac{\frac{1}{2}}{3}"),
+    (r"\mathcal E_1", r"\mathcal{E}_1"),
+    (r"N\pmod 9", r"N\ (\mathrm{mod}\ {9})"),
+    (r"p \lor q \land r", r"p \vee q \wedge r"),
+    (r"\big(x\big)", "(x)"),
+])
+def test_katex_spellings_become_mathtext_that_sets(tex, expected):
+    assert explorer_sheet._mathtext(tex) == expected
+
+
+def test_a_fill_in_box_prints_as_a_box():
+    pieces = explorer_sheet._pieces([("text", "จำนวนใดเติมใน "), ("math", r"\square - 11 = 45")])
+    assert "\\square" not in "".join(piece for piece, _ in pieces)
+
+
 def test_short_options_share_a_line():
     four = [[("text", "1 อะตอม")], [("text", "2 อะตอม")], [("text", "3 อะตอม")],
             [("text", "4 อะตอม")]]

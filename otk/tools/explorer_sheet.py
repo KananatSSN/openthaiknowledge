@@ -348,7 +348,80 @@ _TEX_ALIASES = [(re.compile(rf"\\{old}(?![A-Za-z])"), new) for old, new in (
     ("ge", r"\\geq"), ("le", r"\\leq"), ("ne", r"\\neq"), ("dfrac", r"\\frac"),
     ("tfrac", r"\\frac"), ("text", r"\\mathrm"), ("textrm", r"\\mathrm"),
     ("operatorname", r"\\mathrm"), ("lbrace", r"\\{"), ("rbrace", r"\\}"),
-    ("dots", r"\\ldots"), ("implies", r"\\Rightarrow"), ("iff", r"\\Leftrightarrow"))]
+    ("dots", r"\\ldots"), ("implies", r"\\Rightarrow"), ("iff", r"\\Leftrightarrow"),
+    # The blank box of a fill-in sentence: mathtext has the character, not the command.
+    ("square", "\u25a1"), ("Box", "\u25a1"),
+    ("lor", r"\\vee"), ("land", r"\\wedge"), ("bmod", r"\\ \\mathrm{mod}\\ "),
+    # Delimiter sizes and a box around an answer: drop them, keep what they hold.
+    ("bigl", ""), ("bigr", ""), ("Bigl", ""), ("Bigr", ""), ("big", ""), ("Big", ""),
+    ("biggl", ""), ("biggr", ""), ("bigg", ""), ("Bigg", ""), ("boxed", ""),
+    ("textstyle", ""), ("displaystyle", ""))]
+
+# Commands whose arguments KaTeX lets go without braces (\frac12, \sqrt2,
+# \mathcal E) and the number of arguments each takes; mathtext wants braces.
+_BRACED_ARGS = {"frac": 2, "sqrt": 1, "pmod": 1, "mathcal": 1, "mathbf": 1, "mathrm": 1,
+                "mathit": 1, "mathsf": 1, "mathbb": 1, "dot": 1, "ddot": 1, "hat": 1,
+                "bar": 1, "vec": 1, "tilde": 1, "overline": 1}
+_COMMAND = re.compile(r"\\([A-Za-z]+)|\\.")
+
+
+def _group_end(tex: str, start: int) -> int:
+    """Index just past the ``{...}`` group that opens at ``start``."""
+    depth = 0
+    for i in range(start, len(tex)):
+        if tex[i] == "\\":
+            continue
+        if tex[i] == "{" and (i == 0 or tex[i - 1] != "\\"):
+            depth += 1
+        elif tex[i] == "}" and tex[i - 1] != "\\":
+            depth -= 1
+            if depth == 0:
+                return i + 1
+    return len(tex)
+
+
+def _brace_args(tex: str) -> str:
+    """``tex`` with every argument of a command in ``_BRACED_ARGS`` in braces."""
+    out, i = [], 0
+    while i < len(tex):
+        m = _COMMAND.match(tex, i)
+        if not m:
+            if tex[i] == "{":
+                end = _group_end(tex, i)
+                out.append("{" + _brace_args(tex[i + 1:end - 1]) + "}")
+                i = end
+            else:
+                out.append(tex[i])
+                i += 1
+            continue
+        name, i = m.group(1), m.end()
+        if name not in _BRACED_ARGS:
+            out.append(m.group(0))
+            continue
+        out.append(r"\ (\mathrm{mod}\ " if name == "pmod" else m.group(0))
+        if name == "sqrt" and tex[i:i + 1] == "[":
+            close = tex.find("]", i)
+            if close < 0:
+                break
+            out.append(tex[i:close + 1])
+            i = close + 1
+        for _ in range(_BRACED_ARGS[name]):
+            while i < len(tex) and tex[i] == " ":
+                i += 1
+            if i >= len(tex):
+                break
+            if tex[i] == "{":
+                end = _group_end(tex, i)
+                arg = tex[i + 1:end - 1]
+            else:
+                arg_m = _COMMAND.match(tex, i)
+                end = arg_m.end() if arg_m else i + 1
+                arg = tex[i:end]
+            out.append("{" + _brace_args(arg) + "}")
+            i = end
+        if name == "pmod":
+            out.append(")")
+    return "".join(out)
 
 
 @lru_cache(maxsize=4096)
@@ -356,6 +429,7 @@ def _mathtext(tex: str) -> str | None:
     """``tex`` as mathtext can set it, or None when it cannot (an array, say)."""
     for pattern, new in _TEX_ALIASES:
         tex = pattern.sub(new, tex)
+    tex = _brace_args(tex)
     try:
         _MATH_PARSER.parse(f"${tex}$", dpi=72, prop=FontProperties(size=10))
     except ValueError:
