@@ -320,7 +320,13 @@
 								<span class="badge" aria-hidden="true">{picked === question.answer ? '✓' : '✗'}</span
 								>{picked === question.answer ? t('ถูกต้อง', 'Correct') : t('ยังไม่ถูก', 'Not quite')}
 							</p>
-							{#if picked !== question.answer}
+							{#if picked === question.answer}
+								<p class="line">
+									{t('คำตอบคือ', 'The answer is')}
+									<b>{LABELS[question.answer]}.</b>
+									<ContentBlocks blocks={question.choices[question.answer].content} />
+								</p>
+							{:else}
 								<p class="line">
 									{t('คำตอบที่ถูกคือ', 'The answer is')}
 									<b>{LABELS[question.answer]}.</b>
@@ -621,7 +627,6 @@
 	}
 	.good .verdict {
 		color: #237a54;
-		margin-bottom: 0;
 	}
 	.badge {
 		display: grid;
