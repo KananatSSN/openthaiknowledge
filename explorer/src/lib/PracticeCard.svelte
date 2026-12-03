@@ -320,39 +320,37 @@
 					</div>
 
 					{#if checked && picked !== null}
-						<div class="layer feedback" class:good={picked === question.answer} aria-live="polite">
-							<strong class="verdict"
-								>{picked === question.answer
-									? `✓ ${t('ถูกต้อง!', 'Correct!')}`
-									: `✗ ${t('ยังไม่ถูก', 'Not quite')}`}</strong
-							>
-							<div class="answers">
-								{#if picked !== question.answer}<div class="answer-row wrong">
-										<span class="row-label">{t('คุณตอบ', 'You chose')}</span>
-										<span class="letter">{LABELS[picked]}</span>
-										<span class="content"><ContentBlocks blocks={question.choices[picked].content} /></span>
-									</div>{/if}
-								<div class="answer-row right">
-									<span class="row-label">{t('คำตอบที่ถูก', 'Answer')}</span>
-									<span class="letter">{LABELS[question.answer]}</span>
-									<span class="content"
-										><ContentBlocks blocks={question.choices[question.answer].content} /></span
-									>
-								</div>
-							</div>
-							{#if picked !== question.answer && mistakeName(question.mistakes[picked])}<p class="slip">
-									{t('ตัวเลือกที่เลือกมาจาก:', 'Your choice comes from:')}
-									<em>{mistakeName(question.mistakes[picked])}</em>
-								</p>{/if}
-							{#if question.hint?.length}<div class="hint">
-									<span>{t('วิธีคิด', 'How to think')}</span><ContentBlocks blocks={question.hint} />
-								</div>{/if}
+						<div class="layer" class:good={picked === question.answer} aria-live="polite">
+							<p class="verdict">
+								<span class="badge" aria-hidden="true">{picked === question.answer ? '✓' : '✗'}</span
+								>{picked === question.answer ? t('ถูกต้อง', 'Correct') : t('ยังไม่ถูก', 'Not quite')}
+							</p>
+							{#if picked !== question.answer}
+								<p class="line">
+									{t('คำตอบที่ถูกคือ', 'The answer is')}
+									<b>{LABELS[question.answer]}.</b>
+									<ContentBlocks blocks={question.choices[question.answer].content} />
+								</p>
+								<p class="line muted">
+									{t('คุณเลือก', 'You chose')}
+									{LABELS[picked]}.
+									<ContentBlocks blocks={question.choices[picked].content} />
+									{#if mistakeName(question.mistakes[picked])}<span class="slip"
+											>· {mistakeName(question.mistakes[picked])}</span
+										>{/if}
+								</p>
+							{/if}
+							{#if question.hint?.length}<section class="method">
+									<h4>{t('วิธีคิด', 'How to think')}</h4>
+									<div class="method-body"><ContentBlocks blocks={question.hint} /></div>
+								</section>{/if}
 						</div>
 					{:else if hintOpen && question.hint?.length}
 						<div class="layer hint-layer">
-							<div class="hint">
-								<span>{t('คำใบ้', 'Hint')}</span><ContentBlocks blocks={question.hint} />
-							</div>
+							<section class="method first">
+								<h4>💡 {t('คำใบ้', 'Hint')}</h4>
+								<div class="method-body"><ContentBlocks blocks={question.hint} /></div>
+							</section>
 							<button class="secondary" onclick={() => (hintOpen = false)}
 								>{t('กลับไปเลือกคำตอบ', 'Back to the choices')}</button
 							>
@@ -589,16 +587,17 @@
 		position: relative;
 		flex: 1 0 auto;
 	}
+	/* Feedback and hint: one panel, one type scale, no boxes inside it. */
 	.layer {
 		position: absolute;
 		inset: 0;
 		overflow-y: auto;
-		padding: 16px 18px;
+		padding: 20px 22px;
 		border-radius: 14px;
-		border: 1px solid #f3d3d1;
-		background: #fdf6f5;
+		background: #fdf5f4;
 		font-size: 15px;
-		line-height: 1.7;
+		line-height: 1.75;
+		color: #3f3a4a;
 		animation: appear 0.15s ease-out;
 	}
 	@keyframes appear {
@@ -606,67 +605,80 @@
 			opacity: 0;
 		}
 	}
-	.feedback.good {
-		background: #f1f9f5;
-		border-color: #cbe9da;
+	.layer.good {
+		background: #f0f8f4;
 	}
 	.hint-layer {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		gap: 14px;
-		background: #fffbef;
-		border-color: #f2e3b3;
+		gap: 16px;
+		background: #fdf9ee;
 	}
 	.verdict {
-		display: block;
-		font-size: 18px;
-		color: #b23b37;
-	}
-	.feedback.good .verdict {
-		color: #237a54;
-	}
-	.answers {
-		display: grid;
-		gap: 6px;
-		margin: 10px 0;
-	}
-	.answer-row {
 		display: flex;
 		align-items: center;
 		gap: 10px;
-		padding: 6px 12px;
-		border-radius: 10px;
-		background: #fff;
-		border: 1.5px solid #cbe9da;
+		margin: 0 0 10px;
+		font-size: 17px;
+		font-weight: 650;
+		color: #b23b37;
 	}
-	.answer-row.wrong {
-		border-color: #f0c4c1;
+	.good .verdict {
+		color: #237a54;
+		margin-bottom: 0;
 	}
-	.row-label {
-		flex-shrink: 0;
-		width: 6.5rem;
-		font-size: 12px;
-		color: #756b80;
+	.badge {
+		display: grid;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		background: #d9534f;
+		color: #fff;
+		font-size: 15px;
 	}
-	.slip {
-		margin: 0 0 6px;
+	.good .badge {
+		background: #2f9e6e;
 	}
-	.slip em {
-		font-style: normal;
-		font-weight: 600;
-	}
-	.hint {
+	.line {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 8px;
-		margin-top: 8px;
+		gap: 0 6px;
+		margin: 0;
 	}
-	.hint > span {
-		font-size: 12px;
+	.line b {
+		font-weight: 650;
+	}
+	.muted {
+		color: #7a7186;
+	}
+	.slip {
+		color: #7a7186;
+	}
+	.method {
+		margin-top: 14px;
+		padding-top: 14px;
+		border-top: 1px solid rgba(60, 40, 90, 0.1);
+	}
+	.method.first {
+		margin-top: 0;
+		padding-top: 0;
+		border-top: 0;
+	}
+	.method h4 {
+		margin: 0 0 4px;
+		font-size: 13px;
 		font-weight: 650;
 		color: #8a6d1f;
+	}
+	.method-body {
+		font-size: 15px;
+	}
+	/* KaTeX sets formulas at 1.21em; in running text they match the words instead. */
+	.layer :global(.katex) {
+		font-size: 1.05em;
 	}
 	.controls {
 		display: flex;
