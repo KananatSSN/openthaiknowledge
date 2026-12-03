@@ -622,10 +622,11 @@
 	>
 		<span class="board-hint glass"
 			>{#if query || subjectFilter !== 'all'}<strong>{resultCount}</strong>
-				{text('ชุดโจทย์ที่พบ', 'matching sets')} <span>·</span>{/if}{text(
-				'ลากเพื่อเลื่อน',
-				'Drag to pan'
-			)} <span>·</span> {text('หมุนล้อเมาส์เพื่อซูม', 'Scroll to zoom')}</span
+				{text('ชุดโจทย์ที่พบ', 'matching sets')} <span>·</span>{/if}{text('ลากหรือกด', 'Drag or press')}
+			<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd
+				>→</kbd
+			>
+			{text('เพื่อเลื่อน', 'to pan')} <span>·</span> {text('หมุนล้อเมาส์เพื่อซูม', 'Scroll to zoom')}</span
 		>
 		<div class="zoom-controls glass">
 			<button
@@ -1256,6 +1257,21 @@
 	}
 	.board-hint span {
 		padding: 0 5px;
+	}
+	.board-hint kbd {
+		display: inline-block;
+		min-width: 15px;
+		margin: 0 1px;
+		padding: 0 3px;
+		border: 1px solid #d9d4e2;
+		border-bottom-width: 2px;
+		border-radius: 4px;
+		background: rgba(255, 255, 255, 0.9);
+		font: inherit;
+		font-size: 9px;
+		line-height: 14px;
+		text-align: center;
+		color: #544d65;
 	}
 	.board-hint strong {
 		color: #544d65;
