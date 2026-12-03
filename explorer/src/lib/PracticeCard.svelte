@@ -42,6 +42,7 @@
 	let finished = $state(0);
 	let showInfo = $state(false);
 	let card = $state<HTMLElement>();
+	let body = $state<HTMLElement>();
 
 	const done = $derived(order.length > 0 && position >= order.length);
 	const question = $derived(detail && !done ? (detail.examples[order[position]] ?? null) : null);
@@ -110,6 +111,10 @@
 			correct: picked === question.answer,
 			hinted
 		});
+		// Bring the feedback into view inside the card, not the page.
+		tick().then(() =>
+			body?.querySelector('.feedback')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+		);
 	}
 	function next() {
 		if (!checked) return;
@@ -118,6 +123,7 @@
 		checked = false;
 		hinted = false;
 		if (position >= order.length) finished = Date.now();
+		body?.scrollTo({ top: 0 });
 		card?.focus();
 	}
 	function keys(event: KeyboardEvent) {
@@ -206,7 +212,7 @@
 			</div>
 		{/if}
 
-		<div class="body">
+		<div class="body" bind:this={body}>
 			{#if showInfo}
 				<div class="info">
 					<DownloadSheet setKey={set.key} />
@@ -338,21 +344,25 @@
 					</div>
 				{/if}
 
-				<div class="controls">
-					{#if !checked && question.hint?.length && !hinted}<button
-							class="ghost"
-							onclick={() => (hinted = true)}>💡 {t('ขอคำใบ้', 'Hint')}</button
-						>{:else}<span></span>{/if}
-					{#if checked}<button class="primary" onclick={next}
-							>{position + 1 < order.length
-								? t('ข้อต่อไป', 'Next question')
-								: t('ดูผลรวม', 'See results')} →</button
-						>{:else}<button class="primary" disabled={picked === null} onclick={check}
-							>{t('ตรวจคำตอบ', 'Check')}</button
-						>{/if}
-				</div>
 			{/if}
 		</div>
+		{#if question && !showInfo}
+			<!-- Outside the scrolling body: the next step stays on screen however long
+			     the feedback grows. -->
+			<div class="controls">
+				{#if !checked && question.hint?.length && !hinted}<button
+						class="ghost"
+						onclick={() => (hinted = true)}>💡 {t('ขอคำใบ้', 'Hint')}</button
+					>{:else}<span></span>{/if}
+				{#if checked}<button class="primary" onclick={next}
+						>{position + 1 < order.length
+							? t('ข้อต่อไป', 'Next question')
+							: t('ดูผลรวม', 'See results')} →</button
+					>{:else}<button class="primary" disabled={picked === null} onclick={check}
+						>{t('ตรวจคำตอบ', 'Check')}</button
+					>{/if}
+			</div>
+		{/if}
 	</div>
 </div>
 
@@ -614,7 +624,10 @@
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		margin-top: 20px;
+		flex-shrink: 0;
+		padding: 14px 22px 18px;
+		border-top: 1px solid #f0edf4;
+		background: #fff;
 	}
 	button.primary,
 	button.secondary,
@@ -778,6 +791,28 @@
 			height: 100%;
 			max-height: none;
 			border-radius: 0;
+		}
+		/* The buttons get a row of their own, so the title keeps the full width. */
+		header {
+			flex-direction: column-reverse;
+			gap: 6px;
+			padding: 14px 16px 10px;
+		}
+		.actions {
+			align-self: flex-end;
+		}
+		h2 {
+			margin-top: 2px;
+			font-size: 17px;
+		}
+		.progress,
+		.progress-text,
+		.controls {
+			padding-left: 16px;
+			padding-right: 16px;
+		}
+		.body {
+			padding: 16px;
 		}
 		.choices {
 			grid-template-columns: 1fr;
