@@ -2,10 +2,9 @@
 	import { onMount, tick } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { SvelteMap, SvelteSet } from 'svelte/reactivity';
-	import type { SetDetail, SetRow } from './data';
+	import type { SetRow } from './data';
 	import Brand from './Brand.svelte';
-	import DownloadSheet from './DownloadSheet.svelte';
-	import ExampleQuestion from './ExampleQuestion.svelte';
+	import PracticeCard from './PracticeCard.svelte';
 	import GithubLink from './GithubLink.svelte';
 	import Minimap from './Minimap.svelte';
 	import { boardTopics, layoutBoard, levelOrder, COLUMN, LEFT, type BoardTopic } from './board';
@@ -31,7 +30,6 @@
 	const PREFS = 'otk-explorer-panels';
 	const GAP = 12;
 	const NAV_WIDTH = 220;
-	const INSPECTOR_WIDTH = 340;
 	const colors = [
 		'#7c5bd6',
 		'#18766f',
@@ -54,9 +52,7 @@
 	let subjectFilter = $state('all');
 	let expanded = new SvelteSet<string>();
 	let selected = $state('');
-	let detail = $state<SetDetail | null>(null);
 	let current = $derived(items.find((item) => item.key === selected));
-	let currentDetail = $derived(detail?.key === selected ? detail : null);
 	let currentTopic = $derived(
 		topics.find((topic) => topic.items.some((item) => item.key === selected))
 	);
@@ -103,7 +99,6 @@
 	let activeLevel = $state('');
 	// Panels the viewer can hide; remembered in this browser.
 	let navOpen = $state(true);
-	let inspectorHidden = $state(false);
 	let showMinimap = $state(true);
 
 	let mobile = $derived(width < 680);
@@ -112,7 +107,7 @@
 	let inset = $derived({
 		top: chromeTop + (mobile ? levelBarHeight + 8 : 0),
 		left: !mobile && navOpen ? GAP + NAV_WIDTH + GAP : 0,
-		right: !mobile && current && !inspectorHidden ? GAP + INSPECTOR_WIDTH + GAP : 0
+		right: 0
 	});
 	let open = $derived({ width: width - inset.left - inset.right, height: height - inset.top });
 
@@ -171,7 +166,6 @@
 	function selectSet(key: string) {
 		if (moved) return;
 		selected = key;
-		if (key) inspectorHidden = false;
 		onselect?.(key);
 	}
 	async function toggleTopic(topic: BoardTopic) {
@@ -188,8 +182,14 @@
 		}
 	}
 	function shortcuts(event: KeyboardEvent) {
-		if ((event.target as HTMLElement).closest('input, textarea, select, [contenteditable="true"]'))
+		const target = event.target instanceof Element ? event.target : null;
+		if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
+		// The practice card has its own keys; the board waits behind it.
+		if (current) {
+			release();
 			return;
+		}
+		boardKeys(event);
 		if (event.key === '/') {
 			event.preventDefault();
 			searchInput.focus();
@@ -260,18 +260,57 @@
 		const pixels = event.deltaY * (event.deltaMode === 1 ? 33 : event.deltaMode === 2 ? 800 : 1);
 		zoomAt(Math.exp(-pixels * 0.0015), x, y);
 	}
-	function keyboard(event: KeyboardEvent) {
-		if (event.target !== viewport) return;
-		const delta: Record<string, [number, number]> = {
-			ArrowLeft: [80, 0],
-			ArrowRight: [-80, 0],
-			ArrowUp: [0, 80],
-			ArrowDown: [0, -80]
-		};
-		if (delta[event.key]) {
+	// Panning by keyboard: arrows or WASD, held for a smooth glide (Shift for
+	// faster). WASD is read by physical key, so it works on the Thai layout too.
+	const PAN_KEYS: Record<string, [number, number]> = {
+		ArrowLeft: [1, 0],
+		KeyA: [1, 0],
+		ArrowRight: [-1, 0],
+		KeyD: [-1, 0],
+		ArrowUp: [0, 1],
+		KeyW: [0, 1],
+		ArrowDown: [0, -1],
+		KeyS: [0, -1]
+	};
+	const PAN_SPEED = 900; // pixels a second
+	const held = new Set<string>();
+	let fast = false;
+	let frame = 0;
+	let lastFrame = 0;
+	function glide(time: number) {
+		const seconds = Math.min(0.05, (time - lastFrame) / 1000);
+		lastFrame = time;
+		let dx = 0;
+		let dy = 0;
+		for (const code of held) {
+			dx += PAN_KEYS[code][0];
+			dy += PAN_KEYS[code][1];
+		}
+		const step = PAN_SPEED * (fast ? 2.5 : 1) * seconds;
+		const norm = dx && dy ? Math.SQRT1_2 : 1;
+		view.x += dx * step * norm;
+		view.y += dy * step * norm;
+		frame = held.size ? requestAnimationFrame(glide) : 0;
+	}
+	function release(event?: KeyboardEvent) {
+		if (event) held.delete(event.code);
+		else held.clear();
+		if (!held.size && frame) {
+			cancelAnimationFrame(frame);
+			frame = 0;
+		}
+	}
+	function boardKeys(event: KeyboardEvent) {
+		if (event.metaKey || event.ctrlKey || event.altKey) return;
+		fast = event.shiftKey;
+		if (PAN_KEYS[event.code]) {
 			event.preventDefault();
-			view.x += delta[event.key][0];
-			view.y += delta[event.key][1];
+			held.add(event.code);
+			if (!frame) {
+				lastFrame = performance.now();
+				frame = requestAnimationFrame(glide);
+			}
+			return;
 		}
 		if (event.key === '+' || event.key === '=') {
 			event.preventDefault();
@@ -320,7 +359,7 @@
 	});
 </script>
 
-<svelte:window onkeydown={shortcuts} />
+<svelte:window onkeydown={shortcuts} onkeyup={release} onblur={() => release()} />
 
 <section class="learning-map" class:mobile>
 	<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_no_noninteractive_tabindex -->
@@ -331,8 +370,8 @@
 		role="region"
 		tabindex="0"
 		aria-label={text(
-			'แผนที่หลักสูตร ใช้ปุ่มลูกศรเพื่อเลื่อน และปุ่มบวกลบเพื่อซูม',
-			'Curriculum board. Arrow keys to pan, plus and minus to zoom.'
+			'แผนที่หลักสูตร ใช้ปุ่มลูกศรหรือ WASD เพื่อเลื่อน และปุ่มบวกลบเพื่อซูม',
+			'Curriculum board. Arrow keys or WASD to pan, plus and minus to zoom.'
 		)}
 		onpointerdown={down}
 		onpointermove={move}
@@ -340,7 +379,6 @@
 		onpointercancel={up}
 		onlostpointercapture={up}
 		onwheel={wheel}
-		onkeydown={keyboard}
 		style:background-position={`${view.x}px ${view.y}px, 0 0, 0 0, 0 0`}
 		style:background-size={`${24 * view.k}px ${24 * view.k}px, 100% 100%, 100% 100%, 100% 100%`}
 	>
@@ -530,7 +568,7 @@
 	{#if showMinimap && !mobile}
 		<div
 			class="minimap-panel glass"
-			style:top={`${chromeTop + (current && inspectorHidden ? 48 : 0)}px`}
+			style:top={`${chromeTop}px`}
 			style:right={`${inset.right + GAP}px`}
 		>
 			<div class="minimap-heading">
@@ -584,10 +622,9 @@
 	>
 		<span class="board-hint glass"
 			>{#if query || subjectFilter !== 'all'}<strong>{resultCount}</strong>
-				{text('ชุดโจทย์ที่พบ', 'matching sets')} <span>·</span>{/if}{text(
-				'ลากเพื่อเลื่อน',
-				'Drag to pan'
-			)} <span>·</span> {text('หมุนล้อเมาส์เพื่อซูม', 'Scroll to zoom')}</span
+				{text('ชุดโจทย์ที่พบ', 'matching sets')} <span>·</span>{/if}{text('ลากหรือกด', 'Drag or press')}
+			<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd>
+			{text('เพื่อเลื่อน', 'to pan')} <span>·</span> {text('หมุนล้อเมาส์เพื่อซูม', 'Scroll to zoom')}</span
 		>
 		<div class="zoom-controls glass">
 			<button
@@ -617,94 +654,28 @@
 			<strong>{text('วิธีสำรวจ', 'How to explore')}</strong>
 			<p>
 				{text(
-					'เลือกชั้นเรียนทางซ้าย คลิกหัวข้อเพื่อเปิดชุดโจทย์ แล้วเลือกชุดเพื่อดูตัวอย่างโจทย์และเฉลย',
-					'Choose a grade on the left. Expand a topic, then select a set to see example questions and answers.'
+					'เลือกชั้นเรียนทางซ้าย คลิกหัวข้อเพื่อเปิดชุดโจทย์ แล้วเลือกชุดเพื่อฝึกทำโจทย์ทีละข้อ พร้อมเฉลยและคำใบ้',
+					'Choose a grade on the left. Expand a topic, then select a set to practise its questions one at a time, with answers and hints.'
 				)}
 			</p>
 			<p>
 				{text(
-					'ลากพื้นหลังหรือใช้ปุ่มลูกศรเพื่อเลื่อน หมุนล้อเมาส์หรือจีบนิ้วเพื่อซูม กด 0 เพื่อดูทั้งแผนที่ คลิกแผนที่ย่อเพื่อไปยังตำแหน่งนั้น',
-					'Drag the background or use arrow keys to pan. Scroll the mouse wheel or pinch to zoom. Press 0 to fit the board. Click the minimap to jump there.'
+					'ลากพื้นหลังหรือใช้ปุ่มลูกศรหรือ WASD เพื่อเลื่อน (กด Shift ค้างเพื่อเลื่อนเร็วขึ้น) หมุนล้อเมาส์หรือจีบนิ้วเพื่อซูม กด 0 เพื่อดูทั้งแผนที่ คลิกแผนที่ย่อเพื่อไปยังตำแหน่งนั้น',
+					'Drag the background or use the arrow keys or WASD to pan (hold Shift to go faster). Scroll the mouse wheel or pinch to zoom. Press 0 to fit the board. Click the minimap to jump there.'
 				)}
 			</p>
 			<button onclick={() => (showHelp = false)}>{text('เข้าใจแล้ว', 'Got it')}</button>
 		</div>{/if}
 
-	{#if current && inspectorHidden}<button
-			class="inspector-tab glass"
-			style:top={mobile ? null : `${chromeTop}px`}
-			onclick={() => (inspectorHidden = false)}
-			aria-label={text('แสดงรายละเอียดชุดโจทย์', 'Show the set details')}
-			><span aria-hidden="true">‹</span><span class="tab-name">{current.display_name}</span></button
-		>{:else if current}<aside
-			class="inspector glass"
-			style:top={mobile ? null : `${chromeTop}px`}
-			aria-label={text('รายละเอียดชุดโจทย์', 'Problem set details')}
-		>
-			<div class="inspector-heading">
-				<span class="eyebrow">{text('ชุดโจทย์', 'PROBLEM SET')}</span>
-				<span class="heading-buttons"
-					><button
-						onclick={() => (inspectorHidden = true)}
-						aria-label={text('ซ่อนแผงรายละเอียด', 'Hide the details panel')}
-						title={text('ซ่อนแผง', 'Hide panel')}>{mobile ? '⌄' : '»'}</button
-					><button
-						onclick={() => selectSet('')}
-						aria-label={text('ปิดรายละเอียด', 'Close details')}>×</button
-					></span
-				>
-			</div>
-			<div class="subject-tag" style:color={color(current.subject)}>
-				<i style:background={color(current.subject)}></i>{current.subject} · {current.level}
-			</div>
-			<h2>{current.display_name}</h2>
-			<p class="detail-topic">{current.unit || current.topic}</p>
-			<DownloadSheet setKey={current.key} />
-			{#key current.key}<ExampleQuestion
-					setKey={current.key}
-					{mistakes}
-					onload={(loaded) => (detail = loaded)}
-				/>{/key}
-			<dl>
-				<dt>{text('ระดับการเรียนรู้', 'Learning stage')}</dt>
-				<dd>{current.learning_stage_label}</dd>
-				{#if current.course_type}<dt>{text('หลักสูตร', 'Course')}</dt>
-					<dd>{current.course_type}</dd>{/if}{#if current.standard_code}<dt>
-						{text('มาตรฐาน', 'Standard')}
-					</dt>
-					<dd>{current.standard_code}</dd>{/if}{#if current.indicator_codes?.length}<dt>
-						{text('ตัวชี้วัด', 'Indicators')}
-					</dt>
-					<dd>{current.indicator_codes.join(', ')}</dd>{/if}
-				<dt>{text('รหัสชุดโจทย์', 'Set key')}</dt>
-				<dd><code>{current.key}</code></dd>
-			</dl>
-			<div class="origin">
-				<span class="eyebrow">{text('ที่มา', 'ORIGIN')}</span>
-				{#if current.provenance === 'original'}<p>
-						{text('เขียนขึ้นใหม่สำหรับโครงการนี้', 'Written for this project.')}
-					</p>{:else}<p>{text('ดัดแปลงจาก', 'Adapted from')}</p>
-					{#if currentDetail}<ul>
-							{#each currentDetail.provenance.sources as source (source)}<li>{source}</li>{/each}
-						</ul>{/if}{/if}
-				{#if currentDetail}<a
-						class="source-button"
-						href={`${REPO}/blob/main/${currentDetail.source_file}`}
-						>{text('ดูโค้ดของชุดโจทย์นี้', "View this set's code")} <span>↗</span></a
-					>{/if}
-			</div>
-			{#if currentTopic}<div class="related-heading">
-					{text('ชุดโจทย์ในหัวข้อนี้', 'SETS IN THIS TOPIC')}
-					<span>{currentTopic.items.length}</span>
-				</div>
-				<div class="related">
-					{#each currentTopic.items as item (item.key)}<button
-							class:active={current.key === item.key}
-							onclick={() => selectSet(item.key)}
-							><span>{item.display_name}</span><small>{item.learning_stage_label}</small></button
-						>{/each}
-				</div>{/if}
-		</aside>{/if}
+	{#if current}<PracticeCard
+			set={current}
+			topicItems={currentTopic?.items ?? [current]}
+			{mistakes}
+			color={color(current.subject)}
+			repo={REPO}
+			onclose={() => selectSet('')}
+			onselect={selectSet}
+		/>{/if}
 </section>
 
 <style>
@@ -1177,8 +1148,7 @@
 		align-items: center;
 		gap: 10px;
 	}
-	.subjects i,
-	.subject-tag i {
+	.subjects i {
 		width: 7px;
 		height: 7px;
 		border-radius: 2px;
@@ -1286,6 +1256,21 @@
 	.board-hint span {
 		padding: 0 5px;
 	}
+	.board-hint kbd {
+		display: inline-block;
+		min-width: 15px;
+		margin: 0 1px;
+		padding: 0 3px;
+		border: 1px solid #d9d4e2;
+		border-bottom-width: 2px;
+		border-radius: 4px;
+		background: rgba(255, 255, 255, 0.9);
+		font: inherit;
+		font-size: 9px;
+		line-height: 14px;
+		text-align: center;
+		color: #544d65;
+	}
 	.board-hint strong {
 		color: #544d65;
 	}
@@ -1349,167 +1334,6 @@
 		text-align: center;
 	}
 
-	/* The details panel. */
-	.inspector {
-		position: absolute;
-		right: 12px;
-		bottom: 12px;
-		width: 340px;
-		z-index: 3;
-		padding: 18px;
-		border-radius: 16px;
-		overflow-y: auto;
-		/* Reading happens here: frosted, but nearly opaque. */
-		--glass: rgba(255, 255, 255, 0.84);
-	}
-	.inspector-heading {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		margin-bottom: 16px;
-	}
-	.heading-buttons {
-		display: flex;
-		gap: 6px;
-	}
-	.heading-buttons button {
-		font-size: 18px;
-		line-height: 1;
-		color: #756b80;
-		width: 28px;
-		height: 28px;
-		border-radius: 8px;
-		background: rgba(247, 245, 250, 0.8);
-	}
-	.heading-buttons button:hover {
-		color: var(--purple);
-		background: #fff;
-	}
-	.inspector-tab {
-		position: absolute;
-		right: 12px;
-		z-index: 3;
-		display: flex;
-		align-items: center;
-		gap: 8px;
-		max-width: 260px;
-		height: 36px;
-		padding: 0 14px;
-		border-radius: 12px;
-		font-size: 12px;
-		color: #645a72;
-	}
-	.inspector-tab:hover {
-		color: var(--purple);
-	}
-	.tab-name {
-		overflow: hidden;
-		white-space: nowrap;
-		text-overflow: ellipsis;
-	}
-	.subject-tag {
-		display: flex;
-		gap: 7px;
-		align-items: center;
-		font-size: 10px;
-	}
-	h2 {
-		font-size: 19px;
-		font-weight: 650;
-		line-height: 1.6;
-		margin: 12px 0 5px;
-		color: #4d425c;
-	}
-	.detail-topic {
-		font-size: 11px;
-		color: #756b80;
-		margin: 0;
-	}
-	dl {
-		display: grid;
-		grid-template-columns: 1fr 1.2fr;
-		gap: 10px;
-		font-size: 10px;
-		margin: 22px 0;
-	}
-	dt {
-		color: #756b80;
-	}
-	dd {
-		color: #72607f;
-		text-align: right;
-		margin: 0;
-	}
-	dd code {
-		font-size: 9px;
-		overflow-wrap: anywhere;
-	}
-	.origin {
-		display: flex;
-		flex-direction: column;
-		gap: 6px;
-		font-size: 11px;
-		color: #756b80;
-		margin-bottom: 22px;
-	}
-	.origin p {
-		margin: 0;
-		line-height: 1.7;
-	}
-	.origin ul {
-		margin: 0;
-		padding-left: 16px;
-		line-height: 1.7;
-		overflow-wrap: anywhere;
-	}
-	.source-button {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		margin-top: 6px;
-		padding: 11px 15px;
-		background: #8265bc;
-		color: white;
-		border-radius: 10px;
-		font-size: 12px;
-		font-weight: 600;
-	}
-	.source-button:hover {
-		background: #7256ab;
-	}
-	.related-heading {
-		display: flex;
-		justify-content: space-between;
-		border-top: 1px solid rgba(231, 229, 235, 0.9);
-		padding-top: 18px;
-		font-size: 9px;
-		color: #756b80;
-		letter-spacing: 0.6px;
-	}
-	.related {
-		display: grid;
-		gap: 4px;
-		margin-top: 10px;
-	}
-	.related button {
-		display: flex;
-		gap: 10px;
-		justify-content: space-between;
-		text-align: left;
-		font-size: 11px;
-		padding: 9px 10px;
-		border-radius: 8px;
-		color: #6f6879;
-	}
-	.related button.active,
-	.related button:hover {
-		background: rgba(243, 239, 249, 0.9);
-		color: #7753a4;
-	}
-	.related small {
-		flex-shrink: 0;
-	}
-
 	@media (max-width: 1100px) {
 		.header-count {
 			display: none;
@@ -1553,19 +1377,6 @@
 	.mobile .level-bar {
 		left: 8px;
 		right: 8px;
-	}
-	.mobile .inspector {
-		left: 8px;
-		right: 8px;
-		bottom: 8px;
-		width: auto;
-		max-height: 62dvh;
-		border-radius: 18px;
-	}
-	.mobile .inspector-tab {
-		top: auto;
-		right: 8px;
-		bottom: 60px;
 	}
 	.mobile .board-bottom {
 		bottom: 8px;

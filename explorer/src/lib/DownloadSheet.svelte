@@ -3,12 +3,13 @@
 	import { onMount } from 'svelte';
 	import { t } from './locale.svelte';
 
-	// One click, one PDF: a page of freshly drawn problems from this set and a
-	// page of answers, made by the sheets server (otk.tools.explorer_pdf). The
-	// server allows each visitor one sheet every 30 seconds, for every set, so the
-	// wait is kept here across sets and reloads and the button counts it down.
-	let { setKey }: { setKey: string } = $props();
-	const COOLDOWN_MS = 30_000;
+	// One click, one PDF: a page of freshly drawn problems from the chosen sets,
+	// taken in turn, and a page of answers, made by the sheets server
+	// (otk.tools.explorer_pdf). The server allows each visitor one sheet every 10
+	// seconds, so the wait is kept here across sets and reloads and the button
+	// counts it down.
+	let { keys }: { keys: string[] } = $props();
+	const COOLDOWN_MS = 10_000;
 	const STORE = 'otk-explorer-sheet-wait-until';
 
 	let waitUntil = $state(0);
@@ -38,20 +39,22 @@
 	}
 
 	async function download() {
-		if (busy || left > 0) return;
+		if (busy || left > 0 || !keys.length) return;
 		busy = true;
 		failed = false;
 		try {
-			const response = await fetch(`${base}/api/sheet?key=${encodeURIComponent(setKey)}`);
+			const query = new URLSearchParams(keys.map((key) => ['key', key]));
+			const response = await fetch(`${base}/api/sheet?${query}`);
 			if (response.status === 429) {
-				hold((Number(response.headers.get('Retry-After')) || 30) * 1000);
+				hold((Number(response.headers.get('Retry-After')) || 10) * 1000);
 				return;
 			}
 			if (!response.ok) throw new Error(`sheet ${response.status}`);
 			const url = URL.createObjectURL(await response.blob());
 			const link = document.createElement('a');
 			link.href = url;
-			link.download = `otk-${setKey}.pdf`;
+			link.download =
+				keys.length === 1 ? `otk-${keys[0]}.pdf` : `otk-${keys[0]}-and-${keys.length - 1}-more.pdf`;
 			document.body.append(link);
 			link.click();
 			link.remove();
@@ -66,13 +69,16 @@
 </script>
 
 <div class="download">
-	<button onclick={download} disabled={busy || left > 0} aria-live="polite">
+	<button onclick={download} disabled={busy || left > 0 || !keys.length} aria-live="polite">
 		<span class="icon" aria-hidden="true">⤓</span>
 		<span class="label"
 			>{#if busy}{t('กำลังสร้าง PDF…', 'Making the PDF…')}{:else if left > 0}{t(
 					`ดาวน์โหลดได้อีกครั้งใน ${left} วินาที`,
 					`Download again in ${left}s`
-				)}{:else}{t('ดาวน์โหลดใบงาน PDF', 'Download worksheet PDF')}{/if}</span
+				)}{:else if !keys.length}{t('เลือกชุดโจทย์อย่างน้อย 1 ชุด', 'Choose at least one set')}{:else}{t(
+					`ดาวน์โหลดใบงาน PDF (${keys.length} ชุดโจทย์)`,
+					`Download worksheet PDF (${keys.length} ${keys.length === 1 ? 'set' : 'sets'})`
+				)}{/if}</span
 		>
 	</button>
 	<p class="note">

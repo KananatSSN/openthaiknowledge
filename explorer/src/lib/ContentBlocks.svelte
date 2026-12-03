@@ -15,7 +15,14 @@
 <span class="blocks">
 	{#each blocks as block, index (`${block.kind}-${index}`)}
 		{#if block.kind === 'math'}
-			<span class="math" role="img" aria-label={block.tex} use:renderMath={block.tex}></span>
+			<!-- A table (a puzzle grid) stands on its own line, between the sentences around it. -->
+			<span
+				class="math"
+				class:table={/^\s*\\begin\{array\}\{[^}]*\|/.test(block.tex)}
+				role="img"
+				aria-label={block.tex}
+				use:renderMath={block.tex}
+			></span>
 		{:else if block.kind === 'image'}
 			<img src={assetUrl(block.asset_id)} alt={block.alt || ''} loading="lazy" />
 		{:else if block.kind === 'code'}
@@ -37,6 +44,10 @@
 	}
 	.text {
 		white-space: pre-line;
+	}
+	.math.table {
+		flex-basis: 100%;
+		margin: 0.25rem 0;
 	}
 	img {
 		max-width: 100%;

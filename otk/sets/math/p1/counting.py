@@ -17,7 +17,7 @@ from otk.core.provenance import Provenance
 from otk.core.question import GeneratedQuestion
 from otk.core.registry import QuestionType, question_type
 from otk.kit import story as _story
-from otk.kit.math_problems import ChoiceType, MathDraw, MathType, WordProblem
+from otk.kit.math_problems import ChoiceType, MathDraw, MathType, WordProblem, label_pool
 from otk.sets._support.math_diagrams import _math_q, _text_q
 from otk.sets._support.math_p1 import LEVEL, _texts
 from otk.sets._support.math_pictures import (
@@ -351,17 +351,39 @@ class DigitCluesP1(ChoiceType):
 class LatinMissingSumP1(ChoiceType):
     PROVENANCE = Provenance("adapted", sources=('openthaiknowledge-bank/mathematics/level/primary-1/11167-LPMC-Math-G1-No25-2567.pdf, ข้อ 14',))
 
-    def compose(self, rng: Random):
+    def puzzle(self, rng: Random):
+        """The full grid, the cells left empty, the answer and the wrong choices."""
         rows, cols, symbols = rng.sample(range(4), 4), rng.sample(range(4), 4), rng.sample(range(1, 5), 4)
         grid = [[symbols[(r + c) % 4] for c in cols] for r in rows]
         holes = set(rng.sample(range(16), rng.randint(4, 8)))
-        shown = " / ".join(" ".join("□" if 4 * r + c in holes else str(grid[r][c]) for c in range(4)) for r in range(4))
         answer = sum(grid[n // 4][n % 4] for n in holes)
         given = sum(map(sum, grid)) - answer
+        # The numbers already there, the grid's whole sum, a count of the empty cells, one off.
         pool = (given, 40, len(holes), answer - 1, answer + 1)
-        return (f"เติมเลข 1 ถึง 4 ให้ทุกแถวและทุกคอลัมน์มีครบโดยไม่ซ้ำ ตาราง 4 แถว (คั่นแถวด้วย /): {shown} "
-                "ผลรวมของเลขที่ต้องเติมในช่องว่างทุกช่องเท่ากับเท่าใด", str(answer),
-                [str(n) for n in dict.fromkeys(pool) if n != answer])
+        return grid, holes, answer, [str(n) for n in dict.fromkeys(pool) if n != answer]
+
+    def compose(self, rng: Random):
+        grid, holes, answer, wrongs = self.puzzle(rng)
+        shown = " / ".join(" ".join("□" if 4 * r + c in holes else str(grid[r][c]) for c in range(4)) for r in range(4))
+        return f"{self.ASK} {shown} {self.SUM}", str(answer), wrongs
+
+    ASK = "เติมเลข 1, 2, 3, 4 ลงในช่อง □ ให้ทุกแถวแนวนอนและทุกแถวแนวตั้งมีเลข 1 ถึง 4 ครบ ไม่ซ้ำกัน"
+    SUM = "ผลรวมของเลขทุกตัวที่เติมลงในช่อง □ เท่ากับเท่าใด"
+
+    def build(self, rng: Random, **params) -> GeneratedQuestion:
+        # The grid drawn as a grid, between the instruction and the question.
+        grid, holes, answer, wrongs = self.puzzle(rng)
+        cells = r" \\ \hline ".join(
+            " & ".join(r"\square" if 4 * r + c in holes else str(grid[r][c]) for c in range(4))
+            for r in range(4))
+        return GeneratedQuestion(
+            stem=[text(self.ASK),
+                  content_math(r"\begin{array}{|c|c|c|c|} \hline " + cells + r" \\ \hline \end{array}"),
+                  text(self.SUM)],
+            correct=[text(str(answer))],
+            distractors=label_pool(wrongs),
+            topic=self.topic,
+        )
 
 
 @question_type("math.digit_inequality_count_p1", display_name={"th": "นับเลขโดดที่แทนช่องว่างแล้วทำให้อสมการจริง"}, level=LEVEL, topic="การนับ")

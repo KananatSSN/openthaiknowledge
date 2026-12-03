@@ -4,10 +4,10 @@ The explorer (``explorer/``) is a static site with no server, so everything a
 visitor can see is generated here ahead of time:
 
 * ``catalog.json`` — one row per set, for browsing and search;
-* ``sets/<key>.json`` — the set's details, its source file, its provenance, and a few example
-  questions drawn from fixed seeds, each wrong choice labelled with the
+* ``sets/<key>.json`` — the set's details, its source file, its provenance, and up to 20
+  practice questions drawn from fixed seeds, each wrong choice labelled with the
   mistake it stands for where the set names one;
-* ``assets/<id>.png`` — every picture those examples show.
+* ``assets/<id>.png`` — every picture those questions show.
 
     python -m otk.tools.explorer_data                # into explorer/static/data
     python -m otk.tools.explorer_data --out DIR --limit 50
@@ -29,8 +29,10 @@ from otk.api import REGISTRY, catalog, mistake_names, provenance, shipped_asset
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUT = ROOT / "explorer" / "static" / "data"
-EXAMPLE_SEEDS = (1, 2, 3, 4, 5, 6)
-EXAMPLES = 3
+# A practice round of up to ``EXAMPLES`` distinct questions; a set with fewer
+# distinct questions in these seeds gives a shorter round.
+EXAMPLE_SEEDS = tuple(range(1, 61))
+EXAMPLES = 20
 ROW_FIELDS = ("key", "display_name", "subject", "level", "topic", "unit", "learning_stage",
               "learning_stage_label", "course_type", "strand_code", "strand",
               "standard_code", "indicator_codes", "curriculum_node_id")
