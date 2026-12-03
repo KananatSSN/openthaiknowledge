@@ -18,9 +18,13 @@ def test_builds_rows_examples_and_their_pictures(tmp_path):
         assert detail["provenance"]["kind"] == row["provenance"]
         assert detail["source_file"].startswith("otk/sets/")
         assert (ROOT / detail["source_file"]).is_file()
-        assert 1 <= len(detail["examples"]) <= 3
+        assert 1 <= len(detail["examples"]) <= 20
         for example in detail["examples"]:
             assert len(example["mistakes"]) == len(example["choices"])
             for block in example["stem"]:
                 if block["kind"] == "image":
                     assert (tmp_path / "assets" / f"{block['asset_id']}.png").is_file()
+    # A practice round is 20 questions wherever the set has that many.
+    counts = [len(json.loads((tmp_path / "sets" / f"{row['key']}.json").read_text("utf-8"))["examples"])
+              for row in catalog["sets"]]
+    assert counts.count(20) >= len(counts) * 0.8

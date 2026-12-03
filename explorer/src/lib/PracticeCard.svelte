@@ -1,0 +1,796 @@
+<script lang="ts">
+	import { tick } from 'svelte';
+	import ContentBlocks from './ContentBlocks.svelte';
+	import DownloadSheet from './DownloadSheet.svelte';
+	import { loadSet, type SetDetail, type SetRow } from './data';
+	import { locale, t } from './locale.svelte';
+
+	// A set opened from the board: a practice round of its pre-drawn questions
+	// (fixed seeds, built by `npm run data`), one at a time. Pick a choice, check
+	// it, see the named mistake behind a wrong pick and the hint, go on; a summary
+	// ends the round. Nothing is saved: closing the card forgets the round.
+	let {
+		set,
+		topicItems,
+		mistakes,
+		color,
+		repo,
+		onclose,
+		onselect
+	}: {
+		set: SetRow;
+		topicItems: SetRow[];
+		mistakes: Record<string, { th: string; en: string }>;
+		color: string;
+		repo: string;
+		onclose: () => void;
+		onselect: (key: string) => void;
+	} = $props();
+	const LABELS = 'กขคงจฉชซ';
+
+	type Result = { question: number; picked: number; correct: boolean; hinted: boolean };
+
+	let detail = $state<SetDetail | null>(null);
+	let failed = $state(false);
+	let order = $state<number[]>([]);
+	let position = $state(0);
+	let picked = $state<number | null>(null);
+	let checked = $state(false);
+	let hinted = $state(false);
+	let results = $state<Result[]>([]);
+	let started = $state(0);
+	let finished = $state(0);
+	let showInfo = $state(false);
+	let card = $state<HTMLElement>();
+
+	const done = $derived(order.length > 0 && position >= order.length);
+	const question = $derived(detail && !done ? (detail.examples[order[position]] ?? null) : null);
+	const index = $derived(topicItems.findIndex((item) => item.key === set.key));
+	const previous = $derived(index > 0 ? topicItems[index - 1] : null);
+	const following = $derived(index >= 0 ? (topicItems[index + 1] ?? null) : null);
+	const right = $derived(results.filter((result) => result.correct).length);
+	const wrong = $derived(results.length - right);
+	const missed = $derived(results.filter((result) => !result.correct));
+	// The mistakes a round showed most, by name: what to practise next.
+	const slips = $derived.by(() => {
+		if (!detail) return [];
+		const counts = new Map<string, number>();
+		for (const result of missed) {
+			const key = detail.examples[result.question].mistakes[result.picked];
+			if (key) counts.set(key, (counts.get(key) ?? 0) + 1);
+		}
+		return [...counts].sort((a, b) => b[1] - a[1]);
+	});
+	const mistakeName = (key: string | null | undefined) =>
+		key ? (mistakes[key]?.[locale.value] ?? key) : null;
+
+	$effect(() => {
+		const key = set.key;
+		detail = null;
+		failed = false;
+		showInfo = false;
+		order = [];
+		loadSet(fetch, key)
+			.then((loaded) => {
+				if (key !== set.key) return;
+				detail = loaded;
+				begin(loaded.examples.map((_, i) => i));
+			})
+			.catch(() => {
+				if (key === set.key) failed = true;
+			});
+		tick().then(() => card?.focus());
+	});
+
+	function shuffle(list: number[]) {
+		const out = [...list];
+		for (let i = out.length - 1; i > 0; i--) {
+			const j = Math.floor(Math.random() * (i + 1));
+			[out[i], out[j]] = [out[j], out[i]];
+		}
+		return out;
+	}
+	function begin(questions: number[]) {
+		order = questions;
+		position = 0;
+		results = [];
+		picked = null;
+		checked = false;
+		hinted = false;
+		started = Date.now();
+		finished = 0;
+		card?.focus();
+	}
+	function check() {
+		if (picked === null || checked || !question) return;
+		checked = true;
+		results.push({
+			question: order[position],
+			picked,
+			correct: picked === question.answer,
+			hinted
+		});
+	}
+	function next() {
+		if (!checked) return;
+		position += 1;
+		picked = null;
+		checked = false;
+		hinted = false;
+		if (position >= order.length) finished = Date.now();
+		card?.focus();
+	}
+	function keys(event: KeyboardEvent) {
+		if (event.key === 'Escape') {
+			event.stopPropagation();
+			if (showInfo) showInfo = false;
+			else onclose();
+			return;
+		}
+		if (!question || showInfo || event.metaKey || event.ctrlKey || event.altKey) return;
+		const choice = '12345678'.indexOf(event.key) >= 0
+			? '12345678'.indexOf(event.key)
+			: LABELS.indexOf(event.key);
+		if (choice >= 0 && choice < question.choices.length && !checked) {
+			picked = choice;
+			event.preventDefault();
+		} else if (event.key === 'Enter') {
+			event.preventDefault();
+			if (checked) next();
+			else check();
+		}
+	}
+	function minutes(ms: number) {
+		const seconds = Math.max(0, Math.round(ms / 1000));
+		return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+	}
+</script>
+
+<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+<div class="backdrop" onclick={(event) => event.target === event.currentTarget && onclose()}>
+	<div
+		class="card"
+		role="dialog"
+		aria-modal="true"
+		aria-label={set.display_name}
+		tabindex="-1"
+		bind:this={card}
+		onkeydown={keys}
+	>
+		<header>
+			<div class="titles">
+				<div class="subject-tag" style:color>
+					<i style:background={color}></i>{set.subject} · {set.level} · {set.unit || set.topic}
+				</div>
+				<h2>{set.display_name}</h2>
+			</div>
+			<div class="actions">
+				<button
+					disabled={!previous}
+					onclick={() => previous && onselect(previous.key)}
+					aria-label={t('ชุดก่อนหน้าในหัวข้อนี้', 'Previous set in this topic')}
+					title={previous?.display_name}>‹</button
+				><button
+					disabled={!following}
+					onclick={() => following && onselect(following.key)}
+					aria-label={t('ชุดถัดไปในหัวข้อนี้', 'Next set in this topic')}
+					title={following?.display_name}>›</button
+				><button
+					onclick={() => (showInfo = true)}
+					aria-label={t('ดาวน์โหลดใบงาน PDF', 'Download worksheet PDF')}
+					title={t('ดาวน์โหลดใบงาน PDF', 'Download worksheet PDF')}>⤓</button
+				><button
+					class:on={showInfo}
+					onclick={() => (showInfo = !showInfo)}
+					aria-pressed={showInfo}
+					aria-label={t('รายละเอียดชุดโจทย์', 'Set details')}>ⓘ</button
+				><button onclick={onclose} aria-label={t('ปิด', 'Close')}>×</button>
+			</div>
+		</header>
+
+		{#if order.length && !showInfo}
+			<div class="progress" aria-hidden="true">
+				{#each order as _, i (i)}<span
+						class:now={i === position && !done}
+						class:right={results[i]?.correct}
+						class:wrong={results[i] && !results[i].correct}
+					></span>{/each}
+			</div>
+			<div class="progress-text">
+				<span
+					>{done
+						? t('จบรอบแล้ว', 'Round complete')
+						: t(`ข้อ ${position + 1} / ${order.length}`, `Question ${position + 1} of ${order.length}`)}</span
+				>
+				<span class="tally"><b class="ok">✓ {right}</b><b class="no">✗ {wrong}</b></span>
+			</div>
+		{/if}
+
+		<div class="body">
+			{#if showInfo}
+				<div class="info">
+					<DownloadSheet setKey={set.key} />
+					<dl>
+						<dt>{t('ระดับการเรียนรู้', 'Learning stage')}</dt>
+						<dd>{set.learning_stage_label}</dd>
+						{#if set.course_type}<dt>{t('หลักสูตร', 'Course')}</dt>
+							<dd>{set.course_type}</dd>{/if}
+						{#if set.standard_code}<dt>{t('มาตรฐาน', 'Standard')}</dt>
+							<dd>{set.standard_code}</dd>{/if}
+						{#if set.indicator_codes?.length}<dt>{t('ตัวชี้วัด', 'Indicators')}</dt>
+							<dd>{set.indicator_codes.join(', ')}</dd>{/if}
+						<dt>{t('รหัสชุดโจทย์', 'Set key')}</dt>
+						<dd><code>{set.key}</code></dd>
+						<dt>{t('ที่มา', 'Origin')}</dt>
+						<dd>
+							{#if set.provenance === 'original'}{t(
+									'เขียนขึ้นใหม่สำหรับโครงการนี้',
+									'Written for this project.'
+								)}{:else}{t('ดัดแปลงจาก', 'Adapted from')}
+								{#if detail}<ul>
+										{#each detail.provenance.sources as source (source)}<li>{source}</li>{/each}
+									</ul>{/if}{/if}
+						</dd>
+					</dl>
+					{#if detail}<a class="source" href={`${repo}/blob/main/${detail.source_file}`}
+							>{t('ดูโค้ดของชุดโจทย์นี้', "View this set's code")} ↗</a
+						>{/if}
+					{#if topicItems.length > 1}<h3>
+							{t('ชุดโจทย์ในหัวข้อนี้', 'Sets in this topic')} <span>{topicItems.length}</span>
+						</h3>
+						<div class="related">
+							{#each topicItems as item (item.key)}<button
+									class:active={item.key === set.key}
+									onclick={() => onselect(item.key)}
+									><span>{item.display_name}</span><small>{item.learning_stage_label}</small></button
+								>{/each}
+						</div>{/if}
+					<button class="primary back" onclick={() => (showInfo = false)}
+						>{t('กลับไปทำโจทย์', 'Back to the questions')}</button
+					>
+				</div>
+			{:else if failed}
+				<p class="note">{t('โหลดโจทย์ไม่สำเร็จ', 'Could not load the questions.')}</p>
+			{:else if !detail}
+				<p class="note">{t('กำลังโหลดโจทย์…', 'Loading the questions…')}</p>
+			{:else if done}
+				<div class="summary">
+					<div class="score">
+						<strong>{right}<small> / {results.length}</small></strong>
+						<span
+							>{right === results.length
+								? t('ถูกทุกข้อ ยอดเยี่ยม!', 'All correct. Excellent!')
+								: right >= results.length * 0.8
+									? t('เก่งมาก!', 'Great work!')
+									: right >= results.length * 0.5
+										? t('ดีแล้ว ฝึกอีกนิด', 'Good. A little more practice.')
+										: t('ลองทบทวนแล้วทำอีกครั้ง', 'Review, then try again.')}</span
+						>
+						<small class="time">{t('เวลา', 'Time')} {minutes(finished - started)}</small>
+					</div>
+					{#if slips.length}<div class="slips">
+							<h3>{t('ข้อผิดพลาดที่พบบ่อย', 'Your most common mistakes')}</h3>
+							<ul>
+								{#each slips as [key, count] (key)}<li>
+										<span>{mistakeName(key)}</span><b>× {count}</b>
+									</li>{/each}
+							</ul>
+						</div>{/if}
+					<div class="summary-actions">
+						<button class="primary" onclick={() => detail && begin(shuffle(order))}
+							>↻ {t('ทำใหม่', 'Try again')}</button
+						>
+						{#if missed.length}<button
+								class="secondary"
+								onclick={() => begin(shuffle(missed.map((result) => result.question)))}
+								>{t(`ฝึกเฉพาะข้อที่ผิด (${missed.length})`, `Practise the ${missed.length} missed`)}</button
+							>{/if}
+						{#if following}<button class="secondary" onclick={() => onselect(following.key)}
+								>{t('ชุดถัดไป', 'Next set')}: {following.display_name} →</button
+							>{/if}
+					</div>
+					<DownloadSheet setKey={set.key} />
+				</div>
+			{:else if question}
+				<div class="stem"><ContentBlocks blocks={question.stem} /></div>
+				<div class="choices">
+					{#each question.choices as choice, i (i)}
+						<button
+							class="choice"
+							class:picked={picked === i && !checked}
+							class:right={checked && i === question.answer}
+							class:wrong={checked && i === picked && i !== question.answer}
+							class:faded={checked && i !== question.answer && i !== picked}
+							disabled={checked}
+							onclick={() => (picked = i)}
+							aria-pressed={picked === i}
+						>
+							<span class="letter">{LABELS[i] ?? i + 1}</span>
+							<span class="content"><ContentBlocks blocks={choice.content} /></span>
+							{#if checked && i === question.answer}<span class="mark">✓</span>{/if}
+							{#if checked && i === picked && i !== question.answer}<span class="mark">✗</span>{/if}
+						</button>
+					{/each}
+				</div>
+
+				{#if checked}
+					<div class="feedback" class:good={picked === question.answer} aria-live="polite">
+						{#if picked === question.answer}<strong>{t('ถูกต้อง!', 'Correct!')}</strong>
+						{:else}<strong
+								>{t(
+									`ยังไม่ถูก คำตอบคือ ${LABELS[question.answer]}.`,
+									`Not quite. The answer is ${LABELS[question.answer]}.`
+								)}</strong
+							>
+							{#if picked !== null && mistakeName(question.mistakes[picked])}<p>
+									{t('ตัวเลือกที่เลือกมาจาก:', 'Your choice comes from:')}
+									<em>{mistakeName(question.mistakes[picked])}</em>
+								</p>{/if}{/if}
+						{#if question.hint?.length}<div class="hint">
+								<span>{t('วิธีคิด', 'How to think')}</span><ContentBlocks blocks={question.hint} />
+							</div>{/if}
+					</div>
+				{:else if hinted && question.hint?.length}
+					<div class="feedback hint-only">
+						<div class="hint">
+							<span>{t('คำใบ้', 'Hint')}</span><ContentBlocks blocks={question.hint} />
+						</div>
+					</div>
+				{/if}
+
+				<div class="controls">
+					{#if !checked && question.hint?.length && !hinted}<button
+							class="ghost"
+							onclick={() => (hinted = true)}>💡 {t('ขอคำใบ้', 'Hint')}</button
+						>{:else}<span></span>{/if}
+					{#if checked}<button class="primary" onclick={next}
+							>{position + 1 < order.length
+								? t('ข้อต่อไป', 'Next question')
+								: t('ดูผลรวม', 'See results')} →</button
+						>{:else}<button class="primary" disabled={picked === null} onclick={check}
+							>{t('ตรวจคำตอบ', 'Check')}</button
+						>{/if}
+				</div>
+			{/if}
+		</div>
+	</div>
+</div>
+
+<style>
+	.backdrop {
+		position: absolute;
+		inset: 0;
+		z-index: 10;
+		display: flex;
+		justify-content: center;
+		align-items: flex-start;
+		/* Pinned near the top: a centred card would jump as feedback grows it. */
+		padding: max(24px, 7vh) 24px 24px;
+		background: rgba(40, 32, 60, 0.28);
+		backdrop-filter: blur(3px);
+	}
+	.card {
+		display: flex;
+		flex-direction: column;
+		width: min(780px, 100%);
+		max-height: min(860px, 100%);
+		background: #fff;
+		border-radius: 20px;
+		box-shadow: 0 24px 70px rgba(40, 30, 80, 0.28);
+		outline: none;
+		overflow: hidden;
+		color: #35333f;
+	}
+	header {
+		display: flex;
+		gap: 16px;
+		align-items: flex-start;
+		justify-content: space-between;
+		padding: 20px 22px 12px;
+	}
+	.subject-tag {
+		display: flex;
+		gap: 7px;
+		align-items: center;
+		font-size: 11px;
+	}
+	.subject-tag i {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+	}
+	h2 {
+		margin: 6px 0 0;
+		font-size: 20px;
+		font-weight: 650;
+		line-height: 1.5;
+		color: #4d425c;
+	}
+	.actions {
+		display: flex;
+		gap: 6px;
+		flex-shrink: 0;
+	}
+	.actions button {
+		width: 34px;
+		height: 34px;
+		border: 0;
+		border-radius: 10px;
+		background: #f4f1f8;
+		color: #6b607a;
+		font-size: 17px;
+		cursor: pointer;
+	}
+	.actions button:hover:not(:disabled),
+	.actions button.on {
+		background: #ebe4f6;
+		color: #7560c9;
+	}
+	.actions button:disabled {
+		opacity: 0.35;
+		cursor: default;
+	}
+	.progress {
+		display: flex;
+		gap: 4px;
+		padding: 0 22px;
+	}
+	.progress span {
+		flex: 1;
+		height: 7px;
+		border-radius: 4px;
+		background: #ece9f1;
+	}
+	.progress span.now {
+		background: #b9a9e8;
+	}
+	.progress span.right {
+		background: #2f9e6e;
+	}
+	.progress span.wrong {
+		background: #d9534f;
+	}
+	.progress-text {
+		display: flex;
+		justify-content: space-between;
+		padding: 8px 22px 0;
+		font-size: 12px;
+		color: #756b80;
+	}
+	.tally {
+		display: flex;
+		gap: 12px;
+	}
+	.ok {
+		color: #2f9e6e;
+	}
+	.no {
+		color: #d9534f;
+	}
+	.body {
+		flex: 1;
+		overflow-y: auto;
+		padding: 22px 22px 22px;
+	}
+	.note {
+		color: #756b80;
+		text-align: center;
+		padding: 40px 0;
+	}
+	.stem {
+		font-size: 19px;
+		line-height: 1.8;
+		margin-bottom: 22px;
+	}
+	.choices {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 10px;
+	}
+	.choice {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		min-height: 58px;
+		padding: 10px 14px;
+		border: 2px solid #e7e3ee;
+		border-radius: 14px;
+		background: #fff;
+		font: inherit;
+		font-size: 17px;
+		text-align: left;
+		color: inherit;
+		cursor: pointer;
+		transition:
+			border-color 0.12s,
+			background 0.12s;
+	}
+	.choice:hover:not(:disabled) {
+		border-color: #c6b8ec;
+		background: #faf8fe;
+	}
+	.choice.picked {
+		border-color: #7560c9;
+		background: #f3effc;
+	}
+	.choice.right {
+		border-color: #2f9e6e;
+		background: #ecf8f2;
+	}
+	.choice.wrong {
+		border-color: #d9534f;
+		background: #fdf0ef;
+	}
+	.choice.faded {
+		opacity: 0.55;
+	}
+	.choice:disabled {
+		cursor: default;
+	}
+	.letter {
+		display: grid;
+		place-items: center;
+		flex-shrink: 0;
+		width: 30px;
+		height: 30px;
+		border-radius: 50%;
+		background: #f1edf7;
+		color: #6b5aa6;
+		font-size: 14px;
+		font-weight: 650;
+	}
+	.picked .letter {
+		background: #7560c9;
+		color: #fff;
+	}
+	.right .letter {
+		background: #2f9e6e;
+		color: #fff;
+	}
+	.wrong .letter {
+		background: #d9534f;
+		color: #fff;
+	}
+	.content {
+		flex: 1;
+		min-width: 0;
+	}
+	.mark {
+		font-weight: 700;
+		font-size: 18px;
+	}
+	.right .mark {
+		color: #2f9e6e;
+	}
+	.wrong .mark {
+		color: #d9534f;
+	}
+	.feedback {
+		margin-top: 16px;
+		padding: 14px 16px;
+		border-radius: 14px;
+		background: #fdf3f2;
+		border: 1px solid #f3d3d1;
+		font-size: 15px;
+		line-height: 1.7;
+	}
+	.feedback.good {
+		background: #eef8f3;
+		border-color: #cbe9da;
+	}
+	.feedback.hint-only {
+		background: #fffaeb;
+		border-color: #f2e3b3;
+	}
+	.feedback strong {
+		color: #b23b37;
+	}
+	.feedback.good strong {
+		color: #237a54;
+	}
+	.feedback p {
+		margin: 4px 0 0;
+	}
+	.feedback em {
+		font-style: normal;
+		font-weight: 600;
+	}
+	.hint {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+		margin-top: 8px;
+	}
+	.hint-only .hint {
+		margin-top: 0;
+	}
+	.hint > span {
+		font-size: 12px;
+		font-weight: 650;
+		color: #8a6d1f;
+	}
+	.controls {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-top: 20px;
+	}
+	button.primary,
+	button.secondary,
+	button.ghost {
+		padding: 12px 22px;
+		border: 0;
+		border-radius: 12px;
+		font: inherit;
+		font-size: 15px;
+		font-weight: 600;
+		cursor: pointer;
+	}
+	button.primary {
+		background: #7560c9;
+		color: #fff;
+	}
+	button.primary:hover:not(:disabled) {
+		background: #6550b6;
+	}
+	button.primary:disabled {
+		background: #cfc6ea;
+		cursor: default;
+	}
+	button.secondary {
+		background: #f1edf7;
+		color: #5f4fa3;
+	}
+	button.secondary:hover {
+		background: #e7e0f4;
+	}
+	button.ghost {
+		background: transparent;
+		color: #8a6d1f;
+		padding-left: 4px;
+	}
+	button.ghost:hover {
+		color: #6c5415;
+	}
+	.summary {
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+	}
+	.score {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 4px;
+		padding: 10px 0;
+	}
+	.score strong {
+		font-size: 54px;
+		line-height: 1.1;
+		color: #4d425c;
+	}
+	.score strong small {
+		font-size: 24px;
+		color: #9a90a8;
+	}
+	.score span {
+		font-size: 17px;
+		font-weight: 600;
+	}
+	.time {
+		color: #756b80;
+	}
+	.slips h3,
+	.info h3 {
+		margin: 0 0 8px;
+		font-size: 13px;
+		color: #756b80;
+	}
+	.slips ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 6px;
+	}
+	.slips li {
+		display: flex;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 10px 14px;
+		border-radius: 10px;
+		background: #fdf3f2;
+		font-size: 14px;
+	}
+	.slips b {
+		color: #b23b37;
+		flex-shrink: 0;
+	}
+	.summary-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+	.info dl {
+		display: grid;
+		grid-template-columns: 9rem 1fr;
+		gap: 10px 16px;
+		margin: 0 0 18px;
+		font-size: 13px;
+	}
+	.info dt {
+		color: #756b80;
+	}
+	.info dd {
+		margin: 0;
+		color: #4d425c;
+		overflow-wrap: anywhere;
+	}
+	.info ul {
+		margin: 4px 0 0;
+		padding-left: 18px;
+	}
+	.info h3 span {
+		color: #9a90a8;
+	}
+	.source {
+		display: inline-block;
+		margin-bottom: 20px;
+		color: #7560c9;
+		font-size: 13px;
+		font-weight: 600;
+	}
+	.related {
+		display: grid;
+		gap: 4px;
+		margin-bottom: 18px;
+	}
+	.related button {
+		display: flex;
+		justify-content: space-between;
+		gap: 10px;
+		padding: 9px 12px;
+		border: 0;
+		border-radius: 8px;
+		background: transparent;
+		font: inherit;
+		font-size: 13px;
+		text-align: left;
+		color: #6f6879;
+		cursor: pointer;
+	}
+	.related button.active,
+	.related button:hover {
+		background: #f3eff9;
+		color: #7753a4;
+	}
+	.related small {
+		flex-shrink: 0;
+	}
+
+	@media (max-width: 680px) {
+		.backdrop {
+			padding: 0;
+		}
+		.card {
+			width: 100%;
+			height: 100%;
+			max-height: none;
+			border-radius: 0;
+		}
+		.choices {
+			grid-template-columns: 1fr;
+		}
+		.stem {
+			font-size: 17px;
+		}
+		.info dl {
+			grid-template-columns: 1fr;
+			gap: 2px;
+		}
+		.info dd {
+			margin-bottom: 8px;
+		}
+	}
+</style>
