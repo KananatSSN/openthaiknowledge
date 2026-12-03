@@ -181,11 +181,7 @@
 					onclick={() => following && onselect(following.key)}
 					aria-label={t('ชุดถัดไปในหัวข้อนี้', 'Next set in this topic')}
 					title={following?.display_name}>›</button
-				><button
-					onclick={() => (showInfo = true)}
-					aria-label={t('ดาวน์โหลดใบงาน PDF', 'Download worksheet PDF')}
-					title={t('ดาวน์โหลดใบงาน PDF', 'Download worksheet PDF')}>⤓</button
-				><button
+				><DownloadSheet setKey={set.key} compact /><button
 					class:on={showInfo}
 					onclick={() => (showInfo = !showInfo)}
 					aria-pressed={showInfo}
@@ -215,7 +211,6 @@
 		<div class="body" bind:this={body}>
 			{#if showInfo}
 				<div class="info">
-					<DownloadSheet setKey={set.key} />
 					<dl>
 						<dt>{t('ระดับการเรียนรู้', 'Learning stage')}</dt>
 						<dd>{set.learning_stage_label}</dd>

@@ -7,7 +7,8 @@
 	// page of answers, made by the sheets server (otk.tools.explorer_pdf). The
 	// server allows each visitor one sheet every 30 seconds, for every set, so the
 	// wait is kept here across sets and reloads and the button counts it down.
-	let { setKey }: { setKey: string } = $props();
+	// `compact`: one icon button for a header, the wait shown as seconds left.
+	let { setKey, compact = false }: { setKey: string; compact?: boolean } = $props();
 	const COOLDOWN_MS = 30_000;
 	const STORE = 'otk-explorer-sheet-wait-until';
 
@@ -65,7 +66,19 @@
 	}
 </script>
 
-<div class="download">
+{#if compact}<button
+		class="compact"
+		onclick={download}
+		disabled={busy || left > 0}
+		aria-label={t('ดาวน์โหลดใบงาน PDF', 'Download worksheet PDF')}
+		title={failed
+			? t('สร้าง PDF ไม่สำเร็จ ลองใหม่อีกครั้ง', 'Could not make the PDF. Please try again.')
+			: left > 0
+				? t(`ดาวน์โหลดได้อีกครั้งใน ${left} วินาที`, `Download again in ${left}s`)
+				: t('ดาวน์โหลดใบงาน PDF (โจทย์ 1 หน้า และเฉลย 1 หน้า)', 'Download worksheet PDF (a page of problems and a page of answers)')}
+		>{#if busy}<span class="spin" aria-hidden="true">◌</span>{:else if left > 0}<small>{left}</small
+			>{:else}<span aria-hidden="true">⤓</span>{/if}</button
+	>{:else}<div class="download">
 	<button onclick={download} disabled={busy || left > 0} aria-live="polite">
 		<span class="icon" aria-hidden="true">⤓</span>
 		<span class="label"
@@ -84,9 +97,42 @@
 				'A new page of problems and a page of answers each time'
 			)}{/if}
 	</p>
-</div>
+</div>{/if}
 
 <style>
+	.compact {
+		display: grid;
+		place-items: center;
+		width: 34px;
+		height: 34px;
+		padding: 0;
+		border: 0;
+		border-radius: 10px;
+		background: #18766f;
+		color: #fff;
+		font-size: 17px;
+		cursor: pointer;
+	}
+	.compact:hover:not(:disabled) {
+		background: #136159;
+	}
+	.compact:disabled {
+		background: #8aa9a6;
+		cursor: default;
+	}
+	.compact small {
+		font-size: 12px;
+		font-weight: 600;
+	}
+	.spin {
+		display: inline-block;
+		animation: spin 1s linear infinite;
+	}
+	@keyframes spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
 	.download {
 		margin: 10px 0 14px;
 	}
