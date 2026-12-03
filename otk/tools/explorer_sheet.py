@@ -348,7 +348,158 @@ _TEX_ALIASES = [(re.compile(rf"\\{old}(?![A-Za-z])"), new) for old, new in (
     ("ge", r"\\geq"), ("le", r"\\leq"), ("ne", r"\\neq"), ("dfrac", r"\\frac"),
     ("tfrac", r"\\frac"), ("text", r"\\mathrm"), ("textrm", r"\\mathrm"),
     ("operatorname", r"\\mathrm"), ("lbrace", r"\\{"), ("rbrace", r"\\}"),
-    ("dots", r"\\ldots"), ("implies", r"\\Rightarrow"), ("iff", r"\\Leftrightarrow"))]
+    ("dots", r"\\ldots"), ("implies", r"\\Rightarrow"), ("iff", r"\\Leftrightarrow"),
+    # The blank box of a fill-in sentence: mathtext has the character, not the command.
+    ("square", "\u25a1"), ("Box", "\u25a1"),
+    ("lor", r"\\vee"), ("land", r"\\wedge"), ("bmod", r"\\ \\mathrm{mod}\\ "),
+    # Delimiter sizes and a box around an answer: drop them, keep what they hold.
+    ("bigl", ""), ("bigr", ""), ("Bigl", ""), ("Bigr", ""), ("big", ""), ("Big", ""),
+    ("biggl", ""), ("biggr", ""), ("bigg", ""), ("Bigg", ""), ("boxed", ""),
+    ("textstyle", ""), ("displaystyle", ""))]
+
+# Commands whose arguments KaTeX lets go without braces (\frac12, \sqrt2,
+# \mathcal E) and the number of arguments each takes; mathtext wants braces.
+_BRACED_ARGS = {"frac": 2, "sqrt": 1, "pmod": 1, "mathcal": 1, "mathbf": 1, "mathrm": 1,
+                "mathit": 1, "mathsf": 1, "mathbb": 1, "dot": 1, "ddot": 1, "hat": 1,
+                "bar": 1, "vec": 1, "tilde": 1, "overline": 1}
+_COMMAND = re.compile(r"\\([A-Za-z]+)|\\.")
+
+
+def _group_end(tex: str, start: int) -> int:
+    """Index just past the ``{...}`` group that opens at ``start``."""
+    depth = 0
+    for i in range(start, len(tex)):
+        if tex[i] == "\\":
+            continue
+        if tex[i] == "{" and (i == 0 or tex[i - 1] != "\\"):
+            depth += 1
+        elif tex[i] == "}" and tex[i - 1] != "\\":
+            depth -= 1
+            if depth == 0:
+                return i + 1
+    return len(tex)
+
+
+def _brace_args(tex: str) -> str:
+    """``tex`` with every argument of a command in ``_BRACED_ARGS`` in braces."""
+    out, i = [], 0
+    while i < len(tex):
+        m = _COMMAND.match(tex, i)
+        if not m:
+            if tex[i] == "{":
+                end = _group_end(tex, i)
+                out.append("{" + _brace_args(tex[i + 1:end - 1]) + "}")
+                i = end
+            else:
+                out.append(tex[i])
+                i += 1
+            continue
+        name, i = m.group(1), m.end()
+        if name not in _BRACED_ARGS:
+            out.append(m.group(0))
+            continue
+        out.append(r"\ (\mathrm{mod}\ " if name == "pmod" else m.group(0))
+        if name == "sqrt" and tex[i:i + 1] == "[":
+            close = tex.find("]", i)
+            if close < 0:
+                break
+            out.append(tex[i:close + 1])
+            i = close + 1
+        for _ in range(_BRACED_ARGS[name]):
+            while i < len(tex) and tex[i] == " ":
+                i += 1
+            if i >= len(tex):
+                break
+            if tex[i] == "{":
+                end = _group_end(tex, i)
+                arg = tex[i + 1:end - 1]
+            else:
+                arg_m = _COMMAND.match(tex, i)
+                end = arg_m.end() if arg_m else i + 1
+                arg = tex[i:end]
+            out.append("{" + _brace_args(arg) + "}")
+            i = end
+        if name == "pmod":
+            out.append(")")
+    return "".join(out)
+
+
+# Environments mathtext has no grid for. Each is rebuilt from what it does
+# have: a column is its cells stacked with \genfrac (no rule), columns stand a
+# \quad apart, and \left...\right gives the brackets that grow to fit.
+_ENV_DELIMS = {"pmatrix": ("(", ")"), "bmatrix": ("[", "]"), "vmatrix": ("|", "|"),
+               "Vmatrix": (r"\Vert", r"\Vert"), "matrix": (".", "."), "cases": (r"\{", "."),
+               "aligned": (".", "."), "align*": (".", "."), "array": (".", ".")}
+_ENVIRONMENT = re.compile(r"\\begin\{(\w+\*?)\}(\{[^{}]*\})?((?:(?!\\begin\{).)*?)\\end\{\1\}",
+                          re.S)
+
+
+def _stack(cells: list[str]) -> str:
+    if len(cells) == 1:
+        return "{" + cells[0] + "}"
+    return r"\genfrac{}{}{0}{0}{" + cells[0] + "}{" + _stack(cells[1:]) + "}"
+
+
+def _grid(m: re.Match) -> str:
+    """One environment as stacked columns in growing brackets."""
+    env, spec, body = m.group(1), m.group(2) or "", m.group(3)
+    if env not in _ENV_DELIMS:
+        return m.group(0)
+    body = re.sub(r"\\hline", "", body)
+    rows = [row for row in re.split(r"\\\\(?![A-Za-z])", body) if row.strip()]
+    cells = [[c.strip() for c in re.split(r"(?<!\\)&", row)] for row in rows]
+    if env in ("aligned", "align*"):              # the & only aligns: keep each row whole
+        cells = [[" ".join(row)] for row in cells]
+    width = max(len(row) for row in cells)
+    cells = [row + [""] * (width - len(row)) for row in cells]
+    # A full-size fraction in a cell: mathtext shrinks one set inside a stack.
+    cells = [[re.sub(r"\\frac(?![A-Za-z])", r"\\dfrac", c) or r"\ " for c in row] for row in cells]
+    # A row with such a fraction is taller: give its other cells the same height,
+    # with an invisible fraction a dot wide, so the row lines up across columns.
+    strut = r"\phantom{\dfrac{.}{.}}"
+    cells = [[c if r"\dfrac" in c or not any(r"\dfrac" in d for d in row) else strut + c
+              for c in row] for row in cells]
+    columns = [_stack([row[j] for row in cells]) for j in range(width)]
+    # A rule in an array's column spec (c|cccc): a bar that grows, after that column.
+    bars: set[int] = set()
+    if spec:
+        count = 0
+        for ch in spec.strip("{}"):
+            if ch in "lcr":
+                count += 1
+            elif ch == "|" and 0 < count < width:
+                bars.add(count - 1)
+    parts = []
+    for j, col in enumerate(columns):
+        parts.append(r"\left." + col + r"\right|" if j in bars else col)
+    inner = r"\quad ".join(parts)
+    left, right = _ENV_DELIMS[env]
+    if left == right == ".":
+        return "{" + inner + "}"
+    return r"\left" + left + " " + inner + r" \right" + right
+
+
+def _underbraces(tex: str) -> str:
+    r"""``\underbrace{X}_{n}``, which mathtext lacks, as X underlined with n beneath."""
+    out, i = [], 0
+    while True:
+        k = tex.find(r"\underbrace", i)
+        if k < 0 or tex[k + 11:k + 12].isalpha():
+            out.append(tex[i:])
+            return "".join(out)
+        out.append(tex[i:k])
+        j = k + 11
+        while j < len(tex) and tex[j] == " ":
+            j += 1
+        end = _group_end(tex, j) if tex[j:j + 1] == "{" else j + 1
+        body = tex[j + 1:end - 1] if tex[j:j + 1] == "{" else tex[j:end]
+        label, i = "", end
+        if tex[end:end + 1] == "_":
+            lab_end = _group_end(tex, end + 1) if tex[end + 1:end + 2] == "{" else end + 2
+            label = tex[end + 1:lab_end].strip("{}") if tex[end + 1:end + 2] == "{" \
+                else tex[end + 1:lab_end]
+            i = lab_end
+        out.append(r"\underset{" + label + r"}{\underline{" + body + "}}")
 
 
 @lru_cache(maxsize=4096)
@@ -356,6 +507,9 @@ def _mathtext(tex: str) -> str | None:
     """``tex`` as mathtext can set it, or None when it cannot (an array, say)."""
     for pattern, new in _TEX_ALIASES:
         tex = pattern.sub(new, tex)
+    tex = _brace_args(_underbraces(tex))
+    while (grid := _ENVIRONMENT.sub(_grid, tex)) != tex:     # innermost first
+        tex = grid
     try:
         _MATH_PARSER.parse(f"${tex}$", dpi=72, prop=FontProperties(size=10))
     except ValueError:

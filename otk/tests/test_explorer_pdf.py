@@ -117,9 +117,53 @@ def test_a_question_too_wide_for_half_the_page_gets_one_column():
 
 def test_tex_that_mathtext_lacks_is_renamed_or_printed_as_written():
     assert explorer_sheet._mathtext(r"x \ge 2 \ne y") == r"x \geq 2 \neq y"
-    assert explorer_sheet._mathtext(r"\begin{array}{c} 1 \\ 2 \end{array}") is None
-    pieces = explorer_sheet._pieces([("math", r"\begin{array}{c} 1 \end{array}")])
-    assert pieces == [(r"\begin{array}{c} 1 \end{array}", False)]   # no $: plain text
+    assert explorer_sheet._mathtext(r"\begin{tabular}{c} 1 \\ 2 \end{tabular}") is None
+    pieces = explorer_sheet._pieces([("math", r"\begin{tabular}{c} 1 \end{tabular}")])
+    assert pieces == [(r"\begin{tabular}{c} 1 \end{tabular}", False)]   # no $: plain text
+
+
+@pytest.mark.parametrize("tex, expected", [
+    (r"\square - 11 = 45", "\u25a1 - 11 = 45"),        # the fill-in box, not the word
+    (r"\tfrac12mv^2", r"\frac{1}{2}mv^2"),
+    (r"\frac NV", r"\frac{N}{V}"),
+    (r"\frac\theta n", r"\frac{\theta}{n}"),
+    (r"\frac1{r^2}", r"\frac{1}{r^2}"),
+    (r"\sqrt2 + \sqrt[3]a", r"\sqrt{2} + \sqrt[3]{a}"),
+    (r"\frac{\frac12}{3}", r"\frac{\frac{1}{2}}{3}"),
+    (r"\mathcal E_1", r"\mathcal{E}_1"),
+    (r"N\pmod 9", r"N\ (\mathrm{mod}\ {9})"),
+    (r"p \lor q \land r", r"p \vee q \wedge r"),
+    (r"\big(x\big)", "(x)"),
+])
+def test_katex_spellings_become_mathtext_that_sets(tex, expected):
+    assert explorer_sheet._mathtext(tex) == expected
+
+
+@pytest.mark.parametrize("tex, expected", [
+    (r"\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}",
+     r"\left( \genfrac{}{}{0}{0}{1}{{3}}\quad \genfrac{}{}{0}{0}{2}{{4}} \right)"),
+    (r"\begin{vmatrix} a \\ b \end{vmatrix}", r"\left| \genfrac{}{}{0}{0}{a}{{b}} \right|"),
+    (r"\begin{pmatrix} -4 & 39 \end{pmatrix}", r"\left( {-4}\quad {39} \right)"),
+    (r"\begin{cases} x & x < 0 \\ 0 & x \ge 0 \end{cases}",
+     r"\left\{ \genfrac{}{}{0}{0}{x}{{0}}\quad \genfrac{}{}{0}{0}{x < 0}{{x \geq 0}} \right."),
+    (r"\begin{aligned} a &= 1 \\ bc &= 2 \end{aligned}", r"{\genfrac{}{}{0}{0}{a = 1}{{bc = 2}}}"),
+    (r"\begin{array}{c|cc} z & 1 & 2 \\ \hline P & 3 & 4 \end{array}",
+     r"{\left.\genfrac{}{}{0}{0}{z}{{P}}\right|\quad \genfrac{}{}{0}{0}{1}{{3}}\quad "
+     r"\genfrac{}{}{0}{0}{2}{{4}}}"),
+    (r"1\underbrace{88\cdots8}_{n}1", r"1\underset{n}{\underline{88\cdots8}}1"),
+])
+def test_grids_and_underbraces_are_rebuilt_from_what_mathtext_has(tex, expected):
+    assert explorer_sheet._mathtext(tex) == expected
+
+
+def test_a_table_row_with_a_fraction_lines_up():
+    tex = explorer_sheet._mathtext(r"\begin{array}{c|c} x & 1 \\ P & \frac{1}{3} \end{array}")
+    assert r"\phantom{\dfrac{.}{.}}P" in tex and r"\dfrac{1}{3}" in tex
+
+
+def test_a_fill_in_box_prints_as_a_box():
+    pieces = explorer_sheet._pieces([("text", "จำนวนใดเติมใน "), ("math", r"\square - 11 = 45")])
+    assert "\\square" not in "".join(piece for piece, _ in pieces)
 
 
 def test_short_options_share_a_line():
