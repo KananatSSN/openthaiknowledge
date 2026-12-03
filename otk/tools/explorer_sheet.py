@@ -424,12 +424,92 @@ def _brace_args(tex: str) -> str:
     return "".join(out)
 
 
+# Environments mathtext has no grid for. Each is rebuilt from what it does
+# have: a column is its cells stacked with \genfrac (no rule), columns stand a
+# \quad apart, and \left...\right gives the brackets that grow to fit.
+_ENV_DELIMS = {"pmatrix": ("(", ")"), "bmatrix": ("[", "]"), "vmatrix": ("|", "|"),
+               "Vmatrix": (r"\Vert", r"\Vert"), "matrix": (".", "."), "cases": (r"\{", "."),
+               "aligned": (".", "."), "align*": (".", "."), "array": (".", ".")}
+_ENVIRONMENT = re.compile(r"\\begin\{(\w+\*?)\}(\{[^{}]*\})?((?:(?!\\begin\{).)*?)\\end\{\1\}",
+                          re.S)
+
+
+def _stack(cells: list[str]) -> str:
+    if len(cells) == 1:
+        return "{" + cells[0] + "}"
+    return r"\genfrac{}{}{0}{0}{" + cells[0] + "}{" + _stack(cells[1:]) + "}"
+
+
+def _grid(m: re.Match) -> str:
+    """One environment as stacked columns in growing brackets."""
+    env, spec, body = m.group(1), m.group(2) or "", m.group(3)
+    if env not in _ENV_DELIMS:
+        return m.group(0)
+    body = re.sub(r"\\hline", "", body)
+    rows = [row for row in re.split(r"\\\\(?![A-Za-z])", body) if row.strip()]
+    cells = [[c.strip() for c in re.split(r"(?<!\\)&", row)] for row in rows]
+    if env in ("aligned", "align*"):              # the & only aligns: keep each row whole
+        cells = [[" ".join(row)] for row in cells]
+    width = max(len(row) for row in cells)
+    cells = [row + [""] * (width - len(row)) for row in cells]
+    # A full-size fraction in a cell: mathtext shrinks one set inside a stack.
+    cells = [[re.sub(r"\\frac(?![A-Za-z])", r"\\dfrac", c) or r"\ " for c in row] for row in cells]
+    # A row with such a fraction is taller: give its other cells the same height,
+    # with an invisible fraction a dot wide, so the row lines up across columns.
+    strut = r"\phantom{\dfrac{.}{.}}"
+    cells = [[c if r"\dfrac" in c or not any(r"\dfrac" in d for d in row) else strut + c
+              for c in row] for row in cells]
+    columns = [_stack([row[j] for row in cells]) for j in range(width)]
+    # A rule in an array's column spec (c|cccc): a bar that grows, after that column.
+    bars: set[int] = set()
+    if spec:
+        count = 0
+        for ch in spec.strip("{}"):
+            if ch in "lcr":
+                count += 1
+            elif ch == "|" and 0 < count < width:
+                bars.add(count - 1)
+    parts = []
+    for j, col in enumerate(columns):
+        parts.append(r"\left." + col + r"\right|" if j in bars else col)
+    inner = r"\quad ".join(parts)
+    left, right = _ENV_DELIMS[env]
+    if left == right == ".":
+        return "{" + inner + "}"
+    return r"\left" + left + " " + inner + r" \right" + right
+
+
+def _underbraces(tex: str) -> str:
+    r"""``\underbrace{X}_{n}``, which mathtext lacks, as X underlined with n beneath."""
+    out, i = [], 0
+    while True:
+        k = tex.find(r"\underbrace", i)
+        if k < 0 or tex[k + 11:k + 12].isalpha():
+            out.append(tex[i:])
+            return "".join(out)
+        out.append(tex[i:k])
+        j = k + 11
+        while j < len(tex) and tex[j] == " ":
+            j += 1
+        end = _group_end(tex, j) if tex[j:j + 1] == "{" else j + 1
+        body = tex[j + 1:end - 1] if tex[j:j + 1] == "{" else tex[j:end]
+        label, i = "", end
+        if tex[end:end + 1] == "_":
+            lab_end = _group_end(tex, end + 1) if tex[end + 1:end + 2] == "{" else end + 2
+            label = tex[end + 1:lab_end].strip("{}") if tex[end + 1:end + 2] == "{" \
+                else tex[end + 1:lab_end]
+            i = lab_end
+        out.append(r"\underset{" + label + r"}{\underline{" + body + "}}")
+
+
 @lru_cache(maxsize=4096)
 def _mathtext(tex: str) -> str | None:
     """``tex`` as mathtext can set it, or None when it cannot (an array, say)."""
     for pattern, new in _TEX_ALIASES:
         tex = pattern.sub(new, tex)
-    tex = _brace_args(tex)
+    tex = _brace_args(_underbraces(tex))
+    while (grid := _ENVIRONMENT.sub(_grid, tex)) != tex:     # innermost first
+        tex = grid
     try:
         _MATH_PARSER.parse(f"${tex}$", dpi=72, prop=FontProperties(size=10))
     except ValueError:
