@@ -68,6 +68,7 @@
 
 {#if compact}<button
 		class="compact"
+		class:failed
 		onclick={download}
 		disabled={busy || left > 0}
 		aria-label={t('ดาวน์โหลดใบงาน PDF', 'Download worksheet PDF')}
@@ -76,7 +77,9 @@
 			: left > 0
 				? t(`ดาวน์โหลดได้อีกครั้งใน ${left} วินาที`, `Download again in ${left}s`)
 				: t('ดาวน์โหลดใบงาน PDF (โจทย์ 1 หน้า และเฉลย 1 หน้า)', 'Download worksheet PDF (a page of problems and a page of answers)')}
-		>{#if busy}<span class="spin" aria-hidden="true">◌</span>{:else if left > 0}<small>{left}</small
+		>{#if busy}<span class="spin" aria-hidden="true">◌</span>{:else if failed}<span
+				aria-hidden="true">!</span
+			>{:else if left > 0}<small>{left}</small
 			>{:else}<span aria-hidden="true">⤓</span>{/if}</button
 	>{:else}<div class="download">
 	<button onclick={download} disabled={busy || left > 0} aria-live="polite">
@@ -112,6 +115,10 @@
 		color: #fff;
 		font-size: 17px;
 		cursor: pointer;
+	}
+	.compact.failed {
+		background: #c94a45;
+		font-weight: 700;
 	}
 	.compact:hover:not(:disabled) {
 		background: #136159;
