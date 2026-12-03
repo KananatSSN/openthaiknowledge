@@ -89,8 +89,10 @@ def test_independent_visible_alternatives(key):
             answer = coin_bfs(amount, coins)
             branches.add(tuple(coins))
         elif key.endswith('latin_missing_sum_p1'):
-            data = stem.split('): ')[1].split(' ผลรวม')[0]
-            rows = [row.split() for row in data.split(' / ')]
+            table = next(b.tex for b in q.stem if b.kind == 'math')
+            body = table.split(r'\hline', 1)[1].split(r'\end{array}')[0].replace(r'\hline', '')
+            rows = [[cell.strip().replace(r'\square', '□') for cell in row.split('&')]
+                    for row in body.split(r'\\') if row.strip()]
             assert len(rows) == 4 and all(len(row) == 4 for row in rows)
             grid = [[0 if x == '□' else int(x) for x in row] for row in rows]
             holes = [(r, c) for r in range(4) for c in range(4) if grid[r][c] == 0]

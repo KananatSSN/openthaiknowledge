@@ -256,3 +256,22 @@ def test_a_mixed_sheet_is_titled_by_its_shared_topic():
     info = sheet_info(["math.missing_minuend_p1", "math.one_digit_subtraction"])
     assert "รวม 2 ชุดโจทย์" in info.title and "อีก 1 ชุด" in info.key
     assert sheet_info("math.missing_minuend_p1").key == "math.missing_minuend_p1"
+
+
+def test_a_formula_after_a_sentence_is_set_off_by_a_space():
+    runs = explorer_sheet._spaced([("text", "เขียนในรูปกระจายได้อย่างไร"), ("math", "92")])
+    assert explorer_sheet._one_string(runs) == "เขียนในรูปกระจายได้อย่างไร $92$"
+    # No space after an opening bracket, before a closing one or punctuation, or doubled.
+    for runs, joined in (([("text", "("), ("math", "x"), ("text", ")")], "($x$)"),
+                         ([("math", "x"), ("text", ", y")], "$x$, y"),
+                         ([("text", "a "), ("math", "x")], "a $x$")):
+        assert explorer_sheet._one_string(explorer_sheet._spaced(runs)) == joined
+
+
+def test_a_ruled_grid_is_drawn_as_a_table():
+    grid = r"\begin{array}{|c|c|} \hline \square & 3 \\ \hline 1 & 2 \\ \hline \end{array}"
+    assert explorer_sheet._table(grid) == [["□", "3"], ["1", "2"]]
+    assert explorer_sheet._table(r"\begin{array}{cc} 1 & 2 \end{array}") is None
+    assert explorer_sheet._table(r"\begin{array}{|c|} \hline \frac{1}{2} \\ \hline \end{array}") is None
+    plan = plan_sheet("math.latin_missing_sum_p1", seed=5)
+    assert plan.questions and _pages(one_page_sheet("math.latin_missing_sum_p1", seed=5)) == 2

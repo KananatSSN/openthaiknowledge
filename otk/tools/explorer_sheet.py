@@ -595,26 +595,71 @@ def _one_string(runs: list[tuple[str, str]]) -> str:
     return "".join(" " if piece == "\n" else piece for piece, _ in _pieces(runs))
 
 
+#: No space is put after these, or before the next two sets, where two blocks meet.
+_OPENERS = "([{“‘\"'"
+_CLOSERS = ")]}”’\"',.;:!?%"
+
+
+def _spaced(runs: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """The runs with a space where two blocks meet without one, as the website's gap
+    between blocks shows them: "อย่างไร" then "92" reads "อย่างไร 92", not "อย่างไร92"."""
+    out: list[tuple[str, str]] = []
+    for kind, value in runs:
+        if out and value:
+            before, after = out[-1][1], value
+            if (before and not before[-1].isspace() and not after[0].isspace()
+                    and before[-1] not in _OPENERS and after[0] not in _CLOSERS):
+                out.append(("text", " "))
+        out.append((kind, value))
+    return out
+
+
 def _runs(content) -> list[tuple[str, str]]:
-    return [("math", b.tex) if b.kind == "math"
-            else ("text", getattr(b, "text", "") or getattr(b, "code", "")) for b in content]
+    return _spaced([("math", b.tex) if b.kind == "math"
+                    else ("text", getattr(b, "text", "") or getattr(b, "code", "")) for b in content])
+
+
+_RULED = re.compile(r"\s*\\begin\{array\}\{[|c\s]+\}\s*\\hline(?P<body>.*)\\end\{array\}\s*", re.S)
+_CELL = re.compile(r"[\w\s□.,+−-]*")
+
+
+def _table(tex: str) -> list[list[str]] | None:
+    """A ruled array of short cells (a puzzle grid), as rows of cell text; None for any
+    other formula. Mathtext has no rules, so such a grid is drawn as a table instead."""
+    match = _RULED.fullmatch(tex)
+    if not match:
+        return None
+    body = match["body"].replace(r"\square", "□").replace(r"\hline", "")
+    rows = [[cell.strip() for cell in row.split("&")] for row in body.split(r"\\") if row.strip()]
+    if not rows or len({len(row) for row in rows}) != 1:
+        return None
+    if not all(_CELL.fullmatch(cell) for row in rows for cell in row):
+        return None
+    return rows
 
 
 def _stem_parts(q: Question) -> list[tuple[str, object]]:
-    """The stem as paragraphs (runs of text and formulas, in order) and the code
-    and pictures that stand on their own lines."""
+    """The stem as paragraphs (runs of text and formulas, in order) and the code,
+    tables and pictures that stand on their own lines."""
     parts: list[tuple[str, object]] = []
     runs: list[tuple[str, str]] = []
     for block in q.stem:
+        table = _table(block.tex) if block.kind == "math" else None
+        if table:
+            if runs:
+                parts.append(("para", _spaced(runs)))
+                runs = []
+            parts.append(("table", table))
+            continue
         if block.kind in ("text", "math"):
             runs.append(("math", block.tex) if block.kind == "math" else ("text", block.text))
             continue
         if runs:
-            parts.append(("para", runs))
+            parts.append(("para", _spaced(runs)))
             runs = []
         parts.append((block.kind, block))
     if runs:
-        parts.append(("para", runs))
+        parts.append(("para", _spaced(runs)))
     return parts
 
 
@@ -626,6 +671,25 @@ def _draw_code(c: _Canvas, code: str, x: float, y: float, width: float) -> float
     c.patch(Rectangle((x, y - h - 2 * pad), width, h + 2 * pad, facecolor=CODE_FILL,
                       edgecolor=CODE_EDGE, linewidth=0.6, zorder=0))
     return h + 2 * pad
+
+
+#: A table cell's side, as a fraction of the page's width.
+CELL = 0.032
+
+
+def _draw_table(c: _Canvas, rows: list[list[str]], x: float, y: float, font: str) -> float:
+    """A grid of square cells, each value centred in its cell; returns the height."""
+    w, h = CELL, CELL * A4[0] / A4[1]
+    for r, row in enumerate(rows):
+        for col, cell in enumerate(row):
+            left, top = x + col * w, y - r * h
+            c.patch(Rectangle((left, top - h), w, h, facecolor="none", edgecolor=RULE, linewidth=0.8))
+            if cell and not c.measure:
+                c.artists.append(c.ax.text(left + w / 2, top - h / 2, cell, fontsize=TEXT_PT + 1,
+                                           color=INK, ha="center", va="center_baseline",
+                                           family=c.family or _FALLBACK_FONT))
+    c.right = max(c.right, x + len(rows[0]) * w)
+    return len(rows) * h
 
 
 def _image_size(path: Path, width: float) -> tuple[float, float]:
@@ -722,6 +786,8 @@ def _draw_question(c: _Canvas, q: Question, number: int, x: float, y: float, wid
                          if i == 0 else 0.0) + PART_GAP
         elif kind == "code":
             y -= _draw_code(c, part.code, bx, y, bw) + PART_GAP
+        elif kind == "table":
+            y -= _draw_table(c, part, bx, y - PART_GAP, font) + 3 * PART_GAP
         elif kind == "image":
             path = resolver(part.asset_id) if resolver else None
             if path is not None:
