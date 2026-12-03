@@ -182,8 +182,14 @@
 		}
 	}
 	function shortcuts(event: KeyboardEvent) {
-		if ((event.target as HTMLElement).closest('input, textarea, select, [contenteditable="true"]'))
+		const target = event.target instanceof Element ? event.target : null;
+		if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
+		// The practice card has its own keys; the board waits behind it.
+		if (current) {
+			release();
 			return;
+		}
+		boardKeys(event);
 		if (event.key === '/') {
 			event.preventDefault();
 			searchInput.focus();
@@ -254,18 +260,57 @@
 		const pixels = event.deltaY * (event.deltaMode === 1 ? 33 : event.deltaMode === 2 ? 800 : 1);
 		zoomAt(Math.exp(-pixels * 0.0015), x, y);
 	}
-	function keyboard(event: KeyboardEvent) {
-		if (event.target !== viewport) return;
-		const delta: Record<string, [number, number]> = {
-			ArrowLeft: [80, 0],
-			ArrowRight: [-80, 0],
-			ArrowUp: [0, 80],
-			ArrowDown: [0, -80]
-		};
-		if (delta[event.key]) {
+	// Panning by keyboard: arrows or WASD, held for a smooth glide (Shift for
+	// faster). WASD is read by physical key, so it works on the Thai layout too.
+	const PAN_KEYS: Record<string, [number, number]> = {
+		ArrowLeft: [1, 0],
+		KeyA: [1, 0],
+		ArrowRight: [-1, 0],
+		KeyD: [-1, 0],
+		ArrowUp: [0, 1],
+		KeyW: [0, 1],
+		ArrowDown: [0, -1],
+		KeyS: [0, -1]
+	};
+	const PAN_SPEED = 900; // pixels a second
+	const held = new Set<string>();
+	let fast = false;
+	let frame = 0;
+	let lastFrame = 0;
+	function glide(time: number) {
+		const seconds = Math.min(0.05, (time - lastFrame) / 1000);
+		lastFrame = time;
+		let dx = 0;
+		let dy = 0;
+		for (const code of held) {
+			dx += PAN_KEYS[code][0];
+			dy += PAN_KEYS[code][1];
+		}
+		const step = PAN_SPEED * (fast ? 2.5 : 1) * seconds;
+		const norm = dx && dy ? Math.SQRT1_2 : 1;
+		view.x += dx * step * norm;
+		view.y += dy * step * norm;
+		frame = held.size ? requestAnimationFrame(glide) : 0;
+	}
+	function release(event?: KeyboardEvent) {
+		if (event) held.delete(event.code);
+		else held.clear();
+		if (!held.size && frame) {
+			cancelAnimationFrame(frame);
+			frame = 0;
+		}
+	}
+	function boardKeys(event: KeyboardEvent) {
+		if (event.metaKey || event.ctrlKey || event.altKey) return;
+		fast = event.shiftKey;
+		if (PAN_KEYS[event.code]) {
 			event.preventDefault();
-			view.x += delta[event.key][0];
-			view.y += delta[event.key][1];
+			held.add(event.code);
+			if (!frame) {
+				lastFrame = performance.now();
+				frame = requestAnimationFrame(glide);
+			}
+			return;
 		}
 		if (event.key === '+' || event.key === '=') {
 			event.preventDefault();
@@ -314,7 +359,7 @@
 	});
 </script>
 
-<svelte:window onkeydown={shortcuts} />
+<svelte:window onkeydown={shortcuts} onkeyup={release} onblur={() => release()} />
 
 <section class="learning-map" class:mobile>
 	<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_no_noninteractive_tabindex -->
@@ -325,8 +370,8 @@
 		role="region"
 		tabindex="0"
 		aria-label={text(
-			'แผนที่หลักสูตร ใช้ปุ่มลูกศรเพื่อเลื่อน และปุ่มบวกลบเพื่อซูม',
-			'Curriculum board. Arrow keys to pan, plus and minus to zoom.'
+			'แผนที่หลักสูตร ใช้ปุ่มลูกศรหรือ WASD เพื่อเลื่อน และปุ่มบวกลบเพื่อซูม',
+			'Curriculum board. Arrow keys or WASD to pan, plus and minus to zoom.'
 		)}
 		onpointerdown={down}
 		onpointermove={move}
@@ -334,7 +379,6 @@
 		onpointercancel={up}
 		onlostpointercapture={up}
 		onwheel={wheel}
-		onkeydown={keyboard}
 		style:background-position={`${view.x}px ${view.y}px, 0 0, 0 0, 0 0`}
 		style:background-size={`${24 * view.k}px ${24 * view.k}px, 100% 100%, 100% 100%, 100% 100%`}
 	>
@@ -617,8 +661,8 @@
 			</p>
 			<p>
 				{text(
-					'ลากพื้นหลังหรือใช้ปุ่มลูกศรเพื่อเลื่อน หมุนล้อเมาส์หรือจีบนิ้วเพื่อซูม กด 0 เพื่อดูทั้งแผนที่ คลิกแผนที่ย่อเพื่อไปยังตำแหน่งนั้น',
-					'Drag the background or use arrow keys to pan. Scroll the mouse wheel or pinch to zoom. Press 0 to fit the board. Click the minimap to jump there.'
+					'ลากพื้นหลังหรือใช้ปุ่มลูกศรหรือ WASD เพื่อเลื่อน (กด Shift ค้างเพื่อเลื่อนเร็วขึ้น) หมุนล้อเมาส์หรือจีบนิ้วเพื่อซูม กด 0 เพื่อดูทั้งแผนที่ คลิกแผนที่ย่อเพื่อไปยังตำแหน่งนั้น',
+					'Drag the background or use the arrow keys or WASD to pan (hold Shift to go faster). Scroll the mouse wheel or pinch to zoom. Press 0 to fit the board. Click the minimap to jump there.'
 				)}
 			</p>
 			<button onclick={() => (showHelp = false)}>{text('เข้าใจแล้ว', 'Got it')}</button>
