@@ -173,7 +173,7 @@ class Refraction(PhysCalc):
                 f"ตัวกลาง A มีดัชนีหักเห {_n(n1)} และตัวกลาง B มีดัชนีหักเห {_n(n2)} "
                 "อัตราเร็วของแสงในตัวกลาง A เป็นกี่เท่าของอัตราเร็วในตัวกลาง B",
                 _n(ratio), wrongs=(_n(round(n1 / n2, 2)), _n(n2 - n1), _n(n1 * n2)),
-                hint=r"rac{v_A}{v_B} = rac{n_B}{n_A}")
+                hint=r"\frac{v_A}{v_B} = \frac{n_B}{n_A}")
         n, v = rng.choice(self._PAIRS)
         if rng.random() < 0.5:
             return Calc(
