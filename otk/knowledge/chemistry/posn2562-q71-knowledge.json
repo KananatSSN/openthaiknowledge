@@ -1,0 +1,27 @@
+{
+  "subject": "เคมี",
+  "topic": "ร้อยละโดยมวลในสารประกอบ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "chem.posn2562_wave5_q71.procedure",
+      "kind": "procedure",
+      "title": "ร้อยละโดยมวลของ X ใน XZ₂",
+      "statement": "จากร้อยละใน XₐZ_b หาอัตราส่วนมวลอะตอม Z/X แล้วคำนวณร้อยละในสูตรใหม่",
+      "steps": [
+        "แปลงข้อมูลที่กำหนดเป็นโมล ประจุ หรือพลังงานตามชนิดโจทย์",
+        "คำนวณหรือดุลสมการแล้วเทียบกับตัวเลือก"
+      ],
+      "sources": [
+        {
+          "sheet": "chemistry/level/upper-secondary/posn-chemistry/posn1-62-chemistry.pdf",
+          "item": 71
+        }
+      ],
+      "covered_by": [
+        "chem.posn2562_q71"
+      ],
+      "note": "2X/(2X+Z)=0.40 gives Z=3X, so X/(X+2Z)=1/7=14.3%."
+    }
+  ]
+}

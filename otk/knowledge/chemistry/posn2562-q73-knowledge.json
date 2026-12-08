@@ -1,0 +1,27 @@
+{
+  "subject": "เคมี",
+  "topic": "ดุลมวลและสารเจือปน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "chem.posn2562_wave5_q73.procedure",
+      "kind": "procedure",
+      "title": "ร้อยละสารเจือปนจากมวลไนเทรต",
+      "statement": "ออกไซด์ปกติ M₂O + 2HNO₃ → 2MNO₃ + H₂O; ใช้มวลไนเทรตหาโมลออกไซด์ แล้วหามวลสารเจือปนจากผลต่าง",
+      "steps": [
+        "แปลงข้อมูลที่กำหนดเป็นโมล ประจุ หรือพลังงานตามชนิดโจทย์",
+        "คำนวณหรือดุลสมการแล้วเทียบกับตัวเลือก"
+      ],
+      "sources": [
+        {
+          "sheet": "chemistry/level/upper-secondary/posn-chemistry/posn1-62-chemistry.pdf",
+          "item": 73
+        }
+      ],
+      "covered_by": [
+        "chem.posn2562_q73"
+      ],
+      "note": "73.1: Na2O+2HNO3->2NaNO3+H2O and K2O+2HNO3->2KNO3+H2O (given in the hint). 73.2: 372n=3.72 gives n=0.0100 mol each, oxides 1.56 g, impurity 22.0%. The generator asks for 73.2."
+    }
+  ]
+}

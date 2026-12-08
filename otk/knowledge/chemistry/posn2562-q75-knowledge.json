@@ -1,0 +1,27 @@
+{
+  "subject": "เคมี",
+  "topic": "สูตรโมเลกุลจากการเพิ่มจุดเดือด",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "chem.posn2562_wave5_q75.procedure",
+      "kind": "procedure",
+      "title": "สูตรโมเลกุลจากการเพิ่มจุดเดือด",
+      "statement": "ΔT_b=K_b·m ⇒ mol ตัวถูกละลาย ⇒ M; หาร M ด้วยมวลสูตรเอมพิริคัลเพื่อหาตัวคูณ n",
+      "steps": [
+        "แปลงข้อมูลที่กำหนดเป็นโมล ประจุ หรือพลังงานตามชนิดโจทย์",
+        "คำนวณหรือดุลสมการแล้วเทียบกับตัวเลือก"
+      ],
+      "sources": [
+        {
+          "sheet": "chemistry/level/upper-secondary/posn-chemistry/posn1-62-chemistry.pdf",
+          "item": 75
+        }
+      ],
+      "covered_by": [
+        "chem.posn2562_q75"
+      ],
+      "note": "dTb=2.44 gives 2.00 m, 0.0200 mol, M=200 = 2x100, so C8H12N2O4."
+    }
+  ]
+}

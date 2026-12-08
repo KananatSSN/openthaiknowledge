@@ -4513,8 +4513,8 @@
    "layout": "numbered",
    "items": 75,
    "sheet_id": "posn2562_chemistry",
-   "stage": "converted",
-   "note": "PARTIAL 66/75: all 60 multiple-choice and first six written items reviewed with independent solvers, generators and knowledge claims; full suite deferred until 75/75."
+   "stage": "green",
+   "note": "COMPLETE 75/75: all 60 multiple-choice and 15 written items reviewed with independent solvers, generators and knowledge claims. Q67's printed equation is unbalanced (H2 product); only the carbon balance is used. Q70's symbolic answer is generated with authored numbers. Q68 (open-ended ions) is recast as a choice; Q73's equations are in the hint and its percentage is generated."
   },
   {
    "path": "chemistry/level/upper-secondary/posn-chemistry/posn1-65-chemistry.pdf",

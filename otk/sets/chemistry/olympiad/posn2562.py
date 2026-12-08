@@ -1,5 +1,7 @@
 """Generators for reviewed POSN camp-selection chemistry questions (2562)."""
 
+from math import floor, log10
+
 from otk.core.content import text
 from otk.core.distractors import fixed
 from otk.core.mistakes import named
@@ -11,7 +13,8 @@ from otk.sheets.posn2562_chemistry import (
     q25, q26, q27, q28, q29, q30, q31, q32, q33, q34, q35, q36,
     q37, q38, q39, q40, q41, q42, q43, q44, q45, q46, q47, q48,
     q49, q50, q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
-    q61, q62, q63, q64, q65, q66,
+    q61, q62, q63, q64, q65, q66, q67, q68, q69, q70, q71, q72,
+    q73, q74, q75,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1329,3 +1332,163 @@ class ReviewedQuestion66(_Base):
         answer = 2
         return _question(66, f'CH₃OH + CO → CH₃COOH มี ΔH={v["delta_h"]} kJ/mol; จากตารางพันธะ C–C={v["c_c"]} และ C≡O={v["c_triple_o"]} kJ/mol (พันธะ C–H, C–O, O–H เหมือนกันทั้งสองด้าน) พลังงานพันธะ C=O คือเท่าใด', choices, answer, 'พลังงานพันธะและเอนทัลปี',
                          'ΔH = ผลรวมพันธะที่แตก − ผลรวมพันธะที่เกิด; ตัดพันธะที่เหมือนกันสองข้าง', mistakes)
+
+
+_SUPERSCRIPT = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+_SUBSCRIPT = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
+
+
+def _sig3(value):
+    """Three significant figures; large or tiny values as a × 10ⁿ."""
+    if value != 0 and not 1e-3 <= abs(value) < 1e5:
+        mantissa, exponent = f"{value:.2e}".split("e")
+        return f"{mantissa} × 10{str(int(exponent)).translate(_SUPERSCRIPT)}"
+    rounded = float(f"{value:.3g}")
+    decimals = max(0, 2 - floor(log10(abs(rounded)))) if rounded else 2
+    return f"{rounded:.{decimals}f}"
+
+
+def _ion(formula):
+    """NO2+ -> NO₂⁺, ClO3- -> ClO₃⁻; the one-atom ions are spelled out."""
+    single = {"Cl-": "Cl⁻", "O2-": "O²⁻"}
+    if formula in single:
+        return single[formula]
+    body, charge = formula[:-1], formula[-1]
+    return body.translate(_SUBSCRIPT) + ("⁺" if charge == "+" else "⁻")
+
+
+def _numeric(number, stem, values, mistakes, topic, hint):
+    choices = tuple(_sig3(v) for v in values)
+    return _question(number, stem, choices, 0, topic, hint, ("correct", *mistakes))
+
+
+@question_type("chem.posn2562_q67", display_name={"th": 'จำนวนพันธะ C–Cl ที่เกิดขึ้น'},
+               level=LEVEL, subject="เคมี", topic='โมลและจำนวนพันธะ')
+class ReviewedQuestion67(_Base):
+    def build(self, rng, **params):
+        v = rng.choice((q67.PARAMS, *q67.VARIANTS))
+        n, k = v["methane_mol"], v["chlorines"]
+        product = {3: "CHCl₃", 2: "CH₂Cl₂"}[k]
+        values = (q67.solve(**v), n * q67.AVOGADRO, n * k, 4 * n * q67.AVOGADRO)
+        return _numeric(67, f'ใช้ CH₄ {n:.2f} mol ทำปฏิกิริยากับ Cl₂ โดยคาร์บอนทุกอะตอมกลายเป็น {product} ทั้งหมด จะเกิดพันธะ C–Cl ทั้งหมดกี่พันธะ (N_A = 6.02 × 10²³ mol⁻¹)',
+                        values, ('one_bond_per_molecule', 'reports_moles_not_bonds', 'counts_all_four_carbon_bonds'),
+                        'โมลและจำนวนพันธะ', f'1 โมเลกุล {product} มีพันธะ C–Cl {k} พันธะ; จำนวนโมเลกุล = โมล × N_A')
+
+
+@question_type("chem.posn2562_q68", display_name={"th": 'ไอออนหลายอะตอมจากการจัดอิเล็กตรอน'},
+               level=LEVEL, subject="เคมี", topic='ไอออนหลายอะตอมจากการจัดอิเล็กตรอน')
+class ReviewedQuestion68(_Base):
+    def build(self, rng, **params):
+        v = rng.choice((q68.PARAMS, *q68.VARIANTS))
+        options = q68._with_anions(v["anions"])
+        base = tuple(f'ไอออนบวก A–D: {_ion(c[0])}, {_ion(c[1])} | ไอออนลบ D–E: {_ion(c[2])}, {_ion(c[3])}' for c in options)
+        errors = ('correct', 'offers_anions_as_cations', 'mixes_anion_into_cations', 'uses_other_and_single_element_ions')
+        order = v["order"]
+        choices = tuple(base[i] for i in order)
+        mistakes = tuple(errors[i] for i in order)
+        return _question(68, 'ธาตุ A: 1s² 2s² 2p³, D: 1s² 2s² 2p⁴, E: 1s² 2s² 2p⁶ 3s² 3p⁵ ข้อใดให้ไอออนบวกที่ประกอบด้วยธาตุ A และ D สองชนิด และไอออนลบที่ประกอบด้วยธาตุ D และ E สองชนิด ได้ถูกต้อง',
+                         choices, q68.solve(**v), 'ไอออนหลายอะตอมจากการจัดอิเล็กตรอน',
+                         'นับอิเล็กตรอนเพื่อหาเลขอะตอม: A=N, D=O, E=Cl; ไอออนต้องมีธาตุทั้งสองและมีประจุตามที่ถาม', mistakes)
+
+
+@question_type("chem.posn2562_q69", display_name={"th": 'ปริมาตร N₂ จากถุงลมนิรภัย'},
+               level=LEVEL, subject="เคมี", topic='ปริมาตรแก๊สจากการสลายตัว')
+class ReviewedQuestion69(_Base):
+    invent_numbers = True  # computed answer: near values on the short side cannot be right
+
+    def build(self, rng, **params):
+        v = rng.choice((q69.PARAMS, *q69.VARIANTS))
+        n = v["mass_g"] / 65
+        values = (q69.solve(**v), n * 22.4, 3 * n * 22.4, n * 2 / 3 * 22.4)
+        return _numeric(69, f'NaN₃ {v["mass_g"]} g สลายตัวสมบูรณ์ตามสมการ 2NaN₃(s) → 2Na(s) + 3N₂(g) ถุงลมพองตัวด้วย N₂ กี่ลิตรที่ 0 °C ความดัน 1 atm (มวลอะตอม Na 23, N 14; แก๊ส 1 mol = 22.4 L)',
+                        values, ('one_to_one_ratio', 'ignores_two_in_2nan3', 'inverts_mole_ratio'),
+                        'ปริมาตรแก๊สจากการสลายตัว', 'mol N₂ = mol NaN₃ × 3/2; ที่ STP แก๊ส 1 mol มีปริมาตร 22.4 L')
+
+
+@question_type("chem.posn2562_q70", display_name={"th": 'มวลโมเลกุลจากไอในกระบอกฉีดยา'},
+               level=LEVEL, subject="เคมี", topic='มวลโมเลกุลจากกฎแก๊สอุดมคติ')
+class ReviewedQuestion70(_Base):
+    invent_numbers = True  # computed answer: near values on the short side cannot be right
+
+    def build(self, rng, **params):
+        v = rng.choice((q70.PARAMS, *q70.VARIANTS))
+        value = q70.solve(**v)
+        values = (value, value / 1000, value * 8.314 / q70.R, 1 / value)
+        return _numeric(70, f'สารอินทรีย์ {v["mass_g"]:.2f} g ระเหยเป็นไอในกระบอกฉีดยาปริมาตร {v["volume_cm3"]} cm³ ที่ {v["temperature_k"]} K มีความดัน {v["pressure_atm"]:.2f} atm มวลโมเลกุลของสารนี้เป็นเท่าใด (g/mol) ใช้ R = 0.0821 L·atm/(mol·K)',
+                        values, ('keeps_volume_in_cm3', 'uses_si_gas_constant', 'inverts_ideal_gas_relation'),
+                        'มวลโมเลกุลจากกฎแก๊สอุดมคติ', 'PV = (m/M)RT ⇒ M = mRT/(PV) โดยแปลง V เป็น dm³')
+
+
+@question_type("chem.posn2562_q71", display_name={"th": 'ร้อยละโดยมวลของ X ใน XZ₂'},
+               level=LEVEL, subject="เคมี", topic='ร้อยละโดยมวลในสารประกอบ')
+class ReviewedQuestion71(_Base):
+    invent_numbers = True  # computed answer: near values on the short side cannot be right
+
+    def build(self, rng, **params):
+        v = rng.choice((q71.PARAMS, *q71.VARIANTS))
+        p = v["percent"]
+        values = (q71.solve(**v), 100 / (1 + 2 * (100 - p) / p), p / 2, p)
+        return _numeric(71, f'ร้อยละโดยมวลของ X ใน X₂Z เท่ากับ {p:.1f} ร้อยละโดยมวลของ X ใน XZ₂ เป็นเท่าใด',
+                        values, ('ignores_two_in_xz2', 'halves_percentage', 'keeps_same_percentage'),
+                        'ร้อยละโดยมวลในสารประกอบ', 'จาก X₂Z หาอัตราส่วนมวลอะตอม Z/X ก่อน แล้วคิด X/(X+2Z)')
+
+
+@question_type("chem.posn2562_q72", display_name={"th": 'มวลแร่จากผลได้สองขั้นตอน'},
+               level=LEVEL, subject="เคมี", topic='ร้อยละผลได้สองขั้นตอน')
+class ReviewedQuestion72(_Base):
+    invent_numbers = True  # computed answer: near values on the short side cannot be right
+
+    def build(self, rng, **params):
+        v = rng.choice((q72.PARAMS, *q72.VARIANTS))
+        y1, y2 = v["roast_yield"], v["reduce_yield"]
+        ideal = v["target_g"] / v["metal"] * (v["metal"] + 32)
+        values = (q72.solve(**v), ideal, ideal * y1 * y2, ideal / y2)
+        return _numeric(72, f'ถลุงแร่ XS (มวลอะตอม X = {v["metal"]}, S = 32) สองขั้น: XS + O₂ → XO + SO₂ ผลได้ร้อยละ {y1 * 100:.1f} แล้ว XO + CO → X + CO₂ ผลได้ร้อยละ {y2 * 100:.1f} ถ้าต้องการ X {v["target_g"]:.1f} g ต้องใช้แร่ XS กี่กรัม',
+                        values, ('ignores_yields', 'multiplies_by_yields', 'uses_one_yield'),
+                        'ร้อยละผลได้สองขั้นตอน', 'ผลได้รวม = ผลได้ขั้น 1 × ผลได้ขั้น 2; mol XS = mol X ÷ ผลได้รวม')
+
+
+@question_type("chem.posn2562_q73", display_name={"th": 'ร้อยละสารเจือปนจากมวลไนเทรต'},
+               level=LEVEL, subject="เคมี", topic='ดุลมวลและสารเจือปน')
+class ReviewedQuestion73(_Base):
+    invent_numbers = True  # computed answer: near values on the short side cannot be right
+
+    def build(self, rng, **params):
+        v = rng.choice((q73.PARAMS, *q73.VARIANTS))
+        value = q73.solve(**v)
+        only_na = (v["sample_g"] - v["nitrate_g"] / 170 * 62) / v["sample_g"] * 100
+        only_k = (v["sample_g"] - v["nitrate_g"] / 202 * 94) / v["sample_g"] * 100
+        values = (value, 100 - value, only_na, only_k)
+        return _numeric(73, f'สารตัวอย่าง {v["sample_g"]:.2f} g มีออกไซด์ปกติของ Na และของ K โมลเท่ากัน กับสารเจือปนที่ไม่ละลายใน HNO₃ เติม HNO₃ มากเกินพอ กรอง แล้วระเหยแห้งได้สารประกอบไนเทรต {v["nitrate_g"]:.2f} g สารเจือปนมีร้อยละโดยมวลเท่าใด (Na 23, K 39, N 14, O 16)',
+                        values, ('reports_oxide_percent', 'assumes_only_sodium_oxide', 'assumes_only_potassium_oxide'),
+                        'ดุลมวลและสารเจือปน', 'Na₂O + 2HNO₃ → 2NaNO₃ + H₂O และ K₂O + 2HNO₃ → 2KNO₃ + H₂O; ออกไซด์แต่ละชนิด n mol ให้ไนเทรต 2n mol')
+
+
+@question_type("chem.posn2562_q74", display_name={"th": 'ความเข้มข้น Cl⁻ ในสารละลายผสม'},
+               level=LEVEL, subject="เคมี", topic='ความเข้มข้นไอออนในสารละลายผสม')
+class ReviewedQuestion74(_Base):
+    invent_numbers = True  # computed answer: near values on the short side cannot be right
+
+    def build(self, rng, **params):
+        v = rng.choice((q74.PARAMS, *q74.VARIANTS))
+        c1, v1, c2, v2 = v["nh4cl_m"], v["nh4cl_cm3"], v["fecl3_m"], v["fecl3_cm3"]
+        values = (q74.solve(**v), (c1 * v1 + c2 * v2) / (v1 + v2), c1 + 3 * c2, c1 + c2)
+        return _numeric(74, f'ผสม NH₄Cl {c1:.2f} mol/dm³ {v1} cm³ กับ FeCl₃ {c2:.2f} mol/dm³ {v2} cm³ โดยไม่เกิดปฏิกิริยา ความเข้มข้นของ Cl⁻ ในสารละลายผสมเป็นเท่าใด (mol/dm³)',
+                        values, ('ignores_three_chloride_per_fecl3', 'ignores_dilution', 'adds_concentrations'),
+                        'ความเข้มข้นไอออนในสารละลายผสม', 'รวมโมล Cl⁻ จากทั้งสองสาร (FeCl₃ ให้ 3 Cl⁻) แล้วหารด้วยปริมาตรรวม')
+
+
+_Q75_FORMULAS = ("C₄H₆NO₂", "C₈H₁₂N₂O₄", "C₁₂H₁₈N₃O₆", "C₁₆H₂₄N₄O₈")
+
+
+@question_type("chem.posn2562_q75", display_name={"th": 'สูตรโมเลกุลจากการเพิ่มจุดเดือด'},
+               level=LEVEL, subject="เคมี", topic='สูตรโมเลกุลจากการเพิ่มจุดเดือด')
+class ReviewedQuestion75(_Base):
+    def build(self, rng, **params):
+        v = rng.choice((q75.PARAMS, *q75.VARIANTS))
+        n = q75.solve(**v)
+        mistakes = tuple("correct" if k == n else f"gives_multiple_{k}" for k in range(1, 5))
+        return _question(75, f'สารอินทรีย์มีสูตรเอมพิริคัล C₄H₆NO₂ ละลาย {v["mass_g"]:.2f} g ในเอทานอล {v["solvent_g"]:.2f} g ได้สารละลายจุดเดือด {v["boiling"]:.2f} °C (เอทานอลเดือด {v["pure"]} °C, K_b = {v["kb"]} °C/m) สูตรโมเลกุลคือข้อใด',
+                         _Q75_FORMULAS, n - 1, 'สูตรโมเลกุลจากการเพิ่มจุดเดือด',
+                         'ΔT_b = K_b·m ⇒ m; mol = m × kg ตัวทำละลาย; M = มวล/mol แล้วหาร 100 g/mol ของสูตรเอมพิริคัล', mistakes)
+
