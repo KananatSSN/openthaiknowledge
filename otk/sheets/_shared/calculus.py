@@ -115,9 +115,37 @@ def rational_fit(values, num_degree, den_degree=2):
     return num, (1.0, *(float(v) for v in sol[num_degree + 1:]))
 
 
+def yp_powers(p, q, r, n, count=14):
+    """Lowest and highest power of x in y_p for y'' + p y' + q y = x^n e^{rx} (r may be complex).
+
+    Tries y_p = x^s (A_0 + ... + A_n x^n) e^{rx} for s = 0, 1, 2 (with the conjugate
+    exponential when r is complex, so real forcing is covered) and returns (s, s + n) for
+    the first s whose least-squares residual vanishes.
+    """
+    xs = np.linspace(0.3, 1.4, count)
+    exps = [complex(r)] if complex(r).imag == 0 else [complex(r), complex(r).conjugate()]
+    target = np.array([x ** n * np.exp(complex(r) * x) for x in xs]) + 0j
+    if len(exps) == 2:
+        target = target.real + 0j
+
+    def apply(m, e, x):
+        y = x ** m * np.exp(e * x)
+        d1 = (m * x ** (m - 1) if m else 0.0) * np.exp(e * x) + e * y
+        d2 = ((m * (m - 1) * x ** (m - 2)) if m > 1 else 0.0) * np.exp(e * x) \
+            + 2 * e * (m * x ** (m - 1) if m else 0.0) * np.exp(e * x) + e * e * y
+        return d2 + p * d1 + q * y
+
+    for s in range(3):
+        cols = np.column_stack([[apply(s + j, e, x) for x in xs] for e in exps for j in range(n + 1)])
+        coef, *_ = np.linalg.lstsq(cols, target, rcond=None)
+        if np.max(np.abs(cols @ coef - target)) <= 1e-8 * np.max(np.abs(target)):
+            return (s, s + n)
+    return None
+
+
 def sample(a, b, count=9):
     return [a + (b - a) * k / (count - 1) for k in range(count)]
 
 
 __all__ = ["gauss", "gauss2", "gauss3", "rk4", "trajectory", "project", "potential",
-           "inverse_laplace_quadratic", "laplace", "rational_fit", "sample", "math"]
+           "inverse_laplace_quadratic", "laplace", "rational_fit", "yp_powers", "sample", "math"]
