@@ -77915,14 +77915,18 @@
    "text_chars": 8013,
    "layout": "numbered",
    "glyph_damage": 367,
-   "note": "Git LFS content not downloaded; page/layout probing pending."
+   "items": 11,
+   "sheet_id": "tpho2567_physics",
+   "stage": "green",
+   "note": "COMPLETE: 44 independently checked generators (33 theory, 11 laboratory), 132 variants and 44/44 knowledge claims. Full suite: 65,433 passed, 17 skipped; the one failure (experiment digest missing sha256) was fixed and its file rerun (23 passed). Problem 3 uses the source confinement model lambda=eta r with a fixed proton and R=f a0 hard spheres in a simple-cubic crystal; Ry from the supplied constants is 13.53 eV, and the printed 13.6 eV is used where the source gives it. Laboratory readings are explicitly synthetic; fits are unweighted least squares with intercept, which differ slightly from the source's hand-drawn lines (slopes 4.48 vs 4.51, 3.59 vs 3.646, 0.849 vs 0.833 cm)."
   },
   {
    "path": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Experiment_Solution.pdf",
    "kind": "exam",
    "sha256": "e6a50c0ee3a06366",
    "size": 1981891,
-   "note": "Git LFS content not downloaded; page/layout probing pending."
+   "stage": "ignored",
+   "note": "Official solution reviewed against independent derivations for tpho2567_physics; indexed as supporting material, not a separate question paper."
   },
   {
    "path": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
@@ -77933,17 +77937,18 @@
    "text_chars": 15261,
    "layout": "choice-block",
    "glyph_damage": 453,
-   "items": 20,
+   "items": 33,
    "sheet_id": "tpho2567_physics",
-   "stage": "converted",
-   "note": "PARTIAL PAPER: theory problems 1 and 2 reviewed (20 generators). Theory problem 3 and the experimental paper remain pending. Z-pinch assumes a long cylinder with prescribed uniform axial current and p(a)=0. The fusion-temperature item uses the source classical equality 3kT=e^2/(4 pi eps0 s), not a universal fusion threshold."
+   "stage": "green",
+   "note": "COMPLETE: 44 independently checked generators (33 theory, 11 laboratory), 132 variants and 44/44 knowledge claims. Full suite: 65,433 passed, 17 skipped; the one failure (experiment digest missing sha256) was fixed and its file rerun (23 passed). Problem 3 uses the source confinement model lambda=eta r with a fixed proton and R=f a0 hard spheres in a simple-cubic crystal; Ry from the supplied constants is 13.53 eV, and the printed 13.6 eV is used where the source gives it. Laboratory readings are explicitly synthetic; fits are unweighted least squares with intercept, which differ slightly from the source's hand-drawn lines (slopes 4.48 vs 4.51, 3.59 vs 3.646, 0.849 vs 0.833 cm)."
   },
   {
    "path": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Solution.pdf",
    "kind": "exam",
    "sha256": "cd3237d130bc49ff",
    "size": 390147,
-   "note": "Git LFS content not downloaded; page/layout probing pending."
+   "stage": "ignored",
+   "note": "Official solution reviewed against independent derivations for tpho2567_physics; indexed as supporting material, not a separate question paper."
   },
   {
    "path": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Experiment_Question.pdf",

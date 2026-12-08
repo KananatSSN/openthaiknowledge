@@ -1,0 +1,160 @@
+{
+ "subject": "ฟิสิกส์",
+ "topic": "แรงเสียดทานจากการหมุนบนรางคู่",
+ "level": "โอลิมปิก (สอวน.)",
+ "units": [
+  {
+   "id": "phys.rolling_rails.timing_acceleration",
+   "kind": "procedure",
+   "title": "ความเร่งจากการจับเวลาเคลื่อนที่จากหยุดนิ่ง",
+   "statement": "เคลื่อนที่ระยะ s จากหยุดนิ่งด้วยความเร่งคงตัวในเวลา t: s=at²/2 ให้ a=2s/t̄² โดยใช้เวลาเฉลี่ยหลายครั้งและหน่วยเมตร",
+   "steps": [
+    "ระบุหน่วยและวิธีอ่านหรือฟิตข้อมูล",
+    "ใช้สมการแบบจำลองและวิธีวิเคราะห์ความไม่แน่นอนที่ระบุ"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Experiment_Question.pdf",
+     "item": 34
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q34"
+   ]
+  },
+  {
+   "id": "phys.rolling_rails.slope_to_epsilon",
+   "kind": "procedure",
+   "title": "หาพารามิเตอร์รูปทรง ε จากความชันกราฟเส้นตรง",
+   "statement": "a=g sinθ/(ε+1) (หรือ a≈gθ/(ε+1)−ค่าคงที่ เมื่อมุมเล็ก) กราฟ a กับ sinθ หรือ θ (เรเดียน) มีความชัน g/(ε+1) จึงได้ ε=g/slope−1",
+   "steps": [
+    "ระบุหน่วยและวิธีอ่านหรือฟิตข้อมูล",
+    "ใช้สมการแบบจำลองและวิธีวิเคราะห์ความไม่แน่นอนที่ระบุ"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Experiment_Question.pdf",
+     "item": 35
+    },
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Experiment_Question.pdf",
+     "item": 39
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q35",
+    "phys.tpho2567_q39"
+   ]
+  },
+  {
+   "id": "phys.rolling_rails.twin_rail_inertia",
+   "kind": "procedure",
+   "title": "ผลของรางคู่ต่อพลังงานจลน์การหมุน",
+   "statement": "ทรงกลมบนรางคู่ห่าง L หมุนรอบแนวจุดสัมผัสที่ห่างจุดศูนย์กลาง h=√(R²−L²/4) ทำให้ v=ωh และ ε=(I/MR²)k² กับ k=R/h; ทรงกลมตันได้ ε=2k²/5",
+   "steps": [
+    "ระบุหน่วยและวิธีอ่านหรือฟิตข้อมูล",
+    "ใช้สมการแบบจำลองและวิธีวิเคราะห์ความไม่แน่นอนที่ระบุ"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Experiment_Question.pdf",
+     "item": 36
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q36"
+   ]
+  },
+  {
+   "id": "phys.rolling_rails.timing_uncertainty",
+   "kind": "procedure",
+   "title": "ความคลาดเคลื่อนของเวลาเฉลี่ยและความเร่ง",
+   "statement": "Δt̄=σ/√N โดย σ หาร N−1; จาก a=2s/t̄² ได้ Δa/a=Δs/s+2Δt̄/t̄ (ผลรวมแบบอนุรักษ์)",
+   "steps": [
+    "ระบุหน่วยและวิธีอ่านหรือฟิตข้อมูล",
+    "ใช้สมการแบบจำลองและวิธีวิเคราะห์ความไม่แน่นอนที่ระบุ"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Experiment_Question.pdf",
+     "item": 37
+    },
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Experiment_Question.pdf",
+     "item": 38
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q37",
+    "phys.tpho2567_q38"
+   ]
+  },
+  {
+   "id": "phys.rolling_rails.rolling_friction_intercept",
+   "kind": "procedure",
+   "title": "หาแรงเสียดทานจากการหมุนจากจุดตัดแกน",
+   "statement": "a≈g/(ε+1)(θ−k d/R) เส้นตรงตัดแกน θ ที่ θ0=k d/R จึงได้ d/R=θ0/k โดย θ0 เป็นเรเดียน",
+   "steps": [
+    "ระบุหน่วยและวิธีอ่านหรือฟิตข้อมูล",
+    "ใช้สมการแบบจำลองและวิธีวิเคราะห์ความไม่แน่นอนที่ระบุ"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Experiment_Question.pdf",
+     "item": 40
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q40"
+   ]
+  },
+  {
+   "id": "phys.rolling_rails.extreme_slope_uncertainty",
+   "kind": "procedure",
+   "title": "ความคลาดเคลื่อนจากเส้นชันสูงสุดและต่ำสุด",
+   "statement": "ลากเส้นชันสูงสุดและต่ำสุดที่ผ่านกรอบ error bar คำนวณปริมาณจากแต่ละเส้น แล้วใช้ครึ่งหนึ่งของผลต่างเป็นความคลาดเคลื่อน",
+   "steps": [
+    "ระบุหน่วยและวิธีอ่านหรือฟิตข้อมูล",
+    "ใช้สมการแบบจำลองและวิธีวิเคราะห์ความไม่แน่นอนที่ระบุ"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Experiment_Question.pdf",
+     "item": 41
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q41"
+   ]
+  },
+  {
+   "id": "phys.rolling_rails.nonparallel_rails",
+   "kind": "procedure",
+   "title": "สมดุลไม่เสถียรบนรางเอียงไม่ขนาน",
+   "statement": "รางบรรจบที่จุดกำเนิด กางมุม β โดย sin(β/2)=Δy/(2ℓ); เมื่อ β=2θ ความสูงศูนย์กลางมวลสูงสุดที่ (x_cm/R)tanθ=C=1/√2 กราฟ x_cm กับ 1/tanθ มีความชัน CR",
+   "steps": [
+    "ระบุหน่วยและวิธีอ่านหรือฟิตข้อมูล",
+    "ใช้สมการแบบจำลองและวิธีวิเคราะห์ความไม่แน่นอนที่ระบุ"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Experiment_Question.pdf",
+     "item": 42
+    },
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Experiment_Question.pdf",
+     "item": 43
+    },
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Experiment_Question.pdf",
+     "item": 44
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q42",
+    "phys.tpho2567_q43",
+    "phys.tpho2567_q44"
+   ]
+  }
+ ]
+}

@@ -73,7 +73,7 @@ def test_sheet_publication_manifest_is_frozen():
         "posn2562_chemistry": (66, 66, 66, 0),
         "tpho2565_physics": (22, 22, 22, 0),
         "tpho2566_physics": (48, 48, 48, 0),
-        "tpho2567_physics": (20, 20, 20, 0),
+        "tpho2567_physics": (44, 44, 44, 0),
         "tpho2564_physics": (29, 29, 29, 0),
         "tpho2563_physics": (20, 20, 20, 0),
         "tpho2562_physics": (24, 24, 24, 0),
@@ -270,4 +270,6 @@ def test_sheet_publication_manifest_is_frozen():
     # First TPhO 2567 piston wave adds eleven generators.
     # Z-pinch adds nine generators.
     # Salesian 4871 ข้อ 4 adds the triangle-kind statements set.
-    assert len(REGISTRY) == 6093
+    # TPhO 2567 properties of matter adds thirteen generators.
+    # TPhO 2567 rolling-friction laboratory adds eleven generators.
+    assert len(REGISTRY) == 6117
