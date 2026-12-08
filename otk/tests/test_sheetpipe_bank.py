@@ -217,6 +217,7 @@ def test_partial_note_is_read_from_the_note_prefix():
 
     assert entry("PARTIAL 66/75: first six written items reviewed").partial
     assert not entry("PARTIAL 75/75: every item reviewed").partial
+    assert entry("PARTIAL PAPER: theory problems 1 and 2 reviewed").partial
     assert not entry("COMPLETE 75/75: all items").partial
     assert not entry("").partial
 

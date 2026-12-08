@@ -89,13 +89,17 @@ class BankEntry:
 
     @property
     def partial(self) -> bool:
-        """The note says only part of the paper is digested ("PARTIAL n/m: ...").
+        """The note says only part of the paper is digested.
 
-        Such a sheet stays ``converted`` however green its digested items are:
-        the remaining questions have no digest, so nothing counts them as missing.
+        Notes say so as "PARTIAL n/m: ..." (n of m questions) or "PARTIAL PAPER:
+        ...". Such a sheet stays ``converted`` however green its digested items
+        are: the remaining questions have no digest, so nothing counts them as
+        missing. "PARTIAL m/m" is a finished paper.
         """
         m = PARTIAL_NOTE.match(self.note)
-        return bool(m) and int(m.group(1)) < int(m.group(2))
+        if m:
+            return int(m.group(1)) < int(m.group(2))
+        return self.note.startswith("PARTIAL")
 
 
 OWNED = ("sheet_id", "stage", "note", "answer_key")
