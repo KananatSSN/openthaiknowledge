@@ -1,0 +1,88 @@
+{
+  "sheet_id": "sut73106_math",
+  "title": "มทส. 103105 แคลคูลัส 3 สอบปลายภาค 1/2551",
+  "source_pdf": "openthaiknowledge-bank/mathematics/exam-venue/suranaree-university-of-technology/73106-3-Calculus-3.pdf",
+  "subject": "คณิตศาสตร์",
+  "level": "มหาวิทยาลัย",
+  "note": "ข้อสอบอัตนัย คำตอบตรงกับเฉลยที่พิมพ์ทุกข้อ คำตอบที่เป็นฟังก์ชันบันทึกเป็นทูเพิลสัมประสิทธิ์บนฐานที่ระบุใน note ของแต่ละข้อ ยังไม่มีชุดโจทย์ที่สร้างจากข้อสอบนี้ (generator ว่าง)",
+  "items": [
+    {
+      "number": 1,
+      "solver": "q01",
+      "title": "สมการเอกพันธ์อันดับหนึ่ง",
+      "source": "จงระบุชนิดของสมการอนุพันธ์อันดับที่หนึ่งและหาผลเฉลยของปัญหาค่าตั้งต้นต่อไปนี้ (x² + 3xy + y²) dx − x² dy = 0, y(1) = 0",
+      "page": 2,
+      "figure": "",
+      "figure_asset": "",
+      "topic": "สมการเชิงอนุพันธ์เบื้องต้น",
+      "answer": "1.0",
+      "generator": "",
+      "note": "Answer K for y = x(1/(K − ln x) − 1); K = 1 gives the printed y = x ln x/(1 − ln x). The equation type is homogeneous. Printed answer: homogeneous equation; y = x ln x / (1 − ln x)."
+    },
+    {
+      "number": 2,
+      "solver": "q02",
+      "title": "สมการเชิงอนุพันธ์แม่นตรง",
+      "source": "จงแสดงว่าสมการต่อไปนี้เป็นสมการชนิดแม่นตรง (exact equation) พร้อมทั้งหาผลเฉลยของสมการ (2x cos y + 3x²y) dx + (x³ − x² sin y − y) dy = 0",
+      "page": 3,
+      "figure": "",
+      "figure_asset": "",
+      "topic": "สมการเชิงอนุพันธ์เบื้องต้น",
+      "answer": "(1.0, 1.0, -0.5)",
+      "generator": "",
+      "note": "Answer: coefficients of (x² cos y, x³y, y²) in the potential F = C. Printed answer: x² cos y + x³ y − y²/2 = C."
+    },
+    {
+      "number": 3,
+      "solver": "q03",
+      "title": "สมการอันดับสองด้วยวิธีสัมประสิทธิ์ตัวไม่กำหนด",
+      "source": "จงหาผลเฉลยของปัญหาค่าตั้งต้น y″ + y′ = 2x + 5, y(1) = 1/e + 6, y′(1) = −1/e + 5",
+      "page": 4,
+      "figure": "",
+      "figure_asset": "",
+      "topic": "สมการเชิงอนุพันธ์เบื้องต้น",
+      "answer": "(1.0, 3.0, 2.0, 1.0)",
+      "generator": "",
+      "note": "Answer: coefficients of (x², x, 1, e^{−x}). Printed answer: y = x² + 3x + 2 + e^(−x)."
+    },
+    {
+      "number": 4,
+      "solver": "q04",
+      "title": "การแปรผันตัวพารามิเตอร์ y″ + y = sec x",
+      "source": "จงหาผลเฉลยของสมการเชิงอนุพันธ์ y″ + y = sec x",
+      "page": 5,
+      "figure": "",
+      "figure_asset": "",
+      "topic": "สมการเชิงอนุพันธ์เบื้องต้น",
+      "answer": "(1.0, 1.0)",
+      "generator": "",
+      "note": "Answer: coefficients of (cos x ln|cos x|, x sin x) in the particular solution; the general solution adds C₁cos x + C₂sin x. Printed answer: y = C₁ cos x + C₂ sin x + cos x ln|cos x| + x sin x."
+    },
+    {
+      "number": 5,
+      "solver": "q05",
+      "title": "การแปลงลาปลาซผกผันของเศษส่วนกำลังสอง",
+      "source": "จงหาการแปลงลาปลาซผกผันของ F(s) เมื่อกำหนดให้ F(s) = 2s/(s² − 4s + 8)",
+      "page": 6,
+      "figure": "",
+      "figure_asset": "",
+      "topic": "การแปลงลาปลาซ",
+      "answer": "(2.0, 2.0, 2.0, 2.0)",
+      "generator": "",
+      "note": "Answer (λ, ω, C, S) for f(t) = e^{λt}(C cos ωt + S sin ωt). Printed answer: 2e^(2x) (cos 2x + sin 2x)."
+    },
+    {
+      "number": 6,
+      "solver": "q06",
+      "title": "แก้ปัญหาค่าตั้งต้นด้วยการแปลงลาปลาซ",
+      "source": "จงประยุกต์ใช้การแปลงลาปลาซหาผลเฉลยของปัญหาค่าตั้งต้น y″ + y′ = 2x + 5, y(0) = 3, y′(0) = 2",
+      "page": 7,
+      "figure": "",
+      "figure_asset": "",
+      "topic": "การแปลงลาปลาซ",
+      "answer": "(1.0, 3.0, 2.0, 1.0)",
+      "generator": "",
+      "note": "Answer: coefficients of (x², x, 1, e^{−x}); same family as ข้อ 3. Printed answer: y = x² + 3x + 2 + e^(−x)."
+    }
+  ]
+}

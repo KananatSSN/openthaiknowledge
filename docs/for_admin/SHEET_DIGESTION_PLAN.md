@@ -3654,3 +3654,17 @@ Renamed subject, venue, level and collection folders to English and updated inde
   - Catalog: 6,163 sets.
   - Targeted batch: 31,578 passed.
 - **TPhO 2569 complete; all 33 manifest papers are digested.** Private review: `_notes/tpho2569-lab/`.
+
+### 2026-12-09 — exam-venue mathematics papers to `green` (pilot)
+
+- Goal: take the 143 `extracted` exam-venue mathematics papers (3,708 items) to `green`. As for the national papers, a paper is green once its own package under `otk/sheets/` has one verified solver per question. Items may leave `generator` empty; problem sets for these papers' knowledge units are tracked separately (`sheetpipe plan`).
+- Function-valued answers (ODE solutions, inverse transforms, potentials) are recorded as coefficient tuples on a basis that the item's `note` states, and each note quotes the printed answer.
+- The `check` routes live in `otk/sheets/_shared/calculus.py`:
+  - Gauss–Legendre quadrature, integrating in the other order or coordinate system;
+  - RK4 integration followed by a least-squares projection onto the basis;
+  - line integrals for exact equations;
+  - residues for inverse Laplace transforms.
+  `solve` never uses them.
+- Pilot: the three Suranaree 103105 Calculus III finals (`sut73100_math`, `sut73101_math`, `sut73106_math`; 17 items).
+  - Every printed answer is reproduced, and `verify` passes with 51 variant runs.
+  - `bank scan` moved the three records to `green`.
