@@ -138,9 +138,9 @@ Maintainer cadence (2026-11-16): for sets-only sheet digestion, implement roughl
 | TPhO 2545–2565 | Complete | See individual records below | None |
 | TPhO 2566 | Complete; both question entries green | 48 / 144 | None; full-suite issues resolved by focused reruns |
 | TPhO 2567 | Complete; both question entries green | 44 / 132 | None |
-| TPhO 2569 | Pending | — | Review and digest the paper |
+| TPhO 2569 | In progress: theory problem 1 | 8 / 24 | Theory problems 2 (graphene hydrodynamics) and 3 (boomerang), then the experimental paper |
 
-Next source pages: TPhO 2569 (review and digest the paper). The counts for 2567 cover reviewed items only, not the
+Next source pages: TPhO 2569 theory problem 2 (electron hydrodynamics in graphene, question pp. 4–7). The counts for 2567 cover reviewed items only, not the
 whole paper. Wave-by-wave evidence and validation follow below and in §6.
 
 - Scope: `physics/level/upper-secondary/posn-physics/MANIFEST.json` lists 33 papers (135 PDF components,
@@ -3592,3 +3592,12 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Cue audit: the six numeric sets first showed a rank cue, because their three authored slips always sat on one side. They now set `invent_numbers` so the balancer adds near values on the short side. Q68 first showed a convergent cue; its options were laid out so each wrong one fails differently. All nine are clear.
 - Validation: 9/9 per-set checks, 20 own tests, and the registry batch (21,620 passed). Full suite: 65,268 passed, 17 skipped, 0 failed. Ruff and whitespace checks pass.
 - `fix/coverage-mark-partial` keeps any note starting "PARTIAL" ("PARTIAL n/m:" with n<m, or "PARTIAL PAPER:") at `converted` when stages are marked, so a partly digested paper is no longer promoted by another sheet's wave. Private review: `_notes/posn2562-chemistry-written/`.
+
+### 2026-12-09 — TPhO 2569 heat-engine wave (theory problem 1)
+
+- Reviewed theory problem 1 a–h (question pp. 1–3, official solution pp. 1–4): a Carnot engine whose piston moves at a finite mean speed, then an endoreversible engine limited by heat conduction. Every printed answer was re-derived: η=1−T_C/T_H; Q_H=RT_H ln(V_b/V_a); W=R(T_H−T_C)ln α; τ=2(V_c−V_a)/(Av̄); f=(1−1/β)ln α/(2(β^{3/2}α−1)); β*=5/3, η*=2/5; g=η′(η−η′)/(4(1−η′)); η′*=1−√(1−η).
+- Eight generators, `phys.tpho2569_q01`–`q08` (`otk/sets/physics/olympiad/tpho2569.py`). Symbolic answers are generated with authored numbers. Part a (a proof) applies the entropy balance numerically. Part f generalises γ: for α≫1 the same maximisation gives β*=γ, so draws vary γ rather than always asking for 2/5. The sketches of P(β) and P(η′) are not generated.
+- Independent checks: bisection on the entropy balance, Simpson quadrature of p dV over all four legs, the four piston strokes summed through V_d=V_aV_c/V_b, a whole cycle in SI units for P, golden-section maximisation, and bisection on the conduction balance for T_H′. SymPy confirms e, β*=γ, g and η′* in `otk/tests/test_tpho2569_engine.py`, which also re-derives every drawn answer from its stem.
+- Knowledge: four units in the new `otk/knowledge/physics/finite-time-heat-engines.json`, written by the idempotent `docs/for_admin/sheet_digestion_tpho2569_engine.py`. `sheetpipe verify`: 8/8 green, 24 variant runs. Coverage 8/8. The bank entry is `converted` with a "PARTIAL PAPER:" note, and `knowledge coverage --mark` left it there.
+- Cue audit clear for all eight. Validation: 8/8 per-set checks, 18 wave tests, and the registry/sheetpipe batch (31,277 passed). Ruff and whitespace checks pass. Catalog: 6,134 sets.
+- Private review: `_notes/tpho2569-wave1/`. Next: theory problem 2 (graphene hydrodynamics), question pp. 4–7.

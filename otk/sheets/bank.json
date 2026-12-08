@@ -77977,7 +77977,10 @@
    "text_chars": 16498,
    "layout": "choice-block",
    "glyph_damage": 504,
-   "note": "Git LFS content not downloaded; page/layout probing pending."
+   "items": 8,
+   "sheet_id": "tpho2569_physics",
+   "stage": "converted",
+   "note": "PARTIAL PAPER: theory problem 1 (finite-time heat engines, a-h) reviewed against the official solution with 8 generators; problems 2-3 pending."
   },
   {
    "path": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Solution.pdf",

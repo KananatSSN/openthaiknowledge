@@ -4843,6 +4843,28 @@ SCIENCE_PLACEMENTS.update({
     "phys.tpho2567_q33": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
 })
 
+# TPhO 2569: finite-time heat-engine power (theory problem 1).
+SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
+    "phys.tpho2569_q01",
+    "phys.tpho2569_q02",
+    "phys.tpho2569_q03",
+    "phys.tpho2569_q04",
+    "phys.tpho2569_q05",
+    "phys.tpho2569_q06",
+    "phys.tpho2569_q07",
+    "phys.tpho2569_q08",
+})
+SCIENCE_PLACEMENTS.update({
+    "phys.tpho2569_q01": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กำลังของเครื่องยนต์ความร้อนในเวลาจำกัด", "outside_scope"),
+    "phys.tpho2569_q02": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กำลังของเครื่องยนต์ความร้อนในเวลาจำกัด", "outside_scope"),
+    "phys.tpho2569_q03": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กำลังของเครื่องยนต์ความร้อนในเวลาจำกัด", "outside_scope"),
+    "phys.tpho2569_q04": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กำลังของเครื่องยนต์ความร้อนในเวลาจำกัด", "outside_scope"),
+    "phys.tpho2569_q05": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กำลังของเครื่องยนต์ความร้อนในเวลาจำกัด", "outside_scope"),
+    "phys.tpho2569_q06": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กำลังของเครื่องยนต์ความร้อนในเวลาจำกัด", "outside_scope"),
+    "phys.tpho2569_q07": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กำลังของเครื่องยนต์ความร้อนในเวลาจำกัด", "outside_scope"),
+    "phys.tpho2569_q08": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กำลังของเครื่องยนต์ความร้อนในเวลาจำกัด", "outside_scope"),
+})
+
 # TPhO 2567: Z-pinch wave.
 SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
     "phys.tpho2567_q12",
