@@ -4,7 +4,7 @@
  "source_pdf": "openthaiknowledge-bank/physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
  "subject": "ฟิสิกส์",
  "level": "โอลิมปิก (สอวน.)",
- "note": "IN PROGRESS: theory problem 1 (finite-time heat engines, parts a-h) reviewed with 8 independently checked generators; theory problems 2-3 and the experimental paper are pending.",
+ "note": "IN PROGRESS: theory problems 1 (finite-time heat engines, a-h) and 2 (graphene electron flow, a-i) reviewed with 17 independently checked generators; theory problem 3 and the experimental paper are pending.",
  "items": [
   {
    "number": 1,
@@ -109,6 +109,123 @@
    "answer": "0.2928932188134524",
    "generator": "phys.tpho2569_q08",
    "note": "Source answer eta'*=1-sqrt(1-eta) (Curzon-Ahlborn); the sketch of P against eta' is not generated."
+  },
+  {
+   "number": 9,
+   "solver": "q09",
+   "title": "ความหนาแน่นกระแสแบบโอห์มในแกรฟีน",
+   "source": "Theory 2 a: ความหนาแน่นกระแสแบบโอห์มในแกรฟีน. Numerical adaptation of the reviewed graphene electron-flow model.",
+   "page": 5,
+   "figure": "Infinitely long graphene channel of width w, edges at y=±w/2, field E along x. Part g graph: conductance sigma in (kOhm)^-1 against w^2 in um^2, straight through the origin. All needed readings are restated in the generated text.",
+   "figure_asset": "",
+   "topic": "การไหลของอิเล็กตรอนในแกรฟีน",
+   "answer": "14.087188494895159",
+   "generator": "phys.tpho2569_q09",
+   "note": "Symbolic source answer checked with SymPy; generated with authored numbers."
+  },
+  {
+   "number": 10,
+   "solver": "q10",
+   "title": "รูปแบบความหนาแน่นโมเมนตัมแบบโอห์ม",
+   "source": "Theory 2 b: รูปแบบความหนาแน่นโมเมนตัมแบบโอห์ม. Numerical adaptation of the reviewed graphene electron-flow model.",
+   "page": 5,
+   "figure": "Infinitely long graphene channel of width w, edges at y=±w/2, field E along x. Part g graph: conductance sigma in (kOhm)^-1 against w^2 in um^2, straight through the origin. All needed readings are restated in the generated text.",
+   "figure_asset": "",
+   "topic": "การไหลของอิเล็กตรอนในแกรฟีน",
+   "answer": "0",
+   "generator": "phys.tpho2569_q10",
+   "note": "Source asks to pick the momentum-density picture; generated as four described profiles."
+  },
+  {
+   "number": 11,
+   "solver": "q11",
+   "title": "กระแสรวมแบบโอห์มในแผ่นแกรฟีน",
+   "source": "Theory 2 c: กระแสรวมแบบโอห์มในแผ่นแกรฟีน. Numerical adaptation of the reviewed graphene electron-flow model.",
+   "page": 5,
+   "figure": "Infinitely long graphene channel of width w, edges at y=±w/2, field E along x. Part g graph: conductance sigma in (kOhm)^-1 against w^2 in um^2, straight through the origin. All needed readings are restated in the generated text.",
+   "figure_asset": "",
+   "topic": "การไหลของอิเล็กตรอนในแกรฟีน",
+   "answer": "28.174376989790314",
+   "generator": "phys.tpho2569_q11",
+   "note": "Symbolic source answer checked with SymPy; generated with authored numbers."
+  },
+  {
+   "number": 12,
+   "solver": "q12",
+   "title": "ความหนาแน่นกระแสแบบไฮโดรไดนามิกส์",
+   "source": "Theory 2 d: ความหนาแน่นกระแสแบบไฮโดรไดนามิกส์. Numerical adaptation of the reviewed graphene electron-flow model.",
+   "page": 6,
+   "figure": "Infinitely long graphene channel of width w, edges at y=±w/2, field E along x. Part g graph: conductance sigma in (kOhm)^-1 against w^2 in um^2, straight through the origin. All needed readings are restated in the generated text.",
+   "figure_asset": "",
+   "topic": "การไหลของอิเล็กตรอนในแกรฟีน",
+   "answer": "2.4652579866066526",
+   "generator": "phys.tpho2569_q12",
+   "note": "Symbolic source answer checked with SymPy; generated with authored numbers."
+  },
+  {
+   "number": 13,
+   "solver": "q13",
+   "title": "รูปแบบความหนาแน่นโมเมนตัมแบบไฮโดรไดนามิกส์",
+   "source": "Theory 2 e: รูปแบบความหนาแน่นโมเมนตัมแบบไฮโดรไดนามิกส์. Numerical adaptation of the reviewed graphene electron-flow model.",
+   "page": 6,
+   "figure": "Infinitely long graphene channel of width w, edges at y=±w/2, field E along x. Part g graph: conductance sigma in (kOhm)^-1 against w^2 in um^2, straight through the origin. All needed readings are restated in the generated text.",
+   "figure_asset": "",
+   "topic": "การไหลของอิเล็กตรอนในแกรฟีน",
+   "answer": "2",
+   "generator": "phys.tpho2569_q13",
+   "note": "Source asks to pick the momentum-density picture; generated as four described profiles."
+  },
+  {
+   "number": 14,
+   "solver": "q14",
+   "title": "กระแสต่อความกว้างแบบไฮโดรไดนามิกส์",
+   "source": "Theory 2 f: กระแสต่อความกว้างแบบไฮโดรไดนามิกส์. Numerical adaptation of the reviewed graphene electron-flow model.",
+   "page": 6,
+   "figure": "Infinitely long graphene channel of width w, edges at y=±w/2, field E along x. Part g graph: conductance sigma in (kOhm)^-1 against w^2 in um^2, straight through the origin. All needed readings are restated in the generated text.",
+   "figure_asset": "",
+   "topic": "การไหลของอิเล็กตรอนในแกรฟีน",
+   "answer": "1.9565539576243274",
+   "generator": "phys.tpho2569_q14",
+   "note": "Symbolic source answer checked with SymPy; generated with authored numbers."
+  },
+  {
+   "number": 15,
+   "solver": "q15",
+   "title": "ความหนืดของอิเล็กตรอนจากกราฟสภาพนำไฟฟ้า",
+   "source": "Theory 2 g: ความหนืดของอิเล็กตรอนจากกราฟสภาพนำไฟฟ้า. Numerical adaptation of the reviewed graphene electron-flow model.",
+   "page": 7,
+   "figure": "Infinitely long graphene channel of width w, edges at y=±w/2, field E along x. Part g graph: conductance sigma in (kOhm)^-1 against w^2 in um^2, straight through the origin. All needed readings are restated in the generated text.",
+   "figure_asset": "",
+   "topic": "การไหลของอิเล็กตรอนในแกรฟีน",
+   "answer": "0.3089295722564728",
+   "generator": "phys.tpho2569_q15",
+   "note": "Source graph reads sigma=1.9 (kOhm)^-1 at w^2=0.25 um^2, slope 7.6; nu=0.309 m^2/s against the printed ~0.3. (kOhm)^-1 means 1e-3 S; reading it as 1000 S is the named slip."
+  },
+  {
+   "number": 16,
+   "solver": "q16",
+   "title": "อุณหภูมิเพิ่มเฉลี่ยจากการไหลแบบโอห์ม",
+   "source": "Theory 2 h: อุณหภูมิเพิ่มเฉลี่ยจากการไหลแบบโอห์ม. Numerical adaptation of the reviewed graphene electron-flow model.",
+   "page": 7,
+   "figure": "Infinitely long graphene channel of width w, edges at y=±w/2, field E along x. Part g graph: conductance sigma in (kOhm)^-1 against w^2 in um^2, straight through the origin. All needed readings are restated in the generated text.",
+   "figure_asset": "",
+   "topic": "การไหลของอิเล็กตรอนในแกรฟีน",
+   "answer": "0.46957294982983855",
+   "generator": "phys.tpho2569_q16",
+   "note": "Symbolic source answer checked with SymPy; generated with authored numbers."
+  },
+  {
+   "number": 17,
+   "solver": "q17",
+   "title": "อุณหภูมิเพิ่มเฉลี่ยจากการไหลแบบไฮโดรไดนามิกส์",
+   "source": "Theory 2 i: อุณหภูมิเพิ่มเฉลี่ยจากการไหลแบบไฮโดรไดนามิกส์. Numerical adaptation of the reviewed graphene electron-flow model.",
+   "page": 7,
+   "figure": "Infinitely long graphene channel of width w, edges at y=±w/2, field E along x. Part g graph: conductance sigma in (kOhm)^-1 against w^2 in um^2, straight through the origin. All needed readings are restated in the generated text.",
+   "figure_asset": "",
+   "topic": "การไหลของอิเล็กตรอนในแกรฟีน",
+   "answer": "1.2521945328795692",
+   "generator": "phys.tpho2569_q17",
+   "note": "Source compares w^2 (Ohmic) with w^4 (hydrodynamic) scaling; the generator asks for the hydrodynamic value."
   }
  ]
 }

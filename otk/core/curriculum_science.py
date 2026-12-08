@@ -4865,6 +4865,30 @@ SCIENCE_PLACEMENTS.update({
     "phys.tpho2569_q08": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กำลังของเครื่องยนต์ความร้อนในเวลาจำกัด", "outside_scope"),
 })
 
+# TPhO 2569: electron flow in graphene (theory problem 2).
+SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
+    "phys.tpho2569_q09",
+    "phys.tpho2569_q10",
+    "phys.tpho2569_q11",
+    "phys.tpho2569_q12",
+    "phys.tpho2569_q13",
+    "phys.tpho2569_q14",
+    "phys.tpho2569_q15",
+    "phys.tpho2569_q16",
+    "phys.tpho2569_q17",
+})
+SCIENCE_PLACEMENTS.update({
+    "phys.tpho2569_q09": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การไหลของอิเล็กตรอนในแกรฟีน", "outside_scope"),
+    "phys.tpho2569_q10": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การไหลของอิเล็กตรอนในแกรฟีน", "outside_scope"),
+    "phys.tpho2569_q11": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การไหลของอิเล็กตรอนในแกรฟีน", "outside_scope"),
+    "phys.tpho2569_q12": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การไหลของอิเล็กตรอนในแกรฟีน", "outside_scope"),
+    "phys.tpho2569_q13": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การไหลของอิเล็กตรอนในแกรฟีน", "outside_scope"),
+    "phys.tpho2569_q14": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การไหลของอิเล็กตรอนในแกรฟีน", "outside_scope"),
+    "phys.tpho2569_q15": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การไหลของอิเล็กตรอนในแกรฟีน", "outside_scope"),
+    "phys.tpho2569_q16": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การไหลของอิเล็กตรอนในแกรฟีน", "outside_scope"),
+    "phys.tpho2569_q17": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การไหลของอิเล็กตรอนในแกรฟีน", "outside_scope"),
+})
+
 # TPhO 2567: Z-pinch wave.
 SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
     "phys.tpho2567_q12",

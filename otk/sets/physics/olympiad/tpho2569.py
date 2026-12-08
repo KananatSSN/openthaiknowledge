@@ -1,12 +1,17 @@
-"""Reviewed TPhO 25 (2569) theory variants: finite-time heat-engine power."""
+"""Reviewed TPhO 25 (2569) theory variants: finite-time heat engines and electron flow in graphene."""
 
 from decimal import Decimal, ROUND_HALF_UP
-from math import log, log10, sqrt
+from math import floor, log, log10, sqrt
 
+from otk.core.content import text
+from otk.core.distractors import fixed
 from otk.core.mistakes import named
-from otk.core.registry import question_type
+from otk.core.question import GeneratedQuestion
+from otk.core.registry import QuestionType, question_type
 from otk.kit.math_problems import MathDraw, WordProblem
 from otk.sheets.tpho2569_physics import q01, q02, q03, q04, q05, q06, q07, q08
+from otk.sheets.tpho2569_physics import q09, q10, q11, q12, q13, q14, q15, q16, q17
+from otk.sheets.tpho2569_physics._graphene import PROFILES
 
 R = 8.314
 ENGINE_TOPIC = "กำลังของเครื่องยนต์ความร้อนในเวลาจำกัด"
@@ -246,3 +251,246 @@ class EnginePart7(EngineSheet):
 class EnginePart8(EngineSheet):
     def expr(self, rng):
         return engine_variant(8, rng)
+
+
+GRAPHENE_TOPIC = "การไหลของอิเล็กตรอนในแกรฟีน"
+GRAPHENE_SOLVERS = {9: q09, 11: q11, 12: q12, 14: q14, 15: q15, 16: q16, 17: q17}
+SUPERSCRIPT = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+GRAPHENE_CONSTANTS = "(e=1.602×10⁻¹⁹ C, mₑ=9.109×10⁻³¹ kg, มวลยังผล m=0.01mₑ) "
+
+
+def sci(value):
+    """1.0e12 -> 1.0×10¹²; plain for 0.01 <= |value| < 1e4."""
+    if 0.01 <= abs(value) < 1e4:
+        return f"{value:g}"
+    exponent = floor(log10(abs(value)))
+    mantissa = value / 10**exponent
+    return f"{mantissa:.1f}×10" + str(exponent).translate(SUPERSCRIPT)
+
+
+def sheet_text(n_cm2, extra=""):
+    return (
+        "แผ่นแกรฟีนยาวมากกว้าง w ขอบอยู่ที่ y=±w/2 สนามไฟฟ้า E คงตัวตามแกน x "
+        f"ความหนาแน่นอิเล็กตรอน n={sci(n_cm2)} cm⁻² " + GRAPHENE_CONSTANTS + extra
+    )
+
+
+OHMIC = "การไหลแบบโอห์ม: −neE=Π_x/τ และความหนาแน่นกระแสต่อความกว้าง j_x=−(e/m)Π_x "
+HYDRO = "การไหลแบบไฮโดรไดนามิกส์: neE=ν∂²Π_x/∂y² โดยไม่มีกระแสที่ขอบ j(y=±w/2)=0 และ j_x=−(e/m)Π_x "
+
+
+def graphene_variant(n, rng):
+    while True:
+        n_cm2 = rng.choice((5.0e11, 1.0e12, 2.0e12, 3.0e12))
+        field = rng.choice((100.0, 500.0, 1000.0, 2000.0))
+        tau_ps = rng.choice((0.2, 0.5, 1.0, 2.0))
+        width_um = rng.choice((0.5, 1.0, 2.0, 5.0))
+        nu = rng.choice((0.1, 0.2, 0.3, 0.5))
+        if n == 9:
+            params = dict(n_cm2=n_cm2, field=field, tau_ps=tau_ps)
+            prompt = sheet_text(n_cm2, OHMIC) + (
+                f"เมื่อ E={field:g} V/m และ τ={tau_ps:g} ps จงหาขนาดความหนาแน่นกระแส j_x (A/m)"
+            )
+            hint = r"\Pi_x=-neE\tau\Rightarrow j_x=\frac{ne^2E\tau}{m}"
+            value = q09.solve(**params)
+            slips = (value / 100, value / 1e4, value / 1.602e-19)
+        elif n == 11:
+            params = dict(n_cm2=n_cm2, field=field, tau_ps=tau_ps, width_um=width_um)
+            prompt = sheet_text(n_cm2, OHMIC) + (
+                f"เมื่อ E={field:g} V/m, τ={tau_ps:g} ps และ w={width_um:g} μm "
+                "จงหากระแสไฟฟ้าทั้งหมดที่ไหลผ่านแผ่น (μA)"
+            )
+            hint = r"I=\int_{-w/2}^{w/2}j_x\,dy=\frac{ne^2E\tau w}{m}"
+            value = q11.solve(**params)
+            slips = (value / 2, value / (tau_ps * 1e-12) ** 2, value / 1.602e-19)
+        elif n == 12:
+            frac = rng.choice((0.0, 0.1, 0.2, 0.25, -0.2, -0.3))
+            y_um = frac * width_um
+            params = dict(n_cm2=n_cm2, field=field, nu=nu, width_um=width_um, y_um=y_um)
+            prompt = sheet_text(n_cm2, HYDRO) + (
+                f"เมื่อ E={field:g} V/m, ν={nu:g} m²/s และ w={width_um:g} μm "
+                f"จงหาขนาดความหนาแน่นกระแส j_x ที่ y={y_um:g} μm (A/m)"
+            )
+            hint = r"j_x=\frac{ne^2E}{2\nu m}\left(\frac{w^2}{4}-y^2\right)"
+            w, y = width_um * 1e-6, y_um * 1e-6
+            front = n_cm2 * 1e4 * 1.602e-19**2 * field / (2 * nu * 0.01 * 9.109e-31)
+            value = front * (w * w / 4 - y * y)
+            slips = (2 * value, front * (w * w - y * y), front * (w * w / 4 + y * y))
+        elif n == 14:
+            params = dict(n_cm2=n_cm2, field=field, nu=nu, width_um=width_um)
+            prompt = sheet_text(n_cm2, HYDRO) + (
+                f"เมื่อ E={field:g} V/m, ν={nu:g} m²/s และ w={width_um:g} μm "
+                "จงหากระแสไฟฟ้าทั้งหมดต่อความกว้าง I/w (A/m)"
+            )
+            hint = r"\frac{I}{w}=\frac{1}{w}\int_{-w/2}^{w/2}j_x\,dy=\frac{ne^2Ew^2}{12\nu m}"
+            value = q14.solve(**params)
+            slips = (value * 12 / 8, value / 2, value * width_um * 1e-6)
+        elif n == 15:
+            sigma = rng.choice((0.8, 1.2, 1.9, 2.5, 3.0))
+            width2 = rng.choice((0.2, 0.25, 0.4, 0.5))
+            params = dict(n_cm2=n_cm2, sigma_kohm=sigma, width2_um2=width2)
+            prompt = sheet_text(n_cm2, HYDRO) + (
+                "วัดสภาพนำไฟฟ้า σ=(I/w)/E ของแผ่นกว้างต่าง ๆ ได้กราฟ σ กับ w² เป็นเส้นตรงผ่านจุดกำเนิด "
+                f"ผ่านจุด w²={width2:g} μm², σ={sigma:g} (kΩ)⁻¹ จงหาสัมประสิทธิ์ความหนืด ν (m²/s)"
+            )
+            hint = r"\sigma=\frac{ne^2}{12\nu m}w^2\Rightarrow\nu=\frac{ne^2}{12m\,s},\ (\mathrm{k\Omega})^{-1}=10^{-3}\,\Omega^{-1}"
+            value = q15.solve(**params)
+            slips = (value * 1e-6, value / 100, value * 12 / 8)
+        elif n in (16, 17):
+            heat_field = rng.choice((5.0e3, 1.0e4, 2.0e4))
+            eta = rng.choice((1.0e-7, 1.0e-6, 2.0e-6, 5.0e-6))
+            heating = (
+                "อุณหภูมิที่ขอบคงที่ T(±w/2)=T₀ และการกระจายอุณหภูมิเป็นไปตาม −η d²T/dy²=j·E "
+                f"เมื่อ E={sci(heat_field)} V/m, w={width_um:g} μm, η={sci(eta)} W/K "
+            )
+            if n == 16:
+                params = dict(n_cm2=n_cm2, field=heat_field, tau_ps=tau_ps, width_um=width_um, eta=eta)
+                prompt = sheet_text(n_cm2, OHMIC) + heating + (
+                    f"และ τ={tau_ps:g} ps จงหาอุณหภูมิที่เพิ่มขึ้นเฉลี่ย ΔT̄=(1/w)∫(T−T₀)dy (K)"
+                )
+                hint = r"T-T_0=\frac{ne^2E^2\tau}{2\eta m}\left(\frac{w^2}{4}-y^2\right),\ \overline{\Delta T}=\frac{ne^2E^2\tau w^2}{12\eta m}"
+                value = q16.solve(**params)
+                slips = (value * 12 / 8, value / heat_field, value / 100)
+            else:
+                params = dict(n_cm2=n_cm2, field=heat_field, nu=nu, width_um=width_um, eta=eta)
+                prompt = sheet_text(n_cm2, HYDRO) + heating + (
+                    f"และ ν={nu:g} m²/s จงหาอุณหภูมิที่เพิ่มขึ้นเฉลี่ย ΔT̄=(1/w)∫(T−T₀)dy (K)"
+                )
+                hint = r"\overline{\Delta T}=\frac{ne^2E^2w^4}{120\nu\eta m}"
+                value = q17.solve(**params)
+                slips = (value * 120 * 5 / 384, value * 120 / 96, value / 100)
+        answer = GRAPHENE_SOLVERS[n].solve(**params)
+        choices = [number(v) for v in (answer, *slips)]
+        if len(set(choices)) != 4:
+            continue
+        return MathDraw(
+            "",
+            choices[0],
+            prompt=prompt + " (ตอบเลขนัยสำคัญ 3 ตัว)",
+            hint=hint,
+            distractors=[
+                named(f"phys.graphene2569_q{n:02}_slip{i}", v) for i, v in enumerate(choices[1:], 1)
+            ],
+        )
+
+
+PROFILE_TEXT = {
+    "uniform_against_field": "สม่ำเสมอทั่วความกว้าง และมีทิศตรงข้ามกับสนามไฟฟ้า",
+    "uniform_along_field": "สม่ำเสมอทั่วความกว้าง และมีทิศเดียวกับสนามไฟฟ้า",
+    "parabolic_against_field": "เป็นพาราโบลา มากสุดกลางแผ่นและเป็นศูนย์ที่ขอบ มีทิศตรงข้ามกับสนามไฟฟ้า",
+    "parabolic_along_field": "เป็นพาราโบลา มากสุดกลางแผ่นและเป็นศูนย์ที่ขอบ มีทิศเดียวกับสนามไฟฟ้า",
+    "edge_peaked_against_field": "เป็นพาราโบลา มากสุดที่ขอบและเป็นศูนย์กลางแผ่น มีทิศตรงข้ามกับสนามไฟฟ้า",
+}
+PROFILE_SLIPS = {
+    10: {"uniform_along_field": "forgets_negative_charge", "parabolic_against_field": "uses_viscous_profile",
+         "parabolic_along_field": "viscous_profile_and_sign"},
+    13: {"parabolic_along_field": "forgets_negative_charge", "edge_peaked_against_field": "puts_peak_at_edges",
+         "uniform_along_field": "ignores_edge_and_sign"},
+}
+
+
+def profile_question(n, rng):
+    solver = q10 if n == 10 else q13
+    params = rng.choice((solver.PARAMS, *solver.VARIANTS))
+    correct = PROFILES[solver.solve(**params)]
+    model = OHMIC if n == 10 else HYDRO
+    direction = "+x" if params["field"] > 0 else "−x"
+    stem = sheet_text(1.0e12, model) + (
+        f"ถ้าสนามไฟฟ้าชี้ไปทาง {direction} ข้อใดอธิบายความหนาแน่นโมเมนตัม Π_x(y) ของอิเล็กตรอนได้ถูกต้อง"
+    )
+    hint = (
+        "Π_x=−neEτ ไม่ขึ้นกับ y และประจุอิเล็กตรอนเป็นลบ" if n == 10
+        else "∂²Π_x/∂y² คงตัว จึงเป็นพาราโบลาที่เป็นศูนย์ที่ขอบ และ Π_x มีทิศตรงข้ามกับ E"
+    )
+    return GeneratedQuestion(
+        stem=[text(stem)],
+        correct=[text(PROFILE_TEXT[correct])],
+        distractors=fixed(*(
+            [text(named(f"phys.graphene2569_q{n:02}_{slip}", PROFILE_TEXT[shape]))]
+            for shape, slip in PROFILE_SLIPS[n].items()
+        )),
+        topic=GRAPHENE_TOPIC,
+        hint=[text(hint)],
+    )
+
+
+class GrapheneProfile(QuestionType):
+    sheet_id = "tpho2569_physics"
+    sheet = "ฟิสิกส์โอลิมปิกระดับชาติ ครั้งที่ 25 (2569)"
+
+
+def graphene_type(n, title):
+    return question_type(
+        f"phys.tpho2569_q{n:02}",
+        display_name={"th": title},
+        level={"th": "โอลิมปิก (สอวน.)"},
+        subject="ฟิสิกส์",
+        topic=GRAPHENE_TOPIC,
+    )
+
+
+GRAPHENE_TITLES = {
+    9: "ความหนาแน่นกระแสแบบโอห์มในแกรฟีน",
+    10: "รูปแบบความหนาแน่นโมเมนตัมแบบโอห์ม",
+    11: "กระแสรวมแบบโอห์มในแผ่นแกรฟีน",
+    12: "ความหนาแน่นกระแสแบบไฮโดรไดนามิกส์",
+    13: "รูปแบบความหนาแน่นโมเมนตัมแบบไฮโดรไดนามิกส์",
+    14: "กระแสต่อความกว้างแบบไฮโดรไดนามิกส์",
+    15: "ความหนืดของอิเล็กตรอนจากกราฟสภาพนำไฟฟ้า",
+    16: "อุณหภูมิเพิ่มเฉลี่ยจากการไหลแบบโอห์ม",
+    17: "อุณหภูมิเพิ่มเฉลี่ยจากการไหลแบบไฮโดรไดนามิกส์",
+}
+
+
+@graphene_type(9, GRAPHENE_TITLES[9])
+class GraphenePart9(EngineSheet):
+    def expr(self, rng):
+        return graphene_variant(9, rng)
+
+
+@graphene_type(10, GRAPHENE_TITLES[10])
+class GraphenePart10(GrapheneProfile):
+    def build(self, rng, **params):
+        return profile_question(10, rng)
+
+
+@graphene_type(11, GRAPHENE_TITLES[11])
+class GraphenePart11(EngineSheet):
+    def expr(self, rng):
+        return graphene_variant(11, rng)
+
+
+@graphene_type(12, GRAPHENE_TITLES[12])
+class GraphenePart12(EngineSheet):
+    def expr(self, rng):
+        return graphene_variant(12, rng)
+
+
+@graphene_type(13, GRAPHENE_TITLES[13])
+class GraphenePart13(GrapheneProfile):
+    def build(self, rng, **params):
+        return profile_question(13, rng)
+
+
+@graphene_type(14, GRAPHENE_TITLES[14])
+class GraphenePart14(EngineSheet):
+    def expr(self, rng):
+        return graphene_variant(14, rng)
+
+
+@graphene_type(15, GRAPHENE_TITLES[15])
+class GraphenePart15(EngineSheet):
+    def expr(self, rng):
+        return graphene_variant(15, rng)
+
+
+@graphene_type(16, GRAPHENE_TITLES[16])
+class GraphenePart16(EngineSheet):
+    def expr(self, rng):
+        return graphene_variant(16, rng)
+
+
+@graphene_type(17, GRAPHENE_TITLES[17])
+class GraphenePart17(EngineSheet):
+    def expr(self, rng):
+        return graphene_variant(17, rng)

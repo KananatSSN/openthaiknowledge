@@ -2,7 +2,7 @@
 
 # ฟิสิกส์ (`physics`)
 
-1,284 sets in 209 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
+1,293 sets in 209 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
 
 ## p1 — ป.1
 
@@ -276,4 +276,4 @@
 | [`tpho2565`](olympiad/tpho2565.py) | Seeded variants of the reviewed TPhO 21 (2565) national physics olympiad. | — | 22 |
 | [`tpho2566`](olympiad/tpho2566.py) | Reviewed TPhO 22 theory and laboratory variants; laboratory draws use synthetic readings. | — | 48 |
 | [`tpho2567`](olympiad/tpho2567.py) | Reviewed TPhO 23 theory and laboratory variants; laboratory draws use synthetic readings. | — | 44 |
-| [`tpho2569`](olympiad/tpho2569.py) | Reviewed TPhO 25 (2569) theory variants: finite-time heat-engine power. | — | 8 |
+| [`tpho2569`](olympiad/tpho2569.py) | Reviewed TPhO 25 (2569) theory variants: finite-time heat engines and electron flow in graphene. | — | 17 |

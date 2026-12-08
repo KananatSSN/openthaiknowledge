@@ -138,9 +138,9 @@ Maintainer cadence (2026-11-16): for sets-only sheet digestion, implement roughl
 | TPhO 2545–2565 | Complete | See individual records below | None |
 | TPhO 2566 | Complete; both question entries green | 48 / 144 | None; full-suite issues resolved by focused reruns |
 | TPhO 2567 | Complete; both question entries green | 44 / 132 | None |
-| TPhO 2569 | In progress: theory problem 1 | 8 / 24 | Theory problems 2 (graphene hydrodynamics) and 3 (boomerang), then the experimental paper |
+| TPhO 2569 | In progress: theory problems 1–2 | 17 / 51 | Theory problem 3 (boomerang), then the experimental paper |
 
-Next source pages: TPhO 2569 theory problem 2 (electron hydrodynamics in graphene, question pp. 4–7). The counts for 2567 cover reviewed items only, not the
+Next source pages: TPhO 2569 theory problem 3 (a simple boomerang model, question pp. 8–11). The counts for 2567 cover reviewed items only, not the
 whole paper. Wave-by-wave evidence and validation follow below and in §6.
 
 - Scope: `physics/level/upper-secondary/posn-physics/MANIFEST.json` lists 33 papers (135 PDF components,
@@ -3601,3 +3601,12 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Knowledge: four units in the new `otk/knowledge/physics/finite-time-heat-engines.json`, written by the idempotent `docs/for_admin/sheet_digestion_tpho2569_engine.py`. `sheetpipe verify`: 8/8 green, 24 variant runs. Coverage 8/8. The bank entry is `converted` with a "PARTIAL PAPER:" note, and `knowledge coverage --mark` left it there.
 - Cue audit clear for all eight. Validation: 8/8 per-set checks, 18 wave tests, and the registry/sheetpipe batch (31,277 passed). Ruff and whitespace checks pass. Catalog: 6,134 sets.
 - Private review: `_notes/tpho2569-wave1/`. Next: theory problem 2 (graphene hydrodynamics), question pp. 4–7.
+
+### 2026-12-09 — TPhO 2569 graphene wave (theory problem 2)
+
+- Reviewed theory problem 2 a–i (question pp. 4–7, official solution pp. 5–8): Ohmic and viscous (hydrodynamic) electron flow in an infinitely long graphene channel, then Joule heating with the edges held at T₀. All printed answers re-derived: j=ne²Eτ/m (uniform, against E); I=ne²Eτw/m; j(y)=ne²E(w²/4−y²)/(2νm) (parabolic); I/w=ne²Ew²/(12νm); ΔT̄=ne²E²τw²/(12ηm) and ne²E²w⁴/(120νηm).
+- Part g: the graph's σ axis is in (kΩ)⁻¹=10⁻³ S. The slope 1.9/0.25=7.6 (kΩ)⁻¹/μm² gives ν=0.309 m²/s against the printed ≈0.3. Reading kΩ⁻¹ as 1000 S (off by 10⁶) is a named slip.
+- Nine generators, `phys.tpho2569_q09`–`q17`. Parts b and e (pick the momentum-density picture) are text choices among described profiles. Each distractor is a named mistake: the wrong sign of the charge, the viscous shape in Ohmic flow, or the peak at the edges.
+- Independent checks: the Drude equation relaxed to steady state, Simpson integration of the profiles, finite-difference (Thomas) solutions of the viscous and heat equations, bisection on ν against an integrated σ, and classification of the grid profile for b/e. SymPy `dsolve` re-derives d, f, h and i in `otk/tests/test_tpho2569_graphene.py`, which also re-derives each numeric draw from its stem.
+- Cue audit: q11 (power-of-ten slips kept the answer's digits) and q13 (the answer's text sat in the middle of the others) were convergent; their distractors were replaced, and all nine are clear. `test_variants_actually_move_the_constants` caught b/e variants that repeated the defaults; they now vary a signed field and τ or ν.
+- Knowledge: four units in the new `otk/knowledge/physics/graphene-electron-hydrodynamics.json` (`docs/for_admin/sheet_digestion_tpho2569_graphene.py`). `sheetpipe verify`: 17/17 green, 51 variant runs; coverage 17/17; the bank entry stays `converted` (PARTIAL PAPER). Catalog: 6,143 sets. Private review: `_notes/tpho2569-wave2/`. Next: theory problem 3 (boomerang), question pp. 8–11.

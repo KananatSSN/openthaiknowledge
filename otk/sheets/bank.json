@@ -77977,10 +77977,10 @@
    "text_chars": 16498,
    "layout": "choice-block",
    "glyph_damage": 504,
-   "items": 8,
+   "items": 17,
    "sheet_id": "tpho2569_physics",
    "stage": "converted",
-   "note": "PARTIAL PAPER: theory problem 1 (finite-time heat engines, a-h) reviewed against the official solution with 8 generators; problems 2-3 pending."
+   "note": "PARTIAL PAPER: theory problems 1 (finite-time heat engines, a-h) and 2 (graphene electron flow, a-i) reviewed against the official solution with 17 generators; problem 3 pending."
   },
   {
    "path": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Solution.pdf",
