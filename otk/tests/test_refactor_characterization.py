@@ -70,7 +70,7 @@ def test_sheet_publication_manifest_is_frozen():
     expected = {
         "posn2560_chemistry": (70, 70, 70, 0),
         "posn2561_chemistry": (75, 75, 75, 0),
-        "posn2562_chemistry": (66, 66, 66, 0),
+        "posn2562_chemistry": (75, 75, 75, 0),
         "tpho2565_physics": (22, 22, 22, 0),
         "tpho2566_physics": (48, 48, 48, 0),
         "tpho2567_physics": (44, 44, 44, 0),
@@ -272,4 +272,5 @@ def test_sheet_publication_manifest_is_frozen():
     # Salesian 4871 ข้อ 4 adds the triangle-kind statements set.
     # TPhO 2567 properties of matter adds thirteen generators.
     # TPhO 2567 rolling-friction laboratory adds eleven generators.
-    assert len(REGISTRY) == 6117
+    # POSN 2562 chemistry written questions 67-75 add nine sets.
+    assert len(REGISTRY) == 6126

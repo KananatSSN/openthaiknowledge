@@ -1,0 +1,27 @@
+{
+  "subject": "เคมี",
+  "topic": "โมลและจำนวนพันธะ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "chem.posn2562_wave5_q67.procedure",
+      "kind": "procedure",
+      "title": "จำนวนพันธะ C–Cl ที่เกิดขึ้น",
+      "statement": "ทุก CH₄ หนึ่งโมเลกุลให้ CHCl₃ หนึ่งโมเลกุลซึ่งมีพันธะ C–Cl 3 พันธะ; จำนวนพันธะ = mol CH₄ × 3 × N_A",
+      "steps": [
+        "แปลงข้อมูลที่กำหนดเป็นโมล ประจุ หรือพลังงานตามชนิดโจทย์",
+        "คำนวณหรือดุลสมการแล้วเทียบกับตัวเลือก"
+      ],
+      "sources": [
+        {
+          "sheet": "chemistry/level/upper-secondary/posn-chemistry/posn1-62-chemistry.pdf",
+          "item": 67
+        }
+      ],
+      "covered_by": [
+        "chem.posn2562_q67"
+      ],
+      "note": "The printed equation CH4+Cl2->CHCl3+H2 is unbalanced; only the carbon balance matters (1 CHCl3 per CH4, 3 C-Cl each): 9.00 mol = 5.42e24 bonds with N_A=6.02e23."
+    }
+  ]
+}

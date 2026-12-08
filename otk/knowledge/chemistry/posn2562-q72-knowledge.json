@@ -1,0 +1,27 @@
+{
+  "subject": "เคมี",
+  "topic": "ร้อยละผลได้สองขั้นตอน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "chem.posn2562_wave5_q72.procedure",
+      "kind": "procedure",
+      "title": "มวลแร่จากผลได้สองขั้นตอน",
+      "statement": "ผลได้หลายขั้นคูณกัน; mol สารตั้งต้นที่ต้องใช้ = mol ผลิตภัณฑ์ ÷ ผลได้รวม",
+      "steps": [
+        "แปลงข้อมูลที่กำหนดเป็นโมล ประจุ หรือพลังงานตามชนิดโจทย์",
+        "คำนวณหรือดุลสมการแล้วเทียบกับตัวเลือก"
+      ],
+      "sources": [
+        {
+          "sheet": "chemistry/level/upper-secondary/posn-chemistry/posn1-62-chemistry.pdf",
+          "item": 72
+        }
+      ],
+      "covered_by": [
+        "chem.posn2562_q72"
+      ],
+      "note": "0.190 mol X / (0.95*0.80) = 0.250 mol XS * 232 g/mol = 58.0 g."
+    }
+  ]
+}
