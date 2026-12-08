@@ -1,6 +1,6 @@
-"""Reviewed TPhO 23 variants: the isothermal piston, Z-pinch equilibrium and properties of matter."""
+"""Reviewed TPhO 23 theory and laboratory variants; laboratory draws use synthetic readings."""
 
-from math import exp, floor, log, log10, pi, sqrt
+from math import exp, floor, log, log10, pi, radians, sin, sqrt, tan
 from decimal import Decimal, ROUND_HALF_UP
 
 from otk.core.mistakes import named
@@ -10,6 +10,7 @@ from otk.sheets.tpho2567_physics import q01, q02, q03, q04, q05, q06, q07, q08, 
 
 from otk.sheets.tpho2567_physics import q12, q13, q14, q15, q16, q17, q18, q19, q20
 from otk.sheets.tpho2567_physics import q21, q22, q23, q24, q25, q26, q27, q28, q29, q30, q31, q32, q33
+from otk.sheets.tpho2567_physics import q34, q35, q36, q37, q38, q39, q40, q41, q42, q43, q44
 
 SOLVERS = (q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11)
 TOPIC = "แรงดันบนลูกสูบ"
@@ -737,3 +738,308 @@ class MatterPart32(PistonSheet):
 class MatterPart33(PistonSheet):
     def expr(self, rng):
         return matter_variant(33, rng)
+
+
+LAB_TOPIC = "แรงเสียดทานจากการหมุนบนรางคู่"
+LAB_SOLVERS = (q34, q35, q36, q37, q38, q39, q40, q41, q42, q43, q44)
+LAB_NOTE = "ข้อมูลสังเคราะห์จากการทดลองรางคู่ "
+
+
+def _pairs(xs, ys):
+    return "; ".join(f"{x:g}:{y:g}" for x, y in zip(xs, ys))
+
+
+def _rolling_times(rng, angles, distance_cm, epsilon, offset=0.0):
+    """Synthetic mean times for a = g/(1+eps)(theta - offset), rounded to 0.01 s."""
+    times = []
+    for angle in angles:
+        accel = 9.78 / (1 + epsilon) * (sin(radians(angle)) - offset)
+        times.append(round(sqrt(2 * distance_cm / 100 / accel) + rng.choice((-0.02, 0.0, 0.02)), 2))
+    return tuple(times)
+
+
+def _three(rng, base):
+    return tuple(round(base + rng.choice((-0.06, -0.03, 0.0, 0.03, 0.06)), 2) for _ in range(3))
+
+
+def lab_variant(n, rng):
+    while True:
+        distance_cm = rng.choice((50.0, 60.0, 80.0))
+        if n == 34:
+            times = _three(rng, rng.choice((1.8, 2.2, 2.8, 3.5, 4.5)))
+            params = dict(distance_cm=distance_cm, times=times)
+            prompt = (
+                LAB_NOTE
+                + f"ลูกกลิ้งจากหยุดนิ่งเป็นระยะ s={distance_cm:g} cm จับเวลาสามครั้งได้ "
+                + ", ".join(f"{t:g}" for t in times)
+                + " s ใช้เวลาเฉลี่ย t̄ จงหาความเร่ง a (m/s²)"
+            )
+            hint = r"s=\tfrac12a\bar t^2\Rightarrow a=2s/\bar t^2"
+            value = q34.solve(**params)
+            mean_t = sum(times) / 3
+            slips = (value / 2, value / 4, 2 * distance_cm / 100 / mean_t)
+        elif n == 35:
+            angles = (1.0, 2.0, 3.0, 4.0, 5.0)
+            epsilon = rng.choice((1.0, 1.11, 1.2, 1.3))
+            times = _rolling_times(rng, angles, distance_cm, epsilon)
+            params = dict(angles_deg=angles, times=times, distance_cm=distance_cm, gravity=9.78)
+            prompt = (
+                LAB_NOTE
+                + f"ลูกเหล็ก (ไม่มีแรงเสียดทานจากการหมุน) a=g sinθ/(ε₁+1), g=9.78 m/s² ระยะกลิ้ง s={distance_cm:g} cm "
+                + f"ข้อมูล θ(องศา):t̄(s) = {_pairs(angles, times)} ใช้ a=2s/t̄² แล้วลากเส้นตรงกำลังสองน้อยสุด (มีจุดตัดแกน) ของ a กับ sinθ "
+                + "จงหา ε₁ จากความชัน"
+            )
+            hint = r"\text{slope}=\frac{g}{\epsilon_1+1}\Rightarrow\epsilon_1=\frac{g}{\text{slope}}-1"
+            value = q35.solve(**params)
+            slope = 9.78 / (value + 1)
+            slips = (value + 1, 1 / (value + 1), 9.78 / (slope * 100) - 1)
+        elif n == 36:
+            radius = rng.choice((1.0, 1.25, 1.47, 1.5, 2.0))
+            spacing = rng.choice((1.0, 1.5, 2.0, 2.5))
+            if spacing > 1.8 * radius:
+                continue
+            params = dict(radius_cm=radius, spacing_cm=spacing)
+            prompt = (
+                f"ทรงกลมตัน (I=2MR²/5) รัศมี R={radius:g} cm กลิ้งโดยไม่ไถลบนรางคู่ขนานห่างกัน L={spacing:g} cm "
+                "ในแบบจำลอง a=g sinθ/(ε+1) โดย ε=(I/MR²)k² และ k=R/√(R²−L²/4) จงหาค่า ε ตามทฤษฎี"
+            )
+            hint = r"\epsilon=\frac{2}{5}k^2=\frac{2}{5}\frac{R^2}{R^2-L^2/4}"
+            value = q36.solve(**params)
+            k = sqrt(value / 0.4)
+            slips = (0.4, 0.4 * k, value * 5 / 3)
+        elif n in (37, 38):
+            times = _three(rng, rng.choice((2.2, 2.6, 3.0, 3.5, 4.5)))
+            if len(set(times)) == 1:
+                continue
+            mean_t = sum(times) / 3
+            sigma = sqrt(sum((t - mean_t) ** 2 for t in times) / 2)
+            if n == 37:
+                params = dict(times=times)
+                prompt = (
+                    LAB_NOTE
+                    + "จับเวลาลูกยางกลิ้งระยะเดิมสามครั้งได้ "
+                    + ", ".join(f"{t:g}" for t in times)
+                    + " s จงหาความคลาดเคลื่อนของเวลาเฉลี่ย Δt̄=σ/√N โดย σ เป็นส่วนเบี่ยงเบนมาตรฐานตัวอย่าง (หาร N−1) (s)"
+                )
+                hint = r"\sigma=\sqrt{\frac{\sum(t_i-\bar t)^2}{N-1}},\quad\Delta\bar t=\sigma/\sqrt N"
+                value = q37.solve(**params)
+                slips = (sigma, (max(times) - min(times)) / 2, sigma / 3)
+            else:
+                distance_error = rng.choice((0.2, 0.5, 1.0))
+                params = dict(distance_cm=distance_cm, distance_error_cm=distance_error, times=times)
+                prompt = (
+                    LAB_NOTE
+                    + f"ระยะกลิ้ง s={distance_cm:g}±{distance_error:g} cm จับเวลาสามครั้งได้ "
+                    + ", ".join(f"{t:g}" for t in times)
+                    + " s ใช้ a=2s/t̄², Δt̄=σ/√N (σ หาร N−1) และ Δa/a=Δs/s+2Δt̄/t̄ จงหา Δa (m/s²)"
+                )
+                hint = r"\frac{\Delta a}{a}=\frac{\Delta s}{s}+2\frac{\Delta\bar t}{\bar t}"
+                value = q38.solve(**params)
+                a = 2 * distance_cm / 100 / mean_t**2
+                dt = sigma / sqrt(3)
+                slips = (
+                    a * (distance_error / distance_cm + dt / mean_t),
+                    a * 2 * dt / mean_t,
+                    a * (distance_error / distance_cm + 2 * sigma / mean_t),
+                )
+        elif n in (39, 40):
+            angles = (2.0, 3.0, 4.0, 5.0, 6.0)
+            epsilon = rng.choice((1.4, 1.6, 1.7, 1.9))
+            ratio = rng.choice((0.006, 0.008, 0.010, 0.012))
+            radius, spacing = rng.choice(((1.47, 2.5), (1.5, 2.0), (2.0, 3.0)))
+            k = radius / sqrt(radius**2 - spacing**2 / 4)
+            times = _rolling_times(rng, angles, distance_cm, epsilon, offset=k * ratio)
+            common = (
+                LAB_NOTE
+                + f"ลูกยางกลิ้งบนรางห่าง L={spacing:g} cm รัศมี R={radius:g} cm ระยะ s={distance_cm:g} cm "
+                + "มุมเล็กใช้ a≈g/(ε₂+1)·θ − g k/(ε₂+1)·(d/R), k=R/√(R²−L²/4), g=9.78 m/s² "
+                + f"ข้อมูล θ(องศา):t̄(s) = {_pairs(angles, times)} ใช้ a=2s/t̄² และ θ เป็นเรเดียน "
+                + "ลากเส้นตรงกำลังสองน้อยสุดของ a กับ θ "
+            )
+            if n == 39:
+                params = dict(angles_deg=angles, times=times, distance_cm=distance_cm, gravity=9.78)
+                prompt = common + "จงหา ε₂ จากความชัน"
+                hint = r"\epsilon_2=\frac{g}{\text{slope}}-1"
+                value = q39.solve(**params)
+                slope = 9.78 / (value + 1)
+                origin = sum(radians(x) * 2 * distance_cm / 100 / t**2 for x, t in zip(angles, times)) / sum(
+                    radians(x) ** 2 for x in angles
+                )
+                slips = (value + 1, 9.78 / (slope * pi / 180) - 1, 9.78 / origin - 1)
+            else:
+                params = dict(
+                    angles_deg=angles,
+                    times=times,
+                    distance_cm=distance_cm,
+                    radius_cm=radius,
+                    spacing_cm=spacing,
+                )
+                prompt = common + "จงหา d/R จากจุดตัดแกน θ (a=0)"
+                hint = r"\theta_0=k\,\frac{d}{R}\Rightarrow\frac{d}{R}=\frac{\theta_0}{k}"
+                value = q40.solve(**params)
+                theta0 = value * k
+                slips = (theta0, theta0 * k, theta0 * 180 / pi / k)
+        elif n == 41:
+            best = rng.choice((3.4, 3.6, 3.8, 4.2, 4.6))
+            steep = round(best * rng.choice((1.06, 1.08, 1.1)), 3)
+            shallow = round(best * rng.choice((0.9, 0.92, 0.94)), 3)
+            params = dict(steep=steep, shallow=shallow, gravity=9.78)
+            prompt = (
+                f"จากกราฟ a กับ θ ของลูกยาง เส้นชันสูงสุดที่ยังผ่านกรอบ error bar มีความชัน {steep:g} m/s² "
+                f"และเส้นชันต่ำสุดมีความชัน {shallow:g} m/s² ใช้ ε₂=g/slope−1, g=9.78 m/s² "
+                "จงหา Δε₂ เป็นครึ่งหนึ่งของผลต่าง ε₂ จากเส้นทั้งสอง"
+            )
+            hint = r"\Delta\epsilon_2=\tfrac12\left(\frac{g}{s_{min}}-\frac{g}{s_{max}}\right)"
+            value = q41.solve(**params)
+            slips = (2 * value, (steep - shallow) / 2, value / (9.78 / best - 1))
+        elif n == 42:
+            gap = rng.choice((2.0, 3.0, 3.5, 5.0, 8.0))
+            length = rng.choice((30.0, 40.0, 50.0, 60.0))
+            params = dict(gap_cm=gap, length_cm=length)
+            prompt = (
+                f"รางสองเส้นบรรจบกันที่ปลายหนึ่ง ติดสติกเกอร์บนรางทั้งสองที่ระยะ ℓ={length:g} cm จากจุดบรรจบ "
+                f"วัดระยะห่างระหว่างสติกเกอร์ได้ Δy={gap:g} cm จงหามุม β ระหว่างราง (องศา)"
+            )
+            hint = r"\sin\frac{\beta}{2}=\frac{\Delta y}{2\ell}"
+            value = q42.solve(**params)
+            slips = (value / 2, radians(value), 2 * value)
+        elif n == 43:
+            angles = (1.0, 2.0, 3.0, 4.0, 5.0)
+            c_true = rng.choice((0.65, 0.68, 0.71))
+            radius = rng.choice((1.0, 1.25, 1.5))
+            low, high = [], []
+            for angle in angles:
+                x = c_true * radius / tan(radians(angle))
+                spread = x * rng.choice((0.02, 0.04, 0.06))
+                low.append(round(x - spread, 1))
+                high.append(round(x + spread, 1))
+            params = dict(angles_deg=angles, low_cm=tuple(low), high_cm=tuple(high), radius_cm=radius)
+            rows = "; ".join(f"{a:g}:{lo:g}–{hi:g}" for a, lo, hi in zip(angles, low, high))
+            prompt = (
+                LAB_NOTE
+                + f"รางไม่ขนาน β=2θ ลูกเหล็กรัศมี R={radius:g} cm ตำแหน่งสมดุลไม่เสถียรเป็นไปตาม (x_cm/R)tanθ=C "
+                + f"ข้อมูล θ(องศา):ช่วง ℓ_cm(cm) = {rows} ใช้ x_cm≈ค่าเฉลี่ยของขอบช่วง "
+                + "ลากเส้นตรงกำลังสองน้อยสุดของ x_cm กับ 1/tanθ จงหา C จากความชัน"
+            )
+            hint = r"x_{cm}=CR\cdot\frac{1}{\tan\theta}\Rightarrow C=\text{slope}/R"
+            value = q43.solve(**params)
+            slope = value * radius
+            only_low = q43.solve(angles_deg=angles, low_cm=tuple(low), high_cm=tuple(low), radius_cm=radius)
+            slips = (slope, slope / (2 * radius), only_low)
+        else:
+            angle = rng.choice((1.0, 1.5, 2.0, 3.0, 4.0, 5.0))
+            radius = rng.choice((1.0, 1.25, 1.5))
+            params = dict(angle_deg=angle, radius_cm=radius)
+            prompt = (
+                f"รางสองเส้นบรรจบกันที่จุดกำเนิด ทำมุม θ={angle:g}° กับระนาบราบ และกางเป็นมุม β=2θ "
+                f"ลูกเหล็กรัศมี R={radius:g} cm มีจุดสมดุลไม่เสถียรที่ (x_cm/R)tanθ=1/√2 "
+                "จงหา x_cm ระยะตามแนวระดับจากจุดบรรจบ (cm)"
+            )
+            hint = r"x_{cm}=\frac{R}{\sqrt2\,\tan\theta}"
+            value = q44.solve(**params)
+            base = radius / tan(radians(angle))
+            slips = (base, sqrt(2) * base, base / 2)
+        answer = LAB_SOLVERS[n - 34].solve(**params)
+        choices = [zpinch_number(v) for v in (answer, *slips)]
+        if len(set(choices)) != 4:
+            continue
+        return MathDraw(
+            "",
+            choices[0],
+            prompt=prompt + " (ตอบเลขนัยสำคัญ 3 ตัว)",
+            hint=hint,
+            distractors=[
+                named(f"phys.rolling2567_q{n}_slip{i}", v) for i, v in enumerate(choices[1:], 1)
+            ],
+        )
+
+
+def lab_type(n, title):
+    return question_type(
+        f"phys.tpho2567_q{n:02}",
+        display_name={"th": title},
+        level={"th": "โอลิมปิก (สอวน.)"},
+        subject="ฟิสิกส์",
+        topic=LAB_TOPIC,
+    )
+
+
+LAB_TITLES = {
+    34: "ความเร่งจากการจับเวลากลิ้งลงราง",
+    35: "ค่า ε₁ จากกราฟความเร่งกับ sinθ",
+    36: "ค่า ε ตามทฤษฎีของทรงกลมบนรางคู่",
+    37: "ความคลาดเคลื่อนของเวลาเฉลี่ย",
+    38: "ความคลาดเคลื่อนของความเร่งจากการจับเวลา",
+    39: "ค่า ε₂ ของลูกยางจากกราฟความเร่งกับมุม",
+    40: "อัตราส่วน d/R จากจุดตัดแกนมุม",
+    41: "ความคลาดเคลื่อนของ ε₂ จากเส้นชันสูงสุดต่ำสุด",
+    42: "มุมระหว่างรางจากระยะห่างสติกเกอร์",
+    43: "ค่าคงตัว C จากกราฟตำแหน่งสมดุลไม่เสถียร",
+    44: "ตำแหน่งสมดุลไม่เสถียรบนรางไม่ขนาน",
+}
+
+
+@lab_type(34, LAB_TITLES[34])
+class RollingPart34(PistonSheet):
+    def expr(self, rng):
+        return lab_variant(34, rng)
+
+
+@lab_type(35, LAB_TITLES[35])
+class RollingPart35(PistonSheet):
+    def expr(self, rng):
+        return lab_variant(35, rng)
+
+
+@lab_type(36, LAB_TITLES[36])
+class RollingPart36(PistonSheet):
+    def expr(self, rng):
+        return lab_variant(36, rng)
+
+
+@lab_type(37, LAB_TITLES[37])
+class RollingPart37(PistonSheet):
+    def expr(self, rng):
+        return lab_variant(37, rng)
+
+
+@lab_type(38, LAB_TITLES[38])
+class RollingPart38(PistonSheet):
+    def expr(self, rng):
+        return lab_variant(38, rng)
+
+
+@lab_type(39, LAB_TITLES[39])
+class RollingPart39(PistonSheet):
+    def expr(self, rng):
+        return lab_variant(39, rng)
+
+
+@lab_type(40, LAB_TITLES[40])
+class RollingPart40(PistonSheet):
+    def expr(self, rng):
+        return lab_variant(40, rng)
+
+
+@lab_type(41, LAB_TITLES[41])
+class RollingPart41(PistonSheet):
+    def expr(self, rng):
+        return lab_variant(41, rng)
+
+
+@lab_type(42, LAB_TITLES[42])
+class RollingPart42(PistonSheet):
+    def expr(self, rng):
+        return lab_variant(42, rng)
+
+
+@lab_type(43, LAB_TITLES[43])
+class RollingPart43(PistonSheet):
+    def expr(self, rng):
+        return lab_variant(43, rng)
+
+
+@lab_type(44, LAB_TITLES[44])
+class RollingPart44(PistonSheet):
+    def expr(self, rng):
+        return lab_variant(44, rng)

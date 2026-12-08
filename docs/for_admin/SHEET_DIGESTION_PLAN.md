@@ -129,18 +129,17 @@ Maintainer cadence (2026-11-16): for sets-only sheet digestion, implement roughl
 
 ### Physics POSN bank — 2026-10-17
 
-**Current status — 2026-12-09:** 31 of 33 manifest papers complete.
+**Current status — 2026-12-09:** 32 of 33 manifest papers complete.
 
 | Paper group | Status | Verified generators / variants | Remaining work |
 |---|---|---|---|
 | Nine camp-1 selection papers, 2560–2562 and 2564–2569 | Complete | See individual records below | None |
 | TPhO 2545–2565 | Complete | See individual records below | None |
 | TPhO 2566 | Complete; both question entries green | 48 / 144 | None; full-suite issues resolved by focused reruns |
-| TPhO 2567 | Partial; theory paper complete (33/33 claimed), entry remains `converted` until the experiment is done | 33 / 99 | Experimental paper, then completed-paper full suite |
+| TPhO 2567 | Complete; both question entries green | 44 / 132 | None |
 | TPhO 2569 | Pending | — | Review and digest the paper |
 
-Next source pages: the TPhO 2567 experimental paper
-(`TPhO2024_Experiment_Question.pdf` with its solution). The counts for 2567 cover reviewed items only, not the
+Next source pages: TPhO 2569 (review and digest the paper). The counts for 2567 cover reviewed items only, not the
 whole paper. Wave-by-wave evidence and validation follow below and in §6.
 
 - Scope: `physics/level/upper-secondary/posn-physics/MANIFEST.json` lists 33 papers (135 PDF components,
@@ -3574,3 +3573,12 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Nine knowledge units in the new `otk/knowledge/physics/matter-from-fundamental-constants.json` (topic สมบัติของสสารจากค่าคงตัวมูลฐาน), written by the byte-idempotent `docs/for_admin/sheet_digestion_tpho2567_matter.py`. Knowledge validation: 2,290 units in 1,119 topic files, zero problems. Catalog: 6,106 sets, and every earlier golden record is unchanged.
 - Validation: `sheetpipe verify` gives 33/33 solvers green, 99 variant runs, no missing independent checks. 28 wave tests and 13/13 per-set checks pass, plus the combined registry batch (provenance, safety, golden draws, science curriculum/stage, layout, characterization, Z-pinch: 15,481 passed) and `test_sheetpipe*` (9,413 passed, 17 skipped). Ruff and whitespace checks pass. The MCQ cue audit is clear for all 13 keys, after q31's ÷1000 slip (same digits as the answer) was replaced with the ×13.6 β slip.
 - No source artwork or copied question text ships. Private review: `_notes/tpho2567-wave3/`. Canonical PDFs go back to LFS pointers after the wave. Next: the TPhO 2567 experimental paper, then the completed-paper full suite. Manifest completion remains 31/33.
+
+### 2026-12-09 — Complete TPhO 2567 with the rolling-friction laboratory
+
+- Reviewed the experimental paper (7 pp.) and its solution/marking scheme (14 pp.): a steel ball on parallel rails (ε₁), a rubber ball with rolling friction (ε₂ and d/R with error bars), and the unstable equilibrium on non-parallel rails (C). Eleven generators (`phys.tpho2567_q34`–`q44`) use explicitly synthetic readings. Each solver's PARAMS are the official table, so the source values are regression-tested. Design-only tasks (how to change the angle, the table layout, drawing error boxes) have no single numerical answer; their computational cores are generated instead.
+- Unweighted least squares with intercept on the official tables gives slopes of 4.48, 3.59 and 0.849 cm, against the hand-drawn 4.51, 3.646 and 0.833. So ε₁=1.18 (1.17), ε₂=1.72 (1.68), d/R=0.0094 (0.0097) and C=0.679 (0.666); stems name the fit. The printed Δt̄=0.032 s, Δa=0.0013 m/s² and k=1.90 are reproduced exactly. The theory note's ε₁ is (2/5)k²=1.11 (its expression shows k, its value is k²). C=1/√2 was derived independently from the peak of the centre height with β=2θ.
+- Checks: bisection for a, numpy lstsq/polyfit, the energy route about the contact line for ε, numpy sample std, finite-difference error propagation, bisection for the line's root and k=1/cos of the contact half-angle, the law of cosines for β, and bisection on dz/dℓ for x_cm. A noise-free synthetic table recovers its hidden ε₂ and d/R. Stems are re-derived from their printed numbers over 100 seeds per set.
+- Seven knowledge units in the new `otk/knowledge/physics/rolling-friction-twin-rails.json`, written by the byte-idempotent `docs/for_admin/sheet_digestion_tpho2567_rolling.py`, claim all 11 items against the experiment PDF. Knowledge validation: 2,297 units in 1,120 topic files, zero problems. The paper is complete: 44 generators (33 theory, 11 laboratory), 132 variants, 44/44 claimed, `sheetpipe verify` 44/44 green. Both question entries are `green`; the two solution PDFs are indexed as `ignored` supporting material. Catalog: 6,117 sets, and every earlier golden record is unchanged.
+- Validation: the targeted lab batch passed (11/11 per-set; 21,724 registry/paper tests). Completed-paper full suite: 65,433 passed, 17 skipped, 1 failed. The failure was the new private experiment digest missing `sha256`; after the fix `test_sheetpipe_bank.py` passes (23), and the bank, characterization and sheet-pipeline rerun gives 9,416 passed. Ruff and whitespace checks pass. The cue audit is clear for all 11 keys after q34's ×100 slip was replaced with a=s/(2t²).
+- `sheetpipe knowledge coverage --mark` also promoted the unrelated `posn1-62-chemistry.pdf`; that change was reverted to keep this contribution to one paper, and it is worth a separate look. Private review: `_notes/tpho2567-wave4/`. Manifest completion: 32/33; next is TPhO 2569.
