@@ -90,9 +90,34 @@ def inverse_laplace_quadratic(c, d, two_a, b):
     return (root.real, root.imag, 2 * residue.real, -2 * residue.imag)
 
 
+def laplace(f, s, cut=(2.0, 8.0, 40.0)):
+    """Numeric Laplace transform: integral of f(t) e^{-st} over [0, cut[-1]], in pieces."""
+    total, lo = 0.0, 0.0
+    for hi in cut:
+        total += gauss(lambda t: f(t) * math.exp(-s * t), lo, hi, 96)
+        lo = hi
+    return total
+
+
+def rational_fit(values, num_degree, den_degree=2):
+    """Coefficients of a monic-denominator rational function through (s, F(s)) pairs.
+
+    Fits F(s) = (m_k s^k + ... + m_0)/(s^d + p_{d-1}s^{d-1} + ... + p_0) by solving the
+    linear system F(s)·den(s) = num(s). Returns (num coefficients high to low, den
+    coefficients high to low with the leading 1).
+    """
+    rows, rhs = [], []
+    for s, value in values:
+        rows.append([s ** k for k in range(num_degree, -1, -1)] + [-value * s ** k for k in range(den_degree - 1, -1, -1)])
+        rhs.append(value * s ** den_degree)
+    sol = np.linalg.lstsq(np.array(rows, float), np.array(rhs, float), rcond=None)[0]
+    num = tuple(float(v) for v in sol[: num_degree + 1])
+    return num, (1.0, *(float(v) for v in sol[num_degree + 1:]))
+
+
 def sample(a, b, count=9):
     return [a + (b - a) * k / (count - 1) for k in range(count)]
 
 
 __all__ = ["gauss", "gauss2", "gauss3", "rk4", "trajectory", "project", "potential",
-           "inverse_laplace_quadratic", "sample", "math"]
+           "inverse_laplace_quadratic", "laplace", "rational_fit", "sample", "math"]
