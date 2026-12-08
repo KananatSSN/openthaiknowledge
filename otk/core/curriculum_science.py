@@ -4765,6 +4765,38 @@ SCIENCE_PLACEMENTS.update({
 })
 # END TPhO 2565
 
+# TPhO 2567: properties-of-matter wave.
+SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
+    "phys.tpho2567_q21",
+    "phys.tpho2567_q22",
+    "phys.tpho2567_q23",
+    "phys.tpho2567_q24",
+    "phys.tpho2567_q25",
+    "phys.tpho2567_q26",
+    "phys.tpho2567_q27",
+    "phys.tpho2567_q28",
+    "phys.tpho2567_q29",
+    "phys.tpho2567_q30",
+    "phys.tpho2567_q31",
+    "phys.tpho2567_q32",
+    "phys.tpho2567_q33",
+})
+SCIENCE_PLACEMENTS.update({
+    "phys.tpho2567_q21": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q22": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q23": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q24": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q25": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q26": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q27": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q28": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q29": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q30": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q31": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q32": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q33": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+})
+
 # TPhO 2567: Z-pinch wave.
 SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
     "phys.tpho2567_q12",

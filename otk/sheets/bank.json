@@ -77933,10 +77933,10 @@
    "text_chars": 15261,
    "layout": "choice-block",
    "glyph_damage": 453,
-   "items": 20,
+   "items": 33,
    "sheet_id": "tpho2567_physics",
    "stage": "converted",
-   "note": "PARTIAL PAPER: theory problems 1 and 2 reviewed (20 generators). Theory problem 3 and the experimental paper remain pending. Z-pinch assumes a long cylinder with prescribed uniform axial current and p(a)=0. The fusion-temperature item uses the source classical equality 3kT=e^2/(4 pi eps0 s), not a universal fusion threshold."
+   "note": "PARTIAL PAPER: theory problems 1-3 reviewed (33 generators); the theory paper is complete. The experimental paper remains pending. Problem 3 uses the source confinement model lambda=eta r with a fixed proton, R=f a0 hard spheres in a simple-cubic crystal (cube side 2R per molecule, as the source figure and solution), and the source constants; Ry from those constants is 13.53 eV, the printed 13.6 eV is used where the source gives it. Z-pinch assumes a long cylinder with prescribed uniform axial current and p(a)=0. The fusion-temperature item uses the source classical equality 3kT=e^2/(4 pi eps0 s), not a universal fusion threshold."
   },
   {
    "path": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Solution.pdf",

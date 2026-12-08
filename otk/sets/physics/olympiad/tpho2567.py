@@ -1,4 +1,4 @@
-"""Reviewed TPhO 23 variants: the isothermal piston and Z-pinch equilibrium."""
+"""Reviewed TPhO 23 variants: the isothermal piston, Z-pinch equilibrium and properties of matter."""
 
 from math import exp, floor, log, log10, pi, sqrt
 from decimal import Decimal, ROUND_HALF_UP
@@ -9,6 +9,7 @@ from otk.kit.math_problems import MathDraw, WordProblem
 from otk.sheets.tpho2567_physics import q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11
 
 from otk.sheets.tpho2567_physics import q12, q13, q14, q15, q16, q17, q18, q19, q20
+from otk.sheets.tpho2567_physics import q21, q22, q23, q24, q25, q26, q27, q28, q29, q30, q31, q32, q33
 
 SOLVERS = (q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11)
 TOPIC = "แรงดันบนลูกสูบ"
@@ -442,3 +443,297 @@ class ZPinchPart19(PistonSheet):
 class ZPinchPart20(PistonSheet):
     def expr(self, rng):
         return zpinch_variant(20, rng)
+
+
+MATTER_TOPIC = "สมบัติของสสารจากค่าคงตัวมูลฐาน"
+MATTER_SOLVERS = (q21, q22, q23, q24, q25, q26, q27, q28, q29, q30, q31, q32, q33)
+MATTER_CONSTANTS = (
+    "ใช้ mₑ=9.11×10⁻³¹ kg, e=1.60×10⁻¹⁹ C, ε₀=8.85×10⁻¹² F/m, "
+    "h=6.63×10⁻³⁴ J·s, 1 eV=1.602×10⁻¹⁹ J, 1 Å=10⁻¹⁰ m "
+)
+MOUNTAIN = (
+    "ภูเขาสูงสุดเมื่อพลังงานศักย์โน้มถ่วงที่ใช้ยกหนึ่งโมเลกุลจากฐานขึ้นยอดเท่ากับความร้อนแฝงหลอมเหลวต่อโมเลกุล "
+    "ประมาณมวลนิวตรอนเท่ามวลโปรตอน mₚ=1.67×10⁻²⁷ kg ใช้ g คงที่ "
+)
+
+
+def eta_text(eta):
+    return "η=2π" if eta == 2 * pi else f"η={eta:g}"
+
+
+def matter_variant(n, rng):
+    while True:
+        eta = rng.choice((3.0, 4.0, 5.0, 2 * pi))
+        radius_ang = rng.choice((0.3, 0.4, 0.529, 0.8, 1.0))
+        confined = (
+            "แบบจำลองการกักขัง: อิเล็กตรอนในอะตอมไฮโดรเจนเคลื่อนที่ภายในทรงกลมรัศมี r รอบโปรตอนที่ถือว่าอยู่นิ่ง "
+            "ความยาวคลื่นเดอบรอยล์ λ=ηr (λ=h/p) "
+        )
+        if n in (21, 22):
+            params = dict(eta=eta, radius_ang=radius_ang)
+            stem = confined + MATTER_CONSTANTS + f"เมื่อ {eta_text(eta)} และ r={radius_ang:g} Å "
+            value = MATTER_SOLVERS[n - 21].solve(**params)
+            kinetic_ev = q21.solve(**params)
+            if n == 21:
+                prompt = stem + "จงหาพลังงานจลน์ Eₖ ของอิเล็กตรอน (eV)"
+                hint = r"E_k=\frac{p^2}{2m_e}=\frac{h^2}{2m_e\eta^2r^2}"
+                slips = (value * eta**2, value * 2, value / (4 * pi * pi))
+            else:
+                prompt = stem + "จงหาพลังงานรวม E=Eₖ+U ของอะตอม โดย U เป็นพลังงานศักย์ไฟฟ้า (eV)"
+                hint = r"E=\frac{h^2}{2m_e\eta^2r^2}-\frac{e^2}{4\pi\epsilon_0r}"
+                potential = value - kinetic_ev
+                slips = (kinetic_ev - potential, potential, kinetic_ev * eta**2 + potential)
+        elif n == 23:
+            params = dict(eta=eta)
+            prompt = (
+                confined
+                + MATTER_CONSTANTS
+                + f"เมื่อ {eta_text(eta)} จงหารัศมี r ที่ทำให้พลังงานรวม E(r)=h²/(2mₑη²r²)−e²/(4πε₀r) ต่ำสุด (Å)"
+            )
+            hint = r"\frac{dE}{dr}=0\Rightarrow r_{min}=\frac{4\pi\epsilon_0h^2}{\eta^2m_ee^2}"
+            value = q23.solve(**params)
+            slips = (value / 2, value * 2, value * eta)
+        elif n == 24:
+            scale = rng.choice((1.0, 4.0, 0.25, 2.0, 0.5))
+            params = dict(scale=scale)
+            prompt = (
+                confined
+                + "พลังงานรวม E(r)=h²/(2mₑη²r²)−e²/(4πε₀r) "
+                + f"จงหาค่า η (ไม่มีหน่วย) ที่ทำให้รัศมีซึ่งพลังงานรวมต่ำสุดเท่ากับ {scale:g} เท่าของรัศมีบอร์ a₀=ε₀h²/(πmₑe²)"
+            )
+            hint = r"r_{min}=\frac{4\pi\epsilon_0h^2}{\eta^2m_ee^2}=k\,\frac{\epsilon_0h^2}{\pi m_ee^2}\Rightarrow\eta^2=\frac{4\pi^2}{k}"
+            value = q24.solve(**params)
+            slips = (4 * pi * pi / scale, 2 * sqrt(pi / scale), pi / sqrt(scale))
+        elif n == 25:
+            charge = rng.choice((2, 3, 4, 5))
+            params = dict(charge=charge)
+            prompt = (
+                "แบบจำลองการกักขังใช้ λ=2πr กับไอออนคล้ายไฮโดรเจนที่มีอิเล็กตรอนตัวเดียวรอบนิวเคลียสประจุ "
+                f"+Ze เมื่อ Z={charge} นิวเคลียสหนักมากจึงอยู่นิ่ง พลังงานรวม E(r)=h²/(8π²mₑr²)−Ze²/(4πε₀r) "
+                + MATTER_CONSTANTS
+                + "จงหาพลังงานยึดเหนี่ยว −E ที่จุดต่ำสุดของ E(r) (eV)"
+            )
+            hint = r"E_{min}=-\frac{Z^2m_ee^4}{8\epsilon_0^2h^2}"
+            value = q25.solve(**params)
+            slips = (2 * value, value / charge, value * charge)
+        elif n == 26:
+            params = dict(radius_ang=radius_ang)
+            prompt = (
+                "อิเล็กตรอนถูกกักขังในทรงกลมรัศมี r ด้วยความยาวคลื่นเดอบรอยล์ λ=2πr จึงมี Eₖ=h²/(8π²mₑr²) "
+                "ความดันที่อิเล็กตรอนดันออกคือ Pₛ=−dEₖ/dV เมื่อ V=4πr³/3 "
+                + MATTER_CONSTANTS
+                + f"จงหา Pₛ เมื่อ r={radius_ang:g} Å (Pa)"
+            )
+            hint = r"P_s=-\frac{dE_k}{dV}=\frac{h^2}{16\pi^3m_er^5}"
+            value = q26.solve(**params)
+            slips = (value * 1.5, value * 4, value / 2)
+        elif n in (27, 28):
+            mass_number = rng.choice((12, 28, 40, 56, 60, 100))
+            lattice = (
+                "โมเลกุลเลขมวล A ทำตัวเป็นลูกบอลแข็งรัศมี R=fa₀ เรียงชิดกันเป็นผลึกแบบลูกบาศก์อย่างง่าย "
+                "(ลูกบาศก์ด้านยาว 2R บรรจุหนึ่งโมเลกุล) ประมาณมวลนิวตรอนเท่ามวลโปรตอน mₚ=1.67×10⁻²⁷ kg "
+                "ใช้ a₀=0.529×10⁻¹⁰ m "
+            )
+            if n == 27:
+                factor = rng.choice((2.0, 2.5, 3.0, 3.5, 4.0))
+                params = dict(mass_number=mass_number, factor=factor)
+                prompt = lattice + f"เมื่อ A={mass_number} และ f={factor:g} จงหาความหนาแน่นของผลึก (kg/m³)"
+                hint = r"\rho=\frac{Am_p}{(2fa_0)^3}"
+                value = q27.solve(**params)
+                slips = (value * 6 / pi, value * 8, value / 2)
+            else:
+                params = dict(mass_number=mass_number)
+                prompt = (
+                    lattice
+                    + f"ประมาณ f≈1.5A^(1/5) เมื่อ A={mass_number} จงหาความหนาแน่นของผลึก (g/cm³)"
+                )
+                hint = r"\rho=\frac{A^{2/5}m_p}{27a_0^3},\quad 1\ \mathrm{kg/m^3}=10^{-3}\ \mathrm{g/cm^3}"
+                value = q28.solve(**params)
+                slips = (value * 8, value * 2.25, value * pi / 6)
+        elif n == 29:
+            latent_kj = rng.choice((100.0, 156.0, 200.0, 300.0, 400.0))
+            mass_number = rng.choice((28, 40, 60, 100))
+            params = dict(latent_kj=latent_kj, mass_number=mass_number)
+            prompt = (
+                f"ของแข็งที่โมเลกุลมีเลขมวล A={mass_number} มีความร้อนแฝงหลอมเหลว {latent_kj:g} kJ/kg "
+                "ประมาณมวลโมเลกุลเป็น Amₚ โดย mₚ=1.67×10⁻²⁷ kg ใช้ 1 eV=1.602×10⁻¹⁹ J "
+                "และพลังงานริดเบิร์ก Rᵧ=13.6 eV เขียนความร้อนแฝงต่อโมเลกุลเป็น E₁=βRᵧ จงหา β"
+            )
+            hint = r"\beta=\frac{L\,Am_p}{R_y}"
+            value = q29.solve(**params)
+            slips = (value / 1000, value * 13.6, value / mass_number)
+        elif n in (30, 31):
+            mass_number = rng.choice((28, 40, 60, 100))
+            gravity = rng.choice((1.6, 3.7, 9.8))
+            if n == 30:
+                beta = rng.choice((0.005, 0.0072, 0.01, 0.02))
+                params = dict(beta=beta, mass_number=mass_number, gravity=gravity)
+                prompt = (
+                    MOUNTAIN
+                    + f"ภูเขาทำจากโมเลกุลเลขมวล A={mass_number} ที่มีความร้อนแฝงหลอมเหลวต่อโมเลกุล βRᵧ "
+                    f"โดย β={beta:g}, Rᵧ=13.6 eV, 1 eV=1.602×10⁻¹⁹ J และ g={gravity:g} m/s² "
+                    "จงหาความสูงสูงสุดของภูเขาวัดจากฐาน (km)"
+                )
+                hint = r"Am_pgH=\beta R_y\Rightarrow H=\frac{\beta R_y}{Am_pg}"
+                value = q30.solve(**params)
+                slips = (value * mass_number, value * 1000, value / 13.6)
+            else:
+                latent_kj = rng.choice((100.0, 156.0, 200.0, 300.0, 400.0))
+                mass_number = rng.choice((28, 40, 60))
+                params = dict(latent_kj=latent_kj, mass_number=mass_number, gravity=gravity)
+                prompt = (
+                    MOUNTAIN
+                    + f"ภูเขาทำจากโมเลกุลเลขมวล A={mass_number} ความร้อนแฝงหลอมเหลว {latent_kj:g} kJ/kg "
+                    f"และ g={gravity:g} m/s² จงหาความสูงสูงสุดของภูเขาวัดจากฐาน (km)"
+                )
+                hint = r"Am_pgH=L\,Am_p\Rightarrow H=\frac{L}{g}"
+                value = q31.solve(**params)
+                slips = (value * 13.6, value * mass_number, value * 2)
+        elif n == 32:
+            beta = rng.choice((0.005, 0.0072, 0.01, 0.02))
+            factor = rng.choice((2.5, 3.0, 3.79, 4.0))
+            total = rng.choice((1e50, 3.8e50, 1e51, 3.59e51, 1e52))
+            mass_number = rng.choice((28, 60, 100))
+            params = dict(beta=beta, factor=factor, total_mass_number=total, mass_number=mass_number)
+            prompt = (
+                "ดาวเคราะห์ทรงกลมทั้งดวงเป็นผลึกลูกบาศก์อย่างง่ายของโมเลกุลเลขมวล A รัศมีโมเลกุล R=fa₀ "
+                "(ลูกบาศก์ด้านยาว 2R ต่อหนึ่งโมเลกุล) ผลรวมเลขมวลของทั้งดวงคือ N มวลดาว M=Nmₚ "
+                "ความสูงภูเขาสูงสุดคือ H=βRᵧ/(Amₚg) โดย g=GM/R²ₚ ที่ผิวดาวรัศมี Rₚ และ Rᵧ=e²/(8πε₀a₀) "
+                f"เมื่อ β={beta:g}, f={factor:g}, N={total:.3g}, A={mass_number} "
+                "ใช้ e=1.60×10⁻¹⁹ C, ε₀=8.85×10⁻¹² F/m, G=6.67×10⁻¹¹ N·m²/kg², mₚ=1.67×10⁻²⁷ kg "
+                "จงหา H/a₀ (ไม่มีหน่วย)"
+            )
+            hint = r"\frac{H}{a_0}=\frac{1}{8\pi}\left(\frac{6}{\pi}\right)^{2/3}\frac{\beta f^2}{N^{1/3}A^{5/3}}\frac{e^2}{\epsilon_0Gm_p^2}"
+            value = q32.solve(**params)
+            slips = (value / (6 / pi) ** (2 / 3), value / factor, value * mass_number)
+        else:
+            masses = (0.073e24, 0.33e24, 0.64e24, 4.9e24, 6.0e24, 1.9e27)
+            home_mass, other_mass = rng.sample(masses, 2)
+            params = dict(home_mass=home_mass, other_mass=other_mass)
+            prompt = (
+                "ดาวเคราะห์สองดวงทำจากผลึกซิลิกอนไดออกไซด์ชนิดเดียวกัน (β, f และ A เท่ากัน) "
+                "ความสูงภูเขาสูงสุดเป็นไปตาม H/a₀∝βf²/(N^(1/3)A^(5/3)) โดย N=M/mₚ "
+                f"ดาว P มีมวล {home_mass:.2g} kg ดาว Q มีมวล {other_mass:.2g} kg จงหา H_Q/H_P"
+            )
+            hint = r"\frac{H_Q}{H_P}=\left(\frac{N_P}{N_Q}\right)^{1/3}=\left(\frac{M_P}{M_Q}\right)^{1/3}"
+            value = q33.solve(**params)
+            ratio = home_mass / other_mass
+            slips = (ratio ** 0.5, ratio ** (2 / 3), ratio ** (-1 / 3))
+        answer = MATTER_SOLVERS[n - 21].solve(**params)
+        choices = [zpinch_number(v) for v in (answer, *slips)]
+        if len(set(choices)) != 4:
+            continue
+        return MathDraw(
+            "",
+            choices[0],
+            prompt=prompt + " (ตอบเลขนัยสำคัญ 3 ตัว)",
+            hint=hint,
+            distractors=[
+                named(f"phys.matter2567_q{n}_slip{i}", v) for i, v in enumerate(choices[1:], 1)
+            ],
+        )
+
+
+def matter_type(n, title):
+    return question_type(
+        f"phys.tpho2567_q{n:02}",
+        display_name={"th": title},
+        level={"th": "โอลิมปิก (สอวน.)"},
+        subject="ฟิสิกส์",
+        topic=MATTER_TOPIC,
+    )
+
+
+MATTER_TITLES = {
+    21: "พลังงานจลน์ของอิเล็กตรอนที่ถูกกักขัง",
+    22: "พลังงานรวมของอะตอมไฮโดรเจนแบบกักขัง",
+    23: "รัศมีที่ทำให้พลังงานรวมต่ำสุด",
+    24: "ค่า η ที่ให้รัศมีต่ำสุดเท่ากับรัศมีบอร์",
+    25: "พลังงานริดเบิร์กของไอออนคล้ายไฮโดรเจน",
+    26: "ความดันจากการกักขังอิเล็กตรอน",
+    27: "ความหนาแน่นของผลึกลูกบอลแข็ง",
+    28: "ความหนาแน่นผลึกเมื่อ f=1.5A^(1/5)",
+    29: "ความร้อนแฝงต่อโมเลกุลในหน่วยริดเบิร์ก",
+    30: "ความสูงภูเขาสูงสุดจาก β",
+    31: "ความสูงภูเขาสูงสุดจากความร้อนแฝง",
+    32: "ความสูงภูเขาสูงสุดต่อรัศมีบอร์",
+    33: "อัตราส่วนความสูงภูเขาบนดาวสองดวง",
+}
+
+
+@matter_type(21, MATTER_TITLES[21])
+class MatterPart21(PistonSheet):
+    def expr(self, rng):
+        return matter_variant(21, rng)
+
+
+@matter_type(22, MATTER_TITLES[22])
+class MatterPart22(PistonSheet):
+    def expr(self, rng):
+        return matter_variant(22, rng)
+
+
+@matter_type(23, MATTER_TITLES[23])
+class MatterPart23(PistonSheet):
+    def expr(self, rng):
+        return matter_variant(23, rng)
+
+
+@matter_type(24, MATTER_TITLES[24])
+class MatterPart24(PistonSheet):
+    def expr(self, rng):
+        return matter_variant(24, rng)
+
+
+@matter_type(25, MATTER_TITLES[25])
+class MatterPart25(PistonSheet):
+    def expr(self, rng):
+        return matter_variant(25, rng)
+
+
+@matter_type(26, MATTER_TITLES[26])
+class MatterPart26(PistonSheet):
+    def expr(self, rng):
+        return matter_variant(26, rng)
+
+
+@matter_type(27, MATTER_TITLES[27])
+class MatterPart27(PistonSheet):
+    def expr(self, rng):
+        return matter_variant(27, rng)
+
+
+@matter_type(28, MATTER_TITLES[28])
+class MatterPart28(PistonSheet):
+    def expr(self, rng):
+        return matter_variant(28, rng)
+
+
+@matter_type(29, MATTER_TITLES[29])
+class MatterPart29(PistonSheet):
+    def expr(self, rng):
+        return matter_variant(29, rng)
+
+
+@matter_type(30, MATTER_TITLES[30])
+class MatterPart30(PistonSheet):
+    def expr(self, rng):
+        return matter_variant(30, rng)
+
+
+@matter_type(31, MATTER_TITLES[31])
+class MatterPart31(PistonSheet):
+    def expr(self, rng):
+        return matter_variant(31, rng)
+
+
+@matter_type(32, MATTER_TITLES[32])
+class MatterPart32(PistonSheet):
+    def expr(self, rng):
+        return matter_variant(32, rng)
+
+
+@matter_type(33, MATTER_TITLES[33])
+class MatterPart33(PistonSheet):
+    def expr(self, rng):
+        return matter_variant(33, rng)
