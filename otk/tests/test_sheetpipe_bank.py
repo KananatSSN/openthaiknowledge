@@ -210,6 +210,47 @@ def test_link_digested_covers_identical_copies():
     assert {(e.sheet_id, e.stage) for e in bank.values()} == {(sid, "green")}
 
 
+
+def test_partial_note_is_read_from_the_note_prefix():
+    def entry(note):
+        return bk.BankEntry(path="x.pdf", kind="exam", note=note)
+
+    assert entry("PARTIAL 66/75: first six written items reviewed").partial
+    assert not entry("PARTIAL 75/75: every item reviewed").partial
+    assert not entry("COMPLETE 75/75: all items").partial
+    assert not entry("").partial
+
+
+def test_link_digested_keeps_a_partial_paper_converted():
+    sid = sheet_ids()[0]
+    from otk.tools.sheetpipe.spec import load_sheet
+    key = bk._bank_key(load_sheet(sid).source_pdf)
+    bank = {key: bk.BankEntry(path=key, kind="exam", stage="converted",
+                              note="PARTIAL 3/9: three items reviewed")}
+    bk.link_digested(bank, stage_of=lambda s: "green")
+    assert (bank[key].sheet_id, bank[key].stage) == (sid, "converted")
+
+
+def test_coverage_mark_skips_a_partial_paper(monkeypatch, capsys):
+    from argparse import Namespace
+    from otk.tools.sheetpipe import __main__ as cli
+    from otk.tools.sheetpipe import knowledge as kn
+
+    bank = {
+        "done.pdf": bk.BankEntry(path="done.pdf", kind="exam", items=4, stage="converted",
+                                 note="COMPLETE 4/4: all items"),
+        "half.pdf": bk.BankEntry(path="half.pdf", kind="exam", items=4, stage="converted",
+                                 note="PARTIAL 4/9: four items reviewed"),
+    }
+    monkeypatch.setattr(bk, "load_bank", lambda: bank)
+    monkeypatch.setattr(bk, "save_bank", lambda b: None)
+    monkeypatch.setattr(kn, "load_all", lambda: [])
+    monkeypatch.setattr(kn, "sheet_coverage", lambda path, files: (4, 4, []))
+    cli.cmd_knowledge_coverage(Namespace(pattern="*", mark=True))
+    assert bank["done.pdf"].stage == "extracted"
+    assert bank["half.pdf"].stage == "converted"
+    assert "marked 1 fully mapped sheet(s)" in capsys.readouterr().out
+
 # ── Detectors ────────────────────────────────────────────────────────────────
 
 def test_source_tag():

@@ -316,7 +316,7 @@ def cmd_knowledge_coverage(args) -> int:
         if args.pattern or mapped:
             gap = f"  unmapped: {', '.join(map(str, missing))}" if missing else ""
             print(f"{mapped:3d}/{n:<3d} {e.path}{gap}")
-        if args.mark and not missing and e.stage == "converted":
+        if args.mark and not missing and e.stage == "converted" and not e.partial:
             e.stage, marked = "extracted", marked + 1
     print(f"{mapped_total}/{total} converted questions are claimed by a knowledge unit")
     if args.mark:
