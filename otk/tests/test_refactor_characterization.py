@@ -74,7 +74,7 @@ def test_sheet_publication_manifest_is_frozen():
         "tpho2565_physics": (22, 22, 22, 0),
         "tpho2566_physics": (48, 48, 48, 0),
         "tpho2567_physics": (44, 44, 44, 0),
-        "tpho2569_physics": (27, 27, 27, 0),
+        "tpho2569_physics": (37, 37, 37, 0),
         "tpho2564_physics": (29, 29, 29, 0),
         "tpho2563_physics": (20, 20, 20, 0),
         "tpho2562_physics": (24, 24, 24, 0),
@@ -277,4 +277,5 @@ def test_sheet_publication_manifest_is_frozen():
     # TPhO 2569 heat-engine power adds eight generators.
     # TPhO 2569 graphene electron flow adds nine generators.
     # TPhO 2569 boomerang adds ten generators.
-    assert len(REGISTRY) == 6153
+    # TPhO 2569 semiconductor laboratory adds ten generators.
+    assert len(REGISTRY) == 6163

@@ -130,7 +130,7 @@ Maintainer cadence (2026-11-16): for sets-only sheet digestion, implement roughl
 
 ### Physics POSN bank — 2026-10-17
 
-**Current status — 2026-12-09:** 32 of 33 manifest papers complete.
+**Current status — 2026-12-09:** all 33 manifest papers complete.
 
 | Paper group | Status | Verified generators / variants | Remaining work |
 |---|---|---|---|
@@ -138,9 +138,9 @@ Maintainer cadence (2026-11-16): for sets-only sheet digestion, implement roughl
 | TPhO 2545–2565 | Complete | See individual records below | None |
 | TPhO 2566 | Complete; both question entries green | 48 / 144 | None; full-suite issues resolved by focused reruns |
 | TPhO 2567 | Complete; both question entries green | 44 / 132 | None |
-| TPhO 2569 | Theory paper complete (green) | 27 / 81 | The experimental paper |
+| TPhO 2569 | Complete; both question entries green | 37 / 111 | None |
 
-Next source pages: the TPhO 2569 experimental paper (9 pp.) and its solution. The counts for 2567 cover reviewed items only, not the
+The POSN physics manifest is fully digested. The counts for 2567 cover reviewed items only, not the
 whole paper. Wave-by-wave evidence and validation follow below and in §6.
 
 - Scope: `physics/level/upper-secondary/posn-physics/MANIFEST.json` lists 33 papers (135 PDF components,
@@ -3620,3 +3620,37 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Knowledge: five units in the new `otk/knowledge/physics/boomerang-dynamics.json` (`docs/for_admin/sheet_digestion_tpho2569_boomerang.py`). `sheetpipe verify`: 27/27 green, 81 variant runs; coverage 27/27. The theory question entry is `green` with a COMPLETE note, and the official solution is `ignored` as supporting material. Catalog: 6,153 sets. Validation: 27/27 per-set checks and the registry/sheetpipe batch (31,529 passed); Ruff and whitespace pass.
 - A one-line edit truncated `tpho2569.py` during this wave (it opened the file for writing before reading it). The module was restored from the wave-2 commit and the wave-3 code re-applied; the batch above ran on the restored file.
 - Private review: `_notes/tpho2569-wave3/`. Next: the experimental paper.
+
+### 2026-12-09 — TPhO 2569 semiconductor laboratory; TPhO 2569 complete
+
+- Reviewed the experimental paper (9 pp.) against the official solution and marking scheme (23 pp.): parts 0–3, which cover the meter-error rule, a 20-resistor voltage divider, a Zener diode in forward and reverse bias, and an n-channel JFET in the ohmic and saturation regions.
+- Ten generators, `phys.tpho2569_q28`–`q37`:
+  - meter error ±(a%+k digits);
+  - V_iB along the divider;
+  - the ideality factor n from ln I against V_d;
+  - ΔI from V_R and R_z;
+  - the Zener dynamic resistance from the two highest points;
+  - R₀ from the ohmic slope;
+  - V_P and R₀ from the 1/R_DS line;
+  - I_DSS and V_P from the √I_DS line.
+- The readings in the draws are synthetic and the stems say so. Fits are unweighted least squares with an intercept.
+- On the official tables, least squares gives values that differ from the solution's hand-drawn lines. Each is recorded in its sheet item:
+  - n = 1.06 (printed 1.1 ± 0.1);
+  - R₀ = 61.7 Ω (printed 60.0);
+  - V_P from 1/R_DS = −1.55 V (printed −1.80; the −978 mV point lies off the drawn line);
+  - I_DSS = 18.4 mA (printed 18.1);
+  - V_P from √I_DS = −1.817 V (printed −1.82).
+- Independent checks:
+  - closed-form least squares in the solvers against `numpy.polyfit` in other units;
+  - a Kirchhoff current sum for the divider;
+  - display-count arithmetic for the meter;
+  - numeric partial derivatives for ΔI.
+  - SymPy re-derives the three linearisations in `otk/tests/test_tpho2569_lab.py`, which also re-derives every draw from its stem.
+- Cue audit: q34 and q37 were flagged as convergent because the sign-slip distractor (+V_P) almost matched the answer. That slip was replaced by a half-way reading (V_GS where R_DS doubles, or where √I_DS halves); the audit is now clear for all ten.
+- Knowledge: five units in the new `otk/knowledge/physics/semiconductor-device-characteristics.json` (`docs/for_admin/sheet_digestion_tpho2569_lab.py`).
+- Results:
+  - `sheetpipe verify` is green for 37/37 with 111 variant runs; coverage is 10/10.
+  - The experiment question entry is `green`; the official solution is `ignored`.
+  - Catalog: 6,163 sets.
+  - Targeted batch: 31,578 passed.
+- **TPhO 2569 complete; all 33 manifest papers are digested.** Private review: `_notes/tpho2569-lab/`.

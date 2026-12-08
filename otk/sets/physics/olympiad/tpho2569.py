@@ -1,7 +1,7 @@
-"""Reviewed TPhO 25 (2569) theory variants: heat engines, electron flow in graphene and a boomerang."""
+"""Reviewed TPhO 25 (2569) theory and laboratory variants; laboratory draws use synthetic readings."""
 
 from decimal import Decimal, ROUND_HALF_UP
-from math import cos, floor, log, log10, radians, sin, sqrt
+from math import cos, exp, floor, log, log10, radians, sin, sqrt
 
 from otk.core.content import text
 from otk.core.distractors import fixed
@@ -12,7 +12,9 @@ from otk.kit.math_problems import MathDraw, WordProblem
 from otk.sheets.tpho2569_physics import q01, q02, q03, q04, q05, q06, q07, q08
 from otk.sheets.tpho2569_physics import q09, q10, q11, q12, q13, q14, q15, q16, q17
 from otk.sheets.tpho2569_physics import q18, q19, q20, q21, q22, q23, q24, q25, q26, q27
+from otk.sheets.tpho2569_physics import q28, q29, q30, q31, q32, q33, q34, q35, q36, q37
 from otk.sheets.tpho2569_physics._graphene import PROFILES
+from otk.sheets.tpho2569_physics._lab import fit as line_fit
 
 R = 8.314
 ENGINE_TOPIC = "กำลังของเครื่องยนต์ความร้อนในเวลาจำกัด"
@@ -786,3 +788,269 @@ class BoomerangPart26(EngineSheet):
 class BoomerangPart27(EngineSheet):
     def expr(self, rng):
         return boomerang_variant(27, rng)
+
+
+LAB_TOPIC = "สมบัติของอุปกรณ์กึ่งตัวนำ"
+LAB_SOLVERS = {28: q28, 29: q29, 30: q30, 31: q31, 32: q32, 33: q33, 34: q34, 35: q35, 36: q36, 37: q37}
+LAB_NOTE = "ข้อมูลสังเคราะห์จากการทดลองอุปกรณ์กึ่งตัวนำ "
+METER = {"200 mV": (0.1, 0.7, 3, "0.1 mV"), "2000 mV": (1.0, 0.5, 2, "1 mV"), "20.00 V": (10.0, 0.7, 3, "0.01 V")}
+
+
+def sig3(value):
+    """Round a reading to three significant figures, as a meter shows it."""
+    return float(f"{value:.3g}")
+
+
+def listing(values):
+    return ", ".join(f"{v:g}" for v in values)
+
+
+def lab_variant(n, rng):
+    while True:
+        if n == 28:
+            scale = rng.choice(tuple(METER))
+            resolution, percent, digits, shown = METER[scale]
+            if scale == "200 mV":
+                reading = rng.randrange(200, 2000) / 10
+                display = f"{reading:.1f} mV"
+            elif scale == "2000 mV":
+                reading = float(rng.randrange(200, 2000))
+                display = f"{reading:.0f} mV"
+            else:
+                reading = rng.randrange(200, 2000) * 10.0
+                display = f"{reading / 1000:.2f} V"
+            params = dict(reading=reading, scale=scale)
+            prompt = (
+                f"มัลติมิเตอร์ตั้งช่วงวัด {scale} (ความละเอียด {shown}) มีความคลาดเคลื่อน ±({percent:g}% + {digits}) "
+                f"หมายถึง {percent:g}% ของค่าที่อ่านได้บวก {digits} เท่าของความละเอียด ถ้าหน้าจอแสดง {display} "
+                "จงหาค่าคลาดเคลื่อนของการวัด (mV)"
+            )
+            hint = r"\Delta V=\frac{a}{100}V_{\text{read}}+k\times\text{resolution}"
+            value = q28.solve(**params)
+            full = {"200 mV": 200.0, "2000 mV": 2000.0, "20.00 V": 20000.0}[scale]
+            slips = (reading * percent / 100, reading * percent / 100 + digits, full * percent / 100 + digits * resolution)
+        elif n == 29:
+            v_ab = rng.choice((2.95, 3.10, 3.20, 3.28, 3.31))
+            i = rng.randrange(1, 20)
+            resistor = rng.choice((100.0, 150.0, 220.0))
+            params = dict(v_ab=v_ab, i=i, resistor=resistor)
+            prompt = (
+                f"ตัวต้านทาน {resistor:g} Ω เท่ากัน 20 ตัว R₁…R₂₀ ต่ออนุกรมจากจุด A ถึงจุด B ต่อแบตเตอรี่ ΔV_AB={v_ab:g} V "
+                f"จุด P อยู่ที่แพดถัดจาก R_{i} (R_x=R₁+…+R_{i}, R_y=R_{i + 1}+…+R₂₀) "
+                f"จงหาความต่างศักย์ ΔV_PB (V)"
+            )
+            hint = r"\Delta V_{PB}=\frac{R_y}{R_x+R_y}\Delta V_{AB}=\frac{20-i}{20}\Delta V_{AB}"
+            slips = (v_ab * i / 20, v_ab * (20 - i) / 19, v_ab * (21 - i) / 20)
+        elif n == 30:
+            ideal = rng.choice((1.0, 1.1, 1.3, 1.5, 1.8))
+            start = rng.choice((702.0, 705.0, 710.0))
+            step = rng.choice((15.0, 20.0, 25.0))
+            count = rng.choice((4, 5, 6))
+            vd = [start + k * step for k in range(count)]
+            scale = rng.choice((0.9, 1.1, 1.3))
+            slope = 1.602e-19 / (ideal * 1.381e-23 * 298.2)
+            current = [sig3(scale * exp(slope * (v - start) / 1000)) for v in vd]
+            params = dict(vd_mv=tuple(vd), i_ma=tuple(current))
+            prompt = LAB_NOTE + (
+                "ซีเนอร์ไดโอดต่อแบบไบแอสตรง I=I_s(e^{qV_d/(nk_BT)}−1)≈I_s e^{qV_d/(nk_BT)} เมื่อ V_d>700 mV "
+                f"วัดได้ V_d (mV) = {listing(vd)} และ I (mA) = {listing(current)} "
+                "ใช้กราฟเส้นตรง ln I กับ V_d (กำลังสองน้อยที่สุด) และ q=1.602×10⁻¹⁹ C, k_B=1.381×10⁻²³ J/K, T=298.2 K "
+                "จงหา ideality factor n"
+            )
+            hint = r"\ln I=\frac{q}{nk_BT}V_d+\ln I_s\Rightarrow n=\frac{q}{k_BT\cdot\text{slope}}"
+            value = q30.solve(**params)
+            slips = (value * log(10), value * 298.2 / 25.05, 1 / value)
+        elif n == 31:
+            v_r, dv_r = rng.choice(((2.35, 0.05), (0.948, 0.007), (0.586, 0.005), (1.03, 0.007), (0.418, 0.004), (1.77, 0.02)))
+            r, dr = rng.choice(((100.0, 1.0), (100.0, 2.0), (150.0, 1.5)))
+            params = dict(v_r=v_r, dv_r=dv_r, r=r, dr=dr)
+            prompt = (
+                f"กระแสผ่านไดโอดหาจากความต่างศักย์คร่อมตัวต้านทาน R_z={r:g}±{dr:g} Ω ซึ่งวัดได้ V_R={v_r:g}±{dv_r:g} V "
+                "จงหาค่าคลาดเคลื่อน ΔI ของกระแส I=V_R/R_z โดยรวมความคลาดเคลื่อนสัมพัทธ์แบบบวกกัน (mA)"
+            )
+            hint = r"\frac{\Delta I}{I}=\frac{\Delta V_R}{V_R}+\frac{\Delta R_z}{R_z}"
+            current = v_r / r * 1000
+            slips = (current * dv_r / v_r, current * dr / r, dv_r / dr * 1000)
+        elif n == 32:
+            r_z = rng.choice((100.0, 150.0))
+            zener = rng.choice((1500.0, 2000.0, 3300.0, 5100.0))
+            dynamic = rng.choice((20.0, 30.0, 40.0, 50.0))
+            currents = sorted(rng.sample((1.5, 2.5, 4.0, 6.0, 8.0, 10.0), 4))
+            vd = [sig3(zener + dynamic * c) for c in currents]
+            vr = [sig3(c * r_z) for c in currents]
+            order = list(range(4))
+            rng.shuffle(order)
+            vd, vr = [vd[k] for k in order], [vr[k] for k in order]
+            params = dict(vd_mv=tuple(vd), vr_mv=tuple(vr), r_z=r_z)
+            prompt = LAB_NOTE + (
+                f"ซีเนอร์ไดโอดต่อแบบไบแอสผันกลับอนุกรมกับ R_z={r_z:g} Ω วัดได้ |V_d| (mV) = {listing(vd)} "
+                f"และ V_R คร่อม R_z (mV) = {listing(vr)} ตามลำดับ "
+                "จงหา dynamic resistance R_d=ΔV/ΔI จากสองจุดที่มี |V_d| สูงที่สุด (Ω)"
+            )
+            hint = r"I=\frac{V_R}{R_z},\quad R_d=\frac{V_{d,1}-V_{d,2}}{I_1-I_2}"
+            value = q32.solve(**params)
+            pairs = sorted(zip(vd, vr))
+            (lo_v, lo_r), (lo2_v, lo2_r) = pairs[0], pairs[1]
+            top_v, top_r = pairs[-1]
+            slips = (top_v / (top_r / r_z), (lo2_v - lo_v) / ((lo2_r - lo_r) / r_z), value / r_z)
+        elif n == 33:
+            r_j = rng.choice((100.0, 150.0))
+            r0 = rng.choice((50.0, 55.0, 60.0, 65.0, 75.0))
+            offset = rng.choice((-8.0, -5.0, 0.0, 4.0))
+            currents = [1.0 + k * rng.choice((0.6, 0.8, 1.0)) for k in range(rng.choice((4, 5)))]
+            vds = [sig3(r0 * c + offset) for c in currents]
+            vr = [sig3(c * r_j) for c in currents]
+            params = dict(vds_mv=tuple(vds), vr_mv=tuple(vr), r_j=r_j)
+            prompt = LAB_NOTE + (
+                f"JFET ที่ V_GS=0 ทำงานในย่านโอห์มมิก กระแส I_DS หาจาก V_R คร่อม R_j={r_j:g} Ω "
+                f"วัดได้ V_DS (mV) = {listing(vds)} และ V_R (mV) = {listing(vr)} "
+                "จงหา R₀ จากความชันของกราฟ V_DS กับ I_DS (กำลังสองน้อยที่สุด) (Ω)"
+            )
+            hint = r"I_{DS}=\frac{V_R}{R_j},\quad R_0=\frac{\Delta V_{DS}}{\Delta I_{DS}}"
+            value = q33.solve(**params)
+            slips = (1000 / value, value / r_j, vds[-1] / (vr[-1] / r_j))
+        elif n in (34, 35):
+            r0 = rng.choice((55.0, 60.0, 65.0, 70.0))
+            pinch = rng.choice((-1.6, -1.8, -2.0, -2.2))
+            step = rng.choice((250.0, 300.0, 325.0))
+            vgs = [-k * step for k in range(rng.choice((4, 5)))]
+            if vgs[-1] / 1000 <= pinch * 0.8:
+                continue
+            r_ds = [sig3(r0 / (1 - v / 1000 / pinch)) for v in vgs]
+            params = dict(vgs_mv=tuple(vgs), r_ds=tuple(r_ds))
+            prompt = LAB_NOTE + (
+                "ในย่านโอห์มมิก R_DS=R₀/(1−V_GS/V_P) วัดได้ "
+                f"V_GS (mV) = {listing(vgs)} และ R_DS (Ω) = {listing(r_ds)} "
+                "ใช้กราฟเส้นตรง 1/R_DS กับ V_GS (กำลังสองน้อยที่สุด) "
+            )
+            hint = r"\frac{1}{R_{DS}}=-\frac{1}{R_0V_P}V_{GS}+\frac{1}{R_0}"
+            value = LAB_SOLVERS[n].solve(**params)
+            slope_v, intercept = line_fit([v / 1000 for v in vgs], [1 / r for r in r_ds])
+            if n == 34:
+                prompt += "จงหาความต่างศักย์พินช์ออฟ V_P (V)"
+                r_slope, r_intercept = line_fit([v / 1000 for v in vgs], r_ds)
+                slips = (value / 2, -slope_v / intercept, -r_intercept / r_slope)
+            else:
+                prompt += "จงหา R₀ จากจุดตัดแกนตั้ง (Ω)"
+                slips = (intercept * 1000, sum(r_ds) / len(r_ds), 1 / abs(slope_v))
+        else:
+            idss = rng.choice((12.0, 15.0, 18.0, 21.0))
+            pinch = rng.choice((-1.5, -1.8, -2.0, -2.2))
+            step = rng.choice((250.0, 300.0, 325.0))
+            vgs = [-k * step for k in range(rng.choice((4, 5)))]
+            if vgs[-1] / 1000 <= pinch * 0.85:
+                continue
+            vr = [sig3(idss * (1 - v / 1000 / pinch) ** 2 * 10) for v in vgs]
+            params = dict(vgs_mv=tuple(vgs), vr_mv=tuple(vr), r_js=10.0)
+            prompt = LAB_NOTE + (
+                "JFET ในย่านอิ่มตัว I_DS=I_DSS(1−V_GS/V_P)² กระแสหาจาก V_R คร่อม R_js=10.0 Ω วัดได้ "
+                f"V_GS (mV) = {listing(vgs)} และ V_R (mV) = {listing(vr)} "
+                "ใช้กราฟเส้นตรง √I_DS กับ V_GS (กำลังสองน้อยที่สุด) "
+            )
+            hint = r"\sqrt{I_{DS}}=-\frac{\sqrt{I_{DSS}}}{V_P}V_{GS}+\sqrt{I_{DSS}}"
+            value = LAB_SOLVERS[n].solve(**params)
+            s_slope, s_intercept = line_fit(vgs, [sqrt(v / 10) for v in vr])
+            l_slope, l_intercept = line_fit(vgs, [v / 10 for v in vr])
+            if n == 36:
+                prompt += "จงหา I_DSS (mA)"
+                slips = (s_intercept, l_intercept, value * 10)
+            else:
+                prompt += "จงหา V_P (V)"
+                slips = (value / 2, -l_intercept / l_slope / 1000, -s_slope / s_intercept * 1000)
+        answer = LAB_SOLVERS[n].solve(**params)
+        choices = [number(x) for x in (answer, *slips)]
+        if len(set(choices)) != 4:
+            continue
+        return MathDraw(
+            "",
+            choices[0],
+            prompt=prompt + " (ตอบเลขนัยสำคัญ 3 ตัว)",
+            hint=hint,
+            distractors=[
+                named(f"phys.semiconductor2569_q{n}_slip{i}", x) for i, x in enumerate(choices[1:], 1)
+            ],
+        )
+
+
+def lab_type(n, title):
+    return question_type(
+        f"phys.tpho2569_q{n:02}",
+        display_name={"th": title},
+        level={"th": "โอลิมปิก (สอวน.)"},
+        subject="ฟิสิกส์",
+        topic=LAB_TOPIC,
+    )
+
+
+LAB_TITLES = {
+    28: "ค่าคลาดเคลื่อนจากมัลติมิเตอร์",
+    29: "ความต่างศักย์จากวงจรแบ่งความต่างศักย์ 20 ตัวต้านทาน",
+    30: "ideality factor ของไดโอดจากกราฟ ln I",
+    31: "ค่าคลาดเคลื่อนของกระแสจากความต่างศักย์คร่อมตัวต้านทาน",
+    32: "dynamic resistance ของซีเนอร์ไดโอด",
+    33: "ความต้านทานช่องนำ R₀ ของ JFET จากย่านโอห์มมิก",
+    34: "ความต่างศักย์พินช์ออฟจากกราฟ 1/R_DS",
+    35: "ความต้านทาน R₀ จากกราฟ 1/R_DS",
+    36: "กระแสอิ่มตัวสูงสุด I_DSS จากกราฟ √I_DS",
+    37: "ความต่างศักย์พินช์ออฟจากกราฟ √I_DS",
+}
+
+
+@lab_type(28, LAB_TITLES[28])
+class SemiconductorPart28(EngineSheet):
+    def expr(self, rng):
+        return lab_variant(28, rng)
+
+
+@lab_type(29, LAB_TITLES[29])
+class SemiconductorPart29(EngineSheet):
+    def expr(self, rng):
+        return lab_variant(29, rng)
+
+
+@lab_type(30, LAB_TITLES[30])
+class SemiconductorPart30(EngineSheet):
+    def expr(self, rng):
+        return lab_variant(30, rng)
+
+
+@lab_type(31, LAB_TITLES[31])
+class SemiconductorPart31(EngineSheet):
+    def expr(self, rng):
+        return lab_variant(31, rng)
+
+
+@lab_type(32, LAB_TITLES[32])
+class SemiconductorPart32(EngineSheet):
+    def expr(self, rng):
+        return lab_variant(32, rng)
+
+
+@lab_type(33, LAB_TITLES[33])
+class SemiconductorPart33(EngineSheet):
+    def expr(self, rng):
+        return lab_variant(33, rng)
+
+
+@lab_type(34, LAB_TITLES[34])
+class SemiconductorPart34(EngineSheet):
+    def expr(self, rng):
+        return lab_variant(34, rng)
+
+
+@lab_type(35, LAB_TITLES[35])
+class SemiconductorPart35(EngineSheet):
+    def expr(self, rng):
+        return lab_variant(35, rng)
+
+
+@lab_type(36, LAB_TITLES[36])
+class SemiconductorPart36(EngineSheet):
+    def expr(self, rng):
+        return lab_variant(36, rng)
+
+
+@lab_type(37, LAB_TITLES[37])
+class SemiconductorPart37(EngineSheet):
+    def expr(self, rng):
+        return lab_variant(37, rng)

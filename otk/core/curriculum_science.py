@@ -4915,6 +4915,32 @@ SCIENCE_PLACEMENTS.update({
     "phys.tpho2569_q27": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พลศาสตร์ของบูมเมอแรง", "outside_scope"),
 })
 
+# TPhO 2569: semiconductor-device laboratory.
+SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
+    "phys.tpho2569_q28",
+    "phys.tpho2569_q29",
+    "phys.tpho2569_q30",
+    "phys.tpho2569_q31",
+    "phys.tpho2569_q32",
+    "phys.tpho2569_q33",
+    "phys.tpho2569_q34",
+    "phys.tpho2569_q35",
+    "phys.tpho2569_q36",
+    "phys.tpho2569_q37",
+})
+SCIENCE_PLACEMENTS.update({
+    "phys.tpho2569_q28": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของอุปกรณ์กึ่งตัวนำ", "outside_scope"),
+    "phys.tpho2569_q29": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของอุปกรณ์กึ่งตัวนำ", "outside_scope"),
+    "phys.tpho2569_q30": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของอุปกรณ์กึ่งตัวนำ", "outside_scope"),
+    "phys.tpho2569_q31": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของอุปกรณ์กึ่งตัวนำ", "outside_scope"),
+    "phys.tpho2569_q32": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของอุปกรณ์กึ่งตัวนำ", "outside_scope"),
+    "phys.tpho2569_q33": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของอุปกรณ์กึ่งตัวนำ", "outside_scope"),
+    "phys.tpho2569_q34": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของอุปกรณ์กึ่งตัวนำ", "outside_scope"),
+    "phys.tpho2569_q35": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของอุปกรณ์กึ่งตัวนำ", "outside_scope"),
+    "phys.tpho2569_q36": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของอุปกรณ์กึ่งตัวนำ", "outside_scope"),
+    "phys.tpho2569_q37": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของอุปกรณ์กึ่งตัวนำ", "outside_scope"),
+})
+
 # TPhO 2567: Z-pinch wave.
 SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
     "phys.tpho2567_q12",

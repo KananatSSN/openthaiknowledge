@@ -77959,14 +77959,18 @@
    "text_chars": 15071,
    "layout": "choice-block",
    "glyph_damage": 667,
-   "note": "Git LFS content not downloaded; page/layout probing pending."
+   "items": 10,
+   "sheet_id": "tpho2569_physics",
+   "stage": "green",
+   "note": "COMPLETE: the semiconductor-device laboratory (voltage divider, Zener diode, JFET) reviewed against the official solution and marking scheme with 10 generators on synthetic readings; least-squares results on the official tables are recorded in each sheet item."
   },
   {
    "path": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Experiment_Solution.pdf",
    "kind": "exam",
    "sha256": "93e982c8e5a9c85c",
    "size": 3317429,
-   "note": "Git LFS content not downloaded; page/layout probing pending."
+   "stage": "ignored",
+   "note": "Official solution reviewed against independent derivations for tpho2569_physics; indexed as supporting material, not a separate question paper."
   },
   {
    "path": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
@@ -77987,8 +77991,8 @@
    "kind": "exam",
    "sha256": "0f42c2fd084f20e2",
    "size": 2725330,
-   "note": "Official solution reviewed against independent derivations for tpho2569_physics; indexed as supporting material, not a separate question paper.",
-   "stage": "ignored"
+   "stage": "ignored",
+   "note": "Official solution reviewed against independent derivations for tpho2569_physics; indexed as supporting material, not a separate question paper."
   },
   {
    "path": "psychology/level/unspecified-level/1097103-GRE-Fact-Sheet.pdf",
