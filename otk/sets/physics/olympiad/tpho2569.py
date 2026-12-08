@@ -1,7 +1,7 @@
-"""Reviewed TPhO 25 (2569) theory variants: finite-time heat engines and electron flow in graphene."""
+"""Reviewed TPhO 25 (2569) theory variants: heat engines, electron flow in graphene and a boomerang."""
 
 from decimal import Decimal, ROUND_HALF_UP
-from math import floor, log, log10, sqrt
+from math import cos, floor, log, log10, radians, sin, sqrt
 
 from otk.core.content import text
 from otk.core.distractors import fixed
@@ -11,6 +11,7 @@ from otk.core.registry import QuestionType, question_type
 from otk.kit.math_problems import MathDraw, WordProblem
 from otk.sheets.tpho2569_physics import q01, q02, q03, q04, q05, q06, q07, q08
 from otk.sheets.tpho2569_physics import q09, q10, q11, q12, q13, q14, q15, q16, q17
+from otk.sheets.tpho2569_physics import q18, q19, q20, q21, q22, q23, q24, q25, q26, q27
 from otk.sheets.tpho2569_physics._graphene import PROFILES
 
 R = 8.314
@@ -494,3 +495,294 @@ class GraphenePart16(EngineSheet):
 class GraphenePart17(EngineSheet):
     def expr(self, rng):
         return graphene_variant(17, rng)
+
+
+BOOMERANG_TOPIC = "พลศาสตร์ของบูมเมอแรง"
+BOOMERANG_SOLVERS = {18: q18, 20: q20, 21: q21, 22: q22, 23: q23, 25: q25, 26: q26, 27: q27}
+BOOMERANG = (
+    "บูมเมอแรง 4 ปกรูปกากบาท ทำจากแผ่นสี่เหลี่ยมบางสม่ำเสมอ 4 แผ่น มวลรวม M (ปกละ M/4) "
+    "แต่ละปกยาว ℓ วัดจากจุดศูนย์กลางมวล O และกว้าง βℓ "
+)
+AERO = (
+    "จุด O เคลื่อนที่ด้วยอัตราเร็ว v ตามแกน x และหมุนรอบ O ด้วย ω ในระนาบ xy "
+    "แรงยกต่อพื้นที่ย่อยตั้งฉากกับระนาบ dF=½C_Lρv_t²dA โดย v_t เป็นองค์ประกอบความเร็วอากาศที่ตั้งฉากกับแกนปก "
+    "และบนปกที่ทำมุม θ กับแกน y มี v_t=ωr+v cos θ (β≪1 ไม่มีแรงต้าน) "
+)
+ORBIT = (
+    "บูมเมอแรงบินเป็นวงกลมระดับรัศมี R ด้วยอัตราเร็วเชิงมุมการโคจร Ω=v/R ระนาบของบูมเมอแรงเอียงทำมุม φ กับแนวดิ่ง "
+    "ทอร์กลัพธ์ τ=(2/3)ρC_Lβℓ⁴ωv ทำให้โมเมนตัมเชิงมุม L=Iω หมุนควงด้วย Ω=τ/(L cos φ) "
+)
+DIMENSION_TARGETS = {"force": "แรงยก dF", "power": "กำลัง dP", "mass_flow": "อัตราการไหลของมวล dṁ"}
+DIMENSION_SLIPS = ("swapped", "v_exponent_plus", "v_exponent_minus", "rho_exponent_plus")
+
+
+def plates(mass_g, length_cm, beta):
+    return f"เมื่อ M={mass_g:g} g, ℓ={length_cm:g} cm และ β={beta:g} "
+
+
+def boomerang_variant(n, rng):
+    while True:
+        mass_g = rng.choice((60.0, 80.0, 100.0, 150.0))
+        length_cm = rng.choice((10.0, 12.0, 15.0, 20.0))
+        beta = rng.choice((0.15, 0.2, 0.25, 0.3))
+        rho = rng.choice((1.1, 1.2, 1.3))
+        c_lift = rng.choice((0.4, 0.5, 0.6))
+        omega = rng.choice((40.0, 50.0, 60.0, 80.0))
+        v = rng.choice((10.0, 15.0, 20.0, 25.0))
+        phi = rng.choice((20.0, 30.0, 45.0, 60.0))
+        air = f"ρ={rho:g} kg/m³, C_L={c_lift:g} "
+        mass, length = mass_g / 1000, length_cm / 100
+        variant = ""
+        if n == 18:
+            params = dict(mass_g=mass_g, length_cm=length_cm, beta=beta)
+            prompt = BOOMERANG + plates(mass_g, length_cm, beta) + (
+                "จงหาโมเมนต์ความเฉื่อยรอบแกนผ่าน O ตั้งฉากกับระนาบ (kg·m²) "
+                "(แผ่นสี่เหลี่ยมมวล m กว้าง W ยาว L รอบแกนผ่านจุดศูนย์กลางมวล: m(W²+L²)/12)"
+            )
+            hint = r"I=4\left[\frac{M}{4}\frac{(\beta\ell)^2+\ell^2}{12}+\frac{M}{4}\left(\frac{\ell}{2}\right)^2\right]=\frac{M\ell^2(\beta^2+4)}{12}"
+            value = q18.solve(**params)
+            slips = (mass * length**2 * (beta**2 + 1) / 12, mass * length**2 * (beta**2 + 13) / 12, 4 * value)
+        elif n == 19:
+            target = rng.choice(tuple(DIMENSION_TARGETS))
+            p, q = q19.solve(target)
+            prompt = (
+                f"แบบจำลองให้{DIMENSION_TARGETS[target]}บนพื้นที่ย่อย dA เป็น ½Cρ^p v^q dA "
+                "เมื่อ ρ เป็นความหนาแน่นอากาศ v เป็นอัตราเร็ว และ C ไม่มีมิติ "
+                "จงใช้การวิเคราะห์เชิงมิติหาเลขชี้กำลัง p และ q"
+            )
+            hint = r"[\rho]=ML^{-3},\ [v]=LT^{-1},\ [dA]=L^2"
+            candidates = ((q, p), (p, q + 1), (p, q - 1), (p + 1, q))
+            pairs, names = [], []
+            for pair, name in zip(candidates, DIMENSION_SLIPS):
+                if pair != (p, q) and pair not in pairs:
+                    pairs.append(pair)
+                    names.append(name)
+            return MathDraw(
+                "",
+                rf"p={p},\ q={q}",
+                prompt=prompt,
+                hint=hint,
+                distractors=[
+                    named(f"phys.boomerang2569_q19_{name}", rf"p={a},\ q={b}")
+                    for (a, b), name in list(zip(pairs, names))[:3]
+                ],
+                variant="dimensions",
+            )
+        elif n == 20:
+            theta = rng.choice((0.0, 30.0, 45.0, 60.0))
+            r = rng.choice((0.05, 0.1, 0.12, 0.15))
+            params = dict(v=v, omega=omega, theta_deg=theta, r=r)
+            prompt = (
+                "จุดศูนย์กลางมวล O ของบูมเมอแรงเคลื่อนที่ด้วยอัตราเร็ว v ตามแกน x และหมุนรอบ O ด้วยอัตราเร็วเชิงมุม ω "
+                "ในทิศที่ปลายปก 1 ด้านบนเคลื่อนไปทาง +x แกนของปก 1 ทำมุม θ กับแกน y "
+                f"เมื่อ v={v:g} m/s, ω={omega:g} rad/s, θ={theta:g}° จงหาองค์ประกอบความเร็วอากาศที่ตั้งฉากกับแกนปก "
+                f"v_t ที่ระยะ r={r:g} m จาก O บนปก 1 (m/s)"
+            )
+            hint = r"v_t=\omega r+v\cos\theta"
+            value = q20.solve(**params)
+            slips = (
+                omega * r + v * sin(radians(theta)),
+                abs(omega * r - v * cos(radians(theta))),
+                sqrt((omega * r) ** 2 + v**2),
+            )
+        elif n == 21:
+            length = rng.choice((0.1, 0.12, 0.15, 0.2))
+            if v <= omega * length * 1.2:
+                continue
+            params = dict(v=v, omega=omega, length=length)
+            prompt = AERO + (
+                f"ขณะ θ=0° (ปก 1 ชี้ขึ้นตามแกน y) เมื่อ v={v:g} m/s, ω={omega:g} rad/s และ ℓ={length:g} m (v>ωℓ) "
+                "v_t บนปกแนวดิ่งมากที่สุดที่ปลายปกบนและน้อยที่สุดที่ปลายปกล่าง "
+                "จงหาอัตราส่วน v_t ที่ปลายปกบนต่อ v_t ที่ปลายปกล่าง"
+            )
+            hint = r"\frac{v+\omega\ell}{v-\omega\ell}"
+            value = q21.solve(**params)
+            slips = (
+                (v - omega * length) / (v + omega * length),
+                (v + omega * length) / v,
+                (v + omega * length / 2) / (v - omega * length / 2),
+            )
+        elif n in (22, 23):
+            params = dict(rho=rho, c_lift=c_lift, beta=beta, length=length, omega=omega, v=v)
+            given = BOOMERANG + AERO + f"เมื่อ ℓ={length_cm:g} cm, β={beta:g}, ω={omega:g} rad/s, v={v:g} m/s, " + air
+            if n == 22:
+                prompt = given + "จงหาขนาดแรงยกลัพธ์ที่กระทำต่อบูมเมอแรง (N)"
+                hint = r"F=\sum_k\int_0^\ell\tfrac12C_L\rho(\omega r+v\cos\theta_k)^2\beta\ell\,dr=\rho C_L\beta\ell^2\left(\tfrac23\omega^2\ell^2+v^2\right)"
+                value = q22.solve(**params)
+                k = rho * c_lift * beta * length**2
+                slips = (
+                    2 * value,
+                    2 * k * (omega**2 * length**2 / 3 + omega * v * length + v**2),
+                    k * (2 * omega**2 * length**2 + v**2),
+                )
+            else:
+                prompt = given + "จงหาขนาดทอร์กลัพธ์รอบ O (N·m)"
+                hint = r"\tau=\Big|\sum_k\int_0^\ell r\,dF_k\,\hat n_k\Big|=\tfrac23\rho C_L\beta\ell^4\omega v"
+                value = q23.solve(**params)
+                slips = (2 * value, value * 3 / 4, value * 3 / 2)
+        elif n in (25, 26):
+            setting = BOOMERANG + ORBIT + plates(mass_g, length_cm, beta) + air + f"φ={phi:g}° "
+            if n == 25:
+                params = dict(mass_g=mass_g, length_cm=length_cm, beta=beta, rho=rho, c_lift=c_lift, v=v, phi_deg=phi)
+                prompt = setting + f"และ v={v:g} m/s จงหา Ω (rad/s)"
+                hint = r"\Omega=\frac{\tau}{I\omega\cos\phi}=\frac{8\rho C_L\beta\ell^2v}{M(\beta^2+4)\cos\phi}"
+                value = q25.solve(**params)
+                slips = (
+                    value * cos(radians(phi)),
+                    value * cos(radians(phi)) / sin(radians(phi)),
+                    value * (beta**2 + 4) / (beta**2 + 1),
+                )
+            else:
+                params = dict(mass_g=mass_g, length_cm=length_cm, beta=beta, rho=rho, c_lift=c_lift, phi_deg=phi)
+                prompt = setting + "จงหารัศมีวงโคจร R (m)"
+                hint = r"R=\frac{v}{\Omega}=\frac{M(\beta^2+4)\cos\phi}{8\rho C_L\beta\ell^2}"
+                value = q26.solve(**params)
+                slips = (
+                    value * sin(radians(phi)) / cos(radians(phi)),
+                    value * (beta**2 + 1) / (beta**2 + 4),
+                    value * 2,
+                )
+        else:
+            v1 = rng.choice((15.0, 18.0, 20.0))
+            v2 = v1 + rng.choice((4.0, 5.0, 8.0))
+            params = dict(mass_g=mass_g, length_cm=length_cm, beta=beta, rho=rho, c_lift=c_lift, omega=omega, v1=v1, v2=v2)
+            lift = rho * c_lift * beta * length**2 * (2 / 3 * omega**2 * length**2 + v1**2)
+            if mass * 9.8 >= lift * 0.95:
+                continue
+            prompt = BOOMERANG + ORBIT + plates(mass_g, length_cm, beta) + air + (
+                f"ω={omega:g} rad/s คงที่ แรงยกลัพธ์ F=ρC_Lβℓ²(⅔ω²ℓ²+v²) และสมดุลแนวดิ่ง F sin φ=Mg (g=9.8 m/s²) "
+                f"ถ้าขว้างให้ v เพิ่มจาก {v1:g} m/s เป็น {v2:g} m/s รัศมีวงโคจรใหม่เป็นกี่เท่าของเดิม"
+            )
+            hint = r"R\propto\cos\phi,\ \sin\phi=\frac{Mg}{F(v)}\Rightarrow\frac{R_2}{R_1}=\frac{\cos\phi_2}{\cos\phi_1}"
+            value = q27.solve(**params)
+            slips = (v2 / v1, 1 / value, (v2 / v1) ** 2)
+        answer = BOOMERANG_SOLVERS[n].solve(**params)
+        choices = [number(x) for x in (answer, *slips)]
+        if len(set(choices)) != 4:
+            continue
+        return MathDraw(
+            "",
+            choices[0],
+            prompt=prompt + " (ตอบเลขนัยสำคัญ 3 ตัว)",
+            hint=hint,
+            distractors=[
+                named(f"phys.boomerang2569_q{n}_slip{i}", x) for i, x in enumerate(choices[1:], 1)
+            ],
+            variant=variant,
+        )
+
+
+DIRECTION_TEXT = {
+    "L_normal_torque_along_v": "L ตั้งฉากกับระนาบบูมเมอแรง ส่วน τ อยู่ในระนาบบูมเมอแรงและขนานกับแนวความเร็ว v",
+    "L_normal_torque_normal": "L ตั้งฉากกับระนาบบูมเมอแรง และ τ ก็ตั้งฉากกับระนาบในแนวเดียวกับ L",
+    "L_normal_torque_across_v": "L ตั้งฉากกับระนาบบูมเมอแรง ส่วน τ อยู่ในระนาบและตั้งฉากกับแนวความเร็ว v",
+    "L_in_plane_torque_along_v": "L อยู่ในระนาบบูมเมอแรง และ τ อยู่ในระนาบขนานกับแนวความเร็ว v",
+}
+DIRECTION_SLIPS = {
+    "L_normal_torque_normal": "torque_along_spin",
+    "L_normal_torque_across_v": "torque_across_velocity",
+    "L_in_plane_torque_along_v": "spin_axis_in_plane",
+}
+
+
+def direction_question(rng):
+    params = rng.choice((q24.PARAMS, *q24.VARIANTS))
+    correct = q24.OPTIONS[q24.solve(**params)]
+    stem = BOOMERANG + AERO + (
+        f"เมื่อ ω={params['omega']:g} rad/s และ v={params['v']:g} m/s "
+        "ข้อใดบอกแนวของโมเมนตัมเชิงมุม L และทอร์กลัพธ์ τ รอบ O ได้ถูกต้อง"
+    )
+    return GeneratedQuestion(
+        stem=[text(stem)],
+        correct=[text(DIRECTION_TEXT[correct])],
+        distractors=fixed(*(
+            [text(named(f"phys.boomerang2569_q24_{slip}", DIRECTION_TEXT[option]))]
+            for option, slip in DIRECTION_SLIPS.items()
+        )),
+        topic=BOOMERANG_TOPIC,
+        hint=[text("L=Iω ตามแกนหมุน; แรงยกตั้งฉากกับระนาบ แขนโมเมนต์อยู่ในระนาบ ปกบนและล่างมีแรงยกต่างกันจึงได้ τ ในระนาบตามแนว v")],
+    )
+
+
+def boomerang_type(n, title):
+    return question_type(
+        f"phys.tpho2569_q{n:02}",
+        display_name={"th": title},
+        level={"th": "โอลิมปิก (สอวน.)"},
+        subject="ฟิสิกส์",
+        topic=BOOMERANG_TOPIC,
+    )
+
+
+BOOMERANG_TITLES = {
+    18: "โมเมนต์ความเฉื่อยของบูมเมอแรง 4 ปก",
+    19: "เลขชี้กำลังจากการวิเคราะห์เชิงมิติ",
+    20: "ความเร็วอากาศตั้งฉากกับปกบูมเมอแรง",
+    21: "อัตราส่วนความเร็วอากาศที่ปลายปกบนและล่าง",
+    22: "แรงยกลัพธ์ของบูมเมอแรง",
+    23: "ทอร์กลัพธ์ของบูมเมอแรง",
+    24: "แนวของโมเมนตัมเชิงมุมและทอร์กของบูมเมอแรง",
+    25: "อัตราเร็วเชิงมุมการโคจรของบูมเมอแรง",
+    26: "รัศมีวงโคจรของบูมเมอแรง",
+    27: "รัศมีวงโคจรเมื่อขว้างเร็วขึ้น",
+}
+
+
+@boomerang_type(18, BOOMERANG_TITLES[18])
+class BoomerangPart18(EngineSheet):
+    def expr(self, rng):
+        return boomerang_variant(18, rng)
+
+
+@boomerang_type(19, BOOMERANG_TITLES[19])
+class BoomerangPart19(EngineSheet):
+    def expr(self, rng):
+        return boomerang_variant(19, rng)
+
+
+@boomerang_type(20, BOOMERANG_TITLES[20])
+class BoomerangPart20(EngineSheet):
+    def expr(self, rng):
+        return boomerang_variant(20, rng)
+
+
+@boomerang_type(21, BOOMERANG_TITLES[21])
+class BoomerangPart21(EngineSheet):
+    def expr(self, rng):
+        return boomerang_variant(21, rng)
+
+
+@boomerang_type(22, BOOMERANG_TITLES[22])
+class BoomerangPart22(EngineSheet):
+    def expr(self, rng):
+        return boomerang_variant(22, rng)
+
+
+@boomerang_type(23, BOOMERANG_TITLES[23])
+class BoomerangPart23(EngineSheet):
+    def expr(self, rng):
+        return boomerang_variant(23, rng)
+
+
+@boomerang_type(24, BOOMERANG_TITLES[24])
+class BoomerangPart24(GrapheneProfile):
+    def build(self, rng, **params):
+        return direction_question(rng)
+
+
+@boomerang_type(25, BOOMERANG_TITLES[25])
+class BoomerangPart25(EngineSheet):
+    def expr(self, rng):
+        return boomerang_variant(25, rng)
+
+
+@boomerang_type(26, BOOMERANG_TITLES[26])
+class BoomerangPart26(EngineSheet):
+    def expr(self, rng):
+        return boomerang_variant(26, rng)
+
+
+@boomerang_type(27, BOOMERANG_TITLES[27])
+class BoomerangPart27(EngineSheet):
+    def expr(self, rng):
+        return boomerang_variant(27, rng)

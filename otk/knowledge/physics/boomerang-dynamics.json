@@ -1,0 +1,127 @@
+{
+  "subject": "ฟิสิกส์",
+  "topic": "พลศาสตร์ของบูมเมอแรง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "phys.boomerang.cross_plate_inertia",
+      "kind": "procedure",
+      "title": "โมเมนต์ความเฉื่อยของแผ่นสี่ปกรูปกากบาท",
+      "statement": "แต่ละปกมวล M/4 กว้าง βℓ ยาว ℓ: I_cm=(M/4)ℓ²(β²+1)/12 บวกพจน์แกนขนาน (M/4)(ℓ/2)² แล้วรวมสี่ปกได้ I=Mℓ²(β²+4)/12",
+      "steps": [
+        "แบ่งปกเป็นแถบย่อยที่ระยะ r และเขียนความเร็ว แรง หรือมวลของแถบ",
+        "อินทิเกรตตามความยาวปก รวมทั้งสี่ปก แล้วใช้กับการหมุนควงหรือการโคจร"
+      ],
+      "sources": [
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 18
+        }
+      ],
+      "covered_by": [
+        "phys.tpho2569_q18"
+      ]
+    },
+    {
+      "id": "phys.boomerang.lift_dimensional_analysis",
+      "kind": "procedure",
+      "title": "หาเลขชี้กำลังของสูตรแรงยกด้วยการวิเคราะห์เชิงมิติ",
+      "statement": "เทียบเลขชี้กำลังของ M, L, T ทั้งสองข้างของ dF=½Cρ^p v^q dA ([ρ]=ML⁻³, [v]=LT⁻¹, [dA]=L²) ได้ p=1, q=2",
+      "steps": [
+        "แบ่งปกเป็นแถบย่อยที่ระยะ r และเขียนความเร็ว แรง หรือมวลของแถบ",
+        "อินทิเกรตตามความยาวปก รวมทั้งสี่ปก แล้วใช้กับการหมุนควงหรือการโคจร"
+      ],
+      "sources": [
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 19
+        }
+      ],
+      "covered_by": [
+        "phys.tpho2569_q19"
+      ]
+    },
+    {
+      "id": "phys.boomerang.spinning_wing_airspeed",
+      "kind": "procedure",
+      "title": "ความเร็วอากาศตั้งฉากกับปกที่ทั้งเคลื่อนที่และหมุน",
+      "statement": "บนปกที่ทำมุม θ กับแกน y แถบที่ระยะ r มี v_t=ωr+v cos θ; ที่ θ=0 ปลายปกบนเร็วสุด v+ωℓ และปลายปกล่างช้าสุด v−ωℓ (เมื่อ v>ωℓ)",
+      "steps": [
+        "แบ่งปกเป็นแถบย่อยที่ระยะ r และเขียนความเร็ว แรง หรือมวลของแถบ",
+        "อินทิเกรตตามความยาวปก รวมทั้งสี่ปก แล้วใช้กับการหมุนควงหรือการโคจร"
+      ],
+      "sources": [
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 20
+        },
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 21
+        }
+      ],
+      "covered_by": [
+        "phys.tpho2569_q20",
+        "phys.tpho2569_q21"
+      ]
+    },
+    {
+      "id": "phys.boomerang.boomerang_lift_torque",
+      "kind": "procedure",
+      "title": "แรงยกลัพธ์และทอร์กลัพธ์ของบูมเมอแรงสี่ปก",
+      "statement": "อินทิเกรต dF=½C_Lρv_t²βℓdr ทั้งสี่ปก: พจน์ cos/sin หักล้างกัน F=ρC_Lβℓ²(⅔ω²ℓ²+v²) ไม่ขึ้นกับ θ; ทอร์ก r×dF อยู่ในระนาบตามแนว v ขนาด τ=⅔ρC_Lβℓ⁴ωv ส่วน L=Iω ตั้งฉากกับระนาบ",
+      "steps": [
+        "แบ่งปกเป็นแถบย่อยที่ระยะ r และเขียนความเร็ว แรง หรือมวลของแถบ",
+        "อินทิเกรตตามความยาวปก รวมทั้งสี่ปก แล้วใช้กับการหมุนควงหรือการโคจร"
+      ],
+      "sources": [
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 22
+        },
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 23
+        },
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 24
+        }
+      ],
+      "covered_by": [
+        "phys.tpho2569_q22",
+        "phys.tpho2569_q23",
+        "phys.tpho2569_q24"
+      ]
+    },
+    {
+      "id": "phys.boomerang.boomerang_precession_orbit",
+      "kind": "procedure",
+      "title": "การหมุนควงและรัศมีวงโคจรของบูมเมอแรง",
+      "statement": "Ω=τ/(L cos φ)=8ρC_Lβℓ²v/(M(β²+4)cos φ) และ R=v/Ω=M(β²+4)cos φ/(8ρC_Lβℓ²) ไม่ขึ้นกับ v โดยตรง แต่ F sin φ=Mg ทำให้ขว้างเร็วขึ้นแล้ว φ ลดลง R จึงเพิ่มขึ้น",
+      "steps": [
+        "แบ่งปกเป็นแถบย่อยที่ระยะ r และเขียนความเร็ว แรง หรือมวลของแถบ",
+        "อินทิเกรตตามความยาวปก รวมทั้งสี่ปก แล้วใช้กับการหมุนควงหรือการโคจร"
+      ],
+      "sources": [
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 25
+        },
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 26
+        },
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 27
+        }
+      ],
+      "covered_by": [
+        "phys.tpho2569_q25",
+        "phys.tpho2569_q26",
+        "phys.tpho2569_q27"
+      ]
+    }
+  ]
+}

@@ -4889,6 +4889,32 @@ SCIENCE_PLACEMENTS.update({
     "phys.tpho2569_q17": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การไหลของอิเล็กตรอนในแกรฟีน", "outside_scope"),
 })
 
+# TPhO 2569: a simple boomerang model (theory problem 3).
+SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
+    "phys.tpho2569_q18",
+    "phys.tpho2569_q19",
+    "phys.tpho2569_q20",
+    "phys.tpho2569_q21",
+    "phys.tpho2569_q22",
+    "phys.tpho2569_q23",
+    "phys.tpho2569_q24",
+    "phys.tpho2569_q25",
+    "phys.tpho2569_q26",
+    "phys.tpho2569_q27",
+})
+SCIENCE_PLACEMENTS.update({
+    "phys.tpho2569_q18": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พลศาสตร์ของบูมเมอแรง", "outside_scope"),
+    "phys.tpho2569_q19": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พลศาสตร์ของบูมเมอแรง", "outside_scope"),
+    "phys.tpho2569_q20": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พลศาสตร์ของบูมเมอแรง", "outside_scope"),
+    "phys.tpho2569_q21": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พลศาสตร์ของบูมเมอแรง", "outside_scope"),
+    "phys.tpho2569_q22": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พลศาสตร์ของบูมเมอแรง", "outside_scope"),
+    "phys.tpho2569_q23": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พลศาสตร์ของบูมเมอแรง", "outside_scope"),
+    "phys.tpho2569_q24": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พลศาสตร์ของบูมเมอแรง", "outside_scope"),
+    "phys.tpho2569_q25": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พลศาสตร์ของบูมเมอแรง", "outside_scope"),
+    "phys.tpho2569_q26": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พลศาสตร์ของบูมเมอแรง", "outside_scope"),
+    "phys.tpho2569_q27": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พลศาสตร์ของบูมเมอแรง", "outside_scope"),
+})
+
 # TPhO 2567: Z-pinch wave.
 SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
     "phys.tpho2567_q12",

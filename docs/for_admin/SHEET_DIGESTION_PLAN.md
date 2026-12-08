@@ -138,9 +138,9 @@ Maintainer cadence (2026-11-16): for sets-only sheet digestion, implement roughl
 | TPhO 2545–2565 | Complete | See individual records below | None |
 | TPhO 2566 | Complete; both question entries green | 48 / 144 | None; full-suite issues resolved by focused reruns |
 | TPhO 2567 | Complete; both question entries green | 44 / 132 | None |
-| TPhO 2569 | In progress: theory problems 1–2 | 17 / 51 | Theory problem 3 (boomerang), then the experimental paper |
+| TPhO 2569 | Theory paper complete (green) | 27 / 81 | The experimental paper |
 
-Next source pages: TPhO 2569 theory problem 3 (a simple boomerang model, question pp. 8–11). The counts for 2567 cover reviewed items only, not the
+Next source pages: the TPhO 2569 experimental paper (9 pp.) and its solution. The counts for 2567 cover reviewed items only, not the
 whole paper. Wave-by-wave evidence and validation follow below and in §6.
 
 - Scope: `physics/level/upper-secondary/posn-physics/MANIFEST.json` lists 33 papers (135 PDF components,
@@ -3610,3 +3610,13 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Independent checks: the Drude equation relaxed to steady state, Simpson integration of the profiles, finite-difference (Thomas) solutions of the viscous and heat equations, bisection on ν against an integrated σ, and classification of the grid profile for b/e. SymPy `dsolve` re-derives d, f, h and i in `otk/tests/test_tpho2569_graphene.py`, which also re-derives each numeric draw from its stem.
 - Cue audit: q11 (power-of-ten slips kept the answer's digits) and q13 (the answer's text sat in the middle of the others) were convergent; their distractors were replaced, and all nine are clear. `test_variants_actually_move_the_constants` caught b/e variants that repeated the defaults; they now vary a signed field and τ or ν.
 - Knowledge: four units in the new `otk/knowledge/physics/graphene-electron-hydrodynamics.json` (`docs/for_admin/sheet_digestion_tpho2569_graphene.py`). `sheetpipe verify`: 17/17 green, 51 variant runs; coverage 17/17; the bank entry stays `converted` (PARTIAL PAPER). Catalog: 6,143 sets. Private review: `_notes/tpho2569-wave2/`. Next: theory problem 3 (boomerang), question pp. 8–11.
+
+### 2026-12-09 — TPhO 2569 boomerang wave (theory problem 3); theory paper complete
+
+- Reviewed theory problem 3 a–j (question pp. 8–11, official solution pp. 9–13): a four-plate cross boomerang. All printed answers re-derived: I=Mℓ²(β²+4)/12; p=1, q=2; v_t=ωr+v cos θ; F=ρC_Lβℓ²(⅔ω²ℓ²+v²) (α=⅔,0,1, independent of θ); τ=⅔ρC_Lβℓ⁴ωv (λ=0,⅔,0); Ω=8ρC_Lβℓ²v/(M(β²+4)cos φ); R=M(β²+4)cos φ/(8ρC_Lβℓ²); a faster throw lowers φ through F sin φ=Mg, so R grows.
+- Ten generators, `phys.tpho2569_q18`–`q27`. Adaptations: b also uses power and mass-flow left-hand sides; d asks for the upper/lower tip ratio (v+ωℓ)/(v−ωℓ), because within the model the side wings have v_t→0 near the hub, so "slowest at the lower tip" holds only along the vertical wings; g asks for the lines of L and τ (the sign of τ depends on the figure's axes); j gives R₂/R₁=cos φ₂/cos φ₁ at fixed spin.
+- Independent checks: a 2-D Simpson integral of r² dm over the plates, a brute-force search of dimension exponents, velocity vectors projected onto each wing, the four wings' lift and torque vectors integrated strip by strip, Ω=τ/(Iω cos φ) from those integrals, R=v/Ω, and bisection for φ in the vertical balance. SymPy re-derives a, b, e, f, h and i in `otk/tests/test_tpho2569_boomerang.py`, which also re-derives each numeric draw from its stem.
+- Cue audit clear for all ten. q18's "thin rod about its end" slip (Mℓ²/3) was within 1% of the answer for β≪1, so it was replaced by the parallel-axis distance slip (ℓ for ℓ/2).
+- Knowledge: five units in the new `otk/knowledge/physics/boomerang-dynamics.json` (`docs/for_admin/sheet_digestion_tpho2569_boomerang.py`). `sheetpipe verify`: 27/27 green, 81 variant runs; coverage 27/27. The theory question entry is `green` with a COMPLETE note, and the official solution is `ignored` as supporting material. Catalog: 6,153 sets. Validation: 27/27 per-set checks and the registry/sheetpipe batch (31,529 passed); Ruff and whitespace pass.
+- A one-line edit truncated `tpho2569.py` during this wave (it opened the file for writing before reading it). The module was restored from the wave-2 commit and the wave-3 code re-applied; the batch above ran on the restored file.
+- Private review: `_notes/tpho2569-wave3/`. Next: the experimental paper.

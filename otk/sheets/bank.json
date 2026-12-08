@@ -77977,17 +77977,18 @@
    "text_chars": 16498,
    "layout": "choice-block",
    "glyph_damage": 504,
-   "items": 17,
+   "items": 27,
    "sheet_id": "tpho2569_physics",
-   "stage": "converted",
-   "note": "PARTIAL PAPER: theory problems 1 (finite-time heat engines, a-h) and 2 (graphene electron flow, a-i) reviewed against the official solution with 17 generators; problem 3 pending."
+   "stage": "green",
+   "note": "COMPLETE: all three theory problems (heat engines a-h, graphene electron flow a-i, boomerang a-j) reviewed against the official solution with 27 independently checked generators. The experimental paper is a separate entry."
   },
   {
    "path": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Solution.pdf",
    "kind": "exam",
    "sha256": "0f42c2fd084f20e2",
    "size": 2725330,
-   "note": "Git LFS content not downloaded; page/layout probing pending."
+   "note": "Official solution reviewed against independent derivations for tpho2569_physics; indexed as supporting material, not a separate question paper.",
+   "stage": "ignored"
   },
   {
    "path": "psychology/level/unspecified-level/1097103-GRE-Fact-Sheet.pdf",
