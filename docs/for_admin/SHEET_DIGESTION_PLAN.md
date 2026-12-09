@@ -3723,3 +3723,10 @@ Renamed subject, venue, level and collection folders to English and updated inde
   - Left out under the same policy as the KVIS/MWIT batch (listed in each commit): cube colourings that depend on whether rotations count as the same, cut-off or inconsistent items, an essay proof and an under-determined figure.
   - From this batch on, each paper runs only the targeted test batch; the full suite is left for shared-code changes or a release.
   - Exam-venue stages now: 100 green, 8 generated, 44 extracted, 15 ignored. Next: PSU PMC, PCSHS, Samsen, Satriwithaya, Srinakharinwirot Patumwan, Stri-Siriket, Suankularb, Triam Udom.
+- PSU Mathematics Competition (PMC) papers (2026-12-09), 7 papers, 277 of 280 items green:
+  - Papers: `psu7869` (2567 ประถมปลาย), `psu7870` (2567 ม.ต้น), `psu7871` (2567 ม.ปลาย), `psu7872` (2568 ประถมปลาย, 39/40), `psu7873` (2568 ม.ต้น), `psu7874` (2568 ม.ปลาย, 38/40) and `psu29943` (2569 ม.ต้น). Levels `แข่งขัน ประถมปลาย`, `แข่งขัน ม.ต้น` and `แข่งขัน ม.ปลาย`.
+  - No paper prints a key: every answer is derived by `solve` and confirmed by `check`. Claim items return the true (or false) option numbers, as a tuple when several apply.
+  - Left out: `psu7872` q28 (nested squares and circles: the shading as described gives 4π/(π − 2), not the transcript's 8), `psu7874` q8 (statistics claims that turn on wording) and q30 (whether "decreasing on (−9, 7)" may skip x = −1; 3 and 4 are both choices).
+  - Recorded against the transcript: `psu7874` q35 counts 14 of 100 pairs, 7/50, not 14/50. `psu7873` q37 also fits m = 80, which is not a choice.
+  - Targeted batch per paper only.
+  - Exam-venue stages now: 107 green, 6 generated, 39 extracted, 15 ignored. Next: PCSHS, Samsen, Satriwithaya, Srinakharinwirot Patumwan, Stri-Siriket, Suankularb, Triam Udom.
