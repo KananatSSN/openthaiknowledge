@@ -9506,7 +9506,8 @@
    "layout": "numbered",
    "glyph_damage": 13,
    "items": 19,
-   "stage": "extracted",
+   "sheet_id": "buu73214_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -9590,7 +9591,8 @@
    "text_chars": 4689,
    "layout": "numbered",
    "items": 18,
-   "stage": "extracted",
+   "sheet_id": "buu73223_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {

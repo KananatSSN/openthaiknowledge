@@ -2,7 +2,7 @@
 
 An equation is a tuple of terms (c, ((key, p), …)) for c·Π(∂^key u)^p, where key counts the derivatives taken in each
 independent variable ((3,) is y‴ for an ODE, (1, 0) is ∂u/∂x for a PDE) and a term with no factors is forcing (its value
-does not matter here). ``describe`` reads the answers off the exponents; ``describe_numeric`` measures them from the
+does not matter here). A power "exp" stands for e^{(∂^key u)} (on y itself only: order and degree look at derivatives). ``describe`` reads the answers off the exponents; ``describe_numeric`` measures them from the
 residual alone: which derivative slots it depends on, the power of each slot by a log-slope, and, for linearity,
 additivity and homogeneity at random points.
 """
@@ -16,8 +16,12 @@ def _keys(terms):
     return sorted({key for c, factors in terms if c for key, _ in factors})
 
 
+def _factor(v, p):
+    return math.exp(v) if p == "exp" else v ** p
+
+
 def residual(terms, values):
-    return sum(c * math.prod(values[key] ** p for key, p in factors) for c, factors in terms)
+    return sum(c * math.prod(_factor(values[key], p) for key, p in factors) for c, factors in terms)
 
 
 def describe(terms):
@@ -28,7 +32,7 @@ def describe(terms):
     powers = [Fraction(p).limit_denominator(12) for c, factors in terms if c for key, p in factors if sum(key) > 0]
     top = max(Fraction(p).limit_denominator(12) for c, factors in terms if c for key, p in factors if sum(key) == order)
     clear = math.lcm(*(p.denominator for p in powers))
-    linear = all(sum(p for _, p in factors) <= 1 and all(p == 1 for _, p in factors) for c, factors in terms if c)
+    linear = all(len(factors) <= 1 and all(p == 1 for _, p in factors) for c, factors in terms if c)
     return kind, order, int(top * clear), linear
 
 
