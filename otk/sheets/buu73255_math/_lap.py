@@ -16,7 +16,10 @@ def transform(f, s, breaks=()):
     return laplace(f, s, tuple(cut))
 
 
-def talbot(big_f, t, m=24):
+def talbot(big_f, t, m=24, sigma=0.0):
+    """f(t) for F(s); a shift sigma beyond the rightmost pole inverts F(s + sigma) and multiplies by e^{sigma t}."""
+    if sigma:
+        return math.exp(sigma * t) * talbot(lambda s: big_f(s + sigma), t, m)
     r = 2 * m / (5 * t)
     total = 0.5 * (big_f(complex(r)) * cmath.exp(r * t)).real
     for k in range(1, m):
@@ -27,7 +30,7 @@ def talbot(big_f, t, m=24):
     return r / m * total
 
 
-def invert(terms, ts):
+def invert(terms, ts, sigma=0.0):
     """terms: (F_k, c_k) for e^{−c_k s}F_k(s). Returns (f at each t, ((c_k, delta weight), …) for nonzero weights)."""
     deltas, regular = [], []
     for big_f, c in terms:
@@ -36,5 +39,5 @@ def invert(terms, ts):
         if weight:
             deltas.append((c, weight))
         regular.append((lambda s, big_f=big_f, w=weight: big_f(s) - w, c))
-    values = tuple(sum(talbot(g, t - c) for g, c in regular if t > c) for t in ts)
+    values = tuple(sum(talbot(g, t - c, sigma=sigma) for g, c in regular if t > c) for t in ts)
     return values, tuple(deltas)
