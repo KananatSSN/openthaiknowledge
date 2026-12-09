@@ -3673,3 +3673,15 @@ Renamed subject, venue, level and collection folders to English and updated inde
   - Option items whose options are formulas (antiderivatives, lines, planes) are answered as the tuple of correct options: `solve` compares with the derived form, `check` differentiates or substitutes numerically.
   - Where the key is blank or disagrees, the solver records the derived answer and the item's note says why: e.g. `sut72895` q22 (key gives the line's own direction as perpendicular), `sut72901` q44 (four options are perpendicular), `sut72906` q46 and q50 and `sut72901` q56 (printed point not on the curve or surface), `sut73114` q12/q16 (all options drop the factor on the constant).
   - Exam-venue stages now: 15 green, 9 generated, 128 extracted, 15 ignored. Next: Burapha (39), Suan Sunandha (26), MWIT/KVIS and the rest.
+- Burapha, first sixteen of thirty-nine papers (2026-12-09), 368 items:
+  - Papers: all eight 302281/30228159 ODE papers (`buu73248`–`buu73255`), five 302114 Calculus for health science papers (`buu73217`–`buu73221`, `buu73223`), the 2565 calculus final (`buu73214`) and Engineering Mathematics 3 midterm 1/2565 (`buu73246`).
+  - No Burapha paper prints a key: each item's note says the answer is the transcriber's worked answer, which `solve` re-derives and `check` confirms. Where the transcriber left an item blank or erred, the derived answer is recorded with a note: e.g. `buu73214` q11 (+ 2 cos x, not + cos x), `buu73251` q13 (solved as printed, constant 81), `buu73253` q17 (Fourier transform convention), `buu73252` q15 and `buu73218` q4.
+  - New per-sheet helpers, imported by later papers:
+    - `buu73255_math`: `_lap` (piecewise transforms by quadrature; fixed-Talbot inversion with delays, delta weights and a shift past right-half-plane poles), `_sing` (regular and irregular singular points), `_series` (power-series recurrences), `_form` (the form of y_p).
+    - `buu73248_math._euler`: Cauchy–Euler exponents from samples in ln x.
+    - `buu73252_math._class`: ODE/PDE, order, degree and linearity, measured from the residual.
+    - `buu73214_math._anti`: antiderivatives by fitting quadrature values.
+    - `buu73246_math._conv`: numeric evidence for series tests, and Taylor coefficients by Cauchy integral.
+    - `buu73217_math._num`: Richardson-extrapolated derivatives and limits.
+  - Graph sketches are recorded as their key features (vertex, intercepts, parabola coefficient, jump), and definitions as their conditions applied to a worked function.
+  - Exam-venue stages now: 31 green, 9 generated, 112 extracted, 15 ignored. Next: the remaining 23 Burapha papers (calculus, Engineering Mathematics I–III, 73294/73295), then Suan Sunandha.
