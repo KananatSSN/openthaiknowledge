@@ -9531,7 +9531,8 @@
    "text_chars": 3226,
    "layout": "numbered",
    "items": 23,
-   "stage": "extracted",
+   "sheet_id": "buu73217_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -9580,7 +9581,8 @@
    "text_chars": 5081,
    "layout": "numbered",
    "items": 23,
-   "stage": "extracted",
+   "sheet_id": "buu73221_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -9819,7 +9821,7 @@
    "layout": "numbered",
    "items": 18,
    "sheet_id": "buu73246_math",
-   "stage": "generated",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
