@@ -10375,7 +10375,8 @@
    "layout": "unknown",
    "glyph_damage": 92,
    "items": 40,
-   "stage": "extracted",
+   "sheet_id": "psu29943_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
