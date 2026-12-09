@@ -3717,3 +3717,9 @@ Renamed subject, venue, level and collection folders to English and updated inde
   - Full suite after the batch: 78,626 passed, 108 skipped; Ruff clean.
 - School papers (2026-12-09): `nud29931` (NUD Prep Test 2019, level `สอบเข้า ม.1`, 28 of 30), `posnbkk4318480` (POSN camp 1 2561, the same exam as `posn2561_math`: it re-exports those solvers and records this copy's other readings of items 3 and 26), `roiet30904` (Roi-Et Pre-Gifted 2568, `สอบเข้า ม.1`, 37 of 40).
   - Exam-venue stages now: 94 green, 9 generated, 49 extracted, 15 ignored. Next: Khon Kaen NETSAT, PSU PMC, PCSHS, Samsen, Satriwithaya, Srinakharinwirot Patumwan, Stri-Siriket, Suankularb, Triam Udom.
+- Khon Kaen University NETSAT recollections (2026-12-09), 6 papers, 194 items green, level `สอบเข้ามหาวิทยาลัย`:
+  - Papers: `kku23631` (2569, 34/34), `kku30346` (2/2569, 40/40), `kku46` (2569/1, 31/34), `kku30593` (2567, 31/32), `kku52` (Aug 2567, 29/30), `kku74498` (Feb 2567, 29/33).
+  - The recollections repeat two exams with other numbers: `kku46` re-exports `kku23631`'s solvers, `kku74498` re-exports `kku30593`'s, each with its own values and variants.
+  - Left out under the same policy as the KVIS/MWIT batch (listed in each commit): cube colourings that depend on whether rotations count as the same, cut-off or inconsistent items, an essay proof and an under-determined figure.
+  - From this batch on, each paper runs only the targeted test batch; the full suite is left for shared-code changes or a release.
+  - Exam-venue stages now: 100 green, 8 generated, 44 extracted, 15 ignored. Next: PSU PMC, PCSHS, Samsen, Satriwithaya, Srinakharinwirot Patumwan, Stri-Siriket, Suankularb, Triam Udom.
