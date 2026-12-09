@@ -215,6 +215,7 @@ def test_sheet_publication_manifest_is_frozen():
         "kku74498_math": (29, 29, 0, 0),
         "psu29943_math": (40, 40, 0, 0),
         "psu7869_math": (40, 40, 0, 0),
+        "psu7870_math": (40, 40, 0, 0),
         "sut29993_math": (40, 40, 0, 0),
         "sut72892_math": (34, 34, 0, 0),
         "sut72893_math": (34, 34, 0, 0),
