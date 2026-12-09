@@ -201,6 +201,7 @@ def test_sheet_publication_manifest_is_frozen():
         "mwit8353_math": (24, 24, 0, 0),
         "mwit8354_math": (19, 19, 0, 0),
         "mwit8355_math": (26, 26, 0, 0),
+        "mwit10507_math": (29, 29, 0, 0),
         "sut29993_math": (40, 40, 0, 0),
         "sut72892_math": (34, 34, 0, 0),
         "sut72893_math": (34, 34, 0, 0),
