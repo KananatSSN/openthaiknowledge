@@ -128,6 +128,21 @@ def test_sheet_publication_manifest_is_frozen():
         "posnnat2565_math": (10, 10, 10, 0),
         "posnnat2566_math": (10, 10, 10, 0),
         "posnnat2567_math": (10, 10, 10, 0),
+        "sut29993_math": (40, 40, 0, 0),
+        "sut72892_math": (34, 34, 0, 0),
+        "sut72893_math": (34, 34, 0, 0),
+        "sut72895_math": (43, 43, 0, 0),
+        "sut72901_math": (60, 60, 0, 0),
+        "sut72906_math": (51, 51, 0, 0),
+        "sut73092_math": (40, 40, 0, 0),
+        "sut73100_math": (5, 5, 0, 0),
+        "sut73101_math": (6, 6, 0, 0),
+        "sut73103_math": (32, 32, 0, 0),
+        "sut73106_math": (6, 6, 0, 0),
+        "sut73108_math": (20, 20, 0, 0),
+        "sut73110_math": (34, 34, 0, 0),
+        "sut73112_math": (22, 22, 0, 0),
+        "sut73114_math": (37, 37, 0, 0),
     }
     actual = {}
     for sheet_id in sheet_ids():
