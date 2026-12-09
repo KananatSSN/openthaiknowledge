@@ -3685,3 +3685,20 @@ Renamed subject, venue, level and collection folders to English and updated inde
     - `buu73217_math._num`: Richardson-extrapolated derivatives and limits.
   - Graph sketches are recorded as their key features (vertex, intercepts, parabola coefficient, jump), and definitions as their conditions applied to a worked function.
   - Exam-venue stages now: 31 green, 9 generated, 112 extracted, 15 ignored. Next: the remaining 23 Burapha papers (calculus, Engineering Mathematics I–III, 73294/73295), then Suan Sunandha.
+- Burapha, twenty-one more papers (2026-12-09), 531 items:
+  - Papers: calculus (`buu73210`, `buu73212`, `buu73213`, `buu73216`, `buu73295`), Engineering Mathematics I (`buu73224`, `buu73225`, `buu73227`, `buu73229`–`buu73232`), II (`buu73233`, `buu73234`, `buu73237`, `buu73238`) and III (`buu73239`, `buu73240`, `buu73242`, `buu73243`, `buu73245`).
+  - Set aside, not green: `73228` (item 11's graph is a blank grid) and `73294` (items 9–11's graph is a blank grid; checked on the page). The verifier has no way to mark an item unsolvable, so these wait for a decision.
+  - Corrections and readings, each noted in its sheet:
+    - Transcriber errors corrected: `buu73216` q21, `buu73230` q9 and q17, `buu73237` q4 (arc-length integrand (2x² − 1)), and `buu73240` q12 (the paper prints (x + 3)ⁿ/(2n), so −4 ≤ x < −2).
+    - Ambiguous items keep every reading: `buu73237` q6 (trapezoid and midpoint), `buu73238` q16 (M_x and I_x), and `buu73295` q18 (the shading does not print: the areas from x = −1 and from x = 0).
+    - Fourier transforms (`buu73239` q6, `buu73242` q6, `buu73245` q6) use Kreyszig's 1/√(2π) convention, which the course cites.
+    - Homogeneity of nonlinear PDEs is not recorded where it depends on convention (`buu73242` q17, `buu73245` q21).
+    - Items that ask only for bounds or an unevaluated integral record its value.
+  - New per-sheet helpers:
+    - `buu73239_math`: `_roots` (ODE bases from characteristic roots, recovered numerically from the polynomial) and `_pde` (linear and semilinear PDEs, by affinity tests on random jets of the residual).
+    - `buu73242_math._pde` and `buu73245_math._pde` add quasilinear and homogeneity.
+    - `buu73237_math._polar`: polar-graph signatures (lobes, tips on an axis, direction of greatest extent).
+    - `buu73240_math`: `_verdict` (series verdicts from integral growth) and `_alt` (absolute versus conditional convergence).
+    - `buu73230_math._poly`: polynomial monotonicity, extrema and concavity.
+    - Integrals with square-root endpoints are checked after a trigonometric substitution so Gauss quadrature stays accurate.
+  - Exam-venue stages now: 52 green, 9 generated, 91 extracted, 15 ignored. Next: Suan Sunandha (26), then MWIT/KVIS and the rest.
