@@ -224,6 +224,7 @@ def test_sheet_publication_manifest_is_frozen():
         "pcshs29920_math": (23, 23, 0, 0),
         "pcshs30660_math": (24, 24, 0, 0),
         "pcshs3220_math": (26, 26, 0, 0),
+        "pcshs3225_math": (26, 26, 0, 0),
         "sut29993_math": (40, 40, 0, 0),
         "sut72892_math": (34, 34, 0, 0),
         "sut72893_math": (34, 34, 0, 0),
