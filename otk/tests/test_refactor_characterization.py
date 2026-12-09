@@ -207,6 +207,7 @@ def test_sheet_publication_manifest_is_frozen():
         "nud29931_math": (28, 28, 0, 0),
         "posnbkk4318480_math": (30, 30, 0, 0),
         "roiet30904_math": (37, 37, 0, 0),
+        "kku23631_math": (34, 34, 0, 0),
         "sut29993_math": (40, 40, 0, 0),
         "sut72892_math": (34, 34, 0, 0),
         "sut72893_math": (34, 34, 0, 0),
