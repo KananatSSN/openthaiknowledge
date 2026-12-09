@@ -7,9 +7,9 @@ import math
 
 from ._eq15 import exact, mn
 
-PARAMS = {"k": 1.0}
+PARAMS = {"k": 1.0, "s": 1.0}
 ANSWER = 1.0
-VARIANTS = [{"k": 1.0, "s": 2.0}, {"k": 1.0, "s": -1.0}, {"k": 1.0, "s": 0.5}]
+VARIANTS = [{"s": 2.0}, {"s": -1.0}, {"s": 0.5}]
 
 
 def solve(k=1.0, s=1.0):
