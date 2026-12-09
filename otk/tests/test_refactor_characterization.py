@@ -167,6 +167,8 @@ def test_sheet_publication_manifest_is_frozen():
         "buu73295_math": (28, 28, 0, 0),
         "ssru72718_math": (26, 26, 0, 0),
         "ssru72719_math": (25, 25, 0, 0),
+        "ssru72730_math": (26, 26, 0, 0),
+        "ssru72732_math": (25, 25, 0, 0),
         "sut29993_math": (40, 40, 0, 0),
         "sut72892_math": (34, 34, 0, 0),
         "sut72893_math": (34, 34, 0, 0),
