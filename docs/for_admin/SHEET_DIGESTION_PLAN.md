@@ -3730,3 +3730,9 @@ Renamed subject, venue, level and collection folders to English and updated inde
   - Recorded against the transcript: `psu7874` q35 counts 14 of 100 pairs, 7/50, not 14/50. `psu7873` q37 also fits m = 80, which is not a choice.
   - Targeted batch per paper only.
   - Exam-venue stages now: 107 green, 6 generated, 39 extracted, 15 ignored. Next: PCSHS, Samsen, Satriwithaya, Srinakharinwirot Patumwan, Stri-Siriket, Suankularb, Triam Udom.
+- PCSHS Science-Mathematics Test papers (2026-12-10), 6 papers, 149 of 161 items green:
+  - Papers: `pcshs13039` (2559 ม.ต้น, 25/30, level `แข่งขัน ม.ต้น`), `pcshs29920` (2568, 23/25), `pcshs30660` (2559 ป.6, 24/25), `pcshs3220` (2565 ป.6, 26/27), `pcshs3225` (2560 ป.6, 26/29) and `pcshs8441` (2566 ป.6, the Pre-test ชุดที่ 66 pages of the file, 25/25); the primary papers use `แข่งขัน ประถมปลาย`.
+  - No paper prints a key (3220 and 8441 carry handwritten tutor answers). Where the tutor and the stem disagree the stem wins: `pcshs3220` q5 is the family's 600 litres, not 120 per person, and q13 is the 210 km run, not the dial reading.
+  - Left out (listed in each commit): illegible or degraded stems (`pcshs13039` 1.5, 1.13–1.15, 2.8; `pcshs3225` 2.10), shading not visible in the scan (`pcshs3225` 1.5, 2.8), figures that do not fix the answer (`pcshs29920` 1.8 folding, 1.10 graph read by eye; `pcshs3220` q15 overlapping squares) and a stem with two readings (`pcshs30660` 1.7).
+  - Targeted batch per paper only.
+  - Exam-venue stages now: 113 green, 6 generated, 33 extracted, 15 ignored. Next: Samsen, Satriwithaya, Srinakharinwirot Patumwan, Stri-Siriket, Suankularb, Triam Udom.
