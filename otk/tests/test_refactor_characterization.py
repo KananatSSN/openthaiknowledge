@@ -188,6 +188,7 @@ def test_sheet_publication_manifest_is_frozen():
         "ssru72768_math": (10, 10, 0, 0),
         "ssru72769_math": (13, 13, 0, 0),
         "ssru72770_math": (11, 11, 0, 0),
+        "ssru72771_math": (10, 10, 0, 0),
         "sut29993_math": (40, 40, 0, 0),
         "sut72892_math": (34, 34, 0, 0),
         "sut72893_math": (34, 34, 0, 0),
