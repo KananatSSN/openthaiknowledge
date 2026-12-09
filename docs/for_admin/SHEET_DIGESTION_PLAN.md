@@ -3668,3 +3668,8 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Pilot: the three Suranaree 103105 Calculus III finals (`sut73100_math`, `sut73101_math`, `sut73106_math`; 17 items).
   - Every printed answer is reproduced, and `verify` passes with 51 variant runs.
   - `bank scan` moved the three records to `green`.
+- Suranaree, all fifteen papers (2026-12-09): `sut73092`, `sut73100`, `sut73101`, `sut73103`, `sut73106`, `sut73108`, `sut73110`, `sut73112`, `sut73114` (Calculus III), `sut72892`, `sut72893`, `sut72895`, `sut72901`, `sut72906` (Calculus II) and `sut29993` (Calculus I with numerical methods); 464 items, all `green`.
+  - Later papers reuse earlier families by import (`from otk.sheets.sut72895_math.q24 import check, solve` with the item's own PARAMS); per-sheet helpers (`_lines`, `_planes`, `_meet`, `_pf`, `_crit`) are shared the same way.
+  - Option items whose options are formulas (antiderivatives, lines, planes) are answered as the tuple of correct options: `solve` compares with the derived form, `check` differentiates or substitutes numerically.
+  - Where the key is blank or disagrees, the solver records the derived answer and the item's note says why: e.g. `sut72895` q22 (key gives the line's own direction as perpendicular), `sut72901` q44 (four options are perpendicular), `sut72906` q46 and q50 and `sut72901` q56 (printed point not on the curve or surface), `sut73114` q12/q16 (all options drop the factor on the constant).
+  - Exam-venue stages now: 15 green, 9 generated, 128 extracted, 15 ignored. Next: Burapha (39), Suan Sunandha (26), MWIT/KVIS and the rest.
