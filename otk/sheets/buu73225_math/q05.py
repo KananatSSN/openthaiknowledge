@@ -1,6 +1,6 @@
-"""ข้อ 5 — lim_{x→2}(3 − √(5x − 1))/(x² + 2x − 8): rationalize: 5(2 − x)/((c + √(5x − 1))(x − 2)(x + 4)) → −5/(6·6) = −5/36.
+"""ข้อ 5 — lim_{x→2}(3 − √(5x − 1))/(x² + 2x − 8): rationalize: 5(2 − x)/((3 + √(5x − 1))(x − 2)(x + 4)) → −5/(6·6) = −5/36.
 
-The answer is −5/36. ``check`` evaluates around 2 (buu73217 ``_num.near``).
+The answer is −5/36. Variants put k in place of 5 (√(kx + 9 − 2k), still 3 at x = 2). ``check`` evaluates around 2 (buu73217 ``_num.near``).
 """
 
 import math
