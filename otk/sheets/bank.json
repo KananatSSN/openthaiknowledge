@@ -10109,7 +10109,8 @@
    "glyph_damage": 55,
    "scan_pages": 1,
    "items": 20,
-   "stage": "extracted",
+   "sheet_id": "kvis8515_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
