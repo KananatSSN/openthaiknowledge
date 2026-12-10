@@ -3767,3 +3767,8 @@ Renamed subject, venue, level and collection folders to English and updated inde
   - The `tu3843` digest had doubled ข้อ 39 (its "1)"/"2)" case lines were read as sub-items); the transcript now reads "กรณีที่ 1:" / "กรณีที่ 2:" (bank commit 7b9d556b).
   - Left out: `tu3843` items with a missing stem, expression or line (q13, q27, q34, q40, q42, q43, q45), a doubtful sign (q23), inconsistent data (q21, q36), an unreadable block count (q30), two choices fitting (q38, q44), an answer in no choice (q41) and a single surviving choice (q46); plus the items listed in the `tu3848`, `tu8548` and `tu8550` commits.
   - Exam-venue stages now: 144 green, 6 generated, 2 extracted (Burapha 73228 and 73294, blocked on blank graphs), 15 ignored.
+- Burapha `73228` and `73294`, the two papers set aside for blank graphs (2026-12-10), 48 of 52 items green, level `มหาวิทยาลัย`:
+  - Papers: `buu73228` (30212159 Engineering Mathematics I, summer 2560, 25/26) and `buu73294` (30211764 Calculus, 1/2565, 23/26).
+  - Landed the way later papers were: the graph items are left out of the sheet rather than waiting for the verifier to mark them unsolvable. Left out: `buu73228` item 4 (4.1–4.4) and `buu73294` items 9.1–9.3, whose curve is missing from the PDF (only the grid prints).
+  - Sketch items are recorded by their key features, as in `buu73227`; derivatives as values at three sample points, checked with `buu73217_math._num`.
+  - Exam-venue stages now: 146 green, 6 generated, 0 extracted, 15 ignored. Every extracted exam-venue paper is green.
