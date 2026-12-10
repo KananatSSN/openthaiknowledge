@@ -10728,7 +10728,8 @@
    "layout": "no-text",
    "scan_pages": 7,
    "items": 20,
-   "stage": "extracted",
+   "sheet_id": "satri23488_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
