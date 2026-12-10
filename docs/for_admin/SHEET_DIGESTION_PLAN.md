@@ -3736,3 +3736,8 @@ Renamed subject, venue, level and collection folders to English and updated inde
   - Left out (listed in each commit): illegible or degraded stems (`pcshs13039` 1.5, 1.13–1.15, 2.8; `pcshs3225` 2.10), shading not visible in the scan (`pcshs3225` 1.5, 2.8), figures that do not fix the answer (`pcshs29920` 1.8 folding, 1.10 graph read by eye; `pcshs3220` q15 overlapping squares) and a stem with two readings (`pcshs30660` 1.7).
   - Targeted batch per paper only.
   - Exam-venue stages now: 113 green, 6 generated, 33 extracted, 15 ignored. Next: Samsen, Satriwithaya, Srinakharinwirot Patumwan, Stri-Siriket, Suankularb, Triam Udom.
+- Samsen Wittayalai ม.1 entrance pre-tests (2026-12-10), 4 papers, 119 of 122 items green, level `สอบเข้า ม.1`:
+  - Papers: `samsen31123` (Pre-Test 2568, 33/34), `samsen31202` (Pre-Test 2567, 2 ธ.ค. 66, 34/34), `samsen31203` (Pre-Test 2567, 3 ธ.ค. 66 special programme, 34/34) and `samsen3228` (2558, 18/20).
+  - `samsen31203` repeats 31202's questions with new numbers: 27 of its items re-export 31202's solvers with their own values.
+  - Left out: `samsen31123` q1 (the computed sum 506 matches no choice), `samsen3228` q17 and q18 (two readings, both printed as choices).
+  - Exam-venue stages now: 117 green, 6 generated, 29 extracted, 15 ignored. Next: Satriwithaya, Srinakharinwirot Patumwan, Stri-Siriket, Suankularb, Triam Udom.
