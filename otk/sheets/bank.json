@@ -11605,8 +11605,9 @@
    "text_chars": 14018,
    "layout": "numbered",
    "glyph_damage": 596,
-   "items": 47,
-   "stage": "extracted",
+   "items": 46,
+   "sheet_id": "tu3843_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
