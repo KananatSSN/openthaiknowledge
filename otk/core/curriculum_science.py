@@ -4190,6 +4190,15 @@ SCIENCE_POSN_CHEMISTRY_KEYS = frozenset({
     "chem.posn2562_q64",
     "chem.posn2562_q65",
     "chem.posn2562_q66",
+    "chem.posn2562_q67",
+    "chem.posn2562_q68",
+    "chem.posn2562_q69",
+    "chem.posn2562_q70",
+    "chem.posn2562_q71",
+    "chem.posn2562_q72",
+    "chem.posn2562_q73",
+    "chem.posn2562_q74",
+    "chem.posn2562_q75",
     "chem.posn2561_q01", "chem.posn2561_q02", "chem.posn2561_q03",
     "chem.posn2561_q04", "chem.posn2561_q05", "chem.posn2561_q06",
     "chem.posn2561_q07", "chem.posn2561_q08", "chem.posn2561_q09",
@@ -4307,6 +4316,15 @@ SCIENCE_PLACEMENTS.update({
     "chem.posn2562_q64": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), 'ปฏิกิริยาการตกตะกอน', "outside_scope"),
     "chem.posn2562_q65": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), 'การสลายกัมมันตรังสี', "outside_scope"),
     "chem.posn2562_q66": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), 'พลังงานพันธะและเอนทัลปี', "outside_scope"),
+    "chem.posn2562_q67": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), 'โมลและจำนวนพันธะ', "outside_scope"),
+    "chem.posn2562_q68": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), 'ไอออนหลายอะตอมจากการจัดอิเล็กตรอน', "outside_scope"),
+    "chem.posn2562_q69": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), 'ปริมาตรแก๊สจากการสลายตัว', "outside_scope"),
+    "chem.posn2562_q70": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), 'มวลโมเลกุลจากกฎแก๊สอุดมคติ', "outside_scope"),
+    "chem.posn2562_q71": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), 'ร้อยละโดยมวลในสารประกอบ', "outside_scope"),
+    "chem.posn2562_q72": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), 'ร้อยละผลได้สองขั้นตอน', "outside_scope"),
+    "chem.posn2562_q73": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), 'ดุลมวลและสารเจือปน', "outside_scope"),
+    "chem.posn2562_q74": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), 'ความเข้มข้นไอออนในสารละลายผสม', "outside_scope"),
+    "chem.posn2562_q75": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), 'สูตรโมเลกุลจากการเพิ่มจุดเดือด', "outside_scope"),
     "chem.posn2561_q01": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ไอออนและจำนวนอิเล็กตรอน", "outside_scope"),
     "chem.posn2561_q02": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ไอโซโทปและไอออน", "outside_scope"),
     "chem.posn2561_q03": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พลังงานและความยาวคลื่นของโฟตอน", "outside_scope"),
@@ -4764,6 +4782,164 @@ SCIENCE_PLACEMENTS.update({
     "phys.tpho2565_q22": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), 'แม่เหล็กถาวรและสนามแม่เหล็ก', "outside_scope"),
 })
 # END TPhO 2565
+
+# TPhO 2567: rolling-friction laboratory.
+SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
+    "phys.tpho2567_q34",
+    "phys.tpho2567_q35",
+    "phys.tpho2567_q36",
+    "phys.tpho2567_q37",
+    "phys.tpho2567_q38",
+    "phys.tpho2567_q39",
+    "phys.tpho2567_q40",
+    "phys.tpho2567_q41",
+    "phys.tpho2567_q42",
+    "phys.tpho2567_q43",
+    "phys.tpho2567_q44",
+})
+SCIENCE_PLACEMENTS.update({
+    "phys.tpho2567_q34": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงเสียดทานจากการหมุนบนรางคู่", "outside_scope"),
+    "phys.tpho2567_q35": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงเสียดทานจากการหมุนบนรางคู่", "outside_scope"),
+    "phys.tpho2567_q36": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงเสียดทานจากการหมุนบนรางคู่", "outside_scope"),
+    "phys.tpho2567_q37": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงเสียดทานจากการหมุนบนรางคู่", "outside_scope"),
+    "phys.tpho2567_q38": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงเสียดทานจากการหมุนบนรางคู่", "outside_scope"),
+    "phys.tpho2567_q39": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงเสียดทานจากการหมุนบนรางคู่", "outside_scope"),
+    "phys.tpho2567_q40": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงเสียดทานจากการหมุนบนรางคู่", "outside_scope"),
+    "phys.tpho2567_q41": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงเสียดทานจากการหมุนบนรางคู่", "outside_scope"),
+    "phys.tpho2567_q42": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงเสียดทานจากการหมุนบนรางคู่", "outside_scope"),
+    "phys.tpho2567_q43": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงเสียดทานจากการหมุนบนรางคู่", "outside_scope"),
+    "phys.tpho2567_q44": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "แรงเสียดทานจากการหมุนบนรางคู่", "outside_scope"),
+})
+
+# TPhO 2567: properties-of-matter wave.
+SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
+    "phys.tpho2567_q21",
+    "phys.tpho2567_q22",
+    "phys.tpho2567_q23",
+    "phys.tpho2567_q24",
+    "phys.tpho2567_q25",
+    "phys.tpho2567_q26",
+    "phys.tpho2567_q27",
+    "phys.tpho2567_q28",
+    "phys.tpho2567_q29",
+    "phys.tpho2567_q30",
+    "phys.tpho2567_q31",
+    "phys.tpho2567_q32",
+    "phys.tpho2567_q33",
+})
+SCIENCE_PLACEMENTS.update({
+    "phys.tpho2567_q21": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q22": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q23": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q24": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q25": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q26": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q27": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q28": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q29": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q30": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q31": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q32": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+    "phys.tpho2567_q33": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของสสารจากค่าคงตัวมูลฐาน", "outside_scope"),
+})
+
+# TPhO 2569: finite-time heat-engine power (theory problem 1).
+SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
+    "phys.tpho2569_q01",
+    "phys.tpho2569_q02",
+    "phys.tpho2569_q03",
+    "phys.tpho2569_q04",
+    "phys.tpho2569_q05",
+    "phys.tpho2569_q06",
+    "phys.tpho2569_q07",
+    "phys.tpho2569_q08",
+})
+SCIENCE_PLACEMENTS.update({
+    "phys.tpho2569_q01": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กำลังของเครื่องยนต์ความร้อนในเวลาจำกัด", "outside_scope"),
+    "phys.tpho2569_q02": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กำลังของเครื่องยนต์ความร้อนในเวลาจำกัด", "outside_scope"),
+    "phys.tpho2569_q03": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กำลังของเครื่องยนต์ความร้อนในเวลาจำกัด", "outside_scope"),
+    "phys.tpho2569_q04": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กำลังของเครื่องยนต์ความร้อนในเวลาจำกัด", "outside_scope"),
+    "phys.tpho2569_q05": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กำลังของเครื่องยนต์ความร้อนในเวลาจำกัด", "outside_scope"),
+    "phys.tpho2569_q06": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กำลังของเครื่องยนต์ความร้อนในเวลาจำกัด", "outside_scope"),
+    "phys.tpho2569_q07": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กำลังของเครื่องยนต์ความร้อนในเวลาจำกัด", "outside_scope"),
+    "phys.tpho2569_q08": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กำลังของเครื่องยนต์ความร้อนในเวลาจำกัด", "outside_scope"),
+})
+
+# TPhO 2569: electron flow in graphene (theory problem 2).
+SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
+    "phys.tpho2569_q09",
+    "phys.tpho2569_q10",
+    "phys.tpho2569_q11",
+    "phys.tpho2569_q12",
+    "phys.tpho2569_q13",
+    "phys.tpho2569_q14",
+    "phys.tpho2569_q15",
+    "phys.tpho2569_q16",
+    "phys.tpho2569_q17",
+})
+SCIENCE_PLACEMENTS.update({
+    "phys.tpho2569_q09": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การไหลของอิเล็กตรอนในแกรฟีน", "outside_scope"),
+    "phys.tpho2569_q10": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การไหลของอิเล็กตรอนในแกรฟีน", "outside_scope"),
+    "phys.tpho2569_q11": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การไหลของอิเล็กตรอนในแกรฟีน", "outside_scope"),
+    "phys.tpho2569_q12": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การไหลของอิเล็กตรอนในแกรฟีน", "outside_scope"),
+    "phys.tpho2569_q13": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การไหลของอิเล็กตรอนในแกรฟีน", "outside_scope"),
+    "phys.tpho2569_q14": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การไหลของอิเล็กตรอนในแกรฟีน", "outside_scope"),
+    "phys.tpho2569_q15": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การไหลของอิเล็กตรอนในแกรฟีน", "outside_scope"),
+    "phys.tpho2569_q16": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การไหลของอิเล็กตรอนในแกรฟีน", "outside_scope"),
+    "phys.tpho2569_q17": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การไหลของอิเล็กตรอนในแกรฟีน", "outside_scope"),
+})
+
+# TPhO 2569: a simple boomerang model (theory problem 3).
+SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
+    "phys.tpho2569_q18",
+    "phys.tpho2569_q19",
+    "phys.tpho2569_q20",
+    "phys.tpho2569_q21",
+    "phys.tpho2569_q22",
+    "phys.tpho2569_q23",
+    "phys.tpho2569_q24",
+    "phys.tpho2569_q25",
+    "phys.tpho2569_q26",
+    "phys.tpho2569_q27",
+})
+SCIENCE_PLACEMENTS.update({
+    "phys.tpho2569_q18": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พลศาสตร์ของบูมเมอแรง", "outside_scope"),
+    "phys.tpho2569_q19": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พลศาสตร์ของบูมเมอแรง", "outside_scope"),
+    "phys.tpho2569_q20": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พลศาสตร์ของบูมเมอแรง", "outside_scope"),
+    "phys.tpho2569_q21": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พลศาสตร์ของบูมเมอแรง", "outside_scope"),
+    "phys.tpho2569_q22": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พลศาสตร์ของบูมเมอแรง", "outside_scope"),
+    "phys.tpho2569_q23": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พลศาสตร์ของบูมเมอแรง", "outside_scope"),
+    "phys.tpho2569_q24": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พลศาสตร์ของบูมเมอแรง", "outside_scope"),
+    "phys.tpho2569_q25": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พลศาสตร์ของบูมเมอแรง", "outside_scope"),
+    "phys.tpho2569_q26": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พลศาสตร์ของบูมเมอแรง", "outside_scope"),
+    "phys.tpho2569_q27": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พลศาสตร์ของบูมเมอแรง", "outside_scope"),
+})
+
+# TPhO 2569: semiconductor-device laboratory.
+SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({
+    "phys.tpho2569_q28",
+    "phys.tpho2569_q29",
+    "phys.tpho2569_q30",
+    "phys.tpho2569_q31",
+    "phys.tpho2569_q32",
+    "phys.tpho2569_q33",
+    "phys.tpho2569_q34",
+    "phys.tpho2569_q35",
+    "phys.tpho2569_q36",
+    "phys.tpho2569_q37",
+})
+SCIENCE_PLACEMENTS.update({
+    "phys.tpho2569_q28": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของอุปกรณ์กึ่งตัวนำ", "outside_scope"),
+    "phys.tpho2569_q29": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของอุปกรณ์กึ่งตัวนำ", "outside_scope"),
+    "phys.tpho2569_q30": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของอุปกรณ์กึ่งตัวนำ", "outside_scope"),
+    "phys.tpho2569_q31": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของอุปกรณ์กึ่งตัวนำ", "outside_scope"),
+    "phys.tpho2569_q32": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของอุปกรณ์กึ่งตัวนำ", "outside_scope"),
+    "phys.tpho2569_q33": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของอุปกรณ์กึ่งตัวนำ", "outside_scope"),
+    "phys.tpho2569_q34": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของอุปกรณ์กึ่งตัวนำ", "outside_scope"),
+    "phys.tpho2569_q35": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของอุปกรณ์กึ่งตัวนำ", "outside_scope"),
+    "phys.tpho2569_q36": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของอุปกรณ์กึ่งตัวนำ", "outside_scope"),
+    "phys.tpho2569_q37": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สมบัติของอุปกรณ์กึ่งตัวนำ", "outside_scope"),
+})
 
 # TPhO 2567: Z-pinch wave.
 SCIENCE_POSN_PHYSICS_KEYS = SCIENCE_POSN_PHYSICS_KEYS | frozenset({

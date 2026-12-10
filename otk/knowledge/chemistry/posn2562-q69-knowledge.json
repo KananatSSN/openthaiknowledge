@@ -1,0 +1,27 @@
+{
+  "subject": "เคมี",
+  "topic": "ปริมาตรแก๊สจากการสลายตัว",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "chem.posn2562_wave5_q69.procedure",
+      "kind": "procedure",
+      "title": "ปริมาตร N₂ จากถุงลมนิรภัย",
+      "statement": "mol N₂ = mol NaN₃ × 3/2; ปริมาตรที่ STP = mol × 22.4 L",
+      "steps": [
+        "แปลงข้อมูลที่กำหนดเป็นโมล ประจุ หรือพลังงานตามชนิดโจทย์",
+        "คำนวณหรือดุลสมการแล้วเทียบกับตัวเลือก"
+      ],
+      "sources": [
+        {
+          "sheet": "chemistry/level/upper-secondary/posn-chemistry/posn1-62-chemistry.pdf",
+          "item": 69
+        }
+      ],
+      "covered_by": [
+        "chem.posn2562_q69"
+      ],
+      "note": "325/65=5.00 mol NaN3 gives 7.50 mol N2 = 168 L at 22.4 L/mol."
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "subject": "ฟิสิกส์",
+  "topic": "กำลังของเครื่องยนต์ความร้อนในเวลาจำกัด",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "phys.finite_time_engine.entropy_balance_efficiency",
+      "kind": "procedure",
+      "title": "ประสิทธิภาพเครื่องยนต์ผันกลับได้จากสมดุลเอนโทรปี",
+      "statement": "ในวัฏจักรผันกลับได้ ΔS ของสารทำงานรวมเป็นศูนย์: Q_H/T_H=Q_C/T_C จึงได้ η=W/Q_H=1−T_C/T_H (อุณหภูมิเป็นเคลวิน)",
+      "steps": [
+        "เขียนความร้อน งาน และเวลาของแต่ละกระบวนการในวัฏจักร",
+        "รวมเป็นกำลังหรือประสิทธิภาพ แล้วหาค่าสูงสุดด้วยอนุพันธ์เมื่อโจทย์ถาม"
+      ],
+      "sources": [
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 1
+        }
+      ],
+      "covered_by": [
+        "phys.tpho2569_q01"
+      ]
+    },
+    {
+      "id": "phys.finite_time_engine.carnot_isotherm_work",
+      "kind": "procedure",
+      "title": "ความร้อนและงานของวัฏจักรคาร์โนต์แก๊สอุดมคติ",
+      "statement": "ไอโซเทอร์มอล ΔU=0 จึงได้ Q_H=RT_H ln(V_b/V_a) ต่อโมล; งานของแอเดียแบติกสองช่วงหักล้างกัน W=R(T_H−T_C)ln(V_b/V_a)",
+      "steps": [
+        "เขียนความร้อน งาน และเวลาของแต่ละกระบวนการในวัฏจักร",
+        "รวมเป็นกำลังหรือประสิทธิภาพ แล้วหาค่าสูงสุดด้วยอนุพันธ์เมื่อโจทย์ถาม"
+      ],
+      "sources": [
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 2
+        },
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 3
+        }
+      ],
+      "covered_by": [
+        "phys.tpho2569_q02",
+        "phys.tpho2569_q03"
+      ]
+    },
+    {
+      "id": "phys.finite_time_engine.finite_speed_piston_power",
+      "kind": "procedure",
+      "title": "กำลังของเครื่องยนต์ลูกสูบอัตราเร็วจำกัด",
+      "statement": "ลูกสูบเคลื่อนที่ระยะรวม 2(V_c−V_a)/A ต่อรอบ τ=2(V_c−V_a)/(Av̄); จาก TV^(γ−1) คงตัว V_c=β^(1/(γ−1))V_b จึงได้ P=W/τ=p_aAv̄·f(α,β) และเมื่อ α≫1 กำลังสูงสุดที่ β*=γ, η*=1−1/γ",
+      "steps": [
+        "เขียนความร้อน งาน และเวลาของแต่ละกระบวนการในวัฏจักร",
+        "รวมเป็นกำลังหรือประสิทธิภาพ แล้วหาค่าสูงสุดด้วยอนุพันธ์เมื่อโจทย์ถาม"
+      ],
+      "sources": [
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 4
+        },
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 5
+        },
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 6
+        }
+      ],
+      "covered_by": [
+        "phys.tpho2569_q04",
+        "phys.tpho2569_q05",
+        "phys.tpho2569_q06"
+      ]
+    },
+    {
+      "id": "phys.finite_time_engine.endoreversible_power",
+      "kind": "procedure",
+      "title": "กำลังของเครื่องยนต์ผันกลับได้ภายใน (เคอร์ซอน-อาห์ลบอร์น)",
+      "statement": "Q_H=k(T_H−T_H′)Δt, Q_C=k(T_C′−T_C)Δt และ Q_C/Q_H=T_C′/T_H′=1−η′ ให้ P=W/(2Δt)=kT_H η′(η−η′)/(4(1−η′)); dP/dη′=0 ให้ η′*=1−√(1−η)=1−√(T_C/T_H)",
+      "steps": [
+        "เขียนความร้อน งาน และเวลาของแต่ละกระบวนการในวัฏจักร",
+        "รวมเป็นกำลังหรือประสิทธิภาพ แล้วหาค่าสูงสุดด้วยอนุพันธ์เมื่อโจทย์ถาม"
+      ],
+      "sources": [
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 7
+        },
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 8
+        }
+      ],
+      "covered_by": [
+        "phys.tpho2569_q07",
+        "phys.tpho2569_q08"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "เคมี",
+  "topic": "มวลโมเลกุลจากกฎแก๊สอุดมคติ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "chem.posn2562_wave5_q70.procedure",
+      "kind": "procedure",
+      "title": "มวลโมเลกุลจากไอในกระบอกฉีดยา",
+      "statement": "PV=(m/M)RT ⇒ M=mRT/(PV) เมื่อ V เป็น dm³ (หรือ 1000mRT/(PV) เมื่อ V เป็น cm³)",
+      "steps": [
+        "แปลงข้อมูลที่กำหนดเป็นโมล ประจุ หรือพลังงานตามชนิดโจทย์",
+        "คำนวณหรือดุลสมการแล้วเทียบกับตัวเลือก"
+      ],
+      "sources": [
+        {
+          "sheet": "chemistry/level/upper-secondary/posn-chemistry/posn1-62-chemistry.pdf",
+          "item": 70
+        }
+      ],
+      "covered_by": [
+        "chem.posn2562_q70"
+      ],
+      "note": "Source answer is symbolic, M=mRT/(PV) with V in dm3 (1000mRT/(PV) for V in cm3); generated items use authored numbers with R=0.0821."
+    }
+  ]
+}

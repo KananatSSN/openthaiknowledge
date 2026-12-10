@@ -1,0 +1,88 @@
+{
+  "sheet_id": "sut73101_math",
+  "title": "มทส. 103105 แคลคูลัส 3 สอบปลายภาค 1/2548",
+  "source_pdf": "openthaiknowledge-bank/mathematics/exam-venue/suranaree-university-of-technology/73101-CALCULUS-III.pdf",
+  "subject": "คณิตศาสตร์",
+  "level": "มหาวิทยาลัย",
+  "note": "ข้อสอบอัตนัย คำตอบตรงกับเฉลยที่พิมพ์ทุกข้อ คำตอบที่เป็นฟังก์ชันบันทึกเป็นทูเพิลสัมประสิทธิ์บนฐานที่ระบุใน note ของแต่ละข้อ ยังไม่มีชุดโจทย์ที่สร้างจากข้อสอบนี้ (generator ว่าง)",
+  "items": [
+    {
+      "number": 1,
+      "solver": "q01",
+      "title": "สลับลำดับการอินทิเกรต ∫∫ sin(x²)",
+      "source": "จงหาค่าอินทิกรัล ∫ from y = 0 to √(2π) of ∫ from x = y/2 to √(π/2) of sin(x²) dx dy (ใช้ทฤษฎีบทของ Fubini สลับลำดับการอินทิเกรต)",
+      "page": 2,
+      "figure": "",
+      "figure_asset": "",
+      "topic": "ปริพันธ์หลายชั้น",
+      "answer": "1.0",
+      "generator": "",
+      "note": "Printed answer: 1."
+    },
+    {
+      "number": 2,
+      "solver": "q02",
+      "title": "สมการเชิงเส้นอันดับหนึ่งด้วยตัวประกอบอินทิเกรต",
+      "source": "จงหาผลเฉลยของปัญหาค่าตั้งต้น dy/dx − 2xy = 6x·e^(x²) ; y(1) = 0",
+      "page": 3,
+      "figure": "",
+      "figure_asset": "",
+      "topic": "สมการเชิงอนุพันธ์เบื้องต้น",
+      "answer": "(3.0, -3.0)",
+      "generator": "",
+      "note": "Answer (A, B) for y = e^{x²}(A x² + B). Printed answer: y = 3(x² − 1)e^(x²)."
+    },
+    {
+      "number": 3,
+      "solver": "q03",
+      "title": "สมการเชิงอนุพันธ์แม่นตรง",
+      "source": "จงตรวจสอบว่าสมการต่อไปนี้เป็นสมการแบบแม่นตรง (Exact differential equation) พร้อมทั้งหาผลเฉลยของ dy/dx = (2y² − 4x + 5)/(2y − 4xy − 4)",
+      "page": 4,
+      "figure": "",
+      "figure_asset": "",
+      "topic": "สมการเชิงอนุพันธ์เบื้องต้น",
+      "answer": "(2.0, -2.0, 5.0, -1.0, 4.0)",
+      "generator": "",
+      "note": "Answer: coefficients of (xy², x², x, y², y) in the potential F = C. Printed answer: 2xy² − 2x² + 5x − y² + 4y = C."
+    },
+    {
+      "number": 4,
+      "solver": "q04",
+      "title": "สมการอันดับสองไม่เอกพันธ์ (เรโซแนนซ์)",
+      "source": "จงหาผลเฉลยของปัญหาค่าตั้งต้น y'' − 4y = 64e^(2x) ; y(0) = 0, y'(0) = 20",
+      "page": 5,
+      "figure": "",
+      "figure_asset": "",
+      "topic": "สมการเชิงอนุพันธ์เบื้องต้น",
+      "answer": "(1.0, -1.0, 16.0)",
+      "generator": "",
+      "note": "Answer (c₁, c₂, A) for y = c₁e^{2x} + c₂e^{−2x} + A x e^{2x}. Printed answer: y = e^(2x) − e^(−2x) + 16x·e^(2x)."
+    },
+    {
+      "number": 5,
+      "solver": "q05",
+      "title": "การแปลงลาปลาซผกผันของเศษส่วนกำลังสอง",
+      "source": "จงหาการแปลงลาปลาซผกผันของ (s + 2)/(s² + 6s + 11)",
+      "page": 7,
+      "figure": "",
+      "figure_asset": "",
+      "topic": "การแปลงลาปลาซ",
+      "answer": "(-3.0, 1.4142135623730951, 1.0, -0.7071067811865475)",
+      "generator": "",
+      "note": "Answer (λ, ω, C, S) for f(t) = e^{λt}(C cos ωt + S sin ωt). Printed answer: e^(−3x)(cos(√2 x) − sin(√2 x)/√2)."
+    },
+    {
+      "number": 6,
+      "solver": "q06",
+      "title": "แก้ปัญหาค่าตั้งต้นด้วยการแปลงลาปลาซ",
+      "source": "จงประยุกต์ใช้การแปลงลาปลาซหาผลเฉลยของปัญหาค่าตั้งต้น y'' + y' = 2, y(0) = 1, y'(0) = −1",
+      "page": 8,
+      "figure": "",
+      "figure_asset": "",
+      "topic": "การแปลงลาปลาซ",
+      "answer": "(2.0, -2.0, 3.0)",
+      "generator": "",
+      "note": "Answer: coefficients of (x, 1, e^{−x}). Printed answer: y = 2x − 2 + 3e^(−x)."
+    }
+  ]
+}

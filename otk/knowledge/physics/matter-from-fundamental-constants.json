@@ -1,0 +1,198 @@
+{
+ "subject": "ฟิสิกส์",
+ "topic": "สมบัติของสสารจากค่าคงตัวมูลฐาน",
+ "level": "โอลิมปิก (สอวน.)",
+ "units": [
+  {
+   "id": "phys.matter_constants.confined_kinetic",
+   "kind": "procedure",
+   "title": "พลังงานจลน์จากการกักขังแบบเดอบรอยล์",
+   "statement": "อนุภาคมวล m กักขังในทรงกลมรัศมี r โดยกำหนด lambda=eta r จาก p=h/lambda ได้ Ek=h²/(2m eta² r²)",
+   "steps": [
+    "เขียนปริมาณที่ต้องการในรูปแบบจำลองที่กำหนด (การกักขัง ผลึก หรือสมดุลพลังงาน)",
+    "แทนค่าคงตัวที่โจทย์ให้ แปลงหน่วย และตรวจขนาดของผลลัพธ์"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 21
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q21"
+   ]
+  },
+  {
+   "id": "phys.matter_constants.confined_total_energy",
+   "kind": "procedure",
+   "title": "พลังงานรวมของอะตอมไฮโดรเจนแบบกักขัง",
+   "statement": "โปรตอนหนักมากจึงอยู่นิ่ง E(r)=h²/(2me eta² r²)-e²/(4pi eps0 r) เป็นผลรวมพลังงานจลน์จากการกักขังกับพลังงานศักย์ไฟฟ้า",
+   "steps": [
+    "เขียนปริมาณที่ต้องการในรูปแบบจำลองที่กำหนด (การกักขัง ผลึก หรือสมดุลพลังงาน)",
+    "แทนค่าคงตัวที่โจทย์ให้ แปลงหน่วย และตรวจขนาดของผลลัพธ์"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 22
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q22"
+   ]
+  },
+  {
+   "id": "phys.matter_constants.energy_minimum_radius",
+   "kind": "procedure",
+   "title": "รัศมีที่พลังงานรวมต่ำสุดและรัศมีบอร์",
+   "statement": "dE/dr=0 ให้ rmin=4pi eps0 h²/(eta² me e²); ตั้ง rmin=a0=eps0 h²/(pi me e²) ได้ eta=2pi (ทั่วไป rmin=k a0 ให้ eta=2pi/sqrt(k))",
+   "steps": [
+    "เขียนปริมาณที่ต้องการในรูปแบบจำลองที่กำหนด (การกักขัง ผลึก หรือสมดุลพลังงาน)",
+    "แทนค่าคงตัวที่โจทย์ให้ แปลงหน่วย และตรวจขนาดของผลลัพธ์"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 23
+    },
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 24
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q23",
+    "phys.tpho2567_q24"
+   ]
+  },
+  {
+   "id": "phys.matter_constants.rydberg_energy",
+   "kind": "procedure",
+   "title": "พลังงานริดเบิร์กจากค่าคงตัวมูลฐาน",
+   "statement": "ที่ eta=2pi พลังงานรวมต่ำสุด Emin=-Ry, Ry=me e⁴/(8 eps0² h²)=e²/(8pi eps0 a0); นิวเคลียสประจุ +Ze ให้ Z² Ry และ |U|=2Ry",
+   "steps": [
+    "เขียนปริมาณที่ต้องการในรูปแบบจำลองที่กำหนด (การกักขัง ผลึก หรือสมดุลพลังงาน)",
+    "แทนค่าคงตัวที่โจทย์ให้ แปลงหน่วย และตรวจขนาดของผลลัพธ์"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 25
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q25"
+   ]
+  },
+  {
+   "id": "phys.matter_constants.confinement_pressure",
+   "kind": "procedure",
+   "title": "ความดันจากการกักขังควอนตัม",
+   "statement": "Ps=-dEk/dV กับ V=4pi r³/3 และ Ek=h²/(8pi² me r²) ให้ Ps=h²/(16pi³ me r⁵) (เท่ากับ 2Ek/(3V))",
+   "steps": [
+    "เขียนปริมาณที่ต้องการในรูปแบบจำลองที่กำหนด (การกักขัง ผลึก หรือสมดุลพลังงาน)",
+    "แทนค่าคงตัวที่โจทย์ให้ แปลงหน่วย และตรวจขนาดของผลลัพธ์"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 26
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q26"
+   ]
+  },
+  {
+   "id": "phys.matter_constants.hard_sphere_crystal_density",
+   "kind": "procedure",
+   "title": "ความหนาแน่นผลึกลูกบอลแข็งแบบลูกบาศก์อย่างง่าย",
+   "statement": "โมเลกุลเลขมวล A รัศมี R=f a0 ครองลูกบาศก์ด้าน 2R: rho=A mp/(8 f³ a0³) (เท่ากับความหนาแน่นทรงกลมคูณ pi/6); f=1.5A^(1/5) ให้ rho≈0.42 A^(2/5) g/cm³",
+   "steps": [
+    "เขียนปริมาณที่ต้องการในรูปแบบจำลองที่กำหนด (การกักขัง ผลึก หรือสมดุลพลังงาน)",
+    "แทนค่าคงตัวที่โจทย์ให้ แปลงหน่วย และตรวจขนาดของผลลัพธ์"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 27
+    },
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 28
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q27",
+    "phys.tpho2567_q28"
+   ]
+  },
+  {
+   "id": "phys.matter_constants.latent_heat_in_rydberg",
+   "kind": "procedure",
+   "title": "ความร้อนแฝงต่อโมเลกุลในหน่วยริดเบิร์ก",
+   "statement": "E1=L A mp เป็นพลังงานต่อโมเลกุล; beta=E1/Ry หลังแปลง kJ เป็น J และ J เป็น eV",
+   "steps": [
+    "เขียนปริมาณที่ต้องการในรูปแบบจำลองที่กำหนด (การกักขัง ผลึก หรือสมดุลพลังงาน)",
+    "แทนค่าคงตัวที่โจทย์ให้ แปลงหน่วย และตรวจขนาดของผลลัพธ์"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 29
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q29"
+   ]
+  },
+  {
+   "id": "phys.matter_constants.maximum_mountain_height",
+   "kind": "procedure",
+   "title": "ความสูงภูเขาสูงสุดจากการหลอมเหลวที่ฐาน",
+   "statement": "A mp g H=beta Ry ให้ H=beta Ry/(A mp g); เนื่องจาก beta Ry=L A mp จึงได้ H=L/g (ไม่ขึ้นกับมวลโมเลกุล)",
+   "steps": [
+    "เขียนปริมาณที่ต้องการในรูปแบบจำลองที่กำหนด (การกักขัง ผลึก หรือสมดุลพลังงาน)",
+    "แทนค่าคงตัวที่โจทย์ให้ แปลงหน่วย และตรวจขนาดของผลลัพธ์"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 30
+    },
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 31
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q30",
+    "phys.tpho2567_q31"
+   ]
+  },
+  {
+   "id": "phys.matter_constants.planet_mountain_scaling",
+   "kind": "procedure",
+   "title": "ความสูงภูเขาสูงสุดในรูปค่าคงตัวสากลและการเทียบดาวเคราะห์",
+   "statement": "ดาวเป็นผลึกเดียวกัน M=N mp, R³=6N(f a0)³/(pi A), g=GM/R² ให้ H/a0=(1/8pi)(6/pi)^(2/3) beta f² e²/(N^(1/3) A^(5/3) eps0 G mp²); ดาวสองดวงวัสดุเดียวกันมี H2/H1=(M1/M2)^(1/3)",
+   "steps": [
+    "เขียนปริมาณที่ต้องการในรูปแบบจำลองที่กำหนด (การกักขัง ผลึก หรือสมดุลพลังงาน)",
+    "แทนค่าคงตัวที่โจทย์ให้ แปลงหน่วย และตรวจขนาดของผลลัพธ์"
+   ],
+   "sources": [
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 32
+    },
+    {
+     "sheet": "physics/level/upper-secondary/posn-physics/tpho-67-physics/TPhO2024_Theory_Question.pdf",
+     "item": 33
+    }
+   ],
+   "covered_by": [
+    "phys.tpho2567_q32",
+    "phys.tpho2567_q33"
+   ]
+  }
+ ]
+}

@@ -37,6 +37,7 @@ ITEMS = [(sid, item, mod)
 #: listed with nothing registered under it yet — the entry is what will catch a
 #: half-wired sheet the moment its first generator lands.
 KEY_PREFIX = {"posn2560_chemistry": "chem.posn2560_",
+              "tpho2569_physics": "phys.tpho2569_",
               "posn2561_chemistry": "chem.posn2561_",
               "posn2562_chemistry": "chem.posn2562_",
               "tpho2565_physics": "phys.tpho2565_",
@@ -159,7 +160,23 @@ def test_variants_actually_move_the_constants(sheet_id, item, mod):
 @pytest.mark.parametrize("sheet_id,item,mod", ITEMS,
                          ids=[f"{s}-q{i.number:02d}" for s, i, _ in ITEMS])
 def test_recorded_answer_matches_the_module(sheet_id, item, mod):
-    assert item.answer == str(mod.ANSWER), (
+    """The recorded answer is the solver's, up to the last bits of a float.
+
+    Recorded answers are written on one machine and re-derived on another
+    (CI runs Linux); libm rounds the last digit differently, so a numeric
+    answer is compared with a 1e-12 relative tolerance. Anything that does
+    not parse as a literal is still compared exactly.
+    """
+    if item.answer == str(mod.ANSWER):
+        return
+    import ast
+    import re
+    from otk.tools.sheetpipe.verify import same
+    try:
+        recorded = ast.literal_eval(re.sub(r"np\.float64\(([^()]*)\)", r"\1", item.answer))
+    except (ValueError, SyntaxError):
+        recorded = None
+    assert recorded is not None and same(recorded, mod.ANSWER, tol=1e-12), (
         f"{sheet_id} q{item.number}: sheet.json records {item.answer!r} but the "
         f"solver now answers {mod.ANSWER!r}")
 

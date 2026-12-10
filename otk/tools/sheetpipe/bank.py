@@ -57,6 +57,9 @@ _SKIP_NAMES = {"HANDOFF.md", "README.md"}
 SOURCE_TAG = re.compile(
     r"\[(?=[^\]\n]*[A-Za-zก-ฮ]{2})(?=[^\]\n]*\d{2})[^\]\n]{4,60}\]")
 
+# "PARTIAL 66/75: ..." in a note: 66 of the paper's 75 questions are digested.
+PARTIAL_NOTE = re.compile(r"PARTIAL (\d+)/(\d+):")
+
 # A page with less text than this is a scan (or pure artwork) to the probe.
 MIN_CHARS_PER_PAGE = 100
 
@@ -83,6 +86,20 @@ class BankEntry:
     @property
     def folder(self) -> str:
         return self.path.split("/", 1)[0] if "/" in self.path else "."
+
+    @property
+    def partial(self) -> bool:
+        """The note says only part of the paper is digested.
+
+        Notes say so as "PARTIAL n/m: ..." (n of m questions) or "PARTIAL PAPER:
+        ...". Such a sheet stays ``converted`` however green its digested items
+        are: the remaining questions have no digest, so nothing counts them as
+        missing. "PARTIAL m/m" is a finished paper.
+        """
+        m = PARTIAL_NOTE.match(self.note)
+        if m:
+            return int(m.group(1)) < int(m.group(2))
+        return self.note.startswith("PARTIAL")
 
 
 OWNED = ("sheet_id", "stage", "note", "answer_key")
@@ -305,7 +322,9 @@ def link_digested(bank: dict[str, BankEntry], stage_of=sheet_stage) -> list[str]
         # A byte-identical copy elsewhere in the bank is the same sheet, digested.
         for entry in bank.values():
             if entry.path == key or entry.duplicate_of == key:
-                entry.sheet_id, entry.stage, entry.stale = sid, stage, False
+                # A partly digested paper stays converted until it is finished.
+                entry.sheet_id, entry.stale = sid, False
+                entry.stage = "converted" if entry.partial else stage
     return unmatched
 
 

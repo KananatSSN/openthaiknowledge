@@ -59,11 +59,12 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Chemistry POSN 2562 bank — first four waves, 2026-10-21
+### Chemistry POSN 2562 bank — complete, 2026-12-09
 
 - Branch/worktree: `codex/posn-chemistry-2562`, `.worktrees/posn-chemistry-2562/`.
 - Source: `chemistry/level/upper-secondary/posn-chemistry/posn1-62-chemistry.pdf`, 17 pages, 60 multiple-choice and 15 written questions. Extraction counted all 75. Its public mirror matched the bank LFS object's SHA-256 exactly when private Git LFS credentials were unavailable.
 - **66/75 reviewed:** all Part I questions 1–60 and Part II questions 61–66 have independent solvers, three variants each, generators, named mistakes, and knowledge claims. The private digest contains concise paraphrases of those sixty-six; public sheet metadata contains only reviewed items. The q12 reaction table was checked against its figure crop and restated in text.
+- **75/75 complete (2026-12-09):** written questions 67–75 are added: C–Cl bond count, N–O cations and O–Cl anions from configurations, air-bag N₂ volume, vapour molar mass, mass percentage in XZ₂, two-step yield, nitrate mass balance for impurity, mixed-solution [Cl⁻], and the molecular formula from boiling-point elevation. The paper has no answer key; every answer was solved and checked by a second route (see the session entry in §6).
 - Q3's source assumes adjacent electronic gaps shrink as n rises; the generated question states the hydrogen-like model explicitly. Questions 17 and 25 were read from their page figures and recast as textual structures. Q20 narrows the oxoanion claim to exclude O–F and O–O bonds. Q32, Q36 and Q39 figures were read from rendered pages and expressed in the stems; Q35 supplies Z vapor pressure and states the vapor-curve assumption used for its boiling order. Q54 names benzene as the requested solute; Q61 uses the verified Tc configuration; Q62 specifies an average N oxidation state in N₂O; Q64 records all three net ionic equations; Q66 transcribes the bond-energy table. The bank entry remains `PARTIAL 66/75` at the converted stage. Targeted wave checks passed; the full suite is deferred until all 75 questions are digested.
 
 ### Chemistry POSN 2561 bank — complete, 2026-10-21
@@ -129,18 +130,17 @@ Maintainer cadence (2026-11-16): for sets-only sheet digestion, implement roughl
 
 ### Physics POSN bank — 2026-10-17
 
-**Current status — 2026-12-02:** 31 of 33 manifest papers complete.
+**Current status — 2026-12-09:** all 33 manifest papers complete.
 
 | Paper group | Status | Verified generators / variants | Remaining work |
 |---|---|---|---|
 | Nine camp-1 selection papers, 2560–2562 and 2564–2569 | Complete | See individual records below | None |
 | TPhO 2545–2565 | Complete | See individual records below | None |
 | TPhO 2566 | Complete; both question entries green | 48 / 144 | None; full-suite issues resolved by focused reruns |
-| TPhO 2567 | Partial; theory entry remains `converted` | 20 / 60; 20/20 reviewed items claimed | Theory problem 3, then experimental paper and completed-paper full suite |
-| TPhO 2569 | Pending | — | Review and digest the paper |
+| TPhO 2567 | Complete; both question entries green | 44 / 132 | None |
+| TPhO 2569 | Complete; both question entries green | 37 / 111 | None |
 
-Next source pages: TPhO 2567 theory problem 3 (properties of matter),
-question pp. 7–10. The counts for 2567 cover reviewed items only, not the
+The POSN physics manifest is fully digested. The counts for 2567 cover reviewed items only, not the
 whole paper. Wave-by-wave evidence and validation follow below and in §6.
 
 - Scope: `physics/level/upper-secondary/posn-physics/MANIFEST.json` lists 33 papers (135 PDF components,
@@ -3565,3 +3565,216 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Added a current-status table above the historical physics wave records and corrected the obsolete branch/worktree reference. Completion remains 31/33 manifest papers; TPhO 2567 remains partial at 20 generators, 60 variants and 20/20 reviewed-item claims. Next is theory problem 3, then the experimental paper; TPhO 2569 is pending.
 - Reconciled the private bank README with these records and linked the latest source reviews. Generated set guides already list 48 TPhO 2566 and 20 TPhO 2567 generators, so they need no regeneration. This update changes documentation only; prior wave validation remains the evidence for the generators.
 - Publication scope: the existing physics commits and these documentation updates on the current main and bank branches. Unfinished mathematics/transcript changes remain uncommitted.
+
+### 2026-12-09 — TPhO 2567 properties-of-matter wave (theory problem 3)
+
+- Reviewed theory problem 3 a–l, question pp. 7–10 and official solution pp. 12–15, including the simple-cubic hard-sphere crystal figure (one molecule per cube of side 2R, as the solution uses) and the f≈1.5A^(1/5) exponent, which the text layer garbles. Thirteen generators (`phys.tpho2567_q21`–`q33`): c splits r_min for a given η and the η that gives r_min=k·a₀ (source k=1 → 2π); i and j are separate (β given, and L given). The theory paper is now complete: 33 solvers/generators, 99 variants, 33/33 items claimed. The paper stays PARTIAL at converted stage until the experimental paper is digested.
+- Every printed answer was re-derived (SymPy plus numbers): η=2π, Ry=mₑe⁴/(8ε₀²h²), Pₛ=h²/(16π³mₑr⁵)=2.35×10¹² Pa at 0.529 Å, ρ=0.418·A^(2/5) g/cm³, β=0.00717, H_E=15.9 km, the H/a₀ formula, and H_M/H_E=2.11. From the supplied constants a₀ is 0.531 Å and Ry is 13.53 eV; stems that use the printed 0.529 Å or 13.6 eV say so. Part j reduces to H=L/g (β and the molecule mass cancel); this is the q31 cross-check. Part d is generalised to hydrogen-like ions (+Ze, Z=2–5), and Z=1 is regression-tested.
+- Independent checks: de Broglie speed route, Coulomb-work quadrature, golden-section minimisation of E(r), bisection on η, a finite difference in V for the pressure, the π/6 packing-fraction route for density, unit-chain β, lift-energy bisection, and building the planet (M, ρ, R, g) for k and l. Stems are re-derived from their printed numbers over 100 seeds per set.
+- Nine knowledge units in the new `otk/knowledge/physics/matter-from-fundamental-constants.json` (topic สมบัติของสสารจากค่าคงตัวมูลฐาน), written by the byte-idempotent `docs/for_admin/sheet_digestion_tpho2567_matter.py`. Knowledge validation: 2,290 units in 1,119 topic files, zero problems. Catalog: 6,106 sets, and every earlier golden record is unchanged.
+- Validation: `sheetpipe verify` gives 33/33 solvers green, 99 variant runs, no missing independent checks. 28 wave tests and 13/13 per-set checks pass, plus the combined registry batch (provenance, safety, golden draws, science curriculum/stage, layout, characterization, Z-pinch: 15,481 passed) and `test_sheetpipe*` (9,413 passed, 17 skipped). Ruff and whitespace checks pass. The MCQ cue audit is clear for all 13 keys, after q31's ÷1000 slip (same digits as the answer) was replaced with the ×13.6 β slip.
+- No source artwork or copied question text ships. Private review: `_notes/tpho2567-wave3/`. Canonical PDFs go back to LFS pointers after the wave. Next: the TPhO 2567 experimental paper, then the completed-paper full suite. Manifest completion remains 31/33.
+
+### 2026-12-09 — Complete TPhO 2567 with the rolling-friction laboratory
+
+- Reviewed the experimental paper (7 pp.) and its solution/marking scheme (14 pp.): a steel ball on parallel rails (ε₁), a rubber ball with rolling friction (ε₂ and d/R with error bars), and the unstable equilibrium on non-parallel rails (C). Eleven generators (`phys.tpho2567_q34`–`q44`) use explicitly synthetic readings. Each solver's PARAMS are the official table, so the source values are regression-tested. Design-only tasks (how to change the angle, the table layout, drawing error boxes) have no single numerical answer; their computational cores are generated instead.
+- Unweighted least squares with intercept on the official tables gives slopes of 4.48, 3.59 and 0.849 cm, against the hand-drawn 4.51, 3.646 and 0.833. So ε₁=1.18 (1.17), ε₂=1.72 (1.68), d/R=0.0094 (0.0097) and C=0.679 (0.666); stems name the fit. The printed Δt̄=0.032 s, Δa=0.0013 m/s² and k=1.90 are reproduced exactly. The theory note's ε₁ is (2/5)k²=1.11 (its expression shows k, its value is k²). C=1/√2 was derived independently from the peak of the centre height with β=2θ.
+- Checks: bisection for a, numpy lstsq/polyfit, the energy route about the contact line for ε, numpy sample std, finite-difference error propagation, bisection for the line's root and k=1/cos of the contact half-angle, the law of cosines for β, and bisection on dz/dℓ for x_cm. A noise-free synthetic table recovers its hidden ε₂ and d/R. Stems are re-derived from their printed numbers over 100 seeds per set.
+- Seven knowledge units in the new `otk/knowledge/physics/rolling-friction-twin-rails.json`, written by the byte-idempotent `docs/for_admin/sheet_digestion_tpho2567_rolling.py`, claim all 11 items against the experiment PDF. Knowledge validation: 2,297 units in 1,120 topic files, zero problems. The paper is complete: 44 generators (33 theory, 11 laboratory), 132 variants, 44/44 claimed, `sheetpipe verify` 44/44 green. Both question entries are `green`; the two solution PDFs are indexed as `ignored` supporting material. Catalog: 6,117 sets, and every earlier golden record is unchanged.
+- Validation: the targeted lab batch passed (11/11 per-set; 21,724 registry/paper tests). Completed-paper full suite: 65,433 passed, 17 skipped, 1 failed. The failure was the new private experiment digest missing `sha256`; after the fix `test_sheetpipe_bank.py` passes (23), and the bank, characterization and sheet-pipeline rerun gives 9,416 passed. Ruff and whitespace checks pass. The cue audit is clear for all 11 keys after q34's ×100 slip was replaced with a=s/(2t²).
+- `sheetpipe knowledge coverage --mark` also promoted the unrelated `posn1-62-chemistry.pdf`; that change was reverted to keep this contribution to one paper, and it is worth a separate look. Private review: `_notes/tpho2567-wave4/`. Manifest completion: 32/33; next is TPhO 2569.
+
+### 2026-12-09 — Complete POSN 2562 chemistry (written questions 67–75)
+
+- Added nine solvers/generators, `chem.posn2562_q67`–`q75`, for the remaining written questions; the paper has no answer key. Answers: 5.42×10²⁴ C–Cl bonds (9.00 mol), NO⁺/NO₂⁺ with ClOₓ⁻, 168 L, M=mRT/(PV), 14.3%, 58.0 g, 22.0%, 0.250 mol/dm³, C₈H₁₂N₂O₄. Q67's printed equation (CH₄+Cl₂→CHCl₃+H₂) is unbalanced; only the carbon balance is used. Q68 is open-ended and recast as a choice. Q70's symbolic answer uses authored numbers. Q73's equations (73.1) are in the hint, and its percentage (73.2) is generated.
+- Checks: bond-list counting, an N-atom balance, PV=nRT for moles first, bisection on the X₂Z percentage, the process run forward with bisection, a nitrate mass-gain route, an ion inventory, and the best-fitting multiple by predicted boiling point. SymPy confirms Z=3X → 1/7 and M=200. `test_posn2562_chemistry_written.py` re-derives each answer from the numbers printed in the stem.
+- Nine knowledge files (`otk/knowledge/chemistry/posn2562-q67…q75-knowledge.json`), one per question as in earlier waves. Coverage: 75/75 claimed; `sheetpipe verify`: 75/75 green, 225 variant runs. The bank entry is `green`, and its note says COMPLETE 75/75. Catalog: 6,126 sets (stacked on TPhO 2567), with every earlier golden record unchanged.
+- Cue audit: the six numeric sets first showed a rank cue, because their three authored slips always sat on one side. They now set `invent_numbers` so the balancer adds near values on the short side. Q68 first showed a convergent cue; its options were laid out so each wrong one fails differently. All nine are clear.
+- Validation: 9/9 per-set checks, 20 own tests, and the registry batch (21,620 passed). Full suite: 65,268 passed, 17 skipped, 0 failed. Ruff and whitespace checks pass.
+- `fix/coverage-mark-partial` keeps any note starting "PARTIAL" ("PARTIAL n/m:" with n<m, or "PARTIAL PAPER:") at `converted` when stages are marked, so a partly digested paper is no longer promoted by another sheet's wave. Private review: `_notes/posn2562-chemistry-written/`.
+
+### 2026-12-09 — TPhO 2569 heat-engine wave (theory problem 1)
+
+- Reviewed theory problem 1 a–h (question pp. 1–3, official solution pp. 1–4): a Carnot engine whose piston moves at a finite mean speed, then an endoreversible engine limited by heat conduction. Every printed answer was re-derived: η=1−T_C/T_H; Q_H=RT_H ln(V_b/V_a); W=R(T_H−T_C)ln α; τ=2(V_c−V_a)/(Av̄); f=(1−1/β)ln α/(2(β^{3/2}α−1)); β*=5/3, η*=2/5; g=η′(η−η′)/(4(1−η′)); η′*=1−√(1−η).
+- Eight generators, `phys.tpho2569_q01`–`q08` (`otk/sets/physics/olympiad/tpho2569.py`). Symbolic answers are generated with authored numbers. Part a (a proof) applies the entropy balance numerically. Part f generalises γ: for α≫1 the same maximisation gives β*=γ, so draws vary γ rather than always asking for 2/5. The sketches of P(β) and P(η′) are not generated.
+- Independent checks: bisection on the entropy balance, Simpson quadrature of p dV over all four legs, the four piston strokes summed through V_d=V_aV_c/V_b, a whole cycle in SI units for P, golden-section maximisation, and bisection on the conduction balance for T_H′. SymPy confirms e, β*=γ, g and η′* in `otk/tests/test_tpho2569_engine.py`, which also re-derives every drawn answer from its stem.
+- Knowledge: four units in the new `otk/knowledge/physics/finite-time-heat-engines.json`, written by the idempotent `docs/for_admin/sheet_digestion_tpho2569_engine.py`. `sheetpipe verify`: 8/8 green, 24 variant runs. Coverage 8/8. The bank entry is `converted` with a "PARTIAL PAPER:" note, and `knowledge coverage --mark` left it there.
+- Cue audit clear for all eight. Validation: 8/8 per-set checks, 18 wave tests, and the registry/sheetpipe batch (31,277 passed). Ruff and whitespace checks pass. Catalog: 6,134 sets.
+- Private review: `_notes/tpho2569-wave1/`. Next: theory problem 2 (graphene hydrodynamics), question pp. 4–7.
+
+### 2026-12-09 — TPhO 2569 graphene wave (theory problem 2)
+
+- Reviewed theory problem 2 a–i (question pp. 4–7, official solution pp. 5–8): Ohmic and viscous (hydrodynamic) electron flow in an infinitely long graphene channel, then Joule heating with the edges held at T₀. All printed answers re-derived: j=ne²Eτ/m (uniform, against E); I=ne²Eτw/m; j(y)=ne²E(w²/4−y²)/(2νm) (parabolic); I/w=ne²Ew²/(12νm); ΔT̄=ne²E²τw²/(12ηm) and ne²E²w⁴/(120νηm).
+- Part g: the graph's σ axis is in (kΩ)⁻¹=10⁻³ S. The slope 1.9/0.25=7.6 (kΩ)⁻¹/μm² gives ν=0.309 m²/s against the printed ≈0.3. Reading kΩ⁻¹ as 1000 S (off by 10⁶) is a named slip.
+- Nine generators, `phys.tpho2569_q09`–`q17`. Parts b and e (pick the momentum-density picture) are text choices among described profiles. Each distractor is a named mistake: the wrong sign of the charge, the viscous shape in Ohmic flow, or the peak at the edges.
+- Independent checks: the Drude equation relaxed to steady state, Simpson integration of the profiles, finite-difference (Thomas) solutions of the viscous and heat equations, bisection on ν against an integrated σ, and classification of the grid profile for b/e. SymPy `dsolve` re-derives d, f, h and i in `otk/tests/test_tpho2569_graphene.py`, which also re-derives each numeric draw from its stem.
+- Cue audit: q11 (power-of-ten slips kept the answer's digits) and q13 (the answer's text sat in the middle of the others) were convergent; their distractors were replaced, and all nine are clear. `test_variants_actually_move_the_constants` caught b/e variants that repeated the defaults; they now vary a signed field and τ or ν.
+- Knowledge: four units in the new `otk/knowledge/physics/graphene-electron-hydrodynamics.json` (`docs/for_admin/sheet_digestion_tpho2569_graphene.py`). `sheetpipe verify`: 17/17 green, 51 variant runs; coverage 17/17; the bank entry stays `converted` (PARTIAL PAPER). Catalog: 6,143 sets. Private review: `_notes/tpho2569-wave2/`. Next: theory problem 3 (boomerang), question pp. 8–11.
+
+### 2026-12-09 — TPhO 2569 boomerang wave (theory problem 3); theory paper complete
+
+- Reviewed theory problem 3 a–j (question pp. 8–11, official solution pp. 9–13): a four-plate cross boomerang. All printed answers re-derived: I=Mℓ²(β²+4)/12; p=1, q=2; v_t=ωr+v cos θ; F=ρC_Lβℓ²(⅔ω²ℓ²+v²) (α=⅔,0,1, independent of θ); τ=⅔ρC_Lβℓ⁴ωv (λ=0,⅔,0); Ω=8ρC_Lβℓ²v/(M(β²+4)cos φ); R=M(β²+4)cos φ/(8ρC_Lβℓ²); a faster throw lowers φ through F sin φ=Mg, so R grows.
+- Ten generators, `phys.tpho2569_q18`–`q27`. Adaptations: b also uses power and mass-flow left-hand sides; d asks for the upper/lower tip ratio (v+ωℓ)/(v−ωℓ), because within the model the side wings have v_t→0 near the hub, so "slowest at the lower tip" holds only along the vertical wings; g asks for the lines of L and τ (the sign of τ depends on the figure's axes); j gives R₂/R₁=cos φ₂/cos φ₁ at fixed spin.
+- Independent checks: a 2-D Simpson integral of r² dm over the plates, a brute-force search of dimension exponents, velocity vectors projected onto each wing, the four wings' lift and torque vectors integrated strip by strip, Ω=τ/(Iω cos φ) from those integrals, R=v/Ω, and bisection for φ in the vertical balance. SymPy re-derives a, b, e, f, h and i in `otk/tests/test_tpho2569_boomerang.py`, which also re-derives each numeric draw from its stem.
+- Cue audit clear for all ten. q18's "thin rod about its end" slip (Mℓ²/3) was within 1% of the answer for β≪1, so it was replaced by the parallel-axis distance slip (ℓ for ℓ/2).
+- Knowledge: five units in the new `otk/knowledge/physics/boomerang-dynamics.json` (`docs/for_admin/sheet_digestion_tpho2569_boomerang.py`). `sheetpipe verify`: 27/27 green, 81 variant runs; coverage 27/27. The theory question entry is `green` with a COMPLETE note, and the official solution is `ignored` as supporting material. Catalog: 6,153 sets. Validation: 27/27 per-set checks and the registry/sheetpipe batch (31,529 passed); Ruff and whitespace pass.
+- A one-line edit truncated `tpho2569.py` during this wave (it opened the file for writing before reading it). The module was restored from the wave-2 commit and the wave-3 code re-applied; the batch above ran on the restored file.
+- Private review: `_notes/tpho2569-wave3/`. Next: the experimental paper.
+
+### 2026-12-09 — TPhO 2569 semiconductor laboratory; TPhO 2569 complete
+
+- Reviewed the experimental paper (9 pp.) against the official solution and marking scheme (23 pp.): parts 0–3, which cover the meter-error rule, a 20-resistor voltage divider, a Zener diode in forward and reverse bias, and an n-channel JFET in the ohmic and saturation regions.
+- Ten generators, `phys.tpho2569_q28`–`q37`:
+  - meter error ±(a%+k digits);
+  - V_iB along the divider;
+  - the ideality factor n from ln I against V_d;
+  - ΔI from V_R and R_z;
+  - the Zener dynamic resistance from the two highest points;
+  - R₀ from the ohmic slope;
+  - V_P and R₀ from the 1/R_DS line;
+  - I_DSS and V_P from the √I_DS line.
+- The readings in the draws are synthetic and the stems say so. Fits are unweighted least squares with an intercept.
+- On the official tables, least squares gives values that differ from the solution's hand-drawn lines. Each is recorded in its sheet item:
+  - n = 1.06 (printed 1.1 ± 0.1);
+  - R₀ = 61.7 Ω (printed 60.0);
+  - V_P from 1/R_DS = −1.55 V (printed −1.80; the −978 mV point lies off the drawn line);
+  - I_DSS = 18.4 mA (printed 18.1);
+  - V_P from √I_DS = −1.817 V (printed −1.82).
+- Independent checks:
+  - closed-form least squares in the solvers against `numpy.polyfit` in other units;
+  - a Kirchhoff current sum for the divider;
+  - display-count arithmetic for the meter;
+  - numeric partial derivatives for ΔI.
+  - SymPy re-derives the three linearisations in `otk/tests/test_tpho2569_lab.py`, which also re-derives every draw from its stem.
+- Cue audit: q34 and q37 were flagged as convergent because the sign-slip distractor (+V_P) almost matched the answer. That slip was replaced by a half-way reading (V_GS where R_DS doubles, or where √I_DS halves); the audit is now clear for all ten.
+- Knowledge: five units in the new `otk/knowledge/physics/semiconductor-device-characteristics.json` (`docs/for_admin/sheet_digestion_tpho2569_lab.py`).
+- Results:
+  - `sheetpipe verify` is green for 37/37 with 111 variant runs; coverage is 10/10.
+  - The experiment question entry is `green`; the official solution is `ignored`.
+  - Catalog: 6,163 sets.
+  - Targeted batch: 31,578 passed.
+- **TPhO 2569 complete; all 33 manifest papers are digested.** Private review: `_notes/tpho2569-lab/`.
+
+### 2026-12-09 — exam-venue mathematics papers to `green` (pilot)
+
+- Goal: take the 143 `extracted` exam-venue mathematics papers (3,708 items) to `green`. As for the national papers, a paper is green once its own package under `otk/sheets/` has one verified solver per question. Items may leave `generator` empty; problem sets for these papers' knowledge units are tracked separately (`sheetpipe plan`).
+- Function-valued answers (ODE solutions, inverse transforms, potentials) are recorded as coefficient tuples on a basis that the item's `note` states, and each note quotes the printed answer.
+- The `check` routes live in `otk/sheets/_shared/calculus.py`:
+  - Gauss–Legendre quadrature, integrating in the other order or coordinate system;
+  - RK4 integration followed by a least-squares projection onto the basis;
+  - line integrals for exact equations;
+  - residues for inverse Laplace transforms.
+  `solve` never uses them.
+- Pilot: the three Suranaree 103105 Calculus III finals (`sut73100_math`, `sut73101_math`, `sut73106_math`; 17 items).
+  - Every printed answer is reproduced, and `verify` passes with 51 variant runs.
+  - `bank scan` moved the three records to `green`.
+- Suranaree, all fifteen papers (2026-12-09): `sut73092`, `sut73100`, `sut73101`, `sut73103`, `sut73106`, `sut73108`, `sut73110`, `sut73112`, `sut73114` (Calculus III), `sut72892`, `sut72893`, `sut72895`, `sut72901`, `sut72906` (Calculus II) and `sut29993` (Calculus I with numerical methods); 464 items, all `green`.
+  - Later papers reuse earlier families by import (`from otk.sheets.sut72895_math.q24 import check, solve` with the item's own PARAMS); per-sheet helpers (`_lines`, `_planes`, `_meet`, `_pf`, `_crit`) are shared the same way.
+  - Option items whose options are formulas (antiderivatives, lines, planes) are answered as the tuple of correct options: `solve` compares with the derived form, `check` differentiates or substitutes numerically.
+  - Where the key is blank or disagrees, the solver records the derived answer and the item's note says why: e.g. `sut72895` q22 (key gives the line's own direction as perpendicular), `sut72901` q44 (four options are perpendicular), `sut72906` q46 and q50 and `sut72901` q56 (printed point not on the curve or surface), `sut73114` q12/q16 (all options drop the factor on the constant).
+  - Exam-venue stages now: 15 green, 9 generated, 128 extracted, 15 ignored. Next: Burapha (39), Suan Sunandha (26), MWIT/KVIS and the rest.
+- Burapha, first sixteen of thirty-nine papers (2026-12-09), 368 items:
+  - Papers: all eight 302281/30228159 ODE papers (`buu73248`–`buu73255`), five 302114 Calculus for health science papers (`buu73217`–`buu73221`, `buu73223`), the 2565 calculus final (`buu73214`) and Engineering Mathematics 3 midterm 1/2565 (`buu73246`).
+  - No Burapha paper prints a key: each item's note says the answer is the transcriber's worked answer, which `solve` re-derives and `check` confirms. Where the transcriber left an item blank or erred, the derived answer is recorded with a note: e.g. `buu73214` q11 (+ 2 cos x, not + cos x), `buu73251` q13 (solved as printed, constant 81), `buu73253` q17 (Fourier transform convention), `buu73252` q15 and `buu73218` q4.
+  - New per-sheet helpers, imported by later papers:
+    - `buu73255_math`: `_lap` (piecewise transforms by quadrature; fixed-Talbot inversion with delays, delta weights and a shift past right-half-plane poles), `_sing` (regular and irregular singular points), `_series` (power-series recurrences), `_form` (the form of y_p).
+    - `buu73248_math._euler`: Cauchy–Euler exponents from samples in ln x.
+    - `buu73252_math._class`: ODE/PDE, order, degree and linearity, measured from the residual.
+    - `buu73214_math._anti`: antiderivatives by fitting quadrature values.
+    - `buu73246_math._conv`: numeric evidence for series tests, and Taylor coefficients by Cauchy integral.
+    - `buu73217_math._num`: Richardson-extrapolated derivatives and limits.
+  - Graph sketches are recorded as their key features (vertex, intercepts, parabola coefficient, jump), and definitions as their conditions applied to a worked function.
+  - Exam-venue stages now: 31 green, 9 generated, 112 extracted, 15 ignored. Next: the remaining 23 Burapha papers (calculus, Engineering Mathematics I–III, 73294/73295), then Suan Sunandha.
+- Burapha, twenty-one more papers (2026-12-09), 531 items:
+  - Papers: calculus (`buu73210`, `buu73212`, `buu73213`, `buu73216`, `buu73295`), Engineering Mathematics I (`buu73224`, `buu73225`, `buu73227`, `buu73229`–`buu73232`), II (`buu73233`, `buu73234`, `buu73237`, `buu73238`) and III (`buu73239`, `buu73240`, `buu73242`, `buu73243`, `buu73245`).
+  - Set aside, not green: `73228` (item 11's graph is a blank grid) and `73294` (items 9–11's graph is a blank grid; checked on the page). The verifier has no way to mark an item unsolvable, so these wait for a decision.
+  - Corrections and readings, each noted in its sheet:
+    - Transcriber errors corrected: `buu73216` q21, `buu73230` q9 and q17, `buu73237` q4 (arc-length integrand (2x² − 1)), and `buu73240` q12 (the paper prints (x + 3)ⁿ/(2n), so −4 ≤ x < −2).
+    - Ambiguous items keep every reading: `buu73237` q6 (trapezoid and midpoint), `buu73238` q16 (M_x and I_x), and `buu73295` q18 (the shading does not print: the areas from x = −1 and from x = 0).
+    - Fourier transforms (`buu73239` q6, `buu73242` q6, `buu73245` q6) use Kreyszig's 1/√(2π) convention, which the course cites.
+    - Homogeneity of nonlinear PDEs is not recorded where it depends on convention (`buu73242` q17, `buu73245` q21).
+    - Items that ask only for bounds or an unevaluated integral record its value.
+  - New per-sheet helpers:
+    - `buu73239_math`: `_roots` (ODE bases from characteristic roots, recovered numerically from the polynomial) and `_pde` (linear and semilinear PDEs, by affinity tests on random jets of the residual).
+    - `buu73242_math._pde` and `buu73245_math._pde` add quasilinear and homogeneity.
+    - `buu73237_math._polar`: polar-graph signatures (lobes, tips on an axis, direction of greatest extent).
+    - `buu73240_math`: `_verdict` (series verdicts from integral growth) and `_alt` (absolute versus conditional convergence).
+    - `buu73230_math._poly`: polynomial monotonicity, extrema and concavity.
+    - Integrals with square-root endpoints are checked after a trigonometric substitution so Gauss quadrature stays accurate.
+  - Exam-venue stages now: 52 green, 9 generated, 91 extracted, 15 ignored. Next: Suan Sunandha (26), then MWIT/KVIS and the rest.
+- Suan Sunandha, all twenty-six papers (2026-12-09), 498 items:
+  - Papers: Mathematics 1 and 2 (MAP1402/MAP1403: `ssru72718`, `ssru72719`, `ssru72730`, `ssru72732`), abstract algebra (MAC3310/MAP2403: `ssru72745`–`ssru72753`, `ssru72755`) and mathematical analysis (MAC3309/MAC3310/MAP2406: `ssru72761`, `ssru72762`, `ssru72764`–`ssru72773`).
+  - Proof items follow the posnnat precedent: the answer is a verdict or the quantity that drives the proof (a least gap, a Lipschitz constant, a limit, an index), and `check` confirms it by brute force. Group claims are checked over every group table of order ≤ 6 or every subgroup of S3, S4, D4 and A4; ring claims over Z_n and small products; inequalities over exact grids; limits and series by values far out, Richardson extrapolation or block ratios.
+  - Where the printed key and the computation disagree, the computed answer is recorded with a note, e.g. `ssru72750` q08 (the key's n = 5 is wrong). Permutation products the paper leaves unoriented (`ssru72753` q05, q18) are read right to left, as the course's printed keys compose.
+  - Two opinion essays in `ssru72755` (items 10.1 and 10.2) have no mathematical answer and are left out of its `sheet.json`; the bank digest keeps them. `ssru72771` q07 asks to estimate an integral that the given data do not determine; its substitution's factor and limits are recorded.
+  - New per-sheet helpers, imported by later papers: `ssru72745_math._grp` (group tables, permutations, closures), `ssru72746_math._mask` and `_quad` (subrings and ideals of matrix rings, Z[√−d]), `ssru72747_math._units` (Z_n*), `ssru72753_math._perm` (cycle products by tuples and by tracing) and `ssru72761_math._ana` (rational limits by degree and sign analysis, and their numeric readings).
+  - Full suite after the batch: 77,195 passed, 95 skipped; Ruff clean.
+  - Exam-venue stages now: 78 green, 9 generated, 65 extracted, 15 ignored. Burapha `73228` and `73294` still wait on their blank graphs. Next: MWIT/KVIS and the school pre-tests.
+- KVIS and MWIT M.4 entrance papers (2026-12-09), 13 papers, 253 items green:
+  - Papers: KVIS `kvis10035`, `kvis8515`, `kvis9694`; MWIT `mwit3891`, `mwit11349`, `mwit8519`, `mwit8352`, `mwit8353`, `mwit8354`, `mwit8355`, `mwit10507`, `mwit10523`, `mwit10526`. Level `สอบเข้า ม.4`.
+  - Most are recollections (จากความจำ) or tutor scans of the same few exams. A later copy re-exports the first copy's solvers with its own values (`mwit10507` and `mwit10523` from `mwit8353`, `mwit8519` and `mwit8354`; `mwit10526` from `mwit8352`), so one exam has one solver.
+  - Items left out of `sheet.json` (the bank digest keeps them): a recollection that is incomplete, contradicts itself, has no question, or whose derived answer matches none of its printed options, and items whose figure cannot be rebuilt. Each paper's commit lists its left-out items and why. An item the stem leaves open but that has a small set of readings keeps every reading as a tuple instead (e.g. `mwit8519` q14).
+  - Full suite after the batch: 78,626 passed, 108 skipped; Ruff clean.
+- School papers (2026-12-09): `nud29931` (NUD Prep Test 2019, level `สอบเข้า ม.1`, 28 of 30), `posnbkk4318480` (POSN camp 1 2561, the same exam as `posn2561_math`: it re-exports those solvers and records this copy's other readings of items 3 and 26), `roiet30904` (Roi-Et Pre-Gifted 2568, `สอบเข้า ม.1`, 37 of 40).
+  - Exam-venue stages now: 94 green, 9 generated, 49 extracted, 15 ignored. Next: Khon Kaen NETSAT, PSU PMC, PCSHS, Samsen, Satriwithaya, Srinakharinwirot Patumwan, Stri-Siriket, Suankularb, Triam Udom.
+- Khon Kaen University NETSAT recollections (2026-12-09), 6 papers, 194 items green, level `สอบเข้ามหาวิทยาลัย`:
+  - Papers: `kku23631` (2569, 34/34), `kku30346` (2/2569, 40/40), `kku46` (2569/1, 31/34), `kku30593` (2567, 31/32), `kku52` (Aug 2567, 29/30), `kku74498` (Feb 2567, 29/33).
+  - The recollections repeat two exams with other numbers: `kku46` re-exports `kku23631`'s solvers, `kku74498` re-exports `kku30593`'s, each with its own values and variants.
+  - Left out under the same policy as the KVIS/MWIT batch (listed in each commit): cube colourings that depend on whether rotations count as the same, cut-off or inconsistent items, an essay proof and an under-determined figure.
+  - From this batch on, each paper runs only the targeted test batch; the full suite is left for shared-code changes or a release.
+  - Exam-venue stages now: 100 green, 8 generated, 44 extracted, 15 ignored. Next: PSU PMC, PCSHS, Samsen, Satriwithaya, Srinakharinwirot Patumwan, Stri-Siriket, Suankularb, Triam Udom.
+- PSU Mathematics Competition (PMC) papers (2026-12-09), 7 papers, 277 of 280 items green:
+  - Papers: `psu7869` (2567 ประถมปลาย), `psu7870` (2567 ม.ต้น), `psu7871` (2567 ม.ปลาย), `psu7872` (2568 ประถมปลาย, 39/40), `psu7873` (2568 ม.ต้น), `psu7874` (2568 ม.ปลาย, 38/40) and `psu29943` (2569 ม.ต้น). Levels `แข่งขัน ประถมปลาย`, `แข่งขัน ม.ต้น` and `แข่งขัน ม.ปลาย`.
+  - No paper prints a key: every answer is derived by `solve` and confirmed by `check`. Claim items return the true (or false) option numbers, as a tuple when several apply.
+  - Left out: `psu7872` q28 (nested squares and circles: the shading as described gives 4π/(π − 2), not the transcript's 8), `psu7874` q8 (statistics claims that turn on wording) and q30 (whether "decreasing on (−9, 7)" may skip x = −1; 3 and 4 are both choices).
+  - Recorded against the transcript: `psu7874` q35 counts 14 of 100 pairs, 7/50, not 14/50. `psu7873` q37 also fits m = 80, which is not a choice.
+  - Targeted batch per paper only.
+  - Exam-venue stages now: 107 green, 6 generated, 39 extracted, 15 ignored. Next: PCSHS, Samsen, Satriwithaya, Srinakharinwirot Patumwan, Stri-Siriket, Suankularb, Triam Udom.
+- PCSHS Science-Mathematics Test papers (2026-12-10), 6 papers, 149 of 161 items green:
+  - Papers: `pcshs13039` (2559 ม.ต้น, 25/30, level `แข่งขัน ม.ต้น`), `pcshs29920` (2568, 23/25), `pcshs30660` (2559 ป.6, 24/25), `pcshs3220` (2565 ป.6, 26/27), `pcshs3225` (2560 ป.6, 26/29) and `pcshs8441` (2566 ป.6, the Pre-test ชุดที่ 66 pages of the file, 25/25); the primary papers use `แข่งขัน ประถมปลาย`.
+  - No paper prints a key (3220 and 8441 carry handwritten tutor answers). Where the tutor and the stem disagree the stem wins: `pcshs3220` q5 is the family's 600 litres, not 120 per person, and q13 is the 210 km run, not the dial reading.
+  - Left out (listed in each commit): illegible or degraded stems (`pcshs13039` 1.5, 1.13–1.15, 2.8; `pcshs3225` 2.10), shading not visible in the scan (`pcshs3225` 1.5, 2.8), figures that do not fix the answer (`pcshs29920` 1.8 folding, 1.10 graph read by eye; `pcshs3220` q15 overlapping squares) and a stem with two readings (`pcshs30660` 1.7).
+  - Targeted batch per paper only.
+  - Exam-venue stages now: 113 green, 6 generated, 33 extracted, 15 ignored. Next: Samsen, Satriwithaya, Srinakharinwirot Patumwan, Stri-Siriket, Suankularb, Triam Udom.
+- Samsen Wittayalai ม.1 entrance pre-tests (2026-12-10), 4 papers, 119 of 122 items green, level `สอบเข้า ม.1`:
+  - Papers: `samsen31123` (Pre-Test 2568, 33/34), `samsen31202` (Pre-Test 2567, 2 ธ.ค. 66, 34/34), `samsen31203` (Pre-Test 2567, 3 ธ.ค. 66 special programme, 34/34) and `samsen3228` (2558, 18/20).
+  - `samsen31203` repeats 31202's questions with new numbers: 27 of its items re-export 31202's solvers with their own values.
+  - Left out: `samsen31123` q1 (the computed sum 506 matches no choice), `samsen3228` q17 and q18 (two readings, both printed as choices).
+  - Exam-venue stages now: 117 green, 6 generated, 29 extracted, 15 ignored. Next: Satriwithaya, Srinakharinwirot Patumwan, Stri-Siriket, Suankularb, Triam Udom.
+- Satri Withaya ม.1 entrance pre-tests (2026-12-10), 6 papers, 132 of 140 items green, level `สอบเข้า ม.1`:
+  - Papers: `satri22818` (2568, 20/20, printed key agrees), `satri23486` (2569 special programme, 22/25), `satri23488` (2569, 19/20), `satri23490` (2568 basic knowledge, 24/25), `satri3822` (2559, 28/30) and `satri3823` (2564, 19/20).
+  - Left out: figures the transcript describes too loosely to rebuild (`satri23486` q11, q12, q15; `satri23488` q9; `satri23490` q10; `satri3822` q6, q16) and `satri3823` q14 (its printed angle disagrees with its own data).
+  - Exam-venue stages now: 123 green, 6 generated, 23 extracted, 15 ignored. Next: Srinakharinwirot Patumwan, Stri-Siriket, Suankularb, Triam Udom.
+- Patumwan Demonstration School (Srinakharinwirot) ม.1 entrance papers (2026-12-10), 4 papers, 77 of 79 items green, level `สอบเข้า ม.1`:
+  - Papers: `swu23472` (2568 recollection, 20/21), `swu8367` (2560 with a Big Brain practice set, 19/19), `swu8455` (2555, 25/25) and `swu9861` (2569 recollection, 13/14). Every paper carries a teacher's or tutor's handwritten key; all agree with the derived answers.
+  - `swu8455` items 1–8 are the Big Brain set bound in 8367 and re-export those solvers.
+  - Left out: `swu23472` q9 (the answer is a picture of creases) and `swu9861` q14 (region adjacency of a figure).
+  - Exam-venue stages now: 127 green, 6 generated, 19 extracted, 15 ignored. Next: Stri-Siriket, Suankularb, Triam Udom.
+- Stri-Siriket Young Mathematicians Competition 2566 (2026-12-10), 5 papers, 212 of 225 items green:
+  - Papers: `ssk29646` (ม.3, 44/45), `ssk29647` (ม.2, 41/45), `ssk29648` (ม.1, 41/45) at level `แข่งขัน ม.ต้น`; `ssk29649` (ป.5-6, 41/45) at `แข่งขัน ประถมปลาย`; `ssk29650` (ป.3-4, 45/45) at a new level `แข่งขัน ประถมต้น`.
+  - No paper prints a key.
+  - Left out: inconsistent or misprinted data (`ssk29647` 1.12, 2.5; `ssk29648` 1.12), a stem-and-leaf where no statement holds as printed (`ssk29647` 1.22), a probability whose choices need an unstated model (`ssk29646` 1.31), two readings both printed (`ssk29649` 1.23), naming a congruence criterion (`ssk29647` 1.27), and figures that cannot be read fully (`ssk29648` 1.15, 1.19, 1.20; `ssk29649` 1.30, 1.31, 1.32).
+  - Exam-venue stages now: 132 green, 6 generated, 14 extracted, 15 ignored. Next: Suankularb, Triam Udom.
+- Suankularb Wittayalai ม.1 entrance pre-tests (2026-12-10), 8 papers, 192 of 210 items green, level `สอบเข้า ม.1`:
+  - Papers: `suan23482` (ครั้งที่ 11 GATE 2568, 24/25), `suan23484` (ครั้งที่ 12 regular 2569, 18/20), `suan31124` (ครั้งที่ 11 regular 2568, 19/20), `suan31126` (ครั้งที่ 8 2565, 28/30), `suan3205` (2562, 23/30), `suan3208` (2560, 29/30), `suan3226` (ครั้งที่ 7 2563, 28/30) and `suan3826` (ครั้งที่ 12 GATE 2569, 23/25).
+  - Printed worked answers (3205, 3208) agree with every derived answer except `suan3205` q19, which computes 12.1 baht but marks 1.21; 12.1 is recorded. `suan23482` q16 derives 5 where the transcript recorded 1.
+  - Left out: items that only ask to name a solid, property, chart type or likelihood (`suan3205` q9, q24–q26, q28–q30; `suan31126` q16; `suan3226` q22, q26), figures too blurred or dense to fix the answer (`suan31124` q16, `suan31126` q15, `suan3208` q21), impossible data (`suan3826` q8) and two readings both printed (`suan3826` q21), plus the items listed in the `suan23482` and `suan23484` commits.
+  - Targeted batch per paper only.
+  - Exam-venue stages now: 140 green, 6 generated, 6 extracted, 15 ignored. Next: Triam Udom.
+- Triam Udom Suksa ม.4 entrance papers (2026-12-10), 4 papers, 137 of 157 items green, level `สอบเข้า ม.4`:
+  - Papers: `tu3848` (2566, 29/30), `tu8548` (MathForTU 2565, 36/37), `tu8550` (MathForTU 2564, 41/44) and `tu3843` (TU89 2569 recollection, 31/46).
+  - No paper prints a key. `tu3848`'s choices are placeholders (111–444), so its answers are recorded as values. `tu8550` q15 re-exports `tu8548` q19. `tu3843` q29 records the computed choice 3 where the file highlights 4.
+  - The `tu3843` digest had doubled ข้อ 39 (its "1)"/"2)" case lines were read as sub-items); the transcript now reads "กรณีที่ 1:" / "กรณีที่ 2:" (bank commit 7b9d556b).
+  - Left out: `tu3843` items with a missing stem, expression or line (q13, q27, q34, q40, q42, q43, q45), a doubtful sign (q23), inconsistent data (q21, q36), an unreadable block count (q30), two choices fitting (q38, q44), an answer in no choice (q41) and a single surviving choice (q46); plus the items listed in the `tu3848`, `tu8548` and `tu8550` commits.
+  - Exam-venue stages now: 144 green, 6 generated, 2 extracted (Burapha 73228 and 73294, blocked on blank graphs), 15 ignored.
+- Burapha `73228` and `73294`, the two papers set aside for blank graphs (2026-12-10), 48 of 52 items green, level `มหาวิทยาลัย`:
+  - Papers: `buu73228` (30212159 Engineering Mathematics I, summer 2560, 25/26) and `buu73294` (30211764 Calculus, 1/2565, 23/26).
+  - Landed the way later papers were: the graph items are left out of the sheet rather than waiting for the verifier to mark them unsolvable. Left out: `buu73228` item 4 (4.1–4.4) and `buu73294` items 9.1–9.3, whose curve is missing from the PDF (only the grid prints).
+  - Sketch items are recorded by their key features, as in `buu73227`; derivatives as values at three sample points, checked with `buu73217_math._num`.
+  - Exam-venue stages now: 146 green, 6 generated, 0 extracted, 15 ignored. Every extracted exam-venue paper is green.
+- The six "generated" exam-venue papers (2026-12-10), 151 of 160 items green:
+  - Papers: `kvis12354` (MWIT/KVIS exponents compilation, 2/2, level `สอบเข้า ม.4`); the POSN Bangkok camp 1 selection papers `posnbkk11318` (2569, 28/30), `posnbkk23522` (2568, 27/30), `posnbkk23530` (2567, 30/30) and `posnbkk23532` (2566, 28/30), level `โอลิมปิก (สอวน.)`; and `yaso29580` (Yasothon Pittayakom M.3 talent contest 2569, 36/38, level `แข่งขัน ม.ต้น`).
+  - None prints a key. Every answer is re-derived by `solve` and confirmed by `check`. Figure items were read from rendered pages (e.g. `posnbkk11318` item 16, `posnbkk23532` items 23 and 25).
+  - Left out, each listed in its commit: `posnbkk11318` 5 and 20 (text says EA = 18, the figure 8); `posnbkk23522` 7, 19 and 25; `posnbkk23532` 15 (reads as a count or as the largest member) and 30 (the condition cannot hold as printed); `yaso29580` 1.13 (no real root as printed, but built to give 2) and 1.28 (blank denominators).
+  - `yaso29580` item 1.6's derived answer (7) is not among the printed choices.
+  - Exam-venue stages now: 152 green, 0 generated, 0 extracted, 15 ignored. Every exam-venue mathematics paper in the bank is green.

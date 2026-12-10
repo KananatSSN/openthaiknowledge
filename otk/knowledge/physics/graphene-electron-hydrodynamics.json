@@ -1,0 +1,108 @@
+{
+  "subject": "ฟิสิกส์",
+  "topic": "การไหลของอิเล็กตรอนในแกรฟีน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "phys.graphene_flow.ohmic_flow",
+      "kind": "procedure",
+      "title": "การไหลแบบโอห์มของอิเล็กตรอนในแผ่นสองมิติ",
+      "statement": "−neE=Π_x/τ ให้ Π_x=−neEτ สม่ำเสมอทั่วความกว้างและมีทิศตรงข้ามกับ E; j_x=−(e/m)Π_x=ne²Eτ/m และ I=j_x w (ใช้มวลยังผล m)",
+      "steps": [
+        "เขียนสมการเชิงอนุพันธ์ตามแนว y พร้อมเงื่อนไขขอบ",
+        "อินทิเกรตหาโปรไฟล์ แล้วอินทิเกรตอีกครั้งเพื่อหากระแสรวมหรือค่าเฉลี่ย"
+      ],
+      "sources": [
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 9
+        },
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 10
+        },
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 11
+        }
+      ],
+      "covered_by": [
+        "phys.tpho2569_q09",
+        "phys.tpho2569_q10",
+        "phys.tpho2569_q11"
+      ]
+    },
+    {
+      "id": "phys.graphene_flow.viscous_channel_flow",
+      "kind": "procedure",
+      "title": "การไหลแบบไฮโดรไดนามิกส์ (พอยเซย) ในช่องกว้าง w",
+      "statement": "neE=ν∂²Π_x/∂y² กับ j=0 ที่ y=±w/2 ให้ j_x=ne²E(w²/4−y²)/(2νm) เป็นพาราโบลา และ I/w=ne²Ew²/(12νm) ขึ้นกับ w² ต่างจากแบบโอห์มที่ I/w คงที่",
+      "steps": [
+        "เขียนสมการเชิงอนุพันธ์ตามแนว y พร้อมเงื่อนไขขอบ",
+        "อินทิเกรตหาโปรไฟล์ แล้วอินทิเกรตอีกครั้งเพื่อหากระแสรวมหรือค่าเฉลี่ย"
+      ],
+      "sources": [
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 12
+        },
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 13
+        },
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 14
+        }
+      ],
+      "covered_by": [
+        "phys.tpho2569_q12",
+        "phys.tpho2569_q13",
+        "phys.tpho2569_q14"
+      ]
+    },
+    {
+      "id": "phys.graphene_flow.viscosity_from_conductance",
+      "kind": "procedure",
+      "title": "หาความหนืดจากความชันกราฟสภาพนำไฟฟ้ากับ w²",
+      "statement": "σ=(I/w)/E=ne²w²/(12νm) กราฟ σ กับ w² มีความชัน s=ne²/(12νm) จึงได้ ν=ne²/(12ms) ระวังหน่วย (kΩ)⁻¹=10⁻³ Ω⁻¹ และ μm²=10⁻¹² m²",
+      "steps": [
+        "เขียนสมการเชิงอนุพันธ์ตามแนว y พร้อมเงื่อนไขขอบ",
+        "อินทิเกรตหาโปรไฟล์ แล้วอินทิเกรตอีกครั้งเพื่อหากระแสรวมหรือค่าเฉลี่ย"
+      ],
+      "sources": [
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 15
+        }
+      ],
+      "covered_by": [
+        "phys.tpho2569_q15"
+      ]
+    },
+    {
+      "id": "phys.graphene_flow.joule_heating_profile",
+      "kind": "procedure",
+      "title": "อุณหภูมิเฉลี่ยจากความร้อนจูลในแผ่นที่ขอบคงอุณหภูมิ",
+      "statement": "−η T''=j·E กับ T(±w/2)=T₀: แบบโอห์มได้พาราโบลา ΔT̄=ne²E²τw²/(12ηm); แบบไฮโดรไดนามิกส์ได้พหุนามกำลังสี่ ΔT̄=ne²E²w⁴/(120νηm) จึงขึ้นกับ w⁴",
+      "steps": [
+        "เขียนสมการเชิงอนุพันธ์ตามแนว y พร้อมเงื่อนไขขอบ",
+        "อินทิเกรตหาโปรไฟล์ แล้วอินทิเกรตอีกครั้งเพื่อหากระแสรวมหรือค่าเฉลี่ย"
+      ],
+      "sources": [
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 16
+        },
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Theory_Question.pdf",
+          "item": 17
+        }
+      ],
+      "covered_by": [
+        "phys.tpho2569_q16",
+        "phys.tpho2569_q17"
+      ]
+    }
+  ]
+}

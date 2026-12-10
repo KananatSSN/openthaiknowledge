@@ -1,0 +1,127 @@
+{
+  "subject": "ฟิสิกส์",
+  "topic": "สมบัติของอุปกรณ์กึ่งตัวนำ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "phys.semiconductor_lab.multimeter_uncertainty",
+      "kind": "procedure",
+      "title": "ค่าคลาดเคลื่อนจากมัลติมิเตอร์และการคำนวณกระแส",
+      "statement": "±(a%+k) หมายถึง a% ของค่าที่อ่านบวก k เท่าของความละเอียดของช่วงวัดนั้น; กระแส I=V_R/R มี ΔI/I=ΔV_R/V_R+ΔR/R",
+      "steps": [
+        "แปลงค่าที่อ่านจากมิเตอร์เป็นกระแสหรือความต้านทาน พร้อมหน่วยที่ถูกต้อง",
+        "จัดสมการให้เป็นเส้นตรง ฟิตด้วยกำลังสองน้อยที่สุด แล้วอ่านพารามิเตอร์จากความชันและจุดตัด"
+      ],
+      "sources": [
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Experiment_Question.pdf",
+          "item": 28
+        },
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Experiment_Question.pdf",
+          "item": 31
+        }
+      ],
+      "covered_by": [
+        "phys.tpho2569_q28",
+        "phys.tpho2569_q31"
+      ]
+    },
+    {
+      "id": "phys.semiconductor_lab.resistor_chain_divider",
+      "kind": "procedure",
+      "title": "วงจรแบ่งความต่างศักย์จากตัวต้านทานอนุกรม",
+      "statement": "ΔV_PB=R_y/(R_x+R_y)·ΔV_AB; ตัวต้านทานเท่ากัน 20 ตัว จุดถัดจาก R_i ได้ ΔV_iB=(20−i)/20·ΔV_AB",
+      "steps": [
+        "แปลงค่าที่อ่านจากมิเตอร์เป็นกระแสหรือความต้านทาน พร้อมหน่วยที่ถูกต้อง",
+        "จัดสมการให้เป็นเส้นตรง ฟิตด้วยกำลังสองน้อยที่สุด แล้วอ่านพารามิเตอร์จากความชันและจุดตัด"
+      ],
+      "sources": [
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Experiment_Question.pdf",
+          "item": 29
+        }
+      ],
+      "covered_by": [
+        "phys.tpho2569_q29"
+      ]
+    },
+    {
+      "id": "phys.semiconductor_lab.diode_ideality_fit",
+      "kind": "procedure",
+      "title": "หา ideality factor จากกราฟ ln I กับ V_d",
+      "statement": "เมื่อ e^{qV_d/(nk_BT)}≫1: ln I=qV_d/(nk_BT)+ln I_s เป็นเส้นตรง ความชัน q/(nk_BT) จึงได้ n=q/(k_BT·slope) (V_d เป็นโวลต์ T เป็นเคลวิน)",
+      "steps": [
+        "แปลงค่าที่อ่านจากมิเตอร์เป็นกระแสหรือความต้านทาน พร้อมหน่วยที่ถูกต้อง",
+        "จัดสมการให้เป็นเส้นตรง ฟิตด้วยกำลังสองน้อยที่สุด แล้วอ่านพารามิเตอร์จากความชันและจุดตัด"
+      ],
+      "sources": [
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Experiment_Question.pdf",
+          "item": 30
+        }
+      ],
+      "covered_by": [
+        "phys.tpho2569_q30"
+      ]
+    },
+    {
+      "id": "phys.semiconductor_lab.zener_dynamic_resistance",
+      "kind": "procedure",
+      "title": "dynamic resistance ของซีเนอร์ไดโอดในย่านเบรกดาวน์",
+      "statement": "R_d=ΔV/ΔI จากสองจุดที่ความต่างศักย์ผันกลับสูงสุด โดย I=V_R/R_z ไม่ใช่ V/I ของจุดเดียว",
+      "steps": [
+        "แปลงค่าที่อ่านจากมิเตอร์เป็นกระแสหรือความต้านทาน พร้อมหน่วยที่ถูกต้อง",
+        "จัดสมการให้เป็นเส้นตรง ฟิตด้วยกำลังสองน้อยที่สุด แล้วอ่านพารามิเตอร์จากความชันและจุดตัด"
+      ],
+      "sources": [
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Experiment_Question.pdf",
+          "item": 32
+        }
+      ],
+      "covered_by": [
+        "phys.tpho2569_q32"
+      ]
+    },
+    {
+      "id": "phys.semiconductor_lab.jfet_linearised_fits",
+      "kind": "procedure",
+      "title": "พารามิเตอร์ของ JFET จากกราฟเส้นตรง",
+      "statement": "ย่านโอห์มมิก: R₀ เป็นความชัน V_DS–I_DS ที่ V_GS=0 และ 1/R_DS=1/R₀−V_GS/(R₀V_P) ให้ R₀=1/จุดตัด, V_P=−จุดตัด/ความชัน; ย่านอิ่มตัว: √I_DS=√I_DSS(1−V_GS/V_P) ให้ I_DSS=จุดตัด², V_P=−จุดตัด/ความชัน",
+      "steps": [
+        "แปลงค่าที่อ่านจากมิเตอร์เป็นกระแสหรือความต้านทาน พร้อมหน่วยที่ถูกต้อง",
+        "จัดสมการให้เป็นเส้นตรง ฟิตด้วยกำลังสองน้อยที่สุด แล้วอ่านพารามิเตอร์จากความชันและจุดตัด"
+      ],
+      "sources": [
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Experiment_Question.pdf",
+          "item": 33
+        },
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Experiment_Question.pdf",
+          "item": 34
+        },
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Experiment_Question.pdf",
+          "item": 35
+        },
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Experiment_Question.pdf",
+          "item": 36
+        },
+        {
+          "sheet": "physics/level/upper-secondary/posn-physics/tpho-69-physics/TPhO2026_Experiment_Question.pdf",
+          "item": 37
+        }
+      ],
+      "covered_by": [
+        "phys.tpho2569_q33",
+        "phys.tpho2569_q34",
+        "phys.tpho2569_q35",
+        "phys.tpho2569_q36",
+        "phys.tpho2569_q37"
+      ]
+    }
+  ]
+}
