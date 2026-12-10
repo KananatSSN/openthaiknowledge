@@ -282,6 +282,7 @@ def test_sheet_publication_manifest_is_frozen():
         "p5_4688_math": (20, 20, 0, 0),
         "p5_4697_math": (22, 22, 0, 0),
         "p5_4703_math": (22, 22, 0, 0),
+        "p5_4706_math": (20, 20, 0, 0),
         "sut29993_math": (40, 40, 0, 0),
         "sut72892_math": (34, 34, 0, 0),
         "sut72893_math": (34, 34, 0, 0),
