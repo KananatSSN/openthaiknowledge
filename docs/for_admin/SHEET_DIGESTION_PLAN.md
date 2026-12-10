@@ -605,7 +605,8 @@ TOTAL         338   316     17     4   66      255      6     11
   - `math.magic_square_m1` (ม.1 จำนวนเต็ม) finds the centre or the line sum of a 3 × 3 magic square of integers or fractions (2563/2 item 18). It also covers `math.entrance.magic-square` (6 questions) and `math.primary5.magic-square-centre`. Checked by solving the line-sum system in SymPy.
 - **Status.** The four papers reach "generated". Registry pin 6163 → 6165.
 - **Validation.** The targeted batch passes (27,937 passed, 1 skipped) and Ruff passes.
-- **Next.** Green (per-question solvers) for these four. Wave 2: ธ.ค. 2558 and ธ.ค. 2559 (1 and 2) and มี.ค. 2561 (1 and 2), then the January 2555–2558 Math 1 papers, which have no twins.
+- **Green.** The same day all four went green (120/120 solvers, each with an independent check); see the green-paper list later in this log.
+- **Next.** Wave 2: ธ.ค. 2558 and ธ.ค. 2559 (1 and 2) and มี.ค. 2561 (1 and 2), then the January 2555–2558 Math 1 papers, which have no twins.
 
 ### 2026-12-03 — Four Salesian 2563 papers (ป.3–ป.6), a partial-fill set
 
@@ -3819,3 +3820,8 @@ Renamed subject, venue, level and collection folders to English and updated inde
   - Landed with a batch lander: each group runs the targeted batch once, then each paper is committed on its own.
   - Every Roonpii level paper from Secondary 3 down to Primary 1 that was at "generated" or "extracted" is now green.
   - Stages now: `primary-1` 24 green, `primary-2` 16, `primary-3` 11, `primary-4` 12, `primary-5` 16, `primary-6` 8; the rest of each level is still "new" (not transcribed).
+- วิชาสามัญ คณิตศาสตร์ 1/2, Rathcenter edition, wave 1 (2026-12-11): the four March 2562 and 2563 papers are green, 120 of 120 items, level `ม.6`:
+  - Sheets: `wichasaman19995_math` (Math 1, 2563), `wichasaman19996_math` (Math 2, 2563), `wichasaman19997_math` (Math 1, 2562) and `wichasaman19998_math` (Math 2, 2562). `docs/for_admin/sheet_digestion_wichasaman_sheets.py` builds each `sheet.json` from the bank digest, the solver docstrings and the claiming units' topics. Each item's note quotes the printed key.
+  - Every printed answer is reproduced; no key errors. Answers are values, not option numbers; "which option" items record the option (an ordering such as 'c < b < a', the data set, the names in order), and interval options record (lo, hi).
+  - Readings named in docstrings: 2562/1 item 22 (the shaded region lies between the parabolas on [0, 1], each through the other's vertex); 2562/2 item 16 (C is the chord end nearer A, so tan CÂB = 3, not 1/3); 2562/2 item 26 (the key uses the sample standard deviation, s = 3; the population value leaves 9 limes, not an option).
+  - No new generators: the items are claimed by units whose sets already exist (wave 1's two new sets cover the rest).
