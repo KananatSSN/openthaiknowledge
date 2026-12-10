@@ -21133,7 +21133,8 @@
    "glyph_damage": 8,
    "scan_pages": 1,
    "items": 20,
-   "stage": "generated",
+   "sheet_id": "p1_4014_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
