@@ -83,6 +83,9 @@
     },
     {
      "tag": "สวนสุนันทา MAP1402 กลางภาค 1/2561/1.4"
+    },
+    {
+     "tag": "วิชาสามัญ คณิตศาสตร์ 1 (มี.ค. 2563/7)"
     }
    ],
    "note": "Found in the ฟังก์ชัน folder; its set was built with that chapter (math_bank_functions.py)",
@@ -112,6 +115,9 @@
     },
     {
      "tag": "PMC 2567 ม.ปลาย/33"
+    },
+    {
+     "tag": "วิชาสามัญ คณิตศาสตร์ 1 (มี.ค. 2562/21)"
     }
    ],
    "covered_by": [

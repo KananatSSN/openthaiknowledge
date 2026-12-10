@@ -372,3 +372,93 @@ class CountMultiplesEitherP6(ChoiceType):
         cond = f"หารด้วย {a} และ {b} ลงตัวทั้งคู่" if both else f"หารด้วย {a} หรือ {b} ลงตัว (อย่างน้อยหนึ่งจำนวน)"
         stem = f"จำนวนนับตั้งแต่ {lo} ถึง {hi} ที่{cond} มี{how}กี่จำนวน"
         return stem, str(answer), [str(w) for w in wrongs][:4]
+
+
+# ── Pairs from their ห.ร.ม. and ค.ร.น. (2026-12) ──
+
+def coprime_splits(k: int) -> list[tuple[int, int]]:
+    """(m, n) with m < n, m·n = k and (m, n) = 1 (or m = n = 1 when k = 1)."""
+    return [(m, k // m) for m in range(1, math.isqrt(k) + 1)
+            if k % m == 0 and math.gcd(m, k // m) == 1 and (m < k // m or k == 1)]
+
+
+def pairs_with_digits(g: int, lcm: int, digits: int) -> list[tuple[int, int]]:
+    """The pairs a < b with ห.ร.ม. g and ค.ร.น. lcm whose members both have ``digits`` digits."""
+    lo, hi = 10 ** (digits - 1), 10 ** digits - 1
+    return [(g * m, g * n) for m, n in coprime_splits(lcm // g)
+            if lo <= g * m <= hi and lo <= g * n <= hi]
+
+
+def lcm_from_product_and_gap(product: int, gap: int) -> list[int]:
+    """Every ค.ร.น. L with ab = product and L − ห.ร.ม. = gap.
+
+    With g = (a, b) and L = gk: g²k = product and g(k − 1) = gap, so g² divides the product."""
+    out = []
+    for g in range(1, math.isqrt(product) + 1):
+        if product % (g * g) == 0:
+            k = product // (g * g)
+            if g * (k - 1) == gap:
+                out.append(g * k)
+    return out
+
+
+def _pool_pair_digits() -> list[tuple[int, int, int]]:
+    """(g, lcm, digits) with exactly one pair of ``digits``-digit numbers, and a decoy pair that breaks it."""
+    out = []
+    for digits in (2, 3):
+        for g in range(2, 10 ** (digits - 1)):
+            for k in range(6, 200):
+                splits = coprime_splits(k)
+                if len(splits) >= 2 and len(pairs_with_digits(g, g * k, digits)) == 1:
+                    out.append((g, g * k, digits))
+    return out
+
+
+def _pool_product_gap() -> list[tuple[int, int]]:
+    """(ab, L − g) with exactly one ค.ร.น., from L = g·k, L ≤ 300."""
+    out = []
+    for g in range(2, 16):
+        for k in range(2, 300 // g + 1):
+            product, gap = g * g * k, g * (k - 1)
+            if lcm_from_product_and_gap(product, gap) == [g * k]:
+                out.append((product, gap))
+    return out
+
+
+_PAIR_DIGITS = _pool_pair_digits()
+_PRODUCT_GAP = _pool_product_gap()
+
+
+@question_type("math.gcd_lcm_pair_p6", display_name={"th": "หาจำนวนสองจำนวนจาก ห.ร.ม. และ ค.ร.น."},
+               level=LEVEL, topic="ห.ร.ม. และ ค.ร.น.")
+class GcdLcmPairP6(WordProblem):
+    """Write a = gm and b = gn with (m, n) = 1; then ค.ร.น. = gmn and ab = g²mn. The splits of
+    mn into coprime m, n are the candidate pairs, and the other condition picks one."""
+    PROVENANCE = Provenance("adapted", sources=(
+        "openthaiknowledge-bank/mathematics/level/upper-secondary/19995-2563-1-PDF-30-Rathcenter.pdf, ข้อ 2 และ 13",))
+
+    def expr(self, rng: Random):
+        if rng.random() < 0.5:
+            g, lcm, digits = rng.choice(_PAIR_DIGITS)
+            (a, b), = pairs_with_digits(g, lcm, digits)
+            answer = a + b
+            prompt = (f"กำหนดให้ a, b เป็นจำนวนเต็มบวก ซึ่งเป็นเลข {digits} หลักทั้งคู่ ถ้า ห.ร.ม. และ ค.ร.น. "
+                      f"ของ a, b คือ {g} และ {lcm} ตามลำดับ แล้ว a + b มีค่าเท่าใด")
+            # A split that breaks the digit condition; the ห.ร.ม. and ค.ร.น. added; a split
+            # whose parts share a factor (so its ห.ร.ม. is not g).
+            k = lcm // g
+            others = [g * (m + n) for m, n in coprime_splits(k) if g * (m + n) != answer]
+            shared = [g * (m + k // m) for m in range(2, math.isqrt(k) + 1)
+                      if k % m == 0 and math.gcd(m, k // m) > 1]
+            pool = (*others, g + lcm, *shared)
+        else:
+            product, gap = rng.choice(_PRODUCT_GAP)
+            (answer,) = lcm_from_product_and_gap(product, gap)
+            g = answer - gap
+            prompt = (f"กำหนดให้ a, b เป็นจำนวนเต็มบวก ถ้า ab = {product} และ ค.ร.น. ของ a, b "
+                      f"ลบด้วย ห.ร.ม. ของ a, b เท่ากับ {gap} แล้ว ค.ร.น. ของ a, b เท่ากับเท่าใด")
+            # The ห.ร.ม. given instead; ค.ร.น. + ห.ร.ม.; mn (the ค.ร.น. divided by the ห.ร.ม.).
+            pool = (g, answer + g, answer // g, gap)
+        return MathDraw("", str(answer), prompt=prompt,
+                        distractors=_story.keep(*pool, answer=answer, lo=1)[:3])
+

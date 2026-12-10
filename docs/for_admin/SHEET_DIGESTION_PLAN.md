@@ -594,6 +594,19 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-11 — วิชาสามัญ คณิตศาสตร์ 1/2 (Rathcenter), wave 1: มี.ค. 2562 and มี.ค. 2563
+
+- **Scope.** 52 Rathcenter-published exam papers sit outside the `rathcenter/` folder, downloaded through Roonpii, all at "new": วิชาสามัญ คณิตศาสตร์ 1 (9) and 2 (5), PAT1 (22), สมาคมคณิตฯ ม.ปลาย (12) and A-NET (4). The 14 วิชาสามัญ papers (`mathematics/level/upper-secondary/*-PDF-30-Rathcenter.pdf`) come first. Wave 1 is the four March 2562 and 2563 papers (19995–19998), 30 five-choice items each, with a printed key and worked solutions.
+- **Transcription.** One `sheet-transcriber` per paper. The text layer is usable but splits stacked fractions and exponents, so every item was read against the renders. Spot-checked pages 1 and 6 of 19996, pages 3 and 8 of 19998, page 3 of 19995 and page 7 of 19997. All 120 answers were recomputed and match the printed keys (checked mechanically against each key page). No key errors. One transcriber wrongly reported that 19997's text layer belonged to another paper; its header comment was corrected.
+- **Duplicates.** The Rathcenter chapter worksheets already carry most of these questions, tagged by the exam's older name `กสพท คณิตk (มี.ค. 25yy/n)`: 102 of the 120. Each is claimed by the units that claim its twin. Every twin was compared by stem; the low-similarity pairs differ only in the old digests' scrambled text layer. The worksheets also carry ธ.ค. 2558, ธ.ค. 2559 and มี.ค. 2561 twins, so wave 2 can reuse the same mechanism.
+- **Claims.** `docs/for_admin/sheet_digestion_wichasaman_wave1.py` (re-runnable): 120/120 claimed; 18 without a twin are mapped by hand. It writes each knowledge file back in its own layout (indent 1, indent 2, or hand-compacted with the tag spliced in), so the diff is claims only. Two new ม.4 units in `real-numbers.json`: `math.real.gcd-lcm-product` (covered by `math.gcd_lcm_relation_p6`) and `math.real.gcd-lcm-pair-recovery`.
+- **New sets.** Both are stage 3, with answers re-derived in `test_math_bank_wichasaman.py`:
+  - `math.gcd_lcm_pair_p6` (ป.6 ห.ร.ม. และ ค.ร.น.) recovers a pair from its HCF and LCM plus a digit condition, or finds the LCM from ab and LCM − HCF (2563/1 items 2 and 13). Checked by brute force over every pair.
+  - `math.magic_square_m1` (ม.1 จำนวนเต็ม) finds the centre or the line sum of a 3 × 3 magic square of integers or fractions (2563/2 item 18). It also covers `math.entrance.magic-square` (6 questions) and `math.primary5.magic-square-centre`. Checked by solving the line-sum system in SymPy.
+- **Status.** The four papers reach "generated". Registry pin 6163 → 6165.
+- **Validation.** The targeted batch passes (27,937 passed, 1 skipped) and Ruff passes.
+- **Next.** Green (per-question solvers) for these four. Wave 2: ธ.ค. 2558 and ธ.ค. 2559 (1 and 2) and มี.ค. 2561 (1 and 2), then the January 2555–2558 Math 1 papers, which have no twins.
+
 ### 2026-12-03 — Four Salesian 2563 papers (ป.3–ป.6), a partial-fill set
 
 - Transcribed and digested four papers, 20 items each:

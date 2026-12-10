@@ -426,7 +426,9 @@
      "item": 30
     }
    ],
-   "covered_by": [],
+   "covered_by": [
+    "math.magic_square_m1"
+   ],
    "new_topic": true
   }
  ]

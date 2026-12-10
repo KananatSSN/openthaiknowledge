@@ -433,7 +433,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
     (B, "ป.6", "ห.ร.ม. และ ค.ร.น."): (
         ("gcd", "lcm", "common_multiple_p6"),
         ("gcd_word_problem_p6", "lcm_word", "common_factors_count_p6", "buses_together_p6"),
-        ("gcd_lcm_relation_p6", "gcd_lcm_three_p6", "tiles_to_square_p6", "gcd_lcm_product_model_p6", "count_multiples_either_p6"),
+        ("gcd_lcm_relation_p6", "gcd_lcm_three_p6", "tiles_to_square_p6", "gcd_lcm_product_model_p6", "count_multiples_either_p6",
+         "gcd_lcm_pair_p6"),
     ),
     (B, "ป.6", "ลำดับการดำเนินการ"): (
         ("order_of_ops_integers", "ooo_true_statement_p6"),
@@ -520,7 +521,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
          "integer_order_of_operations_m1",
          "integer_missing_number_m1", "integer_product_four_m1"),
         ("integer_four_ops", "integer_word_problem_m1",
-         "integer_run_sum_m1", "consecutive_product_m1", "number_base_m1"),
+         "integer_run_sum_m1", "consecutive_product_m1", "number_base_m1", "magic_square_m1"),
     ),
     (B, "ม.1", "เลขยกกำลัง"): (
         ("power_of_2", "power_of_negative", "zero_exponent",

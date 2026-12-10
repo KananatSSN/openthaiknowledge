@@ -8,6 +8,7 @@ Sets moved here from: math, math_diagrams, math_m1.
 
 from __future__ import annotations
 
+from fractions import Fraction
 from random import Random
 
 from otk.core.content import text
@@ -15,7 +16,7 @@ from otk.core.provenance import Provenance
 from otk.core.question import GeneratedQuestion
 from otk.core.registry import QuestionType, question_type
 from otk.kit import story as _story
-from otk.kit.math_problems import MathDraw, MathType, WordProblem
+from otk.kit.math_problems import MathDraw, MathType, WordProblem, frac_tex
 from otk.sets._support.math_diagrams import NUMBER_LINES, _img, _math_q, _nums
 from otk.sets._support.math_m1 import LEVEL
 from otk.sets._support.math_p4 import grouped
@@ -406,3 +407,76 @@ class NumberBaseM1(ChoiceType):
             if extra not in wrongs and extra != answer:
                 wrongs.append(extra)
         return stem, str(answer), [str(w) for w in wrongs]
+
+
+# ── Magic squares (2026-12): the centre of a 3 × 3 magic square ──
+
+_LO_SHU = ((2, 7, 6), (9, 5, 1), (4, 3, 8))
+
+
+def lo_shu_turns() -> list[tuple[tuple[int, ...], ...]]:
+    """The eight rotations and reflections of the Lo Shu square."""
+    out, g = [], _LO_SHU
+    for _ in range(4):
+        g = tuple(zip(*g[::-1]))                     # quarter turn
+        out += [g, tuple(row[::-1] for row in g)]
+    return out
+
+
+def magic_grid(first: Fraction, step: Fraction, turn: int) -> list[list[Fraction]]:
+    """A 3 × 3 magic square whose entries are first, first + step, …, first + 8·step."""
+    return [[first + (v - 1) * step for v in row] for row in lo_shu_turns()[turn]]
+
+
+def magic_centre(grid) -> Fraction:
+    """The centre from the outer cells alone: a row's sum S is three times the centre."""
+    return sum(grid[0]) / 3
+
+
+def magic_sum_from_corners(top_left: Fraction, bottom_right: Fraction) -> Fraction:
+    """Opposite corners average to the centre, and the magic sum is three centres."""
+    return 3 * (top_left + bottom_right) / 2
+
+
+def _magic_tex(grid, shown) -> str:
+    cell = lambda r, c: (frac_tex(grid[r][c]) if (r, c) in shown
+                         else ("a" if (r, c) == (1, 1) and len(shown) == 8 else r"\phantom{0}"))
+    rows = r" \\ \hline ".join(" & ".join(cell(r, c) for c in range(3)) for r in range(3))
+    return r"\begin{array}{|c|c|c|} \hline " + rows + r" \\ \hline \end{array}"
+
+
+@question_type("math.magic_square_m1", display_name={"th": "ตารางกล 3 × 3"},
+               level=LEVEL, topic=_INT_TOPIC)
+class MagicSquareM1(WordProblem):
+    """Every row, column and diagonal of a 3 × 3 magic square has the same sum S, and the
+    centre is S/3, so the centre follows from any full line, or from two opposite corners."""
+    PROVENANCE = Provenance("adapted", sources=(
+        "openthaiknowledge-bank/mathematics/level/upper-secondary/19996-2563-2-PDF-30-Rathcenter.pdf, ข้อ 18",))
+
+    def expr(self, rng: Random):
+        if rng.random() < 0.5:                               # fifteenths, as in the exam
+            den = rng.choice((6, 9, 10, 12, 15, 20))
+            first, step = Fraction(rng.randint(1, 3), den), Fraction(rng.choice((1, 2)), den)
+        else:                                                # integers, some negative
+            first, step = Fraction(rng.randint(-15, 2)), Fraction(rng.randint(1, 4))
+        grid = magic_grid(first, step, rng.randrange(8))
+        centre = grid[1][1]
+        total = 3 * centre
+        if rng.random() < 0.6:
+            shown = {(r, c) for r in range(3) for c in range(3)} - {(1, 1)}
+            answer = magic_centre(grid)
+            prompt = ("ตารางต่อไปนี้เป็นตารางกล คือ ผลบวกของจำนวนในแต่ละแถว แต่ละหลัก และแต่ละแนวทแยงมุม"
+                      "เท่ากันทั้งหมด จงหาค่าของ a")
+            # The line sum given as the cell; half the line sum; the neighbouring term of the run.
+            pool = (total, total / 2, centre + step, centre - step)
+        else:
+            shown = {(0, 0), (0, 2), (2, 0), (2, 2)}
+            answer = magic_sum_from_corners(grid[0][0], grid[2][2])
+            prompt = ("ตารางต่อไปนี้เป็นตารางกล คือ ผลบวกของจำนวนในแต่ละแถว แต่ละหลัก และแต่ละแนวทแยงมุม"
+                      "เท่ากันทั้งหมด โดยกำหนดจำนวนที่มุมทั้งสี่ให้ จงหาผลบวกของจำนวนในแต่ละแถว")
+            # The centre itself; all four corners added; one diagonal's two known corners only.
+            pool = (centre, 4 * centre, 2 * centre, total + step)
+        assert answer == (centre if len(shown) == 8 else total)
+        wrongs = [frac_tex(w) for w in dict.fromkeys(pool) if w != answer]
+        return MathDraw(_magic_tex(grid, shown), frac_tex(answer), prompt=prompt, distractors=wrongs[:3])
+

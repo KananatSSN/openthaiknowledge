@@ -521,4 +521,5 @@ def test_sheet_publication_manifest_is_frozen():
     # TPhO 2569 graphene electron flow adds nine generators.
     # TPhO 2569 boomerang adds ten generators.
     # TPhO 2569 semiconductor laboratory adds ten generators.
-    assert len(REGISTRY) == 6163
+    # วิชาสามัญ คณิตศาสตร์ wave 1 adds two sets (magic square, HCF/LCM pairs).
+    assert len(REGISTRY) == 6165

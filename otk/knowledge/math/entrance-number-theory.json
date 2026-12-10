@@ -892,9 +892,14 @@
     },
     {
      "tag": "PMC 2568 ประถมปลาย/15"
+    },
+    {
+     "tag": "วิชาสามัญ คณิตศาสตร์ 2 (มี.ค. 2563/18)"
     }
    ],
-   "covered_by": []
+   "covered_by": [
+    "math.magic_square_m1"
+   ]
   },
   {
    "id": "math.entrance.missing-bag-total",
