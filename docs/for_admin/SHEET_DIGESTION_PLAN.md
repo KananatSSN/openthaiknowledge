@@ -3755,3 +3755,9 @@ Renamed subject, venue, level and collection folders to English and updated inde
   - No paper prints a key.
   - Left out: inconsistent or misprinted data (`ssk29647` 1.12, 2.5; `ssk29648` 1.12), a stem-and-leaf where no statement holds as printed (`ssk29647` 1.22), a probability whose choices need an unstated model (`ssk29646` 1.31), two readings both printed (`ssk29649` 1.23), naming a congruence criterion (`ssk29647` 1.27), and figures that cannot be read fully (`ssk29648` 1.15, 1.19, 1.20; `ssk29649` 1.30, 1.31, 1.32).
   - Exam-venue stages now: 132 green, 6 generated, 14 extracted, 15 ignored. Next: Suankularb, Triam Udom.
+- Suankularb Wittayalai ม.1 entrance pre-tests (2026-12-10), 8 papers, 192 of 210 items green, level `สอบเข้า ม.1`:
+  - Papers: `suan23482` (ครั้งที่ 11 GATE 2568, 24/25), `suan23484` (ครั้งที่ 12 regular 2569, 18/20), `suan31124` (ครั้งที่ 11 regular 2568, 19/20), `suan31126` (ครั้งที่ 8 2565, 28/30), `suan3205` (2562, 23/30), `suan3208` (2560, 29/30), `suan3226` (ครั้งที่ 7 2563, 28/30) and `suan3826` (ครั้งที่ 12 GATE 2569, 23/25).
+  - Printed worked answers (3205, 3208) agree with every derived answer except `suan3205` q19, which computes 12.1 baht but marks 1.21; 12.1 is recorded. `suan23482` q16 derives 5 where the transcript recorded 1.
+  - Left out: items that only ask to name a solid, property, chart type or likelihood (`suan3205` q9, q24–q26, q28–q30; `suan31126` q16; `suan3226` q22, q26), figures too blurred or dense to fix the answer (`suan31124` q16, `suan31126` q15, `suan3208` q21), impossible data (`suan3826` q8) and two readings both printed (`suan3826` q21), plus the items listed in the `suan23482` and `suan23484` commits.
+  - Targeted batch per paper only.
+  - Exam-venue stages now: 140 green, 6 generated, 6 extracted, 15 ignored. Next: Triam Udom.
