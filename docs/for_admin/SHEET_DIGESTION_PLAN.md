@@ -3772,3 +3772,9 @@ Renamed subject, venue, level and collection folders to English and updated inde
   - Landed the way later papers were: the graph items are left out of the sheet rather than waiting for the verifier to mark them unsolvable. Left out: `buu73228` item 4 (4.1–4.4) and `buu73294` items 9.1–9.3, whose curve is missing from the PDF (only the grid prints).
   - Sketch items are recorded by their key features, as in `buu73227`; derivatives as values at three sample points, checked with `buu73217_math._num`.
   - Exam-venue stages now: 146 green, 6 generated, 0 extracted, 15 ignored. Every extracted exam-venue paper is green.
+- The six "generated" exam-venue papers (2026-12-10), 151 of 160 items green:
+  - Papers: `kvis12354` (MWIT/KVIS exponents compilation, 2/2, level `สอบเข้า ม.4`); the POSN Bangkok camp 1 selection papers `posnbkk11318` (2569, 28/30), `posnbkk23522` (2568, 27/30), `posnbkk23530` (2567, 30/30) and `posnbkk23532` (2566, 28/30), level `โอลิมปิก (สอวน.)`; and `yaso29580` (Yasothon Pittayakom M.3 talent contest 2569, 36/38, level `แข่งขัน ม.ต้น`).
+  - None prints a key. Every answer is re-derived by `solve` and confirmed by `check`. Figure items were read from rendered pages (e.g. `posnbkk11318` item 16, `posnbkk23532` items 23 and 25).
+  - Left out, each listed in its commit: `posnbkk11318` 5 and 20 (text says EA = 18, the figure 8); `posnbkk23522` 7, 19 and 25; `posnbkk23532` 15 (reads as a count or as the largest member) and 30 (the condition cannot hold as printed); `yaso29580` 1.13 (no real root as printed, but built to give 2) and 1.28 (blank denominators).
+  - `yaso29580` item 1.6's derived answer (7) is not among the printed choices.
+  - Exam-venue stages now: 152 green, 0 generated, 0 extracted, 15 ignored. Every exam-venue mathematics paper in the bank is green.
