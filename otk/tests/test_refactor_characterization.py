@@ -313,6 +313,7 @@ def test_sheet_publication_manifest_is_frozen():
         "p3_4352_math": (12, 12, 0, 0),
         "p3_4354_math": (20, 20, 0, 0),
         "p3_4355_math": (15, 15, 0, 0),
+        "p3_4357_math": (22, 22, 0, 0),
         "sut29993_math": (40, 40, 0, 0),
         "sut72892_math": (34, 34, 0, 0),
         "sut72893_math": (34, 34, 0, 0),
