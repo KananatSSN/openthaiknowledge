@@ -3761,3 +3761,9 @@ Renamed subject, venue, level and collection folders to English and updated inde
   - Left out: items that only ask to name a solid, property, chart type or likelihood (`suan3205` q9, q24–q26, q28–q30; `suan31126` q16; `suan3226` q22, q26), figures too blurred or dense to fix the answer (`suan31124` q16, `suan31126` q15, `suan3208` q21), impossible data (`suan3826` q8) and two readings both printed (`suan3826` q21), plus the items listed in the `suan23482` and `suan23484` commits.
   - Targeted batch per paper only.
   - Exam-venue stages now: 140 green, 6 generated, 6 extracted, 15 ignored. Next: Triam Udom.
+- Triam Udom Suksa ม.4 entrance papers (2026-12-10), 4 papers, 137 of 157 items green, level `สอบเข้า ม.4`:
+  - Papers: `tu3848` (2566, 29/30), `tu8548` (MathForTU 2565, 36/37), `tu8550` (MathForTU 2564, 41/44) and `tu3843` (TU89 2569 recollection, 31/46).
+  - No paper prints a key. `tu3848`'s choices are placeholders (111–444), so its answers are recorded as values. `tu8550` q15 re-exports `tu8548` q19. `tu3843` q29 records the computed choice 3 where the file highlights 4.
+  - The `tu3843` digest had doubled ข้อ 39 (its "1)"/"2)" case lines were read as sub-items); the transcript now reads "กรณีที่ 1:" / "กรณีที่ 2:" (bank commit 7b9d556b).
+  - Left out: `tu3843` items with a missing stem, expression or line (q13, q27, q34, q40, q42, q43, q45), a doubtful sign (q23), inconsistent data (q21, q36), an unreadable block count (q30), two choices fitting (q38, q44), an answer in no choice (q41) and a single surviving choice (q46); plus the items listed in the `tu3848`, `tu8548` and `tu8550` commits.
+  - Exam-venue stages now: 144 green, 6 generated, 2 extracted (Burapha 73228 and 73294, blocked on blank graphs), 15 ignored.
