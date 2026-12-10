@@ -11280,7 +11280,8 @@
    "layout": "no-text",
    "scan_pages": 6,
    "items": 20,
-   "stage": "extracted",
+   "sheet_id": "suan23484_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
