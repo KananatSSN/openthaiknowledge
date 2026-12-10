@@ -3745,3 +3745,8 @@ Renamed subject, venue, level and collection folders to English and updated inde
   - Papers: `satri22818` (2568, 20/20, printed key agrees), `satri23486` (2569 special programme, 22/25), `satri23488` (2569, 19/20), `satri23490` (2568 basic knowledge, 24/25), `satri3822` (2559, 28/30) and `satri3823` (2564, 19/20).
   - Left out: figures the transcript describes too loosely to rebuild (`satri23486` q11, q12, q15; `satri23488` q9; `satri23490` q10; `satri3822` q6, q16) and `satri3823` q14 (its printed angle disagrees with its own data).
   - Exam-venue stages now: 123 green, 6 generated, 23 extracted, 15 ignored. Next: Srinakharinwirot Patumwan, Stri-Siriket, Suankularb, Triam Udom.
+- Patumwan Demonstration School (Srinakharinwirot) ม.1 entrance papers (2026-12-10), 4 papers, 77 of 79 items green, level `สอบเข้า ม.1`:
+  - Papers: `swu23472` (2568 recollection, 20/21), `swu8367` (2560 with a Big Brain practice set, 19/19), `swu8455` (2555, 25/25) and `swu9861` (2569 recollection, 13/14). Every paper carries a teacher's or tutor's handwritten key; all agree with the derived answers.
+  - `swu8455` items 1–8 are the Big Brain set bound in 8367 and re-export those solvers.
+  - Left out: `swu23472` q9 (the answer is a picture of creases) and `swu9861` q14 (region adjacency of a figure).
+  - Exam-venue stages now: 127 green, 6 generated, 19 extracted, 15 ignored. Next: Stri-Siriket, Suankularb, Triam Udom.
