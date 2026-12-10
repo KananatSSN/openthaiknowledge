@@ -3785,3 +3785,9 @@ Renamed subject, venue, level and collection folders to English and updated inde
     - Item 29: the passes simulated as printed leave 1182 switches on, not 845.
   - Left out: item 27. "จำนวนคี่ที่เรียงติดกันจากมากไปน้อย" can mean consecutive odd digits (one suffix, 20861) or any odd digits in descending order (eight suffixes; the digest and `math.descending_password_suffix` use this reading).
   - `posn-math` stages now: 25 green, 1 ignored. Every POSN national mathematics paper in the bank is green.
+- Roonpii level papers, Secondary 3 (2026-12-10), the three "generated" Salesian midterms green, 106 of 120 items, level `ม.3`:
+  - Papers: `m3_5196_math` (ค23101 term 1 2564, 37/40), `m3_5198_math` (term 2 2565, 34/40), `m3_5202_math` (ค23102 term 2 2567, 35/40). Each has a printed key, so the notes quote it.
+  - Each solver records the mathematical answer (an inequality as (op, bound), roots or a point as a tuple, "one"/"none"/"many" for a system), not the option number; which-option items (factoring, equation form, picking a system) record the option. Variants then change the constants freely.
+  - `m3_5198` item 14: the printed key (12 days) is wrong; the work rates give 45/4 = 11.25 days.
+  - Left out: statement-only circle items (5198: 16, 17, 19, 20; 5202: 16–20); 5196 item 2 (translating a sentence) and 13, 15 (more than one true option); 5198 item 30 (a regular pentagon of side 10 cannot have slant height 6) and 33 (no option matches; data not enough if the circle is not a great circle).
+  - Every `secondary-3` paper that was at "generated" is now green. Next: Primary 6 (8 generated, 1 extracted), then Primary 5 down to Primary 1.
