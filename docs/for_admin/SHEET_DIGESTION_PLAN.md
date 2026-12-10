@@ -3791,3 +3791,8 @@ Renamed subject, venue, level and collection folders to English and updated inde
   - `m3_5198` item 14: the printed key (12 days) is wrong; the work rates give 45/4 = 11.25 days.
   - Left out: statement-only circle items (5198: 16, 17, 19, 20; 5202: 16–20); 5196 item 2 (translating a sentence) and 13, 15 (more than one true option); 5198 item 30 (a regular pentagon of side 10 cannot have slant height 6) and 33 (no option matches; data not enough if the circle is not a great circle).
   - Every `secondary-3` paper that was at "generated" is now green. Next: Primary 6 (8 generated, 1 extracted), then Primary 5 down to Primary 1.
+- Roonpii level papers, Primary 6 (2026-12-10), eight Salesian papers green (seven "generated", one "extracted"), 123 of 162 items, level `ป.6`:
+  - Papers: `p6_4867_math` (21/22), `p6_4868_math` (15/20), `p6_4870_math` (19/20), `p6_4871_math` (12/20), `p6_4898_math` (15/20), `p6_4901_math` (10/20), `p6_4904_math` (19/20), `p6_4907_math` (12/20). Each has a printed key, so the notes quote it.
+  - The "understanding" papers (ฉบับที่ 2) mostly ask which expression computes an answer; those solvers record the expression's value, and the docstring names the option.
+  - Left out, each listed in its commit: vocabulary, definitions, naming solids and nets, and picture-pattern wording (nothing to compute); items with no single answer (4871/4, 4898/4) or no option that models the data (4898/11, 4898/15); impossible or inconsistent data (4867/18 pie chart sums to 105%, 4871/11 rhombus with height 6 > side 5); underspecified items (4870/10 no figure, 4898/16 partial bag, 4901/1 rope).
+  - `primary-6` stages now: 8 green, 140 new. Next: Primary 5 (15 generated, 1 extracted).
