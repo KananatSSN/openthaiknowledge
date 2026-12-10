@@ -238,6 +238,7 @@ def test_sheet_publication_manifest_is_frozen():
         "satri3823_math": (19, 19, 0, 0),
         "swu23472_math": (20, 20, 0, 0),
         "swu8367_math": (19, 19, 0, 0),
+        "swu8455_math": (25, 25, 0, 0),
         "sut29993_math": (40, 40, 0, 0),
         "sut72892_math": (34, 34, 0, 0),
         "sut72893_math": (34, 34, 0, 0),
