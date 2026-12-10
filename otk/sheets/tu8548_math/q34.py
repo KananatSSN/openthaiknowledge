@@ -7,7 +7,7 @@ from fractions import Fraction
 
 PARAMS = {'coef': (2, -5, 4, -1)}
 ANSWER = 2.5
-VARIANTS = [{'coef': (2, -3, 1, 0)}, {'coef': (1, -3, 3, -1)}, {'coef': (4, -8, 5, -1)}]
+VARIANTS = [{'coef': (2, -3, 1, 0)}, {'coef': (1, -6, 11, -6)}, {'coef': (4, -8, 5, -1)}]
 TOL = 1e-6
 NOTE = "Every variant's roots in u are 1, 2 or ½ or outside [½, 2], so θ is a multiple of π/2."
 
