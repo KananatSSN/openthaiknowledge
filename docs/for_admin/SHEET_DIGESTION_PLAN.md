@@ -3778,3 +3778,10 @@ Renamed subject, venue, level and collection folders to English and updated inde
   - Left out, each listed in its commit: `posnbkk11318` 5 and 20 (text says EA = 18, the figure 8); `posnbkk23522` 7, 19 and 25; `posnbkk23532` 15 (reads as a count or as the largest member) and 30 (the condition cannot hold as printed); `yaso29580` 1.13 (no real root as printed, but built to give 2) and 1.28 (blank denominators).
   - `yaso29580` item 1.6's derived answer (7) is not among the printed choices.
   - Exam-venue stages now: 152 green, 0 generated, 0 extracted, 15 ignored. Every exam-venue mathematics paper in the bank is green.
+- POSN camp 1 selection mathematics 2569 (`posn1-69-math`, 2026-12-10), 29 of 30 items green as `posn2569_math`, level `โอลิมปิก (สอวน.)`:
+  - Items 1–7 were read from rendered pages because the text layer scrambles their formulas. Items 16 and 20–24 follow the figure readings in the bank's notes.
+  - Two answers correct the bank digest, and the bank's notes are fixed to match. The problem sets already used the corrected values.
+    - Item 26: rule 4 means F finishes after D and A but before C, which gives (D,A), (E,B), (E,D), not five pairs.
+    - Item 29: the passes simulated as printed leave 1182 switches on, not 845.
+  - Left out: item 27. "จำนวนคี่ที่เรียงติดกันจากมากไปน้อย" can mean consecutive odd digits (one suffix, 20861) or any odd digits in descending order (eight suffixes; the digest and `math.descending_password_suffix` use this reading).
+  - `posn-math` stages now: 25 green, 1 ignored. Every POSN national mathematics paper in the bank is green.
