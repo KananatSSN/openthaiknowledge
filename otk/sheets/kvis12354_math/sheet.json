@@ -1,0 +1,36 @@
+{
+  "sheet_id": "kvis12354_math",
+  "title": "รวมข้อสอบ MWIT และ KVIS เรื่อง เลขยกกำลัง",
+  "source_pdf": "openthaiknowledge-bank/mathematics/exam-venue/kvis/12354-KVIS-MWIT-2.pdf",
+  "subject": "คณิตศาสตร์",
+  "level": "สอบเข้า ม.4",
+  "note": "ทุกข้อมีตัวแก้ (solve) และการตรวจแยกอิสระ (check) ที่ตรงกันทั้งที่ค่าคงที่เดิมและที่ VARIANTS; คำตอบที่เป็นฟังก์ชันหรือโครงสร้างบันทึกในรูปที่ docstring ของตัวแก้ระบุ; ยังไม่มีชุดโจทย์ที่สร้างจากข้อสอบนี้ (generator ว่าง)",
+  "items": [
+    {
+      "number": 1,
+      "solver": "q01",
+      "title": "ข้อ 1 (MWIT ’63) — 2√(3 − 3√(3/4)) = √(12 − 6√3) = √(12 − 2√27); 9 + 3…",
+      "source": "ให้ √m − √n = 2√(3 − 3√(3/4)) จงหาค่าของ m + 2n (MWIT ’63)",
+      "page": 1,
+      "figure": "",
+      "figure_asset": "",
+      "topic": "จัดรูปกรณฑ์",
+      "answer": "15",
+      "generator": "",
+      "note": "Transcriber's worked answer (the paper prints no key): 15. m and n are read as positive integers, as the transcript does."
+    },
+    {
+      "number": 2,
+      "solver": "q02",
+      "title": "ข้อ 2 (KVIS) — √(2 ± √3) = (√6 ± √2)/2, so x = (2 + √3)/(√2 + (√6 + √2…",
+      "source": "กำหนดให้ x = (2 + √3)/(√2 + √(2 + √3)) และ y = (2 − √3)/(√2 − √(2 − √3)) จงหาค่าของ (x + y)² (KVIS)",
+      "page": 2,
+      "figure": "",
+      "figure_asset": "",
+      "topic": "จัดรูปกรณฑ์",
+      "answer": "2",
+      "generator": "",
+      "note": "Transcriber's worked answer (the paper prints no key): 2."
+    }
+  ]
+}

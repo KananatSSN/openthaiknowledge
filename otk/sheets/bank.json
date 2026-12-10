@@ -10092,7 +10092,8 @@
    "layout": "unknown",
    "glyph_damage": 1,
    "items": 2,
-   "stage": "generated",
+   "sheet_id": "kvis12354_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
