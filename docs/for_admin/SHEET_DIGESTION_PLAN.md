@@ -3741,3 +3741,7 @@ Renamed subject, venue, level and collection folders to English and updated inde
   - `samsen31203` repeats 31202's questions with new numbers: 27 of its items re-export 31202's solvers with their own values.
   - Left out: `samsen31123` q1 (the computed sum 506 matches no choice), `samsen3228` q17 and q18 (two readings, both printed as choices).
   - Exam-venue stages now: 117 green, 6 generated, 29 extracted, 15 ignored. Next: Satriwithaya, Srinakharinwirot Patumwan, Stri-Siriket, Suankularb, Triam Udom.
+- Satri Withaya ม.1 entrance pre-tests (2026-12-10), 6 papers, 132 of 140 items green, level `สอบเข้า ม.1`:
+  - Papers: `satri22818` (2568, 20/20, printed key agrees), `satri23486` (2569 special programme, 22/25), `satri23488` (2569, 19/20), `satri23490` (2568 basic knowledge, 24/25), `satri3822` (2559, 28/30) and `satri3823` (2564, 19/20).
+  - Left out: figures the transcript describes too loosely to rebuild (`satri23486` q11, q12, q15; `satri23488` q9; `satri23490` q10; `satri3822` q6, q16) and `satri3823` q14 (its printed angle disagrees with its own data).
+  - Exam-venue stages now: 123 green, 6 generated, 23 extracted, 15 ignored. Next: Srinakharinwirot Patumwan, Stri-Siriket, Suankularb, Triam Udom.
