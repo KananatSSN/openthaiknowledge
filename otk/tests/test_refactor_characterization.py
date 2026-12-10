@@ -247,6 +247,7 @@ def test_sheet_publication_manifest_is_frozen():
         "ssk29650_math": (45, 45, 0, 0),
         "suan23482_math": (24, 24, 0, 0),
         "suan23484_math": (18, 18, 0, 0),
+        "suan31124_math": (19, 19, 0, 0),
         "sut29993_math": (40, 40, 0, 0),
         "sut72892_math": (34, 34, 0, 0),
         "sut72893_math": (34, 34, 0, 0),
