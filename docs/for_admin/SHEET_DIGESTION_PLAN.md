@@ -3750,3 +3750,8 @@ Renamed subject, venue, level and collection folders to English and updated inde
   - `swu8455` items 1–8 are the Big Brain set bound in 8367 and re-export those solvers.
   - Left out: `swu23472` q9 (the answer is a picture of creases) and `swu9861` q14 (region adjacency of a figure).
   - Exam-venue stages now: 127 green, 6 generated, 19 extracted, 15 ignored. Next: Stri-Siriket, Suankularb, Triam Udom.
+- Stri-Siriket Young Mathematicians Competition 2566 (2026-12-10), 5 papers, 212 of 225 items green:
+  - Papers: `ssk29646` (ม.3, 44/45), `ssk29647` (ม.2, 41/45), `ssk29648` (ม.1, 41/45) at level `แข่งขัน ม.ต้น`; `ssk29649` (ป.5-6, 41/45) at `แข่งขัน ประถมปลาย`; `ssk29650` (ป.3-4, 45/45) at a new level `แข่งขัน ประถมต้น`.
+  - No paper prints a key.
+  - Left out: inconsistent or misprinted data (`ssk29647` 1.12, 2.5; `ssk29648` 1.12), a stem-and-leaf where no statement holds as printed (`ssk29647` 1.22), a probability whose choices need an unstated model (`ssk29646` 1.31), two readings both printed (`ssk29649` 1.23), naming a congruence criterion (`ssk29647` 1.27), and figures that cannot be read fully (`ssk29648` 1.15, 1.19, 1.20; `ssk29649` 1.30, 1.31, 1.32).
+  - Exam-venue stages now: 132 green, 6 generated, 14 extracted, 15 ignored. Next: Suankularb, Triam Udom.
