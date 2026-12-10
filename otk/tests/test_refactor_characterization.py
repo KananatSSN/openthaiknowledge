@@ -254,6 +254,7 @@ def test_sheet_publication_manifest_is_frozen():
         "suan3226_math": (28, 28, 0, 0),
         "suan3826_math": (23, 23, 0, 0),
         "tu3848_math": (29, 29, 0, 0),
+        "tu8548_math": (36, 36, 0, 0),
         "sut29993_math": (40, 40, 0, 0),
         "sut72892_math": (34, 34, 0, 0),
         "sut72893_math": (34, 34, 0, 0),
