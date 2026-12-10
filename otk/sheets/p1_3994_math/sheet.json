@@ -1,0 +1,88 @@
+{
+  "sheet_id": "p1_3994_math",
+  "title": "ข้อสอบปลายภาค 2/2564 ค11102 คณิตศาสตร์ ป.1 (ความเข้าใจ) เครือซาเลเซียน",
+  "source_pdf": "openthaiknowledge-bank/mathematics/level/primary-1/3994-1-2564-2-2.pdf",
+  "subject": "คณิตศาสตร์",
+  "level": "ป.1",
+  "note": "ทุกข้อมีตัวแก้ (solve) และการตรวจแยกอิสระ (check) ที่ตรงกันทั้งที่ค่าคงที่เดิมและที่ VARIANTS; คำตอบที่เป็นฟังก์ชันหรือโครงสร้างบันทึกในรูปที่ docstring ของตัวแก้ระบุ; ยังไม่มีชุดโจทย์ที่สร้างจากข้อสอบนี้ (generator ว่าง)",
+  "items": [
+    {
+      "number": 4,
+      "solver": "q04",
+      "title": "from the 0 mark the clip reaches 3, the pencil 7, the pen 12 and the s…",
+      "source": "จากรูปภาพ จงเรียงลำดับสิ่งของ จากยาวไปหาสั้น (จ.9.2) ภาพไม้บรรทัด 0 ถึง 15 และสิ่งของวางเริ่มตรง 0 เหมือนกัน คลิป (paper clip) ถึง 3 ดินสอ (pencil) ถึง 7 ปากกา (pen) ถึง 12 และกรรไกร (scissors) ถึง 13",
+      "page": 2,
+      "figure": "",
+      "figure_asset": "",
+      "topic": "การวัด",
+      "answer": "('กรรไกร', 'ปากกา', 'ดินสอ', 'คลิป')",
+      "generator": "",
+      "note": "Printed answer: (1) กรรไกร ปากกา ดินสอ คลิป. The recorded answer is encoded as the solver's docstring describes."
+    },
+    {
+      "number": 13,
+      "solver": "q13",
+      "title": "95, 94, 93, 92 goes from greatest to least (option 1)",
+      "source": "จงเรียงลำดับจำนวนจากมากไปหาน้อย (จ.11.1)",
+      "page": 4,
+      "figure": "",
+      "figure_asset": "",
+      "topic": "การวัด",
+      "answer": "1",
+      "generator": "",
+      "note": "Printed answer: (1) 95 94 93 92."
+    },
+    {
+      "number": 14,
+      "solver": "q14",
+      "title": "67, 77, 87, 97 goes from least to greatest (option 1)",
+      "source": "จงเรียงลำดับจำนวนจากน้อยไปหามาก (จ.11.1)",
+      "page": 4,
+      "figure": "",
+      "figure_asset": "",
+      "topic": "การวัด",
+      "answer": "1",
+      "generator": "",
+      "note": "Printed answer: (1) 67 77 87 97."
+    },
+    {
+      "number": 16,
+      "solver": "q16",
+      "title": "in 35 the 3 is in the tens place, worth 30 (option 3); in 78 the 8 is …",
+      "source": "ข้อใด บอกค่าและหลักของจำนวนได้ถูกต้อง (จ.11.2)",
+      "page": 4,
+      "figure": "",
+      "figure_asset": "",
+      "topic": "การวัด",
+      "answer": "3",
+      "generator": "",
+      "note": "Printed answer: (3) 35 ⇔ 3 อยู่หลักสิบ มีค่า 30."
+    },
+    {
+      "number": 17,
+      "solver": "q17",
+      "title": "40 + 4 = 44, so 40 + 4 < 44 is the wrong sign (option 3)",
+      "source": "ข้อใด ใช้เครื่องหมายไม่ถูกต้อง (จ.11.3)",
+      "page": 4,
+      "figure": "",
+      "figure_asset": "",
+      "topic": "การวัด",
+      "answer": "3",
+      "generator": "",
+      "note": "Printed answer: (3) 40 + 4 < 44."
+    },
+    {
+      "number": 18,
+      "solver": "q18",
+      "title": "36 ≠ 63, 36 is not > 60, but 36 < 63 (option 3)",
+      "source": "ข้อใด ถูกต้อง (จ.11.3)",
+      "page": 4,
+      "figure": "",
+      "figure_asset": "",
+      "topic": "การวัด",
+      "answer": "3",
+      "generator": "",
+      "note": "Printed answer: (3) 36 < 63."
+    }
+  ]
+}

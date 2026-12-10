@@ -3778,3 +3778,31 @@ Renamed subject, venue, level and collection folders to English and updated inde
   - Left out, each listed in its commit: `posnbkk11318` 5 and 20 (text says EA = 18, the figure 8); `posnbkk23522` 7, 19 and 25; `posnbkk23532` 15 (reads as a count or as the largest member) and 30 (the condition cannot hold as printed); `yaso29580` 1.13 (no real root as printed, but built to give 2) and 1.28 (blank denominators).
   - `yaso29580` item 1.6's derived answer (7) is not among the printed choices.
   - Exam-venue stages now: 152 green, 0 generated, 0 extracted, 15 ignored. Every exam-venue mathematics paper in the bank is green.
+- POSN camp 1 selection mathematics 2569 (`posn1-69-math`, 2026-12-10), 29 of 30 items green as `posn2569_math`, level `โอลิมปิก (สอวน.)`:
+  - Items 1–7 were read from rendered pages because the text layer scrambles their formulas. Items 16 and 20–24 follow the figure readings in the bank's notes.
+  - Two answers correct the bank digest, and the bank's notes are fixed to match. The problem sets already used the corrected values.
+    - Item 26: rule 4 means F finishes after D and A but before C, which gives (D,A), (E,B), (E,D), not five pairs.
+    - Item 29: the passes simulated as printed leave 1182 switches on, not 845.
+  - Left out: item 27. "จำนวนคี่ที่เรียงติดกันจากมากไปน้อย" can mean consecutive odd digits (one suffix, 20861) or any odd digits in descending order (eight suffixes; the digest and `math.descending_password_suffix` use this reading).
+  - `posn-math` stages now: 25 green, 1 ignored. Every POSN national mathematics paper in the bank is green.
+- Roonpii level papers, Secondary 3 (2026-12-10), the three "generated" Salesian midterms green, 106 of 120 items, level `ม.3`:
+  - Papers: `m3_5196_math` (ค23101 term 1 2564, 37/40), `m3_5198_math` (term 2 2565, 34/40), `m3_5202_math` (ค23102 term 2 2567, 35/40). Each has a printed key, so the notes quote it.
+  - Each solver records the mathematical answer (an inequality as (op, bound), roots or a point as a tuple, "one"/"none"/"many" for a system), not the option number; which-option items (factoring, equation form, picking a system) record the option. Variants then change the constants freely.
+  - `m3_5198` item 14: the printed key (12 days) is wrong; the work rates give 45/4 = 11.25 days.
+  - Left out: statement-only circle items (5198: 16, 17, 19, 20; 5202: 16–20); 5196 item 2 (translating a sentence) and 13, 15 (more than one true option); 5198 item 30 (a regular pentagon of side 10 cannot have slant height 6) and 33 (no option matches; data not enough if the circle is not a great circle).
+  - Every `secondary-3` paper that was at "generated" is now green. Next: Primary 6 (8 generated, 1 extracted), then Primary 5 down to Primary 1.
+- Roonpii level papers, Primary 6 (2026-12-10), eight Salesian papers green (seven "generated", one "extracted"), 123 of 162 items, level `ป.6`:
+  - Papers: `p6_4867_math` (21/22), `p6_4868_math` (15/20), `p6_4870_math` (19/20), `p6_4871_math` (12/20), `p6_4898_math` (15/20), `p6_4901_math` (10/20), `p6_4904_math` (19/20), `p6_4907_math` (12/20). Each has a printed key, so the notes quote it.
+  - The "understanding" papers (ฉบับที่ 2) mostly ask which expression computes an answer; those solvers record the expression's value, and the docstring names the option.
+  - Left out, each listed in its commit: vocabulary, definitions, naming solids and nets, and picture-pattern wording (nothing to compute); items with no single answer (4871/4, 4898/4) or no option that models the data (4898/11, 4898/15); impossible or inconsistent data (4867/18 pie chart sums to 105%, 4871/11 rhombus with height 6 > side 5); underspecified items (4870/10 no figure, 4898/16 partial bag, 4901/1 rope).
+  - `primary-6` stages now: 8 green, 140 new. Next: Primary 5 (15 generated, 1 extracted).
+- Roonpii level papers, Primary 5 to Primary 1 (2026-12-11), 79 papers green, 1,479 of 1,675 items, levels `ป.5` to `ป.1`:
+  - Primary 5: the 15 Salesian papers (`p5_4685_math` … `p5_4725_math`, 320 of 327) and the ASMOPSS Thailand 2022 national round (`p5_3434_math`, 28/30). Primary 4: 12 Salesian papers, 222 of 248. Primary 3: 11 Salesian papers, 206 of 231. Primary 2: 16 Salesian papers, 296 of 338. Primary 1: 21 Salesian papers (348 of 426), ASMOPSS 2022 (`p1_3538_math`, 21/30) and the LPMC contests No. 25 and No. 26 (`p1_11167_math` 23/30, `p1_10257_math` 28/30).
+  - The Salesian and ASMOPSS papers print a key, so the notes quote it; the LPMC papers print none, so every answer there is derived by `solve` and confirmed by `check`.
+  - Answers follow the earlier convention: values, not option numbers (fractions as (numerator, denominator), mixed units such as (hours, minutes) or (kilograms, grams) as tuples, comparisons as "<"/"="/">", "which is true" items as the option). "Which number sentence" items record the sentence's value.
+  - Printed keys found wrong: `p4_4539` item 19 (divides the bill by 24 and leaves out กานดา; 3,120 baht recorded) and the worked solution of `p4_4503` item 21 (treats 2 h 15 min as 2.15).
+  - Readings named in docstrings: `p5_3434` item 4 (5 n/7 read as a mixed number), `p5_4721` item 4 (interest on the year's total), `p3_4345` item 18, `p3_4354` item 3, `p4_4540` items 3, 4 and 10, `p1_10257` items 17 and 22.
+  - Left out, each listed in its commit: story-matching items ("which word problem fits this number sentence"), vocabulary, naming shapes and solids, choosing a measuring tool, reading a value straight off a figure; items with no single answer (`p2_4152` 11, `p3_4355` 3, `p2_4175` 15, `p1_11167` 12); and underspecified ones (`p5_3434` 20, `p1_10257` 6, `p1_11167` 24 and 26).
+  - Landed with a batch lander: each group runs the targeted batch once, then each paper is committed on its own.
+  - Every Roonpii level paper from Secondary 3 down to Primary 1 that was at "generated" or "extracted" is now green.
+  - Stages now: `primary-1` 24 green, `primary-2` 16, `primary-3` 11, `primary-4` 12, `primary-5` 16, `primary-6` 8; the rest of each level is still "new" (not transcribed).
