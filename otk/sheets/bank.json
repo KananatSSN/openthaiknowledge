@@ -10661,7 +10661,8 @@
    "layout": "numbered",
    "glyph_damage": 2,
    "items": 34,
-   "stage": "extracted",
+   "sheet_id": "samsen31202_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
