@@ -594,6 +594,15 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-11 — วิชาสามัญ คณิตศาสตร์ 1/2 (Rathcenter), wave 2: มี.ค. 2561, ธ.ค. 2559 and ธ.ค. 2558
+
+- **Scope.** Six papers, 19999–20004: Math 1 and Math 2 of each sitting, 30 five-choice items each, with a printed key and worked solutions.
+- **Transcription.** One `sheet-transcriber` per paper; all 180 answers match the printed keys (checked mechanically against each key page). Spot-checked page renders of every paper. The transcriber again wrongly reported that a text layer (20001's, from page 4) belonged to another paper; its header comment was corrected.
+- **Claims.** `docs/for_admin/sheet_digestion_wichasaman_wave2.py` (re-runnable): 180/180 claimed, 151 through their `กสพท` worksheet twins and 29 mapped by hand. 2561/1 item 24 (median from a frequency table) was first mapped to a unit with no set and moved to `math.stats.central`. No new units; `math.entrance.divisor-count-formula` is now covered by `math.count_divisors`.
+- **New set.** `math.divisor_quotient_p6` (ป.6 ห.ร.ม. และ ค.ร.น., stage 3) asks for the m with n/(n − m) a whole number (their count or sum), after 2559/1 item 28. It covers `math.entrance.divisor-condition-sum`. Answers are re-derived in `test_math_bank_wichasaman.py`, and the exam's 2¹⁰⁰ case is checked with SymPy. Registry pin 6165 → 6166.
+- **Green.** The same day all six went green (180/180 solvers, each with an independent check); see the green-paper list later in this log.
+- **Next.** Wave 3: the January 2555–2558 Math 1 papers (20005–20008), which have no twins.
+
 ### 2026-12-11 — วิชาสามัญ คณิตศาสตร์ 1/2 (Rathcenter), wave 1: มี.ค. 2562 and มี.ค. 2563
 
 - **Scope.** 52 Rathcenter-published exam papers sit outside the `rathcenter/` folder, downloaded through Roonpii, all at "new": วิชาสามัญ คณิตศาสตร์ 1 (9) and 2 (5), PAT1 (22), สมาคมคณิตฯ ม.ปลาย (12) and A-NET (4). The 14 วิชาสามัญ papers (`mathematics/level/upper-secondary/*-PDF-30-Rathcenter.pdf`) come first. Wave 1 is the four March 2562 and 2563 papers (19995–19998), 30 five-choice items each, with a printed key and worked solutions.
@@ -3825,3 +3834,16 @@ Renamed subject, venue, level and collection folders to English and updated inde
   - Every printed answer is reproduced; no key errors. Answers are values, not option numbers; "which option" items record the option (an ordering such as 'c < b < a', the data set, the names in order), and interval options record (lo, hi).
   - Readings named in docstrings: 2562/1 item 22 (the shaded region lies between the parabolas on [0, 1], each through the other's vertex); 2562/2 item 16 (C is the chord end nearer A, so tan CÂB = 3, not 1/3); 2562/2 item 26 (the key uses the sample standard deviation, s = 3; the population value leaves 9 limes, not an option).
   - No new generators: the items are claimed by units whose sets already exist (wave 1's two new sets cover the rest).
+- วิชาสามัญ คณิตศาสตร์ 1/2, Rathcenter edition, wave 2 (2026-12-11): the six มี.ค. 2561, ธ.ค. 2559 and ธ.ค. 2558 papers are green, 180 of 180 items, level `ม.6`:
+  - Sheets: `wichasaman19999_math` (Math 1, มี.ค. 2561), `wichasaman20000_math` (Math 2, มี.ค. 2561), `wichasaman20001_math` (Math 1, ธ.ค. 2559), `wichasaman20002_math` (Math 2, ธ.ค. 2559), `wichasaman20003_math` (Math 1, ธ.ค. 2558) and `wichasaman20004_math` (Math 2, ธ.ค. 2558), built by the same `sheet_digestion_wichasaman_sheets.py`.
+  - Every printed answer is reproduced; no key errors.
+  - Readings named in docstrings:
+    - 2561/1 item 8: percentile positions p(N + 1)/100.
+    - 2561/2 item 19: the five graph options are read as lines and V shapes; only option 3 gives both solution sets.
+    - 2561/2 item 29: "more than 10,000" excludes 10000 itself.
+    - 2559/1 item 6: log(|x − 2|^(x − 5)) = 0, solutions 1, 3 and 5.
+    - 2559/1 items 15 and 23: figure readings.
+    - 2559/2 items 9, 16, 21 and 28: arrows, right angles, parabola signs and box plots; the box-plot mean statement is judged not to follow.
+    - 2558/1 item 24: the integral runs from n to n(n + 2)/2.
+    - 2558/2 items 5, 15 and 30: figure readings.
+    - 2558/2 item 29: the sample standard deviation makes (9/7)s exactly 6.
