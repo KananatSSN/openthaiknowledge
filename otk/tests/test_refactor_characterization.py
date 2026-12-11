@@ -378,6 +378,7 @@ def test_sheet_publication_manifest_is_frozen():
         "wichasaman19999_math": (30, 30, 0, 0),
         "wichasaman20000_math": (30, 30, 0, 0),
         "wichasaman20001_math": (30, 30, 0, 0),
+        "wichasaman20002_math": (30, 30, 0, 0),
     }
     actual = {}
     for sheet_id in sheet_ids():
