@@ -24,6 +24,9 @@ UPPER = 'mathematics/level/upper-secondary'
 NOTE = ('ทุกข้อมีตัวแก้ (solve) และการตรวจแยกอิสระ (check) ที่ตรงกันทั้งที่ค่าคงที่เดิมและที่ VARIANTS; '
         'ข้อสอบเป็นแบบเลือกตอบ คำตอบบันทึกเป็นค่าของตัวเลือกที่ถูก ในรูปที่ docstring ของตัวแก้ระบุ; '
         'ยังไม่มีชุดโจทย์ที่สร้างจากข้อสอบนี้ (generator ว่าง)')
+NOTE_FILL_IN = NOTE.replace(
+    'ข้อสอบเป็นแบบเลือกตอบ คำตอบบันทึกเป็นค่าของตัวเลือกที่ถูก',
+    'ข้อที่ไม่มีตัวเลือกเป็นแบบระบายตัวเลข คำตอบบันทึกเป็นจำนวนนั้น; ข้อแบบเลือกตอบบันทึกเป็นค่าของตัวเลือกที่ถูก')
 
 
 def topics_by_tag():
@@ -81,7 +84,7 @@ def build(number: str):
         'source_pdf': f'openthaiknowledge-bank/{rel}',
         'subject': 'คณิตศาสตร์',
         'level': 'ม.6',
-        'note': NOTE,
+        'note': NOTE if all(it.get('choices') for it in digest['items']) else NOTE_FILL_IN,
         'items': items,
     }
     (pkg / 'sheet.json').write_text(json.dumps(sheet, ensure_ascii=False, indent=2) + '\n')
