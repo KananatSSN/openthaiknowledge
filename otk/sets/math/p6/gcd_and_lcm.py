@@ -462,3 +462,39 @@ class GcdLcmPairP6(WordProblem):
         return MathDraw("", str(answer), prompt=prompt,
                         distractors=_story.keep(*pool, answer=answer, lo=1)[:3])
 
+
+
+def quotient_makers(n: int) -> list[int]:
+    """The whole numbers m < n for which n/(n − m) is a whole number: n − m runs over the divisors of n below n."""
+    return [n - d for d in range(1, n) if n % d == 0]
+
+
+_QUOTIENT_N = [n for n in range(12, 201) if len(quotient_makers(n)) >= 5]
+
+
+@question_type("math.divisor_quotient_p6", display_name={"th": "จำนวนที่ทำให้ผลหารเป็นจำนวนนับ"},
+               level=LEVEL, topic="ห.ร.ม. และ ค.ร.น.")
+class DivisorQuotientP6(WordProblem):
+    """n/(n − m) is a whole number exactly when n − m divides n, so n − m runs over the divisors of n
+    smaller than n and m = n − d. Summing gives (number of such divisors)·n − (their sum)."""
+    PROVENANCE = Provenance("adapted", sources=(
+        "openthaiknowledge-bank/mathematics/level/upper-secondary/20001-2559-1-PDF-30-Rathcenter.pdf, ข้อ 28",))
+
+    def expr(self, rng: Random):
+        n = rng.choice(_QUOTIENT_N)
+        ms = quotient_makers(n)
+        proper = [n - m for m in ms]                     # the divisors d = n − m
+        if rng.random() < 0.6:
+            answer = sum(ms)
+            prompt = (f"ให้ S เป็นเซตของจำนวนนับ m ที่น้อยกว่า {n} ซึ่งทำให้ "
+                      f"{n} ÷ ({n} − m) เป็นจำนวนนับ ผลบวกของสมาชิกทั้งหมดใน S เท่ากับเท่าใด")
+            # Added the divisors n − m instead of m; let m = n in too (÷ 0); left out m = n − 1 (d = 1).
+            pool = (sum(proper), answer + n, answer - (n - 1))
+        else:
+            answer = len(ms)
+            prompt = (f"ให้ S เป็นเซตของจำนวนนับ m ที่น้อยกว่า {n} ซึ่งทำให้ "
+                      f"{n} ÷ ({n} − m) เป็นจำนวนนับ S มีสมาชิกกี่ตัว")
+            # Counted every divisor of n (m = 0 too); dropped d = 1 as well; counted divisor pairs.
+            pool = (answer + 1, answer - 1, (answer + 2) // 2)
+        return MathDraw("", str(answer), prompt=prompt,
+                        distractors=_story.keep(*pool, answer=answer, lo=1)[:3])

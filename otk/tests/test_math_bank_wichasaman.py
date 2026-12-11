@@ -1,7 +1,8 @@
 """Sets built for the วิชาสามัญ คณิตศาสตร์ papers, checked by routes the generators do not use.
 
 The magic square is re-solved as a linear system in SymPy (eight line sums, the
-shown cells fixed); the HCF/LCM pairs are found by brute force over every pair.
+shown cells fixed); the HCF/LCM pairs are found by brute force over every pair;
+the m that make n/(n − m) whole come from SymPy's divisor list.
 The source exams' answers are pinned.
 """
 
@@ -20,7 +21,7 @@ from otk.sets.math.p6 import gcd_and_lcm as gl
 
 sympy = pytest.importorskip("sympy")
 
-KEYS = ("math.magic_square_m1", "math.gcd_lcm_pair_p6")
+KEYS = ("math.magic_square_m1", "math.gcd_lcm_pair_p6", "math.divisor_quotient_p6")
 
 
 def sympy_magic(known: dict[tuple[int, int], Fraction]) -> tuple[Fraction, Fraction]:
@@ -48,6 +49,10 @@ def test_exam_answers():
     # วิชาสามัญ คณิตศาสตร์ 1 (มี.ค. 2563/2) and /13.
     assert gl.pairs_with_digits(50, 600, 3) == [(150, 200)]
     assert gl.lcm_from_product_and_gap(3 * 2 ** 7, 5 * 2 ** 3) == [48]
+    # วิชาสามัญ คณิตศาสตร์ 1 (ธ.ค. 2559/28): n = 2¹⁰⁰, so n − m = 2ᵏ (k < 100).
+    n = 2 ** 100
+    assert sum(n - d for d in sympy.divisors(n) if d < n) == 99 * 2 ** 100 + 1
+    assert all(gl.quotient_makers(2 ** e) == [2 ** e - 2 ** k for k in range(e)] for e in range(1, 12))
 
 
 @pytest.mark.parametrize("turn", range(8))
@@ -108,6 +113,17 @@ def test_generated_pairs_re_derived(seed):
         product, gap = nums[0], nums[1]
         (want,) = {math.lcm(a, product // a) for a in range(1, product + 1) if product % a == 0
                    and math.lcm(a, product // a) - math.gcd(a, product // a) == gap}
+    assert int(q.choices[q.answer].content[0].tex) == want
+
+
+@pytest.mark.parametrize("seed", range(40))
+def test_generated_quotients_re_derived(seed):
+    q = generate("math.divisor_quotient_p6", random.Random(seed))
+    stem = q.stem[0].text
+    n = int(re.findall(r"\d+", stem)[0])
+    ms = [n - d for d in sympy.divisors(n) if d < n]
+    assert ms and all(n % (n - m) == 0 for m in ms)
+    want = sum(ms) if "ผลบวก" in stem else len(ms)
     assert int(q.choices[q.answer].content[0].tex) == want
 
 

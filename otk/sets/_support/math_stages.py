@@ -434,7 +434,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("gcd", "lcm", "common_multiple_p6"),
         ("gcd_word_problem_p6", "lcm_word", "common_factors_count_p6", "buses_together_p6"),
         ("gcd_lcm_relation_p6", "gcd_lcm_three_p6", "tiles_to_square_p6", "gcd_lcm_product_model_p6", "count_multiples_either_p6",
-         "gcd_lcm_pair_p6"),
+         "gcd_lcm_pair_p6", "divisor_quotient_p6"),
     ),
     (B, "ป.6", "ลำดับการดำเนินการ"): (
         ("order_of_ops_integers", "ooo_true_statement_p6"),
