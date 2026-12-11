@@ -594,6 +594,14 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-11 — วิชาสามัญ คณิตศาสตร์ 1 (Rathcenter), wave 3: ม.ค. 2558, 2557, 2556 and 2555
+
+- **Scope.** Four Math 1 papers, 20005–20008, one per January sitting. Items 1–10 are fill-in numbers with no choices; items 11–30 have five choices. Each paper has a printed key and worked solutions.
+- **Transcription.** One `sheet-transcriber` per paper. All 120 answers match the printed keys: the 80 choice keys were checked mechanically and the 40 fill-in numbers by eye against the key pages. One page of each paper was spot-checked, along with every item a transcriber flagged (2556 items 13 and 27, 2555 items 14 and 27).
+- **Claims.** `docs/for_admin/sheet_digestion_wichasaman_wave3.py` (re-runnable): 120/120 claimed. The chapter worksheets have no January twins, so every item is mapped by hand. All 61 units used already have sets; no new units or sets.
+- **Green.** All four papers went green the same day (120/120 solvers); see the green-paper list later in this log.
+- **Next.** The 14 วิชาสามัญ papers are done. The other 38 Rathcenter-published papers (PAT1, สมาคมคณิตฯ ม.ปลาย, A-NET) remain at "new".
+
 ### 2026-12-11 — วิชาสามัญ คณิตศาสตร์ 1/2 (Rathcenter), wave 2: มี.ค. 2561, ธ.ค. 2559 and ธ.ค. 2558
 
 - **Scope.** Six papers, 19999–20004: Math 1 and Math 2 of each sitting, 30 five-choice items each, with a printed key and worked solutions.
@@ -3847,3 +3855,18 @@ Renamed subject, venue, level and collection folders to English and updated inde
     - 2558/1 item 24: the integral runs from n to n(n + 2)/2.
     - 2558/2 items 5, 15 and 30: figure readings.
     - 2558/2 item 29: the sample standard deviation makes (9/7)s exactly 6.
+- วิชาสามัญ คณิตศาสตร์ 1, Rathcenter edition, wave 3 (2026-12-11): the four January papers are green, 120 of 120 items, level `ม.6`:
+  - Sheets: `wichasaman20005_math` (ม.ค. 2558), `wichasaman20006_math` (ม.ค. 2557), `wichasaman20007_math` (ม.ค. 2556) and `wichasaman20008_math` (ม.ค. 2555). `sheet_digestion_wichasaman_sheets.py` now says in `sheet.json` when a paper has fill-in items; earlier sheets rebuild unchanged.
+  - Every printed answer is reproduced; no key errors.
+  - Paper problems, named in docstrings:
+    - 2556 item 16: no α, β in [−π, 0] meet the printed data (one angle comes out ≈ 0.318). The key's −π/3 follows the half-angle method, and the solver records that.
+    - 2555 item 22: the printed table pairs Z = 0.17 with area 0.4554, which belongs to Z = 1.7. The entry is not used.
+    - 2557 item 14: statement (ง) prints 25 where the true value is 0. The statement is false, as the key has it.
+  - Readings and answer forms:
+    - 2556 item 30: the f′ graph, read as a polyline.
+    - 2556 item 12: the answer records a = 660, which lies in the keyed interval.
+    - 2555 item 15: the ellipse is recorded as (h, k, a², b²).
+    - 2555 item 21: the answer is the statistic's name.
+    - 2555 item 28: the answer is the number of the false statement.
+    - 2558 item 29 and 2557 item 25 have formula answers, evaluated at sample values.
+  - No new generators.
