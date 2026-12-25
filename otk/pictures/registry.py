@@ -39,6 +39,7 @@ from otk.sets._support.force_diagrams import ALL_FORCE_DIAGRAM_SPECS
 from otk.sets.physics.m3.waves import WAVE_SPECS
 from otk.sets._support.science_skills import EXPERIMENT_CHARTS
 from otk.sets._support import life_earth_diagrams as led
+from otk.sets._support import cell_diagrams as cells
 from otk.sets._support.block_programs import BLOCK_PROGRAM_SPECS
 from otk.sets._support.flowcharts import FLOWCHART_SPECS
 from otk.sets._support.geography import GRID_MAP_SPECS
@@ -164,6 +165,13 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (led.BREATHING_PICTURES, "life_earth_pictures:make_breathing"),
     (led.PLANT_PICTURES, "life_earth_pictures:make_plant_organs"),
     (led.ROCK_LAYERS, "life_earth_pictures:make_rock_layers"),
+    # Cell biology and genetics plates: otk/pictures/cell_pictures.py
+    (cells.ANIMAL_CELLS, "cell_pictures:make_animal_cell"),
+    (cells.PLANT_CELLS, "cell_pictures:make_plant_cell"),
+    (cells.MEIOSIS_PANELS, "cell_pictures:make_meiosis"),
+    (cells.ATP_ORGANELLES, "cell_pictures:make_atp_organelles"),
+    (cells.OSMOSIS_GRAPHS, "cell_pictures:make_osmosis"),
+    (cells.LINKAGE_PAIRS, "cell_pictures:make_linkage"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

@@ -2785,6 +2785,16 @@ BIOLOGY_APPLICATION_KEYS = frozenset({
 })
 
 REVIEWED_BIOLOGY_STAGES = {
+    "biology.posn2560_q01": 3,
+    "biology.posn2560_q02": 3,
+    "biology.posn2560_q04": 3,
+    "biology.posn2560_q05": 3,
+    "biology.posn2560_q07": 3,
+    "biology.posn2560_q12": 3,
+    "biology.posn2560_q15": 3,
+    "biology.posn2560_q16": 3,
+    "biology.posn2560_q17": 3,
+    "biology.posn2560_q20": 3,
     **dict.fromkeys(BIOLOGY_FOUNDATION_KEYS, 1),
     **dict.fromkeys(BIOLOGY_FLUENCY_KEYS, 2),
     **dict.fromkeys(BIOLOGY_APPLICATION_KEYS, 3),

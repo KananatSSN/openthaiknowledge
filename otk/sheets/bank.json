@@ -2832,7 +2832,13 @@
    "kind": "exam",
    "sha256": "b4efd297ef929327",
    "size": 724848,
-   "note": "Git LFS content not downloaded; page/layout probing pending."
+   "pages": 26,
+   "text_chars": 34707,
+   "layout": "numbered",
+   "items": 130,
+   "sheet_id": "posn2560_biology",
+   "stage": "converted",
+   "note": "PARTIAL 10/130: questions 1, 2, 4, 5, 7, 12, 15, 16, 17, 20 have independent solvers, generators and knowledge claims; the other questions are pending. The text layer's Thai is garbled, so items are read from rendered pages."
   },
   {
    "path": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",

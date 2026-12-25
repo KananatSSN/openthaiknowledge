@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.structures_without_membrane.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างที่ไม่มีเยื่อหุ้ม",
+      "statement": "นิวคลีโอลัส ไรโบโซม และเซนทริโอลไม่มีเยื่อหุ้ม ส่วนไลโซโซม แวคิวโอล และกอลจิมีเยื่อหุ้มชั้นเดียว นิวเคลียสและไมโทคอนเดรียมีเยื่อหุ้มสองชั้น",
+      "steps": [
+        "ระบุชื่อโครงสร้างจากรูปร่างและตำแหน่ง",
+        "เลือกโครงสร้างที่เป็น RNA โปรตีน หรือไมโครทิวบูลโดยไม่มีเยื่อหุ้ม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 1
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q01"
+      ],
+      "note": "Generated with an original cell plate; ribosome and centriole added as further cases."
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 # Problem sets by unit
 
-6,166 sets in 1,317 unit files. Each subject's `README.md` lists its units with their indicators.
+6,176 sets in 1,318 unit files. Each subject's `README.md` lists its units with their indicators.
 
 ## math — คณิตศาสตร์
 
@@ -1369,6 +1369,12 @@
 | [`taxonomy.py`](biology/m6/taxonomy.py) | ลำดับขั้นการจำแนกและชื่อวิทยาศาสตร์ | `biology.taxonomy_foundation`, `biology.taxonomy_fluency`, `biology.taxonomy_application` |
 | [`water_resource.py`](biology/m6/water_resource.py) | ปัญหาทรัพยากรน้ำและการจัดการ | `biology.water_resource_foundation`, `biology.water_resource_fluency`, `biology.water_resource_application` |
 | [`wildlife_conservation.py`](biology/m6/wildlife_conservation.py) | การลดลงของสัตว์ป่าและการอนุรักษ์ | `biology.wildlife_conservation_foundation`, `biology.wildlife_conservation_fluency`, `biology.wildlife_conservation_application` |
+
+### olympiad — โอลิมปิก (สอวน.)
+
+| File | Unit | Sets |
+|---|---|---|
+| [`posn2560.py`](biology/olympiad/posn2560.py) | Generators for reviewed POSN camp-selection biology questions (2560). | `biology.posn2560_q01`, `biology.posn2560_q02`, `biology.posn2560_q04`, `biology.posn2560_q05`, `biology.posn2560_q07`, `biology.posn2560_q12`, `biology.posn2560_q15`, `biology.posn2560_q16`, `biology.posn2560_q17`, `biology.posn2560_q20` |
 
 ## earth_science — ธรณีวิทยา
 

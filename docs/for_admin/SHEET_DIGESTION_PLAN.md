@@ -59,6 +59,13 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
+### Biology POSN 2560 bank — in progress, 10/130, 2026-12-25
+
+- Branch: `digest/posn2560-biology`, here and in the bank repository.
+- Source: `biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf`, 26 pages, 130 multiple-choice questions, no answer key. The Thai text layer is garbled, so pages are read as renders.
+- **10/130 done:** questions 1, 2, 4, 5, 7, 12, 15, 16, 17 and 20. Next: the rest of pages 2–6 (questions 3, 6, 8–11, 13, 14, 18, 19), then page 7 on.
+- `docs/for_admin/sheet_digestion_biology2560.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
+
 ### Chemistry POSN 2562 bank — complete, 2026-12-09
 
 - Branch/worktree: `codex/posn-chemistry-2562`, `.worktrees/posn-chemistry-2562/`.
@@ -3870,3 +3877,12 @@ Renamed subject, venue, level and collection folders to English and updated inde
     - 2555 item 28: the answer is the number of the false statement.
     - 2558 item 29 and 2557 item 25 have formula answers, evaluated at sample values.
   - No new generators.
+
+### 2026-12-25 — POSN 2560 biology, wave 1 (10 questions) and the illustration kit
+
+- First biology paper. Ten solvers with independent checks and three variants each, ten generators (`biology.posn2560_q01` …), ten knowledge units in `otk/knowledge/biology/`. Nine printed questions' answers were matched to a printed option; q7 is recast as reading the proton path from a plate.
+- Paper problem: q17 crosses "long red × long red", which cannot give 40:10:10:40; the generator uses a test cross.
+- **Illustrations.** `otk/pictures/illustration.py` is a small kit for textbook-style plates: shapes are masks, lit from a blurred height map, drawn at twice the final size. `otk/pictures/cell_pictures.py` uses it for six families (animal cell, plant cell, meiosis panels, ATP organelles, osmosis, linkage), at 1200 px. All are original drawings; no exam artwork ships. Use the kit for new biology pictures. The older flat pictures in `life_earth_pictures.py` are unchanged.
+- **PDF renderer.** In the printed-choices layout a picture at least 1200 px wide now gets up to 0.22 of the page height and 0.8 of the column. Symbols a Thai font lacks (→, ⁺, ₂) now fall back to DejaVu Sans instead of printing as boxes.
+- Cue audit: q16 leaned on "short and short" and q20's answer was always the closest to the others; both were redrawn, and all ten are clear.
+- Found, not changed: `tu3848_math` q29 raises `Singular matrix` on this machine (numpy), so `bank scan` wants to move that sheet from `green` to `generated`. The index line was kept at `green`.

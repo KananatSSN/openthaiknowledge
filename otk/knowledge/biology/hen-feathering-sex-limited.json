@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่ขึ้นกับเพศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.hen_feathering_sex_limited.procedure",
+      "kind": "procedure",
+      "title": "ลักษณะขนหางไก่ที่จำกัดเพศ",
+      "statement": "ขนหางยาวแสดงออกเฉพาะไก่ตัวผู้จีโนไทป์ hh ตัวเมียทุกจีโนไทป์มีขนหางสั้น",
+      "steps": [
+        "ดูเพศของไก่ก่อน",
+        "ถ้าเป็นตัวผู้จึงดูว่ามีแอลลีล H หรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 16
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q16"
+      ],
+      "note": ""
+    }
+  ]
+}

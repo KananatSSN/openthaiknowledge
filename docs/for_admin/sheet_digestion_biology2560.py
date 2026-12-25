@@ -1,0 +1,132 @@
+"""Idempotently write the POSN 2560 biology sheet record, knowledge units and digest.
+
+Run from anywhere: ``python docs/for_admin/sheet_digestion_biology2560.py``. Add a
+wave by adding rows to ITEMS once their solvers and generators exist. The private
+digest is written only where the maintainers' bank is present.
+"""
+
+import json
+from importlib import import_module
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCE = "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf"
+SHA256 = "b4efd297ef929327"
+SHEET = "posn2560_biology"
+TOTAL = 130
+LEVEL = "โอลิมปิก (สอวน.)"
+
+# number: (page, slug, title, topic, source paraphrase, figure reading, statement, steps, note)
+ITEMS = {
+    1: (2, "structures-without-membrane", "โครงสร้างที่ไม่มีเยื่อหุ้ม", "โครงสร้างของเซลล์",
+        "Which of nucleolus, vacuole, lysosome and nucleus is not surrounded by a lipid bilayer.", "",
+        "นิวคลีโอลัส ไรโบโซม และเซนทริโอลไม่มีเยื่อหุ้ม ส่วนไลโซโซม แวคิวโอล และกอลจิมีเยื่อหุ้มชั้นเดียว "
+        "นิวเคลียสและไมโทคอนเดรียมีเยื่อหุ้มสองชั้น",
+        ("ระบุชื่อโครงสร้างจากรูปร่างและตำแหน่ง", "เลือกโครงสร้างที่เป็น RNA โปรตีน หรือไมโครทิวบูลโดยไม่มีเยื่อหุ้ม"),
+        "Generated with an original cell plate; ribosome and centriole added as further cases."),
+    2: (2, "plant-only-structures", "โครงสร้างที่พบเฉพาะในเซลล์พืช", "โครงสร้างของเซลล์",
+        "Which of ribosome, gap junction, ER and plasmodesmata is in plant but not animal cells.", "",
+        "ผนังเซลล์ คลอโรพลาสต์ และพลาสโมเดสมาตาพบในเซลล์พืชแต่ไม่พบในเซลล์สัตว์",
+        ("ระบุชื่อโครงสร้างจากภาพ", "ตัดโครงสร้างที่เซลล์ยูแคริโอตทั้งสองแบบมีร่วมกัน"),
+        "Generated with an original plate; cell wall and chloroplast added as further cases."),
+    4: (2, "meiosis-stage-order", "ลำดับการแบ่งเซลล์แบบไมโอซิส", "การแบ่งเซลล์แบบไมโอซิส",
+        "Order four pictures of meiotic stages.",
+        "A prophase II, B metaphase I (paired homologues), C early prophase I threads, D metaphase II.",
+        "ไมโอซิส I แยกฮอมอโลกัสโครโมโซม แล้วไมโอซิส II แยกซิสเตอร์โครมาทิด ได้สี่เซลล์",
+        ("ดูว่าฮอมอโลกัสโครโมโซมยังอยู่ด้วยกันหรือไม่", "ดูจำนวนเซลล์และการแยกของซิสเตอร์โครมาทิด"),
+        "Generated panels are original drawings of six stages in a 2n = 4 cell."),
+    5: (2, "seeds-per-spore-mother-cell", "จำนวนเซลล์แม่สปอร์กับจำนวนเมล็ด",
+        "การสร้างเซลล์สืบพันธุ์ของพืชดอก",
+        "How many megaspore mother cells are needed for 320 tomato seeds.", "",
+        "megaspore mother cell หนึ่งเซลล์ให้เซลล์ไข่หนึ่งเซลล์ แต่ microspore mother cell หนึ่งเซลล์ให้ละอองเรณูสี่เม็ด",
+        ("หนึ่งเมล็ดใช้หนึ่งเซลล์ไข่และหนึ่งละอองเรณู", "หารด้วยจำนวนที่ได้จากเซลล์แม่แต่ละเซลล์"),
+        "The generator also asks for microspore mother cells."),
+    7: (3, "proton-flow-atp-synthase", "ทิศทางของโปรตอนผ่าน ATP synthase", "การสร้าง ATP",
+        "Choose the correct rows of a table comparing ATP production in mitochondria and chloroplasts.",
+        "Table: A energy source, B site of proton build-up, C protein protons cross, D time of day.",
+        "โปรตอนสะสมในช่องระหว่างเยื่อหุ้มของไมโทคอนเดรียและในลูเมนของไทลาคอยด์ แล้วไหลผ่าน ATP synthase สู่เมทริกซ์และสโตรมา",
+        ("หาด้านของเยื่อที่โซ่ถ่ายทอดอิเล็กตรอนปั๊มโปรตอนไป", "ให้โปรตอนไหลกลับตามความต่างของความเข้มข้น"),
+        "Only row C is right. Recast as reading the proton path from an original plate."),
+    12: (4, "oligosaccharide-formula", "สูตรเคมีของโอลิโกแซ็กคาไรด์", "คาร์โบไฮเดรต",
+         "Molecular formula of a six-hexose chain of Glu and Gal.", "",
+         "โอลิโกแซ็กคาไรด์สายตรงที่มีเฮกโซส n หน่วยมีสูตร (C₆H₁₂O₆)n ลบน้ำ n − 1 โมเลกุล",
+         ("นับจำนวนหน่วยย่อยและพันธะไกลโคซิดิก", "หักน้ำหนึ่งโมเลกุลต่อหนึ่งพันธะ"), ""),
+    15: (5, "osmosis-bag-mass-graph", "ออสโมซิสของถุงเซลโลเฟน", "การลำเลียงสารผ่านเยื่อ",
+         "Judge three statements about a sucrose bag whose mass rises in a sucrose solution.",
+         "Graph: bag mass rises quickly, then levels off.",
+         "ถ้ามวลถุงเพิ่ม สารละลายนอกถุงเป็นไฮโพโทนิกและน้ำเข้าถุง ถ้ามวลลด สารละลายนอกถุงเป็นไฮเพอร์โทนิก",
+         ("ตรวจว่าตัวละลายผ่านถุงได้หรือไม่", "อ่านทิศการเปลี่ยนมวลจากกราฟแล้วเทียบความเข้มข้น"),
+         "The falling-mass case and numerical concentrations are added."),
+    16: (5, "hen-feathering-sex-limited", "ลักษณะขนหางไก่ที่จำกัดเพศ", "ลักษณะที่ขึ้นกับเพศ",
+         "Fill in two phenotypes in a table of hen feathering by genotype and sex.",
+         "Table: Hh male is A, hh female is B.",
+         "ขนหางยาวแสดงออกเฉพาะไก่ตัวผู้จีโนไทป์ hh ตัวเมียทุกจีโนไทป์มีขนหางสั้น",
+         ("ดูเพศของไก่ก่อน", "ถ้าเป็นตัวผู้จึงดูว่ามีแอลลีล H หรือไม่"), ""),
+    17: (6, "linkage-test-cross-distance", "ยีนลิงค์และระยะทางบนโครโมโซม", "ยีนบนโครโมโซมเดียวกัน",
+         "Interpret 40:10:10:40 offspring for two fin genes in fish.", "",
+         "ลูกกลุ่มใหญ่สองกลุ่มบอกการเรียงแอลลีลเดิม และร้อยละของลูกกลุ่มเล็กรวมกันคือระยะทางเป็น cM",
+         ("แยกลูกแบบพ่อแม่กับลูกที่เกิดจากการแลกเปลี่ยน", "หารจำนวนลูกที่เกิดจากการแลกเปลี่ยนด้วยลูกทั้งหมด"),
+         "The paper's cross (long red x long red) cannot give these counts; the generator uses a test cross."),
+    20: (6, "baldness-haemophilia-probability", "โอกาสเกิดหัวล้านร่วมกับฮีโมฟีเลีย", "ลักษณะที่ขึ้นกับเพศ",
+         "Probability of a bald son with haemophilia from a doubly heterozygous mother.", "",
+         "ลักษณะหัวล้านเป็นลักษณะเด่นในเพศชายและด้อยในเพศหญิง ฮีโมฟีเลียเป็นลักษณะด้อยบนโครโมโซม X จึงคูณโอกาสของแต่ละส่วนได้",
+         ("หาโอกาสของเพศและของลักษณะหัวล้านตามเพศนั้น", "คูณด้วยโอกาสได้แอลลีลบนโครโมโซม X จากแม่"), ""),
+}
+
+
+def _write(path, data, indent=2):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8")
+
+
+def _state():
+    done = len(ITEMS)
+    return (f"PARTIAL {done}/{TOTAL}: questions {', '.join(map(str, ITEMS))} have independent "
+            "solvers, generators and knowledge claims; the other questions are pending. The text "
+            "layer's Thai is garbled, so items are read from rendered pages.")
+
+
+def main():
+    items, digest = [], []
+    for number, (page, slug, title, topic, source, figure, statement, steps, note) in ITEMS.items():
+        key = f"biology.posn2560_q{number:02d}"
+        answer = str(import_module(f"otk.sheets.{SHEET}.q{number:02d}").ANSWER)
+        paraphrase = f"Question {number}, p{page}: {source}"
+        items.append({
+            "number": number, "solver": f"q{number:02d}", "title": title, "source": paraphrase,
+            "page": page, "figure": figure, "figure_asset": "", "topic": topic, "answer": answer,
+            "generator": key, "note": note})
+        digest.append({
+            "number": number, "stem": paraphrase, "choices": {}, "tag": "", "pages": [page],
+            "figure": bool(figure), "answer": answer, "solution": "", "section": ""})
+        _write(ROOT / f"otk/knowledge/biology/{slug}.json", {
+            "subject": "ชีวะ", "topic": topic, "level": LEVEL,
+            "units": [{
+                "id": f"biology.{slug.replace('-', '_')}.procedure", "kind": "procedure",
+                "title": title, "statement": statement, "steps": list(steps),
+                "sources": [{"sheet": SOURCE, "item": number}], "covered_by": [key],
+                "note": note}]})
+    _write(ROOT / f"otk/sheets/{SHEET}/sheet.json", {
+        "sheet_id": SHEET, "title": "ข้อสอบคัดเลือกค่าย 1 สอวน. ชีววิทยา ปี 2560",
+        "source_pdf": f"openthaiknowledge-bank/{SOURCE}", "subject": "ชีวะ", "level": LEVEL,
+        "note": _state(), "items": items}, indent=1)
+    bank = ROOT / "openthaiknowledge-bank"
+    if bank.is_dir():
+        _write(bank / "_digest" / Path(SOURCE).with_suffix(".json"), {
+            "source": SOURCE, "sha256": SHA256, "layout": "numbered",
+            "note": _state() + " Paraphrases only; original wording is not reproduced.",
+            "items": digest}, indent=1)
+        lines = [f"# {Path(SOURCE).stem}", "",
+                 f"Source: `openthaiknowledge-bank/{SOURCE}` · {len(digest)} questions · "
+                 "paraphrased from rendered pages", ""]
+        for item in digest:
+            lines += [f"## {item['number']}", ""]
+            if item["figure"]:
+                lines += [f"*(figure on p.{item['pages'][0]})*", ""]
+            lines += [item["stem"], "", f"**ตอบ** {item['answer']}", ""]
+        target = bank / "_digest" / Path(SOURCE).with_suffix(".md")
+        target.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

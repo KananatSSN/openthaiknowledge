@@ -4129,6 +4129,32 @@ SCIENCE_PLACEMENTS.update({
     "phys.tpho2559_q23": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), 'การสอบเทียบตัวต้านทานไวแสง', "outside_scope"),
 })
 # END TPhO 2559
+# Reviewed questions of the POSN 2560 biology paper; no school indicators are claimed.
+SCIENCE_POSN_BIOLOGY_KEYS = frozenset({
+    "biology.posn2560_q01",
+    "biology.posn2560_q02",
+    "biology.posn2560_q04",
+    "biology.posn2560_q05",
+    "biology.posn2560_q07",
+    "biology.posn2560_q12",
+    "biology.posn2560_q15",
+    "biology.posn2560_q16",
+    "biology.posn2560_q17",
+    "biology.posn2560_q20",
+})
+SCIENCE_PLACEMENTS.update({
+    "biology.posn2560_q01": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "โครงสร้างของเซลล์", "outside_scope"),
+    "biology.posn2560_q02": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "โครงสร้างของเซลล์", "outside_scope"),
+    "biology.posn2560_q04": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การแบ่งเซลล์แบบไมโอซิส", "outside_scope"),
+    "biology.posn2560_q05": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การสร้างเซลล์สืบพันธุ์ของพืชดอก", "outside_scope"),
+    "biology.posn2560_q07": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การสร้าง ATP", "outside_scope"),
+    "biology.posn2560_q12": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "คาร์โบไฮเดรต", "outside_scope"),
+    "biology.posn2560_q15": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การลำเลียงสารผ่านเยื่อ", "outside_scope"),
+    "biology.posn2560_q16": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ลักษณะที่ขึ้นกับเพศ", "outside_scope"),
+    "biology.posn2560_q17": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ยีนบนโครโมโซมเดียวกัน", "outside_scope"),
+    "biology.posn2560_q20": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ลักษณะที่ขึ้นกับเพศ", "outside_scope"),
+})
+
 # Reviewed waves of the POSN 2560–2562 chemistry papers; school indicators
 # are not claimed for these supplemental olympiad adaptations.
 SCIENCE_POSN_CHEMISTRY_KEYS = frozenset({
@@ -8476,6 +8502,7 @@ _BUILT_PENDING: dict[str, frozenset[str]] = {
     "Diagrams": SCIENCE_DIAGRAM_KEYS - SCIENCE_DIAGRAM_APPROVED_KEYS,
     "POSN physics": SCIENCE_POSN_PHYSICS_KEYS,
     "POSN chemistry": SCIENCE_POSN_CHEMISTRY_KEYS,
+    "POSN biology": SCIENCE_POSN_BIOLOGY_KEYS,
     "Phase 7 Technology": SCIENCE_TECHNOLOGY_KEYS - SCIENCE_TECHNOLOGY_APPROVED_KEYS,
 }
 REVIEW_PENDING: dict[str, frozenset[str]] = {
@@ -8491,7 +8518,7 @@ SCIENCE_BASELINE_KEYS = (
     - SCIENCE_WAVE_C_KEYS - SCIENCE_WAVE_D_KEYS - SCIENCE_WAVE_E_KEYS
     - SCIENCE_WAVE_F_KEYS - SCIENCE_WAVE_G_KEYS - SCIENCE_TECHNOLOGY_KEYS
     - SCIENCE_WAVE_I_KEYS - SCIENCE_PROCESS_SKILL_KEYS - SCIENCE_DIAGRAM_KEYS
-    - SCIENCE_POSN_PHYSICS_KEYS - SCIENCE_POSN_CHEMISTRY_KEYS
+    - SCIENCE_POSN_PHYSICS_KEYS - SCIENCE_POSN_CHEMISTRY_KEYS - SCIENCE_POSN_BIOLOGY_KEYS
 )
 
 
