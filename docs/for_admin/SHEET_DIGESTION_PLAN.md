@@ -594,6 +594,14 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-25 — PAT 1 (Rathcenter), wave 7: มี.ค. 2552, ก.ค. 2552 and ต.ค. 2552
+
+- **Scope.** `71-PAT1-…-52` (March 2552), `72-PAT1-…-52` (July 2552) and `73-PAT1-…-52` (October 2552): 50 items each; keys on pages 19, 18 and 19. March and July have four choices throughout. October has 25 items with choices and 25 numeric ones printed as 1–25 again, numbered 26–50 in the transcript and the tags.
+- **Transcription.** One `sheet-transcriber` per paper. The printed keys of March and July match by script and October's by eye (three keys are in brackets and one is "-"); two pages of each paper were compared with the page images by eye. There are no worked solutions.
+- **Claims.** `docs/for_admin/sheet_digestion_pat1_wave7.py` (re-runnable): 150/150 claimed, no new units and no new sets.
+- **Green.** All three papers, 150/150 solvers; see the green-paper list later in this log.
+- **Next.** The PAT1 papers in this folder are done. 12 สมาคมคณิตฯ ม.ปลาย and 4 A-NET remain at "new".
+
 ### 2026-12-25 — PAT 1 (Rathcenter), wave 6: มี.ค. 2553, ก.ค. 2553, ต.ค. 2553 and มี.ค. 2554
 
 - **Scope.** `74-PAT1-…-53` (March 2553), `75-PAT1-…-53` (July 2553), `76-PAT1-…-53` (October 2553) and `77-PAT1-…-54` (March 2554): 50 items each, 1–25 with four choices, 26–50 numeric; keys on pages 18, 18, 19 and 19.
@@ -3992,3 +4000,15 @@ Renamed subject, venue, level and collection folders to English and updated inde
     - มี.ค. 2553 item 49 and ก.ค. 2553 items 45 to 48 depend on their figures; the docstrings describe them.
   - Answer forms: as in waves 1 to 5.
   - No new generators beyond the set above.
+- PAT 1, Rathcenter edition, wave 7 (2026-12-25): March, July and October 2552 are green, 150 of 150 items, level `ม.6`:
+  - Sheets: `pat1_2552_mar_math`, `pat1_2552_jul_math` and `pat1_2552_oct_math`.
+  - Every printed answer is reproduced.
+  - Points about the papers, named in docstrings:
+    - ก.ค. 2552 item 17: the ellipse is not fixed by the stem. The key needs its centre at the origin; foci (0.6, ±0.8) would make choice 3 right.
+    - ก.ค. 2552 item 27: no such z₁ and z₂ exist. The key's 3 comes from the formal identity.
+    - ก.ค. 2552 item 45: the mean of X can be ±0.5; the key takes +0.5, as an amount is not negative.
+    - ต.ค. 2552 items 17 (42/55) and 23 (852): the right answer is not among the choices. The key prints the values in brackets.
+    - ต.ค. 2552 item 40: the key's ⁴√32 needs a positive common difference.
+    - ต.ค. 2552 item 49: no whole number of people fits. The key prints "-"; the solver answers "ไม่มีคำตอบ". Class middles 5, 15, … would give 60.
+  - Answer forms: as in waves 1 to 6.
+  - No new generators.
