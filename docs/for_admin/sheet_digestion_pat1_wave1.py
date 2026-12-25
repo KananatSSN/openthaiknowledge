@@ -126,15 +126,16 @@ def splice(text, uid, new_tag):
     return text[:head] + m.group(0) + item + ',' + rest
 
 
-def main():
+def apply(plan, new_files, new_units, cover):
+    """Add units and claims; ``plan`` holds (unit id, tag) pairs, ``cover`` unit -> set keys."""
     files = {}
-    for stem, data in NEW_FILES.items():
+    for stem, data in new_files.items():
         if not (KNOW / f'{stem}.json').exists():
             (KNOW / f'{stem}.json').write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n')
     for p in sorted(KNOW.glob('*.json')):
         text = p.read_text()
         files[p.stem] = [p, text, json.loads(text), False]
-    for stem, units in NEW_UNITS.items():
+    for stem, units in new_units.items():
         entry = files[stem]
         have = {u['id'] for u in entry[2]['units']}
         for u in units:
@@ -142,8 +143,6 @@ def main():
                 entry[2]['units'].append(dict(u))
                 entry[3] = True
     owner = {u['id']: stem for stem, e in files.items() for u in e[2]['units']}
-    plan = [('math.' + uid, tag(year, n)) for year, units in OWN.items()
-            for n, joined in enumerate(units, 1) for uid in joined.split('+')]
 
     for uid, t in plan:
         stem = owner[uid]
@@ -160,7 +159,7 @@ def main():
             unit['sources'].append({'tag': t})
             files[stem][3] = True
 
-    for uid, keys in COVER.items():
+    for uid, keys in cover.items():
         stem = owner[uid]
         unit = next(u for u in files[stem][2]['units'] if u['id'] == uid)
         add = [k for k in keys if k not in unit['covered_by']]
@@ -186,4 +185,5 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    apply([('math.' + uid, tag(year, n)) for year, units in OWN.items()
+           for n, joined in enumerate(units, 1) for uid in joined.split('+')], NEW_FILES, NEW_UNITS, COVER)

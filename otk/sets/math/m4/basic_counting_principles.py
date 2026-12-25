@@ -285,3 +285,50 @@ class LinearSolutionCountM4(WordProblem):
         word = "มากที่สุด" if kind == "most" else "น้อยที่สุด"
         return MathDraw("", str(best), prompt=story + f"จะได้ลูกอมรวมกัน{word}กี่เม็ด", variant=kind,
                         distractors=_story.keep(*pool, answer=best, lo=1)[:3])
+
+
+def rows_no_neighbours_alike(counts: tuple[int, ...], last: int = -1) -> int:
+    """Rows using exactly ``counts`` beads of each colour with no two neighbours of one colour."""
+    if not any(counts):
+        return 1
+    return sum(rows_no_neighbours_alike(counts[:i] + (c - 1,) + counts[i + 1:], i)
+               for i, c in enumerate(counts) if c and i != last)
+
+
+def _pool_bead_rows() -> list[tuple[int, int, int]]:
+    return [(r, g, w) for w in range(1, 6) for g in range(1, 5) for r in range(1, g + 1)
+            if 5 <= r + g + w <= 9 and w <= r + g and rows_no_neighbours_alike((r, g, w)) >= 5]
+
+
+_BEAD_ROWS = _pool_bead_rows()
+
+
+@question_type("math.adjacent_colour_rows_m4", display_name={"th": "เรียงลูกแก้วโดยสีที่ติดกันต้องต่างกัน"},
+               level={"th": "ม.4"}, topic=_COUNT_TOPIC)
+class AdjacentColourRowsM4(WordProblem):
+    """Count rows in which neighbouring beads differ in colour, with fixed numbers of each colour or a free choice."""
+    PROVENANCE = Provenance("adapted", sources=(
+        "openthaiknowledge-bank/mathematics/level/upper-secondary/89-PAT1-.-.-60.pdf, ข้อ 32",))
+
+    def expr(self, rng: Random):
+        if rng.random() < 0.6:
+            r, g, w = rng.choice(_BEAD_ROWS)
+            ans = rows_no_neighbours_alike((r, g, w))
+            fact = math.factorial
+            plain = fact(r + g + w) // (fact(r) * fact(g) * fact(w))
+            others = fact(r + g) // (fact(r) * fact(g))
+            # Only the white beads kept apart; the neighbour rule forgotten; all beads told apart.
+            pool = (others * math.comb(r + g + 1, w), plain, ans * fact(r) * fact(g) * fact(w), plain - ans)
+            stem = (f"มีลูกแก้วขนาดเท่ากัน เป็นสีแดง {r} ลูก สีเขียว {g} ลูก และสีขาว {w} ลูก "
+                    f"ลูกแก้วสีเดียวกันเหมือนกันทุกประการ นำลูกแก้วทั้ง {r + g + w} ลูกมาเรียงเป็นแถวตรง "
+                    f"โดยลูกแก้วสองลูกที่อยู่ติดกันต้องมีสีต่างกัน จะเรียงได้ทั้งหมดกี่วิธี")
+            return MathDraw("", str(ans), prompt=stem, variant="fixed",
+                            distractors=_story.keep(*pool, answer=ans, lo=1)[:3])
+        c, n = rng.choice([(c, n) for c in range(3, 9) for n in range(3, 8) if c * (c - 1) ** (n - 1) <= 3000])
+        ans = c * (c - 1) ** (n - 1)
+        # The neighbour rule forgotten; one choice fewer at the first place too; no colour used twice at all.
+        pool = (c ** n, (c - 1) ** n, math.perm(c, n), c * (c - 1) * (n - 1))
+        stem = (f"มีสีให้เลือก {c} สี ต้องการทาสีช่อง {n} ช่องที่เรียงเป็นแถวตรง ช่องละ 1 สี ใช้สีซ้ำได้ "
+                f"แต่ช่องที่อยู่ติดกันต้องมีสีต่างกัน จะทาสีได้ทั้งหมดกี่วิธี")
+        return MathDraw("", str(ans), prompt=stem, variant="free",
+                        distractors=_story.keep(*pool, answer=ans, lo=1)[:3])

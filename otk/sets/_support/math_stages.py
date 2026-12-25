@@ -838,7 +838,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("add_or_multiply_m4", "outfits_m4", "handshakes_m4"),
         ("arrange_in_row_m4", "codes_with_repeats_m4", "numbers_no_repeat_m4", "side_by_side_m4",
          "round_trip_routes_m4"),
-        ("choose_group_m4", "even_numbers_count_m4", "linear_solution_count_m4"),
+        ("choose_group_m4", "even_numbers_count_m4", "linear_solution_count_m4",
+         "adjacent_colour_rows_m4"),
     ),
     (B, "ม.4", "ความน่าจะเป็นของเหตุการณ์"): (
         ("sample_space_m4", "card_from_deck_m4", "at_least_one_head_m4"),

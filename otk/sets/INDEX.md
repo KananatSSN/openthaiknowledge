@@ -2,7 +2,7 @@
 
 # Problem sets by unit
 
-6,169 sets in 1,317 unit files. Each subject's `README.md` lists its units with their indicators.
+6,170 sets in 1,317 unit files. Each subject's `README.md` lists its units with their indicators.
 
 ## math — คณิตศาสตร์
 
@@ -167,7 +167,7 @@
 |---|---|---|
 | [`absolute_value.py`](math/m4/absolute_value.py) | ค่าสัมบูรณ์ | `math.absolute_value_evaluate`, `math.absolute_value_equation`, `math.absolute_value_multi_equation_m4`, `math.absolute_value_graph_m4`, `math.absolute_value_inequality`, `math.absolute_value_integer_count_m4`, `math.absolute_value_properties_m4`, `math.abs_distance_m4`, `math.abs_integers_within_m4`, `math.abs_sum_value_m4` |
 | [`analytic_geometry.py`](math/m4/analytic_geometry.py) | เรขาคณิตวิเคราะห์ | `math.slope_between_points`, `math.slope_from_equation`, `math.parallel_perpendicular_slope`, `math.triangle_area_coordinates_m4`, `math.collinear_k_m4`, `math.slope_angle_m4`, `math.parallelogram_area_coords_m4`, `math.slope_from_intercepts_m4`, `math.parallel_lines_k_m4`, `math.perpendicular_lines_k_m4` |
-| [`basic_counting_principles.py`](math/m4/basic_counting_principles.py) | หลักการนับเบื้องต้น | `math.add_or_multiply_m4`, `math.arrange_in_row_m4`, `math.choose_group_m4`, `math.outfits_m4`, `math.codes_with_repeats_m4`, `math.numbers_no_repeat_m4`, `math.even_numbers_count_m4`, `math.handshakes_m4`, `math.round_trip_routes_m4`, `math.side_by_side_m4`, `math.linear_solution_count_m4` |
+| [`basic_counting_principles.py`](math/m4/basic_counting_principles.py) | หลักการนับเบื้องต้น | `math.add_or_multiply_m4`, `math.arrange_in_row_m4`, `math.choose_group_m4`, `math.outfits_m4`, `math.codes_with_repeats_m4`, `math.numbers_no_repeat_m4`, `math.even_numbers_count_m4`, `math.handshakes_m4`, `math.round_trip_routes_m4`, `math.side_by_side_m4`, `math.linear_solution_count_m4`, `math.adjacent_colour_rows_m4` |
 | [`circle_equations.py`](math/m4/circle_equations.py) | สมการวงกลม | `math.circle_centre_radius`, `math.circle_equation`, `math.circle_graph_picture_m4`, `math.circle_tangency_m4`, `math.circle_from_centre_point`, `math.circle_centre_general_m4`, `math.circle_radius_general_m4`, `math.point_vs_circle_m4`, `math.circle_from_diameter_m4`, `math.circle_touching_x_axis_m4` |
 | [`composite.py`](math/m4/composite.py) | ฟังก์ชันประกอบ | `math.composite_evaluate`, `math.composite_function`, `math.composite_formula`, `math.composite_context_m4`, `math.composite_equation_m4`, `math.composite_sqrt_domain_m4`, `math.composite_recover_inner_m4`, `math.composite_quadratic_value_m4`, `math.self_composite_m4`, `math.composite_from_tables_m4` |
 | [`conic_sections.py`](math/m4/conic_sections.py) | ภาคตัดกรวย | `math.conic_graph_picture_m4`, `math.conic_general_form_m4`, `math.parabola_conic_m4`, `math.ellipse_m4`, `math.conic_focal_definition_m4`, `math.hyperbola_m4`, `math.parabola_focus_m4`, `math.ellipse_major_axis_m4`, `math.hyperbola_asymptote_m4`, `math.conic_type_m4` |
