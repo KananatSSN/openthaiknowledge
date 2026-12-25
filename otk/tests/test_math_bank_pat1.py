@@ -2,7 +2,7 @@
 
 Linear programming is re-solved by scanning a fine grid of the region; the price
 stories by brute force over every pair of counts; the adjugate through SymPy; the rows of
-beads by listing every row.
+beads and the digit conditions by listing every row; squares adding to 0 by scanning whole numbers.
 Each drawn question is re-derived from the numbers printed in its own stem.
 The source exams' answers are pinned.
 """
@@ -24,7 +24,7 @@ from otk.sets.math.m5 import matrices as mx
 sympy = pytest.importorskip("sympy")
 
 KEYS = ("math.linear_programming_m4", "math.linear_solution_count_m4", "math.adjugate_m5",
-        "math.adjacent_colour_rows_m4")
+        "math.adjacent_colour_rows_m4", "math.digit_condition_numbers_m4", "math.squares_sum_zero_m4")
 
 
 def brute_pairs(a: int, b: int, c: int) -> list[tuple[int, int]]:
@@ -43,6 +43,8 @@ def scan_best(p: int, q: int, rows, sense: str) -> Fraction:
 def test_exam_answers():
     # PAT 1 (มี.ค. 2560/32): 2 red, 2 green, 3 white with no two neighbours alike.
     assert bc.rows_no_neighbours_alike((2, 2, 3)) == 38
+    # PAT 1 (ต.ค. 2558/38): five digits from 1, 2, 3 with a 1, a 2 and at most two 3s.
+    assert bc.digit_rows_within(5, ((1, 5), (1, 5), (0, 2))) == 160
     # PAT 1 (ก.พ. 2562/13): 5x + 7y = 287 has 8 solutions, 43 to 57 sweets.
     sols = bc.positive_solutions(5, 7, 287)
     assert sorted(sols) == sorted(brute_pairs(5, 7, 287)) and len(sols) == 8
@@ -171,3 +173,26 @@ def test_drawn_colour_rows_re_derived(seed):
         c, n = int(re.search(r"เลือก (\d+) สี", stem)[1]), int(re.search(r"ทาสีช่อง (\d+) ช่อง", stem)[1])
         rows = product(range(c), repeat=n)
     assert int(_answer(q)) == sum(all(a != b for a, b in zip(r, r[1:])) for r in rows)
+
+
+@pytest.mark.parametrize("seed", range(40))
+def test_drawn_digit_conditions_re_derived(seed):
+    q = generate("math.digit_condition_numbers_m4", random.Random(seed))
+    stem = _stem(q)
+    n, listed = re.search(r"จำนวน (\d+) หลักจากเลขโดด ([\d, ]+?) โดย", stem).groups()
+    tests = [(int(d), word, int(r)) for d, word, r in re.findall(r"มีเลข (\d) (พอดี|อย่างน้อย|อย่างมาก) (\d) หลัก", stem)]
+    assert tests
+    holds = {"พอดี": lambda c, r: c == r, "อย่างน้อย": lambda c, r: c >= r, "อย่างมาก": lambda c, r: c <= r}
+    rows = product([int(d) for d in listed.split(",")], repeat=int(n))
+    assert int(_answer(q)) == sum(all(holds[w](row.count(d), r) for d, w, r in tests) for row in rows)
+
+
+@pytest.mark.parametrize("seed", range(40))
+def test_drawn_squares_sum_zero_re_derived(seed):
+    q = generate("math.squares_sum_zero_m4", random.Random(seed))
+    text = _stem(q)
+    as_python = lambda t: re.sub(r"(?<=[\dxy)])(?=[xy(])", "*", t.replace("^2", "**2").replace("{", "").replace("}", ""))
+    ask = compile(as_python(re.search(r"แล้ว (.+?) มีค่า", text)[1]), "ask", "eval")
+    left = compile(as_python(re.search(r"([(x][-+*^()\dxy {}]*)= 0", text)[1]).strip(), "left", "eval")
+    fits = [{"x": x, "y": y} for x in range(-20, 21) for y in range(-20, 21) if eval(left, {"x": x, "y": y}) == 0]
+    assert len(fits) == 1 and int(_answer(q)) == eval(ask, fits[0])

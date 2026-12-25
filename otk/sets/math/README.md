@@ -2,7 +2,7 @@
 
 # คณิตศาสตร์ (`math`)
 
-2,762 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
+2,764 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
 
 ## p1 — ป.1
 
@@ -165,7 +165,7 @@
 |---|---|---|---:|
 | [`absolute_value`](m4/absolute_value.py) | ค่าสัมบูรณ์ | ค เพิ่มเติม จำนวนและพีชคณิต 1 ม.4/3, ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.4/3 | 10 |
 | [`analytic_geometry`](m4/analytic_geometry.py) | เรขาคณิตวิเคราะห์ | ค เพิ่มเติม การวัดและเรขาคณิต 1 ม.4/1 | 10 |
-| [`basic_counting_principles`](m4/basic_counting_principles.py) | หลักการนับเบื้องต้น | ค 3.2 ม.4/1 | 12 |
+| [`basic_counting_principles`](m4/basic_counting_principles.py) | หลักการนับเบื้องต้น | ค 3.2 ม.4/1 | 13 |
 | [`circle_equations`](m4/circle_equations.py) | สมการวงกลม | ค เพิ่มเติม การวัดและเรขาคณิต 1 ม.4/1 | 10 |
 | [`composite`](m4/composite.py) | ฟังก์ชันประกอบ | ค เพิ่มเติม จำนวนและพีชคณิต 2 ม.4/1 | 10 |
 | [`conic_sections`](m4/conic_sections.py) | ภาคตัดกรวย | ค เพิ่มเติม การวัดและเรขาคณิต 1 ม.4/1 | 10 |
@@ -173,7 +173,7 @@
 | [`distance`](m4/distance.py) | ระยะทาง | ค เพิ่มเติม การวัดและเรขาคณิต 1 ม.4/1 | 10 |
 | [`equations_of_lines`](m4/equations_of_lines.py) | สมการเส้นตรง | ค เพิ่มเติม การวัดและเรขาคณิต 1 ม.4/1 | 13 |
 | [`exponential`](m4/exponential.py) | สมการเลขชี้กำลัง | ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.4/4 | 10 |
-| [`factorising`](m4/factorising.py) | แยกตัวประกอบ | ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.4/1 | 10 |
+| [`factorising`](m4/factorising.py) | แยกตัวประกอบ | ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.4/1 | 11 |
 | [`finding_parabolas`](m4/finding_parabolas.py) | หาสมการพาราโบลา | ค เพิ่มเติม การวัดและเรขาคณิต 1 ม.4/1 | 10 |
 | [`functions`](m4/functions.py) | ฟังก์ชัน | ค เพิ่มเติม จำนวนและพีชคณิต 2 ม.4/2 | 10 |
 | [`logarithms`](m4/logarithms.py) | ลอการิทึม | ค เพิ่มเติม จำนวนและพีชคณิต 2 ม.4/3, ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.4/4 | 10 |

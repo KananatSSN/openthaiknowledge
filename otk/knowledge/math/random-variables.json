@@ -242,6 +242,15 @@
     },
     {
      "tag": "PAT 1 (มี.ค. 2560/35)"
+    },
+    {
+     "tag": "PAT 1 (พ.ย. 2557/27)"
+    },
+    {
+     "tag": "PAT 1 (มี.ค. 2558/27)"
+    },
+    {
+     "tag": "PAT 1 (ต.ค. 2558/22)"
     }
    ],
    "note": "math.normal_distribution_m6 / math.normal_curve_picture_m6 ใช้กฎ 68–95–99.7 เท่านั้น",

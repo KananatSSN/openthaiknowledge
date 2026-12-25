@@ -332,3 +332,50 @@ class AdjacentColourRowsM4(WordProblem):
                 f"แต่ช่องที่อยู่ติดกันต้องมีสีต่างกัน จะทาสีได้ทั้งหมดกี่วิธี")
         return MathDraw("", str(ans), prompt=stem, variant="free",
                         distractors=_story.keep(*pool, answer=ans, lo=1)[:3])
+
+
+def digit_rows_within(n: int, bounds: tuple[tuple[int, int], ...]) -> int:
+    """n-place rows of digits in which digit i appears between ``bounds[i][0]`` and ``bounds[i][1]`` times."""
+    if not bounds:
+        return int(n == 0)
+    lo, hi = bounds[0]
+    return sum(math.comb(n, j) * digit_rows_within(n - j, bounds[1:]) for j in range(lo, min(hi, n) + 1))
+
+
+@question_type("math.digit_condition_numbers_m4", display_name={"th": "นับจำนวนที่กำหนดว่าเลขโดดปรากฏกี่หลัก"},
+               level={"th": "ม.4"}, topic=_COUNT_TOPIC)
+class DigitConditionNumbersM4(WordProblem):
+    """Count n-digit numbers by how often a digit appears: cases by that count, or the opposite count."""
+    PROVENANCE = Provenance("adapted", sources=(
+        "openthaiknowledge-bank/mathematics/level/upper-secondary/86-PAT1-.-.-58.pdf, ข้อ 38",))
+
+    def expr(self, rng: Random):
+        comb = math.comb
+        kind = rng.choice(("bounds", "bounds", "exact", "least"))
+        if kind == "bounds":
+            n = rng.randint(4, 7)
+            m = rng.randint(1, n - 3)
+            a, b, c = rng.sample((1, 2, 3), 3)
+            ans = digit_rows_within(n, ((1, n), (1, n), (0, m)))
+            # "At most" read as "exactly"; the two "at least" conditions dropped; "at most" dropped; every number.
+            pool = (digit_rows_within(n, ((1, n), (1, n), (m, m))), digit_rows_within(n, ((0, n), (0, n), (0, m))),
+                    digit_rows_within(n, ((1, n), (1, n), (0, n))), 3 ** n)
+            stem = (f"สร้างจำนวน {n} หลักจากเลขโดด 1, 2, 3 โดยใช้เลขโดดซ้ำได้ ให้มีเลข {a} อย่างน้อย 1 หลัก "
+                    f"มีเลข {b} อย่างน้อย 1 หลัก และมีเลข {c} อย่างมาก {m} หลัก จะสร้างได้ทั้งหมดกี่จำนวน")
+        else:
+            k, n = rng.randint(3, 6), rng.randint(4, 6)
+            r, d = rng.randint(2, n - 2), rng.randint(1, k)
+            exact = comb(n, r) * (k - 1) ** (n - r)
+            if kind == "exact":
+                ans, word = exact, "พอดี"
+                # Places for the digit not chosen; the other places may repeat it; "at least" counted instead.
+                pool = ((k - 1) ** (n - r), comb(n, r) * k ** (n - r),
+                        digit_rows_within(n, ((r, n),) + ((0, n),) * (k - 1)), k ** n - exact)
+            else:
+                ans, word = digit_rows_within(n, ((r, n),) + ((0, n),) * (k - 1)), "อย่างน้อย"
+                # Only "exactly"; the rest filled freely, so numbers are counted twice; the opposite count.
+                pool = (exact, comb(n, r) * k ** (n - r), k ** n - ans, k ** (n - r))
+            stem = (f"สร้างจำนวน {n} หลักจากเลขโดด {', '.join(str(i) for i in range(1, k + 1))} โดยใช้เลขโดดซ้ำได้ "
+                    f"ให้มีเลข {d} {word} {r} หลัก จะสร้างได้ทั้งหมดกี่จำนวน")
+        return MathDraw("", str(ans), prompt=stem, variant=kind,
+                        distractors=_story.keep(*pool, answer=ans, lo=1)[:3])

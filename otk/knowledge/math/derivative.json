@@ -95,6 +95,9 @@
     },
     {
      "tag": "วิชาสามัญ คณิตศาสตร์ 1 (ม.ค. 2557/23)"
+    },
+    {
+     "tag": "PAT 1 (พ.ย. 2557/16)"
     }
    ],
    "note": "Found in the ฟังก์ชัน folder; its set was built with that chapter (math_bank_functions.py)",
@@ -289,6 +292,12 @@
     },
     {
      "tag": "PAT 1 (มี.ค. 2559/40)"
+    },
+    {
+     "tag": "PAT 1 (พ.ย. 2557/44)"
+    },
+    {
+     "tag": "PAT 1 (มี.ค. 2558/35)"
     }
    ],
    "covered_by": [

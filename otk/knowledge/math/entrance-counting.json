@@ -40,9 +40,14 @@
     },
     {
      "tag": "PMC 2568 ประถมปลาย/39"
+    },
+    {
+     "tag": "PAT 1 (ต.ค. 2558/38)"
     }
    ],
-   "covered_by": []
+   "covered_by": [
+    "math.digit_condition_numbers_m4"
+   ]
   },
   {
    "id": "math.entrance.password-positions",

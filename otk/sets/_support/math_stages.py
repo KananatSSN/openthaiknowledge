@@ -839,7 +839,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("arrange_in_row_m4", "codes_with_repeats_m4", "numbers_no_repeat_m4", "side_by_side_m4",
          "round_trip_routes_m4"),
         ("choose_group_m4", "even_numbers_count_m4", "linear_solution_count_m4",
-         "adjacent_colour_rows_m4"),
+         "adjacent_colour_rows_m4", "digit_condition_numbers_m4"),
     ),
     (B, "ม.4", "ความน่าจะเป็นของเหตุการณ์"): (
         ("sample_space_m4", "card_from_deck_m4", "at_least_one_head_m4"),
@@ -957,7 +957,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("factor_by_grouping", "common_then_squares_m4"),
         ("factor_cubes", "sum_of_cubes_m4", "four_terms_pairs_m4", "cubic_factor_test_m4",
          "cube_sum_from_sum_product_m4"),
-        ("factor_advanced", "biquadratic_m4", "cubic_three_roots_m4"),
+        ("factor_advanced", "biquadratic_m4", "cubic_three_roots_m4", "squares_sum_zero_m4"),
     ),
     (A, "ม.4", "ดิสคริมิแนนต์"): (
         ("discriminant", "discriminant_value_m4"),

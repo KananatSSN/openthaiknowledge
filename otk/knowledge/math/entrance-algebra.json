@@ -96,9 +96,14 @@
     },
     {
      "tag": "เข้า ม.4 MWIT 2568 รอบ 1 (Math Round 1)/15"
+    },
+    {
+     "tag": "PAT 1 (มี.ค. 2558/30)"
     }
    ],
-   "covered_by": []
+   "covered_by": [
+    "math.squares_sum_zero_m4"
+   ]
   },
   {
    "id": "math.entrance.quadratic-profit-max",
