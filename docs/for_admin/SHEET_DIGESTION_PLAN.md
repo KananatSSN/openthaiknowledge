@@ -594,6 +594,15 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-25 — PAT 1 (Rathcenter), wave 4: มี.ค. 2556, มี.ค. 2557 and เม.ย. 2557
+
+- **Scope.** `81-PAT1-…-56` (March 2556: 50 items, 1–25 with four choices, 26–50 numeric; key on page 20), `82-PAT1-…-57` (March 2557) and `83-PAT1-…-57` (April 2557): 45 items each, 1–30 with four choices; keys on pages 17 and 19.
+- **Transcription.** One `sheet-transcriber` per paper. All printed keys match by script; two pages of each paper were compared with the page images by eye. The worked solutions were not checked.
+- **Claims.** `docs/for_admin/sheet_digestion_pat1_wave4.py` (re-runnable): 140/140 claimed, no new units.
+- **New sets.** `math.compare_roots_m5` (after มี.ค. 2556 item 25) covers `math.entrance.compare-roots-by-powers`; `math.sin_cos_product_m5` (after มี.ค. 2556 item 28) covers `math.entrance.trig-sum-to-product`. Drawn answers are re-derived in floating point from the printed stems in `test_math_bank_pat1.py`.
+- **Green.** All three papers, 140/140 solvers; see the green-paper list later in this log.
+- **Next.** 10 PAT1 papers (2552 to 2555), 12 สมาคมคณิตฯ ม.ปลาย and 4 A-NET remain at "new".
+
 ### 2026-12-25 — PAT 1 (Rathcenter), wave 3: พ.ย. 2557, มี.ค. 2558 and ต.ค. 2558
 
 - **Scope.** Three papers of 45 items: `84-PAT1-…-57` (November 2557), `85-PAT1-…-58` (March 2558), `86-PAT1-…-58` (October 2558). The first two have four choices per item, the third five. The November 2557 key is on page 19, the others on page 17.
@@ -3932,4 +3941,13 @@ Renamed subject, venue, level and collection folders to English and updated inde
     - พ.ย. 2557 item 25: the key (both false) relies on data that are all equal. If the data are not all equal, ก holds.
     - พ.ย. 2557 items 17 and 24 need signed intercepts and a least-squares line; the stems do not say so.
   - Answer forms: as in waves 1 and 2.
+  - No new generators beyond the two sets above.
+- PAT 1, Rathcenter edition, wave 4 (2026-12-25): March 2556, March 2557 and April 2557 are green, 140 of 140 items, level `ม.6`:
+  - Sheets: `pat1_2556_mar_math`, `pat1_2557_mar_math` and `pat1_2557_apr_math`.
+  - Every printed answer is reproduced; no key errors.
+  - Points about the papers, named in docstrings:
+    - มี.ค. 2556 item 27 is one equation in two positive numbers and does not fix x + y (x = y ≈ 78.46 also fits). The key's 20 needs the exponent of 5 to be 0; the solver adds that condition. State it in any generator.
+    - เม.ย. 2557 item 9 (keyed "9*") lacks the condition A > 1. With A = 1/4 no choice is right (a variant of the solver).
+    - มี.ค. 2557 item 30 leaves E out of the list of different digits. The key's 13 needs all ten to be different; otherwise 15 is also possible.
+  - Answer forms: as in waves 1 to 3.
   - No new generators beyond the two sets above.

@@ -68,6 +68,9 @@ def test_pdf_output_contract_is_frozen():
 
 def test_sheet_publication_manifest_is_frozen():
     expected = {
+        "pat1_2556_mar_math": (50, 50, 0, 0),
+        "pat1_2557_mar_math": (45, 45, 0, 0),
+        "pat1_2557_apr_math": (45, 45, 0, 0),
         "pat1_2557_nov_math": (45, 45, 0, 0),
         "pat1_2558_mar_math": (45, 45, 0, 0),
         "pat1_2558_oct_math": (45, 45, 0, 0),
