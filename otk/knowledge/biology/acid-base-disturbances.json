@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การรักษาดุลยภาพของร่างกาย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.acid_base_disturbances.procedure",
+      "kind": "procedure",
+      "title": "ภาวะกรดเบสของเลือดผิดปกติ",
+      "statement": "อาเจียนทำให้เสียกรด ท้องร่วงทำให้เสียเบส การหายใจผิดปกติเปลี่ยน CO₂ ในเลือด",
+      "steps": [
+        "ดูว่าเริ่มที่ CO₂ หรือ HCO₃⁻",
+        "ดูว่า pH ไปทางใด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 65
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q65"
+      ],
+      "note": "Recast on a computed graph of pH against hydrogencarbonate."
+    }
+  ]
+}

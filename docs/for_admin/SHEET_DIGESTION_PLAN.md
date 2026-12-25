@@ -59,11 +59,11 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2560 bank — in progress, 60/130, 2026-12-25
+### Biology POSN 2560 bank — in progress, 70/130, 2026-12-25
 
 - Branch: `digest/posn2560-biology`, here and in the bank repository.
 - Source: `biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf`, 26 pages, 130 multiple-choice questions, no answer key. The Thai text layer is garbled, so pages are read as renders.
-- **60/130 done:** questions 1–60 (PDF page 2 to part of page 14). Next: page 14, from question 61 (kidney, acid-base balance, then DNA).
+- **70/130 done:** questions 1–70 (PDF page 2 to part of page 16). Next: page 16, from question 71 (plant tissues, then photosynthesis).
 - `docs/for_admin/sheet_digestion_biology2560.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 
 ### Chemistry POSN 2562 bank — complete, 2026-12-09
@@ -3927,4 +3927,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Eight new plate families in `otk/pictures/diversity_pictures.py` (specs in `otk/sets/_support/diversity_diagrams.py`): rock layers, four cells, protist reproduction, fungal spores, spore plants, arthropods, a tree of animal phyla and a tree of vertebrates. q53 (ribosome sizes) and q57 (kinds of spore) are text only.
 - Paper problem: q56 has no exact option, as spores at the branch tips fails for Isoetes; ข (A, C, D) is recorded as the only option without the false statement B.
 - q56's first stem (single-vein leaves) also fitted the horsetail; it now asks for sporangia borne on leaves.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-25 — POSN 2560 biology, wave 7 (questions 61–70)
+
+- Ten solvers, generators and knowledge units on the kidney, acid-base balance, heat-making hormones and DNA; questions 1–70 are complete.
+- Ten new plate families: `otk/pictures/homeostasis_pictures.py` (urine steps, nephron, acid-base map, cold response, pH graph) and `otk/pictures/gene_pictures.py` (DNA, replication fork, transcription, translation, cloning). The pH graph is computed from the Henderson-Hasselbalch equation and a buffer line of 30 mmol/L per pH unit.
+- Paper problems: q61 prints "excretion" where secretion may be meant (ก recorded; ง if so); q62's aldosterone acts on the distal tubule and the collecting duct, both options (ค recorded). The generators avoid both.
 - Targeted batch run; the full suite was not, as no shared code changed.

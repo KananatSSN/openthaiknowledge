@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การรักษาดุลยภาพของร่างกาย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.heat_making_hormones.procedure",
+      "kind": "procedure",
+      "title": "ฮอร์โมนกับการผลิตความร้อน",
+      "statement": "thyroxine epinephrine และ norepinephrine เพิ่มเมแทบอลิซึมและการผลิตความร้อน",
+      "steps": [
+        "หาแหล่งที่หลั่งสาร",
+        "ดูว่าสารไปถึงเซลล์เป้าหมายทางใด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 64
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q64"
+      ],
+      "note": "Recast on an original plate."
+    }
+  ]
+}

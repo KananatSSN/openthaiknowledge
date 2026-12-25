@@ -15,6 +15,12 @@ from otk.sets._support.diversity_diagrams import (
     ANIMAL_TREES, ARTHROPOD_PANELS, CELL_PANELS, FUNGUS_PANELS, PROTIST_PANELS, ROCK_LAYERS,
     SPORE_PLANT_PANELS, TRAIT_TREES,
 )
+from otk.sets._support.gene_diagrams import (
+    CLONING_PLATES, DNA_LADDERS, FORKS, TEMPLATES, TRANSLATION_PANELS,
+)
+from otk.sets._support.homeostasis_diagrams import (
+    BLOOD_GRAPHS, BUFFER_MAPS, COLD_MAPS, NEPHRONS, URINE_PLATES,
+)
 from otk.sets._support.nerve_diagrams import (
     BRAIN_PANELS, BRAIN_SECTIONS, BRAIN_SHARES, COCHLEAS, EARS, EYES, NERVOUS_PANELS, NEURAL_TUBES,
     RETINA, SPIKES, SPIN_GRAPHS, SYNAPSES,
@@ -36,6 +42,7 @@ from otk.sheets.posn2560_biology import (
     q20, q21, q22, q23, q24, q25, q26, q27, q28, q29, q30, q31, q32, q33, q34, q35, q36,
     q37, q38, q39, q40, q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
     q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
+    q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1591,3 +1598,213 @@ class VertebrateTraits(_Base):
             "ลักษณะที่เกิดบนกิ่งใดจะพบในลูกหลานของกิ่งนั้น แม้บางกลุ่มจะสูญเสียลักษณะไปภายหลัง เช่น งูไม่มีขา",
             "วิวัฒนาการของสิ่งมีชีวิต",
             "แผนภาพต้นไม้ของ Lamprey, Eel, Frog, Baboon, Snake, Crocodile และ Bird แยกออกตามลำดับ มีขีดหมายเลขบนกิ่งสี่แห่ง")
+
+# ---- wave 7 -----------------------------------------------------------------
+
+URINE_STEMS = {
+    "leaves the knot": "ลูกศรหมายเลขใดคือขั้นที่แรงดันเลือดดันน้ำและสารโมเลกุลเล็กออกจากโกลเมอรูลัส",
+    "glucose returns": "ลูกศรหมายเลขใดคือขั้นที่กลูโคสและน้ำส่วนใหญ่กลับเข้าสู่ร่างกาย",
+    "hydrogen ions added": "ลูกศรหมายเลขใดคือขั้นที่เซลล์ท่อหน่วยไตนำ H⁺ และยาบางชนิดที่ยังอยู่ในเลือดมาเติมลงในของเหลว",
+    "leaves the body": "ลูกศรหมายเลขใดคือผลสุดท้ายหลังปรับปริมาณและส่วนประกอบเสร็จแล้ว",
+}
+
+
+@question_type("biology.posn2560_q61", display_name={"th": "ขั้นตอนการสร้างปัสสาวะ"},
+               level=LEVEL, subject=SUBJECT, topic="การรักษาดุลยภาพของร่างกาย")
+class UrineSteps(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(URINE_PLATES), rng.choice(tuple(URINE_STEMS))
+        return _numbered(
+            61, f"ภาพแสดงหน่วยไตที่ยืดตรงกับหลอดเลือดที่อยู่ข้างกัน {URINE_STEMS[case]}", spec,
+            q61.solve(case=case, parts=spec.parts), "picks",
+            "ดูว่าลูกศรเริ่มจากเลือดหรือจากท่อ และเกิดที่โกลเมอรูลัสหรือที่ผนังท่อ",
+            "การรักษาดุลยภาพของร่างกาย",
+            "ภาพโกลเมอรูลัสในโบว์แมนส์แคปซูลต่อกับท่อหน่วยไตและหลอดเลือด มีลูกศรสี่อันหมายเลข 1 ถึง 4")
+
+
+NEPHRON_STEMS = {
+    "aldosterone": "ส่วนหมายเลขใดปรับการดูดกลับโซเดียมได้ตามฮอร์โมน aldosterone เมื่อปริมาตรเลือดเปลี่ยน",
+    "filters": "ส่วนหมายเลขใดกรองน้ำและสารโมเลกุลเล็กออกจากเลือด",
+    "most sodium": "ส่วนหมายเลขใดดูดโซเดียมที่กรองได้กลับมากที่สุด รวมทั้งกลูโคสเกือบทั้งหมด",
+    "salty medulla": "ส่วนหมายเลขใดทำให้ของเหลวใน medulla เข้มข้น จึงช่วยให้สร้างปัสสาวะเข้มข้นได้",
+}
+
+
+@question_type("biology.posn2560_q62", display_name={"th": "หน้าที่ของหน่วยไตแต่ละส่วน"},
+               level=LEVEL, subject=SUBJECT, topic="การรักษาดุลยภาพของร่างกาย")
+class NephronParts(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(NEPHRONS), rng.choice(tuple(NEPHRON_STEMS))
+        return _numbered(
+            62, f"จากภาพหน่วยไต {NEPHRON_STEMS[case]}", spec,
+            q62.solve(case=case, parts=spec.parts), "picks",
+            "ไล่ตามทางเดินของของเหลวจากโกลเมอรูลัส ส่วนต้นดูดกลับมากแต่ปรับไม่ได้ ส่วนท้ายดูดกลับน้อยแต่ปรับได้",
+            "การรักษาดุลยภาพของร่างกาย",
+            "ภาพหน่วยไตในชั้น cortex และ medulla ตั้งแต่โกลเมอรูลัสถึงท่อรวม มีเส้นชี้หมายเลข 1 ถึง 4")
+
+
+BUFFER_STEMS = {
+    "lungs": "ขั้นใดปรับได้เร็วที่สุดเมื่อเลือดเป็นกรด โดยเพิ่มอัตราการหายใจ",
+    "carbonic anhydrase": "ขั้นใดเร่งโดยเอนไซม์ carbonic anhydrase ในเม็ดเลือดแดง",
+    "acid to urine": "ขั้นใดกำจัดไฮโดรเจนไอออนออกทางปัสสาวะ",
+    "base to blood": "ขั้นใดเติมเบสกลับคืนให้เลือด",
+}
+
+
+@question_type("biology.posn2560_q63", display_name={"th": "ปอดและไตกับสมดุลกรดเบส"},
+               level=LEVEL, subject=SUBJECT, topic="การรักษาดุลยภาพของร่างกาย")
+class BufferSteps(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BUFFER_MAPS), rng.choice(tuple(BUFFER_STEMS))
+        return _numbered(
+            63, f"แผนภาพแสดงการรักษาสมดุลกรด-เบสของเลือด {BUFFER_STEMS[case]}", spec,
+            q63.solve(case=case, parts=spec.parts), "picks",
+            "ดูว่าสารใดเคลื่อนที่และไปทางใด คาร์บอนไดออกไซด์ออกทางปอด ส่วนไตจัดการ H⁺ และ HCO₃⁻",
+            "การรักษาดุลยภาพของร่างกาย",
+            "ภาพสมดุลของ CO₂ H₂CO₃ H⁺ และ HCO₃⁻ ในหลอดเลือด มีปอดอยู่ด้านบนและไตอยู่ด้านล่าง มีหมายเลข 1 ถึง 4")
+
+
+COLD_STEMS = {
+    "thyroxine": "หมายเลขใดหลั่งฮอร์โมนที่มีไอโอดีน ซึ่งเพิ่มเมแทบอลิซึมของเซลล์เกือบทั่วร่างกาย",
+    "TSH": "หมายเลขใดหลั่งฮอร์โมนไปกระตุ้นต่อมไร้ท่ออีกต่อมหนึ่งที่คอ",
+    "epinephrine": "หมายเลขใดหลั่ง epinephrine เข้าสู่กระแสเลือดเมื่อถูกกระตุ้นด้วยเส้นประสาท",
+    "norepinephrine at fat": "หมายเลขใดปล่อย norepinephrine ที่เซลล์ไขมันสีน้ำตาลโดยตรง ไม่ผ่านกระแสเลือด",
+}
+
+
+@question_type("biology.posn2560_q64", display_name={"th": "ฮอร์โมนกับการผลิตความร้อน"},
+               level=LEVEL, subject=SUBJECT, topic="การรักษาดุลยภาพของร่างกาย")
+class ColdResponse(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(COLD_MAPS), rng.choice(tuple(COLD_STEMS))
+        return _numbered(
+            64, f"ภาพแสดงแหล่งของสารที่กระตุ้นการผลิตความร้อนเมื่ออากาศหนาว {COLD_STEMS[case]}", spec,
+            q64.solve(case=case, parts=spec.parts), "picks",
+            "แยกต่อมที่หลั่งสารเข้าเลือดออกจากปลายประสาทที่ปล่อยสารถึงเซลล์เป้าหมายโดยตรง",
+            "การรักษาดุลยภาพของร่างกาย",
+            "ภาพสมองกับต่อมใต้สมอง ต่อมไทรอยด์หน้าหลอดลม ต่อมหมวกไต และเส้นประสาทที่ไปยังเซลล์ไขมันสีน้ำตาล มีหมายเลข 1 ถึง 4")
+
+
+ILLNESS_STEMS = {
+    "vomiting": "อาเจียนอย่างรุนแรงจนเสียกรดจากกระเพาะอาหาร",
+    "diarrhoea": "ท้องร่วงอย่างรุนแรงจนเสีย HCO₃⁻ ไปกับอุจจาระ",
+    "slow breathing": "หายใจช้าและตื้นมากจน CO₂ คั่งในเลือด",
+    "fast breathing": "หายใจเร็วและลึกเกินความต้องการจน CO₂ ในเลือดลดลง",
+}
+
+
+@question_type("biology.posn2560_q65", display_name={"th": "ภาวะกรดเบสของเลือดผิดปกติ"},
+               level=LEVEL, subject=SUBJECT, topic="การรักษาดุลยภาพของร่างกาย")
+class BloodAcidBase(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BLOOD_GRAPHS), rng.choice(tuple(ILLNESS_STEMS))
+        return _numbered(
+            65, f"กราฟแสดง pH และ HCO₃⁻ ของเลือด เส้นสีคือความดัน CO₂ เท่ากัน ถ้าร่างกายยังไม่ทันปรับชดเชย จุดหมายเลขใดเป็นเลือดของผู้ที่ {ILLNESS_STEMS[case]}", spec,
+            q65.solve(case=case, parts=spec.parts), "picks",
+            "ดูก่อนว่าความผิดปกติเริ่มที่ CO₂ หรือที่กรดและเบสอื่น ถ้า CO₂ ไม่เปลี่ยน จุดจะยังอยู่บนเส้น 40 mmHg",
+            "การรักษาดุลยภาพของร่างกาย",
+            "กราฟ HCO₃⁻ กับ pH มีเส้น CO₂ 20, 40 และ 80 mmHg จุดปกติที่ pH 7.4 และจุดหมายเลข 1 ถึง 4")
+
+
+DNA_STEMS = {
+    "holds phosphorus": "ส่วนหมายเลขใดมีธาตุฟอสฟอรัสและทำให้สายมีประจุลบ",
+    "differs from RNA": "ส่วนหมายเลขใดคือน้ำตาลที่มีออกซิเจนน้อยกว่าน้ำตาลใน RNA หนึ่งอะตอม",
+    "carries the code": "ส่วนหมายเลขใดต่างกันได้ในแต่ละนิวคลีโอไทด์ จึงใช้เก็บข้อมูลทางพันธุกรรม",
+    "melts apart": "ส่วนหมายเลขใดถูกทำลายเมื่อให้ความร้อนจนดีเอ็นเอสองสายแยกจากกัน",
+}
+
+
+@question_type("biology.posn2560_q66", display_name={"th": "ส่วนประกอบของดีเอ็นเอ"},
+               level=LEVEL, subject=SUBJECT, topic="สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ")
+class DnaParts(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(DNA_LADDERS), rng.choice(tuple(DNA_STEMS))
+        return _numbered(
+            66, f"จากภาพโครงสร้างดีเอ็นเอที่คลี่ออก {DNA_STEMS[case]}", spec,
+            q66.solve(case=case, parts=spec.parts), "picks",
+            "นิวคลีโอไทด์ประกอบด้วยหมู่ฟอสเฟต น้ำตาล และเบส ส่วนสองสายยึดกันด้วยแรงที่อ่อนกว่าพันธะโคเวเลนต์",
+            "สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ",
+            "ภาพดีเอ็นเอสองสายเรียงสวนทางกัน มีเบสสี่คู่ มีเส้นชี้หมายเลข 1 ถึง 4")
+
+
+FORK_STEMS = {
+    "unwinds": "เอนไซม์หมายเลขใดทำลายพันธะไฮโดรเจนเพื่อแยกสายแม่แบบ",
+    "adds nucleotides": "เอนไซม์หมายเลขใดเติมนิวคลีโอไทด์ต่อที่ปลาย 3′ ของสายใหม่",
+    "lays RNA": "เอนไซม์หมายเลขใดสร้าง RNA สายสั้นเพื่อเป็นจุดเริ่มต้น",
+    "seals": "เอนไซม์หมายเลขใดเชื่อมชิ้น Okazaki เข้าด้วยกัน",
+}
+
+
+@question_type("biology.posn2560_q67", display_name={"th": "เอนไซม์ในการจำลองดีเอ็นเอ"},
+               level=LEVEL, subject=SUBJECT, topic="สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ")
+class ReplicationFork(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FORKS), rng.choice(tuple(FORK_STEMS))
+        return _numbered(
+            67, f"จากภาพการจำลองดีเอ็นเอ (สีน้ำเงิน = สายแม่แบบ สีแดง = สายใหม่ สีเขียว = RNA primer) {FORK_STEMS[case]}", spec,
+            q67.solve(case=case, parts=spec.parts), "picks",
+            "ดูว่าเอนไซม์อยู่ที่จุดแยก ที่ปลายสายที่กำลังยาวขึ้น ที่ primer หรือที่รอยต่อ",
+            "สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ",
+            "ภาพ replication fork มีสายแม่แบบสองสาย สายใหม่ต่อเนื่องด้านบนและเป็นชิ้นด้านล่าง มีเอนไซม์หมายเลข 1 ถึง 4")
+
+
+STRAND_TH = {2: "ดีเอ็นเอสายที่ 2", 3: "RNA สายที่ 3"}
+
+
+@question_type("biology.posn2560_q68", display_name={"th": "ลำดับเบสจากการถอดรหัส"},
+               level=LEVEL, subject=SUBJECT, topic="สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ")
+class Transcription(_Base):
+    def build(self, rng, **params):
+        spec, strand = rng.choice(TEMPLATES), rng.choice((2, 3))
+        partner, rna = (q68.solve(template=spec.bases, strand=n) for n in (2, 3))
+        choices = {"copies_template": spec.bases, "template_with_u": spec.bases.replace("T", "U"),
+                   "partner_dna": partner, "gives_rna": rna}
+        answer = q68.solve(template=spec.bases, strand=strand)
+        return _question(
+            68, f"จากแผนภาพ สายที่ 1 เป็นดีเอ็นเอแม่แบบ จงบอกลำดับเบสของ {STRAND_TH[strand]} จากปลาย 5′ ไป 3′", answer,
+            [(mistake, bases) for mistake, bases in choices.items() if bases != answer],
+            "จับคู่เบสกับสายแม่แบบทีละตำแหน่ง A คู่กับ T, G คู่กับ C และ RNA ใช้ U แทน T",
+            "สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ",
+            (spec.asset_id, f"ดีเอ็นเอสายที่ 1 อ่านจาก 3′ ไป 5′ ว่า {spec.bases} สายที่ 2 และ RNA สายที่ 3 เว้นว่างไว้"))
+
+
+TURN_STEMS = {
+    1: "ภาพใดเกิดขึ้นเป็นลำดับแรก",
+    2: "ภาพใดเกิดขึ้นเป็นลำดับที่สอง",
+    3: "ภาพใดเกิดขึ้นเป็นลำดับที่สาม",
+    4: "ภาพใดเกิดขึ้นเป็นลำดับสุดท้าย",
+}
+
+
+@question_type("biology.posn2560_q69", display_name={"th": "ลำดับขั้นของการแปลรหัส"},
+               level=LEVEL, subject=SUBJECT, topic="สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ")
+class TranslationSteps(_Base):
+    def build(self, rng, **params):
+        spec, turn = rng.choice(TRANSLATION_PANELS), rng.choice(tuple(TURN_STEMS))
+        return _panel(
+            69, f"ภาพ A–D แสดงการแปลรหัสสี่ช่วงโดยไม่เรียงลำดับ {TURN_STEMS[turn]}", spec,
+            q69.solve(turn=turn, parts=spec.parts),
+            "ดูว่าไรโบโซมประกอบครบสองหน่วยย่อยหรือยัง และสายกรดอะมิโนยาวเท่าใด",
+            "สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ",
+            "ภาพสี่ช่อง A ถึง D ของ mRNA กับหน่วยย่อยของไรโบโซม tRNA และสายกรดอะมิโนที่ยาวต่างกัน")
+
+
+CLONING_STEMS = {
+    "joined molecule": "ขั้นหมายเลขใดได้โมเลกุลดีเอ็นเอลูกผสม (recombinant DNA) ขึ้นเป็นครั้งแรก",
+    "restriction enzyme": "ขั้นหมายเลขใดใช้เอนไซม์ตัดจำเพาะ",
+    "transformation": "ขั้นหมายเลขใดนำดีเอ็นเอเข้าสู่เซลล์เจ้าบ้าน",
+    "many copies": "ขั้นหมายเลขใดเพิ่มจำนวนชุดของยีนโดยอาศัยการแบ่งเซลล์",
+}
+
+
+@question_type("biology.posn2560_q70", display_name={"th": "ขั้นตอนการสร้างดีเอ็นเอลูกผสม"},
+               level=LEVEL, subject=SUBJECT, topic="สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ")
+class GeneCloning(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CLONING_PLATES), rng.choice(tuple(CLONING_STEMS))
+        return _numbered(
+            70, f"จากแผนภาพการโคลนยีน {CLONING_STEMS[case]}", spec,
+            q70.solve(case=case, parts=spec.parts), "picks",
+            "ดีเอ็นเอลูกผสมคือโมเลกุลเดียวที่มีดีเอ็นเอจากสองแหล่งต่อกัน ไม่ใช่เพียงอยู่ในเซลล์เดียวกัน",
+            "สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ",
+            "ภาพพลาสมิดและยีนถูกตัด ต่อเป็นวงเดียวกัน เข้าสู่แบคทีเรีย และแบคทีเรียเพิ่มจำนวน มีหมายเลข 1 ถึง 4")

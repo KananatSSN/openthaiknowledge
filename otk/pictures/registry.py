@@ -40,6 +40,8 @@ from otk.sets.physics.m3.waves import WAVE_SPECS
 from otk.sets._support.science_skills import EXPERIMENT_CHARTS
 from otk.sets._support import life_earth_diagrams as led
 from otk.sets._support import diversity_diagrams as diversity
+from otk.sets._support import gene_diagrams as genes
+from otk.sets._support import homeostasis_diagrams as homeostasis
 from otk.sets._support import nerve_diagrams as nerves
 from otk.sets._support import physiology_diagrams as body
 from otk.sets._support import plant_diagrams as plants
@@ -223,6 +225,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (diversity.ARTHROPOD_PANELS, "diversity_pictures:make_arthropod_groups"),
     (diversity.ANIMAL_TREES, "diversity_pictures:make_animal_tree"),
     (diversity.TRAIT_TREES, "diversity_pictures:make_vertebrate_tree"),
+    # Kidney, acid-base balance and the cold: homeostasis_pictures.py
+    (homeostasis.URINE_PLATES, "homeostasis_pictures:make_urine_steps"),
+    (homeostasis.NEPHRONS, "homeostasis_pictures:make_nephron"),
+    (homeostasis.BUFFER_MAPS, "homeostasis_pictures:make_buffer_map"),
+    (homeostasis.COLD_MAPS, "homeostasis_pictures:make_cold_response"),
+    (homeostasis.BLOOD_GRAPHS, "homeostasis_pictures:make_blood_acid_base"),
+    # DNA, replication, transcription, translation and cloning: gene_pictures.py
+    (genes.DNA_LADDERS, "gene_pictures:make_dna_ladder"),
+    (genes.FORKS, "gene_pictures:make_replication_fork"),
+    (genes.TEMPLATES, "gene_pictures:make_transcription"),
+    (genes.TRANSLATION_PANELS, "gene_pictures:make_translation_steps"),
+    (genes.CLONING_PLATES, "gene_pictures:make_gene_cloning"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each
