@@ -100,6 +100,7 @@ def test_fetch_legacy_alias_requests_canonical_lfs_path(tmp_path, monkeypatch):
     key = "mathematics/exam.pdf"
     monkeypatch.setattr(bk, "DEFAULT_ROOT", tmp_path)
     monkeypatch.setenv("SHEET_BANK", str(tmp_path))
+    monkeypatch.setenv("SHEET_BANK_DRIVE", "")
     monkeypatch.setattr(bk, "load_bank", lambda: {key: bk.BankEntry(key, "exam")})
     calls = []
 
@@ -386,3 +387,66 @@ def test_evict_returns_digested_pdfs_to_pointers(tmp_path, monkeypatch):
     # The object went to the remote, so a fetch brings the file back.
     git(root, "lfs", "pull", "--include", "a.pdf", "--exclude", "")
     assert (root / "a.pdf").read_bytes() == b"%PDF-a" * 100
+
+
+@pytest.mark.skipif(__import__("shutil").which("git-lfs") is None, reason="needs git-lfs")
+def test_drive_copy_serves_fetch_and_evict_without_lfs(tmp_path, monkeypatch, capsys):
+    """The whole round trip works while GitHub LFS refuses everything."""
+    import subprocess
+    from types import SimpleNamespace
+
+    from otk.tools.sheetpipe.__main__ import cmd_bank_evict, cmd_bank_fetch
+
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=root, check=True, capture_output=True)
+
+    root, drive = tmp_path / "bank", tmp_path / "drive"
+    root.mkdir()
+    drive.mkdir()
+    git("init", "-q")
+    for k, v in [("user.email", "t@t"), ("user.name", "t"), ("commit.gpgsign", "false")]:
+        git("config", k, v)
+    git("lfs", "install", "--local")
+    git("remote", "add", "origin", (tmp_path / "no-such-remote.git").as_uri())
+    (root / ".gitattributes").write_text("*.pdf filter=lfs diff=lfs merge=lfs -text\n")
+    good, other, absent = "ข้อสอบ, 1 [a].pdf", "other.pdf", "absent.pdf"
+    for name in (good, other, absent):
+        (root / name).write_bytes(b"%PDF-" + name.encode() * 50)
+    git("add", ".")
+    git("commit", "-q", "-m", "sheets")
+    (drive / good).write_bytes((root / good).read_bytes())
+    (drive / other).write_bytes(b"%PDF-not the same")
+    monkeypatch.setattr(bk, "DEFAULT_ROOT", root)
+    monkeypatch.setenv("SHEET_BANK", str(root))
+    monkeypatch.setenv("SHEET_BANK_DRIVE", str(drive))
+    monkeypatch.setattr(bk, "load_bank", lambda: {n: bk.BankEntry(n, "exam") for n in (good, other, absent)})
+
+    # Only the file with the same content in Drive is given up; the others are kept.
+    done, skipped = bk.evict(root, [good, other, absent], drive=drive)
+    assert done == [good] and {rel for rel, _ in skipped} == {other, absent}
+    assert bk.is_lfs_pointer(root / good)
+    assert bk.present(root / other) and bk.present(root / absent)
+    assert git("status", "--porcelain").stdout == b""
+    assert cmd_bank_evict(SimpleNamespace(pattern=other, dry_run=False)) == 1
+
+    assert cmd_bank_fetch(SimpleNamespace(pattern=good)) == 0
+    assert (root / good).read_bytes() == (drive / good).read_bytes()
+    assert git("status", "--porcelain").stdout == b""
+    assert "1 file(s) from Google Drive" in capsys.readouterr().out
+
+    # A Drive copy that differs is never put into the bank.
+    pointer = git("cat-file", "blob", f":{other}").stdout
+    (root / other).write_bytes(pointer)
+    fetched, failed = bk.fetch_from_drive(root, [other], drive)
+    assert fetched == [] and [rel for rel, _ in failed] == [other]
+    assert (root / other).read_bytes() == pointer
+    assert not list(root.glob("*.part"))
+
+
+def test_drive_root_can_be_named_or_turned_off(tmp_path, monkeypatch):
+    monkeypatch.setenv("SHEET_BANK_DRIVE", str(tmp_path))
+    assert bk.drive_root() == tmp_path
+    monkeypatch.setenv("SHEET_BANK_DRIVE", str(tmp_path / "gone"))
+    assert bk.drive_root() is None
+    monkeypatch.setenv("SHEET_BANK_DRIVE", "")
+    assert bk.drive_root() is None

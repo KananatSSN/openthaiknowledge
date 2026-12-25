@@ -519,20 +519,21 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 5. Traps already found
 
-- **PDFs are in Git LFS and fetched on demand** (since session 1).
+- **PDFs are in Google Drive and Git LFS, and fetched on demand.** Since
+  2026-12-25 `bank fetch` and `bank evict` use the Drive copy first; see
+  [SHEET_BANK_STORAGE.md](SHEET_BANK_STORAGE.md). About the LFS copy:
   - The LFS objects are stored with the openthaiknowledge-bank repository
     itself (until 2026-10-16 they were stored with TutorRank's). The bank's
     `.lfsconfig` excludes every PDF from automatic fetches, to stay inside
-    GitHub's LFS download quota. The bank's PDFs total ~1.1 GB.
+    GitHub's LFS download quota. The bank's PDFs total 13.86 GB.
   - A clone therefore holds pointer files for the PDFs. `bank scan` skips them
     as absent, and `convert` says what to fetch.
   - Fetch only what a stage needs: `python -m otk.tools.sheetpipe bank fetch
-    "mathematics/level/upper-secondary/rathcenter/13-*"`. That wraps `git lfs pull --include … --exclude ""`.
+    "mathematics/level/upper-secondary/rathcenter/13-*"`. For files not in Drive that wraps `git lfs pull --include … --exclude ""`.
   - The pipeline mostly works from the committed digests, so most sessions
     fetch nothing.
-  - If the bank outgrows the LFS quota, or several people pull it, move LFS storage to
-    Cloudflare R2 (an LFS server on a Worker; R2 downloads are free), as
-    proposed in session 1.
+  - The bank did outgrow the LFS budget (2026-12-25); Google Drive took over
+    instead of the Cloudflare R2 server proposed in session 1.
   - The default bank root (`openthaiknowledge-bank/` of the checkout you run in) is
     enough; no `--root` is needed.
 - **rathcenter question numbers are margin labels.** Each is its own narrow

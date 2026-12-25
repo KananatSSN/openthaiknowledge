@@ -169,7 +169,8 @@ git clone https://github.com/KananatSSN/openthaiknowledge-bank.git openthaiknowl
 ```
 
 จากนั้นใช้ skill `sheet-bank` (`.agents/skills/sheet-bank`) ย่อยแหล่งข้อมูลตั้งแต่ต้นจนจบ
-และ `python -m otk.tools.sheetpipe bank fetch "<pattern>"` ดาวน์โหลด PDF ที่ต้องใช้
+และ `python -m otk.tools.sheetpipe bank fetch "<pattern>"` นำ PDF ที่ต้องใช้มาจาก Google Drive ของผู้ดูแล
+หรือ Git LFS ([วิธีเก็บ PDF](docs/for_admin/SHEET_BANK_STORAGE.md))
 
 ผู้ร่วมพัฒนาที่ไม่มีคลังนี้ก็ย่อยข้อสอบของตัวเองได้: วางไฟล์ไว้ที่
 `openthaiknowledge-bank/contrib/<ชื่อ GitHub ของคุณ>/` แล้วใช้ skill `sheet-to-generator`
