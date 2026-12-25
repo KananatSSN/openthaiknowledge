@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.embryo_sac_parts.procedure",
+      "kind": "procedure",
+      "title": "ส่วนประกอบของถุงเอ็มบริโอ",
+      "statement": "ถุงเอ็มบริโอมี antipodal 3 เซลล์ polar nuclei 2 นิวเคลียส synergid 2 เซลล์ และเซลล์ไข่ 1 เซลล์",
+      "steps": [
+        "หาด้านไมโครไพล์จากหลอดเรณู",
+        "แยกเซลล์ไข่ออกจาก synergid"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 38
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q38"
+      ],
+      "note": "Only statement 3 holds."
+    }
+  ]
+}

@@ -59,11 +59,11 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2560 bank — in progress, 30/130, 2026-12-25
+### Biology POSN 2560 bank — in progress, 40/130, 2026-12-25
 
 - Branch: `digest/posn2560-biology`, here and in the bank repository.
 - Source: `biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf`, 26 pages, 130 multiple-choice questions, no answer key. The Thai text layer is garbled, so pages are read as renders.
-- **30/130 done:** questions 1–30 (PDF page 2 to part of page 8). Next: page 8, from question 31 (plant movement, hormones and structure).
+- **40/130 done:** questions 1–40 (PDF page 2 to part of page 10). Next: page 10, from question 41 (nerves, brain and senses).
 - `docs/for_admin/sheet_digestion_biology2560.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 
 ### Chemistry POSN 2562 bank — complete, 2026-12-09
@@ -3904,3 +3904,10 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - A tall plate prints small, so the circulation map has larger lettering.
 - Cue audit clear for all ten.
 - Full suite run, as the picture kit changed: 103,426 passed, 1 failed (`tu3848_math` q29, the known `Singular matrix` problem).
+
+### 2026-12-25 — POSN 2560 biology, wave 4 (questions 31–40)
+
+- Ten solvers, generators and knowledge units on plants; questions 1–40 are complete.
+- Eight new plate families in `otk/pictures/plant_pictures.py` (specs in `otk/sets/_support/plant_diagrams.py`): plant movements, hormone routes, a stoma opening or closing, the life cycle, a cut log, root and stem sections, an embryo sac and a cut fruit. Questions 34 and 40 are text only.
+- Paper problem: q35 has two options that hold, meiosis before fertilisation (ก) and gametes made by mitosis (ข). ก is recorded; the generator asks for a numbered step of the cycle, so only one answer is possible.
+- Cue audit clear for all ten. Targeted batch run; the full suite was not, as no shared code changed.

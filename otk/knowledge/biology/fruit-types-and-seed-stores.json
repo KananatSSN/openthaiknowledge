@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.fruit_types_and_seed_stores.procedure",
+      "kind": "procedure",
+      "title": "ชนิดของผลและแหล่งสะสมอาหารในเมล็ด",
+      "statement": "ผลเดี่ยวเกิดจากรังไข่เดียว ผลกลุ่มจากหลายรังไข่ในดอกเดียว ผลรวมจากหลายดอก เมล็ดถั่วสะสมอาหารในใบเลี้ยง เมล็ดธัญพืชและละหุ่งในเอนโดสเปิร์ม",
+      "steps": [
+        "นับดอกและรังไข่",
+        "ดูว่าเมล็ดมีใบเลี้ยงหนาหรือเอนโดสเปิร์ม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 40
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q40"
+      ],
+      "note": "Seventeen Thai fruits and seeds."
+    }
+  ]
+}

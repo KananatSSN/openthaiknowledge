@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.from_ovary_to_fruit.procedure",
+      "kind": "procedure",
+      "title": "การเปลี่ยนแปลงหลังการปฏิสนธิ",
+      "statement": "ผนังรังไข่เจริญเป็นผนังผล ผนังออวุลเจริญเป็นเปลือกเมล็ด polar nuclei ที่รวมกับสเปิร์มเป็นเอนโดสเปิร์ม และไซโกตเป็นเอ็มบริโอ",
+      "steps": [
+        "เรียงชั้นจากนอกเข้าใน",
+        "จับคู่ชั้นก่อนและหลังการปฏิสนธิ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 39
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q39"
+      ],
+      "note": ""
+    }
+  ]
+}

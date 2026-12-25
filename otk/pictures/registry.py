@@ -40,6 +40,7 @@ from otk.sets.physics.m3.waves import WAVE_SPECS
 from otk.sets._support.science_skills import EXPERIMENT_CHARTS
 from otk.sets._support import life_earth_diagrams as led
 from otk.sets._support import physiology_diagrams as body
+from otk.sets._support import plant_diagrams as plants
 from otk.sets._support import process_diagrams as processes
 from otk.sets._support import cell_diagrams as cells
 from otk.sets._support.block_programs import BLOCK_PROGRAM_SPECS
@@ -191,6 +192,15 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (body.CLOTTING_PLATES, "physiology_pictures:make_clotting"),
     (body.GLUCOSE_CURVES, "physiology_pictures:make_glucose_curve"),
     (body.CIRCULATION_MAP, "physiology_pictures:make_circulation_map"),
+    # Plant movement, structure and reproduction: plant_pictures.py
+    (plants.MOVEMENT_PANELS, "plant_pictures:make_plant_movements"),
+    (plants.HORMONE_MAPS, "plant_pictures:make_hormone_routes"),
+    (plants.STOMA_CHANGES, "plant_pictures:make_stoma_change"),
+    (plants.LIFE_CYCLES, "plant_pictures:make_life_cycle"),
+    (plants.WOOD_SECTIONS, "plant_pictures:make_wood_section"),
+    (plants.SECTION_PANELS, "plant_pictures:make_plant_sections"),
+    (plants.EMBRYO_SACS, "plant_pictures:make_embryo_sac"),
+    (plants.FRUIT_SECTIONS, "plant_pictures:make_fruit_section"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

@@ -15,13 +15,18 @@ from otk.sets._support.physiology_diagrams import (
     CIRCULATION_MAP, CLOTTING_PLATES, CO2_PLATES, FLOW_CURVES, FLOW_QUANTITIES, GASTRIC_GLANDS,
     GLUCOSE_CURVES, HEART_VALVES, SPUN_BLOOD,
 )
+from otk.sets._support.plant_diagrams import (
+    EMBRYO_SACS, FRUIT_SECTIONS, HORMONE_MAPS, LIFE_CYCLES, MOVEMENT_PANELS, SECTION_PANELS,
+    STOMA_CHANGES, WOOD_SECTIONS,
+)
 from otk.sets._support.process_diagrams import (
     CELL_JUNCTIONS, INHERITANCE_CROSSES, MODES, POLYGENE_BARS, POLYMER_PANELS, RESPIRATION_MAPS,
     STEROID_PANELS, TRANSPORT_PANELS,
 )
 from otk.sheets.posn2560_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19,
-    q20, q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
+    q20, q21, q22, q23, q24, q25, q26, q27, q28, q29, q30, q31, q32, q33, q34, q35, q36,
+    q37, q38, q39, q40,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -882,3 +887,246 @@ class DrugRoute(_Base):
             "ระบบหมุนเวียนเลือด",
             (CIRCULATION_MAP[0].asset_id, "แผนภาพการไหลเวียนเลือดระหว่างสมอง ปอด หัวใจ ตับ ลำไส้เล็ก ไต และแขน "
                                           "สีแดงคือเลือดที่มีออกซิเจนมาก สีน้ำเงินคือเลือดที่มีออกซิเจนน้อย"))
+
+
+# ---- wave 4 -----------------------------------------------------------------
+
+def _panel(number, stem, spec, answer, hint, topic, alt):
+    """A question whose choices are the four panels of a plate."""
+    return _question(
+        number, stem, f"ภาพ {answer}",
+        [(f"picks_{part}", f"ภาพ {letter}")
+         for letter, part in zip("ABCD", spec.parts) if letter != answer],
+        hint, topic, (spec.asset_id, alt))
+
+
+MOVEMENT_STEMS = {
+    "nastic": "ภาพใดเป็นการตอบสนองที่มีทิศทางไม่ขึ้นกับทิศทางของสิ่งเร้า",
+    "turgor": "ภาพใดเกิดจากการเปลี่ยนแรงดันเต่งของเซลล์ที่พัลไวนัส จึงเกิดเร็วและกลับคืนได้",
+    "touch growth": "ภาพใดเป็นการเจริญเติบโตที่ตอบสนองต่อการสัมผัสอย่างมีทิศทาง",
+    "towards light": "ภาพใดเป็นการตอบสนองแบบ positive phototropism",
+    "with gravity": "ภาพใดเป็นการตอบสนองแบบ positive gravitropism",
+}
+
+
+@question_type("biology.posn2560_q31", display_name={"th": "การเคลื่อนไหวของพืชต่อสิ่งเร้า"},
+               level=LEVEL, subject=SUBJECT, topic="การตอบสนองของพืช")
+class PlantMovements(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MOVEMENT_PANELS), rng.choice(tuple(MOVEMENT_STEMS))
+        return _panel(
+            31, f"ภาพ A–D แสดงการเคลื่อนไหวของพืช {MOVEMENT_STEMS[case]}", spec,
+            q31.solve(case=case, parts=spec.parts),
+            "ดูว่าสิ่งเร้าคืออะไร การเคลื่อนไหวเกิดจากการเจริญหรือจากแรงดันเต่ง "
+            "และถ้าสิ่งเร้ามาจากอีกด้านหนึ่ง พืชจะเปลี่ยนทิศทางหรือไม่",
+            "การตอบสนองของพืช",
+            "ภาพสี่ช่อง A ถึง D ของต้นอ่อนโค้งหาดวงอาทิตย์ รากโค้งลงในดิน มือเกาะพันหลัก และไมยราบก่อนกับหลังถูกแตะ")
+
+
+HORMONE_TH = {"auxin": "auxin (IAA)", "cytokinin": "cytokinin (zeatin)", "ethylene": "ethylene",
+              "abscisic_acid": "abscisic acid", "gibberellin": "gibberellin"}
+
+
+@question_type("biology.posn2560_q32", display_name={"th": "แหล่งสร้างและการลำเลียงฮอร์โมนพืช"},
+               level=LEVEL, subject=SUBJECT, topic="การตอบสนองของพืช")
+class HormoneRoutes(_Base):
+    def build(self, rng, **params):
+        spec = rng.choice(HORMONE_MAPS)
+        hormone = rng.choice(tuple(q32.PATH))
+        return _numbered(
+            32, "ภาพแสดงแหล่งสร้างและทิศทางของฮอร์โมนพืชสี่ชนิด ใบสีเหลืองคือใบที่ขาดน้ำ "
+                f"หมายเลขใดแทน {HORMONE_TH[hormone]}", spec,
+            q32.solve(hormone=hormone, parts=spec.parts), "picks",
+            "นึกว่าฮอร์โมนนั้นสร้างที่ปลายยอด ปลายราก ผลสุก หรือใบที่ขาดน้ำ แล้วส่งผลที่ส่วนใด",
+            "การตอบสนองของพืช",
+            "ภาพต้นไม้ทั้งต้นมีลูกศรหมายเลข 1 ถึง 4 จากปลายยอดลงล่าง จากปลายรากขึ้นบน "
+            "จากผลสุกไปผลดิบ และภาพขยายปากใบที่ปิดของใบขาดน้ำ")
+
+
+DIRECTION_TH = {"in": "เข้าสู่", "out": "ออกจาก"}
+
+
+@question_type("biology.posn2560_q33", display_name={"th": "กลไกการเปิดปิดปากใบ"},
+               level=LEVEL, subject=SUBJECT, topic="การคายน้ำของพืช")
+class StomaMechanism(_Base):
+    def build(self, rng, **params):
+        spec = rng.choice(STOMA_CHANGES)
+        before, after = spec.widths()
+        ions, water = q33.solve(before=before, after=after)
+        other = {"in": "out", "out": "in"}
+
+        def claim(k, w):
+            return f"K⁺ {DIRECTION_TH[k]}เซลล์คุม และน้ำ{DIRECTION_TH[w]}เซลล์คุม"
+        return _question(
+            33, "ภาพแสดงปากใบก่อนและหลังการเปลี่ยนแปลง ข้อใดอธิบายการเคลื่อนที่สุทธิของ K⁺ และน้ำได้ถูกต้อง",
+            claim(ions, water),
+            [("reverses_the_ions", claim(other[ions], water)),
+             ("reverses_the_water", claim(ions, other[water])),
+             ("reverses_both", claim(other[ions], other[water]))],
+            "ปากใบกว้างขึ้นเมื่อเซลล์คุมเต่ง และน้ำออสโมซิสไปยังด้านที่มีตัวละลายมากกว่า",
+            "การคายน้ำของพืช",
+            (spec.asset_id, "ภาพผิวใบสองภาพต่อกันด้วยลูกศร เซลล์คุมคู่หนึ่ง"
+             + ("จากปากใบปิดเป็นปากใบเปิด" if spec.change == "opens" else "จากปากใบเปิดเป็นปากใบปิด")))
+
+
+HORMONE_STEMS = {
+    "dormancy": "ฮอร์โมนพืชชนิดใดยับยั้งการงอกและทำให้เมล็ดพักตัว",
+    "dry_leaf": "ฮอร์โมนพืชชนิดใดเพิ่มขึ้นเมื่อพืชขาดน้ำและทำให้ปากใบปิด",
+    "ripening": "ฮอร์โมนพืชชนิดใดทำให้กล้วยดิบที่บ่มรวมกับกล้วยสุกสุกเร็วขึ้น",
+    "leaf_fall": "ฮอร์โมนพืชชนิดใดมีสถานะแก๊สและกระตุ้นการหลุดร่วงของใบ",
+    "side_buds": "ฮอร์โมนพืชชนิดใดกระตุ้นการเจริญของตาข้าง",
+    "green_leaves": "ฮอร์โมนพืชชนิดใดกระตุ้นการแบ่งเซลล์และชะลอการแก่ของใบ",
+    "dwarf_plant": "ฮอร์โมนพืชชนิดใดทำให้ถั่วพันธุ์เตี้ยมีลำต้นยืดยาวจนสูงเท่าพันธุ์สูง",
+    "starch_grain": "ฮอร์โมนพืชชนิดใดกระตุ้นการสร้างอะไมเลสในเมล็ดข้าวบาร์เลย์ที่กำลังงอก",
+    "cuttings": "ฮอร์โมนพืชชนิดใดใช้จุ่มโคนกิ่งปักชำเพื่อกระตุ้นการออกราก",
+    "apical_dominance": "ฮอร์โมนพืชชนิดใดจากปลายยอดยับยั้งการเจริญของตาข้าง",
+}
+
+
+@question_type("biology.posn2560_q34", display_name={"th": "หน้าที่ของฮอร์โมนพืช"},
+               level=LEVEL, subject=SUBJECT, topic="การตอบสนองของพืช")
+class HormoneEffects(_Base):
+    def build(self, rng, **params):
+        case = rng.choice(tuple(HORMONE_STEMS))
+        answer = q34.solve(case=case)
+        others = rng.sample([h for h in HORMONE_TH if h != answer], 3)
+        return _question(
+            34, HORMONE_STEMS[case], HORMONE_TH[answer].split(" (")[0],
+            [(f"picks_{h}", HORMONE_TH[h].split(" (")[0]) for h in others],
+            "แยกให้ได้ว่าผลที่เห็นเป็นการกระตุ้นหรือการยับยั้ง แล้วนึกถึงการทดลองที่ใช้ฮอร์โมนแต่ละชนิด",
+            "การตอบสนองของพืช")
+
+
+CYCLE_STEMS = {
+    "meiosis": "ขั้นหมายเลขใดเป็นการแบ่งเซลล์แบบ meiosis",
+    "spore divides": "ขั้นหมายเลขใดเป็น mitosis ที่สร้างต้นแกมีโทไฟต์จากเซลล์เดียว",
+    "gametes by mitosis": "ขั้นหมายเลขใดเป็น mitosis ที่ทำให้ได้เซลล์สืบพันธุ์",
+    "doubles": "ขั้นหมายเลขใดทำให้จำนวนชุดโครโมโซมเพิ่มจาก n เป็น 2n",
+}
+
+
+@question_type("biology.posn2560_q35", display_name={"th": "วัฏจักรชีวิตของพืชดอก"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืชดอก")
+class FloweringLifeCycle(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LIFE_CYCLES), rng.choice(tuple(CYCLE_STEMS))
+        return _numbered(
+            35, f"จากแผนภาพวัฏจักรชีวิตของพืชดอก {CYCLE_STEMS[case]}", spec,
+            q35.solve(case=case, parts=spec.parts), "picks",
+            "เขียนจำนวนชุดโครโมโซมกำกับทุกระยะ พืชต่างจากสัตว์ตรงที่ meiosis ให้สปอร์ ไม่ได้ให้เซลล์สืบพันธุ์โดยตรง",
+            "การสืบพันธุ์ของพืชดอก",
+            "แผนภาพวงกลมของ sporophyte, spores, gametophyte, gametes และ zygote "
+            "ลูกศรสี่ขั้นแรกมีหมายเลข 1 ถึง 4 กำกับ")
+
+
+WOOD_STEMS = {
+    "carries water": "ชั้นหมายเลขใดเป็นเนื้อไม้ที่ยังลำเลียงน้ำอยู่",
+    "no longer carries water": "ชั้นหมายเลขใดเป็นไซเลมเก่าที่มีสารสะสมจนไม่ลำเลียงน้ำแล้ว",
+    "makes wood and phloem": "ชั้นหมายเลขใดแบ่งเซลล์ให้ทั้งไซเลมและโฟลเอ็มทุติยภูมิ",
+    "carries sugar": "ชั้นหมายเลขใดเป็นส่วนของเปลือกไม้ที่ลำเลียงน้ำตาล",
+}
+
+
+@question_type("biology.posn2560_q36", display_name={"th": "เนื้อไม้และเปลือกไม้"},
+               level=LEVEL, subject=SUBJECT, topic="โครงสร้างและการเจริญเติบโตของพืช")
+class WoodAndBark(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WOOD_SECTIONS), rng.choice(tuple(WOOD_STEMS))
+        return _numbered(
+            36, f"จากภาพท่อนไม้ที่ถูกตัดขวาง {WOOD_STEMS[case]}", spec,
+            q36.solve(case=case, parts=spec.parts), "picks",
+            "เริ่มจากชั้นเนื้อเยื่อเจริญบาง ๆ ด้านนอกของชั้นนี้คือเปลือกไม้ ด้านในคือเนื้อไม้ "
+            "และเนื้อไม้ที่เก่าที่สุดอยู่ใกล้ใจกลาง",
+            "โครงสร้างและการเจริญเติบโตของพืช",
+            "ภาพหน้าตัดท่อนไม้ มีเส้นชี้หมายเลข 1 ถึง 4 ที่ชั้นใต้เปลือกนอก ชั้นบางสีเขียว เนื้อไม้สีอ่อน และเนื้อไม้สีเข้ม")
+
+
+SECTION_TH = {"dicot_root": "รากของพืชใบเลี้ยงคู่", "monocot_root": "รากของพืชใบเลี้ยงเดี่ยว",
+              "dicot_stem": "ลำต้นของพืชใบเลี้ยงคู่", "monocot_stem": "ลำต้นของพืชใบเลี้ยงเดี่ยว"}
+
+
+@question_type("biology.posn2560_q37", display_name={"th": "ภาพตัดขวางรากและลำต้น"},
+               level=LEVEL, subject=SUBJECT, topic="โครงสร้างและการเจริญเติบโตของพืช")
+class RootAndStemSections(_Base):
+    def build(self, rng, **params):
+        spec, section = rng.choice(SECTION_PANELS), rng.choice(tuple(SECTION_TH))
+        return _panel(
+            37, "ภาพตัดขวางของรากและลำต้นในระยะการเจริญขั้นแรก (สีแดง = ไซเลม สีน้ำเงิน = โฟลเอ็ม) "
+                f"ภาพใดคือ{SECTION_TH[section]}", spec,
+            q37.solve(section=section, parts=spec.parts),
+            "ในรากไซเลมกับโฟลเอ็มเรียงสลับกัน ในลำต้นอยู่รวมเป็นกลุ่มเดียวกัน จากนั้นดูจำนวนแฉกหรือการเรียงของกลุ่มท่อลำเลียง",
+            "โครงสร้างและการเจริญเติบโตของพืช",
+            "ภาพตัดขวางสี่ช่อง A ถึง D แสดงการเรียงตัวของไซเลมสีแดงและโฟลเอ็มสีน้ำเงินที่ต่างกัน")
+
+
+SAC_STEMS = {
+    "makes embryo": "โครงสร้างหมายเลขใดรวมกับสเปิร์มแล้วเจริญเป็นเอ็มบริโอ",
+    "makes endosperm": "โครงสร้างหมายเลขใดรวมกับสเปิร์มแล้วเจริญเป็นเอนโดสเปิร์ม",
+    "guides tube": "โครงสร้างหมายเลขใดช่วยนำทางหลอดเรณูแต่ไม่ได้รวมกับสเปิร์ม",
+    "far end": "โครงสร้างหมายเลขใดคือ antipodal cells",
+}
+
+
+@question_type("biology.posn2560_q38", display_name={"th": "ส่วนประกอบของถุงเอ็มบริโอ"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืชดอก")
+class EmbryoSac(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(EMBRYO_SACS), rng.choice(tuple(SAC_STEMS))
+        return _numbered(
+            38, f"จากภาพออวุลขณะหลอดเรณูกำลังมาถึง {SAC_STEMS[case]}", spec,
+            q38.solve(case=case, parts=spec.parts), "picks",
+            "ถุงเอ็มบริโอมี 8 นิวเคลียส ด้านไมโครไพล์มี 3 เซลล์ ตรงกลางมี 2 นิวเคลียส และด้านตรงข้ามมี 3 เซลล์",
+            "การสืบพันธุ์ของพืชดอก",
+            "ภาพตัดออวุลตามยาว หลอดเรณูเข้ามาทางซ้าย ถุงเอ็มบริโอมีเซลล์ทางซ้ายสามเซลล์ "
+            "นิวเคลียสตรงกลางสองนิวเคลียส และเซลล์ทางขวาสามเซลล์ มีหมายเลข 1 ถึง 4")
+
+
+FRUIT_STEMS = {"ovary wall": "ผนังรังไข่ (ovary wall)", "integument": "ผนังออวุล (integument)",
+               "polar nuclei": "polar nuclei ที่รวมกับสเปิร์ม", "zygote": "ไซโกต"}
+
+
+@question_type("biology.posn2560_q39", display_name={"th": "การเปลี่ยนแปลงหลังการปฏิสนธิ"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืชดอก")
+class FromFlowerToFruit(_Base):
+    def build(self, rng, **params):
+        spec, origin = rng.choice(FRUIT_SECTIONS), rng.choice(tuple(FRUIT_STEMS))
+        return _numbered(
+            39, f"จากภาพผลผ่าตามยาวหลังการปฏิสนธิ ส่วนหมายเลขใดเจริญมาจาก{FRUIT_STEMS[origin]}", spec,
+            q39.solve(origin=origin, parts=spec.parts), "picks",
+            "รังไข่เจริญเป็นผล ออวุลเจริญเป็นเมล็ด แต่ละชั้นจึงยังเรียงจากนอกเข้าในเหมือนเดิม",
+            "การสืบพันธุ์ของพืชดอก",
+            "ภาพผลเนื้อนุ่มผ่าตามยาวเห็นเมล็ดหนึ่งเมล็ด มีเส้นชี้หมายเลข 1 ถึง 4 ที่เนื้อผล เปลือกเมล็ด "
+            "เนื้อสีขาวในเมล็ด และต้นอ่อน")
+
+
+PLANTS_TH = {
+    "durian": "ทุเรียน", "longan": "ลำไย", "mango": "มะม่วง", "lotus": "บัวหลวง",
+    "custard_apple": "น้อยหน่า", "strawberry": "สตรอว์เบอร์รี", "jackfruit": "ขนุน",
+    "pineapple": "สับปะรด", "mulberry": "หม่อน", "soybean": "ถั่วเหลือง", "mung_bean": "ถั่วเขียว",
+    "peanut": "ถั่วลิสง", "tamarind": "มะขาม", "rice": "ข้าว", "maize": "ข้าวโพด",
+    "castor": "ละหุ่ง", "coconut": "มะพร้าว"}
+STORE_STEMS = {"simple": "พืชในข้อใดมีผลเป็นผลเดี่ยว", "aggregate": "พืชในข้อใดมีผลเป็นผลกลุ่ม",
+               "multiple": "พืชในข้อใดมีผลเป็นผลรวม",
+               "cotyledon": "เมล็ดของพืชในข้อใดสะสมอาหารส่วนใหญ่ไว้ในใบเลี้ยง",
+               "endosperm": "เมล็ดของพืชในข้อใดสะสมอาหารส่วนใหญ่ไว้ในเอนโดสเปิร์ม"}
+
+
+@question_type("biology.posn2560_q40", display_name={"th": "ชนิดของผลและแหล่งสะสมอาหารในเมล็ด"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืชดอก")
+class FruitsAndSeeds(_Base):
+    def build(self, rng, **params):
+        def of(kind):
+            return [item for item, k in q40.KIND.items() if k == kind]
+        kind = rng.choice(tuple(STORE_STEMS))
+        if kind in ("cotyledon", "endosperm"):
+            rest = rng.sample(of("endosperm" if kind == "cotyledon" else "cotyledon"), 3)
+            hint = "เมล็ดพืชวงศ์ถั่วมีใบเลี้ยงหนาสองใบ ส่วนเมล็ดธัญพืช ละหุ่ง และมะพร้าวยังมีเอนโดสเปิร์มเหลืออยู่มาก"
+        else:
+            first, second = rng.sample([k for k in ("simple", "aggregate", "multiple") if k != kind], 2)
+            rest = [*rng.sample(of(first), 2), rng.choice(of(second))]
+            hint = "ผลเดี่ยวและผลกลุ่มเกิดจากดอกเดียว ต่างกันที่จำนวนรังไข่ ส่วนผลรวมเกิดจากหลายดอกที่เชื่อมกัน"
+        items = [rng.choice(of(kind)), *rest]
+        answer = items[q40.solve(items=tuple(items), kind=kind) - 1]
+        return _question(
+            40, STORE_STEMS[kind], PLANTS_TH[answer],
+            [(f"misjudges_{item}", PLANTS_TH[item]) for item in rest], hint, "การสืบพันธุ์ของพืชดอก")
