@@ -594,6 +594,14 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-25 — A-NET (Rathcenter), wave 8: ก.พ. 2549, มี.ค. 2550, มี.ค. 2551 and มี.ค. 2552
+
+- **Scope.** `15358-A-NET-2549`, `15357-A-NET-2550`, `15356-A-NET-2551` and `15355-A-NET-2552` in `mathematics/level/unspecified-level`: 35 items each, 25 with four choices and 10 numeric ones printed as 1–10 again, numbered 26–35 in the transcripts and the tags; keys on pages 13, 14, 15 and 13.
+- **Transcription.** One `sheet-transcriber` per paper. The printed keys match on all 140 items; two pages of each paper were compared with the page images by eye. There are no worked solutions.
+- **Claims.** `docs/for_admin/sheet_digestion_anet_wave8.py` (re-runnable): 140/140 claimed, no new units and no new sets.
+- **Green.** All four papers, 140/140 solvers; see the green-paper list later in this log.
+- **Next.** 12 สมาคมคณิตฯ ม.ปลาย papers remain at "new" from this group.
+
 ### 2026-12-25 — PAT 1 (Rathcenter), wave 7: มี.ค. 2552, ก.ค. 2552 and ต.ค. 2552
 
 - **Scope.** `71-PAT1-…-52` (March 2552), `72-PAT1-…-52` (July 2552) and `73-PAT1-…-52` (October 2552): 50 items each; keys on pages 19, 18 and 19. March and July have four choices throughout. October has 25 items with choices and 25 numeric ones printed as 1–25 again, numbered 26–50 in the transcript and the tags.
@@ -4011,4 +4019,14 @@ Renamed subject, venue, level and collection folders to English and updated inde
     - ต.ค. 2552 item 40: the key's ⁴√32 needs a positive common difference.
     - ต.ค. 2552 item 49: no whole number of people fits. The key prints "-"; the solver answers "ไม่มีคำตอบ". Class middles 5, 15, … would give 60.
   - Answer forms: as in waves 1 to 6.
+  - No new generators.
+- A-NET, Rathcenter edition, wave 8 (2026-12-25): the 2549, 2550, 2551 and 2552 papers are green, 140 of 140 items, level `ม.6`:
+  - Sheets: `anet_2549_math`, `anet_2550_math`, `anet_2551_math` and `anet_2552_math`.
+  - Every printed answer is reproduced.
+  - Points about the papers, named in docstrings:
+    - มี.ค. 2550 items 20 (0.125) and 22 (112/3): the right answer is not among the choices. The key prints the values in brackets.
+    - มี.ค. 2550 item 28: the key's 2.09 uses the given log₂ 3 = 1.59; the exact logarithm would give 2.08.
+    - มี.ค. 2550 item 33: the key needs real a, b and c, which the stem does not say.
+    - มี.ค. 2552 item 18: 1/(3n) is as printed, not 1/3ⁿ; the key's 13/9 fits it.
+  - Answer forms: as in the PAT 1 waves.
   - No new generators.

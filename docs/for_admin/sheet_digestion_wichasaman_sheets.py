@@ -49,8 +49,8 @@ def title_of(path: Path, number: int) -> str:
     return first if len(first) <= 72 else first[:71] + '…'
 
 
-def build(pdf_glob: str, sheet_id: str):
-    pdf = next((BANK / UPPER).glob(pdf_glob))
+def build(pdf_glob: str, sheet_id: str, folder: str = UPPER):
+    pdf = next((BANK / folder).glob(pdf_glob))
     rel = pdf.relative_to(BANK).as_posix()
     digest = json.loads((BANK / '_digest' / rel).with_suffix('.json').read_text())
     pkg = ROOT / 'otk' / 'sheets' / sheet_id
