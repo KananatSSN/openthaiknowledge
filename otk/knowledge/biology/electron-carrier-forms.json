@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.electron_carrier_forms.procedure",
+      "kind": "procedure",
+      "title": "ตัวรับและตัวให้อิเล็กตรอน",
+      "statement": "NAD⁺ รับอิเล็กตรอนจากการสลายสารอาหารเป็น NADH ส่วน NADP⁺ รับอิเล็กตรอนจากปฏิกิริยาแสงเป็น NADPH",
+      "steps": [
+        "ระบุว่าเป็นการหายใจหรือการสังเคราะห์ด้วยแสง",
+        "ดูว่าโคเอนไซม์รับหรือให้อิเล็กตรอน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 6
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q06"
+      ],
+      "note": "Photosynthesis and electron-giving reactions are added so all four forms can be right."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "คาร์โบไฮเดรต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.cellulose_and_chitin.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างของเซลลูโลสและไคทิน",
+      "statement": "เซลลูโลสและไคทินเป็นสายตรง เซลลูโลสมีหน่วยย่อยเป็นกลูโคส ไคทินมีหน่วยย่อยเป็น N-acetylglucosamine",
+      "steps": [
+        "ตัดสายที่ขดหรือแตกแขนงออก",
+        "ดูว่าหน่วยย่อยมีหมู่ที่มีไนโตรเจนหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 11
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q11"
+      ],
+      "note": "Only row 1 is right. Generated with original chain drawings."
+    }
+  ]
+}

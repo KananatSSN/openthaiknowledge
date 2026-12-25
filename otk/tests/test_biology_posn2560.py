@@ -9,13 +9,17 @@ import pytest
 from PIL import Image
 
 from otk.core import generate
-from otk.pictures import cell_pictures
+from otk.pictures import cell_pictures, process_pictures
 from otk.pictures.registry import diagram_path
 from otk.sets._support import cell_diagrams as cd
+from otk.sets._support import process_diagrams as pd
+from otk.sets.biology.olympiad import posn2560 as sets
 
-NUMBERS = (1, 2, 4, 5, 7, 12, 15, 16, 17, 20)
+NUMBERS = tuple(range(1, 21))
+WAVE_2 = (*pd.CELL_JUNCTIONS, *pd.RESPIRATION_MAPS, *pd.POLYMER_PANELS, *pd.STEROID_PANELS,
+          *pd.TRANSPORT_PANELS, *pd.INHERITANCE_CROSSES, *pd.POLYGENE_BARS)
 SPECS = {spec.asset_id: spec for spec in (
-    *cd.ANIMAL_CELLS, *cd.PLANT_CELLS, *cd.MEIOSIS_PANELS, *cd.ATP_ORGANELLES,
+    *WAVE_2, *cd.ANIMAL_CELLS, *cd.PLANT_CELLS, *cd.MEIOSIS_PANELS, *cd.ATP_ORGANELLES,
     *cd.OSMOSIS_GRAPHS, *cd.LINKAGE_PAIRS)}
 
 
@@ -41,6 +45,19 @@ def test_the_papers_own_answers():
     assert solver(16).ANSWER == ("short", "short")     # ก
     assert solver(17).ANSWER == ("coupling", 20)       # ค linked, few recombinants
     assert solver(20).ANSWER == Fraction(3, 16)        # ข
+    assert solver(3).PARAMS["parts"][solver(3).ANSWER - 1] == "gap"                 # ง
+    assert solver(6).ANSWER == "NAD⁺"                                               # ก
+    assert solver(8).PARAMS["parts"][solver(8).ANSWER - 1] == "acetyl_coa"          # ข, into Krebs
+    assert solver(9).ANSWER[1] == 0                    # ข is the false one: no FADH2
+    assert solver(10).ANSWER == (8, 7)                 # ค is the false one: two carbons a round
+    assert solver(11).ANSWER[1] == "fungal wall"       # ก row 1; rows 2 and 3 fail on these:
+    assert solver(11).SHAPE["cellulose"][1] is False and solver(11).SHAPE["chitin"][2] is True
+    q13 = solver(13)                                   # ข same rings, different groups
+    assert q13.rings("testosterone") == q13.rings("estradiol") == 4
+    assert q13.formula("testosterone") != q13.formula("estradiol")
+    assert solver(14).SHOWS["pectin"] == "exocytosis"  # ค
+    assert solver(18).ANSWER == "XR"                   # ง
+    assert len(solver(19).VARIANTS) == 3               # ง all three statements; recast as a chart
 
 
 @pytest.mark.parametrize("n", NUMBERS)
@@ -87,6 +104,42 @@ def test_answers_follow_from_the_stem_and_picture(n):
             phase, distance = check(counts=tuple(map(int, re.findall(r"(\d+) ตัว", stem))))
             number, cm = map(int, re.findall(r"\d+", answer))
             assert spec.phases[number - 1] == phase and cm == distance
+        elif n == 3:
+            job = next(j for j, words in sets.JUNCTION_JOBS.items() if words in stem)
+            assert answer == f"หมายเลข {check(job=job, parts=spec.parts)}"
+        elif n == 6:
+            assert answer == check(reaction=next(r for r, w in sets.CARRIER_STEMS.items() if w == stem))
+        elif n == 8:
+            food = next(f for f, words in sets.FOODS.items() if words in stem)
+            assert answer == f"หมายเลข {check(food=food, parts=spec.parts)}"
+        elif n == 9:
+            start, number = re.search(r"เริ่มจาก (\w+) (\d+) โมเลกุล", stem).groups()
+            made = check(pyruvates=int(number) * (2 if start == "glucose" else 1))
+            assert answer == "NADH {}, FADH₂ {}, CO₂ {}".format(*made)
+        elif n == 10:
+            given = int(re.search(r"(?:คาร์บอน|acetyl CoA) (\d+)", stem)[1])
+            from_carbons = "ที่มีคาร์บอน" in stem
+            acetyl, rounds = check(carbons=given if from_carbons else 2 * given)
+            count, cuts = map(int, re.findall(r"\d+", answer))
+            assert cuts == rounds and count == (acetyl if from_carbons else 2 * acetyl)
+        elif n == 11:
+            name = next(k for k, v in sets.POLYMER_TH.items() if f"คือ{v}" in stem)
+            letter, wall = check(name=name, parts=spec.parts)
+            assert answer == f"ภาพ {letter} พบใน{sets.WALLS[wall]}"
+        elif n == 13:
+            name = "estradiol" if "estradiol" in stem else "testosterone"
+            assert answer == f"ภาพ {check(name=name, parts=spec.parts)}"
+        elif n == 14:
+            event = next(e for e, words in sets.EVENTS.items() if words in stem)
+            assert answer == f"ภาพ {check(event=event, parts=spec.parts)}"
+        elif n == 18:
+            shares = {parent: rest for parent, *rest in spec.crosses}
+            mode = check(shares=(*shares["father"], *shares["mother"]))
+            assert mode == spec.mode and answer == sets.MODE_NAMES[mode]
+        elif n == 19:
+            total = int(re.search(r"ทั้งหมด ([\d,]+)", stem)[1].replace(",", ""))
+            pairs, count = check(classes=2 * spec.pairs + 1, total=total)
+            assert answer.startswith(f"{pairs} คู่ และ {count:,} ")
         else:
             mother, father = re.findall(r"มีจีโนไทป์ (\w\w)", stem)
             asked = stem.split("ลูกคนหนึ่งจะเป็น")[1]
@@ -105,14 +158,17 @@ def test_every_label_has_a_place_on_its_plate():
 
 def test_ids_are_unique_and_no_panel_shows_the_answer_order():
     assert len(SPECS) == sum(map(len, (cd.ANIMAL_CELLS, cd.PLANT_CELLS, cd.MEIOSIS_PANELS,
-                                       cd.ATP_ORGANELLES, cd.OSMOSIS_GRAPHS, cd.LINKAGE_PAIRS)))
+                                       cd.ATP_ORGANELLES, cd.OSMOSIS_GRAPHS, cd.LINKAGE_PAIRS))) + len(WAVE_2)
     for spec in cd.MEIOSIS_PANELS:
         assert solver(4).solve(stages=spec.stages) != "ABCD"
 
 
 @pytest.mark.parametrize("asset_id", [
     cd.ANIMAL_CELLS[0].asset_id, cd.PLANT_CELLS[0].asset_id, cd.MEIOSIS_PANELS[0].asset_id,
-    cd.ATP_ORGANELLES[0].asset_id, cd.OSMOSIS_GRAPHS[0].asset_id, cd.LINKAGE_PAIRS[0].asset_id])
+    cd.ATP_ORGANELLES[0].asset_id, cd.OSMOSIS_GRAPHS[0].asset_id, cd.LINKAGE_PAIRS[0].asset_id,
+    *(specs[0].asset_id for specs in (
+        pd.CELL_JUNCTIONS, pd.RESPIRATION_MAPS, pd.POLYMER_PANELS, pd.STEROID_PANELS,
+        pd.TRANSPORT_PANELS, pd.INHERITANCE_CROSSES, pd.POLYGENE_BARS))])
 def test_plates_are_sharp_and_keep_a_clear_margin(asset_id, tmp_path, monkeypatch):
     monkeypatch.setenv("GENERATOR_DIAGRAM_DIR", str(tmp_path))
     picture = Image.open(diagram_path(asset_id)).convert("L")
@@ -141,3 +197,14 @@ def test_symbols_missing_from_a_thai_font_fall_back():
     with matplotlib.rc_context():
         pdf._apply_font(Worksheet(generators={"biology.posn2560_q07": 1}, font_family="Tahoma"))
         assert matplotlib.rcParams["font.family"] == ["Tahoma", "DejaVu Sans"]
+
+
+def test_every_steroid_drawing_has_the_real_formula():
+    q13 = solver(13)
+    for name, formula in q13.FORMULA.items():
+        assert q13.formula(name) == formula and q13.rings(name) == 4
+
+
+def test_every_junction_has_a_place_and_every_pattern_is_drawn():
+    assert set(process_pictures.JUNCTION_PLACES) == set(pd.JUNCTIONS)
+    assert {spec.mode for spec in pd.INHERITANCE_CROSSES} == set(pd.MODES)

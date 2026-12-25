@@ -71,6 +71,58 @@ ITEMS = {
          "Probability of a bald son with haemophilia from a doubly heterozygous mother.", "",
          "ลักษณะหัวล้านเป็นลักษณะเด่นในเพศชายและด้อยในเพศหญิง ฮีโมฟีเลียเป็นลักษณะด้อยบนโครโมโซม X จึงคูณโอกาสของแต่ละส่วนได้",
          ("หาโอกาสของเพศและของลักษณะหัวล้านตามเพศนั้น", "คูณด้วยโอกาสได้แอลลีลบนโครโมโซม X จากแม่"), ""),
+    3: (2, "cell-junction-jobs", "รอยต่อระหว่างเซลล์กับหน้าที่", "โครงสร้างของเซลล์",
+        "Which statement on nucleosome size, prokaryotic flagella, fungal walls or gap junctions is right.", "",
+        "gap junction เป็นช่องให้ไอออนผ่านระหว่างเซลล์ tight junction ปิดช่องว่าง desmosome ยึดเซลล์กับเซลล์ "
+        "และ hemidesmosome ยึดเซลล์กับ basement membrane",
+        ("ดูว่ารอยต่อเป็นช่องเปิด ปิดสนิท หรือมีเส้นใยยึด", "จับคู่รูปร่างกับหน้าที่"),
+        "Recast around the right option, gap junctions; the three false statements are explained in the solver."),
+    6: (2, "electron-carrier-forms", "ตัวรับและตัวให้อิเล็กตรอน", "การหายใจระดับเซลล์",
+        "Which coenzyme accepts electrons from glucose and carries them to electron transport.", "",
+        "NAD⁺ รับอิเล็กตรอนจากการสลายสารอาหารเป็น NADH ส่วน NADP⁺ รับอิเล็กตรอนจากปฏิกิริยาแสงเป็น NADPH",
+        ("ระบุว่าเป็นการหายใจหรือการสังเคราะห์ด้วยแสง", "ดูว่าโคเอนไซม์รับหรือให้อิเล็กตรอน"),
+        "Photosynthesis and electron-giving reactions are added so all four forms can be right."),
+    8: (3, "food-entry-into-respiration", "จุดที่สารอาหารเข้าสู่การหายใจระดับเซลล์", "การหายใจระดับเซลล์",
+        "Which stage of respiration the products of fatty acid breakdown enter.", "",
+        "กรดไขมันเข้าเป็น acetyl CoA กลีเซอรอลเข้าที่ G3P และกรดอะมิโนเข้าเป็นกรดคีโต เช่น pyruvate หรือกรดในวัฏจักรเครบส์",
+        ("หาสารที่ได้หลังสลายหรือตัดหมู่อะมิโน", "เทียบจำนวนคาร์บอนกับสารในวิถี"),
+        "Generated on an original pathway map; glycerol and four amino acids added."),
+    9: (3, "pyruvate-oxidation-products", "ผลิตภัณฑ์จากการเปลี่ยน pyruvate เป็น acetyl CoA", "การหายใจระดับเซลล์",
+        "Find the false statement about oxidative decarboxylation of pyruvate.", "",
+        "pyruvate หนึ่งโมเลกุลให้ acetyl CoA, NADH และ CO₂ อย่างละหนึ่งโมเลกุล โดยไม่สร้าง FADH₂",
+        ("หาจำนวน pyruvate", "คูณผลิตภัณฑ์ต่อหนึ่ง pyruvate"), "Recast as counting the products."),
+    10: (3, "beta-oxidation-counts", "การสลายกรดไขมันด้วย beta oxidation", "การหายใจระดับเซลล์",
+         "Find the false statement about breaking down sugars, glycerol, fatty acids and amino acids.", "",
+         "beta oxidation ตัดกรดไขมันครั้งละ 2 คาร์บอน กรดไขมัน 2n คาร์บอนให้ acetyl CoA n โมเลกุลใน n − 1 รอบ",
+         ("หารจำนวนคาร์บอนด้วยสอง", "ลบหนึ่งเพื่อหาจำนวนรอบ"),
+         "The false option cuts one carbon at a time; the generator makes that the main slip."),
+    11: (4, "cellulose-and-chitin", "โครงสร้างของเซลลูโลสและไคทิน", "คาร์โบไฮเดรต",
+         "Which rows of a table comparing cellulose and chitin are right.",
+         "Table: 1 found in algal / fungal walls, 2 branched / straight, 3 both made of glucose.",
+         "เซลลูโลสและไคทินเป็นสายตรง เซลลูโลสมีหน่วยย่อยเป็นกลูโคส ไคทินมีหน่วยย่อยเป็น N-acetylglucosamine",
+         ("ตัดสายที่ขดหรือแตกแขนงออก", "ดูว่าหน่วยย่อยมีหมู่ที่มีไนโตรเจนหรือไม่"),
+         "Only row 1 is right. Generated with original chain drawings."),
+    13: (4, "sex-steroid-groups", "โครงสร้างของฮอร์โมนเพศ", "ลิพิด",
+         "How the molecules of oestrogen and testosterone differ.", "",
+         "estradiol และ testosterone มีวงแหวนสี่วงเหมือนกัน ต่างกันที่หมู่ฟังก์ชัน โดย estradiol มีวงอะโรมาติกที่มีหมู่ OH "
+         "และ testosterone มีหมู่คีโตน",
+         ("ดูหมู่ฟังก์ชันที่วงแรก", "ดูหมู่ที่ต่อกับวงห้าเหลี่ยม"),
+         "Generated with structural formulas whose atoms are counted against the real formulas."),
+    14: (4, "membrane-transport-pictures", "การลำเลียงสารแบบต่าง ๆ ผ่านเยื่อหุ้มเซลล์", "การลำเลียงสารผ่านเยื่อ",
+         "Which animal-cell process resembles the release of pectin in cell plate formation.", "",
+         "exocytosis ปล่อยสารออกโดยเวสิเคิลรวมกับเยื่อ pinocytosis นำของเหลวเข้า phagocytosis โอบล้อมชิ้นใหญ่ "
+         "และ active transport ใช้โปรตีนกับ ATP",
+         ("ดูทิศทางของสาร", "ดูว่าใช้เวสิเคิลหรือโปรตีน"), "Six further events added."),
+    18: (6, "inheritance-pattern-from-families", "แบบแผนการถ่ายทอดลักษณะผิดปกติ", "การถ่ายทอดลักษณะบนโครโมโซมเพศ",
+         "Name the inheritance pattern from a description of who is affected.", "",
+         "ถ้าผลของลูกชายและลูกสาวต่างกัน ยีนอยู่บนโครโมโซม X ถ้าแอลลีลเดียวทำให้ผิดปกติ แอลลีลนั้นเป็นแอลลีลเด่น",
+         ("เทียบลูกชายกับลูกสาวของพ่อที่ผิดปกติและของแม่ที่ผิดปกติ", "ดูว่าลูกที่ได้แอลลีลเดียวแสดงอาการหรือไม่"),
+         "Generated from pooled pedigrees so each of the four patterns can be right."),
+    19: (6, "polygenic-f2-extremes", "การถ่ายทอดลักษณะแบบพอลิยีน", "พอลิยีน",
+         "Judge three statements about polygenic inheritance.", "",
+         "ยีนแบบสะสม n คู่ให้ฟีโนไทป์ 2n + 1 แบบใน F2 และลักษณะสุดขั้วแต่ละแบบมีสัดส่วน 1/4ⁿ",
+         ("นับจำนวนฟีโนไทป์แล้วหาจำนวนคู่ยีน", "คูณสัดส่วนของลักษณะสุดขั้วกับจำนวนลูก"),
+         "All three statements are right; recast as reading an F2 bar chart."),
 }
 
 
@@ -81,14 +133,14 @@ def _write(path, data, indent=2):
 
 def _state():
     done = len(ITEMS)
-    return (f"PARTIAL {done}/{TOTAL}: questions {', '.join(map(str, ITEMS))} have independent "
+    return (f"PARTIAL {done}/{TOTAL}: questions {', '.join(map(str, sorted(ITEMS)))} have independent "
             "solvers, generators and knowledge claims; the other questions are pending. The text "
             "layer's Thai is garbled, so items are read from rendered pages.")
 
 
 def main():
     items, digest = [], []
-    for number, (page, slug, title, topic, source, figure, statement, steps, note) in ITEMS.items():
+    for number, (page, slug, title, topic, source, figure, statement, steps, note) in sorted(ITEMS.items()):
         key = f"biology.posn2560_q{number:02d}"
         answer = str(import_module(f"otk.sheets.{SHEET}.q{number:02d}").ANSWER)
         paraphrase = f"Question {number}, p{page}: {source}"

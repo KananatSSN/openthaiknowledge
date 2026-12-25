@@ -4,7 +4,7 @@
  "source_pdf": "openthaiknowledge-bank/biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
  "subject": "ชีวะ",
  "level": "โอลิมปิก (สอวน.)",
- "note": "PARTIAL 10/130: questions 1, 2, 4, 5, 7, 12, 15, 16, 17, 20 have independent solvers, generators and knowledge claims; the other questions are pending. The text layer's Thai is garbled, so items are read from rendered pages.",
+ "note": "PARTIAL 20/130: questions 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 have independent solvers, generators and knowledge claims; the other questions are pending. The text layer's Thai is garbled, so items are read from rendered pages.",
  "items": [
   {
    "number": 1,
@@ -33,6 +33,19 @@
    "note": "Generated with an original plate; cell wall and chloroplast added as further cases."
   },
   {
+   "number": 3,
+   "solver": "q03",
+   "title": "รอยต่อระหว่างเซลล์กับหน้าที่",
+   "source": "Question 3, p2: Which statement on nucleosome size, prokaryotic flagella, fungal walls or gap junctions is right.",
+   "page": 2,
+   "figure": "",
+   "figure_asset": "",
+   "topic": "โครงสร้างของเซลล์",
+   "answer": "3",
+   "generator": "biology.posn2560_q03",
+   "note": "Recast around the right option, gap junctions; the three false statements are explained in the solver."
+  },
+  {
    "number": 4,
    "solver": "q04",
    "title": "ลำดับการแบ่งเซลล์แบบไมโอซิส",
@@ -59,6 +72,19 @@
    "note": "The generator also asks for microspore mother cells."
   },
   {
+   "number": 6,
+   "solver": "q06",
+   "title": "ตัวรับและตัวให้อิเล็กตรอน",
+   "source": "Question 6, p2: Which coenzyme accepts electrons from glucose and carries them to electron transport.",
+   "page": 2,
+   "figure": "",
+   "figure_asset": "",
+   "topic": "การหายใจระดับเซลล์",
+   "answer": "NAD⁺",
+   "generator": "biology.posn2560_q06",
+   "note": "Photosynthesis and electron-giving reactions are added so all four forms can be right."
+  },
+  {
    "number": 7,
    "solver": "q07",
    "title": "ทิศทางของโปรตอนผ่าน ATP synthase",
@@ -72,6 +98,58 @@
    "note": "Only row C is right. Recast as reading the proton path from an original plate."
   },
   {
+   "number": 8,
+   "solver": "q08",
+   "title": "จุดที่สารอาหารเข้าสู่การหายใจระดับเซลล์",
+   "source": "Question 8, p3: Which stage of respiration the products of fatty acid breakdown enter.",
+   "page": 3,
+   "figure": "",
+   "figure_asset": "",
+   "topic": "การหายใจระดับเซลล์",
+   "answer": "3",
+   "generator": "biology.posn2560_q08",
+   "note": "Generated on an original pathway map; glycerol and four amino acids added."
+  },
+  {
+   "number": 9,
+   "solver": "q09",
+   "title": "ผลิตภัณฑ์จากการเปลี่ยน pyruvate เป็น acetyl CoA",
+   "source": "Question 9, p3: Find the false statement about oxidative decarboxylation of pyruvate.",
+   "page": 3,
+   "figure": "",
+   "figure_asset": "",
+   "topic": "การหายใจระดับเซลล์",
+   "answer": "(1, 0, 1)",
+   "generator": "biology.posn2560_q09",
+   "note": "Recast as counting the products."
+  },
+  {
+   "number": 10,
+   "solver": "q10",
+   "title": "การสลายกรดไขมันด้วย beta oxidation",
+   "source": "Question 10, p3: Find the false statement about breaking down sugars, glycerol, fatty acids and amino acids.",
+   "page": 3,
+   "figure": "",
+   "figure_asset": "",
+   "topic": "การหายใจระดับเซลล์",
+   "answer": "(8, 7)",
+   "generator": "biology.posn2560_q10",
+   "note": "The false option cuts one carbon at a time; the generator makes that the main slip."
+  },
+  {
+   "number": 11,
+   "solver": "q11",
+   "title": "โครงสร้างของเซลลูโลสและไคทิน",
+   "source": "Question 11, p4: Which rows of a table comparing cellulose and chitin are right.",
+   "page": 4,
+   "figure": "Table: 1 found in algal / fungal walls, 2 branched / straight, 3 both made of glucose.",
+   "figure_asset": "",
+   "topic": "คาร์โบไฮเดรต",
+   "answer": "('B', 'fungal wall')",
+   "generator": "biology.posn2560_q11",
+   "note": "Only row 1 is right. Generated with original chain drawings."
+  },
+  {
    "number": 12,
    "solver": "q12",
    "title": "สูตรเคมีของโอลิโกแซ็กคาไรด์",
@@ -83,6 +161,32 @@
    "answer": "(36, 62, 31)",
    "generator": "biology.posn2560_q12",
    "note": ""
+  },
+  {
+   "number": 13,
+   "solver": "q13",
+   "title": "โครงสร้างของฮอร์โมนเพศ",
+   "source": "Question 13, p4: How the molecules of oestrogen and testosterone differ.",
+   "page": 4,
+   "figure": "",
+   "figure_asset": "",
+   "topic": "ลิพิด",
+   "answer": "A",
+   "generator": "biology.posn2560_q13",
+   "note": "Generated with structural formulas whose atoms are counted against the real formulas."
+  },
+  {
+   "number": 14,
+   "solver": "q14",
+   "title": "การลำเลียงสารแบบต่าง ๆ ผ่านเยื่อหุ้มเซลล์",
+   "source": "Question 14, p4: Which animal-cell process resembles the release of pectin in cell plate formation.",
+   "page": 4,
+   "figure": "",
+   "figure_asset": "",
+   "topic": "การลำเลียงสารผ่านเยื่อ",
+   "answer": "C",
+   "generator": "biology.posn2560_q14",
+   "note": "Six further events added."
   },
   {
    "number": 15,
@@ -122,6 +226,32 @@
    "answer": "('coupling', 20.0)",
    "generator": "biology.posn2560_q17",
    "note": "The paper's cross (long red x long red) cannot give these counts; the generator uses a test cross."
+  },
+  {
+   "number": 18,
+   "solver": "q18",
+   "title": "แบบแผนการถ่ายทอดลักษณะผิดปกติ",
+   "source": "Question 18, p6: Name the inheritance pattern from a description of who is affected.",
+   "page": 6,
+   "figure": "",
+   "figure_asset": "",
+   "topic": "การถ่ายทอดลักษณะบนโครโมโซมเพศ",
+   "answer": "XR",
+   "generator": "biology.posn2560_q18",
+   "note": "Generated from pooled pedigrees so each of the four patterns can be right."
+  },
+  {
+   "number": 19,
+   "solver": "q19",
+   "title": "การถ่ายทอดลักษณะแบบพอลิยีน",
+   "source": "Question 19, p6: Judge three statements about polygenic inheritance.",
+   "page": 6,
+   "figure": "",
+   "figure_asset": "",
+   "topic": "พอลิยีน",
+   "answer": "(3, 16)",
+   "generator": "biology.posn2560_q19",
+   "note": "All three statements are right; recast as reading an F2 bar chart."
   },
   {
    "number": 20,

@@ -39,6 +39,7 @@ from otk.sets._support.force_diagrams import ALL_FORCE_DIAGRAM_SPECS
 from otk.sets.physics.m3.waves import WAVE_SPECS
 from otk.sets._support.science_skills import EXPERIMENT_CHARTS
 from otk.sets._support import life_earth_diagrams as led
+from otk.sets._support import process_diagrams as processes
 from otk.sets._support import cell_diagrams as cells
 from otk.sets._support.block_programs import BLOCK_PROGRAM_SPECS
 from otk.sets._support.flowcharts import FLOWCHART_SPECS
@@ -172,6 +173,14 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (cells.ATP_ORGANELLES, "cell_pictures:make_atp_organelles"),
     (cells.OSMOSIS_GRAPHS, "cell_pictures:make_osmosis"),
     (cells.LINKAGE_PAIRS, "cell_pictures:make_linkage"),
+    # Junctions, pathways, molecules, transport, inheritance: process_pictures.py
+    (processes.CELL_JUNCTIONS, "process_pictures:make_cell_junctions"),
+    (processes.RESPIRATION_MAPS, "process_pictures:make_respiration_map"),
+    (processes.POLYMER_PANELS, "process_pictures:make_polymer_panels"),
+    (processes.STEROID_PANELS, "process_pictures:make_steroid_panels"),
+    (processes.TRANSPORT_PANELS, "process_pictures:make_transport_panels"),
+    (processes.INHERITANCE_CROSSES, "process_pictures:make_inheritance_crosses"),
+    (processes.POLYGENE_BARS, "process_pictures:make_polygene_bars"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

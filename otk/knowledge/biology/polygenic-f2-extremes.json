@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พอลิยีน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.polygenic_f2_extremes.procedure",
+      "kind": "procedure",
+      "title": "การถ่ายทอดลักษณะแบบพอลิยีน",
+      "statement": "ยีนแบบสะสม n คู่ให้ฟีโนไทป์ 2n + 1 แบบใน F2 และลักษณะสุดขั้วแต่ละแบบมีสัดส่วน 1/4ⁿ",
+      "steps": [
+        "นับจำนวนฟีโนไทป์แล้วหาจำนวนคู่ยีน",
+        "คูณสัดส่วนของลักษณะสุดขั้วกับจำนวนลูก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 19
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q19"
+      ],
+      "note": "All three statements are right; recast as reading an F2 bar chart."
+    }
+  ]
+}

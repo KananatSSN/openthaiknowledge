@@ -11,7 +11,14 @@ from otk.sets._support.cell_diagrams import (
     ANIMAL_CELLS, ATP_ORGANELLES, COMPARTMENTS, LINKAGE_PAIRS, MEIOSIS_PANELS, OSMOSIS_GRAPHS,
     PLANT_CELLS,
 )
-from otk.sheets.posn2560_biology import q01, q02, q04, q05, q07, q12, q15, q16, q17, q20
+from otk.sets._support.process_diagrams import (
+    CELL_JUNCTIONS, INHERITANCE_CROSSES, MODES, POLYGENE_BARS, POLYMER_PANELS, RESPIRATION_MAPS,
+    STEROID_PANELS, TRANSPORT_PANELS,
+)
+from otk.sheets.posn2560_biology import (
+    q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19,
+    q20,
+)
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
 SUBJECT = "ชีวะ"
@@ -309,3 +316,277 @@ class BaldnessAndHaemophilia(_Base):
             "คูณโอกาสสามส่วน คือ เพศของลูก ลักษณะหัวล้านตามกฎของเพศนั้น "
             "และแอลลีลบนโครโมโซม X ที่ได้จากแม่",
             "ลักษณะที่ขึ้นกับเพศ")
+
+
+# ---- wave 2 -----------------------------------------------------------------
+
+JUNCTION_JOBS = {
+    "share ions": "ให้ไอออนและโมเลกุลเล็กผ่านระหว่างเซลล์ได้โดยตรง ทำให้เซลล์กล้ามเนื้อหัวใจหดตัวพร้อมกันเป็นจังหวะ",
+    "seal": "ปิดช่องว่างระหว่างเซลล์เยื่อบุ ไม่ให้สารในโพรงลำไส้เล็กรั่วผ่านระหว่างเซลล์",
+    "bind cells": "ยึดเซลล์ข้างเคียงไว้ด้วยกันโดยเชื่อมกับเส้นใยในเซลล์ทั้งสอง ทำให้ผิวหนังทนแรงดึง",
+    "bind to matrix": "ยึดเซลล์เยื่อบุผิวไว้กับ basement membrane",
+}
+
+
+@question_type("biology.posn2560_q03", display_name={"th": "รอยต่อระหว่างเซลล์กับหน้าที่"},
+               level=LEVEL, subject=SUBJECT, topic="โครงสร้างของเซลล์")
+class CellJunctions(_Base):
+    def build(self, rng, **params):
+        spec, job = rng.choice(CELL_JUNCTIONS), rng.choice(tuple(JUNCTION_JOBS))
+        answer = q03.solve(job=job, parts=spec.parts)
+        return _question(
+            3, f"จากภาพเซลล์สัตว์สองเซลล์ที่อยู่ติดกัน รอยต่อหมายเลขใดทำหน้าที่{JUNCTION_JOBS[job]}",
+            f"หมายเลข {answer}",
+            [(f"picks_{part}", f"หมายเลข {i + 1}")
+             for i, part in enumerate(spec.parts) if i + 1 != answer],
+            "ดูว่ารอยต่อใดเป็นช่องเปิดถึงกัน รอยต่อใดปิดช่องว่างจนสนิท "
+            "และรอยต่อใดมีเส้นใยยึดอยู่ด้านในเซลล์",
+            "โครงสร้างของเซลล์",
+            (spec.asset_id, "ภาพเซลล์สัตว์สองเซลล์บน basement membrane มีเส้นชี้รอยต่อสี่แบบ "
+                            "หมายเลข 1 ถึง 4"))
+
+
+CARRIER_STEMS = {
+    "g3p_oxidation": "สารใดรับอิเล็กตรอนจากการออกซิไดซ์ G3P ในไกลโคลิซิส",
+    "pyruvate_oxidation": "สารใดรับอิเล็กตรอนเมื่อ pyruvate ถูกออกซิไดซ์เป็น acetyl CoA",
+    "isocitrate_oxidation": "สารใดรับอิเล็กตรอนเมื่อ isocitrate ถูกออกซิไดซ์ในวัฏจักรเครบส์",
+    "complex_i": "สารใดให้อิเล็กตรอนแก่ complex I ของ electron transport system ในไมโทคอนเดรีย",
+    "lactate_fermentation": "สารใดให้อิเล็กตรอนแก่ pyruvate ในการหมักกรดแลกติก",
+    "photosystem_i": "สารใดรับอิเล็กตรอนเป็นตัวสุดท้ายในการถ่ายทอดอิเล็กตรอนแบบไม่เป็นวัฏจักรของปฏิกิริยาแสง",
+    "calvin_reduction": "สารใดให้อิเล็กตรอนในขั้นรีดักชันของวัฏจักรคัลวินเพื่อสร้าง G3P",
+}
+
+
+@question_type("biology.posn2560_q06", display_name={"th": "ตัวรับและตัวให้อิเล็กตรอน"},
+               level=LEVEL, subject=SUBJECT, topic="การหายใจระดับเซลล์")
+class ElectronCarriers(_Base):
+    def build(self, rng, **params):
+        # Each of the four forms equally often, then a reaction that uses it.
+        form = rng.choice(("NAD⁺", "NADH", "NADP⁺", "NADPH"))
+        reaction = rng.choice([r for r in CARRIER_STEMS if q06.solve(reaction=r) == form])
+        flip = {"NAD⁺": "NADH", "NADH": "NAD⁺", "NADP⁺": "NADPH", "NADPH": "NADP⁺"}
+        other = {"NAD⁺": "NADP⁺", "NADP⁺": "NAD⁺", "NADH": "NADPH", "NADPH": "NADH"}
+        return _question(
+            6, CARRIER_STEMS[reaction], form,
+            [("swaps_oxidised_and_reduced", flip[form]),
+             ("swaps_nad_and_nadp", other[form]),
+             ("swaps_both", flip[other[form]])],
+            "NAD ใช้ในการสลายสารอาหาร ส่วน NADP ใช้ในการสังเคราะห์ด้วยแสง "
+            "รูปที่มีประจุบวกยังรับอิเล็กตรอนได้ รูปที่มี H คือรูปที่รับอิเล็กตรอนแล้ว",
+            "การหายใจระดับเซลล์")
+
+
+FOODS = {
+    "fatty acid": "ผลิตภัณฑ์จากการสลายกรดไขมันด้วย beta oxidation",
+    "glycerol": "กลีเซอรอลที่ได้จากการย่อยไขมัน หลังเติมหมู่ฟอสเฟตและถูกออกซิไดซ์แล้ว",
+    "alanine": "กรดคีโตที่ได้จาก alanine หลังย้ายหมู่อะมิโนออก",
+    "serine": "กรดคีโตที่ได้จาก serine หลังตัดหมู่อะมิโนออก",
+    "glutamate": "กรดคีโตที่ได้จาก glutamate หลังย้ายหมู่อะมิโนออก",
+    "aspartate": "กรดคีโตที่ได้จาก aspartate หลังย้ายหมู่อะมิโนออก",
+}
+
+
+@question_type("biology.posn2560_q08", display_name={"th": "จุดที่สารอาหารเข้าสู่การหายใจระดับเซลล์"},
+               level=LEVEL, subject=SUBJECT, topic="การหายใจระดับเซลล์")
+class FoodEntryPoints(_Base):
+    def build(self, rng, **params):
+        spec, food = rng.choice(RESPIRATION_MAPS), rng.choice(tuple(FOODS))
+        answer = q08.solve(food=food, parts=spec.parts)
+        return _question(
+            8, f"จากแผนภาพการหายใจระดับเซลล์ {FOODS[food]} เข้าสู่กระบวนการที่ลูกศรหมายเลขใด",
+            f"หมายเลข {answer}",
+            [(f"joins_at_{part}", f"หมายเลข {i + 1}")
+             for i, part in enumerate(spec.parts) if i + 1 != answer],
+            "นับจำนวนคาร์บอนของสารที่ได้ แล้วเทียบกับสารในแผนภาพ "
+            "หมู่ acetyl มี 2 คาร์บอน G3P และ pyruvate มี 3 คาร์บอน กรดในวัฏจักรเครบส์มี 4 ถึง 6 คาร์บอน",
+            "การหายใจระดับเซลล์",
+            (spec.asset_id, "แผนภาพการหายใจระดับเซลล์จาก glucose ผ่าน G3P, pyruvate, acetyl CoA "
+                            "และ Krebs cycle ไปยัง ETC มีลูกศรทางเข้าสี่แห่ง หมายเลข 1 ถึง 4"))
+
+
+@question_type("biology.posn2560_q09", display_name={"th": "ผลิตภัณฑ์จากการเปลี่ยน pyruvate เป็น acetyl CoA"},
+               level=LEVEL, subject=SUBJECT, topic="การหายใจระดับเซลล์")
+class PyruvateOxidation(_Base):
+    def build(self, rng, **params):
+        number, from_glucose = 2 * rng.randint(1, 12), rng.random() < 0.5
+        pyruvates = 2 * number if from_glucose else number
+        # Miscounting halves the products of glucose, or doubles those of pyruvate.
+        wrong = number if from_glucose else 2 * number
+        nadh, fadh2, gas = q09.solve(pyruvates=pyruvates)
+
+        def made(a, b, c):
+            return f"NADH {a}, FADH₂ {b}, CO₂ {c}"
+        start = "glucose" if from_glucose else "pyruvate"
+        return _question(
+            9, f"เมื่อเริ่มจาก {start} {number} โมเลกุล เฉพาะขั้น oxidative decarboxylation "
+               "ที่เปลี่ยน pyruvate ทั้งหมดเป็น acetyl CoA ให้ NADH, FADH₂ และ CO₂ อย่างละกี่โมเลกุล",
+            made(nadh, fadh2, gas),
+            [("makes_fadh2_instead", made(fadh2, nadh, gas)),
+             ("miscounts_pyruvate", made(wrong, 0, wrong)),
+             ("miscounts_and_makes_fadh2", made(0, wrong, wrong))],
+            "glucose หนึ่งโมเลกุลให้ pyruvate สองโมเลกุล และตัวรับอิเล็กตรอนของ pyruvate dehydrogenase คือ NAD⁺",
+            "การหายใจระดับเซลล์")
+
+
+@question_type("biology.posn2560_q10", display_name={"th": "การสลายกรดไขมันด้วย beta oxidation"},
+               level=LEVEL, subject=SUBJECT, topic="การหายใจระดับเซลล์")
+class BetaOxidation(_Base):
+    def build(self, rng, **params):
+        carbons = 2 * rng.randint(4, 13)
+        acetyl, rounds = q10.solve(carbons=carbons)
+        if rng.random() < 0.5:
+            stem = (f"กรดไขมันอิ่มตัวที่มีคาร์บอน {carbons} อะตอม ถูกสลายด้วย beta oxidation จนหมด "
+                    "ได้ acetyl CoA กี่โมเลกุล และต้องตัดสายกี่รอบ")
+            right, slipped, unit, slipped_rounds = acetyl, carbons, "acetyl CoA {} โมเลกุล", carbons - 1
+        else:
+            stem = (f"กรดไขมันอิ่มตัวชนิดหนึ่งถูกสลายด้วย beta oxidation จนหมดได้ acetyl CoA {acetyl} โมเลกุล "
+                    "กรดไขมันนี้มีคาร์บอนกี่อะตอม และต้องตัดสายกี่รอบ")
+            right, slipped, unit, slipped_rounds = carbons, acetyl, "คาร์บอน {} อะตอม", rounds
+
+        def claim(count, cuts):
+            return f"{unit.format(count)} ตัด {cuts} รอบ"
+        return _question(
+            10, stem, claim(right, rounds),
+            [("cuts_one_carbon_at_a_time", claim(slipped, slipped_rounds)),
+             ("counts_a_round_for_the_last_piece", claim(right, rounds + 1)),
+             ("makes_both_slips", claim(slipped, slipped_rounds + 1))],
+            "แต่ละรอบตัดคาร์บอนออก 2 อะตอมเป็น acetyl CoA และรอบสุดท้ายได้ acetyl CoA พร้อมกันสองโมเลกุล",
+            "การหายใจระดับเซลล์")
+
+
+POLYMER_TH = {"cellulose": "เซลลูโลส", "chitin": "ไคทิน"}
+WALLS = {"algal wall": "ผนังเซลล์ของสาหร่ายสีเขียว", "fungal wall": "ผนังเซลล์ของรา"}
+
+
+@question_type("biology.posn2560_q11", display_name={"th": "โครงสร้างของเซลลูโลสและไคทิน"},
+               level=LEVEL, subject=SUBJECT, topic="คาร์โบไฮเดรต")
+class CelluloseAndChitin(_Base):
+    def build(self, rng, **params):
+        spec, name = rng.choice(POLYMER_PANELS), rng.choice(tuple(POLYMER_TH))
+        letter, wall = q11.solve(name=name, parts=spec.parts)
+        # The other straight chain is the usual slip, so it is offered most often.
+        twin = "chitin" if name == "cellulose" else "cellulose"
+        other = rng.choice((twin, twin, "amylose", "glycogen"))
+        wrong_letter = "ABCD"[spec.parts.index(other)]
+        wrong_wall = next(w for w in WALLS if w != wall)
+
+        def claim(panel, where):
+            return f"ภาพ {panel} พบใน{WALLS[where]}"
+        return _question(
+            11, "ภาพ A–D แสดงโครงสร้างอย่างง่ายของพอลิแซ็กคาไรด์สี่ชนิด "
+                f"ภาพใดคือ{POLYMER_TH[name]} และพบสารนี้ที่ใด",
+            claim(letter, wall),
+            [(f"picks_{other}", claim(wrong_letter, wall)),
+             ("swaps_the_walls", claim(letter, wrong_wall)),
+             ("wrong_chain_and_wall", claim(wrong_letter, wrong_wall))],
+            "เซลลูโลสและไคทินเป็นสายตรงไม่แตกแขนง แต่หน่วยย่อยของไคทินมีหมู่ที่มีไนโตรเจน",
+            "คาร์โบไฮเดรต",
+            (spec.asset_id, "ภาพพอลิแซ็กคาไรด์สี่แบบ A ถึง D มีสายตรงที่มีหมู่ OH "
+                            "สายตรงที่มีหมู่ NHCOCH₃ สายขดเป็นเกลียว และสายแตกแขนง"))
+
+
+@question_type("biology.posn2560_q13", display_name={"th": "โครงสร้างของฮอร์โมนเพศ"},
+               level=LEVEL, subject=SUBJECT, topic="ลิพิด")
+class SexSteroids(_Base):
+    def build(self, rng, **params):
+        spec, name = rng.choice(STEROID_PANELS), rng.choice(("testosterone", "estradiol"))
+        letter = q13.solve(name=name, parts=spec.parts)
+        shown = "testosterone" if name == "testosterone" else "estradiol ซึ่งเป็น estrogen ชนิดหนึ่ง"
+        return _question(
+            13, "ฮอร์โมนเพศ estrogen และ testosterone มีวงแหวนคาร์บอนสี่วงเหมือนกัน "
+                f"แต่ต่างกันที่หมู่ฟังก์ชัน จากภาพสเตอรอยด์สี่ชนิด ภาพใดคือ {shown}",
+            f"ภาพ {letter}",
+            [(f"picks_{part}", f"ภาพ {x}") for x, part in zip("ABCD", spec.parts) if x != letter],
+            "ดูวงแหวนแรกว่าเป็นวงอะโรมาติกที่มีหมู่ OH หรือเป็นวงที่มีหมู่คีโตน แล้วดูหมู่ที่วงห้าเหลี่ยม",
+            "ลิพิด",
+            (spec.asset_id, "ภาพสูตรโครงสร้างสเตอรอยด์สี่ชนิด A ถึง D "
+                            "มีวงแหวนสี่วงเหมือนกันแต่หมู่ฟังก์ชันต่างกัน"))
+
+
+EVENTS = {
+    "pectin": "การลำเลียงและปล่อย pectin ขณะสร้าง cell plate ของเซลล์พืช",
+    "insulin": "การหลั่ง insulin จากเซลล์ตับอ่อน",
+    "neurotransmitter": "การปล่อยสารสื่อประสาทที่ปลายแอกซอน",
+    "droplets": "การนำของเหลวและสารที่ละลายอยู่เข้าสู่เซลล์ไข่",
+    "bacterium": "การกำจัดแบคทีเรียของ neutrophil",
+    "amoeba": "การกินพารามีเซียมของอะมีบา",
+    "sodium": "การขับ Na⁺ ออกจากเซลล์ประสาทไปยังบริเวณที่มี Na⁺ เข้มข้นกว่า",
+}
+
+
+@question_type("biology.posn2560_q14", display_name={"th": "การลำเลียงสารแบบต่าง ๆ ผ่านเยื่อหุ้มเซลล์"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงสารผ่านเยื่อ")
+class MembraneTransport(_Base):
+    def build(self, rng, **params):
+        spec, event = rng.choice(TRANSPORT_PANELS), rng.choice(tuple(EVENTS))
+        letter = q14.solve(event=event, parts=spec.parts)
+        return _question(
+            14, "ภาพ A–D แสดงการลำเลียงสารผ่านเยื่อหุ้มเซลล์สี่แบบ (ด้านบนของภาพคือนอกเซลล์) "
+                f"{EVENTS[event]}คล้ายกับการลำเลียงในภาพใด",
+            f"ภาพ {letter}",
+            [(f"picks_{part}", f"ภาพ {x}") for x, part in zip("ABCD", spec.parts) if x != letter],
+            "ดูทิศทางว่าสารเข้าหรือออกจากเซลล์ แล้วดูว่าใช้เวสิเคิลหรือโปรตีนในเยื่อ "
+            "และสารที่เข้าเป็นของเหลวหรือเป็นชิ้นขนาดใหญ่",
+            "การลำเลียงสารผ่านเยื่อ",
+            (spec.asset_id, "ภาพการลำเลียงสารผ่านเยื่อหุ้มเซลล์สี่แบบ A ถึง D มีลูกศรบอกทิศทาง"))
+
+
+MODE_NAMES = {"AD": "autosomal dominant", "AR": "autosomal recessive",
+              "XD": "X-linked dominant", "XR": "X-linked recessive"}
+
+
+@question_type("biology.posn2560_q18", display_name={"th": "แบบแผนการถ่ายทอดลักษณะผิดปกติ"},
+               level=LEVEL, subject=SUBJECT, topic="การถ่ายทอดลักษณะบนโครโมโซมเพศ")
+class InheritancePattern(_Base):
+    def build(self, rng, **params):
+        wanted = rng.choice(MODES)
+        spec = rng.choice([s for s in INHERITANCE_CROSSES if s.mode == wanted])
+        by_parent = {parent: shares for parent, *shares in spec.crosses}
+        mode = q18.solve(shares=(*by_parent["father"], *by_parent["mother"]))
+        place = {"A": "X", "X": "A"}[mode[0]]
+        kind = {"D": "R", "R": "D"}[mode[1]]
+        return _question(
+            18, "แผนภาพรวมข้อมูลจากหลายครอบครัวที่พ่อหรือแม่เพียงคนเดียวมีความผิดปกติทางพันธุกรรมชนิดเดียวกัน "
+                "(สี่เหลี่ยม = ชาย วงกลม = หญิง สีทึบ = ผิดปกติ) ตัวเลขคือร้อยละของลูกชายและลูกสาวที่ผิดปกติ "
+                "ถ้าพ่อแม่ที่ปกติทุกคนไม่มีแอลลีลผิดปกตินี้ ความผิดปกตินี้ถ่ายทอดแบบใด",
+            MODE_NAMES[mode],
+            [("mistakes_the_chromosome", MODE_NAMES[place + mode[1]]),
+             ("mistakes_the_dominance", MODE_NAMES[mode[0] + kind]),
+             ("mistakes_both", MODE_NAMES[place + kind])],
+            "พ่อให้โครโมโซม X แก่ลูกสาวเท่านั้น ถ้าผลของลูกชายกับลูกสาวต่างกันแสดงว่ายีนอยู่บนโครโมโซม X "
+            "ถ้าลูกได้แอลลีลผิดปกติเพียงแอลลีลเดียวแล้วแสดงอาการ แอลลีลนั้นเป็นแอลลีลเด่น",
+            "การถ่ายทอดลักษณะบนโครโมโซมเพศ",
+            (spec.asset_id, "พันธุประวัติรวมสองแบบ "
+             + " ".join(f"แบบ {k + 1} {'พ่อ' if parent == 'father' else 'แม่'}ผิดปกติ "
+                        f"ลูกชายผิดปกติร้อยละ {int(sons * 100)} ลูกสาวผิดปกติร้อยละ {int(daughters * 100)}"
+                        for k, (parent, sons, daughters) in enumerate(spec.crosses))))
+
+
+POLYGENIC = (("สีเมล็ดข้าวสาลี", "เมล็ดสีขาว", "ต้น"), ("สีเปลือกเมล็ดของพืชชนิดหนึ่ง", "สีอ่อนที่สุด", "ต้น"),
+             ("สีลำตัวของแมลงชนิดหนึ่ง", "สีเข้มที่สุด", "ตัว"))
+
+
+@question_type("biology.posn2560_q19", display_name={"th": "การถ่ายทอดลักษณะแบบพอลิยีน"},
+               level=LEVEL, subject=SUBJECT, topic="พอลิยีน")
+class PolygenicTrait(_Base):
+    def build(self, rng, **params):
+        spec, total = rng.choice(POLYGENE_BARS), 1024 * rng.randint(1, 6)
+        trait, extreme, unit = rng.choice(POLYGENIC)
+        pairs, count = q19.solve(classes=2 * spec.pairs + 1, total=total)
+        # Reading one class too few or too many shifts the count of gene pairs.
+        wrong = pairs + 1 if pairs == 2 or (pairs == 3 and rng.random() < 0.5) else pairs - 1
+
+        def claim(genes, number):
+            return f"{genes} คู่ และ {number:,} {unit}"
+        return _question(
+            19, f"{trait}ควบคุมด้วยยีนหลายคู่ที่อยู่ต่างโครโมโซมกันและมีผลเท่ากันแบบสะสม "
+                "ผสมพันธุ์แท้ที่มีลักษณะสุดขั้วสองแบบ แล้วผสม F1 กันเองได้ F2 "
+                f"ที่มีจำนวน (N) ในแต่ละฟีโนไทป์ดังกราฟ ถ้ามี F2 ทั้งหมด {total:,} {unit} "
+                f"ลักษณะนี้ควบคุมด้วยยีนกี่คู่ และคาดว่าจะพบ F2 ที่มี{extreme}เท่าใด",
+            claim(pairs, count),
+            [("counts_one_parent_only", claim(pairs, total // 2 ** pairs)),
+             ("misreads_the_gene_pairs", claim(wrong, total // 4 ** wrong)),
+             ("misreads_and_counts_one_parent", claim(wrong, total // 2 ** wrong))],
+            "ยีน n คู่ให้ฟีโนไทป์ได้ 2n + 1 แบบ และลักษณะสุดขั้วแบบหนึ่งต้องได้แอลลีลแบบเดียวกันครบทุกตำแหน่งจากทั้งพ่อและแม่",
+            "พอลิยีน",
+            (spec.asset_id, f"กราฟแท่งจำนวน F2 ของฟีโนไทป์ {2 * spec.pairs + 1} แบบ สูงสุดตรงกลางและลดลงสมมาตรสองข้าง"))
