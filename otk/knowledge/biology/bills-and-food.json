@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "วิวัฒนาการ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.bills_and_food.procedure",
+      "kind": "procedure",
+      "title": "จะงอยปากกับอาหารของนก",
+      "statement": "ลามาร์กเสนอกฎการใช้และไม่ใช้ ดาร์วินเสนอการคัดเลือกโดยธรรมชาติ ซึ่งทำให้จะงอยปากของนกเหมาะกับอาหาร",
+      "steps": [
+        "ดูรูปร่างของจะงอยปาก",
+        "จับคู่กับแรงหรือระยะที่อาหารต้องการ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 119
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q119"
+      ],
+      "note": "Recast on four original birds, not real species."
+    }
+  ]
+}

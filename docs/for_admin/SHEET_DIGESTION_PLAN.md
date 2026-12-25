@@ -59,11 +59,11 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2560 bank — in progress, 110/130, 2026-12-25
+### Biology POSN 2560 bank — in progress, 120/130, 2026-12-25
 
 - Branch: `digest/posn2560-biology`, here and in the bank repository.
 - Source: `biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf`, 26 pages, 130 multiple-choice questions, no answer key. The Thai text layer is garbled, so pages are read as renders.
-- **110/130 done:** questions 1–110 (PDF page 2 to page 23). Next: from question 111.
+- **120/130 done:** questions 1–120 (PDF page 2 to page 24). Next: from question 121 (the last ten).
 - `docs/for_admin/sheet_digestion_biology2560.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 
 ### Chemistry POSN 2562 bank — complete, 2026-12-09
@@ -3963,4 +3963,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten new plate families: `otk/pictures/environment_pictures.py` (climate graphs, pond changes, haemoglobin gases, shivering path, animal behaviour) and `otk/pictures/mendel_pictures.py` (pea cross, hand pollination, Punnett squares, seed trays, pen boxes). The climate values are rounded typical ones, not station records; the seed trays show exact expected shares.
 - Paper problems: q104's ค (skin) is recorded because its receptors act first, although the brain starts the shivering; q106's ข says "every trait", which is too strong; q108's ข (testcross and law 1) can be argued; q110's ง does not say how the colours fall, so ข is recorded.
 - `test_every_family_draws_a_png` now runs one test per picture family, with the same checks, so the families are drawn in parallel.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-25 — POSN 2560 biology, wave 12 (questions 111–120)
+
+- Ten solvers, generators and knowledge units on extensions of Mendel's laws, sedimentary rock, mutation and evolution; questions 1–120 are complete.
+- Ten new plate families: `otk/pictures/inheritance_pictures.py` (pollen mother cells, places of genes, beetle alleles, flower dominance, blood groups) and `otk/pictures/evolution_pictures.py` (rock cement, chromosome changes, evidence, birds' bills, allele drift). The drift graphs are simulated from fixed seeds; the birds are invented, not real species.
+- Paper problem: q116's ง (aluminium oxide) is not a usual cement of sedimentary rock either; ค (manganese sulfate, which is soluble) is recorded.
 - Targeted batch run; the full suite was not, as no shared code changed.

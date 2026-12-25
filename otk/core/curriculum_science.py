@@ -4241,6 +4241,16 @@ SCIENCE_POSN_BIOLOGY_KEYS = frozenset({
     "biology.posn2560_q108",
     "biology.posn2560_q109",
     "biology.posn2560_q110",
+    "biology.posn2560_q111",
+    "biology.posn2560_q112",
+    "biology.posn2560_q113",
+    "biology.posn2560_q114",
+    "biology.posn2560_q115",
+    "biology.posn2560_q116",
+    "biology.posn2560_q117",
+    "biology.posn2560_q118",
+    "biology.posn2560_q119",
+    "biology.posn2560_q120",
 })
 SCIENCE_PLACEMENTS.update({
     "biology.posn2560_q01": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "โครงสร้างของเซลล์", "outside_scope"),
@@ -4353,6 +4363,16 @@ SCIENCE_PLACEMENTS.update({
     "biology.posn2560_q108": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พันธุศาสตร์ของเมนเดล", "outside_scope"),
     "biology.posn2560_q109": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พันธุศาสตร์ของเมนเดล", "outside_scope"),
     "biology.posn2560_q110": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พันธุศาสตร์ของเมนเดล", "outside_scope"),
+    "biology.posn2560_q111": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พันธุศาสตร์ของเมนเดล", "outside_scope"),
+    "biology.posn2560_q112": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ส่วนขยายของพันธุศาสตร์เมนเดล", "outside_scope"),
+    "biology.posn2560_q113": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ส่วนขยายของพันธุศาสตร์เมนเดล", "outside_scope"),
+    "biology.posn2560_q114": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ส่วนขยายของพันธุศาสตร์เมนเดล", "outside_scope"),
+    "biology.posn2560_q115": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ส่วนขยายของพันธุศาสตร์เมนเดล", "outside_scope"),
+    "biology.posn2560_q116": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "หินตะกอนและซากดึกดำบรรพ์", "outside_scope"),
+    "biology.posn2560_q117": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "มิวเทชัน", "outside_scope"),
+    "biology.posn2560_q118": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "วิวัฒนาการ", "outside_scope"),
+    "biology.posn2560_q119": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "วิวัฒนาการ", "outside_scope"),
+    "biology.posn2560_q120": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "วิวัฒนาการ", "outside_scope"),
 })
 
 # Reviewed waves of the POSN 2560–2562 chemistry papers; school indicators

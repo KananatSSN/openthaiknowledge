@@ -7,6 +7,12 @@ from otk.core.distractors import fixed
 from otk.core.mistakes import named
 from otk.core.question import GeneratedQuestion
 from otk.core.registry import QuestionType, question_type
+from otk.sets._support.evolution_diagrams import (
+    BILL_PANELS, CHROMOSOME_PANELS, DRIFT_PANELS, EVIDENCE_PANELS, ROCK_PANELS,
+)
+from otk.sets._support.inheritance_diagrams import (
+    ALLELE_PANELS, BLOOD_PANELS, DOMINANCE_PANELS, GENE_PLACE_PLATES, POLLEN_PANELS,
+)
 from otk.sets._support.environment_diagrams import (
     BEHAVIOUR_PANELS, CLIMATE_PANELS, HAEMOGLOBIN_PANELS, POND_PANELS, SHIVER_PLATES,
 )
@@ -71,6 +77,7 @@ from otk.sheets.posn2560_biology import (
     q81, q82, q83, q84, q85, q86, q87, q88, q89, q90,
     q91, q92, q93, q94, q95, q96, q97, q98, q99, q100,
     q101, q102, q103, q104, q105, q106, q107, q108, q109, q110,
+    q111, q112, q113, q114, q115, q116, q117, q118, q119, q120,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -2684,3 +2691,214 @@ class PenBoxes(_Base):
             "ดูทีละสีว่าสองแท่งของคู่เดียวกันแยกไปคนละกล่องหรือไม่ แล้วนับว่ามีกี่คู่",
             "พันธุศาสตร์ของเมนเดล",
             "ภาพสี่ช่อง A ถึง D แต่ละช่องมีกล่องสองใบใส่ปากกาแดง ปากกาน้ำเงิน หรือดินสอดำ")
+
+# ---- wave 12 ----------------------------------------------------------------
+
+POLLEN_STEMS = {
+    "8 kinds": "ภาพใดสร้างเรณูที่มีจีโนไทป์ต่างกันได้ 8 แบบ",
+    "4 kinds": "ภาพใดสร้างเรณูที่มีจีโนไทป์ต่างกันได้ 4 แบบ",
+    "2 kinds": "ภาพใดสร้างเรณูที่มีจีโนไทป์ต่างกันได้ 2 แบบ",
+    "1 kind": "ภาพใดสร้างเรณูที่มีจีโนไทป์ได้เพียงแบบเดียว",
+}
+
+
+@question_type("biology.posn2560_q111", display_name={"th": "จำนวนแบบของเรณู"},
+               level=LEVEL, subject=SUBJECT, topic="พันธุศาสตร์ของเมนเดล")
+class PollenKinds(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(POLLEN_PANELS), rng.choice(tuple(POLLEN_STEMS))
+        return _panel(
+            111, f"ภาพโครโมโซมคู่เหมือนในเซลล์ที่จะแบ่งไมโอซิสเพื่อสร้างเรณูของพืชสี่ต้น ยีนทั้งสามคู่แยกกันอย่างอิสระ {POLLEN_STEMS[case]}", spec,
+            q111.solve(case=case, parts=spec.parts),
+            "นับเฉพาะคู่ที่มีแอลลีลต่างกัน คู่เหล่านี้ให้ได้คู่ละ 2 แบบ แล้วนำมาคูณกัน",
+            "พันธุศาสตร์ของเมนเดล",
+            "ภาพเซลล์สี่ช่อง A ถึง D แต่ละเซลล์มีโครโมโซมสามคู่ที่เขียนแอลลีลของยีน A B และ C ไว้")
+
+
+PLACE_STEMS = {
+    "follows Mendel": "ยีนในโครงสร้างหมายเลขใดถ่ายทอดตามกฎของเมนเดล",
+    "organelle for respiration": "หมายเลขใดเป็นออร์แกเนลล์สำหรับหายใจระดับเซลล์ที่มียีนของตนเอง ซึ่งกฎของเมนเดลอธิบายไม่ได้",
+    "organelle for photosynthesis": "หมายเลขใดเป็นออร์แกเนลล์สำหรับสังเคราะห์ด้วยแสงที่มียีนของตนเอง ซึ่งกฎของเมนเดลอธิบายไม่ได้",
+    "no meiosis at all": "หมายเลขใดเป็นสารพันธุกรรมของสิ่งมีชีวิตที่ไม่แบ่งเซลล์แบบไมโอซิส",
+}
+
+
+@question_type("biology.posn2560_q112", display_name={"th": "ขอบเขตของกฎของเมนเดล"},
+               level=LEVEL, subject=SUBJECT, topic="ส่วนขยายของพันธุศาสตร์เมนเดล")
+class GenePlaces(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GENE_PLACE_PLATES), rng.choice(tuple(PLACE_STEMS))
+        return _numbered(
+            112, f"ภาพตำแหน่งของสารพันธุกรรมในเซลล์พืชและแบคทีเรีย (ไม่ได้วาดตามมาตราส่วน) {PLACE_STEMS[case]}", spec,
+            q112.solve(case=case, parts=spec.parts), "picks",
+            "กฎของเมนเดลอาศัยโครโมโซมที่อยู่เป็นคู่และแยกจากกันในไมโอซิส",
+            "ส่วนขยายของพันธุศาสตร์เมนเดล",
+            "ภาพเซลล์พืชที่มีนิวเคลียส คลอโรพลาสต์ และไมโทคอนเดรีย ข้างเซลล์แบคทีเรียที่มีโครโมโซมรูปวง มีเส้นชี้หมายเลข 1 ถึง 4")
+
+
+ALLELE_STEMS = {
+    "multiple alleles": "ภาพใดแสดง multiple alleles",
+    "two alleles": "ภาพใดมียีนควบคุมลักษณะหนึ่งตำแหน่ง และประชากรมีแอลลีลสองแบบ",
+    "polygenes": "ภาพใดเป็นลักษณะที่ควบคุมด้วยยีนหลายตำแหน่ง",
+    "no variation": "ภาพใดประชากรไม่มีความหลากหลายของแอลลีล",
+}
+
+
+@question_type("biology.posn2560_q113", display_name={"th": "มัลติเพิลแอลลีล"},
+               level=LEVEL, subject=SUBJECT, topic="ส่วนขยายของพันธุศาสตร์เมนเดล")
+class BeetleAlleles(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ALLELE_PANELS), rng.choice(tuple(ALLELE_STEMS))
+        return _panel(
+            113, f"ตัวอย่างด้วงจากประชากรสี่กลุ่ม แถบบนโครโมโซมคือแอลลีลของยีนที่ควบคุมสี {ALLELE_STEMS[case]}", spec,
+            q113.solve(case=case, parts=spec.parts),
+            "ดูว่าแต่ละตัวมีโครโมโซมที่เกี่ยวข้องกี่คู่ แล้วนับแอลลีลที่ต่างกันจากทุกตัวในประชากร",
+            "ส่วนขยายของพันธุศาสตร์เมนเดล",
+            "ภาพด้วงสี่ช่อง A ถึง D ช่องละสี่ตัว ข้างตัวมีโครโมโซมคู่เหมือนที่มีแถบแอลลีลเป็นตัวเลขหรือตัวอักษร")
+
+
+DOMINANCE_STEMS = {
+    "incomplete dominance": "ภาพใดเป็น incomplete dominance",
+    "codominance": "ภาพใดเป็น codominance",
+    "red is dominant": "ภาพใดแอลลีลของดอกสีแดงข่มแอลลีลของดอกสีขาวอย่างสมบูรณ์",
+    "white is dominant": "ภาพใดแอลลีลของดอกสีขาวข่มแอลลีลของดอกสีแดงอย่างสมบูรณ์",
+}
+
+
+@question_type("biology.posn2560_q114", display_name={"th": "ความสัมพันธ์ระหว่างแอลลีล"},
+               level=LEVEL, subject=SUBJECT, topic="ส่วนขยายของพันธุศาสตร์เมนเดล")
+class FlowerDominance(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(DOMINANCE_PANELS), rng.choice(tuple(DOMINANCE_STEMS))
+        return _panel(
+            114, f"ภาพการผสมพืชพันธุ์แท้ดอกสีแดงกับดอกสีขาวสี่ชนิด และลูกรุ่น F1 {DOMINANCE_STEMS[case]}", spec,
+            q114.solve(case=case, parts=spec.parts),
+            "เทียบดอกรุ่น F1 กับพ่อแม่ว่าเหมือนฝ่ายเดียว อยู่กึ่งกลาง หรือเห็นทั้งสองแบบ",
+            "ส่วนขยายของพันธุศาสตร์เมนเดล",
+            "ภาพการผสมสี่ช่อง A ถึง D รุ่น P เป็นดอกแดงกับดอกขาว รุ่น F1 เป็นดอกแดง ชมพู ขาวมีปื้นแดง หรือขาว")
+
+
+BLOOD_STEMS = {
+    "both alleles show": "ภาพใดเป็นหมู่เลือดที่แอลลีลทั้งสองแสดงออกร่วมกัน",
+    "homozygous recessive": "ภาพใดเป็นหมู่เลือดของคนที่มีจีโนไทป์ ii",
+    "only anti-B": "ภาพใดเป็นหมู่เลือดที่พลาสมามีเฉพาะแอนติบอดี B",
+    "only anti-A": "ภาพใดเป็นหมู่เลือดที่พลาสมามีเฉพาะแอนติบอดี A",
+}
+
+
+@question_type("biology.posn2560_q115", display_name={"th": "หมู่เลือด ABO"},
+               level=LEVEL, subject=SUBJECT, topic="ส่วนขยายของพันธุศาสตร์เมนเดล")
+class BloodGroups(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BLOOD_PANELS), rng.choice(tuple(BLOOD_STEMS))
+        return _panel(
+            115, f"แบบจำลองเซลล์เม็ดเลือดแดงของคนสี่คน สามเหลี่ยมคือแอนติเจน A วงกลมเล็กคือแอนติเจน B {BLOOD_STEMS[case]}", spec,
+            q115.solve(case=case, parts=spec.parts),
+            "แอลลีล IA และ IB สร้างแอนติเจนของตนเอง ส่วน i ไม่สร้าง และพลาสมาไม่มีแอนติบอดีต่อแอนติเจนของตนเอง",
+            "ส่วนขยายของพันธุศาสตร์เมนเดล",
+            "ภาพเซลล์เม็ดเลือดแดงสี่ช่อง A ถึง D ผิวเซลล์มีรูปสามเหลี่ยม วงกลมเล็ก ทั้งสองแบบ หรือไม่มี")
+
+
+CEMENT_STEMS = {
+    "firmly cemented": "ภาพใดเป็นหินตะกอนที่มีวัตถุประสานเต็มช่องว่างระหว่างเม็ดตะกอน",
+    "cement starting": "ภาพใดวัตถุประสานเริ่มตกผลึกรอบเม็ดตะกอน แต่ยังมีช่องว่างที่มีน้ำ",
+    "pressed only": "ภาพใดเม็ดตะกอนถูกบีบอัดจนชิดกันแล้ว แต่ยังไม่มีวัตถุประสาน",
+    "not yet buried": "ภาพใดเม็ดตะกอนยังไม่ถูกบีบอัด",
+}
+
+
+@question_type("biology.posn2560_q116", display_name={"th": "การเกิดหินตะกอน"},
+               level=LEVEL, subject=SUBJECT, topic="หินตะกอนและซากดึกดำบรรพ์")
+class RockCement(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ROCK_PANELS), rng.choice(tuple(CEMENT_STEMS))
+        return _panel(
+            116, f"ภาพขยายของตะกอนสี่ระยะก่อนกลายเป็นหิน สีฟ้าคือน้ำ ผลึกสีขาวอมม่วงคือวัตถุประสาน เช่น CaCO3 หรือ SiO2 {CEMENT_STEMS[case]}", spec,
+            q116.solve(case=case, parts=spec.parts),
+            "ดูว่าเม็ดตะกอนชิดกันหรือไม่ แล้วดูว่าในช่องว่างเป็นน้ำหรือผลึก",
+            "หินตะกอนและซากดึกดำบรรพ์",
+            "ภาพขยายวงกลมสี่ช่อง A ถึง D แสดงเม็ดตะกอนที่ห่างหรือชิดกัน โดยมีน้ำหรือผลึกอยู่ระหว่างเม็ด")
+
+
+CHANGE_STEMS = {
+    "stretch lost": "ภาพใดเป็น deletion",
+    "stretch repeated": "ภาพใดเป็น duplication",
+    "stretch turned round": "ภาพใดเป็น inversion",
+    "swapped with another": "ภาพใดเป็น translocation",
+}
+
+
+@question_type("biology.posn2560_q117", display_name={"th": "มิวเทชันระดับโครโมโซม"},
+               level=LEVEL, subject=SUBJECT, topic="มิวเทชัน")
+class ChromosomeChanges(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CHROMOSOME_PANELS), rng.choice(tuple(CHANGE_STEMS))
+        return _panel(
+            117, f"ภาพโครโมโซมก่อนและหลังเกิดมิวเทชัน ตัวอักษรแทนช่วงของยีน {CHANGE_STEMS[case]}", spec,
+            q117.solve(case=case, parts=spec.parts),
+            "เทียบตัวอักษรก่อนและหลัง ว่าหายไป ซ้ำ เรียงกลับ หรือย้ายไปโครโมโซมอื่น",
+            "มิวเทชัน",
+            "ภาพโครโมโซมสี่ช่อง A ถึง D แบ่งเป็นช่วงสีที่มีตัวอักษร ด้านบนก่อนเปลี่ยนและด้านล่างหลังเปลี่ยน")
+
+
+EVIDENCE_STEMS = {
+    "analogous": "ภาพใดเป็นโครงสร้างอะนาโลกัส",
+    "homologous": "ภาพใดเป็นโครงสร้างฮอโมโลกัส",
+    "embryology": "ภาพใดเป็นหลักฐานจากวิทยาเอ็มบริโอ",
+    "radiometric dating": "ภาพใดใช้ประมาณอายุของซากดึกดำบรรพ์",
+}
+
+
+@question_type("biology.posn2560_q118", display_name={"th": "หลักฐานทางวิวัฒนาการ"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการ")
+class EvolutionEvidence(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(EVIDENCE_PANELS), rng.choice(tuple(EVIDENCE_STEMS))
+        return _panel(
+            118, f"ภาพปีกนกกับปีกแมลง กระดูกแขนคนกับครีบวาฬ (สีเดียวกันคือกระดูกชิ้นที่ตรงกัน) เอ็มบริโอของปลากับไก่ และกราฟการสลายของไอโซโทปกัมมันตรังสี {EVIDENCE_STEMS[case]}", spec,
+            q118.solve(case=case, parts=spec.parts),
+            "โครงสร้างที่ทำหน้าที่เหมือนกันอาจมีที่มาต่างกัน ส่วนโครงสร้างที่มีแบบแผนเดียวกันอาจทำหน้าที่ต่างกัน",
+            "วิวัฒนาการ",
+            "ภาพสี่ช่อง A ถึง D เป็นปีกสองแบบ กระดูกรยางค์หน้าสองแบบ เอ็มบริโอสองตัว และกราฟเส้นโค้งลดลง")
+
+
+BILL_STEMS = {
+    "cracks seeds": "ภาพใดมีจะงอยปากเหมาะกับการกะเทาะเมล็ดพืชแข็ง",
+    "picks insects": "ภาพใดมีจะงอยปากเหมาะกับการจิกแมลงตัวเล็กตามใบไม้",
+    "reaches nectar": "ภาพใดมีจะงอยปากเหมาะกับการดูดน้ำต้อยในดอกไม้รูปหลอดยาว",
+    "tears meat": "ภาพใดมีจะงอยปากเหมาะกับการฉีกเนื้อ",
+}
+
+
+@question_type("biology.posn2560_q119", display_name={"th": "จะงอยปากกับอาหารของนก"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการ")
+class BirdBills(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BILL_PANELS), rng.choice(tuple(BILL_STEMS))
+        return _panel(
+            119, f"ภาพนกสี่ชนิดที่มีจะงอยปากต่างกันจากการคัดเลือกโดยธรรมชาติ {BILL_STEMS[case]}", spec,
+            q119.solve(case=case, parts=spec.parts),
+            "ดูความหนาที่โคน ความยาว และรูปร่างของปลายจะงอยปาก",
+            "วิวัฒนาการ",
+            "ภาพครึ่งตัวของนกสี่ช่อง A ถึง D มีจะงอยปากหนารูปกรวย เล็กแหลม ยาวโค้ง หรือปลายงุ้ม")
+
+
+DRIFT_STEMS = {
+    "R fixed": "ภาพใดความถี่ของแอลลีลเปลี่ยนต่อไม่ได้แล้ว เพราะประชากรเหลือเพียงแอลลีล R",
+    "R lost": "ภาพใดแอลลีล R หายไปจากประชากร",
+    "still drifting": "ภาพใดเป็นประชากรขนาดเล็กที่ความถี่ของแอลลีลยังเปลี่ยนต่อไปได้ในรุ่นที่ 30",
+    "large and steady": "ภาพใดเป็นประชากรขนาดใหญ่ที่ความถี่ของแอลลีลแทบไม่เปลี่ยน",
+}
+
+
+@question_type("biology.posn2560_q120", display_name={"th": "การเปลี่ยนความถี่ยีนอย่างไม่เจาะจง"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการ")
+class AlleleDrift(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(DRIFT_PANELS), rng.choice(tuple(DRIFT_STEMS))
+        return _panel(
+            120, f"ผลการจำลองความถี่ของแอลลีลใน 30 รุ่นของประชากรสี่กลุ่ม ทุกกลุ่มเริ่มจาก R = 0.6 และ r = 0.4 โดยไม่มีการคัดเลือก มิวเทชัน หรือการอพยพ {DRIFT_STEMS[case]}", spec,
+            q120.solve(case=case, parts=spec.parts),
+            "ความถี่เปลี่ยนโดยบังเอิญได้ตราบเท่าที่ยังมีทั้งสองแอลลีล และยิ่งประชากรเล็กยิ่งแกว่งมาก",
+            "วิวัฒนาการ",
+            "กราฟสี่ช่อง A ถึง D เส้นแดงคือความถี่ของ R เส้นน้ำเงินคือความถี่ของ r ตั้งแต่รุ่นที่ 0 ถึง 30")

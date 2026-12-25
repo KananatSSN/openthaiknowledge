@@ -43,6 +43,8 @@ from otk.sets._support import diversity_diagrams as diversity
 from otk.sets._support import ecology_diagrams as ecology
 from otk.sets._support import embryo_diagrams as embryos
 from otk.sets._support import environment_diagrams as environment
+from otk.sets._support import evolution_diagrams as evolution
+from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import gene_diagrams as genes
 from otk.sets._support import homeostasis_diagrams as homeostasis
@@ -293,6 +295,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (mendel.SQUARE_PANELS, "mendel_pictures:make_punnett_squares"),
     (mendel.TRAY_PANELS, "mendel_pictures:make_seed_trays"),
     (mendel.PEN_PANELS, "mendel_pictures:make_pen_boxes"),
+    # Pollen, places of genes, alleles, dominance and blood groups: inheritance_pictures.py
+    (inheritance.POLLEN_PANELS, "inheritance_pictures:make_pollen_mother_cells"),
+    (inheritance.GENE_PLACE_PLATES, "inheritance_pictures:make_gene_places"),
+    (inheritance.ALLELE_PANELS, "inheritance_pictures:make_beetle_alleles"),
+    (inheritance.DOMINANCE_PANELS, "inheritance_pictures:make_flower_dominance"),
+    (inheritance.BLOOD_PANELS, "inheritance_pictures:make_blood_groups"),
+    # Rock cement, chromosome changes, evidence, bills and drift: evolution_pictures.py
+    (evolution.ROCK_PANELS, "evolution_pictures:make_rock_cement"),
+    (evolution.CHROMOSOME_PANELS, "evolution_pictures:make_chromosome_changes"),
+    (evolution.EVIDENCE_PANELS, "evolution_pictures:make_evolution_evidence"),
+    (evolution.BILL_PANELS, "evolution_pictures:make_bird_bills"),
+    (evolution.DRIFT_PANELS, "evolution_pictures:make_allele_drift"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each
