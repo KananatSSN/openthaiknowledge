@@ -594,6 +594,77 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-25 — สมาคมคณิตฯ ม.ปลาย (Rathcenter), wave 9: พ.ย. 2554 to 2562 and 2566 to 2568
+
+- **Scope.** The November papers `3780-2554`, `3783-2555`, `3781-2556`, `3782-2557`, `3791-2558`, `3788-2559`, `3787-2560`, `3790-2561` (35 items each: 1–15 with four choices, 16–35 without), `3789-2562`, `3785-2566`, `3784-2567` (25 each) and `3786-2568` (26), the last four without choices, in `mathematics/level/upper-secondary`. The key follows the last question page of each paper.
+- **Transcription.** One `sheet-transcriber` per paper. The key page and two question pages of each paper were compared with the page images by eye, and every transcript was read through. The worked ideas (แนวคิด) are not transcribed. Faulty keys and items are listed with the green papers.
+- **Claims.** `docs/for_admin/sheet_digestion_samakhom_wave9.py` (re-runnable): 381/381 claimed, no new units and no new sets.
+- **Green.** All twelve papers, 381/381 solvers; see the green-paper list later in this log.
+- **Next.** The PAT 1, A-NET and สมาคมคณิตฯ ม.ปลาย papers of this group are all done.
+
+### 2026-12-25 — A-NET (Rathcenter), wave 8: ก.พ. 2549, มี.ค. 2550, มี.ค. 2551 and มี.ค. 2552
+
+- **Scope.** `15358-A-NET-2549`, `15357-A-NET-2550`, `15356-A-NET-2551` and `15355-A-NET-2552` in `mathematics/level/unspecified-level`: 35 items each, 25 with four choices and 10 numeric ones printed as 1–10 again, numbered 26–35 in the transcripts and the tags; keys on pages 13, 14, 15 and 13.
+- **Transcription.** One `sheet-transcriber` per paper. The printed keys match on all 140 items; two pages of each paper were compared with the page images by eye. There are no worked solutions.
+- **Claims.** `docs/for_admin/sheet_digestion_anet_wave8.py` (re-runnable): 140/140 claimed, no new units and no new sets.
+- **Green.** All four papers, 140/140 solvers; see the green-paper list later in this log.
+- **Next.** 12 สมาคมคณิตฯ ม.ปลาย papers remain at "new" from this group.
+
+### 2026-12-25 — PAT 1 (Rathcenter), wave 7: มี.ค. 2552, ก.ค. 2552 and ต.ค. 2552
+
+- **Scope.** `71-PAT1-…-52` (March 2552), `72-PAT1-…-52` (July 2552) and `73-PAT1-…-52` (October 2552): 50 items each; keys on pages 19, 18 and 19. March and July have four choices throughout. October has 25 items with choices and 25 numeric ones printed as 1–25 again, numbered 26–50 in the transcript and the tags.
+- **Transcription.** One `sheet-transcriber` per paper. The printed keys of March and July match by script and October's by eye (three keys are in brackets and one is "-"); two pages of each paper were compared with the page images by eye. There are no worked solutions.
+- **Claims.** `docs/for_admin/sheet_digestion_pat1_wave7.py` (re-runnable): 150/150 claimed, no new units and no new sets.
+- **Green.** All three papers, 150/150 solvers; see the green-paper list later in this log.
+- **Next.** The PAT1 papers in this folder are done. 12 สมาคมคณิตฯ ม.ปลาย and 4 A-NET remain at "new".
+
+### 2026-12-25 — PAT 1 (Rathcenter), wave 6: มี.ค. 2553, ก.ค. 2553, ต.ค. 2553 and มี.ค. 2554
+
+- **Scope.** `74-PAT1-…-53` (March 2553), `75-PAT1-…-53` (July 2553), `76-PAT1-…-53` (October 2553) and `77-PAT1-…-54` (March 2554): 50 items each, 1–25 with four choices, 26–50 numeric; keys on pages 18, 18, 19 and 19.
+- **Transcription.** One `sheet-transcriber` per paper. The printed keys match by script (มี.ค. 2554 item 49 has none); two pages of each paper were compared with the page images by eye. The worked solutions were not checked.
+- **Claims.** `docs/for_admin/sheet_digestion_pat1_wave6.py` (re-runnable): 200/200 claimed, no new units.
+- **Sets.** The new `math.power_equals_one_m4` (after ต.ค. 2553 item 29) covers `math.entrance.power-equals-one-cases`; the existing `math.latin_missing_sum_p1` now covers `math.entrance.latin-square-fill`. Drawn answers are re-derived with exact powers in `test_math_bank_pat1.py`.
+- **Green.** All four papers, 200/200 solvers; see the green-paper list later in this log.
+- **Next.** 3 PAT1 papers (2552), 12 สมาคมคณิตฯ ม.ปลาย and 4 A-NET remain at "new".
+
+### 2026-12-25 — PAT 1 (Rathcenter), wave 5: ธ.ค. 2554, มี.ค. 2555 and ต.ค. 2555
+
+- **Scope.** `78-PAT1-…-54` (December 2554), `79-PAT1-…-55` (March 2555) and `80-PAT1-…-55` (October 2555): 50 items each, 1–25 with four choices, 26–50 numeric; keys on pages 18, 18 and 19.
+- **Transcription.** One `sheet-transcriber` per paper. The printed keys match by script except the two faulty items below; two pages of each paper were compared with the page images by eye. The worked solutions were not checked.
+- **Claims.** `docs/for_admin/sheet_digestion_pat1_wave5.py` (re-runnable): 150/150 claimed, no new units.
+- **New sets.** `math.integer_triples_count_m4` (after ธ.ค. 2554 item 24 and มี.ค. 2555 item 41) covers `math.entrance.triple-count-constraint`; `math.remainder_conditions_m1` (after มี.ค. 2555 item 47) covers `math.entrance.remainder-conditions`. Drawn answers are re-derived by trying every whole number in `test_math_bank_pat1.py`.
+- **Green.** All three papers, 150/150 solvers; see the green-paper list later in this log.
+- **Next.** 7 PAT1 papers (2552 to 2554), 12 สมาคมคณิตฯ ม.ปลาย and 4 A-NET remain at "new".
+
+### 2026-12-25 — PAT 1 (Rathcenter), wave 4: มี.ค. 2556, มี.ค. 2557 and เม.ย. 2557
+
+- **Scope.** `81-PAT1-…-56` (March 2556: 50 items, 1–25 with four choices, 26–50 numeric; key on page 20), `82-PAT1-…-57` (March 2557) and `83-PAT1-…-57` (April 2557): 45 items each, 1–30 with four choices; keys on pages 17 and 19.
+- **Transcription.** One `sheet-transcriber` per paper. All printed keys match by script; two pages of each paper were compared with the page images by eye. The worked solutions were not checked.
+- **Claims.** `docs/for_admin/sheet_digestion_pat1_wave4.py` (re-runnable): 140/140 claimed, no new units.
+- **New sets.** `math.compare_roots_m5` (after มี.ค. 2556 item 25) covers `math.entrance.compare-roots-by-powers`; `math.sin_cos_product_m5` (after มี.ค. 2556 item 28) covers `math.entrance.trig-sum-to-product`. Drawn answers are re-derived in floating point from the printed stems in `test_math_bank_pat1.py`.
+- **Green.** All three papers, 140/140 solvers; see the green-paper list later in this log.
+- **Next.** 10 PAT1 papers (2552 to 2555), 12 สมาคมคณิตฯ ม.ปลาย and 4 A-NET remain at "new".
+
+### 2026-12-25 — PAT 1 (Rathcenter), wave 3: พ.ย. 2557, มี.ค. 2558 and ต.ค. 2558
+
+- **Scope.** Three papers of 45 items: `84-PAT1-…-57` (November 2557), `85-PAT1-…-58` (March 2558), `86-PAT1-…-58` (October 2558). The first two have four choices per item, the third five. The November 2557 key is on page 19, the others on page 17.
+- **Transcription.** One `sheet-transcriber` per paper. The printed keys match by script (ต.ค. 2558 item 37 has none); two pages of each paper were compared with the page images by eye. The worked solutions were not checked.
+- **Claims.** `docs/for_admin/sheet_digestion_pat1_wave3.py` (re-runnable): 135/135 claimed, no new units.
+- **New sets.** `math.digit_condition_numbers_m4` (after ต.ค. 2558 item 38) covers `math.entrance.digit-condition-casework`; `math.squares_sum_zero_m4` (after มี.ค. 2558 item 30) covers `math.entrance.sum-of-squares-zero`. Drawn answers are re-derived by listing in `test_math_bank_pat1.py`.
+- **Green.** All three papers, 135/135 solvers; see the green-paper list later in this log.
+- **Tooling note.** `sheetpipe convert` rewrites `bank.json`, so run it for one paper at a time: in parallel, the last one to finish drops the others' records.
+- **Next.** 13 PAT1 papers (2552 to April 2557), 12 สมาคมคณิตฯ ม.ปลาย and 4 A-NET remain at "new".
+
+### 2026-12-25 — PAT 1 (Rathcenter), wave 2: มี.ค. 2559, ต.ค. 2559 and มี.ค. 2560
+
+- **Scope.** Three papers of 45 items: `87-PAT1-…-59` (March 2559), `88-PAT1-…-59` (October 2559), `89-PAT1-…-60` (March 2560). Same layout and printed key as wave 1.
+- **Transcription.** One `sheet-transcriber` per paper. All 135 answers match the printed keys by script; two pages of each paper were compared with the page images by eye. The worked solutions were not checked.
+- **Claims.** `docs/for_admin/sheet_digestion_pat1_wave2.py` (re-runnable): 135/135 claimed, no new units. It uses `apply()` from the wave 1 script.
+- **New set.** `math.adjacent_colour_rows_m4` (rows with no two neighbouring colours alike, after มี.ค. 2560 item 32) covers `math.entrance.adjacent-colour-sequences`; answers re-derived by listing rows in `test_math_bank_pat1.py`.
+- **Green.** All three papers, 135/135 solvers; see the green-paper list later in this log.
+- **Disk.** `bank evict` stopped without deleting anything: GitHub reports the bank repository over its LFS budget. The six PAT1 PDFs of waves 1 and 2 are still on disk.
+- **Next.** 16 PAT1 papers (2552–2558), 12 สมาคมคณิตฯ ม.ปลาย and 4 A-NET remain at "new". The 2552–2558 sittings have tagged twins in the chapter worksheets.
+
 ### 2026-12-25 — PAT 1 (Rathcenter), wave 1: ก.พ. 2561, 2562 and 2563
 
 - **Scope.** The three newest of the 22 PAT1 papers: `90-PAT1-…-61`, `91-PAT1-…-62`, `92-PAT1-…-63`. Each has 45 items: 1–30 with five choices, 31–45 fill-in numbers. Each has a printed key.
@@ -3891,4 +3962,103 @@ Renamed subject, venue, level and collection folders to English and updated inde
     - 2561 item 42 puts Q₃ at position 3N/4 (grouped data).
     - 2562 item 30 and 2563 item 35 give a regression table of symbols only; `check` builds data to fit it.
     - 2562 item 28 and 2563 item 45 use the printed normal table; `check` uses the error function, with a wider `TOL`.
+  - No new generators.
+- PAT 1, Rathcenter edition, wave 2 (2026-12-25): March 2559, October 2559 and March 2560 are green, 135 of 135 items, level `ม.6`:
+  - Sheets: `pat1_2559_mar_math`, `pat1_2559_oct_math` and `pat1_2560_math`.
+  - Every printed answer is reproduced; no key errors.
+  - Points about the papers, named in docstrings:
+    - มี.ค. 2560 item 14: the key (all false) relies on data that are all equal, which the stem allows. If the data are not all equal, ก and ข hold.
+    - มี.ค. 2559 item 27: x is predicted from y, so the key regresses x on y (5.86). Regressing y on x and solving back gives 5.94, which is choice 1.
+    - มี.ค. 2559 item 6 (ข) is printed as B = (A ∪ B) ∪ (B ∩ C). With (A ∪ B) ∩ (B ∪ C) it would be true and the answer would be choice 2; the key (choice 5) fits the printed form.
+  - Answer forms: as in wave 1; curves are recorded as coefficients in the order the docstring gives.
+  - No new generators beyond the set above.
+- PAT 1, Rathcenter edition, wave 3 (2026-12-25): November 2557, March 2558 and October 2558 are green, 135 of 135 items, level `ม.6`:
+  - Sheets: `pat1_2557_nov_math`, `pat1_2558_mar_math` and `pat1_2558_oct_math`.
+  - Every printed answer is reproduced; no key errors.
+  - Points about the papers, named in docstrings:
+    - ต.ค. 2558 item 37 contradicts itself (the two equal sums force every term to be 51, but a₁₀₀ = 200). The key prints "-"; the solver looks for a sequence and answers "ไม่มีคำตอบ".
+    - ต.ค. 2558 item 44: no real data have the printed figures (SD 16 needs Σxᵢxᵢ₊₁ = 393.5, above Σxᵢ² = 214). The key's 78.7 follows the algebra. Do not build a generator from these figures.
+    - ต.ค. 2558 item 31 takes every student to like at least one subject, which the stem does not say.
+    - มี.ค. 2558 item 36 asks a − b > 1 for all a, b in A, which fails for a = b, so the key is 0. The intended |a − b| > 1 gives 26 (a variant of the solver).
+    - พ.ย. 2557 item 25: the key (both false) relies on data that are all equal. If the data are not all equal, ก holds.
+    - พ.ย. 2557 items 17 and 24 need signed intercepts and a least-squares line; the stems do not say so.
+  - Answer forms: as in waves 1 and 2.
+  - No new generators beyond the two sets above.
+- PAT 1, Rathcenter edition, wave 4 (2026-12-25): March 2556, March 2557 and April 2557 are green, 140 of 140 items, level `ม.6`:
+  - Sheets: `pat1_2556_mar_math`, `pat1_2557_mar_math` and `pat1_2557_apr_math`.
+  - Every printed answer is reproduced; no key errors.
+  - Points about the papers, named in docstrings:
+    - มี.ค. 2556 item 27 is one equation in two positive numbers and does not fix x + y (x = y ≈ 78.46 also fits). The key's 20 needs the exponent of 5 to be 0; the solver adds that condition. State it in any generator.
+    - เม.ย. 2557 item 9 (keyed "9*") lacks the condition A > 1. With A = 1/4 no choice is right (a variant of the solver).
+    - มี.ค. 2557 item 30 leaves E out of the list of different digits. The key's 13 needs all ten to be different; otherwise 15 is also possible.
+  - Answer forms: as in waves 1 to 3.
+  - No new generators beyond the two sets above.
+- PAT 1, Rathcenter edition, wave 5 (2026-12-25): December 2554, March 2555 and October 2555 are green, 150 of 150 items, level `ม.6`:
+  - Sheets: `pat1_2554_dec_math`, `pat1_2555_mar_math` and `pat1_2555_oct_math`.
+  - Every printed answer is reproduced; two items are faulty in the paper itself, as the keys also show.
+  - Points about the papers, named in docstrings:
+    - ธ.ค. 2554 item 11: none of the four choices is right, and the key prints "(1.25)". That value needs whole numbers of bags; with real numbers B = 0 already gives 750. Do not build a generator from these figures.
+    - ธ.ค. 2554 item 12 depends on its figure; the docstring gives the angles.
+    - ต.ค. 2555 item 15 contradicts itself (|w⃗ − v⃗|² is 12, but |u⃗|² has to be 16). The key prints "-"; the solver answers "ไม่มีคำตอบ".
+    - ต.ค. 2555 item 10: no x exists, as the right side is negative and arcsec is not. The key's 13/16 uses the right side itself as the angle.
+  - Answer forms: as in waves 1 to 4.
+  - No new generators beyond the two sets above.
+- PAT 1, Rathcenter edition, wave 6 (2026-12-25): March, July and October 2553 and March 2554 are green, 200 of 200 items, level `ม.6`:
+  - Sheets: `pat1_2553_mar_math`, `pat1_2553_jul_math`, `pat1_2553_oct_math` and `pat1_2554_mar_math`.
+  - Every printed answer is reproduced.
+  - Points about the papers, named in docstrings:
+    - ก.ค. 2553 item 36: the profit is negative for every number of dolls and largest at 0, as the key says. The 200 that was probably meant is only a local maximum.
+    - ต.ค. 2553 item 45 and มี.ค. 2554 item 23 are not fixed by their data. The keys need the rule mean − mode = 3(mean − median) and marks spread evenly over the class.
+    - มี.ค. 2554 item 5: the stem leaves f(−1) open, and the keyed choice needs f(−1) = −1.
+    - มี.ค. 2554 item 22: the key takes the five bags as different.
+    - มี.ค. 2554 item 26: the 250 who do not play tennis are counted among the 720 who play a sport.
+    - มี.ค. 2554 item 49 contradicts itself. The key prints "-"; the solver answers "ไม่มีคำตอบ".
+    - มี.ค. 2553 item 49 and ก.ค. 2553 items 45 to 48 depend on their figures; the docstrings describe them.
+  - Answer forms: as in waves 1 to 5.
+  - No new generators beyond the set above.
+- PAT 1, Rathcenter edition, wave 7 (2026-12-25): March, July and October 2552 are green, 150 of 150 items, level `ม.6`:
+  - Sheets: `pat1_2552_mar_math`, `pat1_2552_jul_math` and `pat1_2552_oct_math`.
+  - Every printed answer is reproduced.
+  - Points about the papers, named in docstrings:
+    - ก.ค. 2552 item 17: the ellipse is not fixed by the stem. The key needs its centre at the origin; foci (0.6, ±0.8) would make choice 3 right.
+    - ก.ค. 2552 item 27: no such z₁ and z₂ exist. The key's 3 comes from the formal identity.
+    - ก.ค. 2552 item 45: the mean of X can be ±0.5; the key takes +0.5, as an amount is not negative.
+    - ต.ค. 2552 items 17 (42/55) and 23 (852): the right answer is not among the choices. The key prints the values in brackets.
+    - ต.ค. 2552 item 40: the key's ⁴√32 needs a positive common difference.
+    - ต.ค. 2552 item 49: no whole number of people fits. The key prints "-"; the solver answers "ไม่มีคำตอบ". Class middles 5, 15, … would give 60.
+  - Answer forms: as in waves 1 to 6.
+  - No new generators.
+- A-NET, Rathcenter edition, wave 8 (2026-12-25): the 2549, 2550, 2551 and 2552 papers are green, 140 of 140 items, level `ม.6`:
+  - Sheets: `anet_2549_math`, `anet_2550_math`, `anet_2551_math` and `anet_2552_math`.
+  - Every printed answer is reproduced.
+  - Points about the papers, named in docstrings:
+    - มี.ค. 2550 items 20 (0.125) and 22 (112/3): the right answer is not among the choices. The key prints the values in brackets.
+    - มี.ค. 2550 item 28: the key's 2.09 uses the given log₂ 3 = 1.59; the exact logarithm would give 2.08.
+    - มี.ค. 2550 item 33: the key needs real a, b and c, which the stem does not say.
+    - มี.ค. 2552 item 18: 1/(3n) is as printed, not 1/3ⁿ; the key's 13/9 fits it.
+  - Answer forms: as in the PAT 1 waves.
+  - No new generators.
+- สมาคมคณิตฯ ม.ปลาย, Rathcenter edition, wave 9 (2026-12-25): the papers of 2554 to 2562 and 2566 to 2568 are green, 381 of 381 items, level `ม.6`:
+  - Sheets: `samakhom_m6_2554_math` to `samakhom_m6_2562_math` and `samakhom_m6_2566_math` to `samakhom_m6_2568_math`; written by `docs/for_admin/sheet_digestion_samakhom_sheets.py`.
+  - The printed key is wrong on four items, and the solvers give the corrected answer:
+    - 2558 item 28: √7 (key 7, the square).
+    - 2560 item 3: 4 pairs (key ค, 6; its own working counts 4).
+    - 2560 item 25: 1/10 (key 1; its own working gives 0.1).
+    - 2561 item 6: f, g and h are all one-to-one and onto (key ง, none).
+  - Items without a usable printed answer:
+    - 2554 item 10: no choice is right and the key prints "-"; the answer is (√3 ± 1)/√2.
+    - 2555 item 27: a number is missing in print; key and solver say "โจทย์ไม่ครบ".
+  - Readings and assumptions, named in docstrings:
+    - 2556 item 9: the key needs Y = a + bX as a fitted line; an exact line would give choice 3.
+    - 2556 item 24: the cars stand in a ring.
+    - 2557 item 2: the printed det(A − B) = 2557 is impossible; the key's 1 uses only that it is not 0.
+    - 2557 item 28: the condition is on x − y as printed, without absolute value.
+    - 2559 item 31: 8 is the least over all n.
+    - 2560 item 2: กนกอร is taken to be a woman.
+    - 2561 item 2: "unless" is read as in the key; item 26: layers without end; item 32: 10 of 10 tickets are drawn, probably a misprint, so 0.
+    - 2562 item 16: (5995, 55) fits as well.
+    - 2566 item 5: a > 0; item 8: the two months are independent.
+    - 2567 item 18: ℕ starts at 1.
+    - 2568 item 10: two boxes without putting back; item 13: quartiles by the (n + 1) rule.
+  - Answer forms: as in the PAT 1 waves.
   - No new generators.

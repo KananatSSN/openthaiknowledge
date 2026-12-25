@@ -68,6 +68,41 @@ def test_pdf_output_contract_is_frozen():
 
 def test_sheet_publication_manifest_is_frozen():
     expected = {
+        "anet_2549_math": (35, 35, 0, 0),
+        "anet_2550_math": (35, 35, 0, 0),
+        "anet_2551_math": (35, 35, 0, 0),
+        "anet_2552_math": (35, 35, 0, 0),
+        "samakhom_m6_2554_math": (35, 35, 0, 0),
+        "samakhom_m6_2555_math": (35, 35, 0, 0),
+        "samakhom_m6_2556_math": (35, 35, 0, 0),
+        "samakhom_m6_2557_math": (35, 35, 0, 0),
+        "samakhom_m6_2558_math": (35, 35, 0, 0),
+        "samakhom_m6_2559_math": (35, 35, 0, 0),
+        "samakhom_m6_2560_math": (35, 35, 0, 0),
+        "samakhom_m6_2561_math": (35, 35, 0, 0),
+        "samakhom_m6_2562_math": (25, 25, 0, 0),
+        "samakhom_m6_2566_math": (25, 25, 0, 0),
+        "samakhom_m6_2567_math": (25, 25, 0, 0),
+        "samakhom_m6_2568_math": (26, 26, 0, 0),
+        "pat1_2552_jul_math": (50, 50, 0, 0),
+        "pat1_2552_mar_math": (50, 50, 0, 0),
+        "pat1_2552_oct_math": (50, 50, 0, 0),
+        "pat1_2553_mar_math": (50, 50, 0, 0),
+        "pat1_2553_jul_math": (50, 50, 0, 0),
+        "pat1_2553_oct_math": (50, 50, 0, 0),
+        "pat1_2554_mar_math": (50, 50, 0, 0),
+        "pat1_2554_dec_math": (50, 50, 0, 0),
+        "pat1_2555_mar_math": (50, 50, 0, 0),
+        "pat1_2555_oct_math": (50, 50, 0, 0),
+        "pat1_2556_mar_math": (50, 50, 0, 0),
+        "pat1_2557_mar_math": (45, 45, 0, 0),
+        "pat1_2557_apr_math": (45, 45, 0, 0),
+        "pat1_2557_nov_math": (45, 45, 0, 0),
+        "pat1_2558_mar_math": (45, 45, 0, 0),
+        "pat1_2558_oct_math": (45, 45, 0, 0),
+        "pat1_2559_mar_math": (45, 45, 0, 0),
+        "pat1_2559_oct_math": (45, 45, 0, 0),
+        "pat1_2560_math": (45, 45, 0, 0),
         "pat1_2561_math": (45, 45, 0, 0),
         "pat1_2562_math": (45, 45, 0, 0),
         "pat1_2563_math": (45, 45, 0, 0),
@@ -540,5 +575,8 @@ def test_sheet_publication_manifest_is_frozen():
     # TPhO 2569 semiconductor laboratory adds ten generators.
     # วิชาสามัญ คณิตศาสตร์ wave 1 adds two sets (magic square, HCF/LCM pairs),
     # wave 2 one (m with n/(n − m) a whole number).
-    # PAT 1 wave 1 adds three (linear programming, two-price counts, adjugates).
-    assert len(REGISTRY) == 6169
+    # PAT 1 wave 1 adds three (linear programming, two-price counts, adjugates),
+    # wave 2 one (colour rows), wave 3 two (digit conditions, squares adding to 0),
+    # wave 4 two (roots of different index, sin x cos x), wave 5 two (integer triples,
+    # remainder conditions), wave 6 one (powers equal to 1).
+    assert len(REGISTRY) == 6177

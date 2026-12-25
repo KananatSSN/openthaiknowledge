@@ -285,3 +285,140 @@ class LinearSolutionCountM4(WordProblem):
         word = "มากที่สุด" if kind == "most" else "น้อยที่สุด"
         return MathDraw("", str(best), prompt=story + f"จะได้ลูกอมรวมกัน{word}กี่เม็ด", variant=kind,
                         distractors=_story.keep(*pool, answer=best, lo=1)[:3])
+
+
+def rows_no_neighbours_alike(counts: tuple[int, ...], last: int = -1) -> int:
+    """Rows using exactly ``counts`` beads of each colour with no two neighbours of one colour."""
+    if not any(counts):
+        return 1
+    return sum(rows_no_neighbours_alike(counts[:i] + (c - 1,) + counts[i + 1:], i)
+               for i, c in enumerate(counts) if c and i != last)
+
+
+def _pool_bead_rows() -> list[tuple[int, int, int]]:
+    return [(r, g, w) for w in range(1, 6) for g in range(1, 5) for r in range(1, g + 1)
+            if 5 <= r + g + w <= 9 and w <= r + g and rows_no_neighbours_alike((r, g, w)) >= 5]
+
+
+_BEAD_ROWS = _pool_bead_rows()
+
+
+@question_type("math.adjacent_colour_rows_m4", display_name={"th": "เรียงลูกแก้วโดยสีที่ติดกันต้องต่างกัน"},
+               level={"th": "ม.4"}, topic=_COUNT_TOPIC)
+class AdjacentColourRowsM4(WordProblem):
+    """Count rows in which neighbouring beads differ in colour, with fixed numbers of each colour or a free choice."""
+    PROVENANCE = Provenance("adapted", sources=(
+        "openthaiknowledge-bank/mathematics/level/upper-secondary/89-PAT1-.-.-60.pdf, ข้อ 32",))
+
+    def expr(self, rng: Random):
+        if rng.random() < 0.6:
+            r, g, w = rng.choice(_BEAD_ROWS)
+            ans = rows_no_neighbours_alike((r, g, w))
+            fact = math.factorial
+            plain = fact(r + g + w) // (fact(r) * fact(g) * fact(w))
+            others = fact(r + g) // (fact(r) * fact(g))
+            # Only the white beads kept apart; the neighbour rule forgotten; all beads told apart.
+            pool = (others * math.comb(r + g + 1, w), plain, ans * fact(r) * fact(g) * fact(w), plain - ans)
+            stem = (f"มีลูกแก้วขนาดเท่ากัน เป็นสีแดง {r} ลูก สีเขียว {g} ลูก และสีขาว {w} ลูก "
+                    f"ลูกแก้วสีเดียวกันเหมือนกันทุกประการ นำลูกแก้วทั้ง {r + g + w} ลูกมาเรียงเป็นแถวตรง "
+                    f"โดยลูกแก้วสองลูกที่อยู่ติดกันต้องมีสีต่างกัน จะเรียงได้ทั้งหมดกี่วิธี")
+            return MathDraw("", str(ans), prompt=stem, variant="fixed",
+                            distractors=_story.keep(*pool, answer=ans, lo=1)[:3])
+        c, n = rng.choice([(c, n) for c in range(3, 9) for n in range(3, 8) if c * (c - 1) ** (n - 1) <= 3000])
+        ans = c * (c - 1) ** (n - 1)
+        # The neighbour rule forgotten; one choice fewer at the first place too; no colour used twice at all.
+        pool = (c ** n, (c - 1) ** n, math.perm(c, n), c * (c - 1) * (n - 1))
+        stem = (f"มีสีให้เลือก {c} สี ต้องการทาสีช่อง {n} ช่องที่เรียงเป็นแถวตรง ช่องละ 1 สี ใช้สีซ้ำได้ "
+                f"แต่ช่องที่อยู่ติดกันต้องมีสีต่างกัน จะทาสีได้ทั้งหมดกี่วิธี")
+        return MathDraw("", str(ans), prompt=stem, variant="free",
+                        distractors=_story.keep(*pool, answer=ans, lo=1)[:3])
+
+
+def digit_rows_within(n: int, bounds: tuple[tuple[int, int], ...]) -> int:
+    """n-place rows of digits in which digit i appears between ``bounds[i][0]`` and ``bounds[i][1]`` times."""
+    if not bounds:
+        return int(n == 0)
+    lo, hi = bounds[0]
+    return sum(math.comb(n, j) * digit_rows_within(n - j, bounds[1:]) for j in range(lo, min(hi, n) + 1))
+
+
+@question_type("math.digit_condition_numbers_m4", display_name={"th": "นับจำนวนที่กำหนดว่าเลขโดดปรากฏกี่หลัก"},
+               level={"th": "ม.4"}, topic=_COUNT_TOPIC)
+class DigitConditionNumbersM4(WordProblem):
+    """Count n-digit numbers by how often a digit appears: cases by that count, or the opposite count."""
+    PROVENANCE = Provenance("adapted", sources=(
+        "openthaiknowledge-bank/mathematics/level/upper-secondary/86-PAT1-.-.-58.pdf, ข้อ 38",))
+
+    def expr(self, rng: Random):
+        comb = math.comb
+        kind = rng.choice(("bounds", "bounds", "exact", "least"))
+        if kind == "bounds":
+            n = rng.randint(4, 7)
+            m = rng.randint(1, n - 3)
+            a, b, c = rng.sample((1, 2, 3), 3)
+            ans = digit_rows_within(n, ((1, n), (1, n), (0, m)))
+            # "At most" read as "exactly"; the two "at least" conditions dropped; "at most" dropped; every number.
+            pool = (digit_rows_within(n, ((1, n), (1, n), (m, m))), digit_rows_within(n, ((0, n), (0, n), (0, m))),
+                    digit_rows_within(n, ((1, n), (1, n), (0, n))), 3 ** n)
+            stem = (f"สร้างจำนวน {n} หลักจากเลขโดด 1, 2, 3 โดยใช้เลขโดดซ้ำได้ ให้มีเลข {a} อย่างน้อย 1 หลัก "
+                    f"มีเลข {b} อย่างน้อย 1 หลัก และมีเลข {c} อย่างมาก {m} หลัก จะสร้างได้ทั้งหมดกี่จำนวน")
+        else:
+            k, n = rng.randint(3, 6), rng.randint(4, 6)
+            r, d = rng.randint(2, n - 2), rng.randint(1, k)
+            exact = comb(n, r) * (k - 1) ** (n - r)
+            if kind == "exact":
+                ans, word = exact, "พอดี"
+                # Places for the digit not chosen; the other places may repeat it; "at least" counted instead.
+                pool = ((k - 1) ** (n - r), comb(n, r) * k ** (n - r),
+                        digit_rows_within(n, ((r, n),) + ((0, n),) * (k - 1)), k ** n - exact)
+            else:
+                ans, word = digit_rows_within(n, ((r, n),) + ((0, n),) * (k - 1)), "อย่างน้อย"
+                # Only "exactly"; the rest filled freely, so numbers are counted twice; the opposite count.
+                pool = (exact, comb(n, r) * k ** (n - r), k ** n - ans, k ** (n - r))
+            stem = (f"สร้างจำนวน {n} หลักจากเลขโดด {', '.join(str(i) for i in range(1, k + 1))} โดยใช้เลขโดดซ้ำได้ "
+                    f"ให้มีเลข {d} {word} {r} หลัก จะสร้างได้ทั้งหมดกี่จำนวน")
+        return MathDraw("", str(ans), prompt=stem, variant=kind,
+                        distractors=_story.keep(*pool, answer=ans, lo=1)[:3])
+
+
+def triples_weighted(p: int, n: int, lo: int) -> int:
+    """Whole-number (a, b, c), each at least ``lo``, with pa + b + c = n."""
+    # for each a, b runs from lo to what is left with c = lo
+    return sum(n - p * a - 2 * lo + 1 for a in range(lo, (n - 2 * lo) // p + 1))
+
+
+def triples_tied(k: int, m: int, n: int, lo: int = 1) -> int:
+    """Whole-number (a, b, c), each at least ``lo``, with a = kb and a + b + mc ≤ n."""
+    return sum((n - (k + 1) * b) // m - lo + 1 for b in range(lo, (n - m * lo) // (k + 1) + 1))
+
+
+@question_type("math.integer_triples_count_m4", display_name={"th": "นับสามสิ่งอันดับของจำนวนเต็มตามสมการและอสมการ"},
+               level={"th": "ม.4"}, topic=_COUNT_TOPIC)
+class IntegerTriplesCountM4(WordProblem):
+    """Count whole-number triples by running through the variable with the largest coefficient."""
+    PROVENANCE = Provenance("adapted", sources=(
+        "openthaiknowledge-bank/mathematics/level/upper-secondary/78-PAT1-.-.-54.pdf, ข้อ 24",
+        "openthaiknowledge-bank/mathematics/level/upper-secondary/79-PAT1-.-.-55.pdf, ข้อ 41"))
+
+    def expr(self, rng: Random):
+        if rng.random() < 0.5:
+            p, lo = rng.randint(2, 5), rng.randint(0, 1)
+            n = rng.randint(2 * p + 3, 4 * p + 6)
+            ans = triples_weighted(p, n, lo)
+            kind = "จำนวนเต็มบวก" if lo else "จำนวนเต็มที่ไม่เป็นลบ"
+            # Zero allowed or shut out by mistake; the coefficient ignored; one case missed.
+            pool = (triples_weighted(p, n, 1 - lo), triples_weighted(1, n, lo), ans - (n - p * lo - 2 * lo + 1),
+                    (n - 2 * lo) // p + 1 - lo)
+            stem = (f"ให้ a, b และ c เป็น{kind} ที่สอดคล้องกับ {p}a + b + c = {n} "
+                    f"จำนวนสามสิ่งอันดับ (a, b, c) ทั้งหมดเท่ากับเท่าใด")
+            return MathDraw("", str(ans), prompt=stem, variant="equation",
+                            distractors=_story.keep(*pool, answer=ans, lo=1)[:3])
+        k, m = rng.randint(2, 6), rng.randint(2, 5)
+        n = rng.randint(2 * (k + 1) + m, 5 * (k + 1) + m)
+        ans = triples_tied(k, m, n)
+        # Zero allowed; ≤ read as <; a counted as (k − 1)b in the sum; only the values of b counted.
+        pool = (triples_tied(k, m, n, 0), triples_tied(k, m, n - 1), triples_tied(k - 1, m, n), (n - m) // (k + 1))
+        stem = (f"ให้ a, b และ c เป็นจำนวนเต็มบวก ที่สอดคล้องกับ a = {k}b และ a + b + {m}c ≤ {n} "
+                f"จำนวนสามสิ่งอันดับ (a, b, c) ทั้งหมดเท่ากับเท่าใด")
+        return MathDraw("", str(ans), prompt=stem, variant="bound",
+                        distractors=_story.keep(*pool, answer=ans, lo=1)[:3])

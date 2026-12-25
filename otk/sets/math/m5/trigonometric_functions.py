@@ -578,3 +578,38 @@ class TrigSumFormulaM5(QuestionType):
                        text("จงหาค่าของ"), content_math(ask)], frac_tex(v),
                       [frac_tex(w) for w in wrongs if w != v] + [frac_tex(-v)], self.topic)
 TrigSumFormulaM5.PROVENANCE = Provenance("original")
+
+
+# What is asked, with its value from k (= sin x ± cos x), s = ±1 and P = sin x cos x
+_SIN_COS_ASKS = (
+    (lambda s: r"\sin x \cos x", lambda k, s, P: P),
+    (lambda s: r"\sin 2x", lambda k, s, P: 2 * P),
+    (lambda s: r"\tan x + \cot x", lambda k, s, P: 1 / P),
+    (lambda s: rf"(\sin x {'-' if s > 0 else '+'} \cos x)^2", lambda k, s, P: 1 - 2 * s * P),
+    (lambda s: rf"\sin^3 x {'+' if s > 0 else '-'} \cos^3 x", lambda k, s, P: k * (1 - s * P)),
+)
+
+
+@question_type("math.sin_cos_product_m5", display_name={"th": "หาค่าจากผลบวกหรือผลต่างของ sin x กับ cos x"},
+               level=M5, topic="ฟังก์ชันตรีโกณมิติ")
+class SinCosProductM5(QuestionType):
+    """Square sin x ± cos x = k to get sin x cos x, then use it in another expression."""
+    PROVENANCE = Provenance("adapted", sources=(
+        "openthaiknowledge-bank/mathematics/level/upper-secondary/81-PAT1-.-.-56.pdf, ข้อ 28",))
+
+    def build(self, rng: Random) -> GeneratedQuestion:
+        while True:
+            q = rng.randint(2, 6)
+            k = Fraction(rng.randint(1, 7 * q // 5), q)
+            if k != 1:
+                break
+        s = rng.choice((1, -1))
+        ask, value = rng.choice(_SIN_COS_ASKS)
+        P = s * (k * k - 1) / 2
+        right = value(k, s, P)
+        # The 2 of 2 sin x cos x lost; the sign of the product lost; the 1 of sin² x + cos² x lost.
+        wrongs = [value(k, s, v) for v in (2 * P, -P, s * k * k / 2, P / 2)]
+        stem = [text("กำหนดให้ x เป็นจำนวนจริง โดยที่"),
+                content_math(rf"\sin x {'+' if s > 0 else '-'} \cos x = {frac_tex(k)}"),
+                text("จงหาค่าของ"), content_math(ask(s))]
+        return _tex_q(stem, frac_tex(right), [frac_tex(w) for w in wrongs], self.topic)

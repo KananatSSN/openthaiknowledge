@@ -16,9 +16,14 @@
    "sources": [
     {
      "tag": "เข้า ม.4 เตรียมอุดมฯ 2565/1"
+    },
+    {
+     "tag": "PAT 1 (มี.ค. 2556/28)"
     }
    ],
-   "covered_by": []
+   "covered_by": [
+    "math.sin_cos_product_m5"
+   ]
   },
   {
    "id": "math.entrance.two-observer-elevation",

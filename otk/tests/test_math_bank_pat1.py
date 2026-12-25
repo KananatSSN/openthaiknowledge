@@ -1,27 +1,53 @@
 """Sets built for the PAT 1 papers, checked by routes the generators do not use.
 
 Linear programming is re-solved by scanning a fine grid of the region; the price
-stories by brute force over every pair of counts; the adjugate through SymPy.
+stories by brute force over every pair of counts; the adjugate through SymPy; the rows of
+beads and the digit conditions by listing every row; squares adding to 0 by scanning whole numbers;
+roots and sin x cos x by floating-point values of the printed expressions;
+integer triples and remainder conditions by trying every whole number;
+powers equal to 1 by exact powers at every third of a whole number.
 Each drawn question is re-derived from the numbers printed in its own stem.
 The source exams' answers are pinned.
 """
 
 from __future__ import annotations
 
+import math
 import random
 import re
 from fractions import Fraction
+from itertools import permutations, product
 
 import pytest
 
 from otk.core import REGISTRY, generate
+from otk.sets.math.m1 import prime_factorisation as pf
 from otk.sets.math.m4 import basic_counting_principles as bc
 from otk.sets.math.m4 import equations_of_lines as el
+from otk.sets.math.m4 import exponential as ex
 from otk.sets.math.m5 import matrices as mx
+from otk.sets.math.m5 import radicals_and_exponents as rx
 
 sympy = pytest.importorskip("sympy")
 
-KEYS = ("math.linear_programming_m4", "math.linear_solution_count_m4", "math.adjugate_m5")
+KEYS = ("math.linear_programming_m4", "math.linear_solution_count_m4", "math.adjugate_m5",
+        "math.adjacent_colour_rows_m4", "math.digit_condition_numbers_m4", "math.squares_sum_zero_m4",
+        "math.compare_roots_m5", "math.sin_cos_product_m5",
+        "math.integer_triples_count_m4", "math.remainder_conditions_m1",
+        "math.power_equals_one_m4")
+
+
+def thirds() -> list[Fraction]:
+    return [Fraction(k, 3) for k in range(-90, 91)]
+
+
+def is_one(base: Fraction, power: Fraction) -> bool:
+    """base^power = 1 for real numbers; a negative base needs a whole exponent and 0⁰ has no value."""
+    if base == 0:
+        return False
+    if power.denominator == 1:
+        return base ** int(power) == 1
+    return base > 0 and base == 1
 
 
 def brute_pairs(a: int, b: int, c: int) -> list[tuple[int, int]]:
@@ -38,6 +64,24 @@ def scan_best(p: int, q: int, rows, sense: str) -> Fraction:
 
 
 def test_exam_answers():
+    # PAT 1 (มี.ค. 2560/32): 2 red, 2 green, 3 white with no two neighbours alike.
+    assert bc.rows_no_neighbours_alike((2, 2, 3)) == 38
+    # PAT 1 (ต.ค. 2558/38): five digits from 1, 2, 3 with a 1, a 2 and at most two 3s.
+    assert bc.digit_rows_within(5, ((1, 5), (1, 5), (0, 2))) == 160
+    # PAT 1 (มี.ค. 2556/25): √(7∛5) > √(5∛7) > ∛(7√5) > ∛(5√7).
+    sixth = [rx._nested_root(*f)[1] for f in ((2, 3, 7, 5), (2, 3, 5, 7), (3, 2, 7, 5), (3, 2, 5, 7))]
+    assert sixth == sorted(sixth, reverse=True) == [1715, 875, 245, 175]
+    # PAT 1 (ธ.ค. 2554/24): a = 10b and a + 2b + 3c ≤ 50, the same as a' = 11b and a' + b + 3c ≤ 50.
+    assert bc.triples_tied(11, 3, 50) == 24
+    # PAT 1 (มี.ค. 2555/41): 2a + (b + c + d) = 4 without negatives; d = 0 to 4 leaves 2a + b + c = 4 − d.
+    assert sum(bc.triples_weighted(2, 4 - d, 0) for d in range(5)) == 22
+    # PAT 1 (มี.ค. 2555/47): 1059, 1417 and 2312 leave 164 when divided by 179.
+    assert pf.largest_equal_remainder((1059, 1417, 2312)) == (179, 164)
+    # PAT 1 (ต.ค. 2553/29): the whole solutions of (3x² − 11x + 7)^(3x² + 4x + 1) = 1 are 3, −1 and 1; ⅔ and −⅓ also fit.
+    assert [x for x in thirds() if is_one(3 * x * x - 11 * x + 7, 3 * x * x + 4 * x + 1)] == [
+        -1, Fraction(-1, 3), Fraction(2, 3), 1, 3]
+    # The same kind of base in the set's own form: (x − 1)(x − 4) + 1 is −1 at 2 and 3.
+    assert ex.power_one_solutions(-5, 5, (1, -7)) == [1, 3, 4, 7]
     # PAT 1 (ก.พ. 2562/13): 5x + 7y = 287 has 8 solutions, 43 to 57 sweets.
     sols = bc.positive_solutions(5, 7, 287)
     assert sorted(sols) == sorted(brute_pairs(5, 7, 287)) and len(sols) == 8
@@ -153,3 +197,121 @@ def test_choices_are_full(key):
     for seed in range(60):
         q = generate(key, random.Random(seed))
         assert len(q.choices) == REGISTRY[key].max_choices
+
+
+@pytest.mark.parametrize("seed", range(40))
+def test_drawn_colour_rows_re_derived(seed):
+    q = generate("math.adjacent_colour_rows_m4", random.Random(seed))
+    stem = _stem(q)
+    fixed = [int(re.search(rf"สี{name} (\d+) ลูก", stem)[1]) for name in ("แดง", "เขียว", "ขาว")] if "แดง" in stem else None
+    if fixed:
+        rows = set(permutations([i for i, c in enumerate(fixed) for _ in range(c)]))
+    else:
+        c, n = int(re.search(r"เลือก (\d+) สี", stem)[1]), int(re.search(r"ทาสีช่อง (\d+) ช่อง", stem)[1])
+        rows = product(range(c), repeat=n)
+    assert int(_answer(q)) == sum(all(a != b for a, b in zip(r, r[1:])) for r in rows)
+
+
+@pytest.mark.parametrize("seed", range(40))
+def test_drawn_digit_conditions_re_derived(seed):
+    q = generate("math.digit_condition_numbers_m4", random.Random(seed))
+    stem = _stem(q)
+    n, listed = re.search(r"จำนวน (\d+) หลักจากเลขโดด ([\d, ]+?) โดย", stem).groups()
+    tests = [(int(d), word, int(r)) for d, word, r in re.findall(r"มีเลข (\d) (พอดี|อย่างน้อย|อย่างมาก) (\d) หลัก", stem)]
+    assert tests
+    holds = {"พอดี": lambda c, r: c == r, "อย่างน้อย": lambda c, r: c >= r, "อย่างมาก": lambda c, r: c <= r}
+    rows = product([int(d) for d in listed.split(",")], repeat=int(n))
+    assert int(_answer(q)) == sum(all(holds[w](row.count(d), r) for d, w, r in tests) for row in rows)
+
+
+@pytest.mark.parametrize("seed", range(40))
+def test_drawn_squares_sum_zero_re_derived(seed):
+    q = generate("math.squares_sum_zero_m4", random.Random(seed))
+    text = _stem(q)
+    as_python = lambda t: re.sub(r"(?<=[\dxy)])(?=[xy(])", "*", t.replace("^2", "**2").replace("{", "").replace("}", ""))
+    ask = compile(as_python(re.search(r"แล้ว (.+?) มีค่า", text)[1]), "ask", "eval")
+    left = compile(as_python(re.search(r"([(x][-+*^()\dxy {}]*)= 0", text)[1]).strip(), "left", "eval")
+    fits = [{"x": x, "y": y} for x in range(-20, 21) for y in range(-20, 21) if eval(left, {"x": x, "y": y}) == 0]
+    assert len(fits) == 1 and int(_answer(q)) == eval(ask, fits[0])
+
+
+def _root_value(tex: str) -> float:
+    """A printed root such as \\sqrt[3]{5\\sqrt{7}} or a plain number, in floating point."""
+    m = re.fullmatch(r"(\d*)\\sqrt(?:\[(\d)\])?\{(.*)\}", tex)
+    return float(tex) if m is None else _coef(m[1]) * _root_value(m[3]) ** (1 / int(m[2] or 2))
+
+
+@pytest.mark.parametrize("seed", range(60))
+def test_drawn_root_orders_re_derived(seed):
+    q = generate("math.compare_roots_m5", random.Random(seed))
+    values = {n: _root_value(t) for n, t in re.findall(r"([abc]) = (\\sqrt.*?)(?=,\\quad| ข้อ)", _stem(q))}
+    assert len(values) == 3
+    order = sorted(values, key=values.get)
+    assert _answer(q) == " < ".join(order)
+    assert all(values[y] - values[x] > 1e-9 for x, y in zip(order, order[1:]))
+
+
+@pytest.mark.parametrize("seed", range(60))
+def test_drawn_sin_cos_products_re_derived(seed):
+    q = generate("math.sin_cos_product_m5", random.Random(seed))
+    given, ask = re.search(r"โดยที่ (.+?) จงหาค่าของ (.+)", _stem(q)).groups()
+    sign, k = re.fullmatch(r"\\sin x ([+-]) \\cos x = (.+)", given).groups()
+    k = float(_value(k))
+    # sin x ± cos x = √2 sin(x ± π/4); both solutions in one turn must give the drawn answer
+    shift = math.pi / 4 if sign == "+" else -math.pi / 4
+    for angle in (math.asin(k / math.sqrt(2)), math.pi - math.asin(k / math.sqrt(2))):
+        x = angle - shift
+        s, c = math.sin(x), math.cos(x)
+        assert abs((s + c if sign == "+" else s - c) - k) < 1e-9
+        code = ask.replace(r"\sin 2x", "2*s*c").replace(r"\tan x + \cot x", "s/c + c/s")
+        code = code.replace(r"\sin^3 x", "s**3").replace(r"\cos^3 x", "c**3").replace(r"\sin x \cos x", "s*c")
+        code = code.replace(r"\sin x", "s").replace(r"\cos x", "c").replace("^2", "**2")
+        assert abs(eval(code, {"s": s, "c": c}) - float(_value(_answer(q)))) < 1e-9
+
+
+@pytest.mark.parametrize("seed", range(60))
+def test_drawn_integer_triples_re_derived(seed):
+    q = generate("math.integer_triples_count_m4", random.Random(seed))
+    stem = _stem(q)
+    lo = 0 if "ไม่เป็นลบ" in stem else 1
+    if "≤" in stem:
+        k, m, n = map(int, re.search(r"a = (\d+)b และ a \+ b \+ (\d+)c ≤ (\d+)", stem).groups())
+        fits = lambda a, b, c: a == k * b and a + b + m * c <= n
+    else:
+        p, n = map(int, re.search(r"(\d+)a \+ b \+ c = (\d+)", stem).groups())
+        fits = lambda a, b, c: p * a + b + c == n
+    span = range(lo, n + 1)
+    assert int(_answer(q)) == sum(fits(a, b, c) for a in span for b in span for c in span)
+
+
+@pytest.mark.parametrize("seed", range(60))
+def test_drawn_remainder_conditions_re_derived(seed):
+    q = generate("math.remainder_conditions_m1", random.Random(seed))
+    stem = _stem(q)
+    nums = [int(v) for v in re.findall(r"\d+", stem)]
+    if "d + r" in stem:
+        d = max(d for d in range(1, nums[0]) if len({v % d for v in nums[:3]}) == 1)
+        want = d + nums[0] % d
+    elif "เท่ากันทุกครั้ง" in stem:
+        c, *by, r = nums
+        want = next(n for n in range(c + 1, 5000) if all(n % v == r for v in by))
+    else:
+        want = next(n for n in range(1, 5000) if all(n % v == r for v, r in zip(nums[:3], nums[3:])))
+    assert int(_answer(q)) == want
+
+
+@pytest.mark.parametrize("seed", range(60))
+def test_drawn_powers_equal_to_one_re_derived(seed):
+    q = generate("math.power_equals_one_m4", random.Random(seed))
+    base, power = re.search(r"\\left\((.+)\\right\)\^\{(.+)\} = 1", _stem(q)).groups()
+    x = sympy.Symbol("x")
+    f, g = (sympy.sympify(re.sub(r"(\d)x", r"\1*x", t.replace("^{2}", "**2").replace("^2", "**2"))) for t in (base, power))
+
+    def value(e, t):
+        v = sympy.Poly(e, x).eval(sympy.Rational(t.numerator, t.denominator))
+        return Fraction(int(v.p), int(v.q))
+    found = [t for t in thirds() if is_one(value(f, t), value(g, t))]
+    assert int(_answer(q)) == sum(found)
+    # No solution between the thirds: base 1 and exponent 0 have whole roots, and base −1 has whole roots or none.
+    for e in (f - 1, g, f + 1):
+        assert all(r.is_integer for r in sympy.real_roots(sympy.Poly(e, x)))

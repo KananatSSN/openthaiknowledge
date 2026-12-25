@@ -226,3 +226,36 @@ class FourTermsPairsM4(MathType):
         # The numbers swapped between brackets; both signs flipped; x and y in one bracket.
         wrongs = [f"{_bin4(b)}{_bin4(a, 'y')}", f"{_bin4(-a)}{_bin4(-b, 'y')}", f"(x + y){_bin4(a * b)}"]
         return MathDraw(poly, right, prompt="จงแยกตัวประกอบ", distractors=_tk4(*wrongs, answer=right))
+
+
+@question_type("math.squares_sum_zero_m4", display_name={"th": "ผลบวกของกำลังสองเท่ากับศูนย์"}, level=LEVEL,
+               topic="แยกตัวประกอบ")
+class SquaresSumZeroM4(MathType):
+    """Two squares that add to 0 are both 0: complete the squares, or solve the two linear equations."""
+    PROVENANCE = Provenance("adapted", sources=(
+        "openthaiknowledge-bank/mathematics/level/upper-secondary/85-PAT1-.-.-58.pdf, ข้อ 30",))
+
+    def expr(self, rng: Random):
+        while True:
+            x, y = _nonzero(rng, -7, 7), _nonzero(rng, -7, 7)
+            p, q = rng.randint(1, 4), _nonzero(rng, -4, 4)
+            ans = p * x + q * y
+            ask = poly_tex((p, "x"), (q, "y"))
+            if rng.random() < 0.5:
+                kind = "expanded"
+                shown = poly_tex((1, "x^2"), (1, "y^2"), (-2 * x, "x"), (-2 * y, "y"), (x * x + y * y, "")) + " = 0"
+                # Both signs read off wrongly; the coefficients not halved; one sign wrong.
+                pool = (-ans, 2 * ans, p * x - q * y, -p * x + q * y)
+            else:
+                kind = "linear"
+                a, b, c, d = (rng.randint(1, 3), _nonzero(rng, -3, 3), rng.randint(1, 3), _nonzero(rng, -3, 3))
+                if a * d == b * c:
+                    continue
+                shown = (f"({poly_tex((a, 'x'), (b, 'y'), (-a * x - b * y, ''))})^2 + "
+                         f"({poly_tex((c, 'x'), (d, 'y'), (-c * x - d * y, ''))})^2 = 0")
+                # x and y exchanged; the constants moved over without changing sign; a sign lost in the last step.
+                pool = (p * y + q * x, -ans, p * x - q * y, x + y)
+            wrong = list(dict.fromkeys(str(v) for v in pool if v != ans))[:3]
+            if len(wrong) == 3:
+                return MathDraw(shown, str(ans), variant=kind, distractors=wrong,
+                                prompt=f"ถ้า x และ y เป็นจำนวนจริงที่สอดคล้องกับสมการต่อไปนี้ แล้ว {ask} มีค่าเท่าใด")

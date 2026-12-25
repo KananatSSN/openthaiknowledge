@@ -233,3 +233,49 @@ class LargestPrimeFactor(MathType):
                         prompt="ตัวประกอบเฉพาะที่มากที่สุดของจำนวนนี้คือเท่าใด",
                         distractors=[str(n // largest), str(n),
                                      str(largest_factor(n // largest))])
+
+
+def largest_equal_remainder(numbers: tuple[int, ...]) -> tuple[int, int]:
+    """The largest divisor that leaves one remainder in all the numbers, and that remainder."""
+    d = math.gcd(*(b - a for a, b in zip(numbers, numbers[1:])))
+    return d, numbers[0] % d
+
+
+@question_type("math.remainder_conditions_m1", display_name={"th": "หาจำนวนจากเงื่อนไขเศษเหลือของการหาร"},
+               level={"th": "ม.1"}, topic="แยกตัวประกอบเฉพาะ")
+class RemainderConditionsM1(QuestionType):
+    """Equal remainders: the divisor divides the differences; the number is a common multiple plus or minus a constant."""
+    PROVENANCE = Provenance("adapted", sources=(
+        "openthaiknowledge-bank/mathematics/level/upper-secondary/79-PAT1-.-.-55.pdf, ข้อ 47",))
+
+    def build(self, rng: Random) -> GeneratedQuestion:
+        if rng.random() < 0.5:
+            while True:
+                d, r = rng.randint(12, 60), rng.randint(2, 11)
+                k = sorted(rng.sample(range(2, 14), 3))
+                if math.gcd(k[1] - k[0], k[2] - k[1]) == 1:
+                    break
+            a, b, c = (d * m + r for m in k)
+            gap = min(b - a, c - b)
+            # The divisor alone; the remainder taken off; a difference used as the divisor.
+            wrong = (d, d - r, gap + a % gap, d + r + 1)
+            stem = (f"ให้ d เป็นจำนวนนับที่มากที่สุดที่หาร {a}, {b} และ {c} แล้วเหลือเศษเท่ากัน คือ r "
+                    f"ค่าของ d + r เท่ากับเท่าใด")
+            return maths([text(stem)], str(d + r), _nums(d + r, *wrong, lo=1), self.topic)
+        while True:
+            a, b, c = sorted(rng.sample(range(4, 16), 3))
+            m = math.lcm(a, b, c)
+            if m < a * b * c and m <= 420 and c < m:
+                break
+        r = rng.randint(1, a - 1)
+        if rng.random() < 0.5:
+            ans, stem = m + r, (f"จำนวนนับที่น้อยที่สุดที่มากกว่า {c} และเมื่อหารด้วย {a}, {b} และ {c} "
+                                f"จะเหลือเศษ {r} เท่ากันทุกครั้ง คือจำนวนใด")
+            # The remainder left out or taken off; the three numbers multiplied.
+            wrong = (m, m - r, a * b * c + r)
+        else:
+            ans, stem = m - r, (f"จำนวนนับที่น้อยที่สุดที่หารด้วย {a}, {b} และ {c} แล้วเหลือเศษ "
+                                f"{a - r}, {b - r} และ {c - r} ตามลำดับ คือจำนวนใด")
+            # The shortage left out or added; the three numbers multiplied.
+            wrong = (m, m + r, a * b * c - r)
+        return maths([text(stem)], str(ans), _nums(ans, *wrong, lo=1), self.topic)
