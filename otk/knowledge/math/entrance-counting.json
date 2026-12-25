@@ -82,9 +82,17 @@
     },
     {
      "tag": "สตรีวิทยา Pre-Test 2569 (23486)/1"
+    },
+    {
+     "tag": "PAT 1 (ก.พ. 2561/41)"
+    },
+    {
+     "tag": "PAT 1 (ก.พ. 2562/13)"
     }
    ],
-   "covered_by": []
+   "covered_by": [
+    "math.linear_solution_count_m4"
+   ]
   },
   {
    "id": "math.entrance.subset-sum-threshold-count",

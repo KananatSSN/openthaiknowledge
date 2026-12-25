@@ -68,6 +68,9 @@ def test_pdf_output_contract_is_frozen():
 
 def test_sheet_publication_manifest_is_frozen():
     expected = {
+        "pat1_2561_math": (45, 45, 0, 0),
+        "pat1_2562_math": (45, 45, 0, 0),
+        "pat1_2563_math": (45, 45, 0, 0),
         "posn2560_chemistry": (70, 70, 70, 0),
         "posn2561_chemistry": (75, 75, 75, 0),
         "posn2562_chemistry": (75, 75, 75, 0),
@@ -537,4 +540,5 @@ def test_sheet_publication_manifest_is_frozen():
     # TPhO 2569 semiconductor laboratory adds ten generators.
     # วิชาสามัญ คณิตศาสตร์ wave 1 adds two sets (magic square, HCF/LCM pairs),
     # wave 2 one (m with n/(n − m) a whole number).
-    assert len(REGISTRY) == 6166
+    # PAT 1 wave 1 adds three (linear programming, two-price counts, adjugates).
+    assert len(REGISTRY) == 6169

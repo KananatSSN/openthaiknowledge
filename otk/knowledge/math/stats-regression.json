@@ -1,0 +1,35 @@
+{
+ "subject": "คณิตศาสตร์",
+ "topic": "การวิเคราะห์การถดถอย",
+ "level": "ม.6",
+ "units": [
+  {
+   "id": "math.stats.regression-line",
+   "kind": "procedure",
+   "title": "เส้นถดถอยเชิงเส้น",
+   "statement": "เส้น ŷ = a + bx ผ่านจุด (x̄, ȳ) และ Σy = na + bΣx, Σxy = aΣx + bΣx²; b คือค่าที่ y เปลี่ยนโดยประมาณเมื่อ x เพิ่ม 1 หน่วย; ถ้าจะทำนาย x จาก y ต้องใช้เส้นที่ให้ x เป็นตัวแปรตาม",
+   "steps": [
+    "ดูว่าตัวแปรใดเป็นตัวแปรตาม",
+    "ใช้จุด (x̄, ȳ) กับความชันหรือข้อมูลอีกจุดหา a และ b",
+    "แทนค่าที่ต้องการทำนาย"
+   ],
+   "sources": [
+    {
+     "tag": "PAT 1 (ก.พ. 2561/19)"
+    },
+    {
+     "tag": "PAT 1 (ก.พ. 2562/30)"
+    },
+    {
+     "tag": "PAT 1 (ก.พ. 2563/35)"
+    }
+   ],
+   "covered_by": [
+    "math.linear_regression",
+    "math.regression_predict_m6",
+    "math.regression_slope",
+    "math.regression_intercept_m6"
+   ]
+  }
+ ]
+}

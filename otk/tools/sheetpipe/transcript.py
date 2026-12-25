@@ -53,7 +53,8 @@ SUB = re.compile(r"^(\d{1,2})\)\s+(.*)$")
 SUB_DOTTED = re.compile(r"^(\d{1,3})\.(\d{1,2})\.?\s+(.*)$")
 ANSWER = re.compile(r"^=\s*(.*)$")
 CHOICE = re.compile(r"\((\d)\)\s*(.*?)(?=\s+\(\d\)\s|$)")
-TAG = re.compile(r"[ \t]*\[([^\]\n]*(?:[ก-๙]|[A-Z]{2})[^\]\n]*)\][ \t]*$", re.MULTILINE)
+#: No "[" inside, so a half-open interval such as [0, ∞) earlier on the line is not its start.
+TAG = re.compile(r"[ \t]*\[([^\[\]\n]*(?:[ก-๙]|[A-Z]{2})[^\[\]\n]*)\][ \t]*$", re.MULTILINE)
 FIGURE = "{figure}"
 #: "ใช้ข้อมูลต่อไปนี้ตอบข้อ 5 – 8": a lead that names the items it serves
 LEAD_RANGE = re.compile(r"ข้อ\s*(\d{1,3})\.?\s*[-–]\s*(\d{1,3})")

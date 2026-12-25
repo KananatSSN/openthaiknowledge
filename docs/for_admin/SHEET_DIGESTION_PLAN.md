@@ -594,6 +594,17 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-25 — PAT 1 (Rathcenter), wave 1: ก.พ. 2561, 2562 and 2563
+
+- **Scope.** The three newest of the 22 PAT1 papers: `90-PAT1-…-61`, `91-PAT1-…-62`, `92-PAT1-…-63`. Each has 45 items: 1–30 with five choices, 31–45 fill-in numbers. Each has a printed key.
+- **Transcription.** One `sheet-transcriber` per paper. All 135 answers match the printed keys by script; two pages of each paper were compared with the page images by eye. The worked solutions were not checked.
+- **Parser fix.** `TAG` in `sheetpipe/transcript.py` no longer lets a tag contain `[`. 2563 item 17 has `[0, ∞)` in its stem and lost its tag; no other transcript parses differently.
+- **Claims.** `docs/for_admin/sheet_digestion_pat1_wave1.py` (re-runnable): 135/135 claimed.
+- **New units.** `math.logic.quantifier-real`, `math.line.linear-programming`, `math.matrix.adjugate`, `math.stats.regression-line`.
+- **New sets.** `math.linear_programming_m4`, `math.linear_solution_count_m4` (covers `math.entrance.linear-diophantine-count`) and `math.adjugate_m5`; answers re-derived in `test_math_bank_pat1.py`.
+- **Green.** All three papers, 135/135 solvers; see the green-paper list later in this log.
+- **Next.** 19 PAT1, 12 สมาคมคณิตฯ ม.ปลาย and 4 A-NET papers remain at "new". Older PAT1 sittings have tagged twins in the chapter worksheets, so many claims should come from those.
+
 ### 2026-12-11 — วิชาสามัญ คณิตศาสตร์ 1 (Rathcenter), wave 3: ม.ค. 2558, 2557, 2556 and 2555
 
 - **Scope.** Four Math 1 papers, 20005–20008, one per January sitting. Items 1–10 are fill-in numbers with no choices; items 11–30 have five choices. Each paper has a printed key and worked solutions.
@@ -3869,4 +3880,15 @@ Renamed subject, venue, level and collection folders to English and updated inde
     - 2555 item 21: the answer is the statistic's name.
     - 2555 item 28: the answer is the number of the false statement.
     - 2558 item 29 and 2557 item 25 have formula answers, evaluated at sample values.
+  - No new generators.
+- PAT 1, Rathcenter edition, wave 1 (2026-12-25): the three February papers are green, 135 of 135 items, level `ม.6`:
+  - Sheets: `pat1_2561_math`, `pat1_2562_math` and `pat1_2563_math`, built by `docs/for_admin/sheet_digestion_pat1_sheets.py`.
+  - Every printed answer is reproduced; no key errors.
+  - Paper problem: 2562 item 28 prints area 0.4545 for Z = 1.70, which should be 0.4554. The entry is not used.
+  - Readings and answer forms:
+    - Items asking which statements are true are recorded as their letters (`กค`), or `ไม่มี`.
+    - Items asking which interval contains a solution set record the ends of the set itself.
+    - 2561 item 42 puts Q₃ at position 3N/4 (grouped data).
+    - 2562 item 30 and 2563 item 35 give a regression table of symbols only; `check` builds data to fit it.
+    - 2562 item 28 and 2563 item 45 use the printed normal table; `check` uses the error function, with a wider `TOL`.
   - No new generators.

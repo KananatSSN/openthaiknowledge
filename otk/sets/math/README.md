@@ -2,7 +2,7 @@
 
 # คณิตศาสตร์ (`math`)
 
-2,758 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
+2,761 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
 
 ## p1 — ป.1
 
@@ -165,13 +165,13 @@
 |---|---|---|---:|
 | [`absolute_value`](m4/absolute_value.py) | ค่าสัมบูรณ์ | ค เพิ่มเติม จำนวนและพีชคณิต 1 ม.4/3, ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.4/3 | 10 |
 | [`analytic_geometry`](m4/analytic_geometry.py) | เรขาคณิตวิเคราะห์ | ค เพิ่มเติม การวัดและเรขาคณิต 1 ม.4/1 | 10 |
-| [`basic_counting_principles`](m4/basic_counting_principles.py) | หลักการนับเบื้องต้น | ค 3.2 ม.4/1 | 10 |
+| [`basic_counting_principles`](m4/basic_counting_principles.py) | หลักการนับเบื้องต้น | ค 3.2 ม.4/1 | 11 |
 | [`circle_equations`](m4/circle_equations.py) | สมการวงกลม | ค เพิ่มเติม การวัดและเรขาคณิต 1 ม.4/1 | 10 |
 | [`composite`](m4/composite.py) | ฟังก์ชันประกอบ | ค เพิ่มเติม จำนวนและพีชคณิต 2 ม.4/1 | 10 |
 | [`conic_sections`](m4/conic_sections.py) | ภาคตัดกรวย | ค เพิ่มเติม การวัดและเรขาคณิต 1 ม.4/1 | 10 |
 | [`discriminant`](m4/discriminant.py) | ดิสคริมิแนนต์ | ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.4/1 | 10 |
 | [`distance`](m4/distance.py) | ระยะทาง | ค เพิ่มเติม การวัดและเรขาคณิต 1 ม.4/1 | 10 |
-| [`equations_of_lines`](m4/equations_of_lines.py) | สมการเส้นตรง | ค เพิ่มเติม การวัดและเรขาคณิต 1 ม.4/1 | 12 |
+| [`equations_of_lines`](m4/equations_of_lines.py) | สมการเส้นตรง | ค เพิ่มเติม การวัดและเรขาคณิต 1 ม.4/1 | 13 |
 | [`exponential`](m4/exponential.py) | สมการเลขชี้กำลัง | ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.4/4 | 10 |
 | [`factorising`](m4/factorising.py) | แยกตัวประกอบ | ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.4/1 | 10 |
 | [`finding_parabolas`](m4/finding_parabolas.py) | หาสมการพาราโบลา | ค เพิ่มเติม การวัดและเรขาคณิต 1 ม.4/1 | 10 |
@@ -202,7 +202,7 @@
 | [`inverse_trig`](m5/inverse_trig.py) | ตัวผกผันของฟังก์ชันตรีโกณมิติ | ค เพิ่มเติม จำนวนและพีชคณิต 2 ม.5/1 | 10 |
 | [`law_of_cosines`](m5/law_of_cosines.py) | กฎของโคไซน์ | ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.5/2 | 10 |
 | [`law_of_sines`](m5/law_of_sines.py) | กฎของไซน์ | ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.5/2 | 10 |
-| [`matrices`](m5/matrices.py) | เมทริกซ์ | ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.5/3, ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.5/5, ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.5/4 | 13 |
+| [`matrices`](m5/matrices.py) | เมทริกซ์ | ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.5/3, ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.5/5, ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.5/4 | 14 |
 | [`permutations`](m5/permutations.py) | การเรียงสับเปลี่ยน | ค เพิ่มเติม สถิติและความน่าจะเป็น 1 ม.5/1 | 10 |
 | [`probability`](m5/probability.py) | ความน่าจะเป็น | ค เพิ่มเติม สถิติและความน่าจะเป็น 1 ม.5/2 | 14 |
 | [`radicals_and_exponents`](m5/radicals_and_exponents.py) | จำนวนจริงในรูปกรณฑ์และเลขยกกำลัง | ค 1.1 ม.5/1 | 10 |

@@ -239,3 +239,49 @@ class SideBySideM4(WordProblem):
                         distractors=[f"{v:,}".replace(",", "{,}") for v in
                                      dict.fromkeys((factorial(n - 1), factorial(n), factorial(n) - right, 2 * factorial(n - 2)))
                                      if v != right])
+
+
+# ── Whole-number solutions of ax + by = c (2026-12) ──
+
+def positive_solutions(a: int, b: int, c: int) -> list[tuple[int, int]]:
+    """Every (x, y) with ax + by = c and x, y ≥ 1, by running through the dearer item's count y."""
+    return [((c - b * y) // a, y) for y in range(1, (c - a) // b + 1) if (c - b * y) % a == 0]
+
+
+def _pool_two_prices() -> list[tuple[int, int, int]]:
+    return [(a, b, c) for a in range(2, 9) for b in range(a + 1, 13) if math.gcd(a, b) == 1
+            for c in range(60, 301) if 3 <= len(positive_solutions(a, b, c)) <= 12]
+
+
+_TWO_PRICES = _pool_two_prices()
+
+
+@question_type("math.linear_solution_count_m4", display_name={"th": "นับวิธีซื้อของสองราคาให้พอดีเงิน"},
+               level={"th": "ม.4"}, topic=_COUNT_TOPIC)
+class LinearSolutionCountM4(WordProblem):
+    """Count (or bound) the positive whole-number solutions of ax + by = c by running through y."""
+    PROVENANCE = Provenance("adapted", sources=(
+        "openthaiknowledge-bank/mathematics/level/upper-secondary/91-PAT1-.-.-62.pdf, ข้อ 13",
+        "openthaiknowledge-bank/mathematics/level/upper-secondary/90-PAT1-.-.-61.pdf, ข้อ 41"))
+
+    def expr(self, rng: Random):
+        a, b, c = rng.choice(_TWO_PRICES)
+        sols = positive_solutions(a, b, c)
+        story = (f"ลูกอมรสนมราคาเม็ดละ {a} บาท และลูกอมรสน้ำผึ้งราคาเม็ดละ {b} บาท ต้องการซื้อลูกอมทั้งสองรส "
+                 f"รสละอย่างน้อย 1 เม็ด เป็นเงิน {c} บาทพอดี ")
+        totals = [x + y for x, y in sols]
+        kind = rng.choice(("count", "count", "most", "least"))
+        if kind == "count":
+            n = len(sols)
+            zero = (c % a == 0) + (c % b == 0)
+            # One flavour alone allowed; the last or first case missed; every count of the dearer one taken.
+            pool = (n + zero, n - 1, n + 1, (c - a) // b)
+            return MathDraw("", str(n), prompt=story + "จะซื้อได้ทั้งหมดกี่วิธี", variant="count",
+                            distractors=_story.keep(*pool, answer=n, lo=1)[:3])
+        best = max(totals) if kind == "most" else min(totals)
+        # The money divided by one price; the next case along; the other extreme.
+        near = sorted(totals, reverse=kind == "most")[1]
+        pool = (c // a if kind == "most" else c // b, near, min(totals) if kind == "most" else max(totals))
+        word = "มากที่สุด" if kind == "most" else "น้อยที่สุด"
+        return MathDraw("", str(best), prompt=story + f"จะได้ลูกอมรวมกัน{word}กี่เม็ด", variant=kind,
+                        distractors=_story.keep(*pool, answer=best, lo=1)[:3])
