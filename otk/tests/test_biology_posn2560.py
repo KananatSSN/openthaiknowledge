@@ -11,6 +11,8 @@ from PIL import Image
 from otk.core import generate
 from otk.pictures import cell_pictures, diversity_pictures, nerve_pictures, physiology_pictures, plant_pictures, process_pictures
 from otk.pictures.registry import diagram_path
+from otk.sets._support import ecology_diagrams as yd
+from otk.sets._support import embryo_diagrams as embryo
 from otk.sets._support import cell_diagrams as cd
 from otk.sets._support import diversity_diagrams as vd
 from otk.sets._support import gene_diagrams as gd
@@ -25,7 +27,7 @@ from otk.sets._support import tissue_diagrams as td
 from otk.sets._support import transport_diagrams as wd
 from otk.sets.biology.olympiad import posn2560 as sets
 
-NUMBERS = tuple(range(1, 91))
+NUMBERS = tuple(range(1, 101))
 WAVE_2 = (*pd.CELL_JUNCTIONS, *pd.RESPIRATION_MAPS, *pd.POLYMER_PANELS, *pd.STEROID_PANELS,
           *pd.TRANSPORT_PANELS, *pd.INHERITANCE_CROSSES, *pd.POLYGENE_BARS)
 WAVE_3 = (*hd.GASTRIC_GLANDS, *hd.FLOW_CURVES, *hd.CO2_PLATES, *hd.HEART_VALVES,
@@ -42,8 +44,10 @@ WAVE_8 = (*td.ROOT_PLATES, *td.WALL_PANELS, *td.STEM_SECTORS, *td.ORGAN_PANELS, 
           *ld.CHLOROPLASTS, *ld.LIGHT_GRAPHS, *ld.SPECTRUM_GRAPHS, *ld.SUGAR_ROUTES, *ld.LEAF_PAIRS)
 WAVE_9 = (*wd.SAP_PLATES, *wd.NUTRIENT_PANELS, *wd.WATER_LOSS_GRAPHS, *wd.ONION_PANELS, *wd.POTATO_PANELS,
           *rd.OVARY_PLATES, *rd.HORMONE_GRAPHS, *rd.TUBULE_PLATES, *rd.GONAD_PLATES, *rd.SPERM_CELL_PANELS)
+WAVE_10 = (*embryo.BLASTULA_PANELS, *embryo.EGG_PLATES, *embryo.LAYER_PLATES, *embryo.PLACENTA_PLATES, *embryo.STAGE_PANELS,
+           *yd.SPECIES_PANELS, *yd.AGE_PANELS, *yd.GROWTH_GRAPHS, *yd.WATER_CYCLES, *yd.PYRAMID_PANELS)
 SPECS = {spec.asset_id: spec for spec in (
-    *WAVE_2, *WAVE_3, *WAVE_4, *WAVE_5, *WAVE_6, *WAVE_7, *WAVE_8, *WAVE_9, *cd.ANIMAL_CELLS, *cd.PLANT_CELLS, *cd.MEIOSIS_PANELS, *cd.ATP_ORGANELLES,
+    *WAVE_2, *WAVE_3, *WAVE_4, *WAVE_5, *WAVE_6, *WAVE_7, *WAVE_8, *WAVE_9, *WAVE_10, *cd.ANIMAL_CELLS, *cd.PLANT_CELLS, *cd.MEIOSIS_PANELS, *cd.ATP_ORGANELLES,
     *cd.OSMOSIS_GRAPHS, *cd.LINKAGE_PAIRS)}
 
 
@@ -158,6 +162,17 @@ def test_the_papers_own_answers():
     assert solver(88).CELL["mitosis"] == "spermatogonium"                                # ข
     assert (solver(89).PART["testosterone"], solver(89).PART["estrogen"]) == ("leydig", "granulosa")  # ค
     assert [c for c, (has_y, *_) in solver(90).FACTS.items() if not has_y] == ["secondary_x", "spermatid_x"]  # ก
+    assert solver(91).ANIMAL["inner cell mass"] == "mouse"                               # ง
+    assert solver(92).MEMBRANE["gas and uric acid"] == "allantois"                       # ค
+    assert solver(93).FACTS["notochord"][0] == solver(93).FACTS["kidney_tissue"][0]      # ก
+    assert {solver(94).PART["brings food and oxygen"], solver(94).PART["takes waste away"]} == {
+        "umbilical_vein", "umbilical_artery"}                                            # ง food, gases and waste
+    assert [s for s, (*_, layers) in solver(95).FACTS.items() if layers] == ["gastrula"]  # ค
+    assert solver(96).FACTS["nodules"] == (1, 1)                                         # ก
+    assert all(abs(sum(map(sum, groups)) - 100) < 0.01 for groups in yd.AGE_GROUPS.values())  # ข age structure
+    assert 0 < solver(98).FACTS["slowing"][1] < solver(98).FACTS["fastest"][1]           # ข
+    assert solver(99).STEP["by living things"] == "transpiration"                        # ง
+    assert solver(100).FACTS["plankton_mass"][1] is False and solver(100).FACTS["energy"][1]  # ง
 
 
 @pytest.mark.parametrize("n", NUMBERS)
@@ -243,7 +258,8 @@ def test_answers_follow_from_the_stem_and_picture(n):
         elif n in (21, 25, 26, 28, 31, 35, 36, 38, 39, 41, 44, 45, 47, 50,
                    54, 55, 56, 59, 61, 62, 63, 64, 65, 66, 67, 69, 70,
                    71, 72, 73, 74, 75, 76, 77, 78, 79,
-                   81, 82, 83, 84, 85, 86, 87, 88, 89, 90):
+                   81, 82, 83, 84, 85, 86, 87, 88, 89, 90,
+                   91, 92, 93, 94, 95, 96, 97, 98, 99, 100):
             words, key = {21: (sets.GASTRIC_STEMS, "case"), 25: (sets.CO2_STEMS, "fact"),
                           26: (sets.LEAK_STEMS, "effect"), 28: (sets.CLOTTING_STEMS, "role"),
                           31: (sets.MOVEMENT_STEMS, "case"), 35: (sets.CYCLE_STEMS, "case"),
@@ -268,11 +284,17 @@ def test_answers_follow_from_the_stem_and_picture(n):
                           83: (sets.WATER_LOSS_STEMS, "case"), 84: (sets.ONION_STEMS, "case"),
                           85: (sets.POTATO_STEMS, "case"), 86: (sets.OVARY_STEMS, "case"),
                           87: (sets.PREGNANCY_STEMS, "case"), 88: (sets.SPERM_STEMS, "case"),
-                          89: (sets.GONAD_STEMS, "case"), 90: (sets.CHROMOSOME_STEMS, "case")}[n]
+                          89: (sets.GONAD_STEMS, "case"), 90: (sets.CHROMOSOME_STEMS, "case"),
+                          91: (sets.BLASTULA_STEMS, "case"), 92: (sets.EGG_STEMS, "case"),
+                          93: (sets.LAYER_STEMS, "case"), 94: (sets.PLACENTA_STEMS, "case"),
+                          95: (sets.STAGE_STEMS, "case"), 96: (sets.PAIR_STEMS, "case"),
+                          97: (sets.AGE_STEMS, "case"), 98: (sets.GROWTH_STEMS, "case"),
+                          99: (sets.WATER_STEMS, "case"), 100: (sets.PYRAMID_STEMS, "case")}[n]
             asked = [k for k, w in words.items() if stem.endswith(w)]
             assert len(asked) == 1
             shown = {47: "จุด", **dict.fromkeys((31, 44, 54, 55, 56, 59, 69, 72, 74,
-                                                    82, 84, 85, 90), "ภาพ")}.get(n, "หมายเลข")
+                                                    82, 84, 85, 90,
+                                                    91, 95, 96, 97, 100), "ภาพ")}.get(n, "หมายเลข")
             assert answer == f"{shown} {check(**{key: asked[0]}, parts=spec.parts)}"
         elif n == 32:
             hormone = next(k for k, w in sets.HORMONE_TH.items() if stem.endswith(w))
@@ -377,7 +399,7 @@ def test_every_label_has_a_place_on_its_plate():
 def test_ids_are_unique_and_no_panel_shows_the_answer_order():
     assert len(SPECS) == sum(map(len, (cd.ANIMAL_CELLS, cd.PLANT_CELLS, cd.MEIOSIS_PANELS,
                                        cd.ATP_ORGANELLES, cd.OSMOSIS_GRAPHS, cd.LINKAGE_PAIRS))) + len(
-        WAVE_2 + WAVE_3 + WAVE_4 + WAVE_5 + WAVE_6 + WAVE_7 + WAVE_8 + WAVE_9)
+        WAVE_2 + WAVE_3 + WAVE_4 + WAVE_5 + WAVE_6 + WAVE_7 + WAVE_8 + WAVE_9 + WAVE_10)
     for spec in cd.MEIOSIS_PANELS:
         assert solver(4).solve(stages=spec.stages) != "ABCD"
 
@@ -400,7 +422,9 @@ def test_ids_are_unique_and_no_panel_shows_the_answer_order():
         td.STEM_SECTORS, td.ORGAN_PANELS, td.PHLOEM_PLATES, ld.CHLOROPLASTS, ld.LIGHT_GRAPHS,
         ld.SPECTRUM_GRAPHS, ld.SUGAR_ROUTES, ld.LEAF_PAIRS, wd.SAP_PLATES, wd.NUTRIENT_PANELS,
         wd.WATER_LOSS_GRAPHS, wd.ONION_PANELS, wd.POTATO_PANELS, rd.OVARY_PLATES, rd.HORMONE_GRAPHS,
-        rd.TUBULE_PLATES, rd.GONAD_PLATES, rd.SPERM_CELL_PANELS))])
+        rd.TUBULE_PLATES, rd.GONAD_PLATES, rd.SPERM_CELL_PANELS, embryo.BLASTULA_PANELS, embryo.EGG_PLATES,
+        embryo.LAYER_PLATES, embryo.PLACENTA_PLATES, embryo.STAGE_PANELS, yd.SPECIES_PANELS, yd.AGE_PANELS,
+        yd.GROWTH_GRAPHS, yd.WATER_CYCLES, yd.PYRAMID_PANELS))])
 def test_plates_are_sharp_and_keep_a_clear_margin(asset_id, tmp_path, monkeypatch):
     monkeypatch.setenv("GENERATOR_DIAGRAM_DIR", str(tmp_path))
     picture = Image.open(diagram_path(asset_id)).convert("L")

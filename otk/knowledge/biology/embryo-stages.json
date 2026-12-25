@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเจริญของเอ็มบริโอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.embryo_stages.procedure",
+      "kind": "procedure",
+      "title": "ระยะการเจริญของเอ็มบริโอ",
+      "statement": "ไซโกตแบ่งเป็นมอรูลาและบลาสทูลา แล้วเซลล์เคลื่อนเข้าด้านในเกิดเนื้อเยื่อสามชั้นในระยะแกสทรูลา",
+      "steps": [
+        "ดูว่าตันหรือกลวง",
+        "ดูว่ามีกี่ชั้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 95
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q95"
+      ],
+      "note": "Recast on four original stages."
+    }
+  ]
+}

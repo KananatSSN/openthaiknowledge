@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.water_cycle_and_life.procedure",
+      "kind": "procedure",
+      "title": "สิ่งมีชีวิตในวัฏจักรน้ำ",
+      "statement": "การคายน้ำเกิดจากพืช ส่วนการระเหย การควบแน่น และหยาดน้ำฟ้าเป็นกระบวนการทางกายภาพ",
+      "steps": [
+        "ดูจุดเริ่มต้นของลูกศร",
+        "ดูการเปลี่ยนสถานะ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 99
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q99"
+      ],
+      "note": "Recast on an original landscape."
+    }
+  ]
+}

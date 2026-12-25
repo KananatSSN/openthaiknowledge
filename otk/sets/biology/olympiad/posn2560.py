@@ -7,6 +7,12 @@ from otk.core.distractors import fixed
 from otk.core.mistakes import named
 from otk.core.question import GeneratedQuestion
 from otk.core.registry import QuestionType, question_type
+from otk.sets._support.ecology_diagrams import (
+    AGE_PANELS, GROWTH_GRAPHS, PYRAMID_PANELS, SPECIES_PANELS, WATER_CYCLES,
+)
+from otk.sets._support.embryo_diagrams import (
+    BLASTULA_PANELS, EGG_PLATES, LAYER_PLATES, PLACENTA_PLATES, STAGE_PANELS,
+)
 from otk.sets._support.cell_diagrams import (
     ANIMAL_CELLS, ATP_ORGANELLES, COMPARTMENTS, LINKAGE_PAIRS, MEIOSIS_PANELS, OSMOSIS_GRAPHS,
     PLANT_CELLS,
@@ -57,6 +63,7 @@ from otk.sheets.posn2560_biology import (
     q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
     q71, q72, q73, q74, q75, q76, q77, q78, q79, q80,
     q81, q82, q83, q84, q85, q86, q87, q88, q89, q90,
+    q91, q92, q93, q94, q95, q96, q97, q98, q99, q100,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -2248,3 +2255,214 @@ class SpermChromosomes(_Base):
             "ไมโอซิส I แยก X กับ Y ออกจากกัน ส่วนไมโอซิส II แยกโครมาทิด ให้นับทั้งโครโมโซมและโครมาทิด",
             "ระบบสืบพันธุ์ของมนุษย์",
             "ภาพเซลล์สี่ช่อง A ถึง D มีจำนวนโครโมโซมและโครมาทิดต่างกัน มีตัวอักษร X และ Y กำกับโครโมโซมเพศ")
+
+# ---- wave 10 ----------------------------------------------------------------
+
+BLASTULA_STEMS = {
+    "inner cell mass": "ภาพใดเป็นเอ็มบริโอของหนูบ้าน",
+    "one even layer": "ภาพใดเป็นเอ็มบริโอของเม่นทะเล ซึ่งไข่มีไข่แดงน้อย",
+    "yolky lower cells": "ภาพใดเป็นเอ็มบริโอของกบ ซึ่งไข่มีไข่แดงปานกลางรวมอยู่ครึ่งล่าง",
+    "flat disc on yolk": "ภาพใดเป็นเอ็มบริโอของนก ซึ่งไข่มีไข่แดงมาก",
+}
+
+
+@question_type("biology.posn2560_q91", display_name={"th": "บลาสทูลาของสัตว์ต่างกลุ่ม"},
+               level=LEVEL, subject=SUBJECT, topic="การเจริญของเอ็มบริโอ")
+class BlastulaKinds(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BLASTULA_PANELS), rng.choice(tuple(BLASTULA_STEMS))
+        return _panel(
+            91, f"ภาพตัดเอ็มบริโอระยะบลาสทูลาหรือเทียบเท่าของสัตว์สี่ชนิด ไม่ได้ใช้มาตราส่วนเดียวกัน {BLASTULA_STEMS[case]}", spec,
+            q91.solve(case=case, parts=spec.parts),
+            "ปริมาณไข่แดงกำหนดรูปแบบการแบ่งเซลล์ ส่วนสัตว์เลี้ยงลูกด้วยนมมีกลุ่มเซลล์ด้านในแยกจากเซลล์ชั้นนอก",
+            "การเจริญของเอ็มบริโอ",
+            "ภาพตัดเอ็มบริโอสี่ช่อง A ถึง D เป็นทรงกลมกลวง ทรงกลมที่มีเซลล์ใหญ่ด้านล่าง แผ่นเซลล์บนไข่แดง และทรงกลมที่มีกลุ่มเซลล์ด้านใน")
+
+
+EGG_STEMS = {
+    "gas and uric acid": "หมายเลขใดแลกเปลี่ยนแก๊สและเก็บสะสมกรดยูริก",
+    "food": "หมายเลขใดเก็บอาหารสะสมของเอ็มบริโอ",
+    "cushion": "หมายเลขใดมีของเหลวล้อมรอบเอ็มบริโอเพื่อป้องกันการกระทบกระเทือน",
+    "outermost": "หมายเลขใดเป็นเยื่อชั้นนอกสุดที่ล้อมเอ็มบริโอและเยื่ออื่นไว้",
+}
+
+
+@question_type("biology.posn2560_q92", display_name={"th": "เยื่อหุ้มเอ็มบริโอไก่"},
+               level=LEVEL, subject=SUBJECT, topic="การเจริญของเอ็มบริโอ")
+class EggMembranes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(EGG_PLATES), rng.choice(tuple(EGG_STEMS))
+        return _numbered(
+            92, f"ภาพตัดไข่ไก่ที่มีเอ็มบริโอกำลังเจริญ {EGG_STEMS[case]}", spec,
+            q92.solve(case=case, parts=spec.parts), "picks",
+            "ดูว่าถุงใดล้อมตัวเอ็มบริโอโดยตรง ถุงใดมีไข่แดง และถุงใดยื่นจากส่วนท้ายของทางเดินอาหาร",
+            "การเจริญของเอ็มบริโอ",
+            "ภาพตัดไข่ไก่มีเอ็มบริโออยู่ในถุงใส มีถุงสีเหลืองและถุงสีฟ้าที่มีหลอดเลือด และมีเยื่อสีเขียวล้อมรอบ มีเส้นชี้หมายเลข 1 ถึง 4")
+
+
+LAYER_STEMS = {
+    "same layer as kidney": "หมายเลขใดคือโนโทคอร์ด ซึ่งมาจากเนื้อเยื่อชั้นเดียวกับไต",
+    "becomes kidney": "หมายเลขใดเจริญต่อไปเป็นไต",
+    "becomes brain": "หมายเลขใดเจริญต่อไปเป็นสมองและไขสันหลัง",
+    "lines lungs and pancreas": "หมายเลขใดเป็นต้นกำเนิดของเยื่อบุปอดและเซลล์ตับอ่อน",
+}
+
+
+@question_type("biology.posn2560_q93", display_name={"th": "อวัยวะที่เจริญจากเนื้อเยื่อเอ็มบริโอแต่ละชั้น"},
+               level=LEVEL, subject=SUBJECT, topic="การเจริญของเอ็มบริโอ")
+class GermLayerFates(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LAYER_PLATES), rng.choice(tuple(LAYER_STEMS))
+        return _numbered(
+            93, f"ภาพตัดขวางเอ็มบริโอของสัตว์มีกระดูกสันหลัง สีเดียวกันมาจากเนื้อเยื่อชั้นเดียวกันโดยประมาณ {LAYER_STEMS[case]}", spec,
+            q93.solve(case=case, parts=spec.parts), "picks",
+            "ectoderm อยู่ด้านนอกและให้ระบบประสาท endoderm บุทางเดินอาหาร ส่วน mesoderm อยู่ระหว่างสองชั้นนี้",
+            "การเจริญของเอ็มบริโอ",
+            "ภาพตัดขวางเอ็มบริโอทรงกลม มีท่อสีน้ำเงินด้านบน แท่งกลมสีแดงตรงกลาง ก้อนสีแดงสองข้าง และท่อสีเหลืองด้านล่าง มีเส้นชี้หมายเลข 1 ถึง 4")
+
+
+PLACENTA_STEMS = {
+    "brings food and oxygen": "หมายเลขใดนำออกซิเจนและสารอาหารจากรกไปยังเอ็มบริโอ",
+    "takes waste away": "หมายเลขใดนำคาร์บอนไดออกไซด์และยูเรียจากเอ็มบริโอมายังรก",
+    "exchange surface": "หมายเลขใดเป็นเนื้อเยื่อที่กั้นเลือดแม่กับเลือดเอ็มบริโอ และเป็นที่แลกเปลี่ยนสาร",
+    "mother's blood": "หมายเลขใดคือเลือดของแม่",
+}
+
+
+@question_type("biology.posn2560_q94", display_name={"th": "การแลกเปลี่ยนสารที่รก"},
+               level=LEVEL, subject=SUBJECT, topic="การเจริญของเอ็มบริโอ")
+class PlacentaParts(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PLACENTA_PLATES), rng.choice(tuple(PLACENTA_STEMS))
+        return _numbered(
+            94, f"ภาพตัดรกของสัตว์เลี้ยงลูกด้วยนม ลูกศรสีขาวแสดงทิศการไหลของเลือดในสายสะดือ {PLACENTA_STEMS[case]}", spec,
+            q94.solve(case=case, parts=spec.parts), "picks",
+            "เลือดแม่กับเลือดเอ็มบริโอไม่ผสมกัน ดูทิศการไหลว่าเข้าหาหรือออกจากเอ็มบริโอ",
+            "การเจริญของเอ็มบริโอ",
+            "ภาพตัดรกมีแอ่งเลือดด้านบน มีแขนงเนื้อเยื่อที่มีหลอดเลือดยื่นเข้าไป และสายสะดือด้านล่าง มีเส้นชี้หมายเลข 1 ถึง 4")
+
+
+STAGE_STEMS = {
+    "germ layers": "ภาพใดเป็นระยะที่สร้างเนื้อเยื่อเอ็มบริโอ (embryonic germ layer)",
+    "solid ball": "ภาพใดเป็นระยะมอรูลา",
+    "hollow ball": "ภาพใดเป็นระยะบลาสทูลา",
+    "one cell": "ภาพใดเป็นระยะไซโกต",
+}
+
+
+@question_type("biology.posn2560_q95", display_name={"th": "ระยะการเจริญของเอ็มบริโอ"},
+               level=LEVEL, subject=SUBJECT, topic="การเจริญของเอ็มบริโอ")
+class EmbryoStages(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(STAGE_PANELS), rng.choice(tuple(STAGE_STEMS))
+        return _panel(
+            95, f"ภาพตัดเอ็มบริโอสี่ระยะ {STAGE_STEMS[case]}", spec,
+            q95.solve(case=case, parts=spec.parts),
+            "ลำดับคือเซลล์เดียว ก้อนเซลล์ตัน ทรงกลมกลวง แล้วเซลล์จึงเคลื่อนเข้าด้านในจนเกิดเป็นชั้น",
+            "การเจริญของเอ็มบริโอ",
+            "ภาพตัดเอ็มบริโอสี่ช่อง A ถึง D เป็นเซลล์เดียว ก้อนเซลล์ตัน ทรงกลมกลวง และทรงกลมที่มีเซลล์สามสีเรียงเป็นชั้น")
+
+
+PAIR_STEMS = {
+    "mutualism": "ภาพใดมีความสัมพันธ์แบบ mutualism",
+    "commensalism": "ภาพใดมีความสัมพันธ์แบบ commensalism",
+    "parasitism": "ภาพใดมีความสัมพันธ์แบบ parasitism",
+    "competition": "ภาพใดมีความสัมพันธ์แบบ competition",
+}
+
+
+@question_type("biology.posn2560_q96", display_name={"th": "ความสัมพันธ์ระหว่างสิ่งมีชีวิตสองชนิด"},
+               level=LEVEL, subject=SUBJECT, topic="ความสัมพันธ์ระหว่างสิ่งมีชีวิต")
+class SpeciesPairs(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SPECIES_PANELS), rng.choice(tuple(PAIR_STEMS))
+        return _panel(
+            96, f"ภาพแสดงปมรากถั่วที่มี Rhizobium กล้วยไม้บนต้นไม้ใหญ่ ฝอยทองบนต้นไม้อื่น และพืชสองต้นที่ขึ้นเบียดกัน {PAIR_STEMS[case]}", spec,
+            q96.solve(case=case, parts=spec.parts),
+            "พิจารณาทีละฝ่ายว่าได้ประโยชน์ เสียประโยชน์ หรือไม่ได้รับผล",
+            "ความสัมพันธ์ระหว่างสิ่งมีชีวิต",
+            "ภาพสี่ช่อง A ถึง D เป็นรากที่มีปม กล้วยไม้เกาะลำต้น เถาสีส้มพันต้นไม้ และพืชสองต้นที่รากซ้อนกัน")
+
+
+AGE_STEMS = {
+    "grows fast": "ภาพใดมีแนวโน้มเพิ่มจำนวนเร็วที่สุด",
+    "holds steady": "ภาพใดมีแนวโน้มคงจำนวนใกล้เคียงเดิม",
+    "will shrink": "ภาพใดมีแนวโน้มลดจำนวนลง เพราะวัยเด็กน้อยกว่าวัยผู้ใหญ่",
+    "many incoming workers": "ภาพใดมีแรงงานชายย้ายเข้ามามาก",
+}
+
+
+@question_type("biology.posn2560_q97", display_name={"th": "โครงสร้างอายุของประชากร"},
+               level=LEVEL, subject=SUBJECT, topic="ประชากร")
+class AgeStructure(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(AGE_PANELS), rng.choice(tuple(AGE_STEMS))
+        return _panel(
+            97, f"โครงสร้างอายุของประชากรมนุษย์สี่แห่ง แกนนอนคือร้อยละของประชากรทั้งหมด {AGE_STEMS[case]}", spec,
+            q97.solve(case=case, parts=spec.parts),
+            "เทียบสัดส่วนวัยก่อนเจริญพันธุ์กับวัยที่สูงกว่า และเทียบเพศชายกับเพศหญิงในช่วงอายุเดียวกัน",
+            "ประชากร",
+            "กราฟแท่งโครงสร้างอายุสี่ช่อง A ถึง D แยกเพศชายสีน้ำเงินทางซ้ายและเพศหญิงสีแดงทางขวา")
+
+
+GROWTH_STEMS = {
+    "nearing K": "จุดหมายเลขใดประชากรยังเพิ่มอยู่ แต่อัตราการเพิ่มช้าลงเพราะเข้าใกล้ K",
+    "steepest": "จุดหมายเลขใดมีอัตราการเพิ่มประชากรสูงที่สุด",
+    "few parents": "จุดหมายเลขใดเพิ่มช้าเพราะยังมีสมาชิกน้อย",
+    "at K": "จุดหมายเลขใดมีอัตราการเกิดเท่ากับอัตราการตายโดยประมาณ",
+}
+
+
+@question_type("biology.posn2560_q98", display_name={"th": "การเพิ่มประชากรแบบลอจิสติก"},
+               level=LEVEL, subject=SUBJECT, topic="ประชากร")
+class LogisticGrowth(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GROWTH_GRAPHS), rng.choice(tuple(GROWTH_STEMS))
+        return _numbered(
+            98, f"กราฟการเพิ่มประชากรแบบลอจิสติก เส้นประ K คือ carrying capacity {GROWTH_STEMS[case]}", spec,
+            q98.solve(case=case, parts=spec.parts), "picks",
+            "ความชันของกราฟคืออัตราการเพิ่ม เทียบความชันของแต่ละจุดแล้วดูว่าอยู่ห่างจาก K เพียงใด",
+            "ประชากร",
+            "กราฟรูปตัว S ของจำนวนสมาชิกกับเวลา มีเส้นประ K ด้านบน และมีจุดหมายเลข 1 ถึง 4 บนเส้นกราฟ")
+
+
+WATER_STEMS = {
+    "by living things": "หมายเลขใดเป็นกระบวนการที่เกิดจากสิ่งมีชีวิต",
+    "from open water": "หมายเลขใดคือ evaporation",
+    "vapour to drops": "หมายเลขใดคือ condensation",
+    "falls": "หมายเลขใดคือ precipitation",
+}
+
+
+@question_type("biology.posn2560_q99", display_name={"th": "สิ่งมีชีวิตในวัฏจักรน้ำ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class WaterCycleLife(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WATER_CYCLES), rng.choice(tuple(WATER_STEMS))
+        return _numbered(
+            99, f"แผนภาพวัฏจักรน้ำ {WATER_STEMS[case]}", spec,
+            q99.solve(case=case, parts=spec.parts), "picks",
+            "ดูว่าลูกศรเริ่มจากที่ใด และน้ำเปลี่ยนสถานะหรือเพียงเคลื่อนที่",
+            "ระบบนิเวศ",
+            "ภาพทะเล ต้นไม้ ภูเขา และเมฆสองก้อนที่ก้อนหนึ่งมีฝนตก มีลูกศรและหมายเลข 1 ถึง 4")
+
+
+PYRAMID_STEMS = {
+    "mass in water": "ภาพใดเป็นพีระมิดมวลชีวภาพของแหล่งน้ำที่มีแพลงก์ตอนพืชเป็นผู้ผลิต",
+    "one tree": "ภาพใดเป็นพีระมิดจำนวนที่มีไม้ใหญ่ต้นเดียวเป็นผู้ผลิต",
+    "energy": "ภาพใดเป็นพีระมิดที่ไม่มีโอกาสหัวกลับ ไม่ว่าในระบบนิเวศใด",
+    "rice field": "ภาพใดเป็นพีระมิดจำนวนของนาข้าว",
+}
+
+
+@question_type("biology.posn2560_q100", display_name={"th": "พีระมิดทางนิเวศวิทยา"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class InvertedPyramids(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PYRAMID_PANELS), rng.choice(tuple(PYRAMID_STEMS))
+        return _panel(
+            100, f"พีระมิดทางนิเวศวิทยาสี่แบบ ตัวเลขด้านขวาคือค่าของแต่ละลำดับขั้นการกิน และความกว้างของแท่งไม่ได้เป็นสัดส่วนตรงกับค่า {PYRAMID_STEMS[case]}", spec,
+            q100.solve(case=case, parts=spec.parts),
+            "ดูหน่วยก่อนว่าเป็นจำนวน มวล หรือพลังงาน แล้วเทียบผู้ผลิตกับผู้บริโภคลำดับแรก",
+            "ระบบนิเวศ",
+            "พีระมิดสี่ช่อง A ถึง D แต่ละช่องมีสี่ชั้น พร้อมตัวเลขและหน่วยทางด้านขวา")

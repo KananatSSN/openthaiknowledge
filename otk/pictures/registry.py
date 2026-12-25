@@ -40,6 +40,8 @@ from otk.sets.physics.m3.waves import WAVE_SPECS
 from otk.sets._support.science_skills import EXPERIMENT_CHARTS
 from otk.sets._support import life_earth_diagrams as led
 from otk.sets._support import diversity_diagrams as diversity
+from otk.sets._support import ecology_diagrams as ecology
+from otk.sets._support import embryo_diagrams as embryos
 from otk.sets._support import gene_diagrams as genes
 from otk.sets._support import homeostasis_diagrams as homeostasis
 from otk.sets._support import nerve_diagrams as nerves
@@ -265,6 +267,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (reproduction.TUBULE_PLATES, "reproduction_pictures:make_sperm_line"),
     (reproduction.GONAD_PLATES, "reproduction_pictures:make_gonad_hormones"),
     (reproduction.SPERM_CELL_PANELS, "reproduction_pictures:make_sperm_chromosomes"),
+    # Blastulas, hen's egg, germ layers, placenta and stages: embryo_pictures.py
+    (embryos.BLASTULA_PANELS, "embryo_pictures:make_blastula_kinds"),
+    (embryos.EGG_PLATES, "embryo_pictures:make_chick_egg"),
+    (embryos.LAYER_PLATES, "embryo_pictures:make_germ_layers"),
+    (embryos.PLACENTA_PLATES, "embryo_pictures:make_placenta"),
+    (embryos.STAGE_PANELS, "embryo_pictures:make_embryo_stages"),
+    # Species pairs, populations, water cycle and pyramids: ecology_pictures.py
+    (ecology.SPECIES_PANELS, "ecology_pictures:make_species_pairs"),
+    (ecology.AGE_PANELS, "ecology_pictures:make_age_structure"),
+    (ecology.GROWTH_GRAPHS, "ecology_pictures:make_logistic_growth"),
+    (ecology.WATER_CYCLES, "ecology_pictures:make_water_cycle"),
+    (ecology.PYRAMID_PANELS, "ecology_pictures:make_pyramids"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

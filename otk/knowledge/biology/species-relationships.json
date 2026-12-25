@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความสัมพันธ์ระหว่างสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.species_relationships.procedure",
+      "kind": "procedure",
+      "title": "ความสัมพันธ์ระหว่างสิ่งมีชีวิตสองชนิด",
+      "statement": "mutualism ได้ประโยชน์ทั้งคู่ commensalism ได้ฝ่ายเดียวโดยอีกฝ่ายไม่เสีย parasitism ได้ฝ่ายหนึ่งเสียฝ่ายหนึ่ง competition เสียทั้งคู่",
+      "steps": [
+        "ดูผลต่อแต่ละฝ่าย",
+        "จับคู่กับชื่อความสัมพันธ์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 96
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q96"
+      ],
+      "note": "Recast on four original scenes."
+    }
+  ]
+}

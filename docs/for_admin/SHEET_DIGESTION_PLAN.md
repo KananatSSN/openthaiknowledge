@@ -59,11 +59,11 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2560 bank — in progress, 90/130, 2026-12-25
+### Biology POSN 2560 bank — in progress, 100/130, 2026-12-25
 
 - Branch: `digest/posn2560-biology`, here and in the bank repository.
 - Source: `biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf`, 26 pages, 130 multiple-choice questions, no answer key. The Thai text layer is garbled, so pages are read as renders.
-- **90/130 done:** questions 1–90 (PDF page 2 to part of page 20). Next: page 20, from question 91 (animal embryos and the placenta, then ecology).
+- **100/130 done:** questions 1–100 (PDF page 2 to page 21). Next: page 22, from question 101.
 - `docs/for_admin/sheet_digestion_biology2560.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 
 ### Chemistry POSN 2562 bank — complete, 2026-12-09
@@ -3948,4 +3948,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten solvers, generators and knowledge units on plant transport, osmosis and human reproduction; questions 1–90 are complete.
 - Ten new plate families: `otk/pictures/transport_pictures.py` (sap flow, nutrient shortage, water loss, onion skin, potato strips) and `otk/pictures/reproduction_pictures.py` (ovary, pregnancy hormones, sperm line, hormone sources, sperm chromosomes). The water-loss and hormone curves and the potato masses are illustrative, not measurements.
 - Paper problems: q81's ง is loosely worded; q86's ข can be argued, as small follicles remain in pregnancy; q87's ค is recorded although the placenta makes nearly all the progesterone by month 5.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-25 — POSN 2560 biology, wave 10 (questions 91–100)
+
+- Ten solvers, generators and knowledge units on animal embryos, the placenta, populations and ecosystems; questions 1–100 are complete.
+- Ten new plate families: `otk/pictures/embryo_pictures.py` (blastulas, hen's egg, germ layers, placenta, embryo stages) and `otk/pictures/ecology_pictures.py` (species pairs, age structure, logistic growth, water cycle, pyramids). The age groups, growth curve and pyramid amounts are illustrative, not measurements.
+- Paper problem: q97's ก (birth and death) would also be right if it said rates; ข (age structure) is recorded.
 - Targeted batch run; the full suite was not, as no shared code changed.

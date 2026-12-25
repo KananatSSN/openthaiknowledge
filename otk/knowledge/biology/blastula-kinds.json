@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเจริญของเอ็มบริโอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.blastula_kinds.procedure",
+      "kind": "procedure",
+      "title": "บลาสทูลาของสัตว์ต่างกลุ่ม",
+      "statement": "บลาสโทซิสต์ของสัตว์เลี้ยงลูกด้วยนมมี inner cell mass และเซลล์ชั้นนอก ไข่แดงที่มากขึ้นทำให้การแบ่งเซลล์จำกัดอยู่ด้านบน",
+      "steps": [
+        "ดูปริมาณไข่แดง",
+        "ดูว่ามีกลุ่มเซลล์ด้านในหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 91
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q91"
+      ],
+      "note": "Recast on four original embryos."
+    }
+  ]
+}
