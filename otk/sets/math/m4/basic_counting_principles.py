@@ -379,3 +379,46 @@ class DigitConditionNumbersM4(WordProblem):
                     f"ให้มีเลข {d} {word} {r} หลัก จะสร้างได้ทั้งหมดกี่จำนวน")
         return MathDraw("", str(ans), prompt=stem, variant=kind,
                         distractors=_story.keep(*pool, answer=ans, lo=1)[:3])
+
+
+def triples_weighted(p: int, n: int, lo: int) -> int:
+    """Whole-number (a, b, c), each at least ``lo``, with pa + b + c = n."""
+    # for each a, b runs from lo to what is left with c = lo
+    return sum(n - p * a - 2 * lo + 1 for a in range(lo, (n - 2 * lo) // p + 1))
+
+
+def triples_tied(k: int, m: int, n: int, lo: int = 1) -> int:
+    """Whole-number (a, b, c), each at least ``lo``, with a = kb and a + b + mc ≤ n."""
+    return sum((n - (k + 1) * b) // m - lo + 1 for b in range(lo, (n - m * lo) // (k + 1) + 1))
+
+
+@question_type("math.integer_triples_count_m4", display_name={"th": "นับสามสิ่งอันดับของจำนวนเต็มตามสมการและอสมการ"},
+               level={"th": "ม.4"}, topic=_COUNT_TOPIC)
+class IntegerTriplesCountM4(WordProblem):
+    """Count whole-number triples by running through the variable with the largest coefficient."""
+    PROVENANCE = Provenance("adapted", sources=(
+        "openthaiknowledge-bank/mathematics/level/upper-secondary/78-PAT1-.-.-54.pdf, ข้อ 24",
+        "openthaiknowledge-bank/mathematics/level/upper-secondary/79-PAT1-.-.-55.pdf, ข้อ 41"))
+
+    def expr(self, rng: Random):
+        if rng.random() < 0.5:
+            p, lo = rng.randint(2, 5), rng.randint(0, 1)
+            n = rng.randint(2 * p + 3, 4 * p + 6)
+            ans = triples_weighted(p, n, lo)
+            kind = "จำนวนเต็มบวก" if lo else "จำนวนเต็มที่ไม่เป็นลบ"
+            # Zero allowed or shut out by mistake; the coefficient ignored; one case missed.
+            pool = (triples_weighted(p, n, 1 - lo), triples_weighted(1, n, lo), ans - (n - p * lo - 2 * lo + 1),
+                    (n - 2 * lo) // p + 1 - lo)
+            stem = (f"ให้ a, b และ c เป็น{kind} ที่สอดคล้องกับ {p}a + b + c = {n} "
+                    f"จำนวนสามสิ่งอันดับ (a, b, c) ทั้งหมดเท่ากับเท่าใด")
+            return MathDraw("", str(ans), prompt=stem, variant="equation",
+                            distractors=_story.keep(*pool, answer=ans, lo=1)[:3])
+        k, m = rng.randint(2, 6), rng.randint(2, 5)
+        n = rng.randint(2 * (k + 1) + m, 5 * (k + 1) + m)
+        ans = triples_tied(k, m, n)
+        # Zero allowed; ≤ read as <; a counted as (k − 1)b in the sum; only the values of b counted.
+        pool = (triples_tied(k, m, n, 0), triples_tied(k, m, n - 1), triples_tied(k - 1, m, n), (n - m) // (k + 1))
+        stem = (f"ให้ a, b และ c เป็นจำนวนเต็มบวก ที่สอดคล้องกับ a = {k}b และ a + b + {m}c ≤ {n} "
+                f"จำนวนสามสิ่งอันดับ (a, b, c) ทั้งหมดเท่ากับเท่าใด")
+        return MathDraw("", str(ans), prompt=stem, variant="bound",
+                        distractors=_story.keep(*pool, answer=ans, lo=1)[:3])

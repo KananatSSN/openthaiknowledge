@@ -534,7 +534,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
     (B, "ม.1", "แยกตัวประกอบเฉพาะ"): (
         ("factor_tree_m1", "prime_factorization"),
         ("count_divisors",),
-        ("largest_prime_factor", "prime_factor_word_m1"),
+        ("largest_prime_factor", "prime_factor_word_m1", "remainder_conditions_m1"),
     ),
     (B, "ม.1", "จำนวนตรรกยะ"): (
         ("fraction_number_line_m1", "largest_rational",
@@ -839,7 +839,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("arrange_in_row_m4", "codes_with_repeats_m4", "numbers_no_repeat_m4", "side_by_side_m4",
          "round_trip_routes_m4"),
         ("choose_group_m4", "even_numbers_count_m4", "linear_solution_count_m4",
-         "adjacent_colour_rows_m4", "digit_condition_numbers_m4"),
+         "adjacent_colour_rows_m4", "digit_condition_numbers_m4", "integer_triples_count_m4"),
     ),
     (B, "ม.4", "ความน่าจะเป็นของเหตุการณ์"): (
         ("sample_space_m4", "card_from_deck_m4", "at_least_one_head_m4"),

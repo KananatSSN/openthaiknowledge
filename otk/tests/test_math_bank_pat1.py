@@ -3,7 +3,8 @@
 Linear programming is re-solved by scanning a fine grid of the region; the price
 stories by brute force over every pair of counts; the adjugate through SymPy; the rows of
 beads and the digit conditions by listing every row; squares adding to 0 by scanning whole numbers;
-roots and sin x cos x by floating-point values of the printed expressions.
+roots and sin x cos x by floating-point values of the printed expressions;
+integer triples and remainder conditions by trying every whole number.
 Each drawn question is re-derived from the numbers printed in its own stem.
 The source exams' answers are pinned.
 """
@@ -19,6 +20,7 @@ from itertools import permutations, product
 import pytest
 
 from otk.core import REGISTRY, generate
+from otk.sets.math.m1 import prime_factorisation as pf
 from otk.sets.math.m4 import basic_counting_principles as bc
 from otk.sets.math.m4 import equations_of_lines as el
 from otk.sets.math.m5 import matrices as mx
@@ -28,7 +30,8 @@ sympy = pytest.importorskip("sympy")
 
 KEYS = ("math.linear_programming_m4", "math.linear_solution_count_m4", "math.adjugate_m5",
         "math.adjacent_colour_rows_m4", "math.digit_condition_numbers_m4", "math.squares_sum_zero_m4",
-        "math.compare_roots_m5", "math.sin_cos_product_m5")
+        "math.compare_roots_m5", "math.sin_cos_product_m5",
+        "math.integer_triples_count_m4", "math.remainder_conditions_m1")
 
 
 def brute_pairs(a: int, b: int, c: int) -> list[tuple[int, int]]:
@@ -52,6 +55,12 @@ def test_exam_answers():
     # PAT 1 (มี.ค. 2556/25): √(7∛5) > √(5∛7) > ∛(7√5) > ∛(5√7).
     sixth = [rx._nested_root(*f)[1] for f in ((2, 3, 7, 5), (2, 3, 5, 7), (3, 2, 7, 5), (3, 2, 5, 7))]
     assert sixth == sorted(sixth, reverse=True) == [1715, 875, 245, 175]
+    # PAT 1 (ธ.ค. 2554/24): a = 10b and a + 2b + 3c ≤ 50, the same as a' = 11b and a' + b + 3c ≤ 50.
+    assert bc.triples_tied(11, 3, 50) == 24
+    # PAT 1 (มี.ค. 2555/41): 2a + (b + c + d) = 4 without negatives; d = 0 to 4 leaves 2a + b + c = 4 − d.
+    assert sum(bc.triples_weighted(2, 4 - d, 0) for d in range(5)) == 22
+    # PAT 1 (มี.ค. 2555/47): 1059, 1417 and 2312 leave 164 when divided by 179.
+    assert pf.largest_equal_remainder((1059, 1417, 2312)) == (179, 164)
     # PAT 1 (ก.พ. 2562/13): 5x + 7y = 287 has 8 solutions, 43 to 57 sweets.
     sols = bc.positive_solutions(5, 7, 287)
     assert sorted(sols) == sorted(brute_pairs(5, 7, 287)) and len(sols) == 8
@@ -237,3 +246,34 @@ def test_drawn_sin_cos_products_re_derived(seed):
         code = code.replace(r"\sin^3 x", "s**3").replace(r"\cos^3 x", "c**3").replace(r"\sin x \cos x", "s*c")
         code = code.replace(r"\sin x", "s").replace(r"\cos x", "c").replace("^2", "**2")
         assert abs(eval(code, {"s": s, "c": c}) - float(_value(_answer(q)))) < 1e-9
+
+
+@pytest.mark.parametrize("seed", range(60))
+def test_drawn_integer_triples_re_derived(seed):
+    q = generate("math.integer_triples_count_m4", random.Random(seed))
+    stem = _stem(q)
+    lo = 0 if "ไม่เป็นลบ" in stem else 1
+    if "≤" in stem:
+        k, m, n = map(int, re.search(r"a = (\d+)b และ a \+ b \+ (\d+)c ≤ (\d+)", stem).groups())
+        fits = lambda a, b, c: a == k * b and a + b + m * c <= n
+    else:
+        p, n = map(int, re.search(r"(\d+)a \+ b \+ c = (\d+)", stem).groups())
+        fits = lambda a, b, c: p * a + b + c == n
+    span = range(lo, n + 1)
+    assert int(_answer(q)) == sum(fits(a, b, c) for a in span for b in span for c in span)
+
+
+@pytest.mark.parametrize("seed", range(60))
+def test_drawn_remainder_conditions_re_derived(seed):
+    q = generate("math.remainder_conditions_m1", random.Random(seed))
+    stem = _stem(q)
+    nums = [int(v) for v in re.findall(r"\d+", stem)]
+    if "d + r" in stem:
+        d = max(d for d in range(1, nums[0]) if len({v % d for v in nums[:3]}) == 1)
+        want = d + nums[0] % d
+    elif "เท่ากันทุกครั้ง" in stem:
+        c, *by, r = nums
+        want = next(n for n in range(c + 1, 5000) if all(n % v == r for v in by))
+    else:
+        want = next(n for n in range(1, 5000) if all(n % v == r for v, r in zip(nums[:3], nums[3:])))
+    assert int(_answer(q)) == want

@@ -514,9 +514,14 @@
     },
     {
      "tag": "PMC 2568 ม.ต้น/36"
+    },
+    {
+     "tag": "PAT 1 (มี.ค. 2555/47)"
     }
    ],
-   "covered_by": []
+   "covered_by": [
+    "math.remainder_conditions_m1"
+   ]
   },
   {
    "id": "math.entrance.periodic-schedule-total",
@@ -850,6 +855,12 @@
     },
     {
      "tag": "PAT 1 (มี.ค. 2557/30)"
+    },
+    {
+     "tag": "PAT 1 (มี.ค. 2555/49)"
+    },
+    {
+     "tag": "PAT 1 (ต.ค. 2555/42)"
     }
    ],
    "covered_by": [
@@ -910,6 +921,9 @@
     },
     {
      "tag": "วิชาสามัญ คณิตศาสตร์ 2 (มี.ค. 2563/18)"
+    },
+    {
+     "tag": "PAT 1 (ต.ค. 2555/25)"
     }
    ],
    "covered_by": [
