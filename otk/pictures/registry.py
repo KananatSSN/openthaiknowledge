@@ -44,7 +44,9 @@ from otk.sets._support import gene_diagrams as genes
 from otk.sets._support import homeostasis_diagrams as homeostasis
 from otk.sets._support import nerve_diagrams as nerves
 from otk.sets._support import photosynthesis_diagrams as photosynthesis
+from otk.sets._support import reproduction_diagrams as reproduction
 from otk.sets._support import tissue_diagrams as tissues
+from otk.sets._support import transport_diagrams as transport
 from otk.sets._support import physiology_diagrams as body
 from otk.sets._support import plant_diagrams as plants
 from otk.sets._support import process_diagrams as processes
@@ -251,6 +253,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (photosynthesis.SPECTRUM_GRAPHS, "photosynthesis_pictures:make_pigment_spectra"),
     (photosynthesis.SUGAR_ROUTES, "photosynthesis_pictures:make_sugar_route"),
     (photosynthesis.LEAF_PAIRS, "photosynthesis_pictures:make_leaf_pair"),
+    # Sap, nutrients, water loss, onion skin and potato: transport_pictures.py
+    (transport.SAP_PLATES, "transport_pictures:make_sap_flow"),
+    (transport.NUTRIENT_PANELS, "transport_pictures:make_nutrient_shortage"),
+    (transport.WATER_LOSS_GRAPHS, "transport_pictures:make_water_loss"),
+    (transport.ONION_PANELS, "transport_pictures:make_onion_cells"),
+    (transport.POTATO_PANELS, "transport_pictures:make_potato_strips"),
+    # Ovary, pregnancy, sperm and sex hormones: reproduction_pictures.py
+    (reproduction.OVARY_PLATES, "reproduction_pictures:make_ovary"),
+    (reproduction.HORMONE_GRAPHS, "reproduction_pictures:make_pregnancy_hormones"),
+    (reproduction.TUBULE_PLATES, "reproduction_pictures:make_sperm_line"),
+    (reproduction.GONAD_PLATES, "reproduction_pictures:make_gonad_hormones"),
+    (reproduction.SPERM_CELL_PANELS, "reproduction_pictures:make_sperm_chromosomes"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

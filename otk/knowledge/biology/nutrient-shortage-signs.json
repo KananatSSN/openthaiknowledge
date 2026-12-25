@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงในพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.nutrient_shortage_signs.procedure",
+      "kind": "procedure",
+      "title": "อาการขาดธาตุอาหารของพืช",
+      "statement": "ไนโตรเจน ฟอสฟอรัส และแมกนีเซียมเคลื่อนย้ายได้ดี อาการขาดจึงเริ่มที่ใบแก่ ส่วนกำมะถันเคลื่อนย้ายได้น้อย อาการจึงเริ่มที่ใบอ่อน",
+      "steps": [
+        "ดูว่าใบแก่หรือใบอ่อนแสดงอาการก่อน",
+        "ดูสีของใบและเส้นใบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 82
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q82"
+      ],
+      "note": "Recast on four original plants."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบสืบพันธุ์ของมนุษย์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.ovary_structures.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างในรังไข่",
+      "statement": "หลังตกไข่ ฟอลลิเคิลที่เหลือเป็น corpus luteum ซึ่งคงอยู่เมื่อตั้งครรภ์ หากไม่ตั้งครรภ์จะสลายเป็น corpus albicans",
+      "steps": [
+        "ไล่ลำดับการเจริญของฟอลลิเคิล",
+        "ดูว่าการตกไข่เกิดขึ้นหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 86
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q86"
+      ],
+      "note": "Small follicles also remain in pregnancy, so the choice with 1, 3 and 4 can be argued."
+    }
+  ]
+}

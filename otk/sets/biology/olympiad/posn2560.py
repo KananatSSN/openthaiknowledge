@@ -40,8 +40,14 @@ from otk.sets._support.process_diagrams import (
     CELL_JUNCTIONS, INHERITANCE_CROSSES, MODES, POLYGENE_BARS, POLYMER_PANELS, RESPIRATION_MAPS,
     STEROID_PANELS, TRANSPORT_PANELS,
 )
+from otk.sets._support.reproduction_diagrams import (
+    GONAD_PLATES, HORMONE_GRAPHS, OVARY_PLATES, SPERM_CELL_PANELS, TUBULE_PLATES,
+)
 from otk.sets._support.tissue_diagrams import (
     ORGAN_PANELS, PHLOEM_PLATES, ROOT_PLATES, STEM_SECTORS, WALL_PANELS,
+)
+from otk.sets._support.transport_diagrams import (
+    NUTRIENT_PANELS, ONION_PANELS, POTATO_PANELS, SAP_PLATES, WATER_LOSS_GRAPHS,
 )
 from otk.sheets.posn2560_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19,
@@ -50,6 +56,7 @@ from otk.sheets.posn2560_biology import (
     q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
     q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
     q71, q72, q73, q74, q75, q76, q77, q78, q79, q80,
+    q81, q82, q83, q84, q85, q86, q87, q88, q89, q90,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -2030,3 +2037,214 @@ class SunAndShadeLeaf(_Base):
             "ใบกลางแจ้งได้แสงเกินพอ จึงมี palisade หลายชั้นและมีสารป้องกันแสง ส่วนใบในร่มปรับตัวให้รับแสงได้มากขึ้น",
             "การสังเคราะห์ด้วยแสง",
             (spec.asset_id, "ภาพตัดขวางใบสองใบ A และ B มาตราส่วนเดียวกัน ใบหนึ่งหนามี palisade สองชั้น อีกใบบางมีชั้นเดียว"))
+
+# ---- wave 9 -----------------------------------------------------------------
+
+SAP_STEMS = {
+    "pushed by pressure": "หมายเลขใดเกิดจากความแตกต่างของแรงดันระหว่างแหล่งสร้างกับแหล่งรับ",
+    "uses energy at the source": "หมายเลขใดคือการนำซูโครสเข้าสู่ phloem ที่แหล่งสร้าง",
+    "osmosis from xylem": "หมายเลขใดคือการออสโมซิสที่ทำให้แรงดันใน phloem ด้านแหล่งสร้างสูงขึ้น",
+    "sugar to the sink": "หมายเลขใดคือการนำซูโครสออกไปใช้หรือสะสมที่แหล่งรับ",
+}
+
+
+@question_type("biology.posn2560_q81", display_name={"th": "การลำเลียงใน phloem"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงในพืช")
+class SapFlow(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SAP_PLATES), rng.choice(tuple(SAP_STEMS))
+        return _numbered(
+            81, f"แผนภาพแสดงการลำเลียงจากเซลล์ใบไปยังเซลล์ราก {SAP_STEMS[case]}", spec,
+            q81.solve(case=case, parts=spec.parts), "picks",
+            "น้ำตาลที่เข้ามาทำให้น้ำออสโมซิสตาม แรงดันด้านแหล่งสร้างจึงสูงกว่าด้านแหล่งรับ",
+            "การลำเลียงในพืช",
+            "ภาพท่อ xylem และ phloem ตั้งคู่กัน มีเซลล์ใบด้านบนและเซลล์รากด้านล่าง มีลูกศรหมายเลข 1 ถึง 4")
+
+
+NUTRIENT_STEMS = {
+    "young leaves first": "ภาพใดคือพืชที่ขาดกำมะถัน ซึ่งเคลื่อนย้ายออกจากใบแก่ได้น้อย",
+    "old leaves, all over": "ภาพใดคือพืชที่ขาดไนโตรเจน ซึ่งเคลื่อนย้ายจากใบแก่ไปเลี้ยงใบอ่อนได้ดี",
+    "old leaves, between veins": "ภาพใดคือพืชที่ขาดแมกนีเซียม ทำให้ใบเหลืองเฉพาะระหว่างเส้นใบ",
+    "purple and stunted": "ภาพใดคือพืชที่ขาดฟอสฟอรัส ทำให้ต้นแคระแกร็นและสะสมแอนโทไซยานิน",
+}
+
+
+@question_type("biology.posn2560_q82", display_name={"th": "อาการขาดธาตุอาหารของพืช"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงในพืช")
+class NutrientShortage(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(NUTRIENT_PANELS), rng.choice(tuple(NUTRIENT_STEMS))
+        return _panel(
+            82, f"พืชชนิดเดียวกันสี่ต้นขาดธาตุอาหารต่างกัน {NUTRIENT_STEMS[case]}", spec,
+            q82.solve(case=case, parts=spec.parts),
+            "ธาตุที่เคลื่อนย้ายได้ดีแสดงอาการที่ใบแก่ก่อน ธาตุที่เคลื่อนย้ายได้น้อยแสดงอาการที่ใบอ่อนก่อน",
+            "การลำเลียงในพืช",
+            "ภาพต้นพืชสี่ช่อง A ถึง D ต่างกันที่สีของใบล่าง ใบบน เส้นใบ และขนาดของต้น")
+
+
+WATER_LOSS_STEMS = {
+    "windy and sunny": "ไม้ยืนต้นที่ได้น้ำพอ ในวันแดดจัดและมีลมพัด",
+    "damp and cloudy": "ไม้ยืนต้นที่ได้น้ำพอ ในวันครึ้มที่อากาศชื้นและลมสงบ",
+    "short of water": "ไม้ยืนต้นที่ได้น้ำไม่พอ จนปากใบปิดบางส่วนในช่วงเที่ยง",
+    "opens at night": "กล้วยไม้ที่สังเคราะห์ด้วยแสงแบบ CAM",
+}
+
+
+@question_type("biology.posn2560_q83", display_name={"th": "อัตราการคายน้ำในรอบวัน"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงในพืช")
+class WaterLossDay(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WATER_LOSS_GRAPHS), rng.choice(tuple(WATER_LOSS_STEMS))
+        return _numbered(
+            83, f"กราฟแสดงอัตราการคายน้ำของพืชในรอบวัน เส้นหมายเลขใดเป็นของ {WATER_LOSS_STEMS[case]}", spec,
+            q83.solve(case=case, parts=spec.parts), "picks",
+            "แสง ลม และอากาศแห้งเพิ่มการคายน้ำ ส่วนการปิดปากใบลดการคายน้ำ พืช CAM เปิดปากใบคนละเวลากับพืชทั่วไป",
+            "การลำเลียงในพืช",
+            "กราฟอัตราการคายน้ำตั้งแต่ 0:00 ถึง 24:00 มีเส้นโค้งสี่เส้นหมายเลข 1 ถึง 4 พื้นหลังแยกกลางวันกับกลางคืน")
+
+
+ONION_STEMS = {
+    "0.1% glucose": "ภาพใดอยู่ในสารละลายกลูโคส 0.1% ซึ่งเห็นเหมือนอยู่ในน้ำกลั่น เพราะเป็น hypotonic ต่อเซลล์",
+    "equal to the sap": "ภาพใดอยู่ในสารละลาย isotonic จนโพรโทพลาสต์เพิ่งเริ่มแยกจากมุมของผนังเซลล์",
+    "0.5 M": "ภาพใดอยู่ในสารละลาย hypertonic ที่ทำให้โพรโทพลาสต์เหลือปริมาตรราว 60%",
+    "1.0 M": "ภาพใดอยู่ในสารละลาย hypertonic ที่ทำให้โพรโทพลาสต์เหลือปริมาตรราว 30%",
+}
+
+
+@question_type("biology.posn2560_q84", display_name={"th": "เซลล์หอมแดงในสารละลาย"},
+               level=LEVEL, subject=SUBJECT, topic="การเคลื่อนที่ของสารผ่านเซลล์")
+class OnionCells(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ONION_PANELS), rng.choice(tuple(ONION_STEMS))
+        return _panel(
+            84, f"เนื้อเยื่อผิวหอมแดงถูกแช่ในสารละลายสี่ชนิดจนน้ำหยุดเคลื่อนที่สุทธิ {ONION_STEMS[case]}", spec,
+            q84.solve(case=case, parts=spec.parts),
+            "ผนังเซลล์คงรูปเดิม ให้ดูว่าส่วนสีม่วงดันผนังอยู่เต็มเซลล์หรือหดออกจากผนังมากเพียงใด",
+            "การเคลื่อนที่ของสารผ่านเซลล์",
+            "ภาพจากกล้องจุลทรรศน์สี่ช่อง A ถึง D แสดงเซลล์ผิวหอมแดงที่ส่วนสีม่วงเต็มเซลล์หรือหดตัวต่างกัน")
+
+
+POTATO_STEMS = {
+    "distilled": "ภาพใดคือชิ้นที่แช่ในน้ำกลั่น",
+    "0.2 M": "ภาพใดคือชิ้นที่แช่ในซูโครส 0.2 mol/L ซึ่งเจือจางกว่าในเซลล์เล็กน้อย",
+    "0.4 M": "ภาพใดคือชิ้นที่แช่ในซูโครส 0.4 mol/L ซึ่งเข้มข้นกว่าในเซลล์เล็กน้อย",
+    "0.6 M": "ภาพใดคือชิ้นที่แช่ในซูโครส 0.6 mol/L ซึ่งเข้มข้นกว่าในเซลล์มาก",
+}
+
+
+@question_type("biology.posn2560_q85", display_name={"th": "มวลของมันฝรั่งในสารละลาย"},
+               level=LEVEL, subject=SUBJECT, topic="การเคลื่อนที่ของสารผ่านเซลล์")
+class PotatoStrips(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(POTATO_PANELS), rng.choice(tuple(POTATO_STEMS))
+        return _panel(
+            85, f"มันฝรั่งสี่ชิ้นหนักชิ้นละ 5.00 g แช่ในน้ำกลั่นหรือสารละลายซูโครส 0.2, 0.4 หรือ 0.6 mol/L นาน 2 ชั่วโมงแล้วชั่ง {POTATO_STEMS[case]}", spec,
+            q85.solve(case=case, parts=spec.parts),
+            "น้ำเคลื่อนที่สุทธิไปทางที่มีตัวละลายเข้มข้นกว่า เทียบมวลที่ชั่งได้กับ 5.00 g",
+            "การเคลื่อนที่ของสารผ่านเซลล์",
+            "ภาพสี่ช่อง A ถึง D แสดงชิ้นมันฝรั่งในบีกเกอร์และค่าที่อ่านได้จากเครื่องชั่งหลังแช่")
+
+
+OVARY_STEMS = {
+    "kept in pregnancy": "หมายเลขใดสร้างโพรเจสเทอโรนหลังการตกไข่ และคงอยู่ต่อเมื่อตั้งครรภ์",
+    "old scar": "หมายเลขใดคือแผลเป็นที่เหลือจาก corpus luteum ของรอบก่อน",
+    "leaves the ovary": "หมายเลขใดไม่พบขณะตั้งครรภ์ 5 เดือน เพราะการตกไข่หยุดลง",
+    "grows with FSH": "หมายเลขใดคือฟอลลิเคิลที่กำลังเจริญและยังไม่มีการตกไข่",
+}
+
+
+@question_type("biology.posn2560_q86", display_name={"th": "โครงสร้างในรังไข่"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบสืบพันธุ์ของมนุษย์")
+class OvaryParts(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(OVARY_PLATES), rng.choice(tuple(OVARY_STEMS))
+        return _numbered(
+            86, f"ภาพตัดรังไข่รวมโครงสร้างที่พบในระยะต่าง ๆ {OVARY_STEMS[case]}", spec,
+            q86.solve(case=case, parts=spec.parts), "picks",
+            "ไล่ลำดับจากฟอลลิเคิลที่กำลังเจริญ การตกไข่ corpus luteum แล้วจึงเป็นแผลเป็น",
+            "ระบบสืบพันธุ์ของมนุษย์",
+            "ภาพตัดรังไข่มีฟอลลิเคิลหลายขนาด เซลล์ไข่ที่หลุดออกมา ก้อนสีเหลือง และก้อนสีขาว มีเส้นชี้หมายเลข 1 ถึง 4")
+
+
+PREGNANCY_STEMS = {
+    "early progesterone": "โพรเจสเทอโรนจาก corpus luteum ซึ่งรักษาผนังมดลูกในช่วงแรกของการตั้งครรภ์",
+    "progesterone at month 5": "โพรเจสเทอโรนจากรก ซึ่งรักษาผนังมดลูกในเดือนที่ 5",
+    "from the embryo": "hCG ซึ่งกระตุ้นให้ corpus luteum ทำงานต่อในช่วงแรก",
+    "held down": "FSH ซึ่งถูกยับยั้งตลอดการตั้งครรภ์",
+}
+
+
+@question_type("biology.posn2560_q87", display_name={"th": "ฮอร์โมนระหว่างตั้งครรภ์"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบสืบพันธุ์ของมนุษย์")
+class PregnancyHormones(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(HORMONE_GRAPHS), rng.choice(tuple(PREGNANCY_STEMS))
+        return _numbered(
+            87, f"กราฟแสดงระดับฮอร์โมนโดยประมาณนับจากประจำเดือนครั้งสุดท้าย เส้นหมายเลขใดคือ {PREGNANCY_STEMS[case]}", spec,
+            q87.solve(case=case, parts=spec.parts), "picks",
+            "corpus luteum เกิดทันทีหลังตกไข่ ส่วนรกต้องใช้เวลาเจริญก่อนจึงรับหน้าที่ต่อ",
+            "ระบบสืบพันธุ์ของมนุษย์",
+            "กราฟระดับฮอร์โมนตั้งแต่สัปดาห์ 0 ถึง 40 มีเส้นโค้งสี่เส้นหมายเลข 1 ถึง 4 และแถบแสดงเดือนที่ 5")
+
+
+SPERM_STEMS = {
+    "mitosis": "เซลล์หมายเลขใดแบ่งแล้วได้เซลล์ที่มีโครโมโซมชุดเดิม เทียบได้กับการแบ่งตัวของพารามีเซียม",
+    "meiosis I": "เซลล์หมายเลขใดแบ่งแบบไมโอซิส I แยกฮอมอโลกัสโครโมโซมออกจากกัน",
+    "meiosis II": "เซลล์หมายเลขใดแบ่งแบบไมโอซิส II แยกซิสเตอร์โครมาทิดออกจากกัน",
+    "no division": "เซลล์หมายเลขใดไม่แบ่งเซลล์อีก แต่เปลี่ยนรูปร่างเป็นอสุจิ",
+}
+
+
+@question_type("biology.posn2560_q88", display_name={"th": "การแบ่งเซลล์ในหลอดสร้างอสุจิ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบสืบพันธุ์ของมนุษย์")
+class SpermLine(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TUBULE_PLATES), rng.choice(tuple(SPERM_STEMS))
+        return _numbered(
+            88, f"ภาพตัดผนังหลอดสร้างอสุจิ ด้านล่างคือขอบนอกของหลอด {SPERM_STEMS[case]}", spec,
+            q88.solve(case=case, parts=spec.parts), "picks",
+            "เซลล์เริ่มต้นอยู่ชิดขอบนอก แล้วเลื่อนเข้าหาช่องกลางหลอดเมื่อแบ่งตัวไปทีละขั้น",
+            "ระบบสืบพันธุ์ของมนุษย์",
+            "ภาพตัดผนังหลอดสร้างอสุจิมีเซลล์เรียงเป็นชั้นจากขอบนอกถึงช่องกลางที่มีอสุจิ มีเส้นชี้หมายเลข 1 ถึง 4")
+
+
+GONAD_STEMS = {
+    "testosterone": "หมายเลขใดเป็นแหล่งสร้างฮอร์โมนเพศชาย",
+    "estrogen": "หมายเลขใดเป็นแหล่งสร้างเอสโทรเจน",
+    "makes sperm": "หมายเลขใดอยู่ในสายการสร้างอสุจิ ไม่ใช่แหล่งสร้างเทสโทสเตอโรน",
+    "female gamete": "หมายเลขใดคือเซลล์สืบพันธุ์เพศหญิง ไม่ใช่แหล่งสร้างฮอร์โมนเพศ",
+}
+
+
+@question_type("biology.posn2560_q89", display_name={"th": "แหล่งสร้างฮอร์โมนเพศ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบสืบพันธุ์ของมนุษย์")
+class SexHormoneSources(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GONAD_PLATES), rng.choice(tuple(GONAD_STEMS))
+        return _numbered(
+            89, f"ภาพซ้ายคือเนื้อเยื่ออัณฑะ ภาพขวาคือ Graafian follicle ในรังไข่ {GONAD_STEMS[case]}", spec,
+            q89.solve(case=case, parts=spec.parts), "picks",
+            "แยกเซลล์ในสายการสร้างเซลล์สืบพันธุ์ออกจากเซลล์ที่อยู่ล้อมรอบหรือแทรกอยู่ระหว่างหลอด",
+            "ระบบสืบพันธุ์ของมนุษย์",
+            "ภาพเนื้อเยื่ออัณฑะมีหลอดสี่หลอดและกลุ่มเซลล์แทรกตรงกลาง ข้างภาพฟอลลิเคิลขนาดใหญ่ มีเส้นชี้หมายเลข 1 ถึง 4")
+
+
+CHROMOSOME_STEMS = {
+    "secondary, no Y": "ภาพใดคือ secondary spermatocyte ที่ไม่มีโครโมโซม Y",
+    "spermatid, no Y": "ภาพใดคือ spermatid ที่ไม่มีโครโมโซม Y",
+    "spermatid with Y": "ภาพใดคือ spermatid ที่จะเจริญเป็นอสุจิซึ่งให้ลูกเพศชาย",
+    "before meiosis I": "ภาพใดคือ primary spermatocyte ซึ่งต้องมีโครโมโซม Y เสมอ",
+}
+
+
+@question_type("biology.posn2560_q90", display_name={"th": "โครโมโซมเพศในการสร้างอสุจิ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบสืบพันธุ์ของมนุษย์")
+class SpermChromosomes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SPERM_CELL_PANELS), rng.choice(tuple(CHROMOSOME_STEMS))
+        return _panel(
+            90, f"ภาพแสดงโครโมโซมเพศและออโทโซมเพียงหนึ่งคู่ของเซลล์ในอัณฑะ {CHROMOSOME_STEMS[case]}", spec,
+            q90.solve(case=case, parts=spec.parts),
+            "ไมโอซิส I แยก X กับ Y ออกจากกัน ส่วนไมโอซิส II แยกโครมาทิด ให้นับทั้งโครโมโซมและโครมาทิด",
+            "ระบบสืบพันธุ์ของมนุษย์",
+            "ภาพเซลล์สี่ช่อง A ถึง D มีจำนวนโครโมโซมและโครมาทิดต่างกัน มีตัวอักษร X และ Y กำกับโครโมโซมเพศ")

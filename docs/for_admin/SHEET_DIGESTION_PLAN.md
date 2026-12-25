@@ -59,11 +59,11 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2560 bank — in progress, 80/130, 2026-12-25
+### Biology POSN 2560 bank — in progress, 90/130, 2026-12-25
 
 - Branch: `digest/posn2560-biology`, here and in the bank repository.
 - Source: `biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf`, 26 pages, 130 multiple-choice questions, no answer key. The Thai text layer is garbled, so pages are read as renders.
-- **80/130 done:** questions 1–80 (PDF page 2 to part of page 17). Next: page 17, from question 81 (phloem transport, plant nutrients, transpiration, then osmosis and reproduction).
+- **90/130 done:** questions 1–90 (PDF page 2 to part of page 20). Next: page 20, from question 91 (animal embryos and the placenta, then ecology).
 - `docs/for_admin/sheet_digestion_biology2560.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 
 ### Chemistry POSN 2562 bank — complete, 2026-12-09
@@ -3941,4 +3941,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten solvers, generators and knowledge units on plant tissues and photosynthesis; questions 1–80 are complete.
 - Ten new plate families: `otk/pictures/tissue_pictures.py` (root growth, cell walls, stem section, organ sections, phloem) and `otk/pictures/photosynthesis_pictures.py` (chloroplast, light curves, pigment spectra, sugar route, sun and shade leaves). The light curves and spectra are computed from rounded illustrative constants, not measurements.
 - Paper problem: q80's ก (more chlorophyll per leaf area in the sun) also holds for some plants; ข (carotenoids) is recorded, and the generator leaves total chlorophyll out.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-25 — POSN 2560 biology, wave 9 (questions 81–90)
+
+- Ten solvers, generators and knowledge units on plant transport, osmosis and human reproduction; questions 1–90 are complete.
+- Ten new plate families: `otk/pictures/transport_pictures.py` (sap flow, nutrient shortage, water loss, onion skin, potato strips) and `otk/pictures/reproduction_pictures.py` (ovary, pregnancy hormones, sperm line, hormone sources, sperm chromosomes). The water-loss and hormone curves and the potato masses are illustrative, not measurements.
+- Paper problems: q81's ง is loosely worded; q86's ข can be argued, as small follicles remain in pregnancy; q87's ค is recorded although the placenta makes nearly all the progesterone by month 5.
 - Targeted batch run; the full suite was not, as no shared code changed.
