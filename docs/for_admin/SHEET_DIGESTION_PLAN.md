@@ -594,6 +594,14 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-25 — สมาคมคณิตฯ ม.ปลาย (Rathcenter), wave 9: พ.ย. 2554 to 2562 and 2566 to 2568
+
+- **Scope.** The November papers `3780-2554`, `3783-2555`, `3781-2556`, `3782-2557`, `3791-2558`, `3788-2559`, `3787-2560`, `3790-2561` (35 items each: 1–15 with four choices, 16–35 without), `3789-2562`, `3785-2566`, `3784-2567` (25 each) and `3786-2568` (26), the last four without choices, in `mathematics/level/upper-secondary`. The key follows the last question page of each paper.
+- **Transcription.** One `sheet-transcriber` per paper. The key page and two question pages of each paper were compared with the page images by eye, and every transcript was read through. The worked ideas (แนวคิด) are not transcribed. Faulty keys and items are listed with the green papers.
+- **Claims.** `docs/for_admin/sheet_digestion_samakhom_wave9.py` (re-runnable): 381/381 claimed, no new units and no new sets.
+- **Green.** All twelve papers, 381/381 solvers; see the green-paper list later in this log.
+- **Next.** The PAT 1, A-NET and สมาคมคณิตฯ ม.ปลาย papers of this group are all done.
+
 ### 2026-12-25 — A-NET (Rathcenter), wave 8: ก.พ. 2549, มี.ค. 2550, มี.ค. 2551 and มี.ค. 2552
 
 - **Scope.** `15358-A-NET-2549`, `15357-A-NET-2550`, `15356-A-NET-2551` and `15355-A-NET-2552` in `mathematics/level/unspecified-level`: 35 items each, 25 with four choices and 10 numeric ones printed as 1–10 again, numbered 26–35 in the transcripts and the tags; keys on pages 13, 14, 15 and 13.
@@ -4028,5 +4036,29 @@ Renamed subject, venue, level and collection folders to English and updated inde
     - มี.ค. 2550 item 28: the key's 2.09 uses the given log₂ 3 = 1.59; the exact logarithm would give 2.08.
     - มี.ค. 2550 item 33: the key needs real a, b and c, which the stem does not say.
     - มี.ค. 2552 item 18: 1/(3n) is as printed, not 1/3ⁿ; the key's 13/9 fits it.
+  - Answer forms: as in the PAT 1 waves.
+  - No new generators.
+- สมาคมคณิตฯ ม.ปลาย, Rathcenter edition, wave 9 (2026-12-25): the papers of 2554 to 2562 and 2566 to 2568 are green, 381 of 381 items, level `ม.6`:
+  - Sheets: `samakhom_m6_2554_math` to `samakhom_m6_2562_math` and `samakhom_m6_2566_math` to `samakhom_m6_2568_math`; written by `docs/for_admin/sheet_digestion_samakhom_sheets.py`.
+  - The printed key is wrong on four items, and the solvers give the corrected answer:
+    - 2558 item 28: √7 (key 7, the square).
+    - 2560 item 3: 4 pairs (key ค, 6; its own working counts 4).
+    - 2560 item 25: 1/10 (key 1; its own working gives 0.1).
+    - 2561 item 6: f, g and h are all one-to-one and onto (key ง, none).
+  - Items without a usable printed answer:
+    - 2554 item 10: no choice is right and the key prints "-"; the answer is (√3 ± 1)/√2.
+    - 2555 item 27: a number is missing in print; key and solver say "โจทย์ไม่ครบ".
+  - Readings and assumptions, named in docstrings:
+    - 2556 item 9: the key needs Y = a + bX as a fitted line; an exact line would give choice 3.
+    - 2556 item 24: the cars stand in a ring.
+    - 2557 item 2: the printed det(A − B) = 2557 is impossible; the key's 1 uses only that it is not 0.
+    - 2557 item 28: the condition is on x − y as printed, without absolute value.
+    - 2559 item 31: 8 is the least over all n.
+    - 2560 item 2: กนกอร is taken to be a woman.
+    - 2561 item 2: "unless" is read as in the key; item 26: layers without end; item 32: 10 of 10 tickets are drawn, probably a misprint, so 0.
+    - 2562 item 16: (5995, 55) fits as well.
+    - 2566 item 5: a > 0; item 8: the two months are independent.
+    - 2567 item 18: ℕ starts at 1.
+    - 2568 item 10: two boxes without putting back; item 13: quartiles by the (n + 1) rule.
   - Answer forms: as in the PAT 1 waves.
   - No new generators.
