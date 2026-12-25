@@ -594,6 +594,16 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-25 — PAT 1 (Rathcenter), wave 3: พ.ย. 2557, มี.ค. 2558 and ต.ค. 2558
+
+- **Scope.** Three papers of 45 items: `84-PAT1-…-57` (November 2557), `85-PAT1-…-58` (March 2558), `86-PAT1-…-58` (October 2558). The first two have four choices per item, the third five. The November 2557 key is on page 19, the others on page 17.
+- **Transcription.** One `sheet-transcriber` per paper. The printed keys match by script (ต.ค. 2558 item 37 has none); two pages of each paper were compared with the page images by eye. The worked solutions were not checked.
+- **Claims.** `docs/for_admin/sheet_digestion_pat1_wave3.py` (re-runnable): 135/135 claimed, no new units.
+- **New sets.** `math.digit_condition_numbers_m4` (after ต.ค. 2558 item 38) covers `math.entrance.digit-condition-casework`; `math.squares_sum_zero_m4` (after มี.ค. 2558 item 30) covers `math.entrance.sum-of-squares-zero`. Drawn answers are re-derived by listing in `test_math_bank_pat1.py`.
+- **Green.** All three papers, 135/135 solvers; see the green-paper list later in this log.
+- **Tooling note.** `sheetpipe convert` rewrites `bank.json`, so run it for one paper at a time: in parallel, the last one to finish drops the others' records.
+- **Next.** 13 PAT1 papers (2552 to April 2557), 12 สมาคมคณิตฯ ม.ปลาย and 4 A-NET remain at "new".
+
 ### 2026-12-25 — PAT 1 (Rathcenter), wave 2: มี.ค. 2559, ต.ค. 2559 and มี.ค. 2560
 
 - **Scope.** Three papers of 45 items: `87-PAT1-…-59` (March 2559), `88-PAT1-…-59` (October 2559), `89-PAT1-…-60` (March 2560). Same layout and printed key as wave 1.
@@ -3911,3 +3921,15 @@ Renamed subject, venue, level and collection folders to English and updated inde
     - มี.ค. 2559 item 6 (ข) is printed as B = (A ∪ B) ∪ (B ∩ C). With (A ∪ B) ∩ (B ∪ C) it would be true and the answer would be choice 2; the key (choice 5) fits the printed form.
   - Answer forms: as in wave 1; curves are recorded as coefficients in the order the docstring gives.
   - No new generators beyond the set above.
+- PAT 1, Rathcenter edition, wave 3 (2026-12-25): November 2557, March 2558 and October 2558 are green, 135 of 135 items, level `ม.6`:
+  - Sheets: `pat1_2557_nov_math`, `pat1_2558_mar_math` and `pat1_2558_oct_math`.
+  - Every printed answer is reproduced; no key errors.
+  - Points about the papers, named in docstrings:
+    - ต.ค. 2558 item 37 contradicts itself (the two equal sums force every term to be 51, but a₁₀₀ = 200). The key prints "-"; the solver looks for a sequence and answers "ไม่มีคำตอบ".
+    - ต.ค. 2558 item 44: no real data have the printed figures (SD 16 needs Σxᵢxᵢ₊₁ = 393.5, above Σxᵢ² = 214). The key's 78.7 follows the algebra. Do not build a generator from these figures.
+    - ต.ค. 2558 item 31 takes every student to like at least one subject, which the stem does not say.
+    - มี.ค. 2558 item 36 asks a − b > 1 for all a, b in A, which fails for a = b, so the key is 0. The intended |a − b| > 1 gives 26 (a variant of the solver).
+    - พ.ย. 2557 item 25: the key (both false) relies on data that are all equal. If the data are not all equal, ก holds.
+    - พ.ย. 2557 items 17 and 24 need signed intercepts and a least-squares line; the stems do not say so.
+  - Answer forms: as in waves 1 and 2.
+  - No new generators beyond the two sets above.
