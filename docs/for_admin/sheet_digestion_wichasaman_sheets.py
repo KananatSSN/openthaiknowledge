@@ -49,14 +49,13 @@ def title_of(path: Path, number: int) -> str:
     return first if len(first) <= 72 else first[:71] + '…'
 
 
-def build(number: str):
-    pdf = next((BANK / UPPER).glob(f'{number}-*-Rathcenter.pdf'))
+def build(pdf_glob: str, sheet_id: str):
+    pdf = next((BANK / UPPER).glob(pdf_glob))
     rel = pdf.relative_to(BANK).as_posix()
     digest = json.loads((BANK / '_digest' / rel).with_suffix('.json').read_text())
-    sheet_id = f'wichasaman{number}_math'
     pkg = ROOT / 'otk' / 'sheets' / sheet_id
     topics = topics_by_tag()
-    first_tag = digest['items'][0]['tag']                 # วิชาสามัญ คณิตศาสตร์ k (sitting/1)
+    first_tag = digest['items'][0]['tag']                 # '<paper> (<sitting>/1)'
     paper = first_tag.rsplit('/', 1)[0] + ')'
     items = []
     for it in digest['items']:
@@ -93,4 +92,4 @@ def build(number: str):
 
 if __name__ == '__main__':
     for arg in sys.argv[1:]:
-        build(arg)
+        build(f'{arg}-*-Rathcenter.pdf', f'wichasaman{arg}_math')
