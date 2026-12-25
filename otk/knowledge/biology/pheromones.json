@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พฤติกรรมของสัตว์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.pheromones.procedure",
+      "kind": "procedure",
+      "title": "ฟีโรโมน",
+      "statement": "ฟีโรโมนมีผลต่อพฤติกรรมหรือสรีรวิทยาของสัตว์ชนิดเดียวกัน รับได้โดยการดม กิน หรือสัมผัส",
+      "steps": [
+        "หาผู้สร้างและผู้รับ",
+        "ดูว่าเป็นชนิดเดียวกันหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 130
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q130"
+      ],
+      "note": "Recast on four original scenes."
+    }
+  ]
+}

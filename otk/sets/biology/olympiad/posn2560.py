@@ -7,6 +7,12 @@ from otk.core.distractors import fixed
 from otk.core.mistakes import named
 from otk.core.question import GeneratedQuestion
 from otk.core.registry import QuestionType, question_type
+from otk.sets._support.hormone_diagrams import (
+    CORTISOL_PANELS, GLAND_PLATES, HEIGHT_GRAPHS, REMOVAL_PANELS, ROUTE_PANELS, TARGET_PLATES,
+)
+from otk.sets._support.movement_diagrams import (
+    CILIUM_PLATES, MOVER_PANELS, MUSCLE_PLATES, SCENT_PANELS,
+)
 from otk.sets._support.evolution_diagrams import (
     BILL_PANELS, CHROMOSOME_PANELS, DRIFT_PANELS, EVIDENCE_PANELS, ROCK_PANELS,
 )
@@ -78,6 +84,7 @@ from otk.sheets.posn2560_biology import (
     q91, q92, q93, q94, q95, q96, q97, q98, q99, q100,
     q101, q102, q103, q104, q105, q106, q107, q108, q109, q110,
     q111, q112, q113, q114, q115, q116, q117, q118, q119, q120,
+    q121, q122, q123, q124, q125, q126, q127, q128, q129, q130,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -658,7 +665,7 @@ def _numbered(number, stem, spec, answer, prefix, hint, topic, alt):
     """A question whose choices are the four numbers on a plate."""
     return _question(
         number, stem, f"หมายเลข {answer}",
-        [(f"{prefix}_{part}", f"หมายเลข {i + 1}")
+        [(f"{prefix}_{part}".lower(), f"หมายเลข {i + 1}")
          for i, part in enumerate(spec.parts) if i + 1 != answer],
         hint, topic, (spec.asset_id, alt))
 
@@ -2902,3 +2909,214 @@ class AlleleDrift(_Base):
             "ความถี่เปลี่ยนโดยบังเอิญได้ตราบเท่าที่ยังมีทั้งสองแอลลีล และยิ่งประชากรเล็กยิ่งแกว่งมาก",
             "วิวัฒนาการ",
             "กราฟสี่ช่อง A ถึง D เส้นแดงคือความถี่ของ R เส้นน้ำเงินคือความถี่ของ r ตั้งแต่รุ่นที่ 0 ถึง 30")
+
+# ---- wave 13 ----------------------------------------------------------------
+
+ROUTE_STEMS = {
+    "neurotransmitter": "ภาพใดเป็นการทำงานของ neurotransmitter",
+    "neurohormone": "ภาพใดเป็นการทำงานของ neurohormone",
+    "endocrine hormone": "ภาพใดเป็นฮอร์โมนจากต่อมไร้ท่อที่ไม่ได้สร้างจากเซลล์ประสาท",
+    "local signal": "ภาพใดเป็นสารที่ออกฤทธิ์ต่อเซลล์ข้างเคียงโดยแพร่ผ่านของเหลวระหว่างเซลล์",
+}
+
+
+@question_type("biology.posn2560_q121", display_name={"th": "เส้นทางของสารสื่อระหว่างเซลล์"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class SignalRoutes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ROUTE_PANELS), rng.choice(tuple(ROUTE_STEMS))
+        return _panel(
+            121, f"ภาพการส่งสารเคมี (จุดสีม่วง) จากเซลล์ผู้สร้างไปยังเซลล์เป้าหมายสีฟ้า {ROUTE_STEMS[case]}", spec,
+            q121.solve(case=case, parts=spec.parts),
+            "ดูว่าเซลล์ผู้สร้างเป็นเซลล์ประสาทหรือไม่ แล้วดูว่าสารผ่านหลอดเลือดหรือไม่",
+            "ระบบต่อมไร้ท่อ",
+            "ภาพสี่ช่อง A ถึง D แสดงเซลล์ประสาทหรือเซลล์ต่อมปล่อยสารไปยังเซลล์เป้าหมาย โดยมีหรือไม่มีหลอดเลือด")
+
+
+TARGET_STEMS = {
+    "not a gland": "หมายเลขใดเป็นเป้าหมายที่ไม่ใช่ต่อมไร้ท่อ",
+    "TSH": "หมายเลขใดเป็นเป้าหมายของ TSH",
+    "ACTH": "หมายเลขใดเป็นเป้าหมายของ ACTH",
+    "FSH": "หมายเลขใดเป็นเป้าหมายของ FSH",
+}
+
+
+@question_type("biology.posn2560_q122", display_name={"th": "อวัยวะเป้าหมายของฮอร์โมนจากต่อมใต้สมอง"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class PituitaryTargets(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TARGET_PLATES), rng.choice(tuple(TARGET_STEMS))
+        return _numbered(
+            122, f"แผนภาพเป้าหมายของฮอร์โมนจากต่อมใต้สมอง {TARGET_STEMS[case]}", spec,
+            q122.solve(case=case, parts=spec.parts), "picks",
+            "นึกว่าเป้าหมายแต่ละแห่งหลั่งฮอร์โมนของตนเองต่อหรือไม่ และชื่อฮอร์โมนบอกต่อมเป้าหมาย",
+            "ระบบต่อมไร้ท่อ",
+            "ภาพสมองและต่อมใต้สมอง มีลูกศรไปยังต่อมไทรอยด์ ต่อมหมวกไตบนไต รังไข่ และผิวหนังที่มีเซลล์สร้างเม็ดสี มีเส้นชี้หมายเลข 1 ถึง 4")
+
+
+GLAND_STEMS = {
+    "weak and swollen": "ถ้าตัดต่อมหมายเลขใดออก ร่างกายจะอ่อนเพลียและบวมทั้งตัวเพราะเมแทบอลิซึมลดลง",
+    "calcium falls": "ถ้าตัดต่อมหมายเลขใดออก แคลเซียมในเลือดจะลดลงมาก",
+    "salt is lost": "ถ้าตัดต่อมหมายเลขใดออก ร่างกายจะเสียโซเดียมทางปัสสาวะมาก",
+    "sugar rises": "ถ้าตัดต่อมหมายเลขใดออก น้ำตาลในเลือดจะสูงมาก",
+}
+
+
+@question_type("biology.posn2560_q123", display_name={"th": "ต่อมไร้ท่อและผลของการขาดฮอร์โมน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class BodyGlands(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GLAND_PLATES), rng.choice(tuple(GLAND_STEMS))
+        return _numbered(
+            123, f"ภาพตำแหน่งของต่อมไร้ท่อในร่างกาย (จุดสีเหลืองวาดให้เห็นจากด้านหน้า แม้อยู่ด้านหลังของต่อมที่คอ) {GLAND_STEMS[case]}", spec,
+            q123.solve(case=case, parts=spec.parts), "picks",
+            "ระบุชื่อต่อมจากตำแหน่ง แล้วนึกถึงฮอร์โมนหลักของต่อมนั้น",
+            "ระบบต่อมไร้ท่อ",
+            "ภาพศีรษะและลำตัว มีต่อมที่คอ จุดเล็กสี่จุดบนต่อมนั้น ต่อมเหนือไต และตับอ่อน มีเส้นชี้หมายเลข 1 ถึง 4")
+
+
+CORTISOL_STEMS = {
+    "Cushing, adrenal": "ภาพใดเป็น Cushing's syndrome ที่เกิดจากเนื้องอกของต่อมหมวกไตส่วนนอก",
+    "Cushing, pituitary": "ภาพใดเป็น Cushing's syndrome ที่เกิดจากเนื้องอกของต่อมใต้สมอง",
+    "adrenal failure": "ภาพใดเป็นภาวะที่ต่อมหมวกไตส่วนนอกเสื่อม",
+    "healthy": "ภาพใดเป็นคนปกติ",
+}
+
+
+@question_type("biology.posn2560_q124", display_name={"th": "การควบคุมคอร์ติซอลแบบย้อนกลับ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class CortisolLevels(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CORTISOL_PANELS), rng.choice(tuple(CORTISOL_STEMS))
+        return _panel(
+            124, f"กราฟแท่งแสดงระดับ ACTH จากต่อมใต้สมองและคอร์ติซอล (glucocorticoid) จากต่อมหมวกไตส่วนนอก แถบสีเขียวคือระดับปกติ {CORTISOL_STEMS[case]}", spec,
+            q124.solve(case=case, parts=spec.parts),
+            "คอร์ติซอลที่สูงยับยั้งการหลั่ง ACTH ดังนั้น ACTH จะต่ำถ้าต้นเหตุอยู่ที่ต่อมหมวกไต",
+            "ระบบต่อมไร้ท่อ",
+            "กราฟแท่งสี่ช่อง A ถึง D เทียบระดับ ACTH และคอร์ติซอลกับระดับปกติ")
+
+
+REMOVAL_STEMS = {
+    "PTH": "ภาพใดอธิบายอาการเกร็งและชักกระตุกจากการขาด PTH",
+    "insulin": "ภาพใดเป็นผลจากการขาดอินซูลิน",
+    "aldosterone": "ภาพใดเป็นผลจากการขาดแอลโดสเตอโรน",
+    "thyroxine": "ภาพใดเป็นผลจากการตัดต่อมไทรอยด์ โดยเหลือต่อมพาราไทรอยด์ไว้",
+}
+
+
+@question_type("biology.posn2560_q125", display_name={"th": "ผลของการตัดต่อมไร้ท่อต่อเลือด"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class GlandRemoval(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(REMOVAL_PANELS), rng.choice(tuple(REMOVAL_STEMS))
+        return _panel(
+            125, f"กราฟแสดงสารในเลือดหลังตัดต่อมไร้ท่อที่ต่างกันสี่ต่อม แถบสีเขียวคือช่วงปกติ (ค่าสมมติโดยประมาณ) {REMOVAL_STEMS[case]}", spec,
+            q125.solve(case=case, parts=spec.parts),
+            "จับคู่ฮอร์โมนกับสารในเลือดที่ฮอร์โมนนั้นควบคุม",
+            "ระบบต่อมไร้ท่อ",
+            "กราฟเส้นสี่ช่อง A ถึง D ของแคลเซียม กลูโคส โซเดียม และ T4 ในเลือดหลังตัดต่อม")
+
+
+HEIGHT_STEMS = {
+    "dwarfism": "เส้นหมายเลขใดเป็นเด็กที่ขาด STH ตั้งแต่เล็ก",
+    "gigantism": "เส้นหมายเลขใดเป็นเด็กที่มี STH มากเกินไป",
+    "early puberty": "เส้นหมายเลขใดเป็นเด็กที่เข้าสู่วัยหนุ่มสาวเร็วกว่าปกติ",
+    "normal": "เส้นหมายเลขใดเป็นการเจริญเติบโตปกติ",
+}
+
+
+@question_type("biology.posn2560_q126", display_name={"th": "ฮอร์โมนการเจริญเติบโตกับความสูง"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class HeightCurves(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(HEIGHT_GRAPHS), rng.choice(tuple(HEIGHT_STEMS))
+        return _numbered(
+            126, f"กราฟความสูงของคนสี่คนตั้งแต่แรกเกิดถึงอายุ 20 ปี (ค่าสมมติโดยประมาณ) หนึ่งคนปกติ สูง 175 เซนติเมตรเมื่อโตเต็มที่ {HEIGHT_STEMS[case]}", spec,
+            q126.solve(case=case, parts=spec.parts), "picks",
+            "เทียบความสูงกับคนปกติทั้งตอนอายุ 8 ปีและเมื่อโตเต็มที่ ฮอร์โมนเพศทำให้แผ่นกระดูกอ่อนปิดเร็ว",
+            "ระบบต่อมไร้ท่อ",
+            "กราฟเส้นความสูงตามอายุสี่เส้น มีหมายเลข 1 ถึง 4 ที่ปลายเส้น")
+
+
+MUSCLE_STEMS = {
+    "stores calcium": "หมายเลขใดเก็บและปล่อยแคลเซียมไอออนที่นำไปสู่การหดตัว",
+    "releases the transmitter": "หมายเลขใดปล่อยสารสื่อประสาท",
+    "carries the impulse in": "หมายเลขใดนำกระแสประสาทจากผิวเซลล์ลงไปด้านใน",
+    "calcium binds here": "หมายเลขใดมีโปรตีนที่แคลเซียมไอออนไปจับ",
+}
+
+
+@question_type("biology.posn2560_q127", display_name={"th": "จากกระแสประสาทถึงการหดตัวของกล้ามเนื้อ"},
+               level=LEVEL, subject=SUBJECT, topic="การเคลื่อนที่ของสิ่งมีชีวิต")
+class MuscleSignal(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MUSCLE_PLATES), rng.choice(tuple(MUSCLE_STEMS))
+        return _numbered(
+            127, f"ภาพตัดของเซลล์กล้ามเนื้อลายกับปลายเซลล์ประสาท จุดสีส้มคือแคลเซียมไอออน {MUSCLE_STEMS[case]}", spec,
+            q127.solve(case=case, parts=spec.parts), "picks",
+            "ไล่ตามลำดับ สารสื่อประสาท กระแสไฟฟ้าที่เยื่อหุ้มเซลล์ แคลเซียมไอออน แล้วจึงเส้นใยโปรตีน",
+            "การเคลื่อนที่ของสิ่งมีชีวิต",
+            "ภาพปลายประสาทเหนือเซลล์กล้ามเนื้อ เยื่อหุ้มที่เว้าลงเป็นท่อ ถุงร่างแหสีเขียว และเส้นใยบางกับเส้นใยหนา มีเส้นชี้หมายเลข 1 ถึง 4")
+
+
+CILIUM_STEMS = {
+    "dynein": "หมายเลขใดคือ dynein ซึ่งใช้ ATP ทำให้ซิเลียโบกพัด",
+    "doublets": "หมายเลขใดคือไมโครทิวบูลคู่ที่เรียงเป็นวงรอบนอก 9 ชุด",
+    "central pair": "หมายเลขใดคือไมโครทิวบูลคู่กลาง",
+    "membrane": "หมายเลขใดคือเยื่อหุ้มที่ต่อเนื่องกับเยื่อหุ้มเซลล์",
+}
+
+
+@question_type("biology.posn2560_q128", display_name={"th": "โครงสร้างของซิเลีย"},
+               level=LEVEL, subject=SUBJECT, topic="การเคลื่อนที่ของสิ่งมีชีวิต")
+class CiliumSection(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CILIUM_PLATES), rng.choice(tuple(CILIUM_STEMS))
+        return _numbered(
+            128, f"ภาพตัดขวางของซิเลียแบบ 9 + 2 ซึ่งพบในพารามีเซียม {CILIUM_STEMS[case]}", spec,
+            q128.solve(case=case, parts=spec.parts), "picks",
+            "หาไมโครทิวบูลก่อน แล้วดูแขนสั้น ๆ ที่ยื่นจากชุดหนึ่งไปหาชุดถัดไป",
+            "การเคลื่อนที่ของสิ่งมีชีวิต",
+            "ภาพวงกลมที่มีวงไมโครทิวบูลสีน้ำเงินเก้าชุดล้อมรอบคู่กลางสีเขียว มีแขนสีแดงและเยื่อหุ้มสีม่วง มีเส้นชี้หมายเลข 1 ถึง 4")
+
+
+MOVER_STEMS = {
+    "fast both ways": "สัตว์ในภาพใดเคลื่อนที่ไปข้างหน้าและถอยหลังได้อย่างรวดเร็ว",
+    "ring and long muscles": "สัตว์ในภาพใดเคลื่อนที่โดยกล้ามเนื้อวงกับกล้ามเนื้อตามยาวทำงานตรงข้ามกันและใช้เดือยยึดดิน",
+    "pulsing bell": "สัตว์ในภาพใดเคลื่อนที่ช้า ๆ โดยการหดตัวเป็นจังหวะของขอบร่ม",
+    "side muscles in turn": "สัตว์ในภาพใดเคลื่อนที่โดยกล้ามเนื้อสองข้างลำตัวหดตัวสลับกันจนหางโบกไปมา",
+}
+
+
+@question_type("biology.posn2560_q129", display_name={"th": "การเคลื่อนที่ของสัตว์"},
+               level=LEVEL, subject=SUBJECT, topic="การเคลื่อนที่ของสิ่งมีชีวิต")
+class AnimalMovement(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MOVER_PANELS), rng.choice(tuple(MOVER_STEMS))
+        return _panel(
+            129, f"ภาพสัตว์สี่ชนิดที่มีวิธีเคลื่อนที่ต่างกัน {MOVER_STEMS[case]}", spec,
+            q129.solve(case=case, parts=spec.parts),
+            "ดูว่าแรงผลักมาจากน้ำที่พ่นออก จากหาง หรือจากกล้ามเนื้อที่บีบลำตัวเป็นช่วง",
+            "การเคลื่อนที่ของสิ่งมีชีวิต",
+            "ภาพสี่ช่อง A ถึง D เป็นหมึก ไส้เดือนดิน แมงกะพรุน และฉลาม")
+
+
+SCENT_STEMS = {
+    "not a pheromone": "กลิ่นหรือสารในภาพใดไม่ใช่ฟีโรโมน",
+    "trail": "ภาพใดเป็นฟีโรโมนที่ใช้บอกเส้นทาง",
+    "mate": "ภาพใดเป็นฟีโรโมนที่ใช้ดึงดูดเพศตรงข้าม",
+    "taken in as food": "ภาพใดเป็นฟีโรโมนที่ผู้รับได้รับโดยการกินและสัมผัส",
+}
+
+
+@question_type("biology.posn2560_q130", display_name={"th": "ฟีโรโมน"},
+               level=LEVEL, subject=SUBJECT, topic="พฤติกรรมของสัตว์")
+class ScentSignals(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SCENT_PANELS), rng.choice(tuple(SCENT_STEMS))
+        return _panel(
+            130, f"ภาพสัตว์ที่ตอบสนองต่อสารเคมี ได้แก่ มดเดินตามกัน ผีเสื้อกลางคืนเพศผู้บินหาเพศเมีย ผึ้งงานเลียสารจากนางพญา และผึ้งบินไปหาดอกไม้ {SCENT_STEMS[case]}", spec,
+            q130.solve(case=case, parts=spec.parts),
+            "ฟีโรโมนมีผลต่อสัตว์ชนิดเดียวกับผู้สร้าง ดูว่าผู้สร้างกับผู้รับเป็นชนิดเดียวกันหรือไม่",
+            "พฤติกรรมของสัตว์",
+            "ภาพสี่ช่อง A ถึง D เป็นมดบนทางเดิน ผีเสื้อกลางคืนสองตัว นางพญาผึ้งกับผึ้งงานบนรวง และผึ้งกับดอกไม้")

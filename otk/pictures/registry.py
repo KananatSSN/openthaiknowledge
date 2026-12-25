@@ -44,8 +44,10 @@ from otk.sets._support import ecology_diagrams as ecology
 from otk.sets._support import embryo_diagrams as embryos
 from otk.sets._support import environment_diagrams as environment
 from otk.sets._support import evolution_diagrams as evolution
+from otk.sets._support import hormone_diagrams as hormone
 from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
+from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import gene_diagrams as genes
 from otk.sets._support import homeostasis_diagrams as homeostasis
 from otk.sets._support import nerve_diagrams as nerves
@@ -307,6 +309,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (evolution.EVIDENCE_PANELS, "evolution_pictures:make_evolution_evidence"),
     (evolution.BILL_PANELS, "evolution_pictures:make_bird_bills"),
     (evolution.DRIFT_PANELS, "evolution_pictures:make_allele_drift"),
+    # Signal routes, pituitary, glands, cortisol, gland removal and height: hormone_pictures.py
+    (hormone.ROUTE_PANELS, "hormone_pictures:make_signal_routes"),
+    (hormone.TARGET_PLATES, "hormone_pictures:make_pituitary_targets"),
+    (hormone.GLAND_PLATES, "hormone_pictures:make_body_glands"),
+    (hormone.CORTISOL_PANELS, "hormone_pictures:make_cortisol_levels"),
+    (hormone.REMOVAL_PANELS, "hormone_pictures:make_gland_removal"),
+    (hormone.HEIGHT_GRAPHS, "hormone_pictures:make_height_curves"),
+    # Muscle, cilium, moving animals and scents: movement_pictures.py
+    (movement.MUSCLE_PLATES, "movement_pictures:make_muscle_signal"),
+    (movement.CILIUM_PLATES, "movement_pictures:make_cilium_section"),
+    (movement.MOVER_PANELS, "movement_pictures:make_animal_movement"),
+    (movement.SCENT_PANELS, "movement_pictures:make_scent_signals"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

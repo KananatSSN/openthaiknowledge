@@ -16,6 +16,8 @@ from otk.sets._support import embryo_diagrams as embryo
 from otk.sets._support import environment_diagrams as surroundings
 from otk.sets._support import evolution_diagrams as evo
 from otk.sets._support import inheritance_diagrams as heirs
+from otk.sets._support import hormone_diagrams as glands
+from otk.sets._support import movement_diagrams as motion
 from otk.sets._support import mendel_diagrams as peas
 from otk.sets._support import cell_diagrams as cd
 from otk.sets._support import diversity_diagrams as vd
@@ -31,7 +33,7 @@ from otk.sets._support import tissue_diagrams as td
 from otk.sets._support import transport_diagrams as wd
 from otk.sets.biology.olympiad import posn2560 as sets
 
-NUMBERS = tuple(range(1, 121))
+NUMBERS = tuple(range(1, 131))
 WAVE_2 = (*pd.CELL_JUNCTIONS, *pd.RESPIRATION_MAPS, *pd.POLYMER_PANELS, *pd.STEROID_PANELS,
           *pd.TRANSPORT_PANELS, *pd.INHERITANCE_CROSSES, *pd.POLYGENE_BARS)
 WAVE_3 = (*hd.GASTRIC_GLANDS, *hd.FLOW_CURVES, *hd.CO2_PLATES, *hd.HEART_VALVES,
@@ -56,8 +58,11 @@ WAVE_11 = (*surroundings.CLIMATE_PANELS, *surroundings.POND_PANELS, *surrounding
 WAVE_12 = (*heirs.POLLEN_PANELS, *heirs.GENE_PLACE_PLATES, *heirs.ALLELE_PANELS, *heirs.DOMINANCE_PANELS,
            *heirs.BLOOD_PANELS, *evo.ROCK_PANELS, *evo.CHROMOSOME_PANELS, *evo.EVIDENCE_PANELS,
            *evo.BILL_PANELS, *evo.DRIFT_PANELS)
+WAVE_13 = (*glands.ROUTE_PANELS, *glands.TARGET_PLATES, *glands.GLAND_PLATES, *glands.CORTISOL_PANELS,
+           *glands.REMOVAL_PANELS, *glands.HEIGHT_GRAPHS, *motion.MUSCLE_PLATES, *motion.CILIUM_PLATES,
+           *motion.MOVER_PANELS, *motion.SCENT_PANELS)
 SPECS = {spec.asset_id: spec for spec in (
-    *WAVE_2, *WAVE_3, *WAVE_4, *WAVE_5, *WAVE_6, *WAVE_7, *WAVE_8, *WAVE_9, *WAVE_10, *WAVE_11, *WAVE_12, *cd.ANIMAL_CELLS, *cd.PLANT_CELLS, *cd.MEIOSIS_PANELS, *cd.ATP_ORGANELLES,
+    *WAVE_2, *WAVE_3, *WAVE_4, *WAVE_5, *WAVE_6, *WAVE_7, *WAVE_8, *WAVE_9, *WAVE_10, *WAVE_11, *WAVE_12, *WAVE_13, *cd.ANIMAL_CELLS, *cd.PLANT_CELLS, *cd.MEIOSIS_PANELS, *cd.ATP_ORGANELLES,
     *cd.OSMOSIS_GRAPHS, *cd.LINKAGE_PAIRS)}
 
 
@@ -203,6 +208,17 @@ def test_the_papers_own_answers():
     assert solver(118).FACTS["two_wings"][:2] == (True, False)                           # ข a steady molecular clock
     assert solver(119).BILL["cracks seeds"] == "cone"                                    # ก that was Lamarck
     assert evo.drift("fixed")[0] == 0.6 and evo.drift("fixed")[-1] == 1                  # ข
+    assert solver(121).FACTS["synapse"] == (True, False)                                 # ง
+    assert solver(121).FACTS["neurohormone"] == (True, True)
+    assert solver(122).FACTS["skin"] is None                                             # ข
+    assert solver(123).GLAND["weak and swollen"] == "thyroid"                            # ก
+    assert all(solver(124).FACTS[case][1] == 1 for case in ("adrenal_tumour", "pituitary_tumour"))  # ค
+    assert solver(125).FACTS["parathyroid"] == ("Ca²⁺", False, True)                     # ข
+    assert solver(126).CURVE["dwarfism"] == "lacks_sth"                                  # ง
+    assert solver(127).FACTS["reticulum"][1] == "calcium"                                # ค
+    assert solver(128).FACTS["dynein_arm"][1] == 2 * solver(128).FACTS["outer_doublet"][1]  # ข cilia
+    assert solver(129).ANIMAL["fast both ways"] == "squid"                               # ง
+    assert [s for s, (same, _) in solver(130).FACTS.items() if not same] == ["flower_scent"]  # ก
 
 
 @pytest.mark.parametrize("n", NUMBERS)
@@ -291,7 +307,8 @@ def test_answers_follow_from_the_stem_and_picture(n):
                    81, 82, 83, 84, 85, 86, 87, 88, 89, 90,
                    91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
                    101, 102, 103, 104, 105, 106, 107, 108, 109, 110,
-                   111, 112, 113, 114, 115, 116, 117, 118, 119, 120):
+                   111, 112, 113, 114, 115, 116, 117, 118, 119, 120,
+                   121, 122, 123, 124, 125, 126, 127, 128, 129, 130):
             words, key = {21: (sets.GASTRIC_STEMS, "case"), 25: (sets.CO2_STEMS, "fact"),
                           26: (sets.LEAK_STEMS, "effect"), 28: (sets.CLOTTING_STEMS, "role"),
                           31: (sets.MOVEMENT_STEMS, "case"), 35: (sets.CYCLE_STEMS, "case"),
@@ -331,14 +348,19 @@ def test_answers_follow_from_the_stem_and_picture(n):
                           113: (sets.ALLELE_STEMS, "case"), 114: (sets.DOMINANCE_STEMS, "case"),
                           115: (sets.BLOOD_STEMS, "case"), 116: (sets.CEMENT_STEMS, "case"),
                           117: (sets.CHANGE_STEMS, "case"), 118: (sets.EVIDENCE_STEMS, "case"),
-                          119: (sets.BILL_STEMS, "case"), 120: (sets.DRIFT_STEMS, "case")}[n]
+                          119: (sets.BILL_STEMS, "case"), 120: (sets.DRIFT_STEMS, "case"),
+                          121: (sets.ROUTE_STEMS, "case"), 122: (sets.TARGET_STEMS, "case"),
+                          123: (sets.GLAND_STEMS, "case"), 124: (sets.CORTISOL_STEMS, "case"),
+                          125: (sets.REMOVAL_STEMS, "case"), 126: (sets.HEIGHT_STEMS, "case"),
+                          127: (sets.MUSCLE_STEMS, "case"), 128: (sets.CILIUM_STEMS, "case"),
+                          129: (sets.MOVER_STEMS, "case"), 130: (sets.SCENT_STEMS, "case")}[n]
             asked = [k for k, w in words.items() if stem.endswith(w)]
             assert len(asked) == 1
             shown = {47: "จุด", **dict.fromkeys((31, 44, 54, 55, 56, 59, 69, 72, 74,
                                                     82, 84, 85, 90,
                                                     91, 95, 96, 97, 100, 101, 102, 103, 105,
                                                     107, 108, 109, 110, 111, 113, 114, 115, 116,
-                                                    117, 118, 119, 120), "ภาพ")}.get(n, "หมายเลข")
+                                                    117, 118, 119, 120, 121, 124, 125, 129, 130), "ภาพ")}.get(n, "หมายเลข")
             assert answer == f"{shown} {check(**{key: asked[0]}, parts=spec.parts)}"
         elif n == 32:
             hormone = next(k for k, w in sets.HORMONE_TH.items() if stem.endswith(w))
@@ -443,7 +465,7 @@ def test_every_label_has_a_place_on_its_plate():
 def test_ids_are_unique_and_no_panel_shows_the_answer_order():
     assert len(SPECS) == sum(map(len, (cd.ANIMAL_CELLS, cd.PLANT_CELLS, cd.MEIOSIS_PANELS,
                                        cd.ATP_ORGANELLES, cd.OSMOSIS_GRAPHS, cd.LINKAGE_PAIRS))) + len(
-        WAVE_2 + WAVE_3 + WAVE_4 + WAVE_5 + WAVE_6 + WAVE_7 + WAVE_8 + WAVE_9 + WAVE_10 + WAVE_11 + WAVE_12)
+        WAVE_2 + WAVE_3 + WAVE_4 + WAVE_5 + WAVE_6 + WAVE_7 + WAVE_8 + WAVE_9 + WAVE_10 + WAVE_11 + WAVE_12 + WAVE_13)
     for spec in cd.MEIOSIS_PANELS:
         assert solver(4).solve(stages=spec.stages) != "ABCD"
 
@@ -473,7 +495,9 @@ def test_ids_are_unique_and_no_panel_shows_the_answer_order():
         surroundings.BEHAVIOUR_PANELS, peas.CROSS_PLATES, peas.POLLINATION_PANELS, peas.SQUARE_PANELS,
         peas.TRAY_PANELS, peas.PEN_PANELS, heirs.POLLEN_PANELS, heirs.GENE_PLACE_PLATES, heirs.ALLELE_PANELS,
         heirs.DOMINANCE_PANELS, heirs.BLOOD_PANELS, evo.ROCK_PANELS, evo.CHROMOSOME_PANELS,
-        evo.EVIDENCE_PANELS, evo.BILL_PANELS, evo.DRIFT_PANELS))])
+        evo.EVIDENCE_PANELS, evo.BILL_PANELS, evo.DRIFT_PANELS, glands.ROUTE_PANELS, glands.TARGET_PLATES,
+        glands.GLAND_PLATES, glands.CORTISOL_PANELS, glands.REMOVAL_PANELS, glands.HEIGHT_GRAPHS,
+        motion.MUSCLE_PLATES, motion.CILIUM_PLATES, motion.MOVER_PANELS, motion.SCENT_PANELS))])
 def test_plates_are_sharp_and_keep_a_clear_margin(asset_id, tmp_path, monkeypatch):
     monkeypatch.setenv("GENERATOR_DIAGRAM_DIR", str(tmp_path))
     picture = Image.open(diagram_path(asset_id)).convert("L")

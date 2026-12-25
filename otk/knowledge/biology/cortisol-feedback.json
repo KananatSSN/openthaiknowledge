@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.cortisol_feedback.procedure",
+      "kind": "procedure",
+      "title": "การควบคุมคอร์ติซอลแบบย้อนกลับ",
+      "statement": "Cushing's syndrome เกิดจาก glucocorticoid มากเกินไป ระดับ ACTH ช่วยบอกว่าต้นเหตุอยู่ที่ต่อมใต้สมองหรือต่อมหมวกไต",
+      "steps": [
+        "อ่านระดับคอร์ติซอล",
+        "ใช้ ACTH หาตำแหน่งของต้นเหตุ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 124
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q124"
+      ],
+      "note": "Recast on illustrative levels."
+    }
+  ]
+}

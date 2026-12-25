@@ -59,11 +59,11 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2560 bank — in progress, 120/130, 2026-12-25
+### Biology POSN 2560 bank — complete, 2026-12-25
 
 - Branch: `digest/posn2560-biology`, here and in the bank repository.
 - Source: `biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf`, 26 pages, 130 multiple-choice questions, no answer key. The Thai text layer is garbled, so pages are read as renders.
-- **120/130 done:** questions 1–120 (PDF page 2 to page 24). Next: from question 121 (the last ten).
+- **130/130 complete:** every question has a solver, a generator with an original plate, named mistakes and a knowledge unit. The bank entry is `generated`.
 - `docs/for_admin/sheet_digestion_biology2560.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 
 ### Chemistry POSN 2562 bank — complete, 2026-12-09
@@ -3971,3 +3971,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten new plate families: `otk/pictures/inheritance_pictures.py` (pollen mother cells, places of genes, beetle alleles, flower dominance, blood groups) and `otk/pictures/evolution_pictures.py` (rock cement, chromosome changes, evidence, birds' bills, allele drift). The drift graphs are simulated from fixed seeds; the birds are invented, not real species.
 - Paper problem: q116's ง (aluminium oxide) is not a usual cement of sedimentary rock either; ค (manganese sulfate, which is soluble) is recorded.
 - Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-25 — POSN 2560 biology, wave 13 (questions 121–130): paper complete
+
+- Ten solvers, generators and knowledge units on hormones, muscle, cilia, movement and pheromones; all 130 questions are complete.
+- Ten new plate families: `otk/pictures/hormone_pictures.py` (signal routes, pituitary targets, body glands, cortisol levels, gland removal, height curves) and `otk/pictures/movement_pictures.py` (muscle signal, cilium section, animal movement, scent signals). Hormone levels, blood values and heights are illustrative, not measurements.
+- Paper problem: q128's ค (earthworm) can be argued, as dynein also works inside most animal cells; ข (paramecium) is recorded.
+- Full suite on the finished paper: 105,161 passed, 272 skipped, 3 failed. Two were fixed and their test files rerun: the finished paper's bank note still said PARTIAL, and q51's mistake keys had capital letters (now lower case; its golden hash was re-recorded, its stems and choices are unchanged). The third, `tu3848_math` q29 (singular matrix), predates this paper and is still open.
+- `test_mistakes.py` is not in the per-wave batch, so q51's keys went unnoticed from wave 6; run it whenever a wave adds named mistakes.

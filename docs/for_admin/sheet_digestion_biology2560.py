@@ -541,6 +541,46 @@ ITEMS = {
          "Which allele frequencies can no longer be changed by chance.", "",
          "การเปลี่ยนความถี่ยีนโดยบังเอิญหยุดเมื่อเหลือแอลลีลเดียว และแกว่งมากในประชากรขนาดเล็ก",
          ("ดูความถี่ในรุ่นสุดท้าย", "ดูว่ายังมีทั้งสองแอลลีลหรือไม่"), "Recast on four simulated populations; losing R instead would also be an end point."),
+    121: (24, "signal-routes", "เส้นทางของสารสื่อระหว่างเซลล์", "ระบบต่อมไร้ท่อ",
+         "How neurotransmitters and neurohormones reach their targets.", "",
+         "neurotransmitter ข้ามไซแนปส์โดยไม่ผ่านเลือด neurohormone สร้างจากเซลล์ประสาทแล้วลำเลียงไปกับเลือด",
+         ("ดูชนิดของเซลล์ผู้สร้าง", "ดูว่าผ่านหลอดเลือดหรือไม่"), "Recast on four original routes; a gland hormone and a local signal are added."),
+    122: (26, "pituitary-targets", "อวัยวะเป้าหมายของฮอร์โมนจากต่อมใต้สมอง", "ระบบต่อมไร้ท่อ",
+         "Which pituitary hormone does not act on an endocrine gland.", "",
+         "TSH ACTH และ FSH กระตุ้นต่อมไทรอยด์ ต่อมหมวกไตส่วนนอก และต่อมเพศ ส่วน MSH กระตุ้นเซลล์สร้างเม็ดสี",
+         ("หาเป้าหมายของฮอร์โมน", "ดูว่าเป้าหมายหลั่งฮอร์โมนต่อหรือไม่"), "Recast on an original plate of the four targets."),
+    123: (26, "endocrine-glands", "ต่อมไร้ท่อและผลของการขาดฮอร์โมน", "ระบบต่อมไร้ท่อ",
+         "Which gland's removal causes weakness and swelling of the whole body.", "",
+         "การขาดไทรอกซินในผู้ใหญ่ทำให้เมแทบอลิซึมต่ำ อ่อนเพลีย และบวมแบบ myxoedema",
+         ("ระบุต่อมจากตำแหน่ง", "จับคู่ฮอร์โมนกับอาการ"), "Recast on an original body plate."),
+    124: (26, "cortisol-feedback", "การควบคุมคอร์ติซอลแบบย้อนกลับ", "ระบบต่อมไร้ท่อ",
+         "What causes Cushing's syndrome.", "",
+         "Cushing's syndrome เกิดจาก glucocorticoid มากเกินไป ระดับ ACTH ช่วยบอกว่าต้นเหตุอยู่ที่ต่อมใต้สมองหรือต่อมหมวกไต",
+         ("อ่านระดับคอร์ติซอล", "ใช้ ACTH หาตำแหน่งของต้นเหตุ"), "Recast on illustrative levels."),
+    125: (26, "blood-after-gland-removal", "ผลของการตัดต่อมไร้ท่อต่อเลือด", "ระบบต่อมไร้ท่อ",
+         "Which hormone's lack causes cramps and convulsions.", "",
+         "การขาด PTH ทำให้แคลเซียมในเลือดต่ำ ประสาทและกล้ามเนื้อถูกกระตุ้นง่ายจนเกิดอาการเกร็งและชัก",
+         ("ดูว่าสารใดเปลี่ยน", "หาฮอร์โมนที่ควบคุมสารนั้น"), "Recast on illustrative graphs."),
+    126: (26, "growth-hormone-and-height", "ฮอร์โมนการเจริญเติบโตกับความสูง", "ระบบต่อมไร้ท่อ",
+         "What a lack of STH causes.", "",
+         "การขาด STH ในวัยเด็กทำให้เตี้ยแคระ มีมากเกินไปทำให้สูงผิดปกติ ส่วนวัยหนุ่มสาวที่มาเร็วทำให้หยุดสูงเร็ว",
+         ("เทียบความสูงในวัยเด็ก", "เทียบความสูงเมื่อโตเต็มที่"), "Recast on illustrative height curves."),
+    127: (26, "muscle-calcium", "จากกระแสประสาทถึงการหดตัวของกล้ามเนื้อ", "การเคลื่อนที่ของสิ่งมีชีวิต",
+         "What is released inside a muscle cell and leads to contraction.", "",
+         "กระแสประสาทลงไปตาม T tubule ทำให้ sarcoplasmic reticulum ปล่อยแคลเซียมไปจับโทรโพนินบนเส้นใยบาง",
+         ("ไล่ลำดับเหตุการณ์", "หาที่เก็บแคลเซียม"), "Recast on an original muscle plate."),
+    128: (26, "cilium-structure", "โครงสร้างของซิเลีย", "การเคลื่อนที่ของสิ่งมีชีวิต",
+         "In which living thing dynein is found.", "",
+         "ไดนีนเป็นมอเตอร์โปรตีนที่ทำให้ไมโครทิวบูลในซิเลียเลื่อนผ่านกัน พารามีเซียมเคลื่อนที่ด้วยซิเลีย",
+         ("หาไมโครทิวบูลแบบ 9 + 2", "หาแขนที่ยื่นไปยังชุดถัดไป"), "Dynein also works inside most animal cells; the ciliated paramecium is the intended answer."),
+    129: (26, "ways-of-moving", "การเคลื่อนที่ของสัตว์", "การเคลื่อนที่ของสิ่งมีชีวิต",
+         "Which animal can move forwards and backwards fast.", "",
+         "หมึกพ่นน้ำออกทางท่อพ่นน้ำที่หันทิศได้ ไส้เดือนดินใช้กล้ามเนื้อวงกับตามยาว แมงกะพรุนหดขอบร่ม ฉลามโบกหาง",
+         ("หาแหล่งของแรงผลัก", "ดูว่าเปลี่ยนทิศได้เร็วหรือไม่"), "Recast on four original animals."),
+    130: (26, "pheromones", "ฟีโรโมน", "พฤติกรรมของสัตว์",
+         "Which statement about pheromones is wrong.", "",
+         "ฟีโรโมนมีผลต่อพฤติกรรมหรือสรีรวิทยาของสัตว์ชนิดเดียวกัน รับได้โดยการดม กิน หรือสัมผัส",
+         ("หาผู้สร้างและผู้รับ", "ดูว่าเป็นชนิดเดียวกันหรือไม่"), "Recast on four original scenes."),
 }
 
 
@@ -551,9 +591,9 @@ def _write(path, data, indent=2):
 
 def _state():
     done = len(ITEMS)
-    return (f"PARTIAL {done}/{TOTAL}: questions {', '.join(map(str, sorted(ITEMS)))} have independent "
-            "solvers, generators and knowledge claims; the other questions are pending. The text "
-            "layer's Thai is garbled, so items are read from rendered pages.")
+    return (f"{'COMPLETE' if done == TOTAL else 'PARTIAL'} {done}/{TOTAL}: questions {', '.join(map(str, sorted(ITEMS)))} have independent "
+            "solvers, generators and knowledge claims" + ("" if done == TOTAL else "; the other questions are pending")
+            + ". The text layer's Thai is garbled, so items are read from rendered pages.")
 
 
 def main():
