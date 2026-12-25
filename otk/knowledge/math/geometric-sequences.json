@@ -329,6 +329,9 @@
     },
     {
      "tag": "PAT 1 (ก.พ. 2562/40)"
+    },
+    {
+     "tag": "สมาคมคณิตฯ ม.ปลาย (พ.ย. 2568/4)"
     }
    ],
    "note": "math.geometric_nth_term / math.geometric_series_finite ให้ a₁ และ r มาตรง ๆ",
