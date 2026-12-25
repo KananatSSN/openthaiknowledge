@@ -594,6 +594,15 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-25 — PAT 1 (Rathcenter), wave 6: มี.ค. 2553, ก.ค. 2553, ต.ค. 2553 and มี.ค. 2554
+
+- **Scope.** `74-PAT1-…-53` (March 2553), `75-PAT1-…-53` (July 2553), `76-PAT1-…-53` (October 2553) and `77-PAT1-…-54` (March 2554): 50 items each, 1–25 with four choices, 26–50 numeric; keys on pages 18, 18, 19 and 19.
+- **Transcription.** One `sheet-transcriber` per paper. The printed keys match by script (มี.ค. 2554 item 49 has none); two pages of each paper were compared with the page images by eye. The worked solutions were not checked.
+- **Claims.** `docs/for_admin/sheet_digestion_pat1_wave6.py` (re-runnable): 200/200 claimed, no new units.
+- **Sets.** The new `math.power_equals_one_m4` (after ต.ค. 2553 item 29) covers `math.entrance.power-equals-one-cases`; the existing `math.latin_missing_sum_p1` now covers `math.entrance.latin-square-fill`. Drawn answers are re-derived with exact powers in `test_math_bank_pat1.py`.
+- **Green.** All four papers, 200/200 solvers; see the green-paper list later in this log.
+- **Next.** 3 PAT1 papers (2552), 12 สมาคมคณิตฯ ม.ปลาย and 4 A-NET remain at "new".
+
 ### 2026-12-25 — PAT 1 (Rathcenter), wave 5: ธ.ค. 2554, มี.ค. 2555 and ต.ค. 2555
 
 - **Scope.** `78-PAT1-…-54` (December 2554), `79-PAT1-…-55` (March 2555) and `80-PAT1-…-55` (October 2555): 50 items each, 1–25 with four choices, 26–50 numeric; keys on pages 18, 18 and 19.
@@ -3970,3 +3979,16 @@ Renamed subject, venue, level and collection folders to English and updated inde
     - ต.ค. 2555 item 10: no x exists, as the right side is negative and arcsec is not. The key's 13/16 uses the right side itself as the angle.
   - Answer forms: as in waves 1 to 4.
   - No new generators beyond the two sets above.
+- PAT 1, Rathcenter edition, wave 6 (2026-12-25): March, July and October 2553 and March 2554 are green, 200 of 200 items, level `ม.6`:
+  - Sheets: `pat1_2553_mar_math`, `pat1_2553_jul_math`, `pat1_2553_oct_math` and `pat1_2554_mar_math`.
+  - Every printed answer is reproduced.
+  - Points about the papers, named in docstrings:
+    - ก.ค. 2553 item 36: the profit is negative for every number of dolls and largest at 0, as the key says. The 200 that was probably meant is only a local maximum.
+    - ต.ค. 2553 item 45 and มี.ค. 2554 item 23 are not fixed by their data. The keys need the rule mean − mode = 3(mean − median) and marks spread evenly over the class.
+    - มี.ค. 2554 item 5: the stem leaves f(−1) open, and the keyed choice needs f(−1) = −1.
+    - มี.ค. 2554 item 22: the key takes the five bags as different.
+    - มี.ค. 2554 item 26: the 250 who do not play tennis are counted among the 720 who play a sport.
+    - มี.ค. 2554 item 49 contradicts itself. The key prints "-"; the solver answers "ไม่มีคำตอบ".
+    - มี.ค. 2553 item 49 and ก.ค. 2553 items 45 to 48 depend on their figures; the docstrings describe them.
+  - Answer forms: as in waves 1 to 5.
+  - No new generators beyond the set above.
