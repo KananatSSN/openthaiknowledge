@@ -7,8 +7,7 @@ draws every registered diagram there::
 
     python -m otk.pictures.generate
 
-Marker coordinates in the anatomy types are aligned with the skeleton drawing; the
-wave PNGs are rendered from ``WAVE_SPECS`` so the drawn graph matches exactly the
+The wave PNGs are rendered from ``WAVE_SPECS`` so the drawn graph matches exactly the
 amplitude / wavelength / cycle count the type asks about, and the ไฟฟ้า circuit
 schematics from ``CIRCUIT_SPECS`` so the resistor values printed in the picture
 are the ones ``elec.circuit_*`` computes its answers from. The เคมี ม.2
@@ -28,7 +27,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from PIL import Image
-from matplotlib.patches import Arc, Circle, Ellipse, FancyBboxPatch, Polygon
+from matplotlib.patches import Circle, Ellipse, FancyBboxPatch, Polygon
 
 from ._output import save_image
 
@@ -42,67 +41,6 @@ def _save(fig, asset_id: str, dpi: int, **kw) -> Path:
     plt.close(fig)
     buf.seek(0)
     return save_image(Image.open(buf), asset_id)
-
-
-def _bone(ax, x0, y0, x1, y1, lw=9):
-    ax.plot([x0, x1], [y0, y1], color=EDGE, lw=lw + 2, solid_capstyle="round", zorder=1)
-    ax.plot([x0, x1], [y0, y1], color=BONE, lw=lw, solid_capstyle="round", zorder=2)
-
-
-def make_skeleton(_spec=None) -> Path:
-    # Marker coordinates are normalized against the complete bitmap. A portrait
-    # canvas plus equal data aspect adds vertical letterboxing and shifts the
-    # overlaid marker away from the named bone, so the bitmap must remain square.
-    fig = plt.figure(figsize=(4, 4))
-    ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, 1)
-    ax.set_ylim(1, 0)              # top-left origin, matching normalized markers
-    ax.set_aspect("equal")
-    ax.axis("off")
-
-    # Skull + jaw
-    ax.add_patch(Circle((0.5, 0.08), 0.055, facecolor=BONE, edgecolor=EDGE,
-                        lw=1.5, zorder=3))
-    ax.add_patch(FancyBboxPatch((0.468, 0.11), 0.064, 0.028,
-                                boxstyle="round,pad=0.004", facecolor=BONE,
-                                edgecolor=EDGE, lw=1, zorder=3))
-
-    # Clavicle / shoulders
-    _bone(ax, 0.30, 0.22, 0.5, 0.20)
-    _bone(ax, 0.70, 0.22, 0.5, 0.20)
-
-    # Spine (stacked vertebrae)
-    for yy in [x / 100 for x in range(16, 53, 4)]:
-        ax.add_patch(FancyBboxPatch((0.484, yy - 0.008), 0.032, 0.016,
-                                    boxstyle="round,pad=0.003", facecolor=BONE,
-                                    edgecolor=EDGE, lw=0.8, zorder=4))
-
-    # Ribcage
-    for r in (0.06, 0.09, 0.12, 0.15):
-        ax.add_patch(Arc((0.5, 0.34), r * 2, r * 2.4, theta1=20, theta2=160,
-                         edgecolor=EDGE, lw=1.6, zorder=2))
-
-    # Arms
-    _bone(ax, 0.30, 0.22, 0.24, 0.40)
-    _bone(ax, 0.24, 0.40, 0.22, 0.56)
-    _bone(ax, 0.70, 0.22, 0.76, 0.40)
-    _bone(ax, 0.76, 0.40, 0.78, 0.56)
-
-    # Pelvis
-    ax.add_patch(Arc((0.5, 0.54), 0.24, 0.14, theta1=200, theta2=340,
-                     edgecolor=EDGE, lw=3, zorder=2))
-
-    # Femurs + knees + tibiae + feet
-    _bone(ax, 0.45, 0.55, 0.44, 0.72)
-    _bone(ax, 0.55, 0.55, 0.56, 0.72)
-    ax.add_patch(Circle((0.44, 0.72), 0.02, facecolor=BONE, edgecolor=EDGE, lw=1, zorder=3))
-    ax.add_patch(Circle((0.56, 0.72), 0.02, facecolor=BONE, edgecolor=EDGE, lw=1, zorder=3))
-    _bone(ax, 0.44, 0.73, 0.43, 0.92)
-    _bone(ax, 0.56, 0.73, 0.57, 0.92)
-    _bone(ax, 0.43, 0.92, 0.37, 0.95, lw=7)
-    _bone(ax, 0.57, 0.92, 0.63, 0.95, lw=7)
-
-    return _save(fig, "skeleton", dpi=100)
 
 
 WAVE_LINE = "#1350c4"

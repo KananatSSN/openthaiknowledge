@@ -129,14 +129,19 @@ ANIMAL_PLACES = {
 }
 
 
-def make_animal_cell(spec) -> Path:
-    c = Canvas(1200, 830)
+def animal_cell_art(c: Canvas, detailed: bool = True) -> None:
+    """The cell without labels; not ``detailed`` leaves out all but the main parts."""
     edge = blob(600, 415, 435, 355, 0.035, seed=3)
     c.solid(edge, "#f0b9a0", depth=34, shadow=12, edge="#a9583a", width=3)
     c.solid(place([(x - 600, y - 415) for x, y in edge], 600, 415, 0, 0.965), "#fdeee2",
             depth=30, edge="#c77f5f", width=2, light=0.6, shade=0.12)
-    _rough_er(c, 530, 380, 170, -62, 78)
+    if detailed:
+        _rough_er(c, 530, 380, 170, -62, 78)
     _nucleus(c, 530, 380, 142)
+    if not detailed:
+        _mitochondrion(c, 822, 520, -28, 0.8)
+        _mitochondrion(c, 660, 150, 5, 0.7)
+        return
     _golgi(c, 850, 318, 62)
     _mitochondrion(c, 822, 566, -28)
     _mitochondrion(c, 425, 165, -32, 0.80)
@@ -150,6 +155,11 @@ def make_animal_cell(spec) -> Path:
     _ribosomes(c, ((412, 634), (452, 700), (402, 694), (372, 606), (472, 657), (880, 212),
                    (906, 228), (245, 400), (262, 372), (930, 560), (950, 585), (520, 710),
                    (548, 698), (760, 690), (735, 712)))
+
+
+def make_animal_cell(spec) -> Path:
+    c = Canvas(1200, 830)
+    animal_cell_art(c)
     for part, number in spec.labels:
         c.label(*ANIMAL_PLACES[part], str(number))
     return c.save(spec.asset_id)
@@ -166,15 +176,15 @@ PLANT_PLACES = {
 }
 
 
-def make_plant_cell(spec) -> Path:
-    c = Canvas(1200, 830)
+def plant_cell_art(c: Canvas, detailed: bool = True) -> None:
+    """The cell without labels; not ``detailed`` leaves out all but the main parts."""
     c.solid(rounded(195, 50, 1005, 780, 46), "#9dbb55", depth=26, shadow=12,
             edge="#55702a", width=3)
     c.solid(rounded(226, 81, 974, 749, 34), "#c9dc94", depth=10, edge="#6f8c37", width=2)
     # Channels through the wall, before the membrane so their lining joins it.
     gaps = [(x, y, 0) for x in (210, 990) for y in (300, 452, 604)]
     gaps += [(x, y, 90) for y in (65, 765) for x in (420, 640, 820)]
-    for x, y, angle in gaps:
+    for x, y, angle in gaps if detailed else ():
         c.shape(place(rounded(-34, -10, 34, 10, 5), x, y, angle), "#5e7a2e", depth=0)
         c.shape(place(rounded(-36, -6.5, 36, 6.5, 4), x, y, angle), "#f4f8e2", depth=0)
     c.solid(rounded(243, 98, 957, 732, 30), "#f3f8df", depth=22, edge="#b8874a", width=4,
@@ -185,11 +195,18 @@ def make_plant_cell(spec) -> Path:
     for x, y, angle in ((880, 330, 84), (560, 152, -4), (760, 146, 6), (892, 526, 96),
                         (535, 676, 3), (318, 562, 70)):
         _chloroplast(c, x, y, angle)
+    if not detailed:
+        return
     _mitochondrion(c, 312, 430, 62, 0.62)
     _mitochondrion(c, 662, 674, -8, 0.62)
     _golgi(c, 820, 660, 0)
     _ribosomes(c, ((320, 646), (298, 668), (345, 672), (440, 650), (425, 690), (300, 700),
                    (470, 140), (865, 210), (890, 180), (660, 135), (900, 432)))
+
+
+def make_plant_cell(spec) -> Path:
+    c = Canvas(1200, 830)
+    plant_cell_art(c)
     for part, number in spec.labels:
         c.label(*PLANT_PLACES[part], str(number))
     return c.save(spec.asset_id)

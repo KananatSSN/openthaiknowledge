@@ -232,6 +232,24 @@ class Canvas:
         self.shape(ellipse(*tip, 5, 5), LEADER, depth=0)
         self.badge(*at, words)
 
+    def crop(self, height: int) -> None:
+        """Cut the plate at ``height``, so shapes run off the foot with no lit edge there."""
+        self.height = height
+        self.pixels = self.pixels[:height * SCALE]
+
+    def restore(self, before: np.ndarray, *regions: list[Point]) -> None:
+        """Put back the pixels of ``before`` where all ``regions`` overlap.
+
+        A tube drawn in one piece can so pass in front of a shape and then behind it.
+        """
+        cover = np.ones(self.pixels.shape[:2], dtype=np.float32)
+        for region in regions:
+            image, x0, y0 = self._mask(region, 0, None)
+            part = np.zeros_like(cover)
+            part[y0:y0 + image.height, x0:x0 + image.width] = np.asarray(image, np.float32) / 255
+            cover *= part
+        self.pixels += (before - self.pixels) * cover[..., None]
+
     def save(self, asset_id: str) -> Path:
         image = Image.fromarray(np.clip(self.pixels + 0.5, 0, 255).astype(np.uint8))
         image = image.resize((self.width, self.height), Image.LANCZOS)

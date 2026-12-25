@@ -131,7 +131,7 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (ma.DERIV_CURVES, "add_pictures:make_deriv"),
     (ma.AREA_REGIONS, "add_pictures:make_area"),
     # Science: otk/pictures/generate.py
-    ((Single("skeleton"),), "generate:make_skeleton"),
+    ((Single("skeleton"),), "body_pictures:make_skeleton"),
     ((Single(ms1.ATMOSPHERE_ASSET),), "generate:make_atmosphere_profile"),
     (tuple(WAVE_SPECS), "generate:make_wave"),
     (tuple(CIRCUIT_SPECS), "generate:make_circuit"),
@@ -150,20 +150,20 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (FLOWCHART_SPECS, "generate:make_flowchart"),
     # Geography: community maps and classroom plans
     (GRID_MAP_SPECS, "generate:make_grid_map"),
-    # Biology and Earth science: otk/pictures/life_earth_pictures.py
+    # School biology: body_pictures.py. Earth science: life_earth_pictures.py
     (led.EARTH_SECTIONS, "life_earth_pictures:make_earth_section"),
-    (led.FOOD_WEBS, "life_earth_pictures:make_food_web"),
-    (led.CELL_DIAGRAMS, "life_earth_pictures:make_cell"),
+    (led.FOOD_WEBS, "body_pictures:make_food_web"),
+    (led.CELL_DIAGRAMS, "body_pictures:make_cell"),
     (led.SOIL_PROFILES, "life_earth_pictures:make_soil_profile"),
     (led.WATER_CYCLES, "life_earth_pictures:make_water_cycle"),
-    (led.FLOWERS, "life_earth_pictures:make_flower"),
-    (led.FOOD_CHAIN_PICTURES, "life_earth_pictures:make_food_chain"),
+    (led.FLOWERS, "body_pictures:make_flower"),
+    (led.FOOD_CHAIN_PICTURES, "body_pictures:make_food_chain"),
     (led.ROCK_CYCLES, "life_earth_pictures:make_rock_cycle"),
     (led.PLATE_PICTURES, "life_earth_pictures:make_plate"),
-    (led.HEARTS, "life_earth_pictures:make_heart"),
-    (led.DIGESTIVE_PICTURES, "life_earth_pictures:make_digestive"),
-    (led.BREATHING_PICTURES, "life_earth_pictures:make_breathing"),
-    (led.PLANT_PICTURES, "life_earth_pictures:make_plant_organs"),
+    (led.HEARTS, "body_pictures:make_heart"),
+    (led.DIGESTIVE_PICTURES, "body_pictures:make_digestive"),
+    (led.BREATHING_PICTURES, "body_pictures:make_breathing"),
+    (led.PLANT_PICTURES, "body_pictures:make_plant_organs"),
     (led.ROCK_LAYERS, "life_earth_pictures:make_rock_layers"),
     # Cell biology and genetics plates: otk/pictures/cell_pictures.py
     (cells.ANIMAL_CELLS, "cell_pictures:make_animal_cell"),
