@@ -9,16 +9,17 @@ import pytest
 from PIL import Image
 
 from otk.core import generate
-from otk.pictures import cell_pictures, nerve_pictures, physiology_pictures, plant_pictures, process_pictures
+from otk.pictures import cell_pictures, diversity_pictures, nerve_pictures, physiology_pictures, plant_pictures, process_pictures
 from otk.pictures.registry import diagram_path
 from otk.sets._support import cell_diagrams as cd
+from otk.sets._support import diversity_diagrams as vd
 from otk.sets._support import nerve_diagrams as nd
 from otk.sets._support import physiology_diagrams as hd
 from otk.sets._support import plant_diagrams as fd
 from otk.sets._support import process_diagrams as pd
 from otk.sets.biology.olympiad import posn2560 as sets
 
-NUMBERS = tuple(range(1, 51))
+NUMBERS = tuple(range(1, 61))
 WAVE_2 = (*pd.CELL_JUNCTIONS, *pd.RESPIRATION_MAPS, *pd.POLYMER_PANELS, *pd.STEROID_PANELS,
           *pd.TRANSPORT_PANELS, *pd.INHERITANCE_CROSSES, *pd.POLYGENE_BARS)
 WAVE_3 = (*hd.GASTRIC_GLANDS, *hd.FLOW_CURVES, *hd.CO2_PLATES, *hd.HEART_VALVES,
@@ -27,8 +28,10 @@ WAVE_4 = (*fd.MOVEMENT_PANELS, *fd.HORMONE_MAPS, *fd.STOMA_CHANGES, *fd.LIFE_CYC
           *fd.WOOD_SECTIONS, *fd.SECTION_PANELS, *fd.EMBRYO_SACS, *fd.FRUIT_SECTIONS)
 WAVE_5 = (*nd.SPIKES, *nd.SYNAPSES, *nd.NEURAL_TUBES, *nd.NERVOUS_PANELS, *nd.BRAIN_SECTIONS,
           *nd.BRAIN_PANELS, *nd.SPIN_GRAPHS, *nd.COCHLEAS, *nd.EYES, *nd.EARS)
+WAVE_6 = (*vd.ROCK_LAYERS, *vd.CELL_PANELS, *vd.PROTIST_PANELS, *vd.FUNGUS_PANELS,
+          *vd.SPORE_PLANT_PANELS, *vd.ARTHROPOD_PANELS, *vd.ANIMAL_TREES, *vd.TRAIT_TREES)
 SPECS = {spec.asset_id: spec for spec in (
-    *WAVE_2, *WAVE_3, *WAVE_4, *WAVE_5, *cd.ANIMAL_CELLS, *cd.PLANT_CELLS, *cd.MEIOSIS_PANELS, *cd.ATP_ORGANELLES,
+    *WAVE_2, *WAVE_3, *WAVE_4, *WAVE_5, *WAVE_6, *cd.ANIMAL_CELLS, *cd.PLANT_CELLS, *cd.MEIOSIS_PANELS, *cd.ATP_ORGANELLES,
     *cd.OSMOSIS_GRAPHS, *cd.LINKAGE_PAIRS)}
 
 
@@ -103,6 +106,16 @@ def test_the_papers_own_answers():
     assert solver(48).check(tone=12000) == 1           # ก high sound at the start
     assert solver(49).ANSWER == ("concave", "back")    # ข onto the retina
     assert solver(50).DOES["strengthens"] == "ossicles"                                  # ข
+    assert solver(51).FIRST["mammals"] == "Triassic"   # ข
+    assert solver(52).CELL[True, False] == "cyanobacterium"                              # ค
+    assert solver(53).ANSWER == (70, 80)               # ก
+    assert solver(54).WAY["exchanges genes"] == "conjugation"                            # ค
+    assert solver(55).FACTS["chytrid"][0]              # ก
+    assert solver(56).FACTS["lycophyte"][1] == "one vein"                                # ข
+    assert solver(57).ANSWER == 3                      # ค
+    assert solver(58).ANSWER == 2                      # ข sea squirt
+    assert solver(59).LEGS["centipede"][0] == 1        # ข a centipede, recast
+    assert "Bird" in solver(60).HAVE["feathers"]       # ข birds, recast
 
 
 @pytest.mark.parametrize("n", NUMBERS)
@@ -185,17 +198,21 @@ def test_answers_follow_from_the_stem_and_picture(n):
             total = int(re.search(r"ทั้งหมด ([\d,]+)", stem)[1].replace(",", ""))
             pairs, count = check(classes=2 * spec.pairs + 1, total=total)
             assert answer.startswith(f"{pairs} คู่ และ {count:,} ")
-        elif n in (21, 25, 26, 28, 31, 35, 36, 38, 39, 41, 44, 45, 47, 50):
+        elif n in (21, 25, 26, 28, 31, 35, 36, 38, 39, 41, 44, 45, 47, 50,
+                   54, 55, 56, 59):
             words, key = {21: (sets.GASTRIC_STEMS, "case"), 25: (sets.CO2_STEMS, "fact"),
                           26: (sets.LEAK_STEMS, "effect"), 28: (sets.CLOTTING_STEMS, "role"),
                           31: (sets.MOVEMENT_STEMS, "case"), 35: (sets.CYCLE_STEMS, "case"),
                           36: (sets.WOOD_STEMS, "case"), 38: (sets.SAC_STEMS, "case"),
                           39: (sets.FRUIT_STEMS, "origin"), 41: (sets.SPIKE_STEMS, "case"),
                           44: (sets.SYSTEM_STEMS, "case"), 45: (sets.BRAIN_STEMS, "job"),
-                          47: (sets.SPIN_STEMS, "case"), 50: (sets.EAR_STEMS, "job")}[n]
+                          47: (sets.SPIN_STEMS, "case"), 50: (sets.EAR_STEMS, "job"),
+                          54: (sets.WAY_STEMS, "case"), 55: (sets.FUNGUS_STEMS, "case"),
+                          56: (sets.SPORE_PLANT_STEMS, "case"),
+                          59: (sets.ARTHROPOD_STEMS, "case")}[n]
             asked = [k for k, w in words.items() if stem.endswith(w)]
             assert len(asked) == 1
-            shown = {31: "ภาพ", 44: "ภาพ", 47: "จุด"}.get(n, "หมายเลข")
+            shown = {47: "จุด", **dict.fromkeys((31, 44, 54, 55, 56, 59), "ภาพ")}.get(n, "หมายเลข")
             assert answer == f"{shown} {check(**{key: asked[0]}, parts=spec.parts)}"
         elif n == 32:
             hormone = next(k for k, w in sets.HORMONE_TH.items() if stem.endswith(w))
@@ -225,6 +242,27 @@ def test_answers_follow_from_the_stem_and_picture(n):
         elif n == 49:
             lens, way = check(focus=spec.focus, retina=nd.RETINA)
             assert answer == f"{sets.LENS_TH[lens]} {sets.MOVES_TH[way]}"
+        elif n == 51:
+            group = next(k for k, w in sets.FOSSILS_TH.items() if f"ซากดึกดำบรรพ์ของ{w}ที่เก่า" in stem)
+            assert answer == f"หมายเลข {check(group=group, parts=spec.parts)}"
+        elif n == 52:
+            green, nucleus = next(k for k, w in sets.CELL_STEMS.items() if stem.endswith(w))
+            assert answer == f"ภาพ {check(chlorophyll=green, nucleus=nucleus, parts=spec.parts)}"
+        elif n == 53:
+            names = {w: k for k, w in sets.RIBOSOME_TH.items()}
+            pairs = [re.match(r"(.+) (\d+)S$", pair).groups() for pair in answer.split(", ")]
+            assert tuple(int(size) for _, size in pairs) == check(places=tuple(names[w] for w, _ in pairs))
+        elif n == 57:
+            names = {w: k for k, w in sets.SPORING_TH.items()}
+            trios = tuple(tuple(names[w] for w in c.split(", ")) for c in choices)
+            assert answer == choices[check(sets=trios) - 1]
+        elif n == 58:
+            names = {w: k for k, w in sets.KIN_TH.items()}
+            animal = names[re.search(r"ไฟลัมสัตว์ (.+?)มีความสัมพันธ์", stem)[1]]
+            assert answer == choices[check(animal=animal, others=tuple(names[c] for c in choices)) - 1]
+        elif n == 60:
+            trait = next(k for k, w in sets.TRAIT_TH.items() if f"“{w}”" in stem)
+            assert answer == f"หมายเลข {check(trait=trait, parts=spec.parts)}"
         elif n == 40:
             items = tuple(next(k for k, w in sets.PLANTS_TH.items() if w == c) for c in choices)
             kind = next(k for k, w in sets.STORE_STEMS.items() if w == stem)
@@ -272,7 +310,7 @@ def test_every_label_has_a_place_on_its_plate():
 def test_ids_are_unique_and_no_panel_shows_the_answer_order():
     assert len(SPECS) == sum(map(len, (cd.ANIMAL_CELLS, cd.PLANT_CELLS, cd.MEIOSIS_PANELS,
                                        cd.ATP_ORGANELLES, cd.OSMOSIS_GRAPHS, cd.LINKAGE_PAIRS))) + len(
-        WAVE_2 + WAVE_3 + WAVE_4 + WAVE_5)
+        WAVE_2 + WAVE_3 + WAVE_4 + WAVE_5 + WAVE_6)
     for spec in cd.MEIOSIS_PANELS:
         assert solver(4).solve(stages=spec.stages) != "ABCD"
 
@@ -287,7 +325,9 @@ def test_ids_are_unique_and_no_panel_shows_the_answer_order():
         hd.CIRCULATION_MAP, fd.MOVEMENT_PANELS, fd.HORMONE_MAPS, fd.STOMA_CHANGES, fd.LIFE_CYCLES,
         fd.WOOD_SECTIONS, fd.SECTION_PANELS, fd.EMBRYO_SACS, fd.FRUIT_SECTIONS, nd.SPIKES,
         nd.SYNAPSES, nd.NEURAL_TUBES, nd.NERVOUS_PANELS, nd.BRAIN_SECTIONS, nd.BRAIN_PANELS,
-        nd.SPIN_GRAPHS, nd.COCHLEAS, nd.EYES, nd.EARS))])
+        nd.SPIN_GRAPHS, nd.COCHLEAS, nd.EYES, nd.EARS, vd.ROCK_LAYERS, vd.CELL_PANELS,
+        vd.PROTIST_PANELS, vd.FUNGUS_PANELS, vd.SPORE_PLANT_PANELS, vd.ARTHROPOD_PANELS,
+        vd.ANIMAL_TREES, vd.TRAIT_TREES))])
 def test_plates_are_sharp_and_keep_a_clear_margin(asset_id, tmp_path, monkeypatch):
     monkeypatch.setenv("GENERATOR_DIAGRAM_DIR", str(tmp_path))
     picture = Image.open(diagram_path(asset_id)).convert("L")
@@ -371,3 +411,16 @@ def test_nerve_plates_place_every_part():
         assert volts == solver(41).VOLTS[phase]
     for spec in nd.SYNAPSES:
         assert (spec.charge, spec.way) == (solver(42).CHARGE[spec.ion], solver(42).WAY[spec.ion])
+
+
+def test_diversity_plates_follow_their_data():
+    assert set(vd.MARKED_PERIODS) <= {name for name, _, _ in vd.PERIODS}
+    assert all(a[2] == b[1] for a, b in zip(vd.PERIODS, vd.PERIODS[1:]))      # no gap between layers
+    assert set(solver(58).PHYLUM.values()) == set(vd.leaves(vd.ANIMAL_TREE))
+    for tree in (vd.ANIMAL_TREE, vd.VERTEBRATE_TREE):
+        places = diversity_pictures.tree_places(tree, 0, 100, 0, 100)
+        for node, (x, _) in places.items():
+            if not isinstance(node, str):
+                assert all(places[part][0] > x for part in node)
+    for trait, owners in solver(60).HAVE.items():
+        assert set(vd.leaves(vd.TRAIT_CLADES[trait])) == owners

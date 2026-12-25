@@ -39,6 +39,7 @@ from otk.sets._support.force_diagrams import ALL_FORCE_DIAGRAM_SPECS
 from otk.sets.physics.m3.waves import WAVE_SPECS
 from otk.sets._support.science_skills import EXPERIMENT_CHARTS
 from otk.sets._support import life_earth_diagrams as led
+from otk.sets._support import diversity_diagrams as diversity
 from otk.sets._support import nerve_diagrams as nerves
 from otk.sets._support import physiology_diagrams as body
 from otk.sets._support import plant_diagrams as plants
@@ -213,6 +214,15 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (nerves.COCHLEAS, "nerve_pictures:make_cochlea"),
     (nerves.EYES, "nerve_pictures:make_eye_focus"),
     (nerves.EARS, "nerve_pictures:make_ear_section"),
+    # Fossils, microbes, fungi, plant and animal groups: diversity_pictures.py
+    (diversity.ROCK_LAYERS, "diversity_pictures:make_rock_periods"),
+    (diversity.CELL_PANELS, "diversity_pictures:make_four_cells"),
+    (diversity.PROTIST_PANELS, "diversity_pictures:make_protist_reproduction"),
+    (diversity.FUNGUS_PANELS, "diversity_pictures:make_fungal_spores"),
+    (diversity.SPORE_PLANT_PANELS, "diversity_pictures:make_spore_plants"),
+    (diversity.ARTHROPOD_PANELS, "diversity_pictures:make_arthropod_groups"),
+    (diversity.ANIMAL_TREES, "diversity_pictures:make_animal_tree"),
+    (diversity.TRAIT_TREES, "diversity_pictures:make_vertebrate_tree"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

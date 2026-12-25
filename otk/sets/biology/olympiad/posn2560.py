@@ -11,6 +11,10 @@ from otk.sets._support.cell_diagrams import (
     ANIMAL_CELLS, ATP_ORGANELLES, COMPARTMENTS, LINKAGE_PAIRS, MEIOSIS_PANELS, OSMOSIS_GRAPHS,
     PLANT_CELLS,
 )
+from otk.sets._support.diversity_diagrams import (
+    ANIMAL_TREES, ARTHROPOD_PANELS, CELL_PANELS, FUNGUS_PANELS, PROTIST_PANELS, ROCK_LAYERS,
+    SPORE_PLANT_PANELS, TRAIT_TREES,
+)
 from otk.sets._support.nerve_diagrams import (
     BRAIN_PANELS, BRAIN_SECTIONS, BRAIN_SHARES, COCHLEAS, EARS, EYES, NERVOUS_PANELS, NEURAL_TUBES,
     RETINA, SPIKES, SPIN_GRAPHS, SYNAPSES,
@@ -31,6 +35,7 @@ from otk.sheets.posn2560_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19,
     q20, q21, q22, q23, q24, q25, q26, q27, q28, q29, q30, q31, q32, q33, q34, q35, q36,
     q37, q38, q39, q40, q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
+    q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1359,3 +1364,230 @@ class EarParts(_Base):
             "ไล่ตามเส้นทางของเสียงจากช่องหู ผ่านหูชั้นกลาง เข้าสู่หูชั้นใน แล้วแยกส่วนที่เกี่ยวกับการทรงตัวออก",
             "อวัยวะรับความรู้สึก",
             "ภาพตัดหูตั้งแต่ใบหู ช่องหู หูชั้นกลาง ถึงหูชั้นใน มีเส้นชี้หมายเลข 1 ถึง 4")
+
+
+# ---- wave 6 -----------------------------------------------------------------
+
+FOSSILS_TH = {"trilobites": "ไทรโลไบต์", "jawless_fishes": "ปลาไม่มีขากรรไกร",
+              "tetrapods": "สัตว์มีกระดูกสันหลังที่มีสี่ขา", "forests": "ป่าไม้ที่มีต้นไม้ใหญ่",
+              "mammals": "สัตว์เลี้ยงลูกด้วยนม", "dinosaurs": "ไดโนเสาร์", "flowering_plants": "พืชดอก"}
+
+
+@question_type("biology.posn2560_q51", display_name={"th": "ลำดับการเกิดสิ่งมีชีวิตในชั้นหิน"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการของสิ่งมีชีวิต")
+class RockPeriods(_Base):
+    def build(self, rng, **params):
+        spec, group = rng.choice(ROCK_LAYERS), rng.choice(tuple(FOSSILS_TH))
+        return _numbered(
+            51, f"ภาพแสดงชั้นหินตามยุคทางธรณีวิทยา ซากดึกดำบรรพ์ของ{FOSSILS_TH[group]}ที่เก่าแก่ที่สุดซึ่งเป็นที่ยอมรับ "
+                "ควรพบในชั้นหินหมายเลขใด", spec,
+            q51.solve(group=group, parts=spec.parts), "picks",
+            "ชั้นล่างเก่ากว่าชั้นบน นึกถึงลำดับใหญ่ ๆ ว่าสัตว์ทะเลมาก่อนสัตว์บก และพืชดอกมาทีหลังพืชมีท่อลำเลียงอื่น",
+            "วิวัฒนาการของสิ่งมีชีวิต",
+            "ภาพชั้นหินสิบชั้นจาก Cambrian ด้านล่างถึง Cenozoic ด้านบน พร้อมอายุเป็นล้านปี มีหมายเลข 1 ถึง 4 ที่สี่ชั้น")
+
+
+CELL_STEMS = {
+    (True, False): "ภาพใดมีคลอโรฟิลล์แต่ไม่มีเยื่อหุ้มนิวเคลียส",
+    (False, False): "ภาพใดไม่มีทั้งคลอโรฟิลล์และเยื่อหุ้มนิวเคลียส",
+    (True, True): "ภาพใดมีทั้งคลอโรฟิลล์และเยื่อหุ้มนิวเคลียส",
+    (False, True): "ภาพใดมีเยื่อหุ้มนิวเคลียสแต่ไม่มีคลอโรฟิลล์",
+}
+
+
+@question_type("biology.posn2560_q52", display_name={"th": "ลักษณะสำคัญของไซยาโนแบคทีเรีย"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class FourCells(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CELL_PANELS), rng.choice(tuple(CELL_STEMS))
+        return _panel(
+            52, f"ภาพสิ่งมีชีวิตขนาดเล็กสี่ชนิด (สีม่วง = สารพันธุกรรม) {CELL_STEMS[case]}", spec,
+            q52.solve(chlorophyll=case[0], nucleus=case[1], parts=spec.parts),
+            "ดูว่าสารพันธุกรรมอยู่ในถุงที่มีขอบเขตชัดหรือกระจายอยู่ในเซลล์ แล้วดูว่ามีเยื่อหรือออร์แกเนลล์สีเขียวหรือไม่",
+            "ความหลากหลายของสิ่งมีชีวิต",
+            "ภาพสี่ช่อง A ถึง D ของเซลล์ทรงกลมสีเขียวต่อกันเป็นสาย เซลล์รูปแท่งมีแฟลเจลลา เซลล์รูปไข่มีคลอโรพลาสต์ และเซลล์ที่กำลังแตกหน่อ")
+
+
+RIBOSOME_TH = {"mitochondria": "ไมโทคอนเดรีย", "chloroplast": "คลอโรพลาสต์",
+               "cyanobacteria": "ไซยาโนแบคทีเรีย", "e_coli": "E. coli",
+               "bread_mould": "ไซโทพลาซึมของราขนมปัง", "yeast": "ไซโทพลาซึมของยีสต์",
+               "paramecium": "ไซโทพลาซึมของพารามีเซียม", "liver": "ไซโทพลาซึมของเซลล์ตับ"}
+
+
+@question_type("biology.posn2560_q53", display_name={"th": "ขนาดของไรโบโซม"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class RibosomeSizes(_Base):
+    def build(self, rng, **params):
+        places = tuple(rng.sample(tuple(RIBOSOME_TH), 2))
+        first, second = q53.solve(places=places)
+
+        def claim(a, b):
+            return f"{RIBOSOME_TH[places[0]]} {a}S, {RIBOSOME_TH[places[1]]} {b}S"
+        return _question(
+            53, "ข้อใดจับคู่ตำแหน่งที่พบกับขนาดของไรโบโซมได้ถูกต้องทั้งสองคู่", claim(first, second),
+            [("first_size_wrong", claim(150 - first, second)),
+             ("second_size_wrong", claim(first, 150 - second)),
+             ("both_sizes_wrong", claim(150 - first, 150 - second))],
+            "ไรโบโซมในไมโทคอนเดรียและคลอโรพลาสต์มีขนาดเท่ากับของแบคทีเรีย ตามทฤษฎีเอนโดซิมไบโอซิส",
+            "ความหลากหลายของสิ่งมีชีวิต")
+
+
+WAY_STEMS = {
+    "exchanges genes": "ภาพใดเป็นการสืบพันธุ์แบบอาศัยเพศที่มีการแลกเปลี่ยนสารพันธุกรรมระหว่างสองเซลล์",
+    "two equal halves": "ภาพใดเป็นการแบ่งเซลล์เดียวออกเป็นสองเซลล์ขนาดเท่ากัน",
+    "small outgrowth": "ภาพใดเป็นการสร้างเซลล์ลูกขนาดเล็กกว่ายื่นออกจากเซลล์แม่",
+    "many at once": "ภาพใดเป็นการแบ่งนิวเคลียสหลายครั้งแล้วได้เซลล์ลูกจำนวนมากพร้อมกัน",
+}
+
+
+@question_type("biology.posn2560_q54", display_name={"th": "การสืบพันธุ์ของโพรโทซัว"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class ProtistReproduction(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PROTIST_PANELS), rng.choice(tuple(WAY_STEMS))
+        return _panel(
+            54, f"ภาพแสดงการสืบพันธุ์ของโพรโทซัว {WAY_STEMS[case]}", spec,
+            q54.solve(case=case, parts=spec.parts),
+            "นับจำนวนเซลล์เริ่มต้นและเซลล์ลูก แล้วดูว่ามีนิวเคลียสย้ายข้ามเซลล์หรือไม่",
+            "ความหลากหลายของสิ่งมีชีวิต",
+            "ภาพสี่ช่อง A ถึง D ของสองเซลล์แนบกัน เซลล์ที่คอดตรงกลาง เซลล์มีก้านที่มีตุ่มด้านข้าง และเซลล์ที่มีเซลล์เล็กจำนวนมากอยู่ภายใน")
+
+
+FUNGUS_STEMS = {
+    "swims": "ภาพใดเป็นราที่สร้างเซลล์สืบพันธุ์ซึ่งว่ายน้ำได้",
+    "inside a sac": "ภาพใดสร้างสปอร์แปดสปอร์เรียงอยู่ภายในถุง",
+    "outside a club": "ภาพใดสร้างสปอร์ไว้ภายนอกที่ปลายของโครงสร้างรูปกระบอง",
+    "two hyphae fuse": "ภาพใดเป็นสปอร์ผนังหนาที่เกิดจากการรวมกันของเส้นใยสองสาย",
+}
+
+
+@question_type("biology.posn2560_q55", display_name={"th": "โครงสร้างสืบพันธุ์ของฟังไจ"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class FungalSpores(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FUNGUS_PANELS), rng.choice(tuple(FUNGUS_STEMS))
+        return _panel(
+            55, f"ภาพแสดงโครงสร้างสืบพันธุ์ของฟังไจสี่กลุ่ม {FUNGUS_STEMS[case]}", spec,
+            q55.solve(case=case, parts=spec.parts),
+            "ดูว่าสปอร์อยู่ในถุง อยู่ภายนอก มีหาง หรือมีผนังหนาอยู่ระหว่างเส้นใย",
+            "ความหลากหลายของสิ่งมีชีวิต",
+            "ภาพสี่ช่อง A ถึง D ของฟังไจ มีถุงกลมที่ปล่อยเซลล์มีหาง สปอร์ผนังหนาระหว่างเส้นใย ถุงยาวบรรจุสปอร์ และโครงสร้างรูปกระบองที่มีสปอร์ที่ปลาย")
+
+
+SPORE_PLANT_STEMS = {
+    "sporangia on leaves": "ภาพใดเป็นพืชที่ใบขนาดเล็กเรียงคลุมลำต้น และมีอับสปอร์ติดอยู่กับใบที่รวมกันเป็นโคน",
+    "no vessels": "ภาพใดเป็นพืชที่ไม่มีท่อลำเลียงแท้จริง",
+    "jointed stem": "ภาพใดเป็นพืชที่ลำต้นเป็นข้อปล้องชัดเจนและใบลดรูปเรียงรอบข้อ",
+    "sori under leaves": "ภาพใดเป็นพืชที่สร้างกลุ่มอับสปอร์ไว้ใต้ใบ",
+}
+
+
+@question_type("biology.posn2560_q56", display_name={"th": "กลุ่มของพืชสร้างสปอร์"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class SporePlants(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SPORE_PLANT_PANELS), rng.choice(tuple(SPORE_PLANT_STEMS))
+        return _panel(
+            56, f"ภาพแสดงพืชที่สืบพันธุ์ด้วยสปอร์สี่กลุ่ม {SPORE_PLANT_STEMS[case]}", spec,
+            q56.solve(case=case, parts=spec.parts),
+            "ดูตำแหน่งของอับสปอร์ ขนาดของใบ และลักษณะของลำต้น",
+            "ความหลากหลายของสิ่งมีชีวิต",
+            "ภาพพืชสี่ช่อง A ถึง D มีพืชเตี้ยที่มีก้านชูอับสปอร์ พืชใบเล็กเรียงแน่นมีโคนที่ปลาย พืชลำต้นเป็นข้อ และพืชใบใหญ่มีภาพขยายใต้ใบ")
+
+
+SPORING_TH = {"psilotum": "หวายทะนอย", "horsetail": "หญ้าถอดปล้อง", "birds_nest_fern": "เฟิร์นข้าหลวงหลังลาย",
+              "maidenhair": "เฟิร์นก้านดำ", "clubmoss": "ช้องนางคลี่", "selaginella": "ตีนตุ๊กแก (Selaginella)",
+              "quillwort": "กระเทียมน้ำ", "salvinia": "จอกหูหนู", "water_clover": "ผักแว่น",
+              "cycad": "ปรงเม็กซิกัน", "pine": "สนสามใบ", "lotus": "บัวหลวง"}
+
+
+@question_type("biology.posn2560_q57", display_name={"th": "จำนวนชนิดของสปอร์ในพืช"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class SporeKinds(_Base):
+    def build(self, rng, **params):
+        def of(kinds):
+            return [p for p, k in q57.KINDS.items() if k == kinds]
+        right = rng.sample(of(rng.choice((1, 2))), 3)
+        odd_kinds = [1, 2, rng.choice((1, 2))]
+        odds = []
+        for kinds in odd_kinds:
+            odds.append(rng.choice([p for p in of(kinds) if p not in odds]))
+        trios = []
+        for odd, kinds in zip(odds, odd_kinds):
+            trio = [odd, *rng.sample(of(3 - kinds), 2)]
+            rng.shuffle(trio)
+            trios.append(trio)
+        sets = (tuple(right), *map(tuple, trios))
+        answer = sets[q57.solve(sets=sets) - 1]
+
+        def shown(trio):
+            return ", ".join(SPORING_TH[p] for p in trio)
+        return _question(
+            57, "พืชทั้งสามชนิดในข้อใดมีจำนวนชนิดของสปอร์เท่ากัน", shown(answer),
+            [(f"misjudges_{odd}", shown(trio)) for odd, trio in zip(odds, trios)],
+            "พืชมีเมล็ดทุกชนิด เฟิร์นน้ำ และไลโคไฟต์บางสกุลสร้างสปอร์สองชนิด พืชสร้างสปอร์กลุ่มอื่นส่วนใหญ่สร้างชนิดเดียว",
+            "ความหลากหลายของสิ่งมีชีวิต")
+
+
+KIN_TH = {"sea_cucumber": "ปลิงทะเล", "starfish": "ดาวทะเล", "sea_squirt": "เพรียงหัวหอม",
+          "seahorse": "ม้าน้ำ", "leech": "ทากดูดเลือด", "ragworm": "แม่เพรียง", "razor_clam": "หอยหลอด",
+          "squid": "หมึกกล้วย", "barnacle": "เพรียงหิน", "shrimp": "กุ้ง", "jellyfish": "แมงกะพรุน",
+          "sponge": "ฟองน้ำ"}
+
+
+@question_type("biology.posn2560_q58", display_name={"th": "ความสัมพันธ์เชิงวิวัฒนาการของสัตว์"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class ClosestRelative(_Base):
+    def build(self, rng, **params):
+        spec = ANIMAL_TREES[0]
+        while True:
+            animal, *others = rng.sample(tuple(KIN_TH), 5)
+            nearest = q58.solve(animal=animal, others=tuple(others))
+            if nearest:
+                break
+        answer = others[nearest - 1]
+        return _question(
+            58, f"จากแผนภาพสายวิวัฒนาการของไฟลัมสัตว์ {KIN_TH[animal]}มีความสัมพันธ์เชิงวิวัฒนาการใกล้ชิดกับสัตว์ในข้อใดมากที่สุด",
+            KIN_TH[answer], [(f"misplaces_{o}", KIN_TH[o]) for o in others if o != answer],
+            "จัดสัตว์แต่ละชนิดเข้าไฟลัมก่อน อย่าดูจากชื่อหรือรูปร่าง แล้วหาจุดแยกร่วมที่อยู่ใกล้ปลายกิ่งที่สุด",
+            "ความหลากหลายของสิ่งมีชีวิต",
+            (spec.asset_id, "แผนภาพต้นไม้ของไฟลัม Porifera, Cnidaria, Annelida, Mollusca, Arthropoda, Echinodermata และ "
+                            "Chordata โดย Annelida คู่กับ Mollusca และ Echinodermata คู่กับ Chordata"))
+
+
+ARTHROPOD_STEMS = {
+    "one pair a segment": "ภาพใดอยู่กลุ่มเดียวกับตะขาบน้ำตกซึ่งว่ายน้ำล่าเหยื่อได้ คือมีขาหนึ่งคู่ต่อปล้องลำตัว",
+    "two pairs a segment": "ภาพใดเป็นสัตว์ที่ปล้องลำตัวส่วนใหญ่มีขาปล้องละสองคู่",
+    "three pairs in all": "ภาพใดเป็นสัตว์ที่มีขารวมสามคู่และลำตัวแบ่งเป็นสามส่วน",
+    "four pairs in all": "ภาพใดเป็นสัตว์ที่มีขาเดินรวมสี่คู่และไม่มีหนวด",
+}
+
+
+@question_type("biology.posn2560_q59", display_name={"th": "กลุ่มของสัตว์ขาปล้อง"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class ArthropodGroups(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ARTHROPOD_PANELS), rng.choice(tuple(ARTHROPOD_STEMS))
+        return _panel(
+            59, f"ภาพสัตว์ขาปล้องสี่กลุ่มมองจากด้านบน {ARTHROPOD_STEMS[case]}", spec,
+            q59.solve(case=case, parts=spec.parts),
+            "นับขาต่อหนึ่งปล้องในสัตว์ที่ลำตัวยาว และนับขาทั้งหมดในสัตว์ที่ลำตัวสั้น",
+            "ความหลากหลายของสิ่งมีชีวิต",
+            "ภาพสี่ช่อง A ถึง D ของสัตว์ขาปล้องลำตัวยาวสองชนิด และลำตัวสั้นสองชนิดที่มีจำนวนขาต่างกัน")
+
+
+TRAIT_TH = {"jaws": "ขากรรไกร", "limbs": "รยางค์สี่ข้าง", "amnion": "ถุงน้ำคร่ำที่หุ้มเอ็มบริโอ", "feathers": "ขนแบบนก"}
+
+
+@question_type("biology.posn2560_q60", display_name={"th": "ลักษณะที่เกิดใหม่ในสายวิวัฒนาการ"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการของสิ่งมีชีวิต")
+class VertebrateTraits(_Base):
+    def build(self, rng, **params):
+        spec, trait = rng.choice(TRAIT_TREES), rng.choice(tuple(TRAIT_TH))
+        return _numbered(
+            60, "จากแผนภาพสายวิวัฒนาการของสัตว์มีกระดูกสันหลัง ขีดหมายเลข 1–4 คือช่วงที่ลักษณะใหม่เกิดขึ้น "
+                f"ลักษณะ “{TRAIT_TH[trait]}” ตรงกับหมายเลขใด", spec,
+            q60.solve(trait=trait, parts=spec.parts), "picks",
+            "ลักษณะที่เกิดบนกิ่งใดจะพบในลูกหลานของกิ่งนั้น แม้บางกลุ่มจะสูญเสียลักษณะไปภายหลัง เช่น งูไม่มีขา",
+            "วิวัฒนาการของสิ่งมีชีวิต",
+            "แผนภาพต้นไม้ของ Lamprey, Eel, Frog, Baboon, Snake, Crocodile และ Bird แยกออกตามลำดับ มีขีดหมายเลขบนกิ่งสี่แห่ง")
