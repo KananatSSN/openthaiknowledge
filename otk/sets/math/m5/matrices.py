@@ -656,3 +656,73 @@ class CramerRuleM5(MathType):
                         # y in place of x, and D_x left undivided.
                         distractors=_story.keep(y, (e * d - b * f), -x, x + 1, answer=x, lo=-9999))
 CramerRuleM5.PROVENANCE = Provenance("original")
+
+
+# ── The adjugate (2026-12): A · adj A = (det A) I ──
+
+def adjugate(m: Matrix) -> Matrix:
+    """The transpose of the cofactor matrix."""
+    n = len(m)
+    return [[cofactor(m, j, i) for j in range(n)] for i in range(n)]
+
+
+def det_scaled_adjugate(n: int, d: Fraction, k: int) -> Fraction:
+    """det(k · adj A) for an n × n matrix with det A = d: kⁿ dⁿ⁻¹."""
+    return Fraction(k) ** n * Fraction(d) ** (n - 1)
+
+
+def cofactor(m: Matrix, i: int, j: int) -> Fraction:
+    """How much det m grows per unit of the entry at (i, j)."""
+    return (-1) ** (i + j) * det([r[:j] + r[j + 1:] for k, r in enumerate(m) if k != i])
+
+
+def adjugate_entry(m: Matrix, pos: tuple[int, int], d: Fraction) -> Fraction | None:
+    """The entry x at pos that makes the 3 × 3 matrix m an adjugate of a matrix with determinant d."""
+    zero = [[Fraction(0) if (r, c) == pos else v for c, v in enumerate(row)] for r, row in enumerate(m)]
+    slope = cofactor(m, *pos)
+    return (Fraction(d) ** 2 - det(zero)) / slope if slope else None
+
+
+@question_type("math.adjugate_m5", display_name={"th": "เมทริกซ์ผูกพันและดีเทอร์มิแนนต์"}, level=M5, topic=TOPIC)
+class AdjugateM5(QuestionType):
+    """A · adj A = (det A) I, so det(adj A) = (det A)ⁿ⁻¹."""
+
+    def build(self, rng: Random) -> GeneratedQuestion:
+        kind = rng.randrange(3)
+        if kind == 0:
+            n, d, k = rng.choice((2, 3, 3)), rng.choice((-7, -5, -4, -3, -2, 2, 3, 4, 5, 6)), rng.choice((2, 3, -2))
+            right = det_scaled_adjugate(n, d, k)
+            stem = [text(f"กำหนดให้ A เป็นเมทริกซ์มิติ {n} × {n} ซึ่ง"), content_math(rf"\det(A) = {d}"), text("แล้ว"),
+                    content_math(rf"\det\left({k}\,\mathrm{{adj}}(A)\right)"), text("เท่ากับเท่าใด")]
+            # k taken out once; det(adj A) taken as det A; the scale factor lost; as dⁿ.
+            named = [k * Fraction(d) ** (n - 1), Fraction(k) ** n * d, Fraction(d) ** (n - 1), Fraction(k * d) ** n]
+            return _frac_q(stem, right, named, self.topic)
+        if kind == 1:
+            d, k = rng.choice((-6, -5, -4, -3, 2, 3, 4, 5, 6, 7)), rng.choice((2, 3))
+            right = Fraction(k ** 3, d)
+            stem = [text("กำหนดให้ A เป็นเมทริกซ์มิติ 3 × 3 ซึ่ง"),
+                    content_math(rf"A\,\mathrm{{adj}}(A) = {'-' if d < 0 else ''}{abs(d)}I"), text("แล้ว"),
+                    content_math(rf"\det\left({k}A^{{-1}}\right)"), text("เท่ากับเท่าใด")]
+            # The scale factor out once; det of the product, d³, taken for det A; not inverted.
+            named = [Fraction(k, d), Fraction(k ** 3, d ** 3), Fraction(k ** 3 * d), Fraction(1, d)]
+            return _frac_q(stem, right, named, self.topic)
+        while True:
+            a = mat([[rng.randint(-2, 3) for _ in range(3)] for _ in range(3)])
+            d = det(a)
+            if not 2 <= abs(d) <= 7:
+                continue
+            b = adjugate(a)
+            pos = rng.randrange(3), rng.randrange(3)
+            x = adjugate_entry(b, pos, d)
+            if x is not None and x and x == b[pos[0]][pos[1]] and all(abs(v) <= 12 for r in b for v in r):
+                break
+        shown = [["x" if (r, c) == pos else int(v) for c, v in enumerate(row)] for r, row in enumerate(b)]
+        stem = [text("กำหนดให้ A เป็นเมทริกซ์มิติ 3 × 3 ซึ่ง"), content_math(rf"\det(A) = {d}"), text("และ"),
+                content_math(rf"\mathrm{{adj}}(A) = {mat_tex(shown)}"), text("แล้ว x เท่ากับเท่าใด")]
+        slope = cofactor(b, *pos)
+        # det(adj A) set to det A, to −(det A)², and to 0; the sign of x lost.
+        named = [x + (d - d * d) / slope, x + (-d * d - d * d) / slope, -x, x - d * d / slope]
+        return _frac_q(stem, x, named, self.topic)
+AdjugateM5.PROVENANCE = Provenance("adapted", sources=(
+    "openthaiknowledge-bank/mathematics/level/upper-secondary/92-PAT1-.-.-63.pdf, ข้อ 43",))
+

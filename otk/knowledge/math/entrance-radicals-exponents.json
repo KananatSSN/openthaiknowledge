@@ -127,6 +127,9 @@
     },
     {
      "tag": "PMC 2567 ม.ต้น/35"
+    },
+    {
+     "tag": "PAT 1 (มี.ค. 2552/18)"
     }
    ],
    "covered_by": [
@@ -155,6 +158,9 @@
     },
     {
      "tag": "NETSAT 2569/1 (46)/10"
+    },
+    {
+     "tag": "PAT 1 (ก.พ. 2562/31)"
     }
    ],
    "covered_by": [
@@ -177,9 +183,14 @@
     },
     {
      "tag": "PMC 2568 ม.ต้น/16"
+    },
+    {
+     "tag": "PAT 1 (มี.ค. 2556/25)"
     }
    ],
-   "covered_by": []
+   "covered_by": [
+    "math.compare_roots_m5"
+   ]
   },
   {
    "id": "math.entrance.compare-radicals-infinite-nest",
@@ -194,6 +205,9 @@
    "sources": [
     {
      "tag": "เข้า ม.4 เตรียมอุดมฯ 2569/29"
+    },
+    {
+     "tag": "PAT 1 (มี.ค. 2555/25)"
     }
    ],
    "covered_by": [

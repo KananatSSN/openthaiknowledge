@@ -18,7 +18,7 @@ from otk.core.provenance import Provenance
 from otk.core.question import GeneratedQuestion
 from otk.core.registry import QuestionType, question_type
 from otk.kit import story as _story
-from otk.kit.math_problems import MathDraw, MathType, poly_tex
+from otk.kit.math_problems import MathDraw, MathType, WordProblem, poly_tex
 from otk.sets._support.math_diagrams import LINE_FN_ALT, LINE_FNS, _img, _math_q
 from otk.sets._support.math_bank_conics import M4, _tex_q, line_tex, pt
 from otk.sets._support.math_m4 import _TRIPLES, M5, _sgn
@@ -283,3 +283,70 @@ class LinearFunction(MathType):
 
 LinearFunctionGraphM2.PROVENANCE = Provenance("original")
 LinearFunction.PROVENANCE = Provenance("original")
+
+
+# ── Linear programming (2026-12): the best value sits at a corner ──
+
+def lp_corners(rows, sense: str) -> list[tuple[Fraction, Fraction]]:
+    """Corner points of {ax + by ≤ c (or ≥ c) for each row, x ≥ 0, y ≥ 0}, sorted by x."""
+    lines = [*rows, (1, 0, 0), (0, 1, 0)]
+    out = set()
+    for i, (a, b, c) in enumerate(lines):
+        for d, e, f in lines[i + 1:]:
+            den = a * e - b * d
+            if den == 0:
+                continue
+            x, y = Fraction(c * e - b * f, den), Fraction(a * f - c * d, den)
+            inside = all((p * x + q * y <= r) if sense == "max" else (p * x + q * y >= r) for p, q, r in rows)
+            if x >= 0 and y >= 0 and inside:
+                out.add((x, y))
+    return sorted(out)
+
+
+def _pool_lp() -> list[tuple]:
+    """(rows, sense, corners) with two constraints whose lines cross inside the quadrant, all corners whole."""
+    out = []
+    for x0 in range(1, 7):
+        for y0 in range(1, 7):
+            for a, b in ((1, 2), (1, 3), (2, 3), (1, 1)):
+                for d, e in ((2, 1), (3, 1), (3, 2)):
+                    rows = ((a, b, a * x0 + b * y0), (d, e, d * x0 + e * y0))
+                    for sense in ("max", "min"):
+                        pts = lp_corners(rows, sense)
+                        want = 4 if sense == "max" else 3
+                        if len(pts) == want and all(v.denominator == 1 for p in pts for v in p):
+                            out.append((rows, sense, tuple((int(x), int(y)) for x, y in pts)))
+    return out
+
+
+_LP = _pool_lp()
+
+
+@question_type("math.linear_programming_m4", display_name={"th": "ค่าสูงสุดและค่าต่ำสุดของฟังก์ชันจุดประสงค์"},
+               level={"th": "ม.4"}, topic="สมการเส้นตรง")
+class LinearProgrammingM4(WordProblem):
+    """P = px + qy over a region cut out by lines is greatest or least at a corner point."""
+    PROVENANCE = Provenance("adapted", sources=(
+        "openthaiknowledge-bank/mathematics/level/upper-secondary/90-PAT1-.-.-61.pdf, ข้อ 12",
+        "openthaiknowledge-bank/mathematics/level/upper-secondary/91-PAT1-.-.-62.pdf, ข้อ 29",
+        "openthaiknowledge-bank/mathematics/level/upper-secondary/92-PAT1-.-.-63.pdf, ข้อ 10"))
+
+    def expr(self, rng: Random):
+        while True:
+            rows, sense, pts = rng.choice(_LP)
+            p, q = rng.randint(1, 7), rng.randint(1, 7)
+            values = [p * x + q * y for x, y in pts]
+            best = max(values) if sense == "max" else min(values)
+            if values.count(best) == 1:
+                break
+        # The other corners; and the axis crossings that lie outside the region.
+        others = sorted({v for v in values if v not in (0, best)}, reverse=sense == "max")
+        outside = [p * Fraction(c, a) for a, _, c in rows] + [q * Fraction(c, b) for _, b, c in rows]
+        outside = [int(v) for v in outside if v.denominator == 1 and int(v) not in values]
+        sign = r"\le" if sense == "max" else r"\ge"
+        cons = r",\quad ".join(f"{poly_tex((a, 'x'), (b, 'y'))} {sign} {c}" for a, b, c in rows)
+        word = "สูงสุด" if sense == "max" else "ต่ำสุด"
+        return MathDraw(rf"P = {poly_tex((p, 'x'), (q, 'y'))};\quad {cons},\quad x \ge 0,\; y \ge 0", str(best),
+                        prompt=f"กำหนดฟังก์ชันจุดประสงค์ P และอสมการข้อจำกัดดังนี้ ค่า{word}ของ P เท่ากับเท่าใด",
+                        hint=r"P \text{ มีค่าสูงสุดหรือต่ำสุดที่จุดมุมของบริเวณ}",
+                        distractors=_story.keep(*others, *outside, answer=best, lo=1)[:3])

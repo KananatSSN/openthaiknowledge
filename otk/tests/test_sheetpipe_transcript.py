@@ -89,6 +89,11 @@ def test_a_bracketed_interval_is_not_a_tag():
     assert it.tag == "" and it.stem.endswith("[0, 2π]")
 
 
+def test_a_half_open_interval_before_the_tag_is_not_its_start():
+    [it] = tr.parse("1. ถ้าเรนจ์ของ f เท่ากับ [0, ∞) แล้ว f(1) เท่ากับเท่าใด [PAT 1 (ก.พ. 2563/17)]\n   = 4\n")
+    assert it.tag == "PAT 1 (ก.พ. 2563/17)" and it.stem.endswith("[0, ∞) แล้ว f(1) เท่ากับเท่าใด")
+
+
 def test_text_before_an_item_is_an_error():
     with pytest.raises(tr.TranscriptError):
         tr.parse("# หัวข้อ\n   ข้อความลอย\n")

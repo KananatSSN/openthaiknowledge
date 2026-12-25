@@ -40,9 +40,17 @@
     },
     {
      "tag": "PMC 2568 ประถมปลาย/39"
+    },
+    {
+     "tag": "PAT 1 (ต.ค. 2558/38)"
+    },
+    {
+     "tag": "PAT 1 (เม.ย. 2557/43)"
     }
    ],
-   "covered_by": []
+   "covered_by": [
+    "math.digit_condition_numbers_m4"
+   ]
   },
   {
    "id": "math.entrance.password-positions",
@@ -82,9 +90,20 @@
     },
     {
      "tag": "สตรีวิทยา Pre-Test 2569 (23486)/1"
+    },
+    {
+     "tag": "PAT 1 (ก.พ. 2561/41)"
+    },
+    {
+     "tag": "PAT 1 (ก.พ. 2562/13)"
+    },
+    {
+     "tag": "สมาคมคณิตฯ ม.ปลาย (พ.ย. 2557/24)"
     }
    ],
-   "covered_by": []
+   "covered_by": [
+    "math.linear_solution_count_m4"
+   ]
   },
   {
    "id": "math.entrance.subset-sum-threshold-count",
@@ -125,9 +144,17 @@
     },
     {
      "tag": "NETSAT 2569/1 (46)/25"
+    },
+    {
+     "tag": "PAT 1 (ธ.ค. 2554/24)"
+    },
+    {
+     "tag": "PAT 1 (มี.ค. 2555/41)"
     }
    ],
-   "covered_by": [],
+   "covered_by": [
+    "math.integer_triples_count_m4"
+   ],
    "note": "โจทย์ในไฟล์ (ฉบับชั่วคราว) ไม่ครบ จึงไม่มีคำตอบที่ยืนยันได้"
   },
   {
@@ -162,9 +189,14 @@
    "sources": [
     {
      "tag": "เข้า ม.4 MWIT 2569 รอบ 1/1"
+    },
+    {
+     "tag": "PAT 1 (มี.ค. 2560/32)"
     }
    ],
-   "covered_by": [],
+   "covered_by": [
+    "math.adjacent_colour_rows_m4"
+   ],
    "note": "ข้อ 1 ถ้อยคำอ่านได้สองแบบ (12420 หรือ 2916) จึงไม่มีคำตอบ"
   },
   {

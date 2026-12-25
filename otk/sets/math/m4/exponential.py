@@ -311,3 +311,51 @@ DoublingGrowthM4.PROVENANCE = Provenance("original")
 ExpInequalityM4.PROVENANCE = Provenance("original")
 ExpWithCoefficientM4.PROVENANCE = Provenance("original")
 SumOfEqualPowersM4.PROVENANCE = Provenance("original")
+
+
+def power_one_solutions(b: int, c: int, e: tuple[int, ...]) -> list[int]:
+    """Whole x with (x² + bx + c)^E = 1, where E is the polynomial with the coefficients ``e`` (highest first)."""
+    out = []
+    for x in range(-40, 41):
+        base, power = x * x + b * x + c, 0
+        for k in e:
+            power = power * x + k
+        if base == 1 or (power == 0 and base != 0) or (base == -1 and power % 2 == 0):
+            out.append(x)
+    return out
+
+
+@question_type("math.power_equals_one_m4", display_name={"th": "สมการที่กำลังของพหุนามเท่ากับ 1"}, level=LEVEL,
+               topic="สมการเลขชี้กำลัง")
+class PowerEqualsOneM4(QuestionType):
+    """aᵇ = 1: the base is 1, the exponent is 0 on a base that is not 0, or the base is −1 with an even exponent.
+
+    The base is (x − p)(x − q) + 1 with q − p = 1, 2 or 3, so it is −1 only for q − p = 3, at p + 1 and p + 2, and
+    every real solution is a whole number.
+    """
+    PROVENANCE = Provenance("adapted", sources=(
+        "openthaiknowledge-bank/mathematics/level/upper-secondary/76-PAT1-.-.-53.pdf, ข้อ 29",))
+
+    def build(self, rng: Random) -> GeneratedQuestion:
+        p, gap = rng.randint(-5, 5), rng.choice((2, 3, 3, 3))
+        q = p + gap
+        near = range(p, q + 1)
+        if gap == 2:
+            # The base is (x − p − 1)², 0 where the exponent is 0: 0⁰ is no solution.
+            zeros = (p + 1,)
+        else:
+            zeros = tuple(rng.sample([u for u in range(p - 6, q + 7) if u not in near], rng.randint(1, 2)))
+        power = (1, -zeros[0]) if len(zeros) == 1 else (1, -sum(zeros), zeros[0] * zeros[1])
+        b, c = -(p + q), p * q + 1
+        found = power_one_solutions(b, c, power)
+        right = sum(found)
+        minus = [x for x in near if x * x + b * x + c == -1]
+        # Only base 1; the base −1 forgotten; both places where it is −1 taken; the wrong one of the two taken.
+        wrong = [p + q, p + q + sum(zeros), p + q + sum(zeros) + sum(minus),
+                 p + q + sum(zeros) + sum(x for x in minus if x not in found), sum(zeros)]
+        below = poly_tex((1, "x^{2}"), (b, "x"), (c, ""))
+        above = poly_tex(*zip(power, ("x", "") if len(power) == 2 else ("x^{2}", "x", "")))
+        stem = [text("ผลบวกของจำนวนจริง x ทั้งหมดที่สอดคล้องกับสมการ"),
+                content_math(rf"\left({below}\right)^{{{above}}} = 1"),
+                text("เท่ากับเท่าใด")]
+        return _num_maths(stem, str(right), _nk4(*wrong, right + 1, right - 1, answer=right)[:3], self.topic)

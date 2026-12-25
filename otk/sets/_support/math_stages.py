@@ -534,7 +534,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
     (B, "ม.1", "แยกตัวประกอบเฉพาะ"): (
         ("factor_tree_m1", "prime_factorization"),
         ("count_divisors",),
-        ("largest_prime_factor", "prime_factor_word_m1"),
+        ("largest_prime_factor", "prime_factor_word_m1", "remainder_conditions_m1"),
     ),
     (B, "ม.1", "จำนวนตรรกยะ"): (
         ("fraction_number_line_m1", "largest_rational",
@@ -838,7 +838,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("add_or_multiply_m4", "outfits_m4", "handshakes_m4"),
         ("arrange_in_row_m4", "codes_with_repeats_m4", "numbers_no_repeat_m4", "side_by_side_m4",
          "round_trip_routes_m4"),
-        ("choose_group_m4", "even_numbers_count_m4"),
+        ("choose_group_m4", "even_numbers_count_m4", "linear_solution_count_m4",
+         "adjacent_colour_rows_m4", "digit_condition_numbers_m4", "integer_triples_count_m4"),
     ),
     (B, "ม.4", "ความน่าจะเป็นของเหตุการณ์"): (
         ("sample_space_m4", "card_from_deck_m4", "at_least_one_head_m4"),
@@ -850,7 +851,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("radical_to_power_m5", "rational_power_evaluate_m5", "like_surds_sum_m5"),
         ("simplify_radicals_m5", "root_sign_properties_m5", "rational_exponent_equation_m5",
          "powers_of_two_exponent_m5"),
-        ("power_laws_rational_m5", "rational_power_context_m5", "power_compare_m5"),
+        ("power_laws_rational_m5", "rational_power_context_m5", "power_compare_m5", "compare_roots_m5"),
     ),
     (B, "ม.5", "ฟังก์ชันในชีวิตจริง"): (
         ("function_model_type_m5", "taxi_fare_m5", "water_bill_tiers_m5"),
@@ -937,7 +938,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("exponential_equation", "exp_equal_exponents_m4", "exponent_from_laws_m4"),
         ("exponential_equation_same_base", "exp_with_coefficient_m4", "doubling_growth_m4",
          "exp_inequality_m4"),
-        ("exponential_growth_word", "exponential_equation_advanced_m4", "sum_of_equal_powers_m4"),
+        ("exponential_growth_word", "exponential_equation_advanced_m4", "sum_of_equal_powers_m4",
+         "power_equals_one_m4"),
     ),
     (A, "ม.4", "ค่าสัมบูรณ์"): (
         ("absolute_value_evaluate", "abs_sum_value_m4"),
@@ -956,7 +958,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("factor_by_grouping", "common_then_squares_m4"),
         ("factor_cubes", "sum_of_cubes_m4", "four_terms_pairs_m4", "cubic_factor_test_m4",
          "cube_sum_from_sum_product_m4"),
-        ("factor_advanced", "biquadratic_m4", "cubic_three_roots_m4"),
+        ("factor_advanced", "biquadratic_m4", "cubic_three_roots_m4", "squares_sum_zero_m4"),
     ),
     (A, "ม.4", "ดิสคริมิแนนต์"): (
         ("discriminant", "discriminant_value_m4"),
@@ -1015,7 +1017,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("linear_function_graph_m2", "line_intercepts", "line_equation", "slope_intercept_form_m4"),
         ("linear_function", "line_from_two_points_intercept", "parallel_through_point_m4", "lines_meet_m4",
          "x_intercept_point_slope_m4"),
-        ("point_line_distance_m4", "line_closest_point_m4", "perpendicular_through_point_m4"),
+        ("point_line_distance_m4", "line_closest_point_m4", "perpendicular_through_point_m4",
+         "linear_programming_m4"),
     ),
     (A, "ม.4", "สมการวงกลม"): (
         ("circle_centre_radius", "circle_touching_x_axis_m4"),
@@ -1061,7 +1064,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
     (A, "ม.5", "ฟังก์ชันตรีโกณมิติ"): (
         ("unit_circle_quadrant_sign", "reference_angle", "unit_circle_picture_m5"),
         ("trig_unit_circle", "trig_graph_m5", "trig_radian_arc_m5", "trig_reduction_m5"),
-        ("sine_graph_picture_m5", "trig_sum_formula_m5", "trig_identity_reduce_m5", "trig_product_sum_m5"),
+        ("sine_graph_picture_m5", "trig_sum_formula_m5", "sin_cos_product_m5", "trig_identity_reduce_m5", "trig_product_sum_m5"),
     ),
     (A, "ม.5", "ตัวผกผันของฟังก์ชันตรีโกณมิติ"): (
         ("inverse_trig", "arccos_special_m5", "inverse_trig_principal_range_m5"),
@@ -1090,7 +1093,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("matrix_add_scalar", "matrix_transpose_m5"),
         ("matrix_multiply_2x2", "determinant_2x2", "determinant_properties_m5"),
         ("matrix_inverse_m5", "determinant_3x3_m5", "cramer_rule_m5", "matrix_row_operations_m5",
-         "matrix_system_word_m5", "matrix_unique_solution_m5", "matrix_equation_m5", "matrix_power_cycle_m5"),
+         "matrix_system_word_m5", "matrix_unique_solution_m5", "matrix_equation_m5", "matrix_power_cycle_m5",
+         "adjugate_m5"),
     ),
     (A, "ม.5", "เวกเตอร์"): (
         ("vector_add", "vector_magnitude", "vector_grid_picture_m5"),
