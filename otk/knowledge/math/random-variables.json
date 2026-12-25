@@ -290,6 +290,21 @@
     },
     {
      "tag": "PAT 1 (ต.ค. 2552/19)"
+    },
+    {
+     "tag": "A-NET (ก.พ. 2549/25)"
+    },
+    {
+     "tag": "A-NET (มี.ค. 2550/24)"
+    },
+    {
+     "tag": "A-NET (มี.ค. 2550/25)"
+    },
+    {
+     "tag": "A-NET (มี.ค. 2551/24)"
+    },
+    {
+     "tag": "A-NET (มี.ค. 2552/23)"
     }
    ],
    "note": "math.normal_distribution_m6 / math.normal_curve_picture_m6 ใช้กฎ 68–95–99.7 เท่านั้น",
