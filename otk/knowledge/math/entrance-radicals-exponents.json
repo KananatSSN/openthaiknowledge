@@ -180,9 +180,14 @@
     },
     {
      "tag": "PMC 2568 ม.ต้น/16"
+    },
+    {
+     "tag": "PAT 1 (มี.ค. 2556/25)"
     }
    ],
-   "covered_by": []
+   "covered_by": [
+    "math.compare_roots_m5"
+   ]
   },
   {
    "id": "math.entrance.compare-radicals-infinite-nest",

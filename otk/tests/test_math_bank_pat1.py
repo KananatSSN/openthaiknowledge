@@ -2,13 +2,15 @@
 
 Linear programming is re-solved by scanning a fine grid of the region; the price
 stories by brute force over every pair of counts; the adjugate through SymPy; the rows of
-beads and the digit conditions by listing every row; squares adding to 0 by scanning whole numbers.
+beads and the digit conditions by listing every row; squares adding to 0 by scanning whole numbers;
+roots and sin x cos x by floating-point values of the printed expressions.
 Each drawn question is re-derived from the numbers printed in its own stem.
 The source exams' answers are pinned.
 """
 
 from __future__ import annotations
 
+import math
 import random
 import re
 from fractions import Fraction
@@ -20,11 +22,13 @@ from otk.core import REGISTRY, generate
 from otk.sets.math.m4 import basic_counting_principles as bc
 from otk.sets.math.m4 import equations_of_lines as el
 from otk.sets.math.m5 import matrices as mx
+from otk.sets.math.m5 import radicals_and_exponents as rx
 
 sympy = pytest.importorskip("sympy")
 
 KEYS = ("math.linear_programming_m4", "math.linear_solution_count_m4", "math.adjugate_m5",
-        "math.adjacent_colour_rows_m4", "math.digit_condition_numbers_m4", "math.squares_sum_zero_m4")
+        "math.adjacent_colour_rows_m4", "math.digit_condition_numbers_m4", "math.squares_sum_zero_m4",
+        "math.compare_roots_m5", "math.sin_cos_product_m5")
 
 
 def brute_pairs(a: int, b: int, c: int) -> list[tuple[int, int]]:
@@ -45,6 +49,9 @@ def test_exam_answers():
     assert bc.rows_no_neighbours_alike((2, 2, 3)) == 38
     # PAT 1 (ต.ค. 2558/38): five digits from 1, 2, 3 with a 1, a 2 and at most two 3s.
     assert bc.digit_rows_within(5, ((1, 5), (1, 5), (0, 2))) == 160
+    # PAT 1 (มี.ค. 2556/25): √(7∛5) > √(5∛7) > ∛(7√5) > ∛(5√7).
+    sixth = [rx._nested_root(*f)[1] for f in ((2, 3, 7, 5), (2, 3, 5, 7), (3, 2, 7, 5), (3, 2, 5, 7))]
+    assert sixth == sorted(sixth, reverse=True) == [1715, 875, 245, 175]
     # PAT 1 (ก.พ. 2562/13): 5x + 7y = 287 has 8 solutions, 43 to 57 sweets.
     sols = bc.positive_solutions(5, 7, 287)
     assert sorted(sols) == sorted(brute_pairs(5, 7, 287)) and len(sols) == 8
@@ -196,3 +203,37 @@ def test_drawn_squares_sum_zero_re_derived(seed):
     left = compile(as_python(re.search(r"([(x][-+*^()\dxy {}]*)= 0", text)[1]).strip(), "left", "eval")
     fits = [{"x": x, "y": y} for x in range(-20, 21) for y in range(-20, 21) if eval(left, {"x": x, "y": y}) == 0]
     assert len(fits) == 1 and int(_answer(q)) == eval(ask, fits[0])
+
+
+def _root_value(tex: str) -> float:
+    """A printed root such as \\sqrt[3]{5\\sqrt{7}} or a plain number, in floating point."""
+    m = re.fullmatch(r"(\d*)\\sqrt(?:\[(\d)\])?\{(.*)\}", tex)
+    return float(tex) if m is None else _coef(m[1]) * _root_value(m[3]) ** (1 / int(m[2] or 2))
+
+
+@pytest.mark.parametrize("seed", range(60))
+def test_drawn_root_orders_re_derived(seed):
+    q = generate("math.compare_roots_m5", random.Random(seed))
+    values = {n: _root_value(t) for n, t in re.findall(r"([abc]) = (\\sqrt.*?)(?=,\\quad| ข้อ)", _stem(q))}
+    assert len(values) == 3
+    order = sorted(values, key=values.get)
+    assert _answer(q) == " < ".join(order)
+    assert all(values[y] - values[x] > 1e-9 for x, y in zip(order, order[1:]))
+
+
+@pytest.mark.parametrize("seed", range(60))
+def test_drawn_sin_cos_products_re_derived(seed):
+    q = generate("math.sin_cos_product_m5", random.Random(seed))
+    given, ask = re.search(r"โดยที่ (.+?) จงหาค่าของ (.+)", _stem(q)).groups()
+    sign, k = re.fullmatch(r"\\sin x ([+-]) \\cos x = (.+)", given).groups()
+    k = float(_value(k))
+    # sin x ± cos x = √2 sin(x ± π/4); both solutions in one turn must give the drawn answer
+    shift = math.pi / 4 if sign == "+" else -math.pi / 4
+    for angle in (math.asin(k / math.sqrt(2)), math.pi - math.asin(k / math.sqrt(2))):
+        x = angle - shift
+        s, c = math.sin(x), math.cos(x)
+        assert abs((s + c if sign == "+" else s - c) - k) < 1e-9
+        code = ask.replace(r"\sin 2x", "2*s*c").replace(r"\tan x + \cot x", "s/c + c/s")
+        code = code.replace(r"\sin^3 x", "s**3").replace(r"\cos^3 x", "c**3").replace(r"\sin x \cos x", "s*c")
+        code = code.replace(r"\sin x", "s").replace(r"\cos x", "c").replace("^2", "**2")
+        assert abs(eval(code, {"s": s, "c": c}) - float(_value(_answer(q)))) < 1e-9

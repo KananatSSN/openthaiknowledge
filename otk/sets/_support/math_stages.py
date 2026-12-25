@@ -851,7 +851,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("radical_to_power_m5", "rational_power_evaluate_m5", "like_surds_sum_m5"),
         ("simplify_radicals_m5", "root_sign_properties_m5", "rational_exponent_equation_m5",
          "powers_of_two_exponent_m5"),
-        ("power_laws_rational_m5", "rational_power_context_m5", "power_compare_m5"),
+        ("power_laws_rational_m5", "rational_power_context_m5", "power_compare_m5", "compare_roots_m5"),
     ),
     (B, "ม.5", "ฟังก์ชันในชีวิตจริง"): (
         ("function_model_type_m5", "taxi_fare_m5", "water_bill_tiers_m5"),
@@ -1063,7 +1063,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
     (A, "ม.5", "ฟังก์ชันตรีโกณมิติ"): (
         ("unit_circle_quadrant_sign", "reference_angle", "unit_circle_picture_m5"),
         ("trig_unit_circle", "trig_graph_m5", "trig_radian_arc_m5", "trig_reduction_m5"),
-        ("sine_graph_picture_m5", "trig_sum_formula_m5", "trig_identity_reduce_m5", "trig_product_sum_m5"),
+        ("sine_graph_picture_m5", "trig_sum_formula_m5", "sin_cos_product_m5", "trig_identity_reduce_m5", "trig_product_sum_m5"),
     ),
     (A, "ม.5", "ตัวผกผันของฟังก์ชันตรีโกณมิติ"): (
         ("inverse_trig", "arccos_special_m5", "inverse_trig_principal_range_m5"),

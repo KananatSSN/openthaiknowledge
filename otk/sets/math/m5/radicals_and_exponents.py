@@ -238,6 +238,51 @@ class PowerCompareM5(QuestionType):
 PowerCompareM5.PROVENANCE = Provenance("adapted", sources=('openthaiknowledge-bank/mathematics/level/upper-secondary/rathcenter/5-exponents',))
 
 
+# 2 to 99 without squares and cubes, so that no root of index 2, 3 or 6 simplifies to a lower index
+_NOT_POWERS = [n for n in range(2, 100) if n not in {k ** e for k in range(2, 10) for e in (2, 3)}]
+
+
+def _nested_root(outer: int, inner: int, p: int, q: int) -> tuple[str, int]:
+    """TeX of the outer-th root of p times the inner-th root of q (q = 1: no inner root), and its 6th power."""
+    name = lambda n, body: rf"\sqrt{{{body}}}" if n == 2 else rf"\sqrt[{n}]{{{body}}}"
+    body = str(p) if q == 1 else f"{p}{name(inner, str(q))}"
+    return name(outer, body), p ** (6 // outer) * q ** (6 // (outer * inner))
+
+
+@question_type("math.compare_roots_m5", display_name={"th": "เปรียบเทียบรากที่มีอันดับต่างกัน"}, level=M5, topic=POWERS)
+class CompareRootsM5(QuestionType):
+    """Order three roots of different index by raising each to the 6th power."""
+    PROVENANCE = Provenance("adapted", sources=(
+        "openthaiknowledge-bank/mathematics/level/upper-secondary/81-PAT1-.-.-56.pdf, ข้อ 25",))
+
+    def build(self, rng: Random) -> GeneratedQuestion:
+        while True:
+            if rng.random() < 0.6:
+                x, y = rng.sample(_NOT_POWERS[:7], 2)
+                forms = [(2, 3, x, y), (2, 3, y, x), (3, 2, x, y), (3, 2, y, x)]
+                forms = rng.sample(forms, 3)
+            else:
+                forms = [(n, 1, rng.choice([v for v in _NOT_POWERS if lo <= v <= hi]), 1)
+                         for n, lo, hi in ((2, 2, 7), (3, 2, 19), (6, 5, 99))]
+                rng.shuffle(forms)
+            shown, values = zip(*(_nested_root(*f) for f in forms))
+            if len(set(values)) == 3 and max(values) < 40 * min(values):
+                break
+        right = order_tex(list(values))
+        # Numbers under the outer root alone; the index read as a multiplier; the order reversed.
+        by_number = [p * 100 + q for _, _, p, q in forms]
+        by_index = [n * p * q + p / 100 for n, _, p, q in forms]
+        named = [order_tex(v) for v in (by_number, by_index) if len(set(v)) == 3]
+        named.append(" < ".join(reversed(right.split(" < "))))
+        rest = [" < ".join(p) for p in permutations(_NAMES)]
+        rng.shuffle(rest)
+        wrongs = [w for w in dict.fromkeys(named + rest) if w != right]
+        stem = [text("กำหนดให้"),
+                content_math(rf"a = {shown[0]},\quad b = {shown[1]},\quad c = {shown[2]}"),
+                text("ข้อใดต่อไปนี้ถูกต้อง")]
+        return _tex_q(stem, right, wrongs[:3], self.topic)
+
+
 @question_type("math.power_laws_rational_m5", display_name={"th": "สมบัติของเลขยกกำลังที่มีเลขชี้กำลังเป็นจำนวนตรรกยะ"},
                level={"th": "ม.5"}, topic=_REAL_TOPIC)
 class PowerLawsRationalM5(WordProblem):

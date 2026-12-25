@@ -547,5 +547,6 @@ def test_sheet_publication_manifest_is_frozen():
     # วิชาสามัญ คณิตศาสตร์ wave 1 adds two sets (magic square, HCF/LCM pairs),
     # wave 2 one (m with n/(n − m) a whole number).
     # PAT 1 wave 1 adds three (linear programming, two-price counts, adjugates),
-    # wave 2 one (colour rows), wave 3 two (digit conditions, squares adding to 0).
-    assert len(REGISTRY) == 6172
+    # wave 2 one (colour rows), wave 3 two (digit conditions, squares adding to 0),
+    # wave 4 two (roots of different index, sin x cos x).
+    assert len(REGISTRY) == 6174
