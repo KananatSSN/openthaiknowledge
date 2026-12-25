@@ -4,7 +4,8 @@ Linear programming is re-solved by scanning a fine grid of the region; the price
 stories by brute force over every pair of counts; the adjugate through SymPy; the rows of
 beads and the digit conditions by listing every row; squares adding to 0 by scanning whole numbers;
 roots and sin x cos x by floating-point values of the printed expressions;
-integer triples and remainder conditions by trying every whole number.
+integer triples and remainder conditions by trying every whole number;
+powers equal to 1 by exact powers at every third of a whole number.
 Each drawn question is re-derived from the numbers printed in its own stem.
 The source exams' answers are pinned.
 """
@@ -23,6 +24,7 @@ from otk.core import REGISTRY, generate
 from otk.sets.math.m1 import prime_factorisation as pf
 from otk.sets.math.m4 import basic_counting_principles as bc
 from otk.sets.math.m4 import equations_of_lines as el
+from otk.sets.math.m4 import exponential as ex
 from otk.sets.math.m5 import matrices as mx
 from otk.sets.math.m5 import radicals_and_exponents as rx
 
@@ -31,7 +33,21 @@ sympy = pytest.importorskip("sympy")
 KEYS = ("math.linear_programming_m4", "math.linear_solution_count_m4", "math.adjugate_m5",
         "math.adjacent_colour_rows_m4", "math.digit_condition_numbers_m4", "math.squares_sum_zero_m4",
         "math.compare_roots_m5", "math.sin_cos_product_m5",
-        "math.integer_triples_count_m4", "math.remainder_conditions_m1")
+        "math.integer_triples_count_m4", "math.remainder_conditions_m1",
+        "math.power_equals_one_m4")
+
+
+def thirds() -> list[Fraction]:
+    return [Fraction(k, 3) for k in range(-90, 91)]
+
+
+def is_one(base: Fraction, power: Fraction) -> bool:
+    """base^power = 1 for real numbers; a negative base needs a whole exponent and 0⁰ has no value."""
+    if base == 0:
+        return False
+    if power.denominator == 1:
+        return base ** int(power) == 1
+    return base > 0 and base == 1
 
 
 def brute_pairs(a: int, b: int, c: int) -> list[tuple[int, int]]:
@@ -61,6 +77,11 @@ def test_exam_answers():
     assert sum(bc.triples_weighted(2, 4 - d, 0) for d in range(5)) == 22
     # PAT 1 (มี.ค. 2555/47): 1059, 1417 and 2312 leave 164 when divided by 179.
     assert pf.largest_equal_remainder((1059, 1417, 2312)) == (179, 164)
+    # PAT 1 (ต.ค. 2553/29): the whole solutions of (3x² − 11x + 7)^(3x² + 4x + 1) = 1 are 3, −1 and 1; ⅔ and −⅓ also fit.
+    assert [x for x in thirds() if is_one(3 * x * x - 11 * x + 7, 3 * x * x + 4 * x + 1)] == [
+        -1, Fraction(-1, 3), Fraction(2, 3), 1, 3]
+    # The same kind of base in the set's own form: (x − 1)(x − 4) + 1 is −1 at 2 and 3.
+    assert ex.power_one_solutions(-5, 5, (1, -7)) == [1, 3, 4, 7]
     # PAT 1 (ก.พ. 2562/13): 5x + 7y = 287 has 8 solutions, 43 to 57 sweets.
     sols = bc.positive_solutions(5, 7, 287)
     assert sorted(sols) == sorted(brute_pairs(5, 7, 287)) and len(sols) == 8
@@ -277,3 +298,20 @@ def test_drawn_remainder_conditions_re_derived(seed):
     else:
         want = next(n for n in range(1, 5000) if all(n % v == r for v, r in zip(nums[:3], nums[3:])))
     assert int(_answer(q)) == want
+
+
+@pytest.mark.parametrize("seed", range(60))
+def test_drawn_powers_equal_to_one_re_derived(seed):
+    q = generate("math.power_equals_one_m4", random.Random(seed))
+    base, power = re.search(r"\\left\((.+)\\right\)\^\{(.+)\} = 1", _stem(q)).groups()
+    x = sympy.Symbol("x")
+    f, g = (sympy.sympify(re.sub(r"(\d)x", r"\1*x", t.replace("^{2}", "**2").replace("^2", "**2"))) for t in (base, power))
+
+    def value(e, t):
+        v = sympy.Poly(e, x).eval(sympy.Rational(t.numerator, t.denominator))
+        return Fraction(int(v.p), int(v.q))
+    found = [t for t in thirds() if is_one(value(f, t), value(g, t))]
+    assert int(_answer(q)) == sum(found)
+    # No solution between the thirds: base 1 and exponent 0 have whole roots, and base −1 has whole roots or none.
+    for e in (f - 1, g, f + 1):
+        assert all(r.is_integer for r in sympy.real_roots(sympy.Poly(e, x)))

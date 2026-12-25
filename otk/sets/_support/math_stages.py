@@ -938,7 +938,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("exponential_equation", "exp_equal_exponents_m4", "exponent_from_laws_m4"),
         ("exponential_equation_same_base", "exp_with_coefficient_m4", "doubling_growth_m4",
          "exp_inequality_m4"),
-        ("exponential_growth_word", "exponential_equation_advanced_m4", "sum_of_equal_powers_m4"),
+        ("exponential_growth_word", "exponential_equation_advanced_m4", "sum_of_equal_powers_m4",
+         "power_equals_one_m4"),
     ),
     (A, "ม.4", "ค่าสัมบูรณ์"): (
         ("absolute_value_evaluate", "abs_sum_value_m4"),

@@ -555,5 +555,5 @@ def test_sheet_publication_manifest_is_frozen():
     # PAT 1 wave 1 adds three (linear programming, two-price counts, adjugates),
     # wave 2 one (colour rows), wave 3 two (digit conditions, squares adding to 0),
     # wave 4 two (roots of different index, sin x cos x), wave 5 two (integer triples,
-    # remainder conditions).
-    assert len(REGISTRY) == 6176
+    # remainder conditions), wave 6 one (powers equal to 1).
+    assert len(REGISTRY) == 6177

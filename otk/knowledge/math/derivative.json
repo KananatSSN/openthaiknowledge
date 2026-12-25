@@ -101,6 +101,18 @@
     },
     {
      "tag": "PAT 1 (มี.ค. 2555/18)"
+    },
+    {
+     "tag": "PAT 1 (มี.ค. 2553/18)"
+    },
+    {
+     "tag": "PAT 1 (ต.ค. 2553/47)"
+    },
+    {
+     "tag": "PAT 1 (มี.ค. 2554/20)"
+    },
+    {
+     "tag": "PAT 1 (มี.ค. 2554/42)"
     }
    ],
    "note": "Found in the ฟังก์ชัน folder; its set was built with that chapter (math_bank_functions.py)",
@@ -310,6 +322,9 @@
     },
     {
      "tag": "PAT 1 (เม.ย. 2557/42)"
+    },
+    {
+     "tag": "PAT 1 (ก.ค. 2553/38)"
     }
    ],
    "covered_by": [

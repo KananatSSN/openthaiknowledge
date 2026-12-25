@@ -2,7 +2,7 @@
 
 # คณิตศาสตร์ (`math`)
 
-2,768 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
+2,769 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
 
 ## p1 — ป.1
 
@@ -172,7 +172,7 @@
 | [`discriminant`](m4/discriminant.py) | ดิสคริมิแนนต์ | ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.4/1 | 10 |
 | [`distance`](m4/distance.py) | ระยะทาง | ค เพิ่มเติม การวัดและเรขาคณิต 1 ม.4/1 | 10 |
 | [`equations_of_lines`](m4/equations_of_lines.py) | สมการเส้นตรง | ค เพิ่มเติม การวัดและเรขาคณิต 1 ม.4/1 | 13 |
-| [`exponential`](m4/exponential.py) | สมการเลขชี้กำลัง | ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.4/4 | 10 |
+| [`exponential`](m4/exponential.py) | สมการเลขชี้กำลัง | ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.4/4 | 11 |
 | [`factorising`](m4/factorising.py) | แยกตัวประกอบ | ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.4/1 | 11 |
 | [`finding_parabolas`](m4/finding_parabolas.py) | หาสมการพาราโบลา | ค เพิ่มเติม การวัดและเรขาคณิต 1 ม.4/1 | 10 |
 | [`functions`](m4/functions.py) | ฟังก์ชัน | ค เพิ่มเติม จำนวนและพีชคณิต 2 ม.4/2 | 10 |

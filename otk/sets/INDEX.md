@@ -2,7 +2,7 @@
 
 # Problem sets by unit
 
-6,176 sets in 1,317 unit files. Each subject's `README.md` lists its units with their indicators.
+6,177 sets in 1,317 unit files. Each subject's `README.md` lists its units with their indicators.
 
 ## math — คณิตศาสตร์
 
@@ -174,7 +174,7 @@
 | [`discriminant.py`](math/m4/discriminant.py) | ดิสคริมิแนนต์ | `math.discriminant`, `math.discriminant_k`, `math.quadratic_complex`, `math.discriminant_value_m4`, `math.k_two_real_roots_m4`, `math.k_no_real_roots_m4`, `math.rational_roots_which_m4`, `math.tangent_to_parabola_m4`, `math.touch_x_axis_m4`, `math.repeated_root_leading_m4` |
 | [`distance.py`](math/m4/distance.py) | ระยะทาง | `math.distance_between_points`, `math.midpoint`, `math.distance_from_origin`, `math.endpoint_from_midpoint_m4`, `math.axis_triangle_perimeter_m4`, `math.equidistant_on_axis_m4`, `math.coordinate_from_distance_m4`, `math.centroid_m4`, `math.rectangle_diagonal_coords_m4`, `math.coordinate_from_midpoint_m4` |
 | [`equations_of_lines.py`](math/m4/equations_of_lines.py) | สมการเส้นตรง | `math.line_equation`, `math.line_intercepts`, `math.line_from_two_points_intercept`, `math.line_closest_point_m4`, `math.point_line_distance_m4`, `math.slope_intercept_form_m4`, `math.parallel_through_point_m4`, `math.perpendicular_through_point_m4`, `math.lines_meet_m4`, `math.x_intercept_point_slope_m4`, `math.linear_function_graph_m2`, `math.linear_function`, `math.linear_programming_m4` |
-| [`exponential.py`](math/m4/exponential.py) | สมการเลขชี้กำลัง | `math.exponential_equation`, `math.exponential_equation_same_base`, `math.exponential_growth_word`, `math.exponential_equation_advanced_m4`, `math.exp_equal_exponents_m4`, `math.exponent_from_laws_m4`, `math.doubling_growth_m4`, `math.exp_inequality_m4`, `math.exp_with_coefficient_m4`, `math.sum_of_equal_powers_m4` |
+| [`exponential.py`](math/m4/exponential.py) | สมการเลขชี้กำลัง | `math.exponential_equation`, `math.exponential_equation_same_base`, `math.exponential_growth_word`, `math.exponential_equation_advanced_m4`, `math.exp_equal_exponents_m4`, `math.exponent_from_laws_m4`, `math.doubling_growth_m4`, `math.exp_inequality_m4`, `math.exp_with_coefficient_m4`, `math.sum_of_equal_powers_m4`, `math.power_equals_one_m4` |
 | [`factorising.py`](math/m4/factorising.py) | แยกตัวประกอบ | `math.factor_by_grouping`, `math.factor_cubes`, `math.factor_advanced`, `math.sum_of_cubes_m4`, `math.common_then_squares_m4`, `math.cubic_factor_test_m4`, `math.biquadratic_m4`, `math.cube_sum_from_sum_product_m4`, `math.cubic_three_roots_m4`, `math.four_terms_pairs_m4`, `math.squares_sum_zero_m4` |
 | [`finding_parabolas.py`](math/m4/finding_parabolas.py) | หาสมการพาราโบลา | `math.determine_quadratic`, `math.parabola_from_roots_m4`, `math.parabola_three_points_m4`, `math.parabola_a_from_point_m4`, `math.parabola_y_intercept_vertex_m4`, `math.vertex_from_roots_m4`, `math.b_from_three_points_m4`, `math.axis_from_equal_heights_m4`, `math.max_from_roots_m4`, `math.equation_from_vertex_m4` |
 | [`functions.py`](math/m4/functions.py) | ฟังก์ชัน | `math.inverse_function_value_m4`, `math.inverse_function_formula_m4`, `math.graph_transform_point_m4`, `math.graph_shift_m4`, `math.inverse_point_m4`, `math.inverse_scaled_shift_m4`, `math.even_function_m4`, `math.reflected_point_m4`, `math.stretched_point_m4`, `math.inverse_cubic_value_m4` |
