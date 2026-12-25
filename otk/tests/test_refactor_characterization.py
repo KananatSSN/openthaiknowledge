@@ -537,4 +537,5 @@ def test_sheet_publication_manifest_is_frozen():
     # TPhO 2569 semiconductor laboratory adds ten generators.
     # วิชาสามัญ คณิตศาสตร์ wave 1 adds two sets (magic square, HCF/LCM pairs),
     # wave 2 one (m with n/(n − m) a whole number).
-    assert len(REGISTRY) == 6166
+    # PAT 1 wave 1 adds three (linear programming, two-price counts, adjugates).
+    assert len(REGISTRY) == 6169

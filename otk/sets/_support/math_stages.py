@@ -838,7 +838,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("add_or_multiply_m4", "outfits_m4", "handshakes_m4"),
         ("arrange_in_row_m4", "codes_with_repeats_m4", "numbers_no_repeat_m4", "side_by_side_m4",
          "round_trip_routes_m4"),
-        ("choose_group_m4", "even_numbers_count_m4"),
+        ("choose_group_m4", "even_numbers_count_m4", "linear_solution_count_m4"),
     ),
     (B, "ม.4", "ความน่าจะเป็นของเหตุการณ์"): (
         ("sample_space_m4", "card_from_deck_m4", "at_least_one_head_m4"),
@@ -1015,7 +1015,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("linear_function_graph_m2", "line_intercepts", "line_equation", "slope_intercept_form_m4"),
         ("linear_function", "line_from_two_points_intercept", "parallel_through_point_m4", "lines_meet_m4",
          "x_intercept_point_slope_m4"),
-        ("point_line_distance_m4", "line_closest_point_m4", "perpendicular_through_point_m4"),
+        ("point_line_distance_m4", "line_closest_point_m4", "perpendicular_through_point_m4",
+         "linear_programming_m4"),
     ),
     (A, "ม.4", "สมการวงกลม"): (
         ("circle_centre_radius", "circle_touching_x_axis_m4"),
@@ -1090,7 +1091,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("matrix_add_scalar", "matrix_transpose_m5"),
         ("matrix_multiply_2x2", "determinant_2x2", "determinant_properties_m5"),
         ("matrix_inverse_m5", "determinant_3x3_m5", "cramer_rule_m5", "matrix_row_operations_m5",
-         "matrix_system_word_m5", "matrix_unique_solution_m5", "matrix_equation_m5", "matrix_power_cycle_m5"),
+         "matrix_system_word_m5", "matrix_unique_solution_m5", "matrix_equation_m5", "matrix_power_cycle_m5",
+         "adjugate_m5"),
     ),
     (A, "ม.5", "เวกเตอร์"): (
         ("vector_add", "vector_magnitude", "vector_grid_picture_m5"),
