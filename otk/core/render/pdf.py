@@ -31,6 +31,10 @@ import matplotlib
 
 matplotlib.use("Agg")
 matplotlib.rcParams["mathtext.fontset"] = "cm"
+# A generic family resolves to one font. Naming a second makes matplotlib take each
+# glyph the first lacks (→, ⁺, ₂ are not in Tahoma) from it. The first stays generic
+# so that ``font.sans-serif`` alone picks the typeface, here and in the explorer.
+matplotlib.rcParams["font.family"] = ["sans-serif", "DejaVu Sans"]
 
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_agg import FigureCanvasAgg
@@ -144,11 +148,6 @@ def _apply_font(config: Worksheet) -> None:
         base = matplotlib.rcParams["font.sans-serif"]
         matplotlib.rcParams["font.sans-serif"] = (
             [config.font_family] + [f for f in base if f != config.font_family])
-        # A generic family resolves to one font. Naming two makes matplotlib take
-        # each missing glyph (→, ⁺, ₂ are not in Tahoma) from the second.
-        matplotlib.rcParams["font.family"] = [config.font_family, "DejaVu Sans"]
-    else:
-        matplotlib.rcParams["font.family"] = ["sans-serif"]
 
 
 def _draw_header(fig, ax, config: Worksheet, page: int,

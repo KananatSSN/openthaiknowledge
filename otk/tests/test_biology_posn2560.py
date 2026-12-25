@@ -525,7 +525,31 @@ def test_symbols_missing_from_a_thai_font_fall_back():
 
     with matplotlib.rc_context():
         pdf._apply_font(Worksheet(generators={"biology.posn2560_q07": 1}, font_family="Tahoma"))
-        assert matplotlib.rcParams["font.family"] == ["Tahoma", "DejaVu Sans"]
+        assert matplotlib.rcParams["font.family"] == ["sans-serif", "DejaVu Sans"]
+        assert matplotlib.rcParams["font.sans-serif"][0] == "Tahoma"
+
+
+def test_a_worksheet_font_does_not_reach_the_explorer_sheets():
+    """A worksheet naming a font this machine lacks must not decide what a later sheet draws in."""
+    import matplotlib
+    from otk.core.render import pdf
+    from otk.core.worksheet import Worksheet
+    from otk.tools import explorer_sheet
+    from otk.tools.explorer_pdf import thai_font
+
+    def width():
+        explorer_sheet._use_font(thai_font())
+        pdf._text_w.cache_clear()
+        return pdf._text_w("ปริมาณสารสัมพันธ์", 10, thai_font())
+
+    try:
+        with matplotlib.rc_context():
+            before = width()
+            pdf._apply_font(Worksheet(generators={"biology.posn2560_q07": 1},
+                                      font_family="No Such Font"))
+            assert width() == before
+    finally:
+        pdf._text_w.cache_clear()
 
 
 def test_every_steroid_drawing_has_the_real_formula():

@@ -19,8 +19,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from random import Random
@@ -33,6 +35,9 @@ DEFAULT_OUT = ROOT / "explorer" / "static" / "data"
 # distinct questions in these seeds gives a shorter round.
 EXAMPLE_SEEDS = tuple(range(1, 61))
 EXAMPLES = 20
+# Drawing a plate takes about a second. From this many pictures on, the draws are
+# shared between processes; below it, starting the processes costs more than it saves.
+PARALLEL_FROM = 200
 ROW_FIELDS = ("key", "display_name", "subject", "level", "topic", "unit", "learning_stage",
               "learning_stage_label", "course_type", "strand_code", "strand",
               "standard_code", "indicator_codes", "curriculum_node_id")
@@ -71,6 +76,14 @@ def examples(key: str) -> list[dict]:
     return out
 
 
+def _picture_files(asset_ids: list[str]) -> list[Path | None]:
+    """The file of each picture, drawing those not drawn before."""
+    if len(asset_ids) < PARALLEL_FROM:
+        return [shipped_asset(asset_id) for asset_id in asset_ids]
+    with ProcessPoolExecutor(max_workers=min(os.cpu_count() or 1, 6)) as pool:
+        return list(pool.map(shipped_asset, asset_ids, chunksize=8))
+
+
 def build(out: Path, limit: int | None = None) -> dict:
     if out.exists():
         shutil.rmtree(out)
@@ -98,8 +111,8 @@ def build(out: Path, limit: int | None = None) -> dict:
                 "examples": shown})
 
     missing = []
-    for asset_id in sorted(pictures):
-        source = shipped_asset(asset_id)
+    asset_ids = sorted(pictures)
+    for asset_id, source in zip(asset_ids, _picture_files(asset_ids)):
         if source is None:
             missing.append(asset_id)
             continue
