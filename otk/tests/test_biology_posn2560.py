@@ -16,12 +16,14 @@ from otk.sets._support import diversity_diagrams as vd
 from otk.sets._support import gene_diagrams as gd
 from otk.sets._support import homeostasis_diagrams as bd
 from otk.sets._support import nerve_diagrams as nd
+from otk.sets._support import photosynthesis_diagrams as ld
 from otk.sets._support import physiology_diagrams as hd
 from otk.sets._support import plant_diagrams as fd
 from otk.sets._support import process_diagrams as pd
+from otk.sets._support import tissue_diagrams as td
 from otk.sets.biology.olympiad import posn2560 as sets
 
-NUMBERS = tuple(range(1, 71))
+NUMBERS = tuple(range(1, 81))
 WAVE_2 = (*pd.CELL_JUNCTIONS, *pd.RESPIRATION_MAPS, *pd.POLYMER_PANELS, *pd.STEROID_PANELS,
           *pd.TRANSPORT_PANELS, *pd.INHERITANCE_CROSSES, *pd.POLYGENE_BARS)
 WAVE_3 = (*hd.GASTRIC_GLANDS, *hd.FLOW_CURVES, *hd.CO2_PLATES, *hd.HEART_VALVES,
@@ -34,8 +36,10 @@ WAVE_6 = (*vd.ROCK_LAYERS, *vd.CELL_PANELS, *vd.PROTIST_PANELS, *vd.FUNGUS_PANEL
           *vd.SPORE_PLANT_PANELS, *vd.ARTHROPOD_PANELS, *vd.ANIMAL_TREES, *vd.TRAIT_TREES)
 WAVE_7 = (*bd.URINE_PLATES, *bd.NEPHRONS, *bd.BUFFER_MAPS, *bd.COLD_MAPS, *bd.BLOOD_GRAPHS,
           *gd.DNA_LADDERS, *gd.FORKS, *gd.TEMPLATES, *gd.TRANSLATION_PANELS, *gd.CLONING_PLATES)
+WAVE_8 = (*td.ROOT_PLATES, *td.WALL_PANELS, *td.STEM_SECTORS, *td.ORGAN_PANELS, *td.PHLOEM_PLATES,
+          *ld.CHLOROPLASTS, *ld.LIGHT_GRAPHS, *ld.SPECTRUM_GRAPHS, *ld.SUGAR_ROUTES, *ld.LEAF_PAIRS)
 SPECS = {spec.asset_id: spec for spec in (
-    *WAVE_2, *WAVE_3, *WAVE_4, *WAVE_5, *WAVE_6, *WAVE_7, *cd.ANIMAL_CELLS, *cd.PLANT_CELLS, *cd.MEIOSIS_PANELS, *cd.ATP_ORGANELLES,
+    *WAVE_2, *WAVE_3, *WAVE_4, *WAVE_5, *WAVE_6, *WAVE_7, *WAVE_8, *cd.ANIMAL_CELLS, *cd.PLANT_CELLS, *cd.MEIOSIS_PANELS, *cd.ATP_ORGANELLES,
     *cd.OSMOSIS_GRAPHS, *cd.LINKAGE_PAIRS)}
 
 
@@ -130,6 +134,16 @@ def test_the_papers_own_answers():
     assert solver(68).ANSWER == "AUGGCU"               # ง
     assert solver(69).ORDER[0] == "small_subunit"      # ข
     assert solver(70).ANSWER == 2                      # ก joining plasmid and gene
+    assert solver(71).FACTS["apical_meristem"][1] == "length"                            # ง
+    assert solver(72).FACTS["collenchyma"][0] is False and solver(72).FACTS["vessel"][0]  # ง
+    assert solver(73).PART["least strength"] == "pith"                                   # ค parenchyma
+    assert [o for o, parts in solver(74).FACTS.items() if "cortex" in parts] == ["stem"]  # ก
+    assert solver(75).CELL["not in phloem"] == "vessel"                                  # ค
+    assert [f for f, (start, _) in solver(76).FACTS.items() if start == "thylakoid"] == ["oxygen", "carriers"]  # ง
+    assert max(ld.LIGHT_CURVES, key=lambda p: ld.light_rate(p, 2000)) == "sugarcane"     # ก
+    assert solver(78).CURVE["never zero"] == "action"  # ข visible light is used
+    assert solver(79).FACTS["starch"][1] == "stroma"   # ค
+    assert solver(80).ANSWER == ("A", "more")          # ข carotenoids in the sun
 
 
 @pytest.mark.parametrize("n", NUMBERS)
@@ -213,7 +227,8 @@ def test_answers_follow_from_the_stem_and_picture(n):
             pairs, count = check(classes=2 * spec.pairs + 1, total=total)
             assert answer.startswith(f"{pairs} คู่ และ {count:,} ")
         elif n in (21, 25, 26, 28, 31, 35, 36, 38, 39, 41, 44, 45, 47, 50,
-                   54, 55, 56, 59, 61, 62, 63, 64, 65, 66, 67, 69, 70):
+                   54, 55, 56, 59, 61, 62, 63, 64, 65, 66, 67, 69, 70,
+                   71, 72, 73, 74, 75, 76, 77, 78, 79):
             words, key = {21: (sets.GASTRIC_STEMS, "case"), 25: (sets.CO2_STEMS, "fact"),
                           26: (sets.LEAK_STEMS, "effect"), 28: (sets.CLOTTING_STEMS, "role"),
                           31: (sets.MOVEMENT_STEMS, "case"), 35: (sets.CYCLE_STEMS, "case"),
@@ -228,10 +243,15 @@ def test_answers_follow_from_the_stem_and_picture(n):
                           63: (sets.BUFFER_STEMS, "case"), 64: (sets.COLD_STEMS, "case"),
                           65: (sets.ILLNESS_STEMS, "case"), 66: (sets.DNA_STEMS, "case"),
                           67: (sets.FORK_STEMS, "case"), 69: (sets.TURN_STEMS, "turn"),
-                          70: (sets.CLONING_STEMS, "case")}[n]
+                          70: (sets.CLONING_STEMS, "case"),
+                          71: (sets.ROOT_STEMS, "case"), 72: (sets.WALL_STEMS, "case"),
+                          73: (sets.STRENGTH_STEMS, "case"), 74: (sets.ORGAN_STEMS, "case"),
+                          75: (sets.PHLOEM_STEMS, "case"), 76: (sets.CHLOROPLAST_STEMS, "case"),
+                          77: (sets.LIGHT_STEMS, "case"), 78: (sets.SPECTRUM_STEMS, "case"),
+                          79: (sets.SUGAR_STEMS, "case")}[n]
             asked = [k for k, w in words.items() if stem.endswith(w)]
             assert len(asked) == 1
-            shown = {47: "จุด", **dict.fromkeys((31, 44, 54, 55, 56, 59, 69), "ภาพ")}.get(n, "หมายเลข")
+            shown = {47: "จุด", **dict.fromkeys((31, 44, 54, 55, 56, 59, 69, 72, 74), "ภาพ")}.get(n, "หมายเลข")
             assert answer == f"{shown} {check(**{key: asked[0]}, parts=spec.parts)}"
         elif n == 32:
             hormone = next(k for k, w in sets.HORMONE_TH.items() if stem.endswith(w))
@@ -285,6 +305,10 @@ def test_answers_follow_from_the_stem_and_picture(n):
         elif n == 68:
             strand = int(re.search(r"สายที่ ([23]) จาก", stem)[1])
             assert answer == check(template=spec.bases, strand=strand)
+        elif n == 80:
+            quality = next(k for k, w in sets.LEAF_TH.items() if w in answer)
+            leaf, change = check(quality=quality, parts=spec.parts)
+            assert answer.startswith(f"ภาพ {leaf} ") and sets.COMPARED_TH[change] in answer
         elif n == 40:
             items = tuple(next(k for k, w in sets.PLANTS_TH.items() if w == c) for c in choices)
             kind = next(k for k, w in sets.STORE_STEMS.items() if w == stem)
@@ -332,7 +356,7 @@ def test_every_label_has_a_place_on_its_plate():
 def test_ids_are_unique_and_no_panel_shows_the_answer_order():
     assert len(SPECS) == sum(map(len, (cd.ANIMAL_CELLS, cd.PLANT_CELLS, cd.MEIOSIS_PANELS,
                                        cd.ATP_ORGANELLES, cd.OSMOSIS_GRAPHS, cd.LINKAGE_PAIRS))) + len(
-        WAVE_2 + WAVE_3 + WAVE_4 + WAVE_5 + WAVE_6 + WAVE_7)
+        WAVE_2 + WAVE_3 + WAVE_4 + WAVE_5 + WAVE_6 + WAVE_7 + WAVE_8)
     for spec in cd.MEIOSIS_PANELS:
         assert solver(4).solve(stages=spec.stages) != "ABCD"
 
@@ -351,7 +375,9 @@ def test_ids_are_unique_and_no_panel_shows_the_answer_order():
         vd.PROTIST_PANELS, vd.FUNGUS_PANELS, vd.SPORE_PLANT_PANELS, vd.ARTHROPOD_PANELS,
         vd.ANIMAL_TREES, vd.TRAIT_TREES, bd.URINE_PLATES, bd.NEPHRONS, bd.BUFFER_MAPS,
         bd.COLD_MAPS, bd.BLOOD_GRAPHS, gd.DNA_LADDERS, gd.FORKS, gd.TEMPLATES,
-        gd.TRANSLATION_PANELS, gd.CLONING_PLATES))])
+        gd.TRANSLATION_PANELS, gd.CLONING_PLATES, td.ROOT_PLATES, td.WALL_PANELS,
+        td.STEM_SECTORS, td.ORGAN_PANELS, td.PHLOEM_PLATES, ld.CHLOROPLASTS, ld.LIGHT_GRAPHS,
+        ld.SPECTRUM_GRAPHS, ld.SUGAR_ROUTES, ld.LEAF_PAIRS))])
 def test_plates_are_sharp_and_keep_a_clear_margin(asset_id, tmp_path, monkeypatch):
     monkeypatch.setenv("GENERATOR_DIAGRAM_DIR", str(tmp_path))
     picture = Image.open(diagram_path(asset_id)).convert("L")

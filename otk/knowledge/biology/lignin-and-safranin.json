@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างและการเจริญเติบโตของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.lignin_and_safranin.procedure",
+      "kind": "procedure",
+      "title": "ผนังเซลล์พืชกับการติดสี",
+      "statement": "safranin ติดลิกนินใน vessel tracheid และ fiber แต่ไม่ติดผนังของคอลเลงคิมาซึ่งเป็นเซลลูโลสกับเพกติน",
+      "steps": [
+        "ดูว่าผนังมีลิกนินหรือไม่",
+        "ดูรูปแบบความหนาของผนัง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 72
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q72"
+      ],
+      "note": "Recast on four original sections."
+    }
+  ]
+}

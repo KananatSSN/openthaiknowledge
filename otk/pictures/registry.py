@@ -43,6 +43,8 @@ from otk.sets._support import diversity_diagrams as diversity
 from otk.sets._support import gene_diagrams as genes
 from otk.sets._support import homeostasis_diagrams as homeostasis
 from otk.sets._support import nerve_diagrams as nerves
+from otk.sets._support import photosynthesis_diagrams as photosynthesis
+from otk.sets._support import tissue_diagrams as tissues
 from otk.sets._support import physiology_diagrams as body
 from otk.sets._support import plant_diagrams as plants
 from otk.sets._support import process_diagrams as processes
@@ -237,6 +239,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (genes.TEMPLATES, "gene_pictures:make_transcription"),
     (genes.TRANSLATION_PANELS, "gene_pictures:make_translation_steps"),
     (genes.CLONING_PLATES, "gene_pictures:make_gene_cloning"),
+    # Roots, walls, stems, organs and phloem: tissue_pictures.py
+    (tissues.ROOT_PLATES, "tissue_pictures:make_root_growth"),
+    (tissues.WALL_PANELS, "tissue_pictures:make_cell_walls"),
+    (tissues.STEM_SECTORS, "tissue_pictures:make_stem_strength"),
+    (tissues.ORGAN_PANELS, "tissue_pictures:make_organ_sections"),
+    (tissues.PHLOEM_PLATES, "tissue_pictures:make_phloem_cells"),
+    # Chloroplast, light, pigments, sugar and leaves: photosynthesis_pictures.py
+    (photosynthesis.CHLOROPLASTS, "photosynthesis_pictures:make_chloroplast_flows"),
+    (photosynthesis.LIGHT_GRAPHS, "photosynthesis_pictures:make_light_curves"),
+    (photosynthesis.SPECTRUM_GRAPHS, "photosynthesis_pictures:make_pigment_spectra"),
+    (photosynthesis.SUGAR_ROUTES, "photosynthesis_pictures:make_sugar_route"),
+    (photosynthesis.LEAF_PAIRS, "photosynthesis_pictures:make_leaf_pair"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

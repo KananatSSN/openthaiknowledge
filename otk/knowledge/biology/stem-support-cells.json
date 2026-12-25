@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างและการเจริญเติบโตของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.stem_support_cells.procedure",
+      "kind": "procedure",
+      "title": "เซลล์ที่ให้ความแข็งแรงแก่ลำต้น",
+      "statement": "พาเรงคิมามีผนังบาง คอลเลงคิมาพยุงส่วนที่ยังยืด ไฟเบอร์และเวสเซลมีลิกนิน",
+      "steps": [
+        "เทียบความหนาของผนัง",
+        "ดูว่ามีลิกนินหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 73
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q73"
+      ],
+      "note": "Recast on an original stem section."
+    }
+  ]
+}

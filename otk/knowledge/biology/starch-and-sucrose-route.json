@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์ด้วยแสง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.starch_and_sucrose_route.procedure",
+      "kind": "procedure",
+      "title": "น้ำตาลและแป้งจากการสังเคราะห์ด้วยแสง",
+      "statement": "วัฏจักรคัลวินให้น้ำตาลคาร์บอนสามอะตอม ซึ่งเปลี่ยนเป็นแป้งในคลอโรพลาสต์หรือซูโครสในไซโทซอล",
+      "steps": [
+        "ไล่เส้นทางของคาร์บอน",
+        "ดูว่าอยู่ในส่วนใดของเซลล์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 79
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q79"
+      ],
+      "note": "Recast on an original route."
+    }
+  ]
+}

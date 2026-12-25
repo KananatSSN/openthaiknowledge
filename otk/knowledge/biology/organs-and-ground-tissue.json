@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างและการเจริญเติบโตของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.organs_and_ground_tissue.procedure",
+      "kind": "procedure",
+      "title": "เนื้อเยื่อในอวัยวะของพืช",
+      "statement": "cortex พบในรากและลำต้น ใบมี mesophyll ผลมี pericarp เมล็ดมีเปลือก ใบเลี้ยง และเอ็มบริโอ",
+      "steps": [
+        "ระบุอวัยวะ",
+        "ไล่ชั้นเนื้อเยื่อจากนอกเข้าใน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 74
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q74"
+      ],
+      "note": "Recast on four original sections."
+    }
+  ]
+}

@@ -25,6 +25,9 @@ from otk.sets._support.nerve_diagrams import (
     BRAIN_PANELS, BRAIN_SECTIONS, BRAIN_SHARES, COCHLEAS, EARS, EYES, NERVOUS_PANELS, NEURAL_TUBES,
     RETINA, SPIKES, SPIN_GRAPHS, SYNAPSES,
 )
+from otk.sets._support.photosynthesis_diagrams import (
+    CHLOROPLASTS, LEAF_PAIRS, LIGHT_GRAPHS, SPECTRUM_GRAPHS, SUGAR_ROUTES,
+)
 from otk.sets._support.physiology_diagrams import (
     CIRCULATION_MAP, CLOTTING_PLATES, CO2_PLATES, FLOW_CURVES, FLOW_QUANTITIES, GASTRIC_GLANDS,
     GLUCOSE_CURVES, HEART_VALVES, SPUN_BLOOD,
@@ -37,12 +40,16 @@ from otk.sets._support.process_diagrams import (
     CELL_JUNCTIONS, INHERITANCE_CROSSES, MODES, POLYGENE_BARS, POLYMER_PANELS, RESPIRATION_MAPS,
     STEROID_PANELS, TRANSPORT_PANELS,
 )
+from otk.sets._support.tissue_diagrams import (
+    ORGAN_PANELS, PHLOEM_PLATES, ROOT_PLATES, STEM_SECTORS, WALL_PANELS,
+)
 from otk.sheets.posn2560_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19,
     q20, q21, q22, q23, q24, q25, q26, q27, q28, q29, q30, q31, q32, q33, q34, q35, q36,
     q37, q38, q39, q40, q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
     q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
     q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
+    q71, q72, q73, q74, q75, q76, q77, q78, q79, q80,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1808,3 +1815,218 @@ class GeneCloning(_Base):
             "ดีเอ็นเอลูกผสมคือโมเลกุลเดียวที่มีดีเอ็นเอจากสองแหล่งต่อกัน ไม่ใช่เพียงอยู่ในเซลล์เดียวกัน",
             "สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ",
             "ภาพพลาสมิดและยีนถูกตัด ต่อเป็นวงเดียวกัน เข้าสู่แบคทีเรีย และแบคทีเรียเพิ่มจำนวน มีหมายเลข 1 ถึง 4")
+
+# ---- wave 8 -----------------------------------------------------------------
+
+ROOT_STEMS = {
+    "lengthens": "หมายเลขใดแบ่งเซลล์แล้วทำให้รากยาวขึ้น แต่ไม่ทำให้เส้นรอบวงเพิ่มในการเจริญทุติยภูมิ",
+    "makes wood": "หมายเลขใดแบ่งเซลล์ให้ xylem และ phloem ทุติยภูมิ",
+    "makes cork": "หมายเลขใดแบ่งเซลล์ให้คอร์กแทนที่ epidermis เดิม",
+    "protects the tip": "หมายเลขใดไม่ใช่เนื้อเยื่อเจริญ แต่ป้องกันปลายรากขณะชอนไชดิน",
+}
+
+
+@question_type("biology.posn2560_q71", display_name={"th": "เนื้อเยื่อเจริญของราก"},
+               level=LEVEL, subject=SUBJECT, topic="โครงสร้างและการเจริญเติบโตของพืช")
+class RootGrowth(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ROOT_PLATES), rng.choice(tuple(ROOT_STEMS))
+        return _numbered(
+            71, f"ภาพซ้ายคือปลายรากตัดตามยาว ภาพขวาคือรากที่แก่กว่าตัดตามขวาง {ROOT_STEMS[case]}", spec,
+            q71.solve(case=case, parts=spec.parts), "picks",
+            "เนื้อเยื่อเจริญส่วนปลายเพิ่มความยาว ส่วนแคมเบียมที่เรียงเป็นวงเพิ่มความกว้าง",
+            "โครงสร้างและการเจริญเติบโตของพืช",
+            "ภาพปลายรากตัดตามยาวและรากแก่ตัดตามขวางที่มีเนื้อเยื่อเป็นวงซ้อนกัน มีเส้นชี้หมายเลข 1 ถึง 4")
+
+
+WALL_STEMS = {
+    "thick, no lignin": "ภาพใดมีผนังหนาตามมุมเซลล์แต่ไม่มีลิกนิน จึงไม่ติดสี safranin",
+    "almost no hollow": "ภาพใดมีผนังทุติยภูมิหนามากจนช่องกลางเซลล์แคบ และติดสี safranin",
+    "carries water": "ภาพใดมีเซลล์ช่องกว้างผนังมีลิกนินที่ใช้ลำเลียงน้ำ",
+    "thin, living": "ภาพใดเป็นเซลล์มีชีวิตที่ผนังบางสม่ำเสมอทุกด้าน",
+}
+
+
+@question_type("biology.posn2560_q72", display_name={"th": "ผนังเซลล์พืชกับการติดสี"},
+               level=LEVEL, subject=SUBJECT, topic="โครงสร้างและการเจริญเติบโตของพืช")
+class CellWalls(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WALL_PANELS), rng.choice(tuple(WALL_STEMS))
+        return _panel(
+            72, f"ภาพตัดขวางเนื้อเยื่อพืชก่อนย้อมสี {WALL_STEMS[case]}", spec,
+            q72.solve(case=case, parts=spec.parts),
+            "safranin ติดลิกนินในผนังทุติยภูมิ ดูว่าผนังหนาสม่ำเสมอหรือหนาเฉพาะมุม และช่องกลางเซลล์กว้างเพียงใด",
+            "โครงสร้างและการเจริญเติบโตของพืช",
+            "ภาพตัดขวางเนื้อเยื่อสี่ช่อง A ถึง D มีผนังหนาตามมุม ผนังหนามากช่องแคบ ท่อช่องกว้าง และผนังบาง")
+
+
+STRENGTH_STEMS = {
+    "least strength": "หมายเลขใดให้ความแข็งแรงแก่ลำต้นน้อยที่สุด",
+    "stretches with growth": "หมายเลขใดพยุงส่วนที่กำลังยืดยาวได้ เพราะผนังหนาแต่ไม่มีลิกนิน",
+    "rigid cap": "หมายเลขใดเป็นเซลล์ผนังหนามากมีลิกนิน ทำหน้าที่พยุงอย่างเดียว",
+    "water and support": "หมายเลขใดลำเลียงน้ำพร้อมกับช่วยพยุงลำต้น",
+}
+
+
+@question_type("biology.posn2560_q73", display_name={"th": "เซลล์ที่ให้ความแข็งแรงแก่ลำต้น"},
+               level=LEVEL, subject=SUBJECT, topic="โครงสร้างและการเจริญเติบโตของพืช")
+class StemStrength(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(STEM_SECTORS), rng.choice(tuple(STRENGTH_STEMS))
+        return _numbered(
+            73, f"ภาพตัดขวางส่วนหนึ่งของลำต้นพืชใบเลี้ยงคู่ {STRENGTH_STEMS[case]}", spec,
+            q73.solve(case=case, parts=spec.parts), "picks",
+            "ดูความหนาของผนังเซลล์ ผนังบางให้ความแข็งแรงน้อย ผนังที่มีลิกนินแข็งแต่ยืดไม่ได้",
+            "โครงสร้างและการเจริญเติบโตของพืช",
+            "ภาพตัดขวางลำต้นตั้งแต่ epidermis ผ่านมัดท่อลำเลียงถึงใจกลาง มีเส้นชี้หมายเลข 1 ถึง 4")
+
+
+ORGAN_STEMS = {
+    "cortex": "ภาพใดมี cortex อยู่ระหว่าง epidermis กับมัดท่อลำเลียง",
+    "mesophyll": "ภาพใดมีเนื้อเยื่อพื้นที่เรียกว่า mesophyll",
+    "pericarp": "ภาพใดมีผนังที่เจริญมาจากผนังรังไข่",
+    "cotyledons": "ภาพใดมีใบเลี้ยงที่สะสมอาหารและมีเปลือกที่เจริญมาจาก integument",
+}
+
+
+@question_type("biology.posn2560_q74", display_name={"th": "เนื้อเยื่อในอวัยวะของพืช"},
+               level=LEVEL, subject=SUBJECT, topic="โครงสร้างและการเจริญเติบโตของพืช")
+class OrganSections(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ORGAN_PANELS), rng.choice(tuple(ORGAN_STEMS))
+        return _panel(
+            74, f"ภาพตัดของอวัยวะพืชสี่ชนิด {ORGAN_STEMS[case]}", spec,
+            q74.solve(case=case, parts=spec.parts),
+            "ระบุก่อนว่าแต่ละภาพคืออวัยวะใด แล้วนึกถึงชั้นเนื้อเยื่อจากนอกเข้าใน",
+            "โครงสร้างและการเจริญเติบโตของพืช",
+            "ภาพตัดสี่ช่อง A ถึง D ของแผ่นกลมที่มีมัดท่อลำเลียงเรียงเป็นวง แผ่นบางที่มีเซลล์สีเขียว ผลเนื้อนุ่มมีเมล็ด และเมล็ดผ่าซีก")
+
+
+PHLOEM_STEMS = {
+    "not in phloem": "เซลล์หมายเลขใดไม่พบใน phloem",
+    "carries sugar": "เซลล์หมายเลขใดมีชีวิตแต่ไม่มีนิวเคลียสเมื่อเจริญเต็มที่ และเรียงต่อกันเป็นท่อลำเลียงซูโครส",
+    "loads sugar": "เซลล์หมายเลขใดมีไมโทคอนเดรียมากและช่วยนำซูโครสเข้าสู่ท่อข้างเคียง",
+    "stores starch": "เซลล์หมายเลขใดสะสมเม็ดแป้ง",
+}
+
+
+@question_type("biology.posn2560_q75", display_name={"th": "เซลล์ในเนื้อเยื่อลำเลียงอาหาร"},
+               level=LEVEL, subject=SUBJECT, topic="โครงสร้างและการเจริญเติบโตของพืช")
+class PhloemCells(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PHLOEM_PLATES), rng.choice(tuple(PHLOEM_STEMS))
+        return _numbered(
+            75, f"ภาพตัดตามยาวของมัดท่อลำเลียงในพืชดอก {PHLOEM_STEMS[case]}", spec,
+            q75.solve(case=case, parts=spec.parts), "picks",
+            "ดูผนังที่หนาเป็นวง รูที่ผนังกั้นปลายเซลล์ นิวเคลียส และสิ่งที่อยู่ภายในเซลล์",
+            "โครงสร้างและการเจริญเติบโตของพืช",
+            "ภาพตัดตามยาวของมัดท่อลำเลียง มีท่อผนังหนาเป็นวง เซลล์มีเม็ดสีขาว ท่อที่มีแผ่นกั้นเป็นรู และเซลล์แคบมีนิวเคลียส มีหมายเลข 1 ถึง 4")
+
+
+CHLOROPLAST_STEMS = {
+    "powers fixation": "หมายเลขใดคือ ATP และ NADPH จากปฏิกิริยาแสงที่นำไปใช้ตรึงคาร์บอน",
+    "leaves as gas": "หมายเลขใดคือผลิตภัณฑ์ของปฏิกิริยาแสงที่ออกจากคลอโรพลาสต์เป็นแก๊ส",
+    "gives electrons": "หมายเลขใดคือสารที่ถูกใช้เป็นแหล่งอิเล็กตรอน ไม่ใช่ผลิตภัณฑ์",
+    "made from CO2": "หมายเลขใดคือผลิตภัณฑ์ของการตรึงคาร์บอน ไม่ใช่ของปฏิกิริยาแสง",
+}
+
+
+@question_type("biology.posn2560_q76", display_name={"th": "ผลิตภัณฑ์ของปฏิกิริยาแสง"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class ChloroplastFlows(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CHLOROPLASTS), rng.choice(tuple(CHLOROPLAST_STEMS))
+        return _numbered(
+            76, f"แผนภาพแสดงสารที่เข้าและออกจากคลอโรพลาสต์ {CHLOROPLAST_STEMS[case]}", spec,
+            q76.solve(case=case, parts=spec.parts), "picks",
+            "ปฏิกิริยาแสงเกิดที่ไทลาคอยด์ การตรึงคาร์บอนเกิดใน stroma ดูว่าลูกศรเริ่มและจบที่ใด",
+            "การสังเคราะห์ด้วยแสง",
+            "ภาพคลอโรพลาสต์มีกรานาด้านซ้ายและวัฏจักรคัลวินด้านขวา มีลูกศรหมายเลข 1 ถึง 4")
+
+
+LIGHT_STEMS = {
+    "C4 in full sun": "อ้อยซึ่งเป็นพืช C₄ กลางไร่ที่ได้น้ำพอ",
+    "C3 well watered": "ข้าวซึ่งเป็นพืช C₃ ในนาที่ได้น้ำพอ",
+    "C3 short of water": "ข้าวต้นเดิมเมื่อขาดน้ำจนปากใบเปิดแคบ",
+    "shade plant": "เฟิร์นที่ขึ้นใต้ร่มไม้ ซึ่งอิ่มตัวด้วยแสงที่ความเข้มแสงต่ำที่สุด",
+}
+
+
+@question_type("biology.posn2560_q77", display_name={"th": "อัตราการสังเคราะห์ด้วยแสงของพืชต่างชนิด"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class LightCurves(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LIGHT_GRAPHS), rng.choice(tuple(LIGHT_STEMS))
+        return _numbered(
+            77, f"กราฟแสดงอัตราการตรึง CO₂ สุทธิของพืชที่ความเข้มแสงต่าง ๆ เส้นหมายเลขใดเป็นของ {LIGHT_STEMS[case]}", spec,
+            q77.solve(case=case, parts=spec.parts), "picks",
+            "พืช C₄ ไม่อิ่มตัวง่ายในแดดจัด พืชในร่มหายใจน้อยและอิ่มตัวเร็ว ส่วนปากใบที่แคบทำให้เพดานต่ำลง",
+            "การสังเคราะห์ด้วยแสง",
+            "กราฟอัตราการตรึง CO₂ กับความเข้มแสง 0 ถึง 2,000 มีเส้นโค้งสี่เส้นหมายเลข 1 ถึง 4")
+
+
+SPECTRUM_STEMS = {
+    "peaks at 430 and 662": "เส้นหมายเลขใดคือคลอโรฟิลล์ a ซึ่งดูดกลืนแสงสีแดงที่ความยาวคลื่นยาวกว่าคลอโรฟิลล์ b",
+    "peaks at 453 and 642": "เส้นหมายเลขใดคือคลอโรฟิลล์ b ซึ่งมียอดสองยอดอยู่ชิดกันมากกว่าของคลอโรฟิลล์ a",
+    "nothing in red": "เส้นหมายเลขใดคือแคโรทีนอยด์ ซึ่งไม่ดูดกลืนแสงสีแดง",
+    "never zero": "เส้นหมายเลขใดคืออัตราการสังเคราะห์ด้วยแสง ซึ่งเกิดได้ตลอดช่วงแสงที่ตามองเห็น",
+}
+
+
+@question_type("biology.posn2560_q78", display_name={"th": "รงควัตถุกับความยาวคลื่นแสง"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class PigmentSpectra(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SPECTRUM_GRAPHS), rng.choice(tuple(SPECTRUM_STEMS))
+        return _numbered(
+            78, f"กราฟแสดงการดูดกลืนแสงของรงควัตถุสามชนิดและอัตราการสังเคราะห์ด้วยแสงของใบ {SPECTRUM_STEMS[case]}", spec,
+            q78.solve(case=case, parts=spec.parts), "picks",
+            "เทียบตำแหน่งยอดของแต่ละเส้นกับแถบสีด้านล่าง แล้วดูว่าเส้นใดลดลงถึงศูนย์",
+            "การสังเคราะห์ด้วยแสง",
+            "กราฟความยาวคลื่น 400 ถึง 700 nm มีเส้นโค้งสี่เส้นหมายเลข 1 ถึง 4 และแถบสีของแสงด้านล่าง")
+
+
+SUGAR_STEMS = {
+    "day store": "หมายเลขใดคือแป้งที่สะสมไว้ชั่วคราวในคลอโรพลาสต์",
+    "first acid": "หมายเลขใดคือสารคาร์บอนสามอะตอมชนิดแรกที่ได้หลังตรึง CO₂",
+    "leaves the cycle": "หมายเลขใดคือน้ำตาลคาร์บอนสามอะตอมที่ออกจากวัฏจักรคัลวินโดยตรง",
+    "travels": "หมายเลขใดคือน้ำตาลที่ลำเลียงไปยังส่วนอื่นของพืช",
+}
+
+
+@question_type("biology.posn2560_q79", display_name={"th": "น้ำตาลและแป้งจากการสังเคราะห์ด้วยแสง"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class SugarRoute(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SUGAR_ROUTES), rng.choice(tuple(SUGAR_STEMS))
+        return _numbered(
+            79, f"แผนภาพแสดงเส้นทางของคาร์บอนในเซลล์ใบ {SUGAR_STEMS[case]}", spec,
+            q79.solve(case=case, parts=spec.parts), "picks",
+            "ไล่จาก CO₂ รวมกับ RuBP ไปตามลูกศร แล้วดูว่าสารอยู่ในคลอโรพลาสต์หรือไซโทซอล",
+            "การสังเคราะห์ด้วยแสง",
+            "ภาพเซลล์ใบมีวัฏจักรคัลวินในคลอโรพลาสต์ มีลูกศรไปยังไซโทซอลและโฟลเอ็ม มีสารหมายเลข 1 ถึง 4")
+
+
+LEAF_TH = {"thickness": "ความหนาของใบ", "carotenoid": "แคโรทีนอยด์ต่อพื้นที่ใบ", "blade": "ขนาดของแผ่นใบ",
+           "b_to_a": "อัตราส่วนคลอโรฟิลล์ b ต่อ a "}
+COMPARED_TH = {"more": "มากกว่า", "less": "น้อยกว่า"}
+
+
+@question_type("biology.posn2560_q80", display_name={"th": "ใบที่ได้แสงจัดกับใบในร่ม"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class SunAndShadeLeaf(_Base):
+    def build(self, rng, **params):
+        spec, quality = rng.choice(LEAF_PAIRS), rng.choice(tuple(LEAF_TH))
+        leaf, change = q80.solve(quality=quality, parts=spec.parts)
+        other = {"A": "B", "B": "A", "more": "less", "less": "more"}
+
+        def claim(panel, way):
+            return f"ภาพ {panel} และมี{LEAF_TH[quality]}{COMPARED_TH[way]}อีกใบ"
+        return _question(
+            80, "ภาพตัดขวางใบโกสนพันธุ์เดียวกันสองใบ ใบหนึ่งโตกลางแจ้ง อีกใบโตในร่ม ใบที่โตกลางแจ้งคือภาพใด "
+                "และต่างจากอีกใบอย่างไร", claim(leaf, change),
+            [("wrong_leaf", claim(other[leaf], change)), ("wrong_change", claim(leaf, other[change])),
+             ("both_wrong", claim(other[leaf], other[change]))],
+            "ใบกลางแจ้งได้แสงเกินพอ จึงมี palisade หลายชั้นและมีสารป้องกันแสง ส่วนใบในร่มปรับตัวให้รับแสงได้มากขึ้น",
+            "การสังเคราะห์ด้วยแสง",
+            (spec.asset_id, "ภาพตัดขวางใบสองใบ A และ B มาตราส่วนเดียวกัน ใบหนึ่งหนามี palisade สองชั้น อีกใบบางมีชั้นเดียว"))
