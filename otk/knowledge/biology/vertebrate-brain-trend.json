@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.vertebrate_brain_trend.procedure",
+      "kind": "procedure",
+      "title": "แนวโน้มวิวัฒนาการของสมอง",
+      "statement": "จากปลาถึงสัตว์เลี้ยงลูกด้วยนม สัดส่วนของสมองส่วนหน้าเพิ่มขึ้น ไม่ใช่สมองส่วนหลัง",
+      "steps": [
+        "เทียบสัดส่วน cerebrum ในแต่ละภาพ",
+        "เรียงจากน้อยไปมาก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 46
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q46"
+      ],
+      "note": "The plate's areas are drawn from rounded illustrative shares, not measurements."
+    }
+  ]
+}

@@ -3,19 +3,22 @@ ids are drawable."""
 
 from __future__ import annotations
 
+import pytest
 from PIL import Image
 
 from otk.pictures import registry as diagrams
 
 
-def test_every_family_draws_a_png(tmp_path, monkeypatch):
+@pytest.mark.parametrize("family", range(len(diagrams.FAMILIES)),
+                         ids=[f"{k}-{drawer.split(':')[-1]}" for k, (_, drawer) in enumerate(diagrams.FAMILIES)])
+def test_every_family_draws_a_png(family, tmp_path, monkeypatch):
     monkeypatch.setenv("GENERATOR_DIAGRAM_DIR", str(tmp_path))
-    for specs, drawer in diagrams.FAMILIES:
-        for spec in (specs[0], specs[-1]):
-            path = diagrams.diagram_path(spec.asset_id)
-            assert path is not None and path.parent == tmp_path, drawer
-            with Image.open(path) as img:
-                assert img.format == "PNG" and min(img.size) > 40, drawer
+    specs, drawer = diagrams.FAMILIES[family]
+    for spec in (specs[0], specs[-1]):
+        path = diagrams.diagram_path(spec.asset_id)
+        assert path is not None and path.parent == tmp_path, drawer
+        with Image.open(path) as img:
+            assert img.format == "PNG" and min(img.size) > 40, drawer
 
 
 def test_ids_are_unique_across_families():

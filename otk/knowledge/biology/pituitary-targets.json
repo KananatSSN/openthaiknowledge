@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.pituitary_targets.procedure",
+      "kind": "procedure",
+      "title": "อวัยวะเป้าหมายของฮอร์โมนจากต่อมใต้สมอง",
+      "statement": "TSH ACTH และ FSH กระตุ้นต่อมไทรอยด์ ต่อมหมวกไตส่วนนอก และต่อมเพศ ส่วน MSH กระตุ้นเซลล์สร้างเม็ดสี",
+      "steps": [
+        "หาเป้าหมายของฮอร์โมน",
+        "ดูว่าเป้าหมายหลั่งฮอร์โมนต่อหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 122
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q122"
+      ],
+      "note": "Recast on an original plate of the four targets."
+    }
+  ]
+}

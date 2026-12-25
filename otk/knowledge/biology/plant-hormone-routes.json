@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การตอบสนองของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.plant_hormone_routes.procedure",
+      "kind": "procedure",
+      "title": "แหล่งสร้างและการลำเลียงฮอร์โมนพืช",
+      "statement": "auxin ลำเลียงจากปลายยอดลงสู่ราก cytokinin จากปลายรากขึ้นทางไซเลม ethylene แพร่เป็นแก๊ส และ abscisic acid ทำให้ปากใบปิด",
+      "steps": [
+        "นึกถึงแหล่งสร้างของฮอร์โมน",
+        "จับคู่กับจุดเริ่มต้นของลูกศร"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 32
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q32"
+      ],
+      "note": "Zeatin does come from the root tips but rises in xylem, not phloem."
+    }
+  ]
+}

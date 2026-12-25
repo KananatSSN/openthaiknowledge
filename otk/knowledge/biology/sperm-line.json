@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบสืบพันธุ์ของมนุษย์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.sperm_line.procedure",
+      "kind": "procedure",
+      "title": "การแบ่งเซลล์ในหลอดสร้างอสุจิ",
+      "statement": "spermatogonium แบ่งแบบไมโทซิส primary และ secondary spermatocyte แบ่งแบบไมโอซิส ส่วน spermatid ไม่แบ่งอีก",
+      "steps": [
+        "หาตำแหน่งของเซลล์จากขอบนอก",
+        "เทียบจำนวนชุดโครโมโซมก่อนและหลังแบ่ง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 88
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q88"
+      ],
+      "note": "Recast on an original tubule wall."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การรักษาดุลยภาพของร่างกาย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.nephron_sodium_control.procedure",
+      "kind": "procedure",
+      "title": "หน้าที่ของหน่วยไตแต่ละส่วน",
+      "statement": "ท่อขดส่วนต้นดูดโซเดียมกลับมากที่สุด ส่วน aldosterone ปรับการดูดกลับที่ท่อขดส่วนปลายและท่อรวม",
+      "steps": [
+        "ไล่ตามทางเดินของของเหลว",
+        "หาส่วนที่ฮอร์โมนควบคุม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 62
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q62"
+      ],
+      "note": "Aldosterone also acts on the collecting duct, another option; the distal tubule is recorded."
+    }
+  ]
+}

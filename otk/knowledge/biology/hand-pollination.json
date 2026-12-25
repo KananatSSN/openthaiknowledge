@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.hand_pollination.procedure",
+      "kind": "procedure",
+      "title": "วิธีผสมพันธุ์ถั่วลันเตาของเมนเดล",
+      "statement": "เมนเดลใช้ถั่วลันเตาพันธุ์แท้ซึ่งผสมตัวเอง ศึกษา 7 ลักษณะที่มีลักษณะละ 2 แบบ และผสมข้ามโดยตัดอับเรณูแล้วเติมเรณูที่เลือก",
+      "steps": [
+        "ดูว่าขั้นตอนทำอะไรกับเรณู",
+        "เรียงลำดับก่อนหลัง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 107
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q107"
+      ],
+      "note": "Recast on the steps of a hand cross."
+    }
+  ]
+}

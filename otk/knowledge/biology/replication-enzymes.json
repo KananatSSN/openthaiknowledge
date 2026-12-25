@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.replication_enzymes.procedure",
+      "kind": "procedure",
+      "title": "เอนไซม์ในการจำลองดีเอ็นเอ",
+      "statement": "helicase แยกสาย primase สร้าง primer DNA polymerase เติมนิวคลีโอไทด์ และ ligase เชื่อมชิ้นดีเอ็นเอ",
+      "steps": [
+        "หาตำแหน่งของเอนไซม์",
+        "จับคู่กับหน้าที่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 67
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q67"
+      ],
+      "note": "Recast on an original fork."
+    }
+  ]
+}

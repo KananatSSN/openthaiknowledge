@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "วิวัฒนาการของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.vertebrate_traits_tree.procedure",
+      "kind": "procedure",
+      "title": "ลักษณะที่เกิดใหม่ในสายวิวัฒนาการ",
+      "statement": "ขากรรไกร รยางค์สี่ข้าง ถุงน้ำคร่ำ และขนแบบนก เกิดขึ้นตามลำดับในสายวิวัฒนาการของสัตว์มีกระดูกสันหลัง",
+      "steps": [
+        "หากลุ่มทั้งหมดที่มีลักษณะนั้น",
+        "หากิ่งที่เป็นบรรพบุรุษร่วม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 60
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q60"
+      ],
+      "note": "Birds descend from dinosaurs. Recast as placing traits on an original tree."
+    }
+  ]
+}

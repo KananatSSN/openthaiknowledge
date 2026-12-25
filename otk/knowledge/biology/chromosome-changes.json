@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "มิวเทชัน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.chromosome_changes.procedure",
+      "kind": "procedure",
+      "title": "มิวเทชันระดับโครโมโซม",
+      "statement": "มิวเทชันเกิดเองตามธรรมชาติได้ ระดับโครโมโซมมีการขาดหาย เพิ่มซ้ำ เรียงกลับ และย้ายสลับที่",
+      "steps": [
+        "เทียบช่วงของยีนก่อนและหลัง",
+        "ดูว่ามีโครโมโซมอื่นเกี่ยวข้องหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 117
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q117"
+      ],
+      "note": "Recast on lettered chromosomes."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหมุนเวียนเลือด",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.respiratory_pigments.procedure",
+      "kind": "procedure",
+      "title": "สารสีที่ใช้ลำเลียงออกซิเจนในเลือดสัตว์",
+      "statement": "แมลงไม่มีสารสีลำเลียงออกซิเจน ครัสเตเชียนและหมึกมี hemocyanin สัตว์มีกระดูกสันหลังและไส้เดือนดินมี hemoglobin",
+      "steps": [
+        "ระบุกลุ่มของสัตว์",
+        "จับคู่กลุ่มกับสารสี"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 24
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q24"
+      ],
+      "note": "Six further animals and two further questions added."
+    }
+  ]
+}

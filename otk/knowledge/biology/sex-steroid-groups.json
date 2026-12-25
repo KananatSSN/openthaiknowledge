@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลิพิด",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.sex_steroid_groups.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างของฮอร์โมนเพศ",
+      "statement": "estradiol และ testosterone มีวงแหวนสี่วงเหมือนกัน ต่างกันที่หมู่ฟังก์ชัน โดย estradiol มีวงอะโรมาติกที่มีหมู่ OH และ testosterone มีหมู่คีโตน",
+      "steps": [
+        "ดูหมู่ฟังก์ชันที่วงแรก",
+        "ดูหมู่ที่ต่อกับวงห้าเหลี่ยม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 13
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q13"
+      ],
+      "note": "Generated with structural formulas whose atoms are counted against the real formulas."
+    }
+  ]
+}

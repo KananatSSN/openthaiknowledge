@@ -2,7 +2,7 @@
 
 # Problem sets by unit
 
-6,177 sets in 1,317 unit files. Each subject's `README.md` lists its units with their indicators.
+6,307 sets in 1,318 unit files. Each subject's `README.md` lists its units with their indicators.
 
 ## math — คณิตศาสตร์
 
@@ -1369,6 +1369,12 @@
 | [`taxonomy.py`](biology/m6/taxonomy.py) | ลำดับขั้นการจำแนกและชื่อวิทยาศาสตร์ | `biology.taxonomy_foundation`, `biology.taxonomy_fluency`, `biology.taxonomy_application` |
 | [`water_resource.py`](biology/m6/water_resource.py) | ปัญหาทรัพยากรน้ำและการจัดการ | `biology.water_resource_foundation`, `biology.water_resource_fluency`, `biology.water_resource_application` |
 | [`wildlife_conservation.py`](biology/m6/wildlife_conservation.py) | การลดลงของสัตว์ป่าและการอนุรักษ์ | `biology.wildlife_conservation_foundation`, `biology.wildlife_conservation_fluency`, `biology.wildlife_conservation_application` |
+
+### olympiad — โอลิมปิก (สอวน.)
+
+| File | Unit | Sets |
+|---|---|---|
+| [`posn2560.py`](biology/olympiad/posn2560.py) | Generators for reviewed POSN camp-selection biology questions (2560). | `biology.posn2560_q01`, `biology.posn2560_q02`, `biology.posn2560_q04`, `biology.posn2560_q05`, `biology.posn2560_q07`, `biology.posn2560_q12`, `biology.posn2560_q15`, `biology.posn2560_q16`, `biology.posn2560_q17`, `biology.posn2560_q20`, `biology.posn2560_q03`, `biology.posn2560_q06`, `biology.posn2560_q08`, `biology.posn2560_q09`, `biology.posn2560_q10`, `biology.posn2560_q11`, `biology.posn2560_q13`, `biology.posn2560_q14`, `biology.posn2560_q18`, `biology.posn2560_q19`, `biology.posn2560_q21`, `biology.posn2560_q22`, `biology.posn2560_q23`, `biology.posn2560_q24`, `biology.posn2560_q25`, `biology.posn2560_q26`, `biology.posn2560_q27`, `biology.posn2560_q28`, `biology.posn2560_q29`, `biology.posn2560_q30`, `biology.posn2560_q31`, `biology.posn2560_q32`, `biology.posn2560_q33`, `biology.posn2560_q34`, `biology.posn2560_q35`, `biology.posn2560_q36`, `biology.posn2560_q37`, `biology.posn2560_q38`, `biology.posn2560_q39`, `biology.posn2560_q40`, `biology.posn2560_q41`, `biology.posn2560_q42`, `biology.posn2560_q43`, `biology.posn2560_q44`, `biology.posn2560_q45`, `biology.posn2560_q46`, `biology.posn2560_q47`, `biology.posn2560_q48`, `biology.posn2560_q49`, `biology.posn2560_q50`, `biology.posn2560_q51`, `biology.posn2560_q52`, `biology.posn2560_q53`, `biology.posn2560_q54`, `biology.posn2560_q55`, `biology.posn2560_q56`, `biology.posn2560_q57`, `biology.posn2560_q58`, `biology.posn2560_q59`, `biology.posn2560_q60`, `biology.posn2560_q61`, `biology.posn2560_q62`, `biology.posn2560_q63`, `biology.posn2560_q64`, `biology.posn2560_q65`, `biology.posn2560_q66`, `biology.posn2560_q67`, `biology.posn2560_q68`, `biology.posn2560_q69`, `biology.posn2560_q70`, `biology.posn2560_q71`, `biology.posn2560_q72`, `biology.posn2560_q73`, `biology.posn2560_q74`, `biology.posn2560_q75`, `biology.posn2560_q76`, `biology.posn2560_q77`, `biology.posn2560_q78`, `biology.posn2560_q79`, `biology.posn2560_q80`, `biology.posn2560_q81`, `biology.posn2560_q82`, `biology.posn2560_q83`, `biology.posn2560_q84`, `biology.posn2560_q85`, `biology.posn2560_q86`, `biology.posn2560_q87`, `biology.posn2560_q88`, `biology.posn2560_q89`, `biology.posn2560_q90`, `biology.posn2560_q91`, `biology.posn2560_q92`, `biology.posn2560_q93`, `biology.posn2560_q94`, `biology.posn2560_q95`, `biology.posn2560_q96`, `biology.posn2560_q97`, `biology.posn2560_q98`, `biology.posn2560_q99`, `biology.posn2560_q100`, `biology.posn2560_q101`, `biology.posn2560_q102`, `biology.posn2560_q103`, `biology.posn2560_q104`, `biology.posn2560_q105`, `biology.posn2560_q106`, `biology.posn2560_q107`, `biology.posn2560_q108`, `biology.posn2560_q109`, `biology.posn2560_q110`, `biology.posn2560_q111`, `biology.posn2560_q112`, `biology.posn2560_q113`, `biology.posn2560_q114`, `biology.posn2560_q115`, `biology.posn2560_q116`, `biology.posn2560_q117`, `biology.posn2560_q118`, `biology.posn2560_q119`, `biology.posn2560_q120`, `biology.posn2560_q121`, `biology.posn2560_q122`, `biology.posn2560_q123`, `biology.posn2560_q124`, `biology.posn2560_q125`, `biology.posn2560_q126`, `biology.posn2560_q127`, `biology.posn2560_q128`, `biology.posn2560_q129`, `biology.posn2560_q130` |
 
 ## earth_science — ธรณีวิทยา
 

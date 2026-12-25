@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ยีนบนโครโมโซมเดียวกัน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.linkage_test_cross_distance.procedure",
+      "kind": "procedure",
+      "title": "ยีนลิงค์และระยะทางบนโครโมโซม",
+      "statement": "ลูกกลุ่มใหญ่สองกลุ่มบอกการเรียงแอลลีลเดิม และร้อยละของลูกกลุ่มเล็กรวมกันคือระยะทางเป็น cM",
+      "steps": [
+        "แยกลูกแบบพ่อแม่กับลูกที่เกิดจากการแลกเปลี่ยน",
+        "หารจำนวนลูกที่เกิดจากการแลกเปลี่ยนด้วยลูกทั้งหมด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 17
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q17"
+      ],
+      "note": "The paper's cross (long red x long red) cannot give these counts; the generator uses a test cross."
+    }
+  ]
+}

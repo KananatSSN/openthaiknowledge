@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเคลื่อนที่ของสารผ่านเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.potato_strip_mass.procedure",
+      "kind": "procedure",
+      "title": "มวลของมันฝรั่งในสารละลาย",
+      "statement": "น้ำออสโมซิสเข้าเซลล์ในสารละลายที่เจือจางกว่า ทำให้มวลเพิ่ม และออกจากเซลล์ในสารละลายที่เข้มข้นกว่า ทำให้มวลลด",
+      "steps": [
+        "เทียบความเข้มข้นกับในเซลล์",
+        "เทียบมวลก่อนและหลัง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 85
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q85"
+      ],
+      "note": "Recast with illustrative masses."
+    }
+  ]
+}

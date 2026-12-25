@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.human_brain_parts.procedure",
+      "kind": "procedure",
+      "title": "หน้าที่ของสมองส่วนต่าง ๆ",
+      "statement": "cerebellum ประสานการเคลื่อนไหวและการทรงตัว cerebrum เริ่มสั่งการ medulla คุมการหายใจ hypothalamus คุมอุณหภูมิ",
+      "steps": [
+        "ระบุชื่อส่วนจากภาพ",
+        "จับคู่กับหน้าที่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 45
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q45"
+      ],
+      "note": "Cerebellum is intended, though the cerebrum starts voluntary movement."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบสืบพันธุ์ของมนุษย์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.sperm_cell_chromosomes.procedure",
+      "kind": "procedure",
+      "title": "โครโมโซมเพศในการสร้างอสุจิ",
+      "statement": "ไมโอซิส I แยก X กับ Y ออกจากกัน secondary spermatocyte และ spermatid ครึ่งหนึ่งจึงไม่มี Y",
+      "steps": [
+        "นับโครโมโซมและโครมาทิด",
+        "ดูว่ามี X หรือ Y"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 90
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q90"
+      ],
+      "note": "Recast on original cells with one pair of autosomes."
+    }
+  ]
+}

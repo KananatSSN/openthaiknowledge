@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ส่วนขยายของพันธุศาสตร์เมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.dominance_kinds.procedure",
+      "kind": "procedure",
+      "title": "ความสัมพันธ์ระหว่างแอลลีล",
+      "statement": "incomplete dominance ให้ลูกมีลักษณะกึ่งกลาง codominance ให้ลูกแสดงทั้งสองลักษณะ การข่มสมบูรณ์ให้ลูกเหมือนฝ่ายเด่น",
+      "steps": [
+        "เทียบ F1 กับพ่อแม่",
+        "แยกลักษณะกึ่งกลางออกจากลักษณะที่เห็นพร้อมกัน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 114
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q114"
+      ],
+      "note": "Recast on four original crosses."
+    }
+  ]
+}

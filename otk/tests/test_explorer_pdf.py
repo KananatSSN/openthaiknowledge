@@ -11,6 +11,7 @@ import urllib.request
 from http.server import ThreadingHTTPServer
 
 import fitz
+import matplotlib
 import pytest
 
 from otk.core.content import MathBlock, TextBlock
@@ -170,8 +171,12 @@ def test_short_options_share_a_line():
     four = [[("text", "1 อะตอม")], [("text", "2 อะตอม")], [("text", "3 อะตอม")],
             [("text", "4 อะตอม")]]
     long = [[("text", "สารนี้มีมวล 2 กรัม ตามมวลของสารในสมการเคมีที่ดุลแล้ว")]] * 4
-    assert explorer_sheet._choices_per_row(four, 0.38, 0.02, "") == 4
-    assert explorer_sheet._choices_per_row(long, 0.38, 0.02, "") == 1
+    font = explorer_pdf.thai_font()
+    with matplotlib.rc_context():
+        explorer_sheet._use_font(font)
+        assert explorer_sheet._choices_per_row(four, 0.38, 0.02, font) == 4
+        assert explorer_sheet._choices_per_row(long, 0.38, 0.02, font) == 1
+
 
 def test_the_cooldown_allows_one_sheet_per_window_per_client():
     now = [0.0]

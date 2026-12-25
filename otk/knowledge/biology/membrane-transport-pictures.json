@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงสารผ่านเยื่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.membrane_transport_pictures.procedure",
+      "kind": "procedure",
+      "title": "การลำเลียงสารแบบต่าง ๆ ผ่านเยื่อหุ้มเซลล์",
+      "statement": "exocytosis ปล่อยสารออกโดยเวสิเคิลรวมกับเยื่อ pinocytosis นำของเหลวเข้า phagocytosis โอบล้อมชิ้นใหญ่ และ active transport ใช้โปรตีนกับ ATP",
+      "steps": [
+        "ดูทิศทางของสาร",
+        "ดูว่าใช้เวสิเคิลหรือโปรตีน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 14
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q14"
+      ],
+      "note": "Six further events added."
+    }
+  ]
+}

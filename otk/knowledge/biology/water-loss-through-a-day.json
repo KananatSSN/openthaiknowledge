@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงในพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.water_loss_through_a_day.procedure",
+      "kind": "procedure",
+      "title": "อัตราการคายน้ำในรอบวัน",
+      "statement": "แสง ลม และอากาศแห้งเพิ่มอัตราการคายน้ำ การปิดปากใบลดอัตรา พืช CAM เปิดปากใบกลางคืน",
+      "steps": [
+        "ดูเวลาที่อัตราสูงสุด",
+        "ดูว่าอัตราลดลงช่วงเที่ยงหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 83
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q83"
+      ],
+      "note": "Recast on computed curves with illustrative constants."
+    }
+  ]
+}

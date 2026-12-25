@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.endocrine_glands.procedure",
+      "kind": "procedure",
+      "title": "ต่อมไร้ท่อและผลของการขาดฮอร์โมน",
+      "statement": "การขาดไทรอกซินในผู้ใหญ่ทำให้เมแทบอลิซึมต่ำ อ่อนเพลีย และบวมแบบ myxoedema",
+      "steps": [
+        "ระบุต่อมจากตำแหน่ง",
+        "จับคู่ฮอร์โมนกับอาการ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 123
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q123"
+      ],
+      "note": "Recast on an original body plate."
+    }
+  ]
+}

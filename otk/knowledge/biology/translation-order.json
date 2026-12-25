@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.translation_order.procedure",
+      "kind": "procedure",
+      "title": "ลำดับขั้นของการแปลรหัส",
+      "statement": "หน่วยย่อยเล็กของไรโบโซมจับ mRNA ก่อน หน่วยย่อยใหญ่เข้าประกอบ สายกรดอะมิโนยาวขึ้น แล้วจึงปล่อยเมื่อถึงรหัสหยุด",
+      "steps": [
+        "ดูหน่วยย่อยของไรโบโซม",
+        "ดูความยาวของสายกรดอะมิโน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 69
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q69"
+      ],
+      "note": "Recast on four original panels."
+    }
+  ]
+}

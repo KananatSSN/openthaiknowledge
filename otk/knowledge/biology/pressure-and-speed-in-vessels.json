@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหมุนเวียนเลือด",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.pressure_and_speed_in_vessels.procedure",
+      "kind": "procedure",
+      "title": "ความดันและความเร็วของเลือดในหลอดเลือด",
+      "statement": "ความดันเลือดลดลงตลอดทางจาก artery ถึง vein ส่วนความเร็วต่ำสุดใน capillary เพราะพื้นที่หน้าตัดรวมมากที่สุด",
+      "steps": [
+        "เส้นที่ลดลงตลอดคือความดัน",
+        "ความเร็วแปรผกผันกับพื้นที่หน้าตัดรวม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 23
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q23"
+      ],
+      "note": "Recast as reading an original graph."
+    }
+  ]
+}

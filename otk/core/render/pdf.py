@@ -31,6 +31,10 @@ import matplotlib
 
 matplotlib.use("Agg")
 matplotlib.rcParams["mathtext.fontset"] = "cm"
+# A generic family resolves to one font. Naming a second makes matplotlib take each
+# glyph the first lacks (→, ⁺, ₂ are not in Tahoma) from it. The first stays generic
+# so that ``font.sans-serif`` alone picks the typeface, here and in the explorer.
+matplotlib.rcParams["font.family"] = ["sans-serif", "DejaVu Sans"]
 
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_agg import FigureCanvasAgg
@@ -65,6 +69,9 @@ _CHOICE_FONTSIZE = 9.0
 # What a diagram is given in the flow layout, where height is measured up front
 # rather than divided out of a fixed cell.
 _FLOW_IMAGE_H = 0.085
+# A plate this many pixels wide carries small labels: it gets most of the column.
+_PLATE_PX = 1200
+_PLATE_H = 0.22
 _PROMPT_FONTSIZE = 8.5
 
 # Thai stacks vowels and tone marks on the preceding consonant. Breaking a long
@@ -418,12 +425,18 @@ def _draw_choices(fig, ax, q: Question, x: float, y_top: float, avail_w: float,
 
 
 def _image_dims(img_path: Path, cell_w: float, target_h: float) -> tuple[float, float]:
-    """(width, height) for a diagram at ``target_h``, capped to half the column."""
+    """(width, height) for a diagram at ``target_h``, capped to half the column.
+
+    In the flow layout (``target_h`` is ``_FLOW_IMAGE_H``) a wide plate is drawn larger.
+    """
     img = plt.imread(str(img_path))
     aspect = (img.shape[1] / img.shape[0]) * (A4[1] / A4[0])
+    share = 0.5
+    if target_h == _FLOW_IMAGE_H and img.shape[1] >= _PLATE_PX:
+        target_h, share = _PLATE_H, 0.8
     height, width = target_h, target_h * aspect
-    if width > cell_w * 0.5:
-        width = cell_w * 0.5
+    if width > cell_w * share:
+        width = cell_w * share
         height = width / aspect
     return width, height
 

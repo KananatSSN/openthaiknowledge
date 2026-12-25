@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.protist_reproduction.procedure",
+      "kind": "procedure",
+      "title": "การสืบพันธุ์ของโพรโทซัว",
+      "statement": "conjugation เป็นการแลกเปลี่ยนสารพันธุกรรมระหว่างสองเซลล์ ส่วน binary fission budding และ multiple fission ไม่อาศัยเพศ",
+      "steps": [
+        "ดูว่ามีการแลกเปลี่ยนนิวเคลียสหรือไม่",
+        "นับเซลล์ลูก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 54
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q54"
+      ],
+      "note": "Recast on four original panels."
+    }
+  ]
+}

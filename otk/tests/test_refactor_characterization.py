@@ -68,6 +68,7 @@ def test_pdf_output_contract_is_frozen():
 
 def test_sheet_publication_manifest_is_frozen():
     expected = {
+        "posn2560_biology": (130, 130, 130, 0),
         "anet_2549_math": (35, 35, 0, 0),
         "anet_2550_math": (35, 35, 0, 0),
         "anet_2551_math": (35, 35, 0, 0),
@@ -575,8 +576,9 @@ def test_sheet_publication_manifest_is_frozen():
     # TPhO 2569 semiconductor laboratory adds ten generators.
     # วิชาสามัญ คณิตศาสตร์ wave 1 adds two sets (magic square, HCF/LCM pairs),
     # wave 2 one (m with n/(n − m) a whole number).
+    # POSN 2560 biology waves 1 to 13 add ten each.
     # PAT 1 wave 1 adds three (linear programming, two-price counts, adjugates),
     # wave 2 one (colour rows), wave 3 two (digit conditions, squares adding to 0),
     # wave 4 two (roots of different index, sin x cos x), wave 5 two (integer triples,
     # remainder conditions), wave 6 one (powers equal to 1).
-    assert len(REGISTRY) == 6177
+    assert len(REGISTRY) == 6307

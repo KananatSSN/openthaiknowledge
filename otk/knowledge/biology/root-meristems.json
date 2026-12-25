@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างและการเจริญเติบโตของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.root_meristems.procedure",
+      "kind": "procedure",
+      "title": "เนื้อเยื่อเจริญของราก",
+      "statement": "เนื้อเยื่อเจริญส่วนปลายทำให้รากยาว แคมเบียมและคอร์กแคมเบียมทำให้รากหนา",
+      "steps": [
+        "หาตำแหน่งของเนื้อเยื่อเจริญ",
+        "ดูว่าเพิ่มความยาวหรือความกว้าง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 71
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q71"
+      ],
+      "note": "Recast on an original tip and section."
+    }
+  ]
+}

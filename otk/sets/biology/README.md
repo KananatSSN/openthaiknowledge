@@ -2,7 +2,7 @@
 
 # ชีวะ (`biology`)
 
-631 sets in 208 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
+761 sets in 209 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
 
 ## p1 — ป.1
 
@@ -271,3 +271,9 @@
 | [`taxonomy`](m6/taxonomy.py) | ลำดับขั้นการจำแนกและชื่อวิทยาศาสตร์ | ชีววิทยาเพิ่มเติม 2 ม.6/4 | 3 |
 | [`water_resource`](m6/water_resource.py) | ปัญหาทรัพยากรน้ำและการจัดการ | ชีววิทยาเพิ่มเติม 5 ม.6/9 | 3 |
 | [`wildlife_conservation`](m6/wildlife_conservation.py) | การลดลงของสัตว์ป่าและการอนุรักษ์ | ชีววิทยาเพิ่มเติม 5 ม.6/13 | 3 |
+
+## olympiad — โอลิมปิก (สอวน.)
+
+| File | Unit | Indicators | Sets |
+|---|---|---|---:|
+| [`posn2560`](olympiad/posn2560.py) | Generators for reviewed POSN camp-selection biology questions (2560). | — | 130 |

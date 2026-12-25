@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การรักษาดุลยภาพของร่างกาย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.acid_base_organs.procedure",
+      "kind": "procedure",
+      "title": "ปอดและไตกับสมดุลกรดเบส",
+      "statement": "ปอดขับ CO₂ ได้เร็ว ไตขับ H⁺ และคืน HCO₃⁻ ให้เลือดได้ช้ากว่า",
+      "steps": [
+        "เขียนสมดุลของกรดคาร์บอนิก",
+        "ดูว่าอวัยวะใดนำสารใดออก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 63
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q63"
+      ],
+      "note": "Recast on an original map."
+    }
+  ]
+}

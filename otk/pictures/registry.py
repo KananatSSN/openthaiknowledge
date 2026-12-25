@@ -39,6 +39,26 @@ from otk.sets._support.force_diagrams import ALL_FORCE_DIAGRAM_SPECS
 from otk.sets.physics.m3.waves import WAVE_SPECS
 from otk.sets._support.science_skills import EXPERIMENT_CHARTS
 from otk.sets._support import life_earth_diagrams as led
+from otk.sets._support import diversity_diagrams as diversity
+from otk.sets._support import ecology_diagrams as ecology
+from otk.sets._support import embryo_diagrams as embryos
+from otk.sets._support import environment_diagrams as environment
+from otk.sets._support import evolution_diagrams as evolution
+from otk.sets._support import hormone_diagrams as hormone
+from otk.sets._support import inheritance_diagrams as inheritance
+from otk.sets._support import mendel_diagrams as mendel
+from otk.sets._support import movement_diagrams as movement
+from otk.sets._support import gene_diagrams as genes
+from otk.sets._support import homeostasis_diagrams as homeostasis
+from otk.sets._support import nerve_diagrams as nerves
+from otk.sets._support import photosynthesis_diagrams as photosynthesis
+from otk.sets._support import reproduction_diagrams as reproduction
+from otk.sets._support import tissue_diagrams as tissues
+from otk.sets._support import transport_diagrams as transport
+from otk.sets._support import physiology_diagrams as body
+from otk.sets._support import plant_diagrams as plants
+from otk.sets._support import process_diagrams as processes
+from otk.sets._support import cell_diagrams as cells
 from otk.sets._support.block_programs import BLOCK_PROGRAM_SPECS
 from otk.sets._support.flowcharts import FLOWCHART_SPECS
 from otk.sets._support.geography import GRID_MAP_SPECS
@@ -130,7 +150,7 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (ma.DERIV_CURVES, "add_pictures:make_deriv"),
     (ma.AREA_REGIONS, "add_pictures:make_area"),
     # Science: otk/pictures/generate.py
-    ((Single("skeleton"),), "generate:make_skeleton"),
+    ((Single("skeleton"),), "body_pictures:make_skeleton"),
     ((Single(ms1.ATMOSPHERE_ASSET),), "generate:make_atmosphere_profile"),
     (tuple(WAVE_SPECS), "generate:make_wave"),
     (tuple(CIRCUIT_SPECS), "generate:make_circuit"),
@@ -149,21 +169,158 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (FLOWCHART_SPECS, "generate:make_flowchart"),
     # Geography: community maps and classroom plans
     (GRID_MAP_SPECS, "generate:make_grid_map"),
-    # Biology and Earth science: otk/pictures/life_earth_pictures.py
+    # School biology: body_pictures.py. Earth science: life_earth_pictures.py
     (led.EARTH_SECTIONS, "life_earth_pictures:make_earth_section"),
-    (led.FOOD_WEBS, "life_earth_pictures:make_food_web"),
-    (led.CELL_DIAGRAMS, "life_earth_pictures:make_cell"),
+    (led.FOOD_WEBS, "body_pictures:make_food_web"),
+    (led.CELL_DIAGRAMS, "body_pictures:make_cell"),
     (led.SOIL_PROFILES, "life_earth_pictures:make_soil_profile"),
     (led.WATER_CYCLES, "life_earth_pictures:make_water_cycle"),
-    (led.FLOWERS, "life_earth_pictures:make_flower"),
-    (led.FOOD_CHAIN_PICTURES, "life_earth_pictures:make_food_chain"),
+    (led.FLOWERS, "body_pictures:make_flower"),
+    (led.FOOD_CHAIN_PICTURES, "body_pictures:make_food_chain"),
     (led.ROCK_CYCLES, "life_earth_pictures:make_rock_cycle"),
     (led.PLATE_PICTURES, "life_earth_pictures:make_plate"),
-    (led.HEARTS, "life_earth_pictures:make_heart"),
-    (led.DIGESTIVE_PICTURES, "life_earth_pictures:make_digestive"),
-    (led.BREATHING_PICTURES, "life_earth_pictures:make_breathing"),
-    (led.PLANT_PICTURES, "life_earth_pictures:make_plant_organs"),
+    (led.HEARTS, "body_pictures:make_heart"),
+    (led.DIGESTIVE_PICTURES, "body_pictures:make_digestive"),
+    (led.BREATHING_PICTURES, "body_pictures:make_breathing"),
+    (led.PLANT_PICTURES, "body_pictures:make_plant_organs"),
     (led.ROCK_LAYERS, "life_earth_pictures:make_rock_layers"),
+    # Cell biology and genetics plates: otk/pictures/cell_pictures.py
+    (cells.ANIMAL_CELLS, "cell_pictures:make_animal_cell"),
+    (cells.PLANT_CELLS, "cell_pictures:make_plant_cell"),
+    (cells.MEIOSIS_PANELS, "cell_pictures:make_meiosis"),
+    (cells.ATP_ORGANELLES, "cell_pictures:make_atp_organelles"),
+    (cells.OSMOSIS_GRAPHS, "cell_pictures:make_osmosis"),
+    (cells.LINKAGE_PAIRS, "cell_pictures:make_linkage"),
+    # Junctions, pathways, molecules, transport, inheritance: process_pictures.py
+    (processes.CELL_JUNCTIONS, "process_pictures:make_cell_junctions"),
+    (processes.RESPIRATION_MAPS, "process_pictures:make_respiration_map"),
+    (processes.POLYMER_PANELS, "process_pictures:make_polymer_panels"),
+    (processes.STEROID_PANELS, "process_pictures:make_steroid_panels"),
+    (processes.TRANSPORT_PANELS, "process_pictures:make_transport_panels"),
+    (processes.INHERITANCE_CROSSES, "process_pictures:make_inheritance_crosses"),
+    (processes.POLYGENE_BARS, "process_pictures:make_polygene_bars"),
+    # Stomach, blood and circulation: physiology_pictures.py
+    (body.GASTRIC_GLANDS, "physiology_pictures:make_gastric_gland"),
+    (body.FLOW_CURVES, "physiology_pictures:make_vessel_flow_curves"),
+    (body.CO2_PLATES, "physiology_pictures:make_co2_transport"),
+    (body.HEART_VALVES, "physiology_pictures:make_heart_valves"),
+    (body.SPUN_BLOOD, "physiology_pictures:make_spun_blood"),
+    (body.CLOTTING_PLATES, "physiology_pictures:make_clotting"),
+    (body.GLUCOSE_CURVES, "physiology_pictures:make_glucose_curve"),
+    (body.CIRCULATION_MAP, "physiology_pictures:make_circulation_map"),
+    # Plant movement, structure and reproduction: plant_pictures.py
+    (plants.MOVEMENT_PANELS, "plant_pictures:make_plant_movements"),
+    (plants.HORMONE_MAPS, "plant_pictures:make_hormone_routes"),
+    (plants.STOMA_CHANGES, "plant_pictures:make_stoma_change"),
+    (plants.LIFE_CYCLES, "plant_pictures:make_life_cycle"),
+    (plants.WOOD_SECTIONS, "plant_pictures:make_wood_section"),
+    (plants.SECTION_PANELS, "plant_pictures:make_plant_sections"),
+    (plants.EMBRYO_SACS, "plant_pictures:make_embryo_sac"),
+    (plants.FRUIT_SECTIONS, "plant_pictures:make_fruit_section"),
+    # Nerves, brain and sense organs: nerve_pictures.py
+    (nerves.SPIKES, "nerve_pictures:make_action_potential"),
+    (nerves.SYNAPSES, "nerve_pictures:make_synapse"),
+    (nerves.NEURAL_TUBES, "nerve_pictures:make_neural_tube"),
+    (nerves.NERVOUS_PANELS, "nerve_pictures:make_nervous_systems"),
+    (nerves.BRAIN_SECTIONS, "nerve_pictures:make_brain_section"),
+    (nerves.BRAIN_PANELS, "nerve_pictures:make_vertebrate_brains"),
+    (nerves.SPIN_GRAPHS, "nerve_pictures:make_canal_spin"),
+    (nerves.COCHLEAS, "nerve_pictures:make_cochlea"),
+    (nerves.EYES, "nerve_pictures:make_eye_focus"),
+    (nerves.EARS, "nerve_pictures:make_ear_section"),
+    # Fossils, microbes, fungi, plant and animal groups: diversity_pictures.py
+    (diversity.ROCK_LAYERS, "diversity_pictures:make_rock_periods"),
+    (diversity.CELL_PANELS, "diversity_pictures:make_four_cells"),
+    (diversity.PROTIST_PANELS, "diversity_pictures:make_protist_reproduction"),
+    (diversity.FUNGUS_PANELS, "diversity_pictures:make_fungal_spores"),
+    (diversity.SPORE_PLANT_PANELS, "diversity_pictures:make_spore_plants"),
+    (diversity.ARTHROPOD_PANELS, "diversity_pictures:make_arthropod_groups"),
+    (diversity.ANIMAL_TREES, "diversity_pictures:make_animal_tree"),
+    (diversity.TRAIT_TREES, "diversity_pictures:make_vertebrate_tree"),
+    # Kidney, acid-base balance and the cold: homeostasis_pictures.py
+    (homeostasis.URINE_PLATES, "homeostasis_pictures:make_urine_steps"),
+    (homeostasis.NEPHRONS, "homeostasis_pictures:make_nephron"),
+    (homeostasis.BUFFER_MAPS, "homeostasis_pictures:make_buffer_map"),
+    (homeostasis.COLD_MAPS, "homeostasis_pictures:make_cold_response"),
+    (homeostasis.BLOOD_GRAPHS, "homeostasis_pictures:make_blood_acid_base"),
+    # DNA, replication, transcription, translation and cloning: gene_pictures.py
+    (genes.DNA_LADDERS, "gene_pictures:make_dna_ladder"),
+    (genes.FORKS, "gene_pictures:make_replication_fork"),
+    (genes.TEMPLATES, "gene_pictures:make_transcription"),
+    (genes.TRANSLATION_PANELS, "gene_pictures:make_translation_steps"),
+    (genes.CLONING_PLATES, "gene_pictures:make_gene_cloning"),
+    # Roots, walls, stems, organs and phloem: tissue_pictures.py
+    (tissues.ROOT_PLATES, "tissue_pictures:make_root_growth"),
+    (tissues.WALL_PANELS, "tissue_pictures:make_cell_walls"),
+    (tissues.STEM_SECTORS, "tissue_pictures:make_stem_strength"),
+    (tissues.ORGAN_PANELS, "tissue_pictures:make_organ_sections"),
+    (tissues.PHLOEM_PLATES, "tissue_pictures:make_phloem_cells"),
+    # Chloroplast, light, pigments, sugar and leaves: photosynthesis_pictures.py
+    (photosynthesis.CHLOROPLASTS, "photosynthesis_pictures:make_chloroplast_flows"),
+    (photosynthesis.LIGHT_GRAPHS, "photosynthesis_pictures:make_light_curves"),
+    (photosynthesis.SPECTRUM_GRAPHS, "photosynthesis_pictures:make_pigment_spectra"),
+    (photosynthesis.SUGAR_ROUTES, "photosynthesis_pictures:make_sugar_route"),
+    (photosynthesis.LEAF_PAIRS, "photosynthesis_pictures:make_leaf_pair"),
+    # Sap, nutrients, water loss, onion skin and potato: transport_pictures.py
+    (transport.SAP_PLATES, "transport_pictures:make_sap_flow"),
+    (transport.NUTRIENT_PANELS, "transport_pictures:make_nutrient_shortage"),
+    (transport.WATER_LOSS_GRAPHS, "transport_pictures:make_water_loss"),
+    (transport.ONION_PANELS, "transport_pictures:make_onion_cells"),
+    (transport.POTATO_PANELS, "transport_pictures:make_potato_strips"),
+    # Ovary, pregnancy, sperm and sex hormones: reproduction_pictures.py
+    (reproduction.OVARY_PLATES, "reproduction_pictures:make_ovary"),
+    (reproduction.HORMONE_GRAPHS, "reproduction_pictures:make_pregnancy_hormones"),
+    (reproduction.TUBULE_PLATES, "reproduction_pictures:make_sperm_line"),
+    (reproduction.GONAD_PLATES, "reproduction_pictures:make_gonad_hormones"),
+    (reproduction.SPERM_CELL_PANELS, "reproduction_pictures:make_sperm_chromosomes"),
+    # Blastulas, hen's egg, germ layers, placenta and stages: embryo_pictures.py
+    (embryos.BLASTULA_PANELS, "embryo_pictures:make_blastula_kinds"),
+    (embryos.EGG_PLATES, "embryo_pictures:make_chick_egg"),
+    (embryos.LAYER_PLATES, "embryo_pictures:make_germ_layers"),
+    (embryos.PLACENTA_PLATES, "embryo_pictures:make_placenta"),
+    (embryos.STAGE_PANELS, "embryo_pictures:make_embryo_stages"),
+    # Species pairs, populations, water cycle and pyramids: ecology_pictures.py
+    (ecology.SPECIES_PANELS, "ecology_pictures:make_species_pairs"),
+    (ecology.AGE_PANELS, "ecology_pictures:make_age_structure"),
+    (ecology.GROWTH_GRAPHS, "ecology_pictures:make_logistic_growth"),
+    (ecology.WATER_CYCLES, "ecology_pictures:make_water_cycle"),
+    (ecology.PYRAMID_PANELS, "ecology_pictures:make_pyramids"),
+    # Climates, ponds, haemoglobin, shivering and behaviour: environment_pictures.py
+    (environment.CLIMATE_PANELS, "environment_pictures:make_climate_graphs"),
+    (environment.POND_PANELS, "environment_pictures:make_pond_changes"),
+    (environment.HAEMOGLOBIN_PANELS, "environment_pictures:make_haemoglobin_gases"),
+    (environment.SHIVER_PLATES, "environment_pictures:make_shiver_path"),
+    (environment.BEHAVIOUR_PANELS, "environment_pictures:make_animal_behaviour"),
+    # Pea crosses, pollination, Punnett squares, seeds and pens: mendel_pictures.py
+    (mendel.CROSS_PLATES, "mendel_pictures:make_pea_cross"),
+    (mendel.POLLINATION_PANELS, "mendel_pictures:make_hand_pollination"),
+    (mendel.SQUARE_PANELS, "mendel_pictures:make_punnett_squares"),
+    (mendel.TRAY_PANELS, "mendel_pictures:make_seed_trays"),
+    (mendel.PEN_PANELS, "mendel_pictures:make_pen_boxes"),
+    # Pollen, places of genes, alleles, dominance and blood groups: inheritance_pictures.py
+    (inheritance.POLLEN_PANELS, "inheritance_pictures:make_pollen_mother_cells"),
+    (inheritance.GENE_PLACE_PLATES, "inheritance_pictures:make_gene_places"),
+    (inheritance.ALLELE_PANELS, "inheritance_pictures:make_beetle_alleles"),
+    (inheritance.DOMINANCE_PANELS, "inheritance_pictures:make_flower_dominance"),
+    (inheritance.BLOOD_PANELS, "inheritance_pictures:make_blood_groups"),
+    # Rock cement, chromosome changes, evidence, bills and drift: evolution_pictures.py
+    (evolution.ROCK_PANELS, "evolution_pictures:make_rock_cement"),
+    (evolution.CHROMOSOME_PANELS, "evolution_pictures:make_chromosome_changes"),
+    (evolution.EVIDENCE_PANELS, "evolution_pictures:make_evolution_evidence"),
+    (evolution.BILL_PANELS, "evolution_pictures:make_bird_bills"),
+    (evolution.DRIFT_PANELS, "evolution_pictures:make_allele_drift"),
+    # Signal routes, pituitary, glands, cortisol, gland removal and height: hormone_pictures.py
+    (hormone.ROUTE_PANELS, "hormone_pictures:make_signal_routes"),
+    (hormone.TARGET_PLATES, "hormone_pictures:make_pituitary_targets"),
+    (hormone.GLAND_PLATES, "hormone_pictures:make_body_glands"),
+    (hormone.CORTISOL_PANELS, "hormone_pictures:make_cortisol_levels"),
+    (hormone.REMOVAL_PANELS, "hormone_pictures:make_gland_removal"),
+    (hormone.HEIGHT_GRAPHS, "hormone_pictures:make_height_curves"),
+    # Muscle, cilium, moving animals and scents: movement_pictures.py
+    (movement.MUSCLE_PLATES, "movement_pictures:make_muscle_signal"),
+    (movement.CILIUM_PLATES, "movement_pictures:make_cilium_section"),
+    (movement.MOVER_PANELS, "movement_pictures:make_animal_movement"),
+    (movement.SCENT_PANELS, "movement_pictures:make_scent_signals"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

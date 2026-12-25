@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแลกเปลี่ยนแก๊ส",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.carbon_dioxide_transport.procedure",
+      "kind": "procedure",
+      "title": "การลำเลียงคาร์บอนไดออกไซด์ในเลือด",
+      "statement": "CO₂ ราวร้อยละ 70 ลำเลียงในรูป HCO₃⁻ ร้อยละ 23 จับกับ hemoglobin และร้อยละ 7 ละลายในพลาสมา",
+      "steps": [
+        "แยกรูปที่ละลาย รูปที่จับโปรตีน และรูปไอออน",
+        "เทียบสัดส่วนของแต่ละรูป"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 25
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q25"
+      ],
+      "note": "Recast on an original plate of a capillary."
+    }
+  ]
+}

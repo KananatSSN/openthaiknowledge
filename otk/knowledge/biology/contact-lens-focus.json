@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "อวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.contact_lens_focus.procedure",
+      "kind": "procedure",
+      "title": "การแก้สายตาด้วยคอนแทกต์เลนส์",
+      "statement": "สายตาสั้นโฟกัสหน้าเรตินา เลนส์เว้าเลื่อนโฟกัสไปด้านหลัง สายตายาวโฟกัสหลังเรตินา เลนส์นูนเลื่อนมาด้านหน้า",
+      "steps": [
+        "หาตำแหน่งโฟกัสเทียบกับเรตินา",
+        "เลือกเลนส์ที่เลื่อนโฟกัสไปยังเรตินา"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 49
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q49"
+      ],
+      "note": "Retina is recorded; the fovea, another option, is part of it."
+    }
+  ]
+}
