@@ -8,7 +8,8 @@ import sys
 
 from sheet_digestion_wichasaman_sheets import build
 
-FILES = {'2556_mar': '81-PAT1-*-56.pdf', '2557_mar': '82-PAT1-*-57.pdf', '2557_apr': '83-PAT1-*-57.pdf',
+FILES = {'2554_dec': '78-PAT1-*-54.pdf', '2555_mar': '79-PAT1-*-55.pdf', '2555_oct': '80-PAT1-*-55.pdf',
+         '2556_mar': '81-PAT1-*-56.pdf', '2557_mar': '82-PAT1-*-57.pdf', '2557_apr': '83-PAT1-*-57.pdf',
          '2557_nov': '84-PAT1-*-57.pdf', '2558_mar': '85-PAT1-*-58.pdf', '2558_oct': '86-PAT1-*-58.pdf',
          '2559_mar': '87-PAT1-*-59.pdf', '2559_oct': '88-PAT1-*-59.pdf', '2560': '89-PAT1-*-60.pdf',
          '2561': '90-PAT1-*-61.pdf', '2562': '91-PAT1-*-62.pdf', '2563': '92-PAT1-*-63.pdf'}

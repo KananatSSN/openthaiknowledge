@@ -594,6 +594,15 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-25 — PAT 1 (Rathcenter), wave 5: ธ.ค. 2554, มี.ค. 2555 and ต.ค. 2555
+
+- **Scope.** `78-PAT1-…-54` (December 2554), `79-PAT1-…-55` (March 2555) and `80-PAT1-…-55` (October 2555): 50 items each, 1–25 with four choices, 26–50 numeric; keys on pages 18, 18 and 19.
+- **Transcription.** One `sheet-transcriber` per paper. The printed keys match by script except the two faulty items below; two pages of each paper were compared with the page images by eye. The worked solutions were not checked.
+- **Claims.** `docs/for_admin/sheet_digestion_pat1_wave5.py` (re-runnable): 150/150 claimed, no new units.
+- **New sets.** `math.integer_triples_count_m4` (after ธ.ค. 2554 item 24 and มี.ค. 2555 item 41) covers `math.entrance.triple-count-constraint`; `math.remainder_conditions_m1` (after มี.ค. 2555 item 47) covers `math.entrance.remainder-conditions`. Drawn answers are re-derived by trying every whole number in `test_math_bank_pat1.py`.
+- **Green.** All three papers, 150/150 solvers; see the green-paper list later in this log.
+- **Next.** 7 PAT1 papers (2552 to 2554), 12 สมาคมคณิตฯ ม.ปลาย and 4 A-NET remain at "new".
+
 ### 2026-12-25 — PAT 1 (Rathcenter), wave 4: มี.ค. 2556, มี.ค. 2557 and เม.ย. 2557
 
 - **Scope.** `81-PAT1-…-56` (March 2556: 50 items, 1–25 with four choices, 26–50 numeric; key on page 20), `82-PAT1-…-57` (March 2557) and `83-PAT1-…-57` (April 2557): 45 items each, 1–30 with four choices; keys on pages 17 and 19.
@@ -3950,4 +3959,14 @@ Renamed subject, venue, level and collection folders to English and updated inde
     - เม.ย. 2557 item 9 (keyed "9*") lacks the condition A > 1. With A = 1/4 no choice is right (a variant of the solver).
     - มี.ค. 2557 item 30 leaves E out of the list of different digits. The key's 13 needs all ten to be different; otherwise 15 is also possible.
   - Answer forms: as in waves 1 to 3.
+  - No new generators beyond the two sets above.
+- PAT 1, Rathcenter edition, wave 5 (2026-12-25): December 2554, March 2555 and October 2555 are green, 150 of 150 items, level `ม.6`:
+  - Sheets: `pat1_2554_dec_math`, `pat1_2555_mar_math` and `pat1_2555_oct_math`.
+  - Every printed answer is reproduced; two items are faulty in the paper itself, as the keys also show.
+  - Points about the papers, named in docstrings:
+    - ธ.ค. 2554 item 11: none of the four choices is right, and the key prints "(1.25)". That value needs whole numbers of bags; with real numbers B = 0 already gives 750. Do not build a generator from these figures.
+    - ธ.ค. 2554 item 12 depends on its figure; the docstring gives the angles.
+    - ต.ค. 2555 item 15 contradicts itself (|w⃗ − v⃗|² is 12, but |u⃗|² has to be 16). The key prints "-"; the solver answers "ไม่มีคำตอบ".
+    - ต.ค. 2555 item 10: no x exists, as the right side is negative and arcsec is not. The key's 13/16 uses the right side itself as the angle.
+  - Answer forms: as in waves 1 to 4.
   - No new generators beyond the two sets above.
