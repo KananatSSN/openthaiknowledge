@@ -594,6 +594,16 @@ TOTAL         338   316     17     4   66      255      6     11
 
 ## 6. Session log
 
+### 2026-12-25 — PAT 1 (Rathcenter), wave 2: มี.ค. 2559, ต.ค. 2559 and มี.ค. 2560
+
+- **Scope.** Three papers of 45 items: `87-PAT1-…-59` (March 2559), `88-PAT1-…-59` (October 2559), `89-PAT1-…-60` (March 2560). Same layout and printed key as wave 1.
+- **Transcription.** One `sheet-transcriber` per paper. All 135 answers match the printed keys by script; two pages of each paper were compared with the page images by eye. The worked solutions were not checked.
+- **Claims.** `docs/for_admin/sheet_digestion_pat1_wave2.py` (re-runnable): 135/135 claimed, no new units. It uses `apply()` from the wave 1 script.
+- **New set.** `math.adjacent_colour_rows_m4` (rows with no two neighbouring colours alike, after มี.ค. 2560 item 32) covers `math.entrance.adjacent-colour-sequences`; answers re-derived by listing rows in `test_math_bank_pat1.py`.
+- **Green.** All three papers, 135/135 solvers; see the green-paper list later in this log.
+- **Disk.** `bank evict` stopped without deleting anything: GitHub reports the bank repository over its LFS budget. The six PAT1 PDFs of waves 1 and 2 are still on disk.
+- **Next.** 16 PAT1 papers (2552–2558), 12 สมาคมคณิตฯ ม.ปลาย and 4 A-NET remain at "new". The 2552–2558 sittings have tagged twins in the chapter worksheets.
+
 ### 2026-12-25 — PAT 1 (Rathcenter), wave 1: ก.พ. 2561, 2562 and 2563
 
 - **Scope.** The three newest of the 22 PAT1 papers: `90-PAT1-…-61`, `91-PAT1-…-62`, `92-PAT1-…-63`. Each has 45 items: 1–30 with five choices, 31–45 fill-in numbers. Each has a printed key.
@@ -3892,3 +3902,12 @@ Renamed subject, venue, level and collection folders to English and updated inde
     - 2562 item 30 and 2563 item 35 give a regression table of symbols only; `check` builds data to fit it.
     - 2562 item 28 and 2563 item 45 use the printed normal table; `check` uses the error function, with a wider `TOL`.
   - No new generators.
+- PAT 1, Rathcenter edition, wave 2 (2026-12-25): March 2559, October 2559 and March 2560 are green, 135 of 135 items, level `ม.6`:
+  - Sheets: `pat1_2559_mar_math`, `pat1_2559_oct_math` and `pat1_2560_math`.
+  - Every printed answer is reproduced; no key errors.
+  - Points about the papers, named in docstrings:
+    - มี.ค. 2560 item 14: the key (all false) relies on data that are all equal, which the stem allows. If the data are not all equal, ก and ข hold.
+    - มี.ค. 2559 item 27: x is predicted from y, so the key regresses x on y (5.86). Regressing y on x and solving back gives 5.94, which is choice 1.
+    - มี.ค. 2559 item 6 (ข) is printed as B = (A ∪ B) ∪ (B ∩ C). With (A ∪ B) ∩ (B ∪ C) it would be true and the answer would be choice 2; the key (choice 5) fits the printed form.
+  - Answer forms: as in wave 1; curves are recorded as coefficients in the order the docstring gives.
+  - No new generators beyond the set above.
