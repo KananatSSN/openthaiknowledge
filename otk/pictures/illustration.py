@@ -232,10 +232,13 @@ class Canvas:
         self.shape(ellipse(*tip, 5, 5), LEADER, depth=0)
         self.badge(*at, words)
 
-    def crop(self, height: int) -> None:
-        """Cut the plate at ``height``, so shapes run off the foot with no lit edge there."""
-        self.height = height
-        self.pixels = self.pixels[:height * SCALE]
+    def crop(self, height: int, top: int = 0) -> None:
+        """Keep rows ``top`` to ``height``, so shapes run off the plate with no lit edge there.
+
+        What is drawn next is placed from the new top edge.
+        """
+        self.height = height - top
+        self.pixels = self.pixels[top * SCALE:height * SCALE]
 
     def restore(self, before: np.ndarray, *regions: list[Point]) -> None:
         """Put back the pixels of ``before`` where all ``regions`` overlap.

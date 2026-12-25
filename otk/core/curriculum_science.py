@@ -4151,6 +4151,16 @@ SCIENCE_POSN_BIOLOGY_KEYS = frozenset({
     "biology.posn2560_q18",
     "biology.posn2560_q19",
     "biology.posn2560_q20",
+    "biology.posn2560_q21",
+    "biology.posn2560_q22",
+    "biology.posn2560_q23",
+    "biology.posn2560_q24",
+    "biology.posn2560_q25",
+    "biology.posn2560_q26",
+    "biology.posn2560_q27",
+    "biology.posn2560_q28",
+    "biology.posn2560_q29",
+    "biology.posn2560_q30",
 })
 SCIENCE_PLACEMENTS.update({
     "biology.posn2560_q01": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "โครงสร้างของเซลล์", "outside_scope"),
@@ -4173,6 +4183,16 @@ SCIENCE_PLACEMENTS.update({
     "biology.posn2560_q18": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การถ่ายทอดลักษณะบนโครโมโซมเพศ", "outside_scope"),
     "biology.posn2560_q19": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พอลิยีน", "outside_scope"),
     "biology.posn2560_q20": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ลักษณะที่ขึ้นกับเพศ", "outside_scope"),
+    "biology.posn2560_q21": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบย่อยอาหาร", "outside_scope"),
+    "biology.posn2560_q22": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบย่อยอาหาร", "outside_scope"),
+    "biology.posn2560_q23": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบหมุนเวียนเลือด", "outside_scope"),
+    "biology.posn2560_q24": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบหมุนเวียนเลือด", "outside_scope"),
+    "biology.posn2560_q25": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การแลกเปลี่ยนแก๊ส", "outside_scope"),
+    "biology.posn2560_q26": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบหมุนเวียนเลือด", "outside_scope"),
+    "biology.posn2560_q27": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบหมุนเวียนเลือด", "outside_scope"),
+    "biology.posn2560_q28": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบหมุนเวียนเลือด", "outside_scope"),
+    "biology.posn2560_q29": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การรักษาดุลยภาพ", "outside_scope"),
+    "biology.posn2560_q30": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบหมุนเวียนเลือด", "outside_scope"),
 })
 
 # Reviewed waves of the POSN 2560–2562 chemistry papers; school indicators

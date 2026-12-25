@@ -38,16 +38,16 @@ class PolygeneBars(NamedTuple):
     pairs: int
 
 
-def _marked(prefix: str, parts: tuple[str, ...]) -> tuple[Marked, ...]:
+def marked(prefix: str, parts: tuple[str, ...]) -> tuple[Marked, ...]:
     return tuple(Marked(f"{prefix}_{''.join(str(parts.index(p) + 1) for p in order)}", order)
                  for order in permutations(parts))
 
 
-CELL_JUNCTIONS = _marked("cell_junctions", JUNCTIONS)
-RESPIRATION_MAPS = _marked("respiration_map", ENTRY_POINTS)
-POLYMER_PANELS = _marked("polymer_panels", POLYMERS)
-STEROID_PANELS = _marked("steroid_panels", STEROIDS)
-TRANSPORT_PANELS = _marked("transport_panels", TRANSPORTS)
+CELL_JUNCTIONS = marked("cell_junctions", JUNCTIONS)
+RESPIRATION_MAPS = marked("respiration_map", ENTRY_POINTS)
+POLYMER_PANELS = marked("polymer_panels", POLYMERS)
+STEROID_PANELS = marked("steroid_panels", STEROIDS)
+TRANSPORT_PANELS = marked("transport_panels", TRANSPORTS)
 
 _HALF, _ALL, _NONE = Fraction(1, 2), Fraction(1), Fraction(0)
 # (mode, affected father's sons and daughters, affected mother's sons and daughters)

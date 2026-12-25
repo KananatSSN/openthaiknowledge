@@ -9,17 +9,20 @@ import pytest
 from PIL import Image
 
 from otk.core import generate
-from otk.pictures import cell_pictures, process_pictures
+from otk.pictures import cell_pictures, physiology_pictures, process_pictures
 from otk.pictures.registry import diagram_path
 from otk.sets._support import cell_diagrams as cd
+from otk.sets._support import physiology_diagrams as hd
 from otk.sets._support import process_diagrams as pd
 from otk.sets.biology.olympiad import posn2560 as sets
 
-NUMBERS = tuple(range(1, 21))
+NUMBERS = tuple(range(1, 31))
 WAVE_2 = (*pd.CELL_JUNCTIONS, *pd.RESPIRATION_MAPS, *pd.POLYMER_PANELS, *pd.STEROID_PANELS,
           *pd.TRANSPORT_PANELS, *pd.INHERITANCE_CROSSES, *pd.POLYGENE_BARS)
+WAVE_3 = (*hd.GASTRIC_GLANDS, *hd.FLOW_CURVES, *hd.CO2_PLATES, *hd.HEART_VALVES,
+          *hd.CLOTTING_PLATES, *hd.SPUN_BLOOD, *hd.GLUCOSE_CURVES, *hd.CIRCULATION_MAP)
 SPECS = {spec.asset_id: spec for spec in (
-    *WAVE_2, *cd.ANIMAL_CELLS, *cd.PLANT_CELLS, *cd.MEIOSIS_PANELS, *cd.ATP_ORGANELLES,
+    *WAVE_2, *WAVE_3, *cd.ANIMAL_CELLS, *cd.PLANT_CELLS, *cd.MEIOSIS_PANELS, *cd.ATP_ORGANELLES,
     *cd.OSMOSIS_GRAPHS, *cd.LINKAGE_PAIRS)}
 
 
@@ -58,6 +61,17 @@ def test_the_papers_own_answers():
     assert solver(14).SHOWS["pectin"] == "exocytosis"  # ค
     assert solver(18).ANSWER == "XR"                   # ง
     assert len(solver(19).VARIANTS) == 3               # ง all three statements; recast as a chart
+    assert solver(21).CELL_FOR["steroid"] == "mucous"  # ง less mucus, so the wall is wounded
+    assert solver(22).ANSWER == 2                      # ข neutrophil
+    speed, pressure = solver(23).SPEED, solver(23).PRESSURE
+    assert speed[1] < speed[0] and speed[4] > speed[3] and pressure[0] > pressure[1]     # ข
+    assert solver(24).ANSWER == 3                      # ค honeybee
+    assert set(solver(25).SHARE) == {"dissolved", "carbamino", "bicarbonate"}            # ก
+    assert solver(26).LEAK["systolic falls"] == "bicuspid"                               # ง
+    assert solver(27).ANSWER == Fraction(22, 10)       # ก
+    assert solver(28).ROLE["makes fibrin"] == "thrombin"                                 # ค
+    assert {solver(29).solve(level=v)[1] for v in (160, 55)} == {"stores", "releases"}  # ก
+    assert solver(30).ANSWER == ("liver", "heart", "lungs", "heart")                     # ข
 
 
 @pytest.mark.parametrize("n", NUMBERS)
@@ -140,6 +154,36 @@ def test_answers_follow_from_the_stem_and_picture(n):
             total = int(re.search(r"ทั้งหมด ([\d,]+)", stem)[1].replace(",", ""))
             pairs, count = check(classes=2 * spec.pairs + 1, total=total)
             assert answer.startswith(f"{pairs} คู่ และ {count:,} ")
+        elif n in (21, 25, 26, 28):
+            words, key = {21: (sets.GASTRIC_STEMS, "case"), 25: (sets.CO2_STEMS, "fact"),
+                          26: (sets.LEAK_STEMS, "effect"), 28: (sets.CLOTTING_STEMS, "role")}[n]
+            asked = [k for k, w in words.items() if stem.endswith(w)]
+            assert len(asked) == 1
+            assert answer == f"หมายเลข {check(**{key: asked[0]}, parts=spec.parts)}"
+        elif n == 22:
+            events = tuple(next(e for e, w in sets.DIGESTION_EVENTS.items() if w == c) for c in choices)
+            assert answer == choices[check(events=events, inside="ภายในเซลล์" in stem) - 1]
+        elif n == 23:
+            names = {w: k for k, w in sets.FLOW_TH.items()}
+            first, second = re.match(r"(.+)คือ [ABC] และ(.+)คือ [ABC]$", answer).groups()
+            assert tuple(re.findall("[ABC]", answer)) == check(
+                ask=(names[first], names[second]), parts=spec.parts)
+        elif n == 24:
+            animals = tuple(next(a for a, w in sets.ANIMALS.items() if w == c) for c in choices)
+            pigment = next(k for k, w in sets.PIGMENT_STEMS.items() if w == stem)
+            assert answer == choices[check(animals=animals, pigment=pigment) - 1]
+        elif n == 27:
+            mass = int(re.search(r"มวล (\d+)", stem)[1])
+            part = "plasma" if "มีพลาสมา" in stem else "cells"
+            assert answer == f"{float(check(mass=mass, cells=spec.cells, part=part)):.2f} ลิตร"
+        elif n == 29:
+            hormone, work = check(level=spec.level_at(re.search(r"จุด ([AB])", stem)[1]))
+            assert answer == f"ตับอ่อนหลั่ง {hormone} ตับเปลี่ยน{sets.LIVER_TH[work]}"
+        elif n == 30:
+            source = next(k for k, w in sets.GIVEN_BY.items() if w in stem)
+            goal = re.search(r"พายาไปยัง(.+?)ต้องผ่าน", stem)[1]
+            target = next(k for k, w in sets.ORGAN_TH.items() if w == goal)
+            assert answer.split(" → ") == [sets.ORGAN_TH[s] for s in check(source=source, target=target)]
         else:
             mother, father = re.findall(r"มีจีโนไทป์ (\w\w)", stem)
             asked = stem.split("ลูกคนหนึ่งจะเป็น")[1]
@@ -158,7 +202,7 @@ def test_every_label_has_a_place_on_its_plate():
 
 def test_ids_are_unique_and_no_panel_shows_the_answer_order():
     assert len(SPECS) == sum(map(len, (cd.ANIMAL_CELLS, cd.PLANT_CELLS, cd.MEIOSIS_PANELS,
-                                       cd.ATP_ORGANELLES, cd.OSMOSIS_GRAPHS, cd.LINKAGE_PAIRS))) + len(WAVE_2)
+                                       cd.ATP_ORGANELLES, cd.OSMOSIS_GRAPHS, cd.LINKAGE_PAIRS))) + len(WAVE_2 + WAVE_3)
     for spec in cd.MEIOSIS_PANELS:
         assert solver(4).solve(stages=spec.stages) != "ABCD"
 
@@ -168,7 +212,9 @@ def test_ids_are_unique_and_no_panel_shows_the_answer_order():
     cd.ATP_ORGANELLES[0].asset_id, cd.OSMOSIS_GRAPHS[0].asset_id, cd.LINKAGE_PAIRS[0].asset_id,
     *(specs[0].asset_id for specs in (
         pd.CELL_JUNCTIONS, pd.RESPIRATION_MAPS, pd.POLYMER_PANELS, pd.STEROID_PANELS,
-        pd.TRANSPORT_PANELS, pd.INHERITANCE_CROSSES, pd.POLYGENE_BARS))])
+        pd.TRANSPORT_PANELS, pd.INHERITANCE_CROSSES, pd.POLYGENE_BARS, hd.GASTRIC_GLANDS,
+        hd.FLOW_CURVES, hd.CO2_PLATES, hd.CLOTTING_PLATES, hd.SPUN_BLOOD, hd.GLUCOSE_CURVES,
+        hd.CIRCULATION_MAP))])
 def test_plates_are_sharp_and_keep_a_clear_margin(asset_id, tmp_path, monkeypatch):
     monkeypatch.setenv("GENERATOR_DIAGRAM_DIR", str(tmp_path))
     picture = Image.open(diagram_path(asset_id)).convert("L")
@@ -208,3 +254,24 @@ def test_every_steroid_drawing_has_the_real_formula():
 def test_every_junction_has_a_place_and_every_pattern_is_drawn():
     assert set(process_pictures.JUNCTION_PLACES) == set(pd.JUNCTIONS)
     assert {spec.mode for spec in pd.INHERITANCE_CROSSES} == set(pd.MODES)
+
+
+def test_physiology_plates_place_every_part():
+    assert set(physiology_pictures.GASTRIC_PLACES) == set(hd.GASTRIC_CELLS)
+    assert set(physiology_pictures.CO2_BADGES) == set(hd.CO2_ROUTES)
+    assert set(physiology_pictures.VALVE_PLACES) == set(hd.VALVES)
+    assert set(physiology_pictures.CURVES) == set(hd.FLOW_QUANTITIES)
+
+
+def test_the_drawn_flow_curves_have_the_shapes_of_the_data():
+    q23, curves = solver(23), physiology_pictures.CURVES
+    for name, data in (("pressure", q23.PRESSURE), ("velocity", q23.SPEED), ("area", q23.AREA)):
+        middles = curves[name][1::2]                   # the middle of each vessel's zone
+        assert sorted(range(5), key=middles.__getitem__)[0] == data.index(min(data))
+        assert middles.index(max(middles)) == data.index(max(data))
+
+
+def test_every_route_is_listed_under_the_path_it_takes():
+    for route, journeys in sets.ROUTES.items():
+        for source, target in journeys:
+            assert solver(30).check(source=source, target=target) == route

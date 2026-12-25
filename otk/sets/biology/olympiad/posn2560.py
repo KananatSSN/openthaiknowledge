@@ -11,13 +11,17 @@ from otk.sets._support.cell_diagrams import (
     ANIMAL_CELLS, ATP_ORGANELLES, COMPARTMENTS, LINKAGE_PAIRS, MEIOSIS_PANELS, OSMOSIS_GRAPHS,
     PLANT_CELLS,
 )
+from otk.sets._support.physiology_diagrams import (
+    CIRCULATION_MAP, CLOTTING_PLATES, CO2_PLATES, FLOW_CURVES, FLOW_QUANTITIES, GASTRIC_GLANDS,
+    GLUCOSE_CURVES, HEART_VALVES, SPUN_BLOOD,
+)
 from otk.sets._support.process_diagrams import (
     CELL_JUNCTIONS, INHERITANCE_CROSSES, MODES, POLYGENE_BARS, POLYMER_PANELS, RESPIRATION_MAPS,
     STEROID_PANELS, TRANSPORT_PANELS,
 )
 from otk.sheets.posn2560_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19,
-    q20,
+    q20, q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -590,3 +594,291 @@ class PolygenicTrait(_Base):
             "ยีน n คู่ให้ฟีโนไทป์ได้ 2n + 1 แบบ และลักษณะสุดขั้วแบบหนึ่งต้องได้แอลลีลแบบเดียวกันครบทุกตำแหน่งจากทั้งพ่อและแม่",
             "พอลิยีน",
             (spec.asset_id, f"กราฟแท่งจำนวน F2 ของฟีโนไทป์ {2 * spec.pairs + 1} แบบ สูงสุดตรงกลางและลดลงสมมาตรสองข้าง"))
+
+
+# ---- wave 3 -----------------------------------------------------------------
+
+def _numbered(number, stem, spec, answer, prefix, hint, topic, alt):
+    """A question whose choices are the four numbers on a plate."""
+    return _question(
+        number, stem, f"หมายเลข {answer}",
+        [(f"{prefix}_{part}", f"หมายเลข {i + 1}")
+         for i, part in enumerate(spec.parts) if i + 1 != answer],
+        hint, topic, (spec.asset_id, alt))
+
+
+GASTRIC_STEMS = {
+    "steroid": "ยากลุ่มสเตอรอยด์ลดการหลั่งสารจากเซลล์หมายเลขใด จนผนังกระเพาะอาหารขาดชั้นป้องกันและเกิดแผล",
+    "proton pump inhibitor": "ยาที่ยับยั้ง proton pump เพื่อลดกรดในกระเพาะอาหารออกฤทธิ์ที่เซลล์หมายเลขใด",
+    "b12 anaemia": "ผู้ป่วยที่ขาด intrinsic factor จนดูดซึมวิตามิน B₁₂ ไม่ได้ มีความผิดปกติที่เซลล์หมายเลขใด",
+    "pepsinogen": "เซลล์หมายเลขใดหลั่งเอนไซม์ย่อยโปรตีนในรูปที่ยังไม่ทำงาน",
+    "gastrin": "เซลล์หมายเลขใดหลั่งฮอร์โมนเข้าสู่หลอดเลือดเพื่อกระตุ้นการหลั่งกรด",
+}
+
+
+@question_type("biology.posn2560_q21", display_name={"th": "เซลล์ในต่อมของกระเพาะอาหาร"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบย่อยอาหาร")
+class GastricGland(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GASTRIC_GLANDS), rng.choice(tuple(GASTRIC_STEMS))
+        return _numbered(
+            21, f"จากภาพต่อมในผนังกระเพาะอาหาร {GASTRIC_STEMS[case]}", spec,
+            q21.solve(case=case, parts=spec.parts), "picks",
+            "เซลล์ที่ผิวและปากต่อมสร้างเมือก เซลล์รูปโค้งนูนที่มีร่องลึกสร้างกรด "
+            "เซลล์ที่มีแกรนูลจำนวนมากด้านโพรงต่อมสร้างเอนไซม์ และเซลล์ที่มีแกรนูลด้านหลอดเลือดสร้างฮอร์โมน",
+            "ระบบย่อยอาหาร",
+            "ภาพตัดผนังกระเพาะอาหารแสดงชั้นเมือก เซลล์ผิว และต่อมที่มีเซลล์หลายชนิด มีเส้นชี้หมายเลข 1 ถึง 4")
+
+
+DIGESTION_EVENTS = {
+    "neutrophil": "การทำลายแบคทีเรียของ neutrophil",
+    "amoeba": "การย่อยเหยื่อที่อะมีบาโอบล้อมไว้",
+    "paramecium": "การย่อยแบคทีเรียที่พารามีเซียมกิน",
+    "sponge": "การย่อยอาหารของฟองน้ำ",
+    "autophagy": "การย่อยออร์แกเนลล์ที่เสื่อมสภาพ",
+    "fat": "การย่อยไขมันที่ลำไส้เล็กของคน",
+    "t_cell": "การทำลายเซลล์ติดไวรัสของ cytotoxic T cell",
+    "brush_border": "การย่อยมอลโทสที่ผิวเซลล์ลำไส้เล็ก",
+    "pepsin": "การย่อยโปรตีนด้วยเพปซินของคน",
+    "bread_mould": "การย่อยแป้งขนมปังของราดำ",
+    "spider": "การย่อยเหยื่อของแมงมุม",
+}
+
+
+@question_type("biology.posn2560_q22", display_name={"th": "การย่อยภายในเซลล์และภายนอกเซลล์"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบย่อยอาหาร")
+class IntracellularDigestion(_Base):
+    def build(self, rng, **params):
+        inside = rng.random() < 0.6
+        same = [e for e in DIGESTION_EVENTS if q22.INSIDE[e] == inside]
+        rest = [e for e in DIGESTION_EVENTS if q22.INSIDE[e] != inside]
+        events = [rng.choice(same), *rng.sample(rest, 3)]
+        answer = events[q22.solve(events=tuple(events), inside=inside) - 1]
+        kind = "ภายในเซลล์ (intracellular digestion)" if inside else "ภายนอกเซลล์ (extracellular digestion)"
+        return _question(
+            22, f"เหตุการณ์ใดเป็นการย่อย{kind}", DIGESTION_EVENTS[answer],
+            [(f"misplaces_{e}", DIGESTION_EVENTS[e]) for e in events if e != answer],
+            "ถามว่าเอนไซม์พบกับสิ่งที่ถูกย่อยที่ใด ถ้าอยู่ในเวสิเคิลที่รวมกับไลโซโซมเป็นการย่อยภายในเซลล์ "
+            "ถ้าเอนไซม์ถูกปล่อยออกหรืออยู่ที่ผิวด้านนอกของเซลล์เป็นการย่อยภายนอกเซลล์",
+            "ระบบย่อยอาหาร")
+
+
+FLOW_TH = {"pressure": "ความดันเลือด", "velocity": "ความเร็วของเลือด",
+           "area": "พื้นที่หน้าตัดรวมของหลอดเลือด"}
+
+
+@question_type("biology.posn2560_q23", display_name={"th": "ความดันและความเร็วของเลือดในหลอดเลือด"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบหมุนเวียนเลือด")
+class VesselFlow(_Base):
+    def build(self, rng, **params):
+        spec = rng.choice(FLOW_CURVES)
+        ask = tuple(rng.sample(FLOW_QUANTITIES, 2))
+        first, second = q23.solve(ask=ask, parts=spec.parts)
+        third = next(x for x in "ABC" if x not in (first, second))
+
+        def claim(a, b):
+            return f"{FLOW_TH[ask[0]]}คือ {a} และ{FLOW_TH[ask[1]]}คือ {b}"
+        return _question(
+            23, "กราฟแสดงความดันเลือด ความเร็วของเลือด และพื้นที่หน้าตัดรวมของหลอดเลือด "
+                "ในหลอดเลือดห้าชนิดที่ต่อกัน เส้น A–C เส้นใดตรงกับปริมาณในข้อใด",
+            claim(first, second),
+            [("swaps_the_two_curves", claim(second, first)),
+             ("takes_the_third_curve_for_the_second", claim(second, third)),
+             ("takes_the_third_curve_for_the_first", claim(third, first))],
+            "ความดันลดลงตลอดทาง ส่วนความเร็วแปรผกผันกับพื้นที่หน้าตัดรวม "
+            "เลือดจึงไหลช้าที่สุดในบริเวณที่หลอดเลือดแตกแขนงมากที่สุด",
+            "ระบบหมุนเวียนเลือด",
+            (spec.asset_id, "กราฟสามเส้น A ถึง C ตาม artery, arteriole, capillary, venule และ vein "
+                            "เส้นหนึ่งลดลงตลอด เส้นหนึ่งต่ำสุดตรงกลาง และเส้นหนึ่งสูงสุดตรงกลาง"))
+
+
+ANIMALS = {"sea_bass": "ปลากะพง", "frog": "กบนา", "earthworm": "ไส้เดือนดิน", "snake": "งูเห่า",
+           "sea_crab": "ปูทะเล", "prawn": "กุ้งกุลาดำ", "squid": "หมึกกล้วย",
+           "honeybee": "ผึ้งหลวง", "grasshopper": "ตั๊กแตน", "butterfly": "ผีเสื้อ"}
+PIGMENT_STEMS = {"none": "สัตว์ในข้อใดไม่มี respiratory pigment ในเลือด",
+                 "haemoglobin": "สัตว์ในข้อใดใช้ hemoglobin ลำเลียงออกซิเจนในเลือด",
+                 "haemocyanin": "สัตว์ในข้อใดใช้ hemocyanin ลำเลียงออกซิเจนในเลือด"}
+
+
+@question_type("biology.posn2560_q24", display_name={"th": "สารสีที่ใช้ลำเลียงออกซิเจนในเลือดสัตว์"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบหมุนเวียนเลือด")
+class RespiratoryPigments(_Base):
+    def build(self, rng, **params):
+        pigment = rng.choice(tuple(PIGMENT_STEMS))
+        has = [a for a in ANIMALS if q24.PIGMENT[a] == pigment]
+        groups = [[a for a in ANIMALS if q24.PIGMENT[a] == p] for p in PIGMENT_STEMS if p != pigment]
+        rng.shuffle(groups)
+        # Two animals from one other group and one from the other, so no choice stands alone.
+        animals = [rng.choice(has), *rng.sample(groups[0], 2), rng.choice(groups[1])]
+        answer = animals[q24.solve(animals=tuple(animals), pigment=pigment) - 1]
+        return _question(
+            24, PIGMENT_STEMS[pigment], ANIMALS[answer],
+            [(f"misjudges_{a}", ANIMALS[a]) for a in animals if a != answer],
+            "แมลงส่งออกซิเจนถึงเซลล์ด้วยท่อลม ครัสเตเชียนและหมึกใช้สารสีที่มีทองแดง "
+            "สัตว์มีกระดูกสันหลังและไส้เดือนดินใช้สารสีที่มีเหล็ก",
+            "ระบบหมุนเวียนเลือด")
+
+
+CO2_STEMS = {
+    "most": "เลือดลำเลียงแก๊สคาร์บอนไดออกไซด์ส่วนใหญ่ประมาณร้อยละ 70 ในรูปหมายเลขใด",
+    "least": "เลือดลำเลียงแก๊สคาร์บอนไดออกไซด์น้อยที่สุดประมาณร้อยละ 7 ในรูปหมายเลขใด",
+    "protein": "การลำเลียงแก๊สคาร์บอนไดออกไซด์โดยจับกับโปรตีนในเม็ดเลือดแดงคือหมายเลขใด",
+    "enzyme": "ขั้นที่ต้องใช้เอนไซม์ carbonic anhydrase คือหมายเลขใด",
+}
+
+
+@question_type("biology.posn2560_q25", display_name={"th": "การลำเลียงคาร์บอนไดออกไซด์ในเลือด"},
+               level=LEVEL, subject=SUBJECT, topic="การแลกเปลี่ยนแก๊ส")
+class CarbonDioxideTransport(_Base):
+    def build(self, rng, **params):
+        spec, fact = rng.choice(CO2_PLATES), rng.choice(tuple(CO2_STEMS))
+        return _numbered(
+            25, f"จากภาพการลำเลียงคาร์บอนไดออกไซด์จากเนื้อเยื่อเข้าสู่หลอดเลือดฝอย {CO2_STEMS[fact]}",
+            spec, q25.solve(fact=fact, parts=spec.parts), "picks",
+            "CO₂ ส่วนน้อยละลายในพลาสมา บางส่วนจับกับ hemoglobin และส่วนใหญ่ถูกเปลี่ยนเป็น HCO₃⁻ "
+            "ในเม็ดเลือดแดงก่อนออกสู่พลาสมา",
+            "การแลกเปลี่ยนแก๊ส",
+            "ภาพเซลล์เนื้อเยื่อเหนือหลอดเลือดฝอยที่มีเม็ดเลือดแดงหนึ่งเซลล์ "
+            "แสดง CO₂ ในพลาสมา Hb–CO₂ ปฏิกิริยาของ CO₂ กับน้ำ และ HCO₃⁻ มีหมายเลข 1 ถึง 4")
+
+
+LEAK_STEMS = {
+    "systolic falls": "เลือดไหลย้อนขณะหัวใจห้องล่างบีบตัว ทำให้เลือดออกสู่ aorta น้อยลงและ systolic pressure ลดลง",
+    "diastolic falls": "เลือดไหลย้อนจาก aorta ขณะหัวใจห้องล่างคลายตัว ทำให้ diastolic pressure ลดลง",
+    "neck veins pulse": "เลือดไหลย้อนขณะหัวใจห้องล่างบีบตัว ทำให้หลอดเลือดดำที่คอโป่งและเต้นตามจังหวะหัวใจ",
+    "right ventricle refills": "เลือดที่กำลังไปปอดไหลย้อนขณะหัวใจห้องล่างคลายตัว ทำให้หัวใจห้องล่างขวามีเลือดค้างมากขึ้น",
+}
+
+
+@question_type("biology.posn2560_q26", display_name={"th": "ผลของลิ้นหัวใจรั่ว"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบหมุนเวียนเลือด")
+class LeakingValves(_Base):
+    def build(self, rng, **params):
+        spec, effect = rng.choice(HEART_VALVES), rng.choice(tuple(LEAK_STEMS))
+        return _numbered(
+            26, f"จากภาพหัวใจ ถ้าลิ้นหมายเลขใดรั่ว {LEAK_STEMS[effect]}", spec,
+            q26.solve(effect=effect, parts=spec.parts), "picks",
+            "ลิ้นระหว่างห้องบนกับห้องล่างต้องปิดขณะห้องล่างบีบตัว "
+            "ส่วนลิ้นที่โคนหลอดเลือดแดงใหญ่ต้องปิดขณะห้องล่างคลายตัว แล้วดูว่าผลเกิดที่หัวใจซีกใด",
+            "ระบบหมุนเวียนเลือด",
+            "ภาพหัวใจสี่ห้องมองจากด้านหน้า มีเส้นชี้ลิ้นหัวใจสี่ลิ้น หมายเลข 1 ถึง 4")
+
+
+@question_type("biology.posn2560_q27", display_name={"th": "ปริมาตรพลาสมาในร่างกาย"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบหมุนเวียนเลือด")
+class PlasmaVolume(_Base):
+    def build(self, rng, **params):
+        spec, mass = rng.choice(SPUN_BLOOD), 5 * rng.randint(8, 18)
+        part = rng.choice(("plasma", "plasma", "cells"))
+        volume = q27.solve(mass=mass, cells=spec.cells, part=part)
+        other = q27.solve(mass=mass, cells=spec.cells, part="cells" if part == "plasma" else "plasma")
+        name = "พลาสมา" if part == "plasma" else "เม็ดเลือดแดง"
+
+        def litres(v):
+            return f"{float(v):.2f} ลิตร"
+        return _question(
+            27, f"ภาพแสดงเลือดของคนคนหนึ่งก่อนและหลังปั่นแยก คนนี้มีมวล {mass} กิโลกรัม "
+                "และมีเลือดร้อยละ 8 ของมวลร่างกาย "
+                f"ร่างกายมี{name}ประมาณเท่าใด (ให้เลือด 1 กิโลกรัมมีปริมาตร 1 ลิตร)",
+            litres(volume),
+            [("reads_the_other_layer", litres(other)),
+             ("takes_half_of_the_blood", litres((volume + other) / 2)),
+             ("gives_all_the_blood", litres(volume + other))],
+            "หาปริมาตรเลือดทั้งหมดก่อน แล้วอ่านสัดส่วนของแต่ละชั้นจากสเกล "
+            "ชั้นล่างคือเม็ดเลือดแดงซึ่งหนักกว่า ชั้นบนคือพลาสมา",
+            "ระบบหมุนเวียนเลือด",
+            (spec.asset_id, "ภาพหลอดเลือดก่อนปั่นและหลังปั่น หลอดหลังปั่นมีสเกล 0 ถึง 100% "
+                            f"ชั้นล่างสีแดงสูงถึง {spec.cells}% ชั้นบนสีเหลืองถึง 100%"))
+
+
+CLOTTING_STEMS = {
+    "makes fibrin": "เอนไซม์ที่เปลี่ยน fibrinogen เป็น fibrin คือหมายเลขใด",
+    "needs vitamin k": "โปรตีนที่ตับต้องใช้วิตามิน K ในการสร้างและเป็นสารตั้งต้นของ thrombin คือหมายเลขใด",
+    "soluble in plasma, becomes threads": "โปรตีนที่ละลายอยู่ในพลาสมาและถูก thrombin เปลี่ยนเป็นเส้นใยคือหมายเลขใด",
+    "net": "เส้นใยที่สานเป็นร่างแหดักเม็ดเลือดแดงไว้คือหมายเลขใด",
+}
+
+
+@question_type("biology.posn2560_q28", display_name={"th": "กลไกการแข็งตัวของเลือด"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบหมุนเวียนเลือด")
+class BloodClotting(_Base):
+    def build(self, rng, **params):
+        spec, role = rng.choice(CLOTTING_PLATES), rng.choice(tuple(CLOTTING_STEMS))
+        return _numbered(
+            28, f"จากแผนภาพการแข็งตัวของเลือด (ลูกศรสีเขียว = กระตุ้นปฏิกิริยา) {CLOTTING_STEMS[role]}",
+            spec, q28.solve(role=role, parts=spec.parts), "picks",
+            "ไล่ย้อนจากก้อนเลือด ร่างแหเกิดจากโปรตีนที่ละลายน้ำ และเอนไซม์ที่เปลี่ยนโปรตีนนั้นก็ต้องถูกกระตุ้นมาก่อน",
+            "ระบบหมุนเวียนเลือด",
+            "แผนภาพการแข็งตัวของเลือดจากแผลและเกล็ดเลือดผ่าน thromboplastin และ Ca²⁺ "
+            "ไปสู่ปฏิกิริยาสองขั้นและร่างแหที่ดักเม็ดเลือดแดง สารสี่ชนิดแทนด้วยหมายเลข 1 ถึง 4")
+
+
+LIVER_TH = {"stores": "กลูโคสเป็นไกลโคเจน", "releases": "ไกลโคเจนเป็นกลูโคส"}
+
+
+@question_type("biology.posn2560_q29", display_name={"th": "ตับกับการรักษาระดับน้ำตาลในเลือด"},
+               level=LEVEL, subject=SUBJECT, topic="การรักษาดุลยภาพ")
+class LiverAndGlucose(_Base):
+    def build(self, rng, **params):
+        spec, letter = rng.choice(GLUCOSE_CURVES), rng.choice("AB")
+        hormone, work = q29.solve(level=spec.level_at(letter))
+        rival = "glucagon" if hormone == "insulin" else "insulin"
+        reverse = "releases" if work == "stores" else "stores"
+
+        def claim(h, w):
+            return f"ตับอ่อนหลั่ง {h} ตับเปลี่ยน{LIVER_TH[w]}"
+        return _question(
+            29, "กราฟแสดงระดับน้ำตาลในเลือดของคนปกติ แถบสีเขียวคือช่วงปกติ "
+                f"ที่จุด {letter} ร่างกายปรับระดับน้ำตาลให้กลับสู่ช่วงปกติอย่างไร",
+            claim(hormone, work),
+            [("swaps_the_hormones", claim(rival, work)),
+             ("reverses_the_liver_reaction", claim(hormone, reverse)),
+             ("swaps_both", claim(rival, reverse))],
+            "ดูก่อนว่าต้องเพิ่มหรือลดน้ำตาลในเลือด ตับเก็บน้ำตาลไว้ในรูปไกลโคเจนและสลายกลับเมื่อน้ำตาลต่ำ",
+            "การรักษาดุลยภาพ",
+            (spec.asset_id, f"กราฟระดับน้ำตาลในเลือดตามเวลา จุด {spec.letters[0]} อยู่"
+             + ("สูงกว่า" if spec.states[0] == "high" else "ต่ำกว่า")
+             + f"ช่วงปกติ และจุด {spec.letters[1]} อยู่"
+             + ("สูงกว่า" if spec.states[1] == "high" else "ต่ำกว่า") + "ช่วงปกติ"))
+
+
+ORGAN_TH = {"liver": "ตับ", "heart": "หัวใจ", "lungs": "ปอด", "brain": "สมอง", "kidneys": "ไต",
+            "arm": "กล้ามเนื้อแขน", "intestine": "ลำไส้เล็ก"}
+GIVEN_BY = {"intestine": "กินยาซึ่งดูดซึมที่ลำไส้เล็ก", "arm": "ฉีดยาเข้าหลอดเลือดดำที่แขน",
+            "lungs": "สูดยาซึ่งดูดซึมที่ปอด"}
+FULL = ("liver", "heart", "lungs", "heart")
+#: The four routes, and the journeys that take each.
+ROUTES = {
+    FULL: (("intestine", "brain"), ("intestine", "kidneys"), ("intestine", "arm")),
+    FULL[1:]: (("arm", "brain"), ("arm", "kidneys"), ("arm", "liver"), ("arm", "intestine")),
+    FULL[:2]: (("intestine", "lungs"),),
+    ("heart",): (("arm", "lungs"), ("lungs", "brain"), ("lungs", "kidneys"), ("lungs", "liver")),
+}
+
+
+@question_type("biology.posn2560_q30", display_name={"th": "เส้นทางของยาในระบบหมุนเวียนเลือด"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบหมุนเวียนเลือด")
+class DrugRoute(_Base):
+    def build(self, rng, **params):
+        source, target = rng.choice(ROUTES[rng.choice(tuple(ROUTES))])
+        route = q30.solve(source=source, target=target)
+
+        def shown(path):
+            return " → ".join(ORGAN_TH[stop] for stop in path)
+
+        def liver_slip(path):
+            return path[1:] if path[0] == "liver" else ("liver", *path)
+
+        def lung_slip(path):
+            return path[:-2] if "lungs" in path else (*path, "lungs", "heart")
+        return _question(
+            30, f"ผู้ป่วย{GIVEN_BY[source]} เส้นทางที่สั้นที่สุดที่เลือดพายาไปยัง{ORGAN_TH[target]}"
+                "ต้องผ่านอวัยวะใดตามลำดับ (ไม่นับอวัยวะที่ดูดซึมยาและอวัยวะปลายทาง)",
+            shown(route),
+            [("mistakes_the_liver_step", shown(liver_slip(route))),
+             ("mistakes_the_lung_circuit", shown(lung_slip(route))),
+             ("mistakes_both", shown(liver_slip(lung_slip(route))))],
+            "เลือดจากลำไส้เล็กผ่านตับก่อนเข้าหัวใจ และเลือดดำทุกสายต้องผ่านปอดก่อนออกไปเลี้ยงร่างกาย",
+            "ระบบหมุนเวียนเลือด",
+            (CIRCULATION_MAP[0].asset_id, "แผนภาพการไหลเวียนเลือดระหว่างสมอง ปอด หัวใจ ตับ ลำไส้เล็ก ไต และแขน "
+                                          "สีแดงคือเลือดที่มีออกซิเจนมาก สีน้ำเงินคือเลือดที่มีออกซิเจนน้อย"))

@@ -59,11 +59,11 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2560 bank — in progress, 20/130, 2026-12-25
+### Biology POSN 2560 bank — in progress, 30/130, 2026-12-25
 
 - Branch: `digest/posn2560-biology`, here and in the bank repository.
 - Source: `biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf`, 26 pages, 130 multiple-choice questions, no answer key. The Thai text layer is garbled, so pages are read as renders.
-- **20/130 done:** questions 1–20 (PDF pages 2–6). Next: page 7 on, from question 21 (animal physiology).
+- **30/130 done:** questions 1–30 (PDF page 2 to part of page 8). Next: page 8, from question 31 (plant movement, hormones and structure).
 - `docs/for_admin/sheet_digestion_biology2560.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 
 ### Chemistry POSN 2562 bank — complete, 2026-12-09
@@ -3894,3 +3894,13 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - The steroid plate is drawn from a bond list, and the Q13 check counts that list's atoms against the real molecular formulas.
 - Statement questions 3, 9, 10 and 19 are recast as reading a plate or counting, so an answer can be computed; Q18 uses pooled families so each of the four inheritance patterns can be right.
 - Cue audit clear for all ten. Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-25 — POSN 2560 biology, wave 3 (questions 21–30)
+
+- Ten solvers, generators and knowledge units on digestion and the blood; questions 1–30 are complete. Every answer matches one printed option.
+- Eight new plate families in `otk/pictures/physiology_pictures.py` (specs in `otk/sets/_support/physiology_diagrams.py`): gastric gland, flow curves along the vessels, carbon dioxide transport, heart valves, spun blood, clotting, a glucose curve and a map of the circulation. Questions 22 and 24 are text only.
+- The heart valve plate reuses the school heart (`heart_art` in `body_pictures.py`); the school picture checked is byte-identical. `Canvas.crop` can now also cut from the top.
+- Paper problem: q22 gives enterokinase as the enzyme for disaccharides, but it activates trypsinogen; the generator avoids it.
+- A tall plate prints small, so the circulation map has larger lettering.
+- Cue audit clear for all ten.
+- Full suite run, as the picture kit changed: 103,426 passed, 1 failed (`tu3848_math` q29, the known `Singular matrix` problem).

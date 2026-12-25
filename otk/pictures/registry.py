@@ -39,6 +39,7 @@ from otk.sets._support.force_diagrams import ALL_FORCE_DIAGRAM_SPECS
 from otk.sets.physics.m3.waves import WAVE_SPECS
 from otk.sets._support.science_skills import EXPERIMENT_CHARTS
 from otk.sets._support import life_earth_diagrams as led
+from otk.sets._support import physiology_diagrams as body
 from otk.sets._support import process_diagrams as processes
 from otk.sets._support import cell_diagrams as cells
 from otk.sets._support.block_programs import BLOCK_PROGRAM_SPECS
@@ -181,6 +182,15 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (processes.TRANSPORT_PANELS, "process_pictures:make_transport_panels"),
     (processes.INHERITANCE_CROSSES, "process_pictures:make_inheritance_crosses"),
     (processes.POLYGENE_BARS, "process_pictures:make_polygene_bars"),
+    # Stomach, blood and circulation: physiology_pictures.py
+    (body.GASTRIC_GLANDS, "physiology_pictures:make_gastric_gland"),
+    (body.FLOW_CURVES, "physiology_pictures:make_vessel_flow_curves"),
+    (body.CO2_PLATES, "physiology_pictures:make_co2_transport"),
+    (body.HEART_VALVES, "physiology_pictures:make_heart_valves"),
+    (body.SPUN_BLOOD, "physiology_pictures:make_spun_blood"),
+    (body.CLOTTING_PLATES, "physiology_pictures:make_clotting"),
+    (body.GLUCOSE_CURVES, "physiology_pictures:make_glucose_curve"),
+    (body.CIRCULATION_MAP, "physiology_pictures:make_circulation_map"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

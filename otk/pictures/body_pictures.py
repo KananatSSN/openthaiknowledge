@@ -377,13 +377,8 @@ def _flow(c: Canvas, tail: Point, head: Point) -> None:
     c.arrow([tail, head], 8, "#ffffff", 30)
 
 
-# In CHAMBERS order: right atrium, right ventricle, left atrium, left ventricle.
-HEART_BADGES = ((412, 545), (440, 750), (790, 545), (752, 765))
-
-
-def make_heart(spec) -> Path:
-    """The four chambers from the front, joined to the lungs above and the body below."""
-    c = Canvas(1200, 1260)
+def heart_art(c: Canvas) -> None:
+    """The heart joined to the lungs above and the body below, without numbers."""
     for y0, y1 in ((24, 262), (1030, 1236)):
         c.solid(rounded(300, y0, 900, y1, 34), "#eef3f8", depth=12, shadow=5, edge="#a9b8c8")
     # Vessels that pass behind the heart or enter it from the sides.
@@ -435,6 +430,16 @@ def make_heart(spec) -> Path:
                        ((1002, 280), (1002, 380)), ((945, 540), (885, 547)),
                        ((691, 968), (676, 1032))):
         _flow(c, tail, head)
+
+
+# In CHAMBERS order: right atrium, right ventricle, left atrium, left ventricle.
+HEART_BADGES = ((412, 545), (440, 750), (790, 545), (752, 765))
+
+
+def make_heart(spec) -> Path:
+    """The four chambers from the front, numbered."""
+    c = Canvas(1200, 1260)
+    heart_art(c)
     for at, number in zip(HEART_BADGES, spec.numbers):
         c.badge(*at, str(number), 32)
     return c.save(spec.asset_id)
