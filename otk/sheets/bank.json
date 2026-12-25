@@ -2838,7 +2838,7 @@
    "items": 130,
    "sheet_id": "posn2560_biology",
    "stage": "converted",
-   "note": "PARTIAL 40/130: questions 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40 have independent solvers, generators and knowledge claims; the other questions are pending. The text layer's Thai is garbled, so items are read from rendered pages."
+   "note": "PARTIAL 50/130: questions 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50 have independent solvers, generators and knowledge claims; the other questions are pending. The text layer's Thai is garbled, so items are read from rendered pages."
   },
   {
    "path": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",

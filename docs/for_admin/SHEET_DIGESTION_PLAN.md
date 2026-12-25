@@ -59,11 +59,11 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2560 bank — in progress, 40/130, 2026-12-25
+### Biology POSN 2560 bank — in progress, 50/130, 2026-12-25
 
 - Branch: `digest/posn2560-biology`, here and in the bank repository.
 - Source: `biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf`, 26 pages, 130 multiple-choice questions, no answer key. The Thai text layer is garbled, so pages are read as renders.
-- **40/130 done:** questions 1–40 (PDF page 2 to part of page 10). Next: page 10, from question 41 (nerves, brain and senses).
+- **50/130 done:** questions 1–50 (PDF page 2 to part of page 12). Next: page 12, from question 51 (diversity of life).
 - `docs/for_admin/sheet_digestion_biology2560.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 
 ### Chemistry POSN 2562 bank — complete, 2026-12-09
@@ -3911,3 +3911,12 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Eight new plate families in `otk/pictures/plant_pictures.py` (specs in `otk/sets/_support/plant_diagrams.py`): plant movements, hormone routes, a stoma opening or closing, the life cycle, a cut log, root and stem sections, an embryo sac and a cut fruit. Questions 34 and 40 are text only.
 - Paper problem: q35 has two options that hold, meiosis before fertilisation (ก) and gametes made by mitosis (ข). ก is recorded; the generator asks for a numbered step of the cycle, so only one answer is possible.
 - Cue audit clear for all ten. Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-25 — POSN 2560 biology, wave 5 (questions 41–50)
+
+- Ten solvers, generators and knowledge units on nerves, the brain and the senses; questions 1–50 are complete.
+- Ten new plate families in `otk/pictures/nerve_pictures.py` (specs in `otk/sets/_support/nerve_diagrams.py`): action potential, synapse, embryo brain, invertebrate nervous systems, human brain, vertebrate brains, semicircular canal, cochlea, eye and ear. The region areas in the vertebrate brains follow rounded illustrative shares, not measurements.
+- Paper problems, each named in its docstring: q41's best option has the Na⁺-K⁺ pump shut, though it never stops; q45 (cerebellum or cerebrum), q49 (retina or fovea) and q50 (incus or stapes) each have a second defensible option. The generators avoid all four.
+- Checks by another route: q47 simulates the fluid's drag, q48 uses Greenwood's frequency map, q49 adds lens powers.
+- Cue audit: q42 gave hyperpolarization two times in three; a fourth ion balances it. All ten are clear.
+- Targeted batch run; the full suite was not, as no shared code changed.

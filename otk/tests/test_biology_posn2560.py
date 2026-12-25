@@ -9,23 +9,26 @@ import pytest
 from PIL import Image
 
 from otk.core import generate
-from otk.pictures import cell_pictures, physiology_pictures, plant_pictures, process_pictures
+from otk.pictures import cell_pictures, nerve_pictures, physiology_pictures, plant_pictures, process_pictures
 from otk.pictures.registry import diagram_path
 from otk.sets._support import cell_diagrams as cd
+from otk.sets._support import nerve_diagrams as nd
 from otk.sets._support import physiology_diagrams as hd
 from otk.sets._support import plant_diagrams as fd
 from otk.sets._support import process_diagrams as pd
 from otk.sets.biology.olympiad import posn2560 as sets
 
-NUMBERS = tuple(range(1, 41))
+NUMBERS = tuple(range(1, 51))
 WAVE_2 = (*pd.CELL_JUNCTIONS, *pd.RESPIRATION_MAPS, *pd.POLYMER_PANELS, *pd.STEROID_PANELS,
           *pd.TRANSPORT_PANELS, *pd.INHERITANCE_CROSSES, *pd.POLYGENE_BARS)
 WAVE_3 = (*hd.GASTRIC_GLANDS, *hd.FLOW_CURVES, *hd.CO2_PLATES, *hd.HEART_VALVES,
           *hd.CLOTTING_PLATES, *hd.SPUN_BLOOD, *hd.GLUCOSE_CURVES, *hd.CIRCULATION_MAP)
 WAVE_4 = (*fd.MOVEMENT_PANELS, *fd.HORMONE_MAPS, *fd.STOMA_CHANGES, *fd.LIFE_CYCLES,
           *fd.WOOD_SECTIONS, *fd.SECTION_PANELS, *fd.EMBRYO_SACS, *fd.FRUIT_SECTIONS)
+WAVE_5 = (*nd.SPIKES, *nd.SYNAPSES, *nd.NEURAL_TUBES, *nd.NERVOUS_PANELS, *nd.BRAIN_SECTIONS,
+          *nd.BRAIN_PANELS, *nd.SPIN_GRAPHS, *nd.COCHLEAS, *nd.EYES, *nd.EARS)
 SPECS = {spec.asset_id: spec for spec in (
-    *WAVE_2, *WAVE_3, *WAVE_4, *cd.ANIMAL_CELLS, *cd.PLANT_CELLS, *cd.MEIOSIS_PANELS, *cd.ATP_ORGANELLES,
+    *WAVE_2, *WAVE_3, *WAVE_4, *WAVE_5, *cd.ANIMAL_CELLS, *cd.PLANT_CELLS, *cd.MEIOSIS_PANELS, *cd.ATP_ORGANELLES,
     *cd.OSMOSIS_GRAPHS, *cd.LINKAGE_PAIRS)}
 
 
@@ -87,6 +90,19 @@ def test_the_papers_own_answers():
     assert (solver(39).BECOMES["ovary wall"], solver(39).BECOMES["integument"]) == (
         "pericarp", "seed_coat")                       # ค
     assert solver(40).KIND["castor"] == solver(40).KIND["maize"] == "endosperm"          # ง
+    sodium, potassium = solver(41).OPEN["potassium leaves"]
+    assert sodium < potassium                          # ข potassium open, sodium shut
+    assert {solver(42).solve(ion=i)[0] for i in ("Na⁺", "Cl⁻")} == {
+        "depolarization", "hyperpolarization"}         # ง either
+    assert solver(43).FROM["medulla"] == "hindbrain"   # ก
+    assert solver(44).FACTS["squid"][0]                # ก a centre with large ganglia
+    assert solver(45).DOES["coordinates movement"] == "cerebellum"                       # ก
+    shares = [nd.BRAIN_SHARES[a] for a in ("fish", "frog", "bird", "mammal")]
+    assert [s[0] for s in shares] == sorted(s[0] for s in shares) and shares[-1][3] < shares[0][3]  # ข
+    assert solver(47).MOMENT["fluid still moving"] == "stopped"                          # ง
+    assert solver(48).check(tone=12000) == 1           # ก high sound at the start
+    assert solver(49).ANSWER == ("concave", "back")    # ข onto the retina
+    assert solver(50).DOES["strengthens"] == "ossicles"                                  # ข
 
 
 @pytest.mark.parametrize("n", NUMBERS)
@@ -169,15 +185,17 @@ def test_answers_follow_from_the_stem_and_picture(n):
             total = int(re.search(r"ทั้งหมด ([\d,]+)", stem)[1].replace(",", ""))
             pairs, count = check(classes=2 * spec.pairs + 1, total=total)
             assert answer.startswith(f"{pairs} คู่ และ {count:,} ")
-        elif n in (21, 25, 26, 28, 31, 35, 36, 38, 39):
+        elif n in (21, 25, 26, 28, 31, 35, 36, 38, 39, 41, 44, 45, 47, 50):
             words, key = {21: (sets.GASTRIC_STEMS, "case"), 25: (sets.CO2_STEMS, "fact"),
                           26: (sets.LEAK_STEMS, "effect"), 28: (sets.CLOTTING_STEMS, "role"),
                           31: (sets.MOVEMENT_STEMS, "case"), 35: (sets.CYCLE_STEMS, "case"),
                           36: (sets.WOOD_STEMS, "case"), 38: (sets.SAC_STEMS, "case"),
-                          39: (sets.FRUIT_STEMS, "origin")}[n]
+                          39: (sets.FRUIT_STEMS, "origin"), 41: (sets.SPIKE_STEMS, "case"),
+                          44: (sets.SYSTEM_STEMS, "case"), 45: (sets.BRAIN_STEMS, "job"),
+                          47: (sets.SPIN_STEMS, "case"), 50: (sets.EAR_STEMS, "job")}[n]
             asked = [k for k, w in words.items() if stem.endswith(w)]
             assert len(asked) == 1
-            shown = "ภาพ" if n == 31 else "หมายเลข"
+            shown = {31: "ภาพ", 44: "ภาพ", 47: "จุด"}.get(n, "หมายเลข")
             assert answer == f"{shown} {check(**{key: asked[0]}, parts=spec.parts)}"
         elif n == 32:
             hormone = next(k for k, w in sets.HORMONE_TH.items() if stem.endswith(w))
@@ -193,6 +211,20 @@ def test_answers_follow_from_the_stem_and_picture(n):
         elif n == 37:
             section = next(k for k, w in sets.SECTION_TH.items() if stem.endswith(w))
             assert answer == f"ภาพ {check(section=section, parts=spec.parts)}"
+        elif n == 42:
+            name, change = check(ion=spec.ion)
+            assert answer == f"{sets.CHANGE_TH[change]} เกิด {name}"
+        elif n == 43:
+            adult = next(k for k, w in sets.ADULT_TH.items() if stem.endswith("ของ " + w))
+            assert answer == f"หมายเลข {check(adult=adult, parts=spec.parts)}"
+        elif n == 46:
+            assert answer.replace(" → ", "") == check(parts=spec.parts)
+        elif n == 48:
+            tone = int(re.search(r"เสียง ([\d,]+) Hz ตรงกับ", stem)[1].replace(",", ""))
+            assert answer == f"หมายเลข {check(tone=tone, parts=spec.parts)}"
+        elif n == 49:
+            lens, way = check(focus=spec.focus, retina=nd.RETINA)
+            assert answer == f"{sets.LENS_TH[lens]} {sets.MOVES_TH[way]}"
         elif n == 40:
             items = tuple(next(k for k, w in sets.PLANTS_TH.items() if w == c) for c in choices)
             kind = next(k for k, w in sets.STORE_STEMS.items() if w == stem)
@@ -239,7 +271,8 @@ def test_every_label_has_a_place_on_its_plate():
 
 def test_ids_are_unique_and_no_panel_shows_the_answer_order():
     assert len(SPECS) == sum(map(len, (cd.ANIMAL_CELLS, cd.PLANT_CELLS, cd.MEIOSIS_PANELS,
-                                       cd.ATP_ORGANELLES, cd.OSMOSIS_GRAPHS, cd.LINKAGE_PAIRS))) + len(WAVE_2 + WAVE_3 + WAVE_4)
+                                       cd.ATP_ORGANELLES, cd.OSMOSIS_GRAPHS, cd.LINKAGE_PAIRS))) + len(
+        WAVE_2 + WAVE_3 + WAVE_4 + WAVE_5)
     for spec in cd.MEIOSIS_PANELS:
         assert solver(4).solve(stages=spec.stages) != "ABCD"
 
@@ -252,7 +285,9 @@ def test_ids_are_unique_and_no_panel_shows_the_answer_order():
         pd.TRANSPORT_PANELS, pd.INHERITANCE_CROSSES, pd.POLYGENE_BARS, hd.GASTRIC_GLANDS,
         hd.FLOW_CURVES, hd.CO2_PLATES, hd.CLOTTING_PLATES, hd.SPUN_BLOOD, hd.GLUCOSE_CURVES,
         hd.CIRCULATION_MAP, fd.MOVEMENT_PANELS, fd.HORMONE_MAPS, fd.STOMA_CHANGES, fd.LIFE_CYCLES,
-        fd.WOOD_SECTIONS, fd.SECTION_PANELS, fd.EMBRYO_SACS, fd.FRUIT_SECTIONS))])
+        fd.WOOD_SECTIONS, fd.SECTION_PANELS, fd.EMBRYO_SACS, fd.FRUIT_SECTIONS, nd.SPIKES,
+        nd.SYNAPSES, nd.NEURAL_TUBES, nd.NERVOUS_PANELS, nd.BRAIN_SECTIONS, nd.BRAIN_PANELS,
+        nd.SPIN_GRAPHS, nd.COCHLEAS, nd.EYES, nd.EARS))])
 def test_plates_are_sharp_and_keep_a_clear_margin(asset_id, tmp_path, monkeypatch):
     monkeypatch.setenv("GENERATOR_DIAGRAM_DIR", str(tmp_path))
     picture = Image.open(diagram_path(asset_id)).convert("L")
@@ -322,3 +357,17 @@ def test_plant_plates_place_every_part():
                           (plant_pictures.FRUIT_PLACES, fd.FRUIT_PARTS)):
         assert set(places) == set(parts)
     assert tuple(solver(35).CHANGE) == fd.LIFE_STEPS and set(solver(37).LOOKS) == set(fd.SECTIONS)
+
+
+def test_nerve_plates_place_every_part():
+    for places, parts in ((nerve_pictures.SPIKE_MARKS, nd.SPIKE_PHASES),
+                          (nerve_pictures.TUBE_BADGES, nd.NEURAL_TUBE),
+                          (nerve_pictures.BRAIN_PLACES, nd.BRAIN_PARTS),
+                          (nerve_pictures.SPIN_POINTS, nd.SPIN_MOMENTS),
+                          (nd.SPOT_PLACES, nd.COCHLEA_SPOTS), (nerve_pictures.EAR_PLACES, nd.EAR_PARTS)):
+        assert set(places) == set(parts)
+    assert all(sum(shares) == 100 for shares in nd.BRAIN_SHARES.values())
+    for phase, ((_, volts), _) in nerve_pictures.SPIKE_MARKS.items():
+        assert volts == solver(41).VOLTS[phase]
+    for spec in nd.SYNAPSES:
+        assert (spec.charge, spec.way) == (solver(42).CHARGE[spec.ion], solver(42).WAY[spec.ion])

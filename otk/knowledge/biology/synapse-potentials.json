@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.synapse_potentials.procedure",
+      "kind": "procedure",
+      "title": "ผลของสารสื่อประสาทต่อเซลล์หลังไซแนปส์",
+      "statement": "สารสื่อประสาทอาจทำให้เกิด depolarization หรือ hyperpolarization ขึ้นกับไอออนที่ผ่านโปรตีนตัวรับ",
+      "steps": [
+        "ดูประจุและทิศทางของไอออน",
+        "เทียบกับความต่างศักย์ระยะพัก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 42
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q42"
+      ],
+      "note": "Either change is possible."
+    }
+  ]
+}

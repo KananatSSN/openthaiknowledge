@@ -11,6 +11,10 @@ from otk.sets._support.cell_diagrams import (
     ANIMAL_CELLS, ATP_ORGANELLES, COMPARTMENTS, LINKAGE_PAIRS, MEIOSIS_PANELS, OSMOSIS_GRAPHS,
     PLANT_CELLS,
 )
+from otk.sets._support.nerve_diagrams import (
+    BRAIN_PANELS, BRAIN_SECTIONS, BRAIN_SHARES, COCHLEAS, EARS, EYES, NERVOUS_PANELS, NEURAL_TUBES,
+    RETINA, SPIKES, SPIN_GRAPHS, SYNAPSES,
+)
 from otk.sets._support.physiology_diagrams import (
     CIRCULATION_MAP, CLOTTING_PLATES, CO2_PLATES, FLOW_CURVES, FLOW_QUANTITIES, GASTRIC_GLANDS,
     GLUCOSE_CURVES, HEART_VALVES, SPUN_BLOOD,
@@ -26,7 +30,7 @@ from otk.sets._support.process_diagrams import (
 from otk.sheets.posn2560_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19,
     q20, q21, q22, q23, q24, q25, q26, q27, q28, q29, q30, q31, q32, q33, q34, q35, q36,
-    q37, q38, q39, q40,
+    q37, q38, q39, q40, q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1130,3 +1134,228 @@ class FruitsAndSeeds(_Base):
         return _question(
             40, STORE_STEMS[kind], PLANTS_TH[answer],
             [(f"misjudges_{item}", PLANTS_TH[item]) for item in rest], hint, "การสืบพันธุ์ของพืชดอก")
+
+
+# ---- wave 5 -----------------------------------------------------------------
+
+SPIKE_STEMS = {
+    "resting": "จุดหมายเลขใดที่ voltage-gated Na⁺ channel และ K⁺ channel ยังปิดอยู่ทั้งคู่และเซลล์ยังไม่ถูกกระตุ้น",
+    "sodium enters": "จุดหมายเลขใดที่ Na⁺ channel ส่วนใหญ่เปิดและ Na⁺ ไหลเข้าสู่เซลล์",
+    "potassium leaves": "จุดหมายเลขใดที่ Na⁺ channel ปิดแล้ว และ K⁺ ที่ไหลออกกำลังทำให้ภายในเซลล์กลับมาเป็นลบ",
+    "potassium lingers": "จุดหมายเลขใดที่ K⁺ channel ยังปิดไม่หมด ทำให้ความต่างศักย์ต่ำกว่าระยะพัก",
+}
+
+
+@question_type("biology.posn2560_q41", display_name={"th": "ช่องไอออนขณะเกิดแอกชันโพเทนเชียล"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class ActionPotential(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SPIKES), rng.choice(tuple(SPIKE_STEMS))
+        return _numbered(
+            41, f"กราฟแสดงความต่างศักย์ที่เยื่อหุ้มเซลล์ประสาทขณะเกิด action potential {SPIKE_STEMS[case]}",
+            spec, q41.solve(case=case, parts=spec.parts), "picks",
+            "Na⁺ ไหลเข้าทำให้ภายในเป็นบวกขึ้น K⁺ ไหลออกทำให้ภายในเป็นลบลง ดูว่าเส้นกราฟกำลังขึ้น ลง หรืออยู่ต่ำกว่าระยะพัก",
+            "ระบบประสาท",
+            "กราฟความต่างศักย์กับเวลา เริ่มที่ −70 mV พุ่งขึ้นถึง +40 mV แล้วลดลงต่ำกว่า −70 mV ก่อนกลับสู่ค่าเดิม มีจุดหมายเลข 1 ถึง 4")
+
+
+CHANGE_TH = {"less": "ภายในเซลล์เป็นลบน้อยลง", "more": "ภายในเซลล์เป็นลบมากขึ้น"}
+
+
+@question_type("biology.posn2560_q42", display_name={"th": "ผลของสารสื่อประสาทต่อเซลล์หลังไซแนปส์"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class SynapsePotential(_Base):
+    def build(self, rng, **params):
+        spec = rng.choice(SYNAPSES)
+        name, change = q42.solve(ion=spec.ion)
+        other = {"less": "more", "more": "less", "depolarization": "hyperpolarization",
+                 "hyperpolarization": "depolarization"}
+
+        def claim(n, c):
+            return f"{CHANGE_TH[c]} เกิด {n}"
+        return _question(
+            42, "ภาพแสดงการเคลื่อนที่ของไอออนเมื่อสารสื่อประสาทจับกับโปรตีนตัวรับของเซลล์หลังไซแนปส์ "
+                "ความต่างศักย์ที่เยื่อหุ้มเซลล์นี้เปลี่ยนแปลงอย่างไร",
+            claim(name, change),
+            [("swaps_the_names", claim(other[name], change)),
+             ("misjudges_the_charge", claim(name, other[change])),
+             ("reverses_the_effect", claim(other[name], other[change]))],
+            "คิดจากประจุของไอออนและทิศทางการเคลื่อนที่ว่าภายในเซลล์ได้หรือเสียประจุบวก แล้วเทียบกับ −70 mV",
+            "ระบบประสาท",
+            (spec.asset_id, "ภาพไซแนปส์ สารสื่อประสาทจับกับโปรตีนตัวรับที่เป็นช่องไอออน และ "
+             + spec.ion + (" เคลื่อนเข้าสู่เซลล์" if spec.way == "in" else " เคลื่อนออกจากเซลล์")))
+
+
+ADULT_TH = {"cerebrum": "cerebrum", "thalamus": "thalamus", "hypothalamus": "hypothalamus",
+            "optic lobe": "optic lobe", "cerebellum": "cerebellum", "pons": "pons",
+            "medulla": "medulla oblongata"}
+
+
+@question_type("biology.posn2560_q43", display_name={"th": "การเจริญของสมองในเอ็มบริโอ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class EmbryoBrain(_Base):
+    def build(self, rng, **params):
+        spec, adult = rng.choice(NEURAL_TUBES), rng.choice(tuple(ADULT_TH))
+        return _numbered(
+            43, "ภาพแสดงหลอดประสาทของเอ็มบริโอสัตว์มีกระดูกสันหลัง ด้านหัวอยู่ทางซ้าย "
+                f"ถ้าส่วนหมายเลขใดผิดปกติ จะมีผลโดยตรงต่อการเจริญของ {ADULT_TH[adult]}", spec,
+            q43.solve(adult=adult, parts=spec.parts), "picks",
+            "หลอดประสาทส่วนหัวพองเป็นสมองส่วนหน้า ส่วนกลาง และส่วนหลังเรียงจากหน้าไปหลัง "
+            "นึกว่าโครงสร้างที่ถามอยู่ใกล้ปลายด้านหน้าหรือใกล้ไขสันหลัง",
+            "ระบบประสาท",
+            "ภาพเอ็มบริโอด้านข้าง หลอดประสาทพองเป็นสามส่วนต่อด้วยส่วนที่เรียวยาวไปทางหาง มีเส้นชี้หมายเลข 1 ถึง 4")
+
+
+SYSTEM_STEMS = {
+    "no centre": "ภาพใดเป็นร่างแหประสาทที่ไม่มีศูนย์กลาง กระแสประสาทจึงแผ่ไปได้ทุกทิศทาง",
+    "ring": "ภาพใดมีวงแหวนประสาทและเส้นประสาทแยกออกตามแนวรัศมี",
+    "ladder": "ภาพใดมีเส้นประสาทใหญ่สองเส้นเชื่อมกันแบบขั้นบันได",
+    "large ganglia": "ภาพใดมีระบบประสาทส่วนกลางและปมประสาทขนาดใหญ่ ทำให้เคลื่อนที่ตอบสนองได้รวดเร็วที่สุด",
+}
+
+
+@question_type("biology.posn2560_q44", display_name={"th": "ระบบประสาทของสัตว์ไม่มีกระดูกสันหลัง"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class InvertebrateNerves(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(NERVOUS_PANELS), rng.choice(tuple(SYSTEM_STEMS))
+        return _panel(
+            44, f"ภาพแสดงระบบประสาท (สีส้มทอง) ของสัตว์สี่ชนิด {SYSTEM_STEMS[case]}", spec,
+            q44.solve(case=case, parts=spec.parts),
+            "ดูว่ามีปมประสาทรวมกันที่ส่วนหัวหรือไม่ และเส้นประสาทเรียงเป็นร่างแห วงแหวน หรือแนวยาว",
+            "ระบบประสาท",
+            "ภาพสี่ช่อง A ถึง D ของไฮดรา ดาวทะเล พลานาเรีย และหมึก แสดงแนวเส้นประสาทและปมประสาท")
+
+
+BRAIN_STEMS = {
+    "coordinates movement": "ประสานการทำงานของกล้ามเนื้อให้เคลื่อนไหวราบรื่นและทรงตัวได้",
+    "starts voluntary movement": "เริ่มสั่งการเคลื่อนไหวที่อยู่ใต้อำนาจจิตใจ รวมถึงการคิดและความจำ",
+    "breathing and heartbeat": "ควบคุมการหายใจและการเต้นของหัวใจ",
+    "temperature and hunger": "ควบคุมอุณหภูมิร่างกาย ความหิว และความกระหาย",
+}
+
+
+@question_type("biology.posn2560_q45", display_name={"th": "หน้าที่ของสมองส่วนต่าง ๆ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class BrainParts(_Base):
+    def build(self, rng, **params):
+        spec, job = rng.choice(BRAIN_SECTIONS), rng.choice(tuple(BRAIN_STEMS))
+        return _numbered(
+            45, f"จากภาพสมองคนผ่าตามแนวกลาง ส่วนหมายเลขใด{BRAIN_STEMS[job]}", spec,
+            q45.solve(job=job, parts=spec.parts), "picks",
+            "ระบุชื่อส่วนก่อน สมองส่วนที่มีรอยหยักมากอยู่ด้านบน ส่วนที่มีลายกิ่งไม้อยู่ด้านหลัง และก้านสมองต่อกับไขสันหลัง",
+            "ระบบประสาท",
+            "ภาพสมองคนผ่าตามแนวกลาง ด้านหน้าอยู่ทางซ้าย มีเส้นชี้หมายเลข 1 ถึง 4")
+
+
+@question_type("biology.posn2560_q46", display_name={"th": "แนวโน้มวิวัฒนาการของสมอง"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class BrainTrend(_Base):
+    def build(self, rng, **params):
+        spec = rng.choice([s for s in BRAIN_PANELS if q46.solve(parts=s.parts) != "ABCD"])
+        order = q46.solve(parts=spec.parts)
+
+        def by(region):
+            return "".join(sorted("ABCD", key=lambda k: BRAIN_SHARES[spec.parts["ABCD".index(k)]][region]))
+
+        def shown(letters):
+            return " → ".join(letters)
+        return _question(
+            46, "ภาพสมองของสัตว์มีกระดูกสันหลังสี่กลุ่มมองจากด้านบน (ชมพู = cerebrum ฟ้า = optic lobe เขียว = cerebellum) "
+                "ข้อใดเรียงตามสัดส่วนของ cerebrum จากน้อยไปมาก",
+            shown(order),
+            [("reverses_the_order", shown(order[::-1])),
+             ("sorts_by_cerebellum", shown(by(2))),
+             ("swaps_the_middle_pair", shown(order[0] + order[2] + order[1] + order[3]))],
+            "เทียบพื้นที่สีชมพูกับสมองทั้งหมดในแต่ละภาพ ไม่ใช่เทียบขนาดของสมองระหว่างภาพ",
+            "ระบบประสาท",
+            (spec.asset_id, "ภาพสมองสี่ช่อง A ถึง D สัดส่วน cerebrum เป็นร้อยละ "
+             + ", ".join(f"{k} {BRAIN_SHARES[part][0]}" for k, part in zip("ABCD", spec.parts))))
+
+
+SPIN_STEMS = {
+    "fluid still moving": "จุดใดที่ศีรษะหยุดแล้วแต่ของเหลวในท่อยังไหลอยู่ จึงยังรู้สึกหมุนและเซ",
+    "fluid lags": "จุดใดที่ของเหลวในท่อเคลื่อนที่ช้ากว่าผนังท่อ จึงดันเซลล์ขนให้เอนสวนทางกับการหมุน",
+    "moving together": "จุดใดที่ศีรษะหมุนอยู่ แต่ของเหลวเคลื่อนที่เร็วเท่าผนังท่อ จึงแทบไม่รู้สึกว่าหมุน",
+    "both at rest": "จุดใดที่ทั้งผนังท่อและของเหลวในท่อหยุดนิ่ง",
+}
+
+
+@question_type("biology.posn2560_q47", display_name={"th": "การรับรู้การหมุนในหูชั้นใน"},
+               level=LEVEL, subject=SUBJECT, topic="อวัยวะรับความรู้สึก")
+class SpinningHead(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SPIN_GRAPHS), rng.choice(tuple(SPIN_STEMS))
+        answer = q47.solve(case=case, parts=spec.parts)
+        return _question(
+            47, "ภาพแสดง semicircular canal และกราฟอัตราเร็วการหมุนของศีรษะนักเรียนที่หมุนตัวนาน ๆ แล้วหยุด "
+                f"{SPIN_STEMS[case]}", f"จุด {answer}",
+            [(f"picks_{part}", f"จุด {letter}") for letter, part in zip("ABCD", spec.parts)
+             if letter != answer],
+            "ของเหลวมีความเฉื่อย จึงเริ่มเคลื่อนที่ช้ากว่าและหยุดช้ากว่าผนังท่อ",
+            "อวัยวะรับความรู้สึก",
+            (spec.asset_id, "ภาพท่อครึ่งวงกลมที่มีเซลล์ขน กับกราฟอัตราเร็วของศีรษะที่เป็นศูนย์ เพิ่มขึ้น คงที่นาน แล้วลดเป็นศูนย์ "
+                            "มีจุด A ถึง D บนกราฟ"))
+
+
+@question_type("biology.posn2560_q48", display_name={"th": "ตำแหน่งรับเสียงสูงต่ำใน cochlea"},
+               level=LEVEL, subject=SUBJECT, topic="อวัยวะรับความรู้สึก")
+class CochleaMap(_Base):
+    def build(self, rng, **params):
+        spec, tone = rng.choice(COCHLEAS), rng.choice(q48.TONES)
+        return _numbered(
+            48, "ภาพแสดง cochlea ของคนและกระดูกโกลนที่ส่งแรงสั่นเข้ามา เสียงความถี่ 200, 1,000, 4,000 และ 12,000 Hz "
+                "ทำให้เยื่อสีแดงสั่นแรงที่สุดคนละตำแหน่ง ตรงกับหมายเลข 1–4 "
+                f"เสียง {tone:,} Hz ตรงกับหมายเลขใด", spec,
+            q48.solve(tone=tone, parts=spec.parts), "picks",
+            "เยื่อใกล้กระดูกโกลนแคบและตึง ส่วนปลายกว้างและหย่อนกว่า เหมือนสายกีตาร์ที่ตึงให้เสียงสูง",
+            "อวัยวะรับความรู้สึก",
+            "ภาพท่อขดก้นหอยเริ่มจากกระดูกโกลนด้านนอกวนเข้าสู่ปลายตรงกลาง มีหมายเลข 1 ถึง 4 ตามความยาวท่อ")
+
+
+LENS_TH = {"concave": "เลนส์เว้า", "convex": "เลนส์นูน"}
+MOVES_TH = {"back": "เลื่อนจุดโฟกัสไปด้านหลัง", "forward": "เลื่อนจุดโฟกัสมาด้านหน้า"}
+
+
+@question_type("biology.posn2560_q49", display_name={"th": "การแก้สายตาด้วยคอนแทกต์เลนส์"},
+               level=LEVEL, subject=SUBJECT, topic="อวัยวะรับความรู้สึก")
+class ContactLens(_Base):
+    def build(self, rng, **params):
+        spec = rng.choice(EYES)
+        lens, way = q49.solve(focus=spec.focus, retina=RETINA)
+        other = {"concave": "convex", "convex": "concave", "back": "forward", "forward": "back"}
+
+        def claim(k, w):
+            return f"{LENS_TH[k]} {MOVES_TH[w]}"
+        return _question(
+            49, "ภาพแสดงแสงจากวัตถุไกลเข้าสู่ตาข้างหนึ่ง จุดสีแดงคือจุดโฟกัส ควรใส่คอนแทกต์เลนส์ชนิดใด "
+                "และเลนส์มีผลอย่างไรให้แสงตกบนเรตินาพอดี",
+            claim(lens, way),
+            [("picks_the_wrong_lens", claim(other[lens], way)),
+             ("reverses_the_shift", claim(lens, other[way])),
+             ("mistakes_the_defect", claim(other[lens], other[way]))],
+            "ดูว่าจุดโฟกัสอยู่ก่อนถึงหรือเลยเรตินา แล้วเลือกเลนส์ที่กระจายหรือรวมแสงเพื่อเลื่อนจุดนั้น",
+            "อวัยวะรับความรู้สึก",
+            (spec.asset_id, "ภาพตัดลูกตา แสงขนานรวมกันที่จุดสีแดงซึ่งอยู่"
+             + ("หน้าเรตินา" if spec.focus < RETINA else "หลังเรตินา")))
+
+
+EAR_STEMS = {
+    "strengthens": "ส่วนหมายเลขใดเพิ่มแรงสั่นสะเทือนก่อนส่งเข้าสู่หูชั้นใน",
+    "first to vibrate": "ส่วนหมายเลขใดสั่นเป็นส่วนแรกเมื่อคลื่นเสียงในอากาศมาถึง",
+    "senses turning": "ส่วนหมายเลขใดรับรู้การหมุนของศีรษะ",
+    "makes nerve signals": "ส่วนหมายเลขใดเปลี่ยนการสั่นของเสียงเป็นกระแสประสาท",
+}
+
+
+@question_type("biology.posn2560_q50", display_name={"th": "ส่วนประกอบของหูและหน้าที่"},
+               level=LEVEL, subject=SUBJECT, topic="อวัยวะรับความรู้สึก")
+class EarParts(_Base):
+    def build(self, rng, **params):
+        spec, job = rng.choice(EARS), rng.choice(tuple(EAR_STEMS))
+        return _numbered(
+            50, f"จากภาพตัดหูของคน {EAR_STEMS[job]}", spec,
+            q50.solve(job=job, parts=spec.parts), "picks",
+            "ไล่ตามเส้นทางของเสียงจากช่องหู ผ่านหูชั้นกลาง เข้าสู่หูชั้นใน แล้วแยกส่วนที่เกี่ยวกับการทรงตัวออก",
+            "อวัยวะรับความรู้สึก",
+            "ภาพตัดหูตั้งแต่ใบหู ช่องหู หูชั้นกลาง ถึงหูชั้นใน มีเส้นชี้หมายเลข 1 ถึง 4")

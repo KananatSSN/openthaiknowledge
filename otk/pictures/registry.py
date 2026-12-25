@@ -39,6 +39,7 @@ from otk.sets._support.force_diagrams import ALL_FORCE_DIAGRAM_SPECS
 from otk.sets.physics.m3.waves import WAVE_SPECS
 from otk.sets._support.science_skills import EXPERIMENT_CHARTS
 from otk.sets._support import life_earth_diagrams as led
+from otk.sets._support import nerve_diagrams as nerves
 from otk.sets._support import physiology_diagrams as body
 from otk.sets._support import plant_diagrams as plants
 from otk.sets._support import process_diagrams as processes
@@ -201,6 +202,17 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (plants.SECTION_PANELS, "plant_pictures:make_plant_sections"),
     (plants.EMBRYO_SACS, "plant_pictures:make_embryo_sac"),
     (plants.FRUIT_SECTIONS, "plant_pictures:make_fruit_section"),
+    # Nerves, brain and sense organs: nerve_pictures.py
+    (nerves.SPIKES, "nerve_pictures:make_action_potential"),
+    (nerves.SYNAPSES, "nerve_pictures:make_synapse"),
+    (nerves.NEURAL_TUBES, "nerve_pictures:make_neural_tube"),
+    (nerves.NERVOUS_PANELS, "nerve_pictures:make_nervous_systems"),
+    (nerves.BRAIN_SECTIONS, "nerve_pictures:make_brain_section"),
+    (nerves.BRAIN_PANELS, "nerve_pictures:make_vertebrate_brains"),
+    (nerves.SPIN_GRAPHS, "nerve_pictures:make_canal_spin"),
+    (nerves.COCHLEAS, "nerve_pictures:make_cochlea"),
+    (nerves.EYES, "nerve_pictures:make_eye_focus"),
+    (nerves.EARS, "nerve_pictures:make_ear_section"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

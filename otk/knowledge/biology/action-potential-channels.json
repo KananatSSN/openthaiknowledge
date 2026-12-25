@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.action_potential_channels.procedure",
+      "kind": "procedure",
+      "title": "ช่องไอออนขณะเกิดแอกชันโพเทนเชียล",
+      "statement": "Na⁺ channel เปิดทำให้ความต่างศักย์พุ่งขึ้น จากนั้น Na⁺ channel ปิดและ K⁺ channel เปิดทำให้ความต่างศักย์ลดลงจนต่ำกว่าระยะพัก",
+      "steps": [
+        "ดูว่ากราฟกำลังขึ้นหรือลง",
+        "จับคู่กับไอออนที่เคลื่อนที่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 41
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q41"
+      ],
+      "note": "The recorded option (no printed key) has the sodium-potassium pump shut, though it never stops. Recast on a graph."
+    }
+  ]
+}
