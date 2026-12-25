@@ -59,11 +59,11 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2560 bank — in progress, 100/130, 2026-12-25
+### Biology POSN 2560 bank — in progress, 110/130, 2026-12-25
 
 - Branch: `digest/posn2560-biology`, here and in the bank repository.
 - Source: `biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf`, 26 pages, 130 multiple-choice questions, no answer key. The Thai text layer is garbled, so pages are read as renders.
-- **100/130 done:** questions 1–100 (PDF page 2 to page 21). Next: page 22, from question 101.
+- **110/130 done:** questions 1–110 (PDF page 2 to page 23). Next: from question 111.
 - `docs/for_admin/sheet_digestion_biology2560.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 
 ### Chemistry POSN 2562 bank — complete, 2026-12-09
@@ -3955,4 +3955,12 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten solvers, generators and knowledge units on animal embryos, the placenta, populations and ecosystems; questions 1–100 are complete.
 - Ten new plate families: `otk/pictures/embryo_pictures.py` (blastulas, hen's egg, germ layers, placenta, embryo stages) and `otk/pictures/ecology_pictures.py` (species pairs, age structure, logistic growth, water cycle, pyramids). The age groups, growth curve and pyramid amounts are illustrative, not measurements.
 - Paper problem: q97's ก (birth and death) would also be right if it said rates; ข (age structure) is recorded.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-25 — POSN 2560 biology, wave 11 (questions 101–110)
+
+- Ten solvers, generators and knowledge units on biomes, pollution, shivering, behaviour and Mendel's laws; questions 1–110 are complete.
+- Ten new plate families: `otk/pictures/environment_pictures.py` (climate graphs, pond changes, haemoglobin gases, shivering path, animal behaviour) and `otk/pictures/mendel_pictures.py` (pea cross, hand pollination, Punnett squares, seed trays, pen boxes). The climate values are rounded typical ones, not station records; the seed trays show exact expected shares.
+- Paper problems: q104's ค (skin) is recorded because its receptors act first, although the brain starts the shivering; q106's ข says "every trait", which is too strong; q108's ข (testcross and law 1) can be argued; q110's ง does not say how the colours fall, so ข is recorded.
+- `test_every_family_draws_a_png` now runs one test per picture family, with the same checks, so the families are drawn in parallel.
 - Targeted batch run; the full suite was not, as no shared code changed.

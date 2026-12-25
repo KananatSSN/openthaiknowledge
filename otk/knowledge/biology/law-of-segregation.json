@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.law_of_segregation.procedure",
+      "kind": "procedure",
+      "title": "อัตราส่วนฟีโนไทป์กับกฎของเมนเดล",
+      "statement": "3:1 และ 1:1 มาจากยีนคู่เดียวแยกกัน ส่วน 9:3:3:1 ต้องใช้ยีนสองคู่ที่แยกกันอย่างอิสระ",
+      "steps": [
+        "นับแต่ละฟีโนไทป์",
+        "ทำเป็นอัตราส่วนแล้วเทียบกับการผสม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 109
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q109"
+      ],
+      "note": "Recast on trays of sixteen seeds in the expected shares."
+    }
+  ]
+}

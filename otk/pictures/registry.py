@@ -42,6 +42,8 @@ from otk.sets._support import life_earth_diagrams as led
 from otk.sets._support import diversity_diagrams as diversity
 from otk.sets._support import ecology_diagrams as ecology
 from otk.sets._support import embryo_diagrams as embryos
+from otk.sets._support import environment_diagrams as environment
+from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import gene_diagrams as genes
 from otk.sets._support import homeostasis_diagrams as homeostasis
 from otk.sets._support import nerve_diagrams as nerves
@@ -279,6 +281,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (ecology.GROWTH_GRAPHS, "ecology_pictures:make_logistic_growth"),
     (ecology.WATER_CYCLES, "ecology_pictures:make_water_cycle"),
     (ecology.PYRAMID_PANELS, "ecology_pictures:make_pyramids"),
+    # Climates, ponds, haemoglobin, shivering and behaviour: environment_pictures.py
+    (environment.CLIMATE_PANELS, "environment_pictures:make_climate_graphs"),
+    (environment.POND_PANELS, "environment_pictures:make_pond_changes"),
+    (environment.HAEMOGLOBIN_PANELS, "environment_pictures:make_haemoglobin_gases"),
+    (environment.SHIVER_PLATES, "environment_pictures:make_shiver_path"),
+    (environment.BEHAVIOUR_PANELS, "environment_pictures:make_animal_behaviour"),
+    # Pea crosses, pollination, Punnett squares, seeds and pens: mendel_pictures.py
+    (mendel.CROSS_PLATES, "mendel_pictures:make_pea_cross"),
+    (mendel.POLLINATION_PANELS, "mendel_pictures:make_hand_pollination"),
+    (mendel.SQUARE_PANELS, "mendel_pictures:make_punnett_squares"),
+    (mendel.TRAY_PANELS, "mendel_pictures:make_seed_trays"),
+    (mendel.PEN_PANELS, "mendel_pictures:make_pen_boxes"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

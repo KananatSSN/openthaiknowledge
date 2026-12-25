@@ -7,6 +7,12 @@ from otk.core.distractors import fixed
 from otk.core.mistakes import named
 from otk.core.question import GeneratedQuestion
 from otk.core.registry import QuestionType, question_type
+from otk.sets._support.environment_diagrams import (
+    BEHAVIOUR_PANELS, CLIMATE_PANELS, HAEMOGLOBIN_PANELS, POND_PANELS, SHIVER_PLATES,
+)
+from otk.sets._support.mendel_diagrams import (
+    CROSS_PLATES, PEN_PANELS, POLLINATION_PANELS, SQUARE_PANELS, TRAY_PANELS,
+)
 from otk.sets._support.ecology_diagrams import (
     AGE_PANELS, GROWTH_GRAPHS, PYRAMID_PANELS, SPECIES_PANELS, WATER_CYCLES,
 )
@@ -64,6 +70,7 @@ from otk.sheets.posn2560_biology import (
     q71, q72, q73, q74, q75, q76, q77, q78, q79, q80,
     q81, q82, q83, q84, q85, q86, q87, q88, q89, q90,
     q91, q92, q93, q94, q95, q96, q97, q98, q99, q100,
+    q101, q102, q103, q104, q105, q106, q107, q108, q109, q110,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -2466,3 +2473,214 @@ class InvertedPyramids(_Base):
             "ดูหน่วยก่อนว่าเป็นจำนวน มวล หรือพลังงาน แล้วเทียบผู้ผลิตกับผู้บริโภคลำดับแรก",
             "ระบบนิเวศ",
             "พีระมิดสี่ช่อง A ถึง D แต่ละช่องมีสี่ชั้น พร้อมตัวเลขและหน่วยทางด้านขวา")
+
+# ---- wave 11 ----------------------------------------------------------------
+
+CLIMATE_STEMS = {
+    "always hot and wet": "ภาพใดเป็นภูมิอากาศของป่าดิบชื้น",
+    "dry all year": "ภาพใดเป็นภูมิอากาศของทะเลทรายเขตร้อน",
+    "frozen most of the year": "ภาพใดเป็นภูมิอากาศของทุนดรา",
+    "cold winter, steady rain": "ภาพใดเป็นภูมิอากาศของป่าผลัดใบเขตอบอุ่น",
+}
+
+
+@question_type("biology.posn2560_q101", display_name={"th": "ภูมิอากาศกับไบโอมบนบก"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class ClimateBiomes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CLIMATE_PANELS), rng.choice(tuple(CLIMATE_STEMS))
+        return _panel(
+            101, f"กราฟแสดงอุณหภูมิเฉลี่ย (เส้น) และปริมาณน้ำฝนเฉลี่ย (แท่ง) รายเดือนของไบโอมสี่แห่งในซีกโลกเหนือหรือใกล้เส้นศูนย์สูตร {CLIMATE_STEMS[case]}", spec,
+            q101.solve(case=case, parts=spec.parts),
+            "ดูอุณหภูมิของเดือนที่หนาวที่สุดและร้อนที่สุด แล้วรวมปริมาณฝนทั้งปีโดยประมาณ",
+            "ระบบนิเวศ",
+            "กราฟภูมิอากาศสี่ช่อง A ถึง D มีเส้นอุณหภูมิสีแดงและแท่งปริมาณฝนสีน้ำเงินของเดือนมกราคมถึงธันวาคม")
+
+
+POND_STEMS = {
+    "high BOD, low DO": "ภาพใดมีค่า BOD สูงและค่า DO ต่ำที่สุด",
+    "light shut out": "ภาพใดมีสาหร่ายเพิ่มจำนวนมากจนบังแสงพืชใต้น้ำ",
+    "nutrients arriving": "ภาพใดเพิ่งได้รับไนโตรเจนและฟอสฟอรัส แต่สาหร่ายยังไม่เพิ่มจำนวน",
+    "few nutrients": "ภาพใดมีสารอาหารน้อยและยังไม่ได้รับปุ๋ยจากภายนอก",
+}
+
+
+@question_type("biology.posn2560_q102", display_name={"th": "ยูโทรฟิเคชัน"},
+               level=LEVEL, subject=SUBJECT, topic="ทรัพยากรและสิ่งแวดล้อม")
+class PondChanges(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(POND_PANELS), rng.choice(tuple(POND_STEMS))
+        return _panel(
+            102, f"ภาพตัดบ่อน้ำเดียวกันสี่ช่วงเวลาของการเกิดยูโทรฟิเคชัน {POND_STEMS[case]}", spec,
+            q102.solve(case=case, parts=spec.parts),
+            "ธาตุอาหารทำให้สาหร่ายเพิ่ม เมื่อสาหร่ายตาย ผู้ย่อยสลายใช้ออกซิเจนในน้ำไปมาก",
+            "ทรัพยากรและสิ่งแวดล้อม",
+            "ภาพตัดบ่อน้ำสี่ช่อง A ถึง D เป็นน้ำใสมีปลา น้ำที่มีปุ๋ยไหลลง น้ำที่มีสาหร่ายแน่น และน้ำสีน้ำตาลที่มีปลาตาย")
+
+
+GAS_STEMS = {
+    "blocks oxygen": "ภาพใดเกิดเมื่อสูดมลสารที่แย่งตำแหน่งของออกซิเจนบนธาตุเหล็ก",
+    "leaving the lungs": "ภาพใดพบมากในเลือดที่เพิ่งออกจากปอดของคนปกติ",
+    "carried on the protein": "ภาพใดแสดงการขนส่งแก๊สโดยจับกับส่วนโปรตีน ไม่ใช่ธาตุเหล็ก",
+    "nothing bound": "ภาพใดไม่มีแก๊สจับอยู่ทั้งที่ธาตุเหล็กและส่วนโปรตีน",
+}
+
+
+@question_type("biology.posn2560_q103", display_name={"th": "แก๊สที่จับกับฮีโมโกลบิน"},
+               level=LEVEL, subject=SUBJECT, topic="ทรัพยากรและสิ่งแวดล้อม")
+class HaemoglobinGases(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(HAEMOGLOBIN_PANELS), rng.choice(tuple(GAS_STEMS))
+        return _panel(
+            103, f"แบบจำลองฮีโมโกลบินสี่สภาวะ Fe คือธาตุเหล็กของฮีม {GAS_STEMS[case]}", spec,
+            q103.solve(case=case, parts=spec.parts),
+            "อ่านอะตอมของโมเลกุลแก๊สก่อน แล้วดูว่าโมเลกุลนั้นอยู่ที่ธาตุเหล็กหรือที่ขอบโปรตีน",
+            "ทรัพยากรและสิ่งแวดล้อม",
+            "แบบจำลองฮีโมโกลบินสี่ช่อง A ถึง D มีสี่หน่วยย่อย ต่างกันที่โมเลกุลแก๊สที่จับและตำแหน่งที่จับ")
+
+
+SHIVER_STEMS = {
+    "first": "หมายเลขใดทำหน้าที่เป็นลำดับแรก",
+    "carries the signal in": "หมายเลขใดนำกระแสประสาทเข้าสู่ระบบประสาทส่วนกลาง",
+    "sets the response": "หมายเลขใดเป็นศูนย์ควบคุมอุณหภูมิของร่างกาย",
+    "makes the heat": "หมายเลขใดเป็นหน่วยปฏิบัติงานที่สร้างความร้อนจากการหดตัวถี่ ๆ",
+}
+
+
+@question_type("biology.posn2560_q104", display_name={"th": "เส้นทางการตอบสนองต่อความหนาว"},
+               level=LEVEL, subject=SUBJECT, topic="การรักษาดุลยภาพของร่างกาย")
+class ShiverPath(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SHIVER_PLATES), rng.choice(tuple(SHIVER_STEMS))
+        return _numbered(
+            104, f"แผนภาพแสดงการเกิดอาการสั่นเมื่ออากาศหนาว {SHIVER_STEMS[case]}", spec,
+            q104.solve(case=case, parts=spec.parts), "picks",
+            "ไล่จากหน่วยรับความรู้สึก เซลล์ประสาทรับความรู้สึก ศูนย์ควบคุม ไปจนถึงหน่วยปฏิบัติงาน",
+            "การรักษาดุลยภาพของร่างกาย",
+            "ภาพผิวหนังที่มีเกล็ดหิมะด้านบน เส้นประสาทไปยังไขสันหลังและสมอง แล้วลงมายังกล้ามเนื้อ มีเส้นชี้หมายเลข 1 ถึง 4")
+
+
+BEHAVIOUR_STEMS = {
+    "imprinting": "ภาพใดเป็น imprinting",
+    "habituation": "ภาพใดเป็น habituation",
+    "learns from harm": "ภาพใดเป็นการเรียนรู้ที่จะเลี่ยงสิ่งที่เคยให้ผลเสีย",
+    "inborn": "ภาพใดเป็นพฤติกรรมที่มีมาแต่กำเนิด",
+}
+
+
+@question_type("biology.posn2560_q105", display_name={"th": "พฤติกรรมของสัตว์"},
+               level=LEVEL, subject=SUBJECT, topic="พฤติกรรมของสัตว์")
+class AnimalBehaviour(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BEHAVIOUR_PANELS), rng.choice(tuple(BEHAVIOUR_STEMS))
+        return _panel(
+            105, f"ภาพลูกเป็ดเดินตามลูกบอลที่เห็นเป็นสิ่งแรกหลังฟัก นกเกาะหุ่นไล่กาที่ตั้งไว้นาน คางคกไม่กินผึ้งหลังเคยถูกต่อย และแมงมุมชักใยได้เองตั้งแต่ครั้งแรก {BEHAVIOUR_STEMS[case]}", spec,
+            q105.solve(case=case, parts=spec.parts),
+            "ถามว่าต้องอาศัยประสบการณ์หรือไม่ ถ้าต้องอาศัย ให้ดูว่าเกิดเฉพาะช่วงต้นของชีวิต เลิกตอบสนอง หรือเลี่ยงสิ่งเร้า",
+            "พฤติกรรมของสัตว์",
+            "ภาพสี่ช่อง A ถึง D เป็นลูกเป็ดกับลูกบอลสีแดง นกกับหุ่นไล่กา คางคกกับผึ้ง และแมงมุมบนใย")
+
+
+PEA_STEMS = {
+    "the factor was hidden": "หมายเลขใดแสดงว่าหน่วยควบคุมลักษณะด้อยไม่ได้หายไปในรุ่น F1",
+    "two unlike factors": "หมายเลขใดมีหน่วยควบคุมลักษณะสีดอกสองแบบต่างกันแน่นอน",
+    "pure dominant": "หมายเลขใดเป็นพันธุ์แท้ลักษณะเด่น",
+    "pure recessive parent": "หมายเลขใดเป็นรุ่นพ่อแม่ที่ให้เซลล์สืบพันธุ์ได้เฉพาะแบบด้อย",
+}
+
+
+@question_type("biology.posn2560_q106", display_name={"th": "แนวคิดของเมนเดลจากการผสมถั่วลันเตา"},
+               level=LEVEL, subject=SUBJECT, topic="พันธุศาสตร์ของเมนเดล")
+class PeaCross(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CROSS_PLATES), rng.choice(tuple(PEA_STEMS))
+        return _numbered(
+            106, f"แผนภาพการผสมถั่วลันเตาพันธุ์แท้ดอกสีม่วงกับดอกสีขาว แล้วให้รุ่น F1 ผสมตัวเอง {PEA_STEMS[case]}", spec,
+            q106.solve(case=case, parts=spec.parts), "picks",
+            "แต่ละต้นมีหน่วยควบคุมลักษณะเป็นคู่ และส่งให้ลูกเพียงหน่วยเดียว ลักษณะด้อยปรากฏเมื่อได้แบบด้อยทั้งคู่",
+            "พันธุศาสตร์ของเมนเดล",
+            "แผนภาพดอกถั่วสามรุ่น รุ่น P ม่วงกับขาว รุ่น F1 ม่วง และรุ่น F2 ม่วงสามขาวหนึ่ง มีเส้นชี้หมายเลข 1 ถึง 4")
+
+
+POLLINATION_STEMS = {
+    "stops selfing": "ภาพใดเป็นขั้นตอนที่ป้องกันไม่ให้ดอกผสมตัวเอง",
+    "brings the father's genes": "ภาพใดเป็นขั้นตอนที่นำเรณูจากต้นพ่อมายังต้นแม่",
+    "keeps strays out": "ภาพใดเป็นขั้นตอนที่ป้องกันเรณูจากต้นอื่นหลังผสมแล้ว",
+    "holds the F1": "ภาพใดมีเมล็ดซึ่งเป็นรุ่นลูกของการผสมนี้",
+}
+
+
+@question_type("biology.posn2560_q107", display_name={"th": "วิธีผสมพันธุ์ถั่วลันเตาของเมนเดล"},
+               level=LEVEL, subject=SUBJECT, topic="พันธุศาสตร์ของเมนเดล")
+class HandPollination(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(POLLINATION_PANELS), rng.choice(tuple(POLLINATION_STEMS))
+        return _panel(
+            107, f"ภาพขั้นตอนการผสมข้ามต้นของถั่วลันเตา ซึ่งตามธรรมชาติผสมตัวเอง {POLLINATION_STEMS[case]}", spec,
+            q107.solve(case=case, parts=spec.parts),
+            "คิดว่าแต่ละขั้นตอนทำอะไรกับเรณู ตัดออก เติมเข้า หรือกันไว้",
+            "พันธุศาสตร์ของเมนเดล",
+            "ภาพสี่ช่อง A ถึง D เป็นกรรไกรตัดอับเรณู พู่กันแตะเรณูที่ยอดเกสรเพศเมีย ถุงคลุมดอก และฝักที่มีเมล็ด")
+
+
+SQUARE_STEMS = {
+    "law 1, F1 by F1": "ภาพใดเป็น monohybrid cross ระหว่าง F1 ด้วยกัน ซึ่งใช้แสดงกฎข้อที่ 1",
+    "one-gene testcross": "ภาพใดเป็น testcross ของลักษณะเดียว",
+    "law 2, F1 by F1": "ภาพใดเป็น dihybrid cross ระหว่าง F1 ด้วยกัน ซึ่งใช้แสดงกฎข้อที่ 2",
+    "two-gene testcross": "ภาพใดเป็น testcross ของสองลักษณะ",
+}
+
+
+@question_type("biology.posn2560_q108", display_name={"th": "การผสมกับกฎของเมนเดล"},
+               level=LEVEL, subject=SUBJECT, topic="พันธุศาสตร์ของเมนเดล")
+class PunnettSquares(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SQUARE_PANELS), rng.choice(tuple(SQUARE_STEMS))
+        return _panel(
+            108, f"ตารางพันเนตต์ของถั่วลันเตา A คือเมล็ดสีเหลือง a คือสีเขียว B คือเมล็ดกลม b คือเมล็ดย่น {SQUARE_STEMS[case]}", spec,
+            q108.solve(case=case, parts=spec.parts),
+            "นับจำนวนยีนในเซลล์สืบพันธุ์ แล้วดูว่ามีพ่อหรือแม่ที่ให้เซลล์สืบพันธุ์แบบด้อยเพียงแบบเดียวหรือไม่",
+            "พันธุศาสตร์ของเมนเดล",
+            "ตารางพันเนตต์สี่ช่อง A ถึง D มีขนาด 2×2, 2×1, 4×4 และ 4×1 พร้อมภาพเมล็ดในแต่ละช่องตาราง")
+
+
+TRAY_STEMS = {
+    "F2 of one gene": "ภาพใดเป็นรุ่น F2 จากการผสมลักษณะเดียว ซึ่งอธิบายได้ด้วยกฎข้อที่ 1",
+    "testcross of a hybrid": "ภาพใดเป็นลูกจาก testcross ของต้นที่เป็น heterozygous หนึ่งลักษณะ",
+    "needs law 2": "ภาพใดเป็นรุ่น F2 ที่ต้องใช้กฎข้อที่ 2 อธิบาย",
+    "all alike": "ภาพใดเป็นรุ่น F1 จากพ่อแม่พันธุ์แท้ที่มีลักษณะต่างกัน",
+}
+
+
+@question_type("biology.posn2560_q109", display_name={"th": "อัตราส่วนฟีโนไทป์กับกฎของเมนเดล"},
+               level=LEVEL, subject=SUBJECT, topic="พันธุศาสตร์ของเมนเดล")
+class SeedTrays(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TRAY_PANELS), rng.choice(tuple(TRAY_STEMS))
+        return _panel(
+            109, f"เมล็ดถั่วลันเตาถาดละ 16 เมล็ด แสดงอัตราส่วนตามทฤษฎีของการผสมสี่แบบ สีเหลืองและเมล็ดกลมเป็นลักษณะเด่น {TRAY_STEMS[case]}", spec,
+            q109.solve(case=case, parts=spec.parts),
+            "นับเมล็ดแต่ละแบบแล้วทำเป็นอัตราส่วน จากนั้นดูว่ามีลักษณะต่างกันกี่ลักษณะ",
+            "พันธุศาสตร์ของเมนเดล",
+            "ถาดเมล็ดถั่วสี่ช่อง A ถึง D ถาดละ 16 เมล็ด มีสัดส่วนสีและรูปร่างของเมล็ดต่างกัน")
+
+
+PEN_STEMS = {
+    "law 2": "ภาพใดเปรียบได้กับกฎข้อที่ 2 คือยีนแต่ละคู่แยกกัน แล้วแต่ละกล่องได้หนึ่งหน่วยจากทุกคู่",
+    "law 1 only": "ภาพใดเปรียบได้กับกฎข้อที่ 1 ของยีนเพียงคู่เดียว",
+    "pairs did not part": "ภาพใดผิดกฎข้อที่ 1 เพราะแต่ละคู่ไม่แยกออกจากกัน",
+    "unequal shares": "ภาพใดผิดหลักของเมนเดล เพราะสองกล่องได้จำนวนหน่วยไม่เท่ากัน",
+}
+
+
+@question_type("biology.posn2560_q110", display_name={"th": "แบบจำลองกฎของเมนเดล"},
+               level=LEVEL, subject=SUBJECT, topic="พันธุศาสตร์ของเมนเดล")
+class PenBoxes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PEN_PANELS), rng.choice(tuple(PEN_STEMS))
+        return _panel(
+            110, f"เปรียบกล่องสองใบเป็นเซลล์สืบพันธุ์ และเครื่องเขียนสีเดียวกันสองแท่งเป็นยีนหนึ่งคู่ {PEN_STEMS[case]}", spec,
+            q110.solve(case=case, parts=spec.parts),
+            "ดูทีละสีว่าสองแท่งของคู่เดียวกันแยกไปคนละกล่องหรือไม่ แล้วนับว่ามีกี่คู่",
+            "พันธุศาสตร์ของเมนเดล",
+            "ภาพสี่ช่อง A ถึง D แต่ละช่องมีกล่องสองใบใส่ปากกาแดง ปากกาน้ำเงิน หรือดินสอดำ")
