@@ -12,7 +12,7 @@
     plan     [topic]            stage 4: knowledge units that no problem set practises
     ocr      <pdf>              OCR a scanned PDF (extract does this per scanned page)
     bank scan|status|set|fetch|evict|prune  the openthaiknowledge-bank/ index (otk/sheets/bank.json);
-                                fetch downloads PDFs from Git LFS on demand, evict frees them again
+                                fetch brings PDFs from Google Drive (or Git LFS), evict frees them again
 
 Stage 3 — actually solving — is the part you do by hand (or with a model); the
 stubs raise ``NotImplementedError`` so ``verify`` counts them as unfinished
@@ -414,9 +414,11 @@ def cmd_bank_set(args) -> int:
 
 
 def cmd_bank_fetch(args) -> int:
-    """Download the LFS content of the bank PDFs matching a pattern.
+    """Bring the bank PDFs matching a pattern onto this machine.
 
-    The bank is its own (private) repository, cloned at ``openthaiknowledge-bank/``.
+    The Google Drive copy is used when this machine has it (``bank.drive_root``);
+    whatever it lacks comes from Git LFS. The bank is its own (private)
+    repository, cloned at ``openthaiknowledge-bank/``.
     Its `.lfsconfig` excludes the PDFs from automatic fetches, to stay inside
     the GitHub LFS download quota; this pulls just the files a stage needs.
     """
@@ -428,23 +430,33 @@ def cmd_bank_fetch(args) -> int:
         return 1
     bank = bk.load_bank()
     selected = bk.select(bank, args.pattern)
+    drive = bk.drive_root()
+    fetched: list[str] = []
+    if drive is not None and selected:
+        fetched, failed = bk.fetch_from_drive(bk.DEFAULT_ROOT, [e.path for e in selected], drive)
+        print(f"{len(fetched)} file(s) from Google Drive")
+        for rel, why in failed:
+            print(f"  ! {rel}: {why}; trying Git LFS")
+        if not failed:
+            have = sum(bk.present(bk.DEFAULT_ROOT / e.path) for e in selected)
+            print(f"{have} matching bank file(s) now present")
+            return 0 if have == len(selected) else 1
+        selected = [e for e in selected if e.path in dict(failed)]
     include = args.pattern
-    if selected and not any(fnmatch.fnmatchcase(e.path, args.pattern) for e in selected):
+    if selected and (fetched or not any(fnmatch.fnmatchcase(e.path, args.pattern) for e in selected)):
         include = ",".join(e.path for e in selected)
     cmd = ["git", "lfs", "pull", "--include", include, "--exclude", ""]
     print("running:", " ".join(f'"{c}"' if " " in c or not c else c for c in cmd))
     done = subprocess.run(cmd, cwd=bk.DEFAULT_ROOT)
     if done.returncode:
         return done.returncode
-    have = sum(bk.present(bk.DEFAULT_ROOT / e.path) for e in selected)
+    have = len(fetched) + sum(bk.present(bk.DEFAULT_ROOT / e.path) for e in selected)
     print(f"{have} matching bank file(s) now present")
     return 0
 
 
 def cmd_bank_evict(args) -> int:
     """Free the disk space of digested bank PDFs: back to LFS pointers."""
-    import subprocess
-
     root = bk.default_root()
     if not (root / ".git").exists():
         print(f"no bank repository at {root}; see README → The source bank")
@@ -454,16 +466,12 @@ def cmd_bank_evict(args) -> int:
     if not paths:
         print("no bank record matches", args.pattern)
         return 1
-    try:
-        done, skipped = bk.evict(root, paths, dry_run=args.dry_run)
-    except subprocess.CalledProcessError as err:     # git lfs push failed: nothing deleted
-        print("evict failed, nothing deleted:", (err.stderr or b"").decode(errors="replace"))
-        return 1
+    done, skipped = bk.evict(root, paths, dry_run=args.dry_run, drive=bk.drive_root())
     for rel, why in skipped:
         print(f"  ! kept {rel}: {why}")
     print(f"{'would evict' if args.dry_run else 'evicted'} {len(done)} file(s), "
           f"kept {len(skipped)}; `bank fetch` brings them back")
-    return 0
+    return 1 if skipped and not done else 0
 
 
 def cmd_bank_prune(args) -> int:
@@ -595,7 +603,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--answer-key", help="bank path of the file holding these sheets' answers, "
                                         "or 'self' for a book with its key at the back")
     p.set_defaults(fn=cmd_bank_set)
-    p = bank.add_parser("fetch", help="download bank PDFs from Git LFS on demand")
+    p = bank.add_parser("fetch", help="bring bank PDFs here from Google Drive, or from Git LFS")
     p.add_argument("pattern", help='glob under openthaiknowledge-bank/, e.g. "mathematics/level/upper-secondary/rathcenter/13-*"')
     p.set_defaults(fn=cmd_bank_fetch)
     p = bank.add_parser("evict", help="free the disk space of digested bank PDFs (fetch brings them back)")

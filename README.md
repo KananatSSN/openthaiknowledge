@@ -187,8 +187,9 @@ git clone https://github.com/KananatSSN/openthaiknowledge-bank.git openthaiknowl
 ```
 
 Then the `sheet-bank` skill (`.agents/skills/sheet-bank`) digests sources end to
-end, and `python -m otk.tools.sheetpipe bank fetch "<pattern>"` downloads the
-PDFs a stage needs.
+end, and `python -m otk.tools.sheetpipe bank fetch "<pattern>"` brings in the
+PDFs a stage needs, from the maintainers' Google Drive or Git LFS
+([how the PDFs are stored](docs/for_admin/SHEET_BANK_STORAGE.md)).
 
 Contributors without the bank can still digest an exam paper of their own: put
 it in `openthaiknowledge-bank/contrib/<your GitHub name>/` and use the
