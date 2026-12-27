@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.transcription_sequence.procedure",
+      "kind": "procedure",
+      "title": "ลำดับเบสจากการถอดรหัส",
+      "statement": "RNA มีเบสคู่สมกับสายแม่แบบ และใช้ U แทน T",
+      "steps": [
+        "จับคู่เบสทีละตำแหน่ง",
+        "เปลี่ยน T เป็น U ถ้าเป็น RNA"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 68
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q68"
+      ],
+      "note": "Forty templates."
+    }
+  ]
+}

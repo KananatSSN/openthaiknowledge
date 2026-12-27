@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การรักษาดุลยภาพของร่างกาย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.urine_formation_steps.procedure",
+      "kind": "procedure",
+      "title": "ขั้นตอนการสร้างปัสสาวะ",
+      "statement": "การกรองที่โกลเมอรูลัส การดูดกลับ และการหลั่งสารเข้าท่อ เป็นตัวกำหนดสิ่งที่ถูกขับออกเป็นปัสสาวะ",
+      "steps": [
+        "ดูทิศทางระหว่างเลือดกับท่อ",
+        "แยกกระบวนการออกจากผลลัพธ์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 61
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q61"
+      ],
+      "note": "The paper prints excretion where secretion may be meant; filtration and reabsorption is recorded."
+    }
+  ]
+}

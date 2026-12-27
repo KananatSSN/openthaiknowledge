@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างและการเจริญเติบโตของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.root_and_stem_sections.procedure",
+      "kind": "procedure",
+      "title": "ภาพตัดขวางรากและลำต้น",
+      "statement": "รากมีไซเลมสลับกับโฟลเอ็ม ลำต้นมีไซเลมและโฟลเอ็มรวมเป็นกลุ่ม รากพืชใบเลี้ยงเดี่ยวมีไซเลมหลายแฉกกว่าใบเลี้ยงคู่",
+      "steps": [
+        "แยกรากกับลำต้นจากการเรียงไซเลมและโฟลเอ็ม",
+        "แยกพืชใบเลี้ยงเดี่ยวกับคู่จากแบบแผน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 37
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q37"
+      ],
+      "note": "Bundle sheaths in some leaves is the right option. Recast on four original sections."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบย่อยอาหาร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.gastric_gland_cells.procedure",
+      "kind": "procedure",
+      "title": "เซลล์ในต่อมของกระเพาะอาหาร",
+      "statement": "เซลล์เมือกปกป้องผนังกระเพาะ parietal cell สร้างกรดและ intrinsic factor chief cell สร้าง pepsinogen และ G cell สร้าง gastrin",
+      "steps": [
+        "หาสารที่เกี่ยวข้องกับยาหรืออาการ",
+        "จับคู่สารกับเซลล์ที่หลั่ง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 21
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q21"
+      ],
+      "note": "Mucus falls and the wall is wounded (2, 3). Recast on an original plate of a gastric gland."
+    }
+  ]
+}

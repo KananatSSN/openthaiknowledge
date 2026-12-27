@@ -52,7 +52,7 @@ class LabeledDiagramType(QuestionType):
                topic="กายวิภาค: โครงกระดูก")
 class SkeletonLabel(LabeledDiagramType):
     # Marker coords are aligned with the built-in schematic, drawn by
-    # make_skeleton in otk/pictures/generate.py.
+    # make_skeleton in otk/pictures/body_pictures.py.
     _PARTS = [
         Part("skeleton", Marker(x=0.50, y=0.08), "กะโหลกศีรษะ"),
         Part("skeleton", Marker(x=0.34, y=0.21), "กระดูกไหปลาร้า"),

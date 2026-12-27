@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแบ่งเซลล์แบบไมโอซิส",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.meiosis_stage_order.procedure",
+      "kind": "procedure",
+      "title": "ลำดับการแบ่งเซลล์แบบไมโอซิส",
+      "statement": "ไมโอซิส I แยกฮอมอโลกัสโครโมโซม แล้วไมโอซิส II แยกซิสเตอร์โครมาทิด ได้สี่เซลล์",
+      "steps": [
+        "ดูว่าฮอมอโลกัสโครโมโซมยังอยู่ด้วยกันหรือไม่",
+        "ดูจำนวนเซลล์และการแยกของซิสเตอร์โครมาทิด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 4
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q04"
+      ],
+      "note": "Generated panels are original drawings of six stages in a 2n = 4 cell."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ส่วนขยายของพันธุศาสตร์เมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.multiple_alleles.procedure",
+      "kind": "procedure",
+      "title": "มัลติเพิลแอลลีล",
+      "statement": "มัลติเพิลแอลลีลคือยีนหนึ่งตำแหน่งมีแอลลีลมากกว่าสองแบบในประชากร แต่ละตัวยังมีได้ไม่เกินสองแบบ",
+      "steps": [
+        "นับตำแหน่งของยีน",
+        "นับแอลลีลที่ต่างกันทั้งประชากร"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 113
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q113"
+      ],
+      "note": "Recast on four small beetle populations."
+    }
+  ]
+}

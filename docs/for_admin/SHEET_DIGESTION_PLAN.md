@@ -59,6 +59,13 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
+### Biology POSN 2560 bank — complete, 2026-12-25
+
+- Branch: `digest/posn2560-biology`, here and in the bank repository.
+- Source: `biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf`, 26 pages, 130 multiple-choice questions, no answer key. The Thai text layer is garbled, so pages are read as renders.
+- **130/130 complete:** every question has a solver, a generator with an original plate, named mistakes and a knowledge unit. The bank entry is `generated`.
+- `docs/for_admin/sheet_digestion_biology2560.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
+
 ### Chemistry POSN 2562 bank — complete, 2026-12-09
 
 - Branch/worktree: `codex/posn-chemistry-2562`, `.worktrees/posn-chemistry-2562/`.
@@ -4062,3 +4069,105 @@ Renamed subject, venue, level and collection folders to English and updated inde
     - 2568 item 10: two boxes without putting back; item 13: quartiles by the (n + 1) rule.
   - Answer forms: as in the PAT 1 waves.
   - No new generators.
+
+### 2026-12-25 — POSN 2560 biology, wave 1 (10 questions) and the illustration kit
+
+- First biology paper. Ten solvers with independent checks and three variants each, ten generators (`biology.posn2560_q01` …), ten knowledge units in `otk/knowledge/biology/`. Nine printed questions' answers were matched to a printed option; q7 is recast as reading the proton path from a plate.
+- Paper problem: q17 crosses "long red × long red", which cannot give 40:10:10:40; the generator uses a test cross.
+- **Illustrations.** `otk/pictures/illustration.py` is a small kit for textbook-style plates: shapes are masks, lit from a blurred height map, drawn at twice the final size. `otk/pictures/cell_pictures.py` uses it for six families (animal cell, plant cell, meiosis panels, ATP organelles, osmosis, linkage), at 1200 px. All are original drawings; no exam artwork ships. Use the kit for new biology pictures. The older school-biology pictures (cells, flower, plant, digestive, breathing, heart, skeleton, food webs and chains; 34 in all) were redrawn with it in `otk/pictures/body_pictures.py`, under the same ids and numbering, so no question changed. In the forest web the C→F arrow used to run behind E; links now curve round an organism in the way.
+- **PDF renderer.** In the printed-choices layout a picture at least 1200 px wide now gets up to 0.22 of the page height and 0.8 of the column. Symbols a Thai font lacks (→, ⁺, ₂) now fall back to DejaVu Sans instead of printing as boxes.
+- Cue audit: q16 leaned on "short and short" and q20's answer was always the closest to the others; both were redrawn, and all ten are clear.
+- Found, not changed: `tu3848_math` q29 raises `Singular matrix` on this machine (numpy), so `bank scan` wants to move that sheet from `green` to `generated`. The index line was kept at `green`.
+
+### 2026-12-25 — POSN 2560 biology, wave 2 (questions 3, 6, 8–11, 13, 14, 18, 19)
+
+- Ten solvers, generators and knowledge units; questions 1–20 are complete. Every answer matches one printed option.
+- Seven new plate families in `otk/pictures/process_pictures.py` (specs in `otk/sets/_support/process_diagrams.py`): cell junctions, a respiration map, polysaccharide chains, steroid formulas, membrane transport, pooled pedigrees and a polygenic F2 chart. Questions 6, 9 and 10 are text only.
+- The steroid plate is drawn from a bond list, and the Q13 check counts that list's atoms against the real molecular formulas.
+- Statement questions 3, 9, 10 and 19 are recast as reading a plate or counting, so an answer can be computed; Q18 uses pooled families so each of the four inheritance patterns can be right.
+- Cue audit clear for all ten. Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-25 — POSN 2560 biology, wave 3 (questions 21–30)
+
+- Ten solvers, generators and knowledge units on digestion and the blood; questions 1–30 are complete. Every answer matches one printed option.
+- Eight new plate families in `otk/pictures/physiology_pictures.py` (specs in `otk/sets/_support/physiology_diagrams.py`): gastric gland, flow curves along the vessels, carbon dioxide transport, heart valves, spun blood, clotting, a glucose curve and a map of the circulation. Questions 22 and 24 are text only.
+- The heart valve plate reuses the school heart (`heart_art` in `body_pictures.py`); the school picture checked is byte-identical. `Canvas.crop` can now also cut from the top.
+- Paper problem: q22 gives enterokinase as the enzyme for disaccharides, but it activates trypsinogen; the generator avoids it.
+- A tall plate prints small, so the circulation map has larger lettering.
+- Cue audit clear for all ten.
+- Full suite run, as the picture kit changed: 103,426 passed, 1 failed (`tu3848_math` q29, the known `Singular matrix` problem).
+
+### 2026-12-25 — POSN 2560 biology, wave 4 (questions 31–40)
+
+- Ten solvers, generators and knowledge units on plants; questions 1–40 are complete.
+- Eight new plate families in `otk/pictures/plant_pictures.py` (specs in `otk/sets/_support/plant_diagrams.py`): plant movements, hormone routes, a stoma opening or closing, the life cycle, a cut log, root and stem sections, an embryo sac and a cut fruit. Questions 34 and 40 are text only.
+- Paper problem: q35 has two options that hold, meiosis before fertilisation (ก) and gametes made by mitosis (ข). ก is recorded; the generator asks for a numbered step of the cycle, so only one answer is possible.
+- Cue audit clear for all ten. Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-25 — POSN 2560 biology, wave 5 (questions 41–50)
+
+- Ten solvers, generators and knowledge units on nerves, the brain and the senses; questions 1–50 are complete.
+- Ten new plate families in `otk/pictures/nerve_pictures.py` (specs in `otk/sets/_support/nerve_diagrams.py`): action potential, synapse, embryo brain, invertebrate nervous systems, human brain, vertebrate brains, semicircular canal, cochlea, eye and ear. The region areas in the vertebrate brains follow rounded illustrative shares, not measurements.
+- Paper problems, each named in its docstring: q41's best option has the Na⁺-K⁺ pump shut, though it never stops; q45 (cerebellum or cerebrum), q49 (retina or fovea) and q50 (incus or stapes) each have a second defensible option. The generators avoid all four.
+- Checks by another route: q47 simulates the fluid's drag, q48 uses Greenwood's frequency map, q49 adds lens powers.
+- Cue audit: q42 gave hyperpolarization two times in three; a fourth ion balances it. All ten are clear.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-25 — POSN 2560 biology, wave 6 (questions 51–60)
+
+- Ten solvers, generators and knowledge units on the history and diversity of life; questions 1–60 are complete.
+- Eight new plate families in `otk/pictures/diversity_pictures.py` (specs in `otk/sets/_support/diversity_diagrams.py`): rock layers, four cells, protist reproduction, fungal spores, spore plants, arthropods, a tree of animal phyla and a tree of vertebrates. q53 (ribosome sizes) and q57 (kinds of spore) are text only.
+- Paper problem: q56 has no exact option, as spores at the branch tips fails for Isoetes; ข (A, C, D) is recorded as the only option without the false statement B.
+- q56's first stem (single-vein leaves) also fitted the horsetail; it now asks for sporangia borne on leaves.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-25 — POSN 2560 biology, wave 7 (questions 61–70)
+
+- Ten solvers, generators and knowledge units on the kidney, acid-base balance, heat-making hormones and DNA; questions 1–70 are complete.
+- Ten new plate families: `otk/pictures/homeostasis_pictures.py` (urine steps, nephron, acid-base map, cold response, pH graph) and `otk/pictures/gene_pictures.py` (DNA, replication fork, transcription, translation, cloning). The pH graph is computed from the Henderson-Hasselbalch equation and a buffer line of 30 mmol/L per pH unit.
+- Paper problems: q61 prints "excretion" where secretion may be meant (ก recorded; ง if so); q62's aldosterone acts on the distal tubule and the collecting duct, both options (ค recorded). The generators avoid both.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-25 — POSN 2560 biology, wave 8 (questions 71–80)
+
+- Ten solvers, generators and knowledge units on plant tissues and photosynthesis; questions 1–80 are complete.
+- Ten new plate families: `otk/pictures/tissue_pictures.py` (root growth, cell walls, stem section, organ sections, phloem) and `otk/pictures/photosynthesis_pictures.py` (chloroplast, light curves, pigment spectra, sugar route, sun and shade leaves). The light curves and spectra are computed from rounded illustrative constants, not measurements.
+- Paper problem: q80's ก (more chlorophyll per leaf area in the sun) also holds for some plants; ข (carotenoids) is recorded, and the generator leaves total chlorophyll out.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-25 — POSN 2560 biology, wave 9 (questions 81–90)
+
+- Ten solvers, generators and knowledge units on plant transport, osmosis and human reproduction; questions 1–90 are complete.
+- Ten new plate families: `otk/pictures/transport_pictures.py` (sap flow, nutrient shortage, water loss, onion skin, potato strips) and `otk/pictures/reproduction_pictures.py` (ovary, pregnancy hormones, sperm line, hormone sources, sperm chromosomes). The water-loss and hormone curves and the potato masses are illustrative, not measurements.
+- Paper problems: q81's ง is loosely worded; q86's ข can be argued, as small follicles remain in pregnancy; q87's ค is recorded although the placenta makes nearly all the progesterone by month 5.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-25 — POSN 2560 biology, wave 10 (questions 91–100)
+
+- Ten solvers, generators and knowledge units on animal embryos, the placenta, populations and ecosystems; questions 1–100 are complete.
+- Ten new plate families: `otk/pictures/embryo_pictures.py` (blastulas, hen's egg, germ layers, placenta, embryo stages) and `otk/pictures/ecology_pictures.py` (species pairs, age structure, logistic growth, water cycle, pyramids). The age groups, growth curve and pyramid amounts are illustrative, not measurements.
+- Paper problem: q97's ก (birth and death) would also be right if it said rates; ข (age structure) is recorded.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-25 — POSN 2560 biology, wave 11 (questions 101–110)
+
+- Ten solvers, generators and knowledge units on biomes, pollution, shivering, behaviour and Mendel's laws; questions 1–110 are complete.
+- Ten new plate families: `otk/pictures/environment_pictures.py` (climate graphs, pond changes, haemoglobin gases, shivering path, animal behaviour) and `otk/pictures/mendel_pictures.py` (pea cross, hand pollination, Punnett squares, seed trays, pen boxes). The climate values are rounded typical ones, not station records; the seed trays show exact expected shares.
+- Paper problems: q104's ค (skin) is recorded because its receptors act first, although the brain starts the shivering; q106's ข says "every trait", which is too strong; q108's ข (testcross and law 1) can be argued; q110's ง does not say how the colours fall, so ข is recorded.
+- `test_every_family_draws_a_png` now runs one test per picture family, with the same checks, so the families are drawn in parallel.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-25 — POSN 2560 biology, wave 12 (questions 111–120)
+
+- Ten solvers, generators and knowledge units on extensions of Mendel's laws, sedimentary rock, mutation and evolution; questions 1–120 are complete.
+- Ten new plate families: `otk/pictures/inheritance_pictures.py` (pollen mother cells, places of genes, beetle alleles, flower dominance, blood groups) and `otk/pictures/evolution_pictures.py` (rock cement, chromosome changes, evidence, birds' bills, allele drift). The drift graphs are simulated from fixed seeds; the birds are invented, not real species.
+- Paper problem: q116's ง (aluminium oxide) is not a usual cement of sedimentary rock either; ค (manganese sulfate, which is soluble) is recorded.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-25 — POSN 2560 biology, wave 13 (questions 121–130): paper complete
+
+- Ten solvers, generators and knowledge units on hormones, muscle, cilia, movement and pheromones; all 130 questions are complete.
+- Ten new plate families: `otk/pictures/hormone_pictures.py` (signal routes, pituitary targets, body glands, cortisol levels, gland removal, height curves) and `otk/pictures/movement_pictures.py` (muscle signal, cilium section, animal movement, scent signals). Hormone levels, blood values and heights are illustrative, not measurements.
+- Paper problem: q128's ค (earthworm) can be argued, as dynein also works inside most animal cells; ข (paramecium) is recorded.
+- Full suite on the finished paper: 105,161 passed, 272 skipped, 3 failed. Two were fixed and their test files rerun: the finished paper's bank note still said PARTIAL, and q51's mistake keys had capital letters (now lower case; its golden hash was re-recorded, its stems and choices are unchanged). The third, `tu3848_math` q29 (singular matrix), predates this paper and is still open.
+- `test_mistakes.py` is not in the per-wave batch, so q51's keys went unnoticed from wave 6; run it whenever a wave adds named mistakes.

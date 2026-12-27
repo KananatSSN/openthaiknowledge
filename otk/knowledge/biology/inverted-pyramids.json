@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.inverted_pyramids.procedure",
+      "kind": "procedure",
+      "title": "พีระมิดทางนิเวศวิทยา",
+      "statement": "พีระมิดมวลของแหล่งน้ำอาจหัวกลับเพราะแพลงก์ตอนพืชถูกกินเร็วเท่าที่เพิ่มจำนวน พีระมิดพลังงานไม่หัวกลับ",
+      "steps": [
+        "ดูหน่วยของพีระมิด",
+        "เทียบผู้ผลิตกับผู้บริโภคลำดับแรก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 100
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q100"
+      ],
+      "note": "Recast with illustrative amounts."
+    }
+  ]
+}

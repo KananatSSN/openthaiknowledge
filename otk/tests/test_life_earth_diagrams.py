@@ -339,3 +339,42 @@ def test_the_layer_answers_read_bottom_to_top():
             assert answer == envs[spec.letters.index(letter)]
         else:
             assert answer == f"จาก{envs[0]} เปลี่ยนเป็น{envs[-1]}"
+
+
+def test_biology_plates_are_full_size_and_their_leaders_never_cross(tmp_path, monkeypatch):
+    from PIL import Image
+
+    from otk.core.render.assets import shipped_asset
+    from otk.pictures import body_pictures as plates
+
+    monkeypatch.setenv("GENERATOR_DIAGRAM_DIR", str(tmp_path))   # not a copy cached earlier
+    first = (FOOD_WEBS[0], CELL_DIAGRAMS[0], CELL_DIAGRAMS[3], FLOWERS[0], FOOD_CHAIN_PICTURES[0],
+             HEARTS[0], DIGESTIVE_PICTURES[0], BREATHING_PICTURES[0], PLANT_PICTURES[0])
+    for spec in first:
+        with Image.open(shipped_asset(spec.asset_id)) as picture:
+            assert picture.width == 1200, spec.asset_id
+
+    def turn(a, b, c):
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+    assert len(plates.FLOWER_PLACES) == len(FLOWER_PART_NAMES)
+    assert len(plates.DIGESTIVE_PLACES) == len(DIGESTIVE_NAMES)
+    breathing = [(tip or plates.BRONCHIOLE_TIP, at) for tip, at in plates.BREATHING_PLACES]
+    for places in (plates.FLOWER_PLACES, plates.DIGESTIVE_PLACES, plates.PLANT_PLACES, breathing):
+        for i, (a, b) in enumerate(places):
+            for c, d in places[i + 1:]:
+                assert not (turn(a, b, c) * turn(a, b, d) < 0 and turn(c, d, a) * turn(c, d, b) < 0)
+
+
+def test_no_food_web_arrow_runs_behind_another_organism():
+    from math import dist
+
+    from otk.pictures.body_pictures import link_path, web_places
+
+    for web in FOOD_WEBS:
+        where = web_places(web)
+        for eater in web.organisms:
+            for food in eater.eats:
+                others = [at for letter, at in where.items() if letter not in (food, eater.letter)]
+                path = link_path(where[food], where[eater.letter], 62, others)
+                assert all(dist(p, at) > 62 + 8 for p in path for at in others), (web.key, food)

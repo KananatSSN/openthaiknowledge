@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างและการเจริญเติบโตของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.phloem_cells.procedure",
+      "kind": "procedure",
+      "title": "เซลล์ในเนื้อเยื่อลำเลียงอาหาร",
+      "statement": "phloem มีเซลล์หลอดตะแกรง เซลล์คอมพาเนียน พาเรงคิมา และไฟเบอร์ ส่วนเวสเซลอยู่ใน xylem",
+      "steps": [
+        "ดูผนังและแผ่นตะแกรง",
+        "ดูนิวเคลียสและเม็ดแป้ง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 75
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q75"
+      ],
+      "note": "Recast on an original long section."
+    }
+  ]
+}

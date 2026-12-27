@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.hidden_recessive_trait.procedure",
+      "kind": "procedure",
+      "title": "แนวคิดของเมนเดลจากการผสมถั่วลันเตา",
+      "statement": "ลักษณะถูกควบคุมด้วยหน่วยที่อยู่เป็นคู่ หน่วยด้อยไม่หายไปในรุ่น F1 และแสดงออกอีกในรุ่น F2",
+      "steps": [
+        "ระบุรุ่น",
+        "เขียนหน่วยควบคุมของแต่ละต้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 106
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q106"
+      ],
+      "note": "The recorded choice says every trait, which is too strong, but it is the closest to Mendel's idea."
+    }
+  ]
+}

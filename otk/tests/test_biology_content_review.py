@@ -42,16 +42,17 @@ def test_symbiosis_mapping_does_not_claim_the_unassessed_survey_explanation():
     assert row["indicator_codes"] == ["ว 1.1 ม.3/2"]
 
 
-def test_skeleton_bitmap_coordinates_align_with_every_named_bone():
+def test_skeleton_bitmap_coordinates_align_with_every_named_bone(tmp_path, monkeypatch):
+    monkeypatch.setenv("GENERATOR_DIAGRAM_DIR", str(tmp_path))   # not a copy cached earlier
     with Image.open(shipped_asset("skeleton")).convert("RGB") as bitmap:
         width, height = bitmap.size
-        assert (width, height) == (400, 400)
+        assert width == height >= 1200      # markers are fractions of the whole square
         for part in SkeletonLabel._PARTS:
             x = round(part.marker.x * (width - 1))
             y = round(part.marker.y * (height - 1))
             nearby = (
                 bitmap.getpixel((px, py))
-                for px in range(max(0, x - 6), min(width, x + 7))
-                for py in range(max(0, y - 6), min(height, y + 7))
+                for px in range(x - 3, x + 4)
+                for py in range(y - 3, y + 4)
             )
-            assert any(min(pixel) < 250 for pixel in nearby), part.label
+            assert all(min(pixel) < 250 for pixel in nearby), part.label

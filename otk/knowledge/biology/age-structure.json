@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.age_structure.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างอายุของประชากร",
+      "statement": "โครงสร้างอายุเป็นสมบัติของประชากร ฐานกว้างแสดงว่าจะเพิ่มเร็ว ฐานแคบแสดงว่าจะลดลง",
+      "steps": [
+        "เทียบวัยเด็กกับวัยผู้ใหญ่",
+        "เทียบเพศในช่วงอายุเดียวกัน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 97
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q97"
+      ],
+      "note": "Birth and death would also fit if the choice said rates; age structure is recorded."
+    }
+  ]
+}

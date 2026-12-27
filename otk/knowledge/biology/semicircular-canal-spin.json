@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "อวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.semicircular_canal_spin.procedure",
+      "kind": "procedure",
+      "title": "การรับรู้การหมุนในหูชั้นใน",
+      "statement": "ของเหลวใน semicircular canal มีความเฉื่อย เมื่อหยุดหมุนจึงยังไหลต่อและกระตุ้นเซลล์ขน",
+      "steps": [
+        "เทียบอัตราเร็วของผนังท่อกับของเหลว",
+        "หาช่วงที่ต่างกัน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 47
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q47"
+      ],
+      "note": "The check simulates the fluid's drag."
+    }
+  ]
+}

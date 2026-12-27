@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ส่วนขยายของพันธุศาสตร์เมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.genes_outside_mendel.procedure",
+      "kind": "procedure",
+      "title": "ขอบเขตของกฎของเมนเดล",
+      "statement": "กฎของเมนเดลใช้กับยีนในนิวเคลียสของสิ่งมีชีวิตที่มีไมโอซิส ไม่ใช้กับยีนในไมโทคอนเดรีย คลอโรพลาสต์ และแบคทีเรีย",
+      "steps": [
+        "หาตำแหน่งของยีน",
+        "ดูว่าโครโมโซมเป็นคู่และแยกกันในไมโอซิสหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 112
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q112"
+      ],
+      "note": "Recast on an original plant cell and bacterium."
+    }
+  ]
+}

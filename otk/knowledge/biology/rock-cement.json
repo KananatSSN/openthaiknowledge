@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "หินตะกอนและซากดึกดำบรรพ์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.rock_cement.procedure",
+      "kind": "procedure",
+      "title": "การเกิดหินตะกอน",
+      "statement": "ตะกอนถูกบีบอัดแล้วเชื่อมด้วยแร่ที่ตกผลึกในช่องว่าง เช่น แคลไซต์ ซิลิกา และเหล็กออกไซด์ เกลือที่ละลายน้ำง่ายไม่เหมาะเป็นวัตถุประสาน",
+      "steps": [
+        "ดูระยะห่างของเม็ดตะกอน",
+        "ดูว่าช่องว่างมีน้ำหรือผลึก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 116
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q116"
+      ],
+      "note": "Aluminium oxide is not a usual cement either; the soluble manganese sulfate is recorded."
+    }
+  ]
+}

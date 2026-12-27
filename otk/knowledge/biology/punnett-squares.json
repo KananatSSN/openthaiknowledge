@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.punnett_squares.procedure",
+      "kind": "procedure",
+      "title": "การผสมกับกฎของเมนเดล",
+      "statement": "monohybrid cross แสดงกฎการแยก dihybrid cross แสดงกฎการรวมกลุ่มอย่างอิสระ testcross ผสมกับต้นด้อยแท้",
+      "steps": [
+        "นับจำนวนยีน",
+        "ดูว่ามีพ่อหรือแม่ด้อยแท้หรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 108
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q108"
+      ],
+      "note": "A one-gene testcross also shows segregation; the monohybrid cross is recorded."
+    }
+  ]
+}

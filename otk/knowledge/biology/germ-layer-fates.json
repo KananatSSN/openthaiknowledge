@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเจริญของเอ็มบริโอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.germ_layer_fates.procedure",
+      "kind": "procedure",
+      "title": "อวัยวะที่เจริญจากเนื้อเยื่อเอ็มบริโอแต่ละชั้น",
+      "statement": "ectoderm ให้ระบบประสาทและผิวหนัง mesoderm ให้โนโทคอร์ด กล้ามเนื้อ และไต endoderm ให้เยื่อบุทางเดินอาหาร ปอด และตับอ่อน",
+      "steps": [
+        "ระบุชั้นของแต่ละส่วน",
+        "เทียบชั้นกับอวัยวะที่ถาม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 93
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q93"
+      ],
+      "note": "Recast on an original cross-section."
+    }
+  ]
+}

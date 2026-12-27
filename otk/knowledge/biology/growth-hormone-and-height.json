@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.growth_hormone_and_height.procedure",
+      "kind": "procedure",
+      "title": "ฮอร์โมนการเจริญเติบโตกับความสูง",
+      "statement": "การขาด STH ในวัยเด็กทำให้เตี้ยแคระ มีมากเกินไปทำให้สูงผิดปกติ ส่วนวัยหนุ่มสาวที่มาเร็วทำให้หยุดสูงเร็ว",
+      "steps": [
+        "เทียบความสูงในวัยเด็ก",
+        "เทียบความสูงเมื่อโตเต็มที่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 126
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q126"
+      ],
+      "note": "Recast on illustrative height curves."
+    }
+  ]
+}

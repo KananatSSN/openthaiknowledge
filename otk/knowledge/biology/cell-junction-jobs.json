@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.cell_junction_jobs.procedure",
+      "kind": "procedure",
+      "title": "รอยต่อระหว่างเซลล์กับหน้าที่",
+      "statement": "gap junction เป็นช่องให้ไอออนผ่านระหว่างเซลล์ tight junction ปิดช่องว่าง desmosome ยึดเซลล์กับเซลล์ และ hemidesmosome ยึดเซลล์กับ basement membrane",
+      "steps": [
+        "ดูว่ารอยต่อเป็นช่องเปิด ปิดสนิท หรือมีเส้นใยยึด",
+        "จับคู่รูปร่างกับหน้าที่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 3
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q03"
+      ],
+      "note": "Recast around the right option, gap junctions; the three false statements are explained in the solver."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การรักษาดุลยภาพของร่างกาย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.shivering_pathway.procedure",
+      "kind": "procedure",
+      "title": "เส้นทางการตอบสนองต่อความหนาว",
+      "statement": "ผิวหนังรับความเย็น เส้นประสาทรับความรู้สึกส่งสัญญาณไปยังไฮโพทาลามัส แล้วกล้ามเนื้อหดตัวถี่เพื่อสร้างความร้อน",
+      "steps": [
+        "หาหน่วยรับความรู้สึก",
+        "ไล่ตามทิศของกระแสประสาท"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 104
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q104"
+      ],
+      "note": "Recast on an original pathway."
+    }
+  ]
+}

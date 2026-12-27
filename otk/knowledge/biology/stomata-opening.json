@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การคายน้ำของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.stomata_opening.procedure",
+      "kind": "procedure",
+      "title": "กลไกการเปิดปิดปากใบ",
+      "statement": "ปากใบเปิดเมื่อ K⁺ เข้าสู่เซลล์คุมแล้วน้ำออสโมซิสตามเข้าไปจนเซลล์เต่ง และปิดเมื่อเกิดในทิศตรงข้าม",
+      "steps": [
+        "ดูว่าปากใบกว้างขึ้นหรือแคบลง",
+        "น้ำเคลื่อนตาม K⁺"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 33
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q33"
+      ],
+      "note": "Recast on an original before-and-after plate."
+    }
+  ]
+}

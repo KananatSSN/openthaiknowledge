@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเคลื่อนที่ของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.muscle_calcium.procedure",
+      "kind": "procedure",
+      "title": "จากกระแสประสาทถึงการหดตัวของกล้ามเนื้อ",
+      "statement": "กระแสประสาทลงไปตาม T tubule ทำให้ sarcoplasmic reticulum ปล่อยแคลเซียมไปจับโทรโพนินบนเส้นใยบาง",
+      "steps": [
+        "ไล่ลำดับเหตุการณ์",
+        "หาที่เก็บแคลเซียม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 127
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q127"
+      ],
+      "note": "Recast on an original muscle plate."
+    }
+  ]
+}

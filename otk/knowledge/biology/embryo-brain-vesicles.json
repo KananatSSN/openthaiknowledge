@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.embryo_brain_vesicles.procedure",
+      "kind": "procedure",
+      "title": "การเจริญของสมองในเอ็มบริโอ",
+      "statement": "สมองส่วนหน้าเจริญเป็น cerebrum thalamus hypothalamus สมองส่วนหลังเจริญเป็น cerebellum pons medulla oblongata",
+      "steps": [
+        "ระบุสามส่วนของหลอดประสาท",
+        "จับคู่กับโครงสร้างที่โตเต็มวัย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 43
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q43"
+      ],
+      "note": "Recast on an original plate of an embryo."
+    }
+  ]
+}

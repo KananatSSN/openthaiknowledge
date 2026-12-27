@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "อวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.cochlea_frequency_map.procedure",
+      "kind": "procedure",
+      "title": "ตำแหน่งรับเสียงสูงต่ำใน cochlea",
+      "statement": "เสียงความถี่สูงทำให้เยื่อส่วนต้นของ cochlea สั่นแรงที่สุด เสียงความถี่ต่ำทำให้ส่วนปลายสั่นแรงที่สุด",
+      "steps": [
+        "หาส่วนต้นจากกระดูกโกลน",
+        "เรียงความถี่จากสูงไปต่ำตามท่อ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 48
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q48"
+      ],
+      "note": "The check uses Greenwood's frequency map."
+    }
+  ]
+}

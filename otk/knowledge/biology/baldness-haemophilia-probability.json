@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่ขึ้นกับเพศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.baldness_haemophilia_probability.procedure",
+      "kind": "procedure",
+      "title": "โอกาสเกิดหัวล้านร่วมกับฮีโมฟีเลีย",
+      "statement": "ลักษณะหัวล้านเป็นลักษณะเด่นในเพศชายและด้อยในเพศหญิง ฮีโมฟีเลียเป็นลักษณะด้อยบนโครโมโซม X จึงคูณโอกาสของแต่ละส่วนได้",
+      "steps": [
+        "หาโอกาสของเพศและของลักษณะหัวล้านตามเพศนั้น",
+        "คูณด้วยโอกาสได้แอลลีลบนโครโมโซม X จากแม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 20
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q20"
+      ],
+      "note": ""
+    }
+  ]
+}

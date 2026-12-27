@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.animal_phyla_tree.procedure",
+      "kind": "procedure",
+      "title": "ความสัมพันธ์เชิงวิวัฒนาการของสัตว์",
+      "statement": "Echinodermata ใกล้ชิดกับ Chordata มากกว่า Annelida Mollusca และ Arthropoda ซึ่งอยู่อีกสายหนึ่ง",
+      "steps": [
+        "จัดสัตว์เข้าไฟลัม",
+        "หาจุดแยกร่วมที่ใกล้ที่สุดในแผนภาพ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 58
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q58"
+      ],
+      "note": "Twelve animals with an original tree."
+    }
+  ]
+}

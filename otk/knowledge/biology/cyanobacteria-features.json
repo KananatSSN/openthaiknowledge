@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.cyanobacteria_features.procedure",
+      "kind": "procedure",
+      "title": "ลักษณะสำคัญของไซยาโนแบคทีเรีย",
+      "statement": "ไซยาโนแบคทีเรียมีคลอโรฟิลล์แต่ไม่มีเยื่อหุ้มนิวเคลียส ต่างจากสาหร่ายที่มีทั้งสองอย่าง",
+      "steps": [
+        "ดูว่ามีเยื่อหุ้มนิวเคลียสหรือไม่",
+        "ดูว่ามีคลอโรฟิลล์หรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 52
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q52"
+      ],
+      "note": "Recast on four original cells."
+    }
+  ]
+}

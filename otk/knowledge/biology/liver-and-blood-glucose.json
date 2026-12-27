@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การรักษาดุลยภาพ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.liver_and_blood_glucose.procedure",
+      "kind": "procedure",
+      "title": "ตับกับการรักษาระดับน้ำตาลในเลือด",
+      "statement": "เมื่อน้ำตาลสูง insulin ทำให้ตับเก็บกลูโคสเป็นไกลโคเจน เมื่อน้ำตาลต่ำ glucagon ทำให้ตับสลายไกลโคเจนเป็นกลูโคส",
+      "steps": [
+        "ดูว่าระดับน้ำตาลสูงหรือต่ำกว่าปกติ",
+        "เลือกฮอร์โมนและปฏิกิริยาที่ทำให้กลับสู่ปกติ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 29
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q29"
+      ],
+      "note": ""
+    }
+  ]
+}

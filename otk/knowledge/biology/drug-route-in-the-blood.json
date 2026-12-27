@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหมุนเวียนเลือด",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.drug_route_in_the_blood.procedure",
+      "kind": "procedure",
+      "title": "เส้นทางของยาในระบบหมุนเวียนเลือด",
+      "statement": "เลือดจากลำไส้เล็กผ่านตับ หัวใจ ปอด แล้วกลับเข้าหัวใจก่อนไปเลี้ยงสมอง",
+      "steps": [
+        "หาว่าเลือดจากจุดที่ดูดซึมไปที่ใดต่อ",
+        "ผ่านปอดก่อนออกจากหัวใจซีกซ้าย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 30
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q30"
+      ],
+      "note": "Injection, inhalation and other target organs added, with an original map."
+    }
+  ]
+}

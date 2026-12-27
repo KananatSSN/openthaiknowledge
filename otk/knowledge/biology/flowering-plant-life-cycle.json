@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.flowering_plant_life_cycle.procedure",
+      "kind": "procedure",
+      "title": "วัฏจักรชีวิตของพืชดอก",
+      "statement": "สปอโรไฟต์สร้างสปอร์ด้วย meiosis สปอร์เจริญเป็นแกมีโทไฟต์ด้วย mitosis และแกมีโทไฟต์สร้างเซลล์สืบพันธุ์ด้วย mitosis",
+      "steps": [
+        "กำกับจำนวนชุดโครโมโซมทุกระยะ",
+        "หาขั้นที่ลดหรือเพิ่มชุดโครโมโซม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 35
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q35"
+      ],
+      "note": "Two printed options hold: meiosis before fertilisation, and gametes made by mitosis. The first is recorded."
+    }
+  ]
+}

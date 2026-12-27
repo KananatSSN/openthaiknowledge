@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสร้างเซลล์สืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.seeds_per_spore_mother_cell.procedure",
+      "kind": "procedure",
+      "title": "จำนวนเซลล์แม่สปอร์กับจำนวนเมล็ด",
+      "statement": "megaspore mother cell หนึ่งเซลล์ให้เซลล์ไข่หนึ่งเซลล์ แต่ microspore mother cell หนึ่งเซลล์ให้ละอองเรณูสี่เม็ด",
+      "steps": [
+        "หนึ่งเมล็ดใช้หนึ่งเซลล์ไข่และหนึ่งละอองเรณู",
+        "หารด้วยจำนวนที่ได้จากเซลล์แม่แต่ละเซลล์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 5
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q05"
+      ],
+      "note": "The generator also asks for microspore mother cells."
+    }
+  ]
+}

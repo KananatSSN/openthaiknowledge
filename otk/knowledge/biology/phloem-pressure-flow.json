@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงในพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.phloem_pressure_flow.procedure",
+      "kind": "procedure",
+      "title": "การลำเลียงใน phloem",
+      "statement": "ซูโครสเข้าสู่ phloem ที่แหล่งสร้าง น้ำออสโมซิสตามเข้ามา แรงดันที่สูงขึ้นดันสารละลายไปยังแหล่งรับ",
+      "steps": [
+        "หาแหล่งสร้างและแหล่งรับ",
+        "แยกการเคลื่อนที่ของน้ำตาล น้ำ และสารละลายทั้งท่อ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 81
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q81"
+      ],
+      "note": "The recorded wrong statement is loosely worded: sugar sets up the pressure difference."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การตอบสนองของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.plant_hormone_effects.procedure",
+      "kind": "procedure",
+      "title": "หน้าที่ของฮอร์โมนพืช",
+      "statement": "auxin กระตุ้นการออกรากและข่มตาข้าง cytokinin กระตุ้นตาข้าง gibberellin ยืดลำต้น ethylene เร่งผลสุก abscisic acid ยับยั้งการงอก",
+      "steps": [
+        "แยกว่ากระตุ้นหรือยับยั้ง",
+        "จับคู่ผลกับฮอร์โมน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 34
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q34"
+      ],
+      "note": "Ten effects over five hormones."
+    }
+  ]
+}

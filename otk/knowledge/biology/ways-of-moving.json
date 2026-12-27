@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเคลื่อนที่ของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.ways_of_moving.procedure",
+      "kind": "procedure",
+      "title": "การเคลื่อนที่ของสัตว์",
+      "statement": "หมึกพ่นน้ำออกทางท่อพ่นน้ำที่หันทิศได้ ไส้เดือนดินใช้กล้ามเนื้อวงกับตามยาว แมงกะพรุนหดขอบร่ม ฉลามโบกหาง",
+      "steps": [
+        "หาแหล่งของแรงผลัก",
+        "ดูว่าเปลี่ยนทิศได้เร็วหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 129
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q129"
+      ],
+      "note": "Recast on four original animals."
+    }
+  ]
+}

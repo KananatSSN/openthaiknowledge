@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะบนโครโมโซมเพศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.inheritance_pattern_from_families.procedure",
+      "kind": "procedure",
+      "title": "แบบแผนการถ่ายทอดลักษณะผิดปกติ",
+      "statement": "ถ้าผลของลูกชายและลูกสาวต่างกัน ยีนอยู่บนโครโมโซม X ถ้าแอลลีลเดียวทำให้ผิดปกติ แอลลีลนั้นเป็นแอลลีลเด่น",
+      "steps": [
+        "เทียบลูกชายกับลูกสาวของพ่อที่ผิดปกติและของแม่ที่ผิดปกติ",
+        "ดูว่าลูกที่ได้แอลลีลเดียวแสดงอาการหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 18
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q18"
+      ],
+      "note": "Generated from pooled pedigrees so each of the four patterns can be right."
+    }
+  ]
+}

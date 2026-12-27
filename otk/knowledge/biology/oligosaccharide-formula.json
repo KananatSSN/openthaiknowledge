@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "คาร์โบไฮเดรต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.oligosaccharide_formula.procedure",
+      "kind": "procedure",
+      "title": "สูตรเคมีของโอลิโกแซ็กคาไรด์",
+      "statement": "โอลิโกแซ็กคาไรด์สายตรงที่มีเฮกโซส n หน่วยมีสูตร (C₆H₁₂O₆)n ลบน้ำ n − 1 โมเลกุล",
+      "steps": [
+        "นับจำนวนหน่วยย่อยและพันธะไกลโคซิดิก",
+        "หักน้ำหนึ่งโมเลกุลต่อหนึ่งพันธะ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 12
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q12"
+      ],
+      "note": ""
+    }
+  ]
+}

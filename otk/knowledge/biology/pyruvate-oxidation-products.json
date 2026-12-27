@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.pyruvate_oxidation_products.procedure",
+      "kind": "procedure",
+      "title": "ผลิตภัณฑ์จากการเปลี่ยน pyruvate เป็น acetyl CoA",
+      "statement": "pyruvate หนึ่งโมเลกุลให้ acetyl CoA, NADH และ CO₂ อย่างละหนึ่งโมเลกุล โดยไม่สร้าง FADH₂",
+      "steps": [
+        "หาจำนวน pyruvate",
+        "คูณผลิตภัณฑ์ต่อหนึ่ง pyruvate"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 9
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q09"
+      ],
+      "note": "Recast as counting the products."
+    }
+  ]
+}

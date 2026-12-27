@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.plant_only_structures.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างที่พบเฉพาะในเซลล์พืช",
+      "statement": "ผนังเซลล์ คลอโรพลาสต์ และพลาสโมเดสมาตาพบในเซลล์พืชแต่ไม่พบในเซลล์สัตว์",
+      "steps": [
+        "ระบุชื่อโครงสร้างจากภาพ",
+        "ตัดโครงสร้างที่เซลล์ยูแคริโอตทั้งสองแบบมีร่วมกัน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 2
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q02"
+      ],
+      "note": "Generated with an original plate; cell wall and chloroplast added as further cases."
+    }
+  ]
+}

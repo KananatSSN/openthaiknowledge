@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ทรัพยากรและสิ่งแวดล้อม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.haemoglobin_and_gases.procedure",
+      "kind": "procedure",
+      "title": "แก๊สที่จับกับฮีโมโกลบิน",
+      "statement": "คาร์บอนมอนอกไซด์จับธาตุเหล็กของฮีมแทนออกซิเจนและจับแน่นกว่ามาก คาร์บอนไดออกไซด์จับกับส่วนโปรตีน",
+      "steps": [
+        "อ่านอะตอมของแก๊ส",
+        "ดูตำแหน่งที่จับ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 103
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q103"
+      ],
+      "note": "Recast on original haemoglobin models."
+    }
+  ]
+}

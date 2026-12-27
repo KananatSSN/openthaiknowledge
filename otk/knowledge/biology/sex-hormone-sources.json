@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบสืบพันธุ์ของมนุษย์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.sex_hormone_sources.procedure",
+      "kind": "procedure",
+      "title": "แหล่งสร้างฮอร์โมนเพศ",
+      "statement": "เซลล์เลย์ดิกที่แทรกอยู่ระหว่างหลอดสร้างอสุจิสร้างเทสโทสเตอโรน ผนังของ Graafian follicle สร้างเอสโทรเจน",
+      "steps": [
+        "แยกอัณฑะกับรังไข่",
+        "แยกเซลล์สืบพันธุ์ออกจากเซลล์รอบข้าง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 89
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q89"
+      ],
+      "note": "Recast on original tissue views."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.blood_after_gland_removal.procedure",
+      "kind": "procedure",
+      "title": "ผลของการตัดต่อมไร้ท่อต่อเลือด",
+      "statement": "การขาด PTH ทำให้แคลเซียมในเลือดต่ำ ประสาทและกล้ามเนื้อถูกกระตุ้นง่ายจนเกิดอาการเกร็งและชัก",
+      "steps": [
+        "ดูว่าสารใดเปลี่ยน",
+        "หาฮอร์โมนที่ควบคุมสารนั้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 125
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q125"
+      ],
+      "note": "Recast on illustrative graphs."
+    }
+  ]
+}

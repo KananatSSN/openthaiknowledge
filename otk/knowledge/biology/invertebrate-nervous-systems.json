@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.invertebrate_nervous_systems.procedure",
+      "kind": "procedure",
+      "title": "ระบบประสาทของสัตว์ไม่มีกระดูกสันหลัง",
+      "statement": "ไฮดรามีร่างแหประสาท ดาวทะเลมีวงแหวนประสาท พลานาเรียมีแบบขั้นบันได หมึกมีสมองและปมประสาทขนาดใหญ่",
+      "steps": [
+        "ดูว่ามีศูนย์รวมที่ส่วนหัวหรือไม่",
+        "ดูแบบแผนของเส้นประสาท"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 44
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q44"
+      ],
+      "note": "Recast on four original panels."
+    }
+  ]
+}

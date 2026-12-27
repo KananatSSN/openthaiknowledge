@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.climate_and_biomes.procedure",
+      "kind": "procedure",
+      "title": "ภูมิอากาศกับไบโอมบนบก",
+      "statement": "ปริมาณน้ำฝนและอุณหภูมิเฉลี่ยกำหนดชนิดของพืช และทำให้ไบโอมบนบกแตกต่างกัน",
+      "steps": [
+        "ดูอุณหภูมิต่ำสุดและสูงสุด",
+        "รวมปริมาณฝนทั้งปี"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 101
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q101"
+      ],
+      "note": "Recast on four climate graphs with rounded typical values."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.spore_plant_groups.procedure",
+      "kind": "procedure",
+      "title": "กลุ่มของพืชสร้างสปอร์",
+      "statement": "ไลโคไฟต์มีใบขนาดเล็กที่มีเส้นใบเส้นเดียว มอสไม่มีท่อลำเลียง หญ้าถอดปล้องมีลำต้นเป็นข้อ เฟิร์นมีกลุ่มอับสปอร์ใต้ใบ",
+      "steps": [
+        "ดูท่อลำเลียงและใบ",
+        "ดูตำแหน่งอับสปอร์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 56
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q56"
+      ],
+      "note": "No option is exact: spores at branch tips fails for Isoetes. A, C, D is recorded as the only one without B."
+    }
+  ]
+}

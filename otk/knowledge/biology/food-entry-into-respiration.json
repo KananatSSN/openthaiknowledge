@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.food_entry_into_respiration.procedure",
+      "kind": "procedure",
+      "title": "จุดที่สารอาหารเข้าสู่การหายใจระดับเซลล์",
+      "statement": "กรดไขมันเข้าเป็น acetyl CoA กลีเซอรอลเข้าที่ G3P และกรดอะมิโนเข้าเป็นกรดคีโต เช่น pyruvate หรือกรดในวัฏจักรเครบส์",
+      "steps": [
+        "หาสารที่ได้หลังสลายหรือตัดหมู่อะมิโน",
+        "เทียบจำนวนคาร์บอนกับสารในวิถี"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 8
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q08"
+      ],
+      "note": "Generated on an original pathway map; glycerol and four amino acids added."
+    }
+  ]
+}

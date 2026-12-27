@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างและการเจริญเติบโตของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.wood_and_bark_layers.procedure",
+      "kind": "procedure",
+      "title": "เนื้อไม้และเปลือกไม้",
+      "statement": "เปลือกไม้คือเนื้อเยื่อด้านนอก vascular cambium ทั้งหมด กระพี้ลำเลียงน้ำ ส่วนแก่นไม้ไม่ลำเลียงน้ำแล้ว",
+      "steps": [
+        "หาชั้น vascular cambium",
+        "แยกเนื้อไม้ใหม่กับเนื้อไม้เก่า"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 36
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q36"
+      ],
+      "note": "Bark is not from the cork cambium alone. Recast on an original plate of a cut log."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.pollen_genotypes.procedure",
+      "kind": "procedure",
+      "title": "จำนวนแบบของเรณู",
+      "statement": "ยีนที่เป็น heterozygous n คู่ซึ่งแยกกันอย่างอิสระให้เซลล์สืบพันธุ์ได้ 2^n แบบ",
+      "steps": [
+        "นับคู่ที่เป็น heterozygous",
+        "ยกกำลังสอง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 111
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q111"
+      ],
+      "note": "Recast on three gene pairs drawn on chromosomes."
+    }
+  ]
+}

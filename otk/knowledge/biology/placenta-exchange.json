@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเจริญของเอ็มบริโอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.placenta_exchange.procedure",
+      "kind": "procedure",
+      "title": "การแลกเปลี่ยนสารที่รก",
+      "statement": "รกส่งสารอาหาร แลกเปลี่ยนแก๊ส และขับถ่ายของเสียให้เอ็มบริโอ โดยเลือดแม่กับเลือดเอ็มบริโอไม่ผสมกัน",
+      "steps": [
+        "แยกเลือดแม่กับเลือดเอ็มบริโอ",
+        "ดูทิศการไหลในสายสะดือ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 94
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q94"
+      ],
+      "note": "Recast on an original placenta section."
+    }
+  ]
+}

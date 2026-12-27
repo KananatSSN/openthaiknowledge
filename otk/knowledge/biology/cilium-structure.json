@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเคลื่อนที่ของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.cilium_structure.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างของซิเลีย",
+      "statement": "ไดนีนเป็นมอเตอร์โปรตีนที่ทำให้ไมโครทิวบูลในซิเลียเลื่อนผ่านกัน พารามีเซียมเคลื่อนที่ด้วยซิเลีย",
+      "steps": [
+        "หาไมโครทิวบูลแบบ 9 + 2",
+        "หาแขนที่ยื่นไปยังชุดถัดไป"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 128
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q128"
+      ],
+      "note": "Dynein also works inside most animal cells; the ciliated paramecium is the intended answer."
+    }
+  ]
+}

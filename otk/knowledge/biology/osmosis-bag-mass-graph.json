@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงสารผ่านเยื่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.osmosis_bag_mass_graph.procedure",
+      "kind": "procedure",
+      "title": "ออสโมซิสของถุงเซลโลเฟน",
+      "statement": "ถ้ามวลถุงเพิ่ม สารละลายนอกถุงเป็นไฮโพโทนิกและน้ำเข้าถุง ถ้ามวลลด สารละลายนอกถุงเป็นไฮเพอร์โทนิก",
+      "steps": [
+        "ตรวจว่าตัวละลายผ่านถุงได้หรือไม่",
+        "อ่านทิศการเปลี่ยนมวลจากกราฟแล้วเทียบความเข้มข้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 15
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q15"
+      ],
+      "note": "The falling-mass case and numerical concentrations are added."
+    }
+  ]
+}

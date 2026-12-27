@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเคลื่อนที่ของสารผ่านเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.plant_cell_tonicity.procedure",
+      "kind": "procedure",
+      "title": "เซลล์พืชในสารละลายต่างความเข้มข้น",
+      "statement": "ในสารละลาย hypotonic เซลล์พืชเต่งและผนังเซลล์จำกัดขนาดไว้ ในสารละลาย hypertonic โพรโทพลาสต์หดออกจากผนัง",
+      "steps": [
+        "ดูว่าโพรโทพลาสต์ชิดผนังหรือไม่",
+        "ประมาณปริมาตรที่เหลือ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 84
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q84"
+      ],
+      "note": "Recast on original microscope views."
+    }
+  ]
+}

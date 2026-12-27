@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบย่อยอาหาร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.intracellular_digestion.procedure",
+      "kind": "procedure",
+      "title": "การย่อยภายในเซลล์และภายนอกเซลล์",
+      "statement": "การย่อยภายในเซลล์เกิดในเวสิเคิลที่รวมกับไลโซโซม ส่วนการย่อยภายนอกเซลล์เกิดเมื่อเอนไซม์ถูกปล่อยออกหรืออยู่ที่ผิวเซลล์",
+      "steps": [
+        "หาบริเวณที่เอนไซม์พบกับสิ่งที่ถูกย่อย",
+        "ดูว่าบริเวณนั้นอยู่ในเซลล์หรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 22
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q22"
+      ],
+      "note": "The paper calls the disaccharide enzyme enterokinase, which in fact activates trypsinogen; the generator avoids it."
+    }
+  ]
+}

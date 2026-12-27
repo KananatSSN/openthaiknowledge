@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหมุนเวียนเลือด",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.blood_clotting_steps.procedure",
+      "kind": "procedure",
+      "title": "กลไกการแข็งตัวของเลือด",
+      "statement": "prothrombin เปลี่ยนเป็น thrombin แล้ว thrombin เปลี่ยน fibrinogen ที่ละลายน้ำเป็นเส้นใย fibrin",
+      "steps": [
+        "หาเอนไซม์ของปฏิกิริยาสุดท้าย",
+        "ไล่ย้อนหาสารตั้งต้นของเอนไซม์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 28
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q28"
+      ],
+      "note": ""
+    }
+  ]
+}

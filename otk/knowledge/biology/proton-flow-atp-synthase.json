@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสร้าง ATP",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.proton_flow_atp_synthase.procedure",
+      "kind": "procedure",
+      "title": "ทิศทางของโปรตอนผ่าน ATP synthase",
+      "statement": "โปรตอนสะสมในช่องระหว่างเยื่อหุ้มของไมโทคอนเดรียและในลูเมนของไทลาคอยด์ แล้วไหลผ่าน ATP synthase สู่เมทริกซ์และสโตรมา",
+      "steps": [
+        "หาด้านของเยื่อที่โซ่ถ่ายทอดอิเล็กตรอนปั๊มโปรตอนไป",
+        "ให้โปรตอนไหลกลับตามความต่างของความเข้มข้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 7
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q07"
+      ],
+      "note": "Only row C is right. Recast as reading the proton path from an original plate."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.independent_assortment.procedure",
+      "kind": "procedure",
+      "title": "แบบจำลองกฎของเมนเดล",
+      "statement": "ยีนแต่ละคู่แยกจากกัน แล้วเซลล์สืบพันธุ์แต่ละเซลล์ได้หนึ่งหน่วยจากทุกคู่",
+      "steps": [
+        "ดูว่าแต่ละคู่แยกหรือไม่",
+        "นับจำนวนคู่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 110
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q110"
+      ],
+      "note": "Recast on original boxes."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การตอบสนองของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.plant_movements.procedure",
+      "kind": "procedure",
+      "title": "การเคลื่อนไหวของพืชต่อสิ่งเร้า",
+      "statement": "การเจริญเข้าหาหรือหนีสิ่งเร้ามีทิศทางตามสิ่งเร้า ส่วนการหุบของไมยราบเกิดจากแรงดันเต่งที่พัลไวนัสและไม่มีทิศทางตามสิ่งเร้า",
+      "steps": [
+        "ระบุสิ่งเร้า",
+        "ดูว่าทิศการเคลื่อนไหวขึ้นกับทิศสิ่งเร้าหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-60-biology.pdf",
+          "item": 31
+        }
+      ],
+      "covered_by": [
+        "biology.posn2560_q31"
+      ],
+      "note": "Recast on four original panels."
+    }
+  ]
+}
