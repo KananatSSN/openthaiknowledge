@@ -11,6 +11,8 @@ from PIL import Image
 from otk.core import generate
 from otk.pictures import molecule_pictures
 from otk.pictures.registry import diagram_path
+from otk.sets._support import census_diagrams as census
+from otk.sets._support import habitat_diagrams as habitat
 from otk.sets._support import lineage_diagrams as lineage
 from otk.sets._support import thallus_diagrams as thallus
 from otk.sets._support import brood_diagrams as brood
@@ -36,7 +38,7 @@ from otk.sets._support import population_diagrams as populations
 from otk.sets._support import wood_diagrams as wood
 from otk.sets.biology.olympiad import posn2569 as sets
 
-NUMBERS = tuple(range(1, 111))
+NUMBERS = tuple(range(1, 121))
 FAMILIES = (molecules.STORE_PANELS, molecules.TAIL_PANELS, molecules.RNASE_PANELS, molecules.GLUCAN_PANELS,
             molecules.CHANGE_PANELS, scopes.VIEW_PANELS, scopes.MICROMETERS, scopes.SCOPE_PANELS,
             scopes.SKELETON_PANELS, scopes.EGG_PANELS,
@@ -75,7 +77,11 @@ FAMILIES = (molecules.STORE_PANELS, molecules.TAIL_PANELS, molecules.RNASE_PANEL
             lineage.CYCAD_PLATES, lineage.SEED_PANELS, lineage.VERTEBRATE_PANELS,
             lineage.BIRTH_PANELS, lineage.BODY_PANELS, thallus.PARTNER_PANELS,
             thallus.PROTIST_LIGHT_PANELS, thallus.ROT_PANELS, thallus.ALGA_PANELS,
-            thallus.LIVERWORT_PLATES)
+            thallus.LIVERWORT_PLATES,
+            census.FRAME_PANELS, census.SURVIVAL_GRAPHS, census.YEAST_GRAPHS,
+            census.ORCHARD_GRAPHS, census.PARTNERSHIP_PANELS, habitat.SPACING_PANELS,
+            habitat.WETLAND_PLATES, habitat.FIRE_PANELS, habitat.FOREST_PANELS,
+            habitat.BIOME_PANELS)
 #: Families that are not four parts in eight balanced orders.
 UNBALANCED = (scopes.MICROMETERS, division.MASS_GRAPHS, cloning.PCR_CARDS, populations.FLOCKS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
@@ -115,7 +121,11 @@ PANEL_STEMS = {1: sets.STORE_STEMS, 2: sets.TAIL_STEMS, 3: sets.RNASE_STEMS, 4: 
                101: sets.PARTNER_STEMS, 102: sets.PROTIST_LIGHT_STEMS, 103: sets.ROT_STEMS,
                104: sets.ALGA_STEMS, 105: sets.LIVERWORT_STEMS, 106: sets.CYCAD_STEMS,
                107: sets.SEED_STEMS, 108: sets.VERTEBRATE_STEMS, 109: sets.BIRTH_STEMS,
-               110: sets.BODY_STEMS}
+               110: sets.BODY_STEMS,
+               111: sets.FRAME_STEMS, 112: sets.SPACING_STEMS, 113: sets.SURVIVAL_STEMS,
+               114: sets.YEAST_STEMS, 115: sets.WETLAND_STEMS, 116: sets.ORCHARD_STEMS,
+               117: sets.FIRE_STEMS, 118: sets.PARTNERSHIP_STEMS, 119: sets.FOREST_STEMS,
+               120: sets.BIOME_STEMS}
 
 
 def solver(n):
@@ -373,6 +383,20 @@ def test_the_digestion_and_breath_plates_draw_what_the_solvers_say():
     assert shown(108) == "lamprey"  # ข
     assert shown(109) == "guppy"  # ค
     assert shown(110) == "false_cavity"  # ข
+    assert shown(111) == "starfish"  # ก
+    assert shown(112) == "penguins"  # ก
+    assert shown(113) == "early_loss"  # ง
+    assert shown(114) == "slow_start"  # ก
+    assert shown(115) == "stork"  # ค
+    assert shown(116) == "hawk"  # ง
+    assert shown(117) == "burnt_soil"  # ก
+    assert shown(118) == "egret_buffalo"  # ค
+    assert shown(119) == "even"  # ข
+    assert shown(120) == "rain_forest"  # ข
+    assert solver(116).paper() == ["ง"]
+    assert solver(118).paper() == ["ค"]
+    assert solver(119).paper() == ["ข"]
+    assert solver(120).paper() == ["ข"]
     assert solver(101).paper() == ["ก"]
     assert solver(102).paper() == ["ข"]
     assert solver(104).paper() == ["ข"]
@@ -426,3 +450,15 @@ def test_the_thallus_and_lineage_plates_draw_what_the_solvers_say():
         assert special in pigments
         assert sum(special in other for other in thallus.ALGAE.values()) == (2 if special == "Chl c" else 1)
     assert {animal: facts[3] for animal, facts in solver(108).FACTS.items()} == lineage.FOUR_VERTEBRATES
+
+
+def test_the_census_and_habitat_plates_draw_what_the_solvers_say():
+    assert solver(113).FACTS == {kind: tuple(round(census.survivors(kind, age), 1) for age in (10, 50, 90)) for kind in census.SURVIVALS}
+    assert solver(114).FACTS == {name: (round(census.yeast(hour)), round(census.yeast_rate(hour), 1)) for name, hour in census.YEAST_HOURS.items()}
+    # The curve is steepest near half of what the flask can hold.
+    steepest = max(range(181), key=lambda k: census.yeast_rate(k / 10)) / 10
+    assert abs(steepest - census.YEAST_HOURS["fastest"]) < 0.2 and abs(census.yeast(steepest) / census.YEAST_LIMIT - 0.5) < 0.02
+    assert solver(115).FACTS == habitat.WETLAND and solver(116).FACTS == census.ORCHARD
+    assert solver(119).FACTS == habitat.FORESTS and solver(120).FACTS == habitat.BIOMES
+    index = {name: habitat.shannon(counts) for name, counts in habitat.FORESTS.items()}
+    assert max(index, key=index.get) == "even"

@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import census_diagrams as census
+from otk.sets._support import habitat_diagrams as habitat
 from otk.sets._support import lineage_diagrams as lineage
 from otk.sets._support import thallus_diagrams as thallus
 from otk.sets._support import brood_diagrams as brood
@@ -477,6 +479,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (thallus.ROT_PANELS, "thallus_pictures:make_rotting_wood"),
     (thallus.ALGA_PANELS, "thallus_pictures:make_algal_pigments"),
     (thallus.LIVERWORT_PLATES, "thallus_pictures:make_liverwort_life"),
+    # Skeletons, survival curves, growing yeast, an orchard's food chain and close partners: census_pictures.py
+    (census.FRAME_PANELS, "census_pictures:make_skeleton_kinds"),
+    (census.SURVIVAL_GRAPHS, "census_pictures:make_survival_curves"),
+    (census.YEAST_GRAPHS, "census_pictures:make_yeast_growth"),
+    (census.ORCHARD_GRAPHS, "census_pictures:make_orchard_cascade"),
+    (census.PARTNERSHIP_PANELS, "census_pictures:make_close_partners"),
+    # Maps of spacing, a wetland's food ladder, forest fires, forest plots and biomes: habitat_pictures.py
+    (habitat.SPACING_PANELS, "habitat_pictures:make_spread_maps"),
+    (habitat.WETLAND_PLATES, "habitat_pictures:make_food_ladder"),
+    (habitat.FIRE_PANELS, "habitat_pictures:make_forest_fires"),
+    (habitat.FOREST_PANELS, "habitat_pictures:make_forest_plots"),
+    (habitat.BIOME_PANELS, "habitat_pictures:make_biome_views"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.survivorship_curves.procedure",
+      "kind": "procedure",
+      "title": "กราฟการอยู่รอดของประชากร",
+      "statement": "กราฟแบบที่ 1 ตายมากเมื่อแก่ แบบที่ 2 ตายในอัตราคงที่ แบบที่ 3 ออกลูกมากและตายมากเมื่ออายุน้อย",
+      "steps": [
+        "ดูว่าเส้นตกเร็วช่วงใด",
+        "โยงกับการเลี้ยงดูลูก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 113
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q113"
+      ],
+      "note": "Curves drawn from formulas, with a stepped fourth."
+    }
+  ]
+}

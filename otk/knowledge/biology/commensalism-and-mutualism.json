@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.commensalism_and_mutualism.procedure",
+      "kind": "procedure",
+      "title": "ความสัมพันธ์ระหว่างสิ่งมีชีวิต",
+      "statement": "ภาวะอิงอาศัยมีฝ่ายเดียวที่ได้ประโยชน์ ส่วนภาวะพึ่งพากันได้ประโยชน์ทั้งสองฝ่าย",
+      "steps": [
+        "ดูผลต่อฝ่ายแรก",
+        "ดูผลต่ออีกฝ่าย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 118
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q118"
+      ],
+      "note": "The four printed pairs, drawn."
+    }
+  ]
+}

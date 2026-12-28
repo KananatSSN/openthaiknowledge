@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.fire_fuel_and_succession.procedure",
+      "kind": "procedure",
+      "title": "ไฟป่าและการเปลี่ยนแปลงแทนที่",
+      "statement": "หลังไฟป่าที่ยังมีดิน เมล็ด และราก เกิดการแทนที่แบบทุติยภูมิ ส่วนพื้นที่ที่ไม่มีดินเกิดการแทนที่แบบปฐมภูมิ",
+      "steps": [
+        "ดูดิน",
+        "ดูเชื้อเพลิง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 117
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q117"
+      ],
+      "note": "Recast on four places."
+    }
+  ]
+}

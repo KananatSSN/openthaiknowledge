@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.species_diversity_of_forests.procedure",
+      "kind": "procedure",
+      "title": "ความหลากหลายของต้นไม้ในป่า",
+      "statement": "ความหลากหลายของสปีชีส์ขึ้นกับจำนวนชนิดและความสม่ำเสมอของแต่ละชนิด ไม่ใช่จำนวนต้นทั้งหมด",
+      "steps": [
+        "นับชนิด",
+        "เทียบสัดส่วน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 119
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q119"
+      ],
+      "note": "The paper counts species only; the drawn questions also use evenness and say so."
+    }
+  ]
+}

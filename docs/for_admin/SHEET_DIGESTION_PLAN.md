@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2569 bank — in progress, 110/120 (2026-12-29)
+### Biology POSN 2569 bank — complete, 2026-12-29
 
 - Branch: `digest/posn2569-biology`, here and in the bank repository.
-- Questions 1–110 are done; next is wave 12, questions 111–120.
+- **120/120 complete:** every question has a solver, a generator with an original plate, named mistakes and a knowledge unit. The bank entry is `generated`.
 - `docs/for_admin/sheet_digestion_biology2569.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - Run `otk/tests/test_mistakes.py` and `otk/tests/test_sheetpipe_bank.py` in every wave, besides the targeted batch.
 - Plates come in 8 balanced orders (`balanced` in `molecule_diagrams.py`), not 24: the explorer build has a 20-minute limit in CI.
@@ -4265,3 +4265,10 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Q105: spores and pollen are both haploid; ก is wrong because pollen is a small gametophyte, not a spore.
 - Eight more long stems spaced (Q23, 30, 34, 57, 69, 85, 86, 105): line length is now measured in Tahoma's own widths, not letters.
 - Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-29 — POSN 2569 biology, wave 12 (questions 111–120)
+
+- Ten solvers, generators and knowledge units on skeletons, population spacing, survival, yeast growth, poisons in food webs, top-down control, fire and succession, partnerships, species diversity and biomes.
+- Ten new plate families: `otk/pictures/census_pictures.py` (skeletons, survival curves, yeast growth, an orchard's food chain, close partners) and `otk/pictures/habitat_pictures.py` (maps of spacing, a wetland's food ladder, forest fires, forest plots, biomes).
+- Q119 compares numbers of species only; the drawn questions also use evenness and say so.
+- Full suite: 117,307 passed, 310 skipped, 1 failed: `tu3848_math` q29 (singular matrix in its cross-check), an older failure in files this branch does not touch.

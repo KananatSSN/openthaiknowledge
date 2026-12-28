@@ -74,6 +74,12 @@ from otk.sets._support.lineage_diagrams import (
 from otk.sets._support.thallus_diagrams import (
     ALGA_PANELS, LIVERWORT_PLATES, PARTNER_PANELS, PROTIST_LIGHT_PANELS, ROT_PANELS,
 )
+from otk.sets._support.census_diagrams import (
+    FRAME_PANELS, ORCHARD_GRAPHS, PARTNERSHIP_PANELS, SURVIVAL_GRAPHS, YEAST_GRAPHS,
+)
+from otk.sets._support.habitat_diagrams import (
+    BIOME_PANELS, FIRE_PANELS, FOREST_PANELS, SPACING_PANELS, WETLAND_PLATES,
+)
 from otk.sheets.posn2569_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -86,6 +92,7 @@ from otk.sheets.posn2569_biology import (
     q81, q82, q83, q84, q85, q86, q87, q88, q89, q90,
     q91, q92, q93, q94, q95, q96, q97, q98, q99, q100,
     q101, q102, q103, q104, q105, q106, q107, q108, q109, q110,
+    q111, q112, q113, q114, q115, q116, q117, q118, q119, q120,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -2242,3 +2249,193 @@ class BodyCavities(_Base):
             110, BODY_STEMS[case], spec, q110.solve(case=case, parts=spec.parts),
             "ดูว่ามีชั้นมีโซเดิร์มหรือไม่ และชั้นนั้นหุ้มทางเดินอาหารด้วยหรือไม่",
             "ความหลากหลายของสิ่งมีชีวิต", "ภาพตัดขวางลำตัวสัตว์สี่แบบ A ถึง D แสดงเนื้อเยื่อสามสี")
+
+
+FRAME_STEMS = {
+    "plates": "ภาพแสดงโครงร่างของสัตว์สี่ชนิด ภาพใดมีโครงร่างแข็งภายในเป็นแผ่นเล็ก ๆ อยู่ใต้ผิวหนัง",
+    "outside": "ภาพแสดงโครงร่างของสัตว์สี่ชนิด ภาพใดมีโครงร่างแข็งภายนอก ซึ่งต้องลอกคราบเมื่อโตขึ้น",
+    "fluid": "ภาพแสดงโครงร่างของสัตว์สี่ชนิด ภาพใดใช้ของเหลวในลำตัวเป็นโครงร่าง",
+    "bones": "ภาพแสดงโครงร่างของสัตว์สี่ชนิด ภาพใดมีกระดูกสันหลังเป็นแกนของร่างกาย",
+}
+
+
+@question_type("biology.posn2569_q111", display_name={"th": "โครงร่างของสัตว์"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class SkeletonKinds(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FRAME_PANELS), rng.choice(tuple(FRAME_STEMS))
+        return _panel(
+            111, FRAME_STEMS[case], spec, q111.solve(case=case, parts=spec.parts),
+            "ดูว่าส่วนแข็งอยู่ใต้ผิวหนังหรือหุ้มอยู่ด้านนอก",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพดาวทะเล ปู ไส้เดือนดิน และปลา A ถึง D แสดงโครงร่าง")
+
+
+SPACING_STEMS = {
+    "even": "ภาพแสดงตำแหน่งของสิ่งมีชีวิตในพื้นที่ มองจากด้านบน ภาพใดเป็นการกระจายตัวแบบสม่ำเสมอ เพราะแต่ละคู่ปกป้องรังของตน",
+    "random": "ภาพแสดงตำแหน่งของสิ่งมีชีวิตในพื้นที่ มองจากด้านบน ภาพใดเป็นการกระจายตัวแบบสุ่ม",
+    "herd": "ภาพแสดงตำแหน่งของสิ่งมีชีวิตในพื้นที่ มองจากด้านบน ภาพใดเป็นการกระจายตัวแบบกลุ่ม ที่เกิดจากพฤติกรรมทางสังคม",
+    "water": "ภาพแสดงตำแหน่งของสิ่งมีชีวิตในพื้นที่ มองจากด้านบน ภาพใดเป็นการกระจายตัวตามแหล่งน้ำ",
+}
+
+
+@question_type("biology.posn2569_q112", display_name={"th": "การกระจายตัวของประชากร"},
+               level=LEVEL, subject=SUBJECT, topic="ประชากร")
+class SpreadMaps(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SPACING_PANELS), rng.choice(tuple(SPACING_STEMS))
+        return _panel(
+            112, SPACING_STEMS[case], spec, q112.solve(case=case, parts=spec.parts),
+            "ดูระยะห่างระหว่างแต่ละตัวหรือแต่ละต้น",
+            "ประชากร", "แผนที่สี่ภาพ A ถึง D แสดงตำแหน่งของเพนกวิน ช้าง ดอกไม้ และต้นไม้")
+
+
+SURVIVAL_STEMS = {
+    "early": "กราฟแสดงการอยู่รอดของสัตว์สี่ชนิดที่อายุต่างกัน หมายเลขใดเป็นสัตว์ที่ออกลูกครั้งละมาก แต่ตายมากตั้งแต่อายุน้อย",
+    "care": "กราฟแสดงการอยู่รอดของสัตว์สี่ชนิดที่อายุต่างกัน หมายเลขใดเป็นสัตว์ที่ดูแลลูกขณะลูกอายุน้อย",
+    "steady": "กราฟแสดงการอยู่รอดของสัตว์สี่ชนิดที่อายุต่างกัน หมายเลขใดมีอัตราการตายคงที่ตลอดอายุขัย",
+    "steps": "กราฟแสดงการอยู่รอดของสัตว์สี่ชนิดที่อายุต่างกัน หมายเลขใดตายมากเป็นช่วง ๆ เช่น ขณะลอกคราบ",
+}
+
+
+@question_type("biology.posn2569_q113", display_name={"th": "กราฟการอยู่รอดของประชากร"},
+               level=LEVEL, subject=SUBJECT, topic="ประชากร")
+class SurvivalCurves(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SURVIVAL_GRAPHS), rng.choice(tuple(SURVIVAL_STEMS))
+        return _numbered(
+            113, SURVIVAL_STEMS[case], spec, q113.solve(case=case, parts=spec.parts),
+            "เส้นที่ลดลงเร็วหมายถึงตายมากในช่วงอายุนั้น แกนตั้งเป็นมาตราส่วนลอการิทึม",
+            "ประชากร", "กราฟการอยู่รอดสี่เส้น หมายเลข 1 ถึง 4")
+
+
+YEAST_STEMS = {
+    "few": "กราฟแสดงการเติบโตของประชากรยีสต์ในขวดเพาะ หมายเลขใดประชากรเพิ่มช้า เพราะมีจำนวนเริ่มต้นน้อย",
+    "fastest": "กราฟแสดงการเติบโตของประชากรยีสต์ในขวดเพาะ หมายเลขใดมีค่า dN/dt สูงที่สุด",
+    "slowing": "กราฟแสดงการเติบโตของประชากรยีสต์ในขวดเพาะ หมายเลขใดประชากรเพิ่มช้าลง เพราะใกล้ถึงขีดจำกัดของขวด",
+    "level": "กราฟแสดงการเติบโตของประชากรยีสต์ในขวดเพาะ หมายเลขใดมีค่า dN/dt ใกล้ศูนย์ เพราะอัตราการเกิดใกล้เคียงกับอัตราการตาย",
+}
+
+
+@question_type("biology.posn2569_q114", display_name={"th": "การเติบโตของประชากรยีสต์"},
+               level=LEVEL, subject=SUBJECT, topic="ประชากร")
+class YeastGrowth(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(YEAST_GRAPHS), rng.choice(tuple(YEAST_STEMS))
+        return _numbered(
+            114, YEAST_STEMS[case], spec, q114.solve(case=case, parts=spec.parts),
+            "dN/dt คือความชันของกราฟ",
+            "ประชากร", "กราฟจำนวนยีสต์รูปตัวเอส มีหมายเลข 1 ถึง 4 และภาพขวดเพาะ")
+
+
+WETLAND_STEMS = {
+    "top": "ภาพแสดงสายใยอาหารในพื้นที่ชุ่มน้ำ จุดแดงคือสาร X ที่สลายตัวยากและละลายในไขมัน หมายเลขใดมีความเข้มข้นของสาร X สูงที่สุด",
+    "maker": "ภาพแสดงสายใยอาหารในพื้นที่ชุ่มน้ำ จุดแดงคือสาร X ที่สลายตัวยากและละลายในไขมัน หมายเลขใดเป็นผู้ผลิต ซึ่งมีสาร X น้อยที่สุด",
+    "grazer": "ภาพแสดงสายใยอาหารในพื้นที่ชุ่มน้ำ จุดแดงคือสาร X ที่สลายตัวยากและละลายในไขมัน หมายเลขใดเป็นผู้บริโภคลำดับที่หนึ่ง",
+    "second": "ภาพแสดงสายใยอาหารในพื้นที่ชุ่มน้ำ จุดแดงคือสาร X ที่สลายตัวยากและละลายในไขมัน หมายเลขใดได้รับสาร X จากผู้บริโภคลำดับที่หนึ่ง และถูกผู้ล่าอื่นกินต่อ",
+}
+
+
+@question_type("biology.posn2569_q115", display_name={"th": "การสะสมสารพิษในสายใยอาหาร"},
+               level=LEVEL, subject=SUBJECT, topic="ทรัพยากรและสิ่งแวดล้อม")
+class FoodLadder(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WETLAND_PLATES), rng.choice(tuple(WETLAND_STEMS))
+        return _numbered(
+            115, WETLAND_STEMS[case], spec, q115.solve(case=case, parts=spec.parts),
+            "สาร X ถูกส่งต่อตามลูกศรและไม่ถูกขับออก จึงเข้มข้นขึ้นทุกลำดับขั้น",
+            "ทรัพยากรและสิ่งแวดล้อม", "ภาพพื้นที่ชุ่มน้ำมีสาหร่าย หอย ปลา และนกปากห่าง หมายเลข 1 ถึง 4")
+
+
+ORCHARD_STEMS = {
+    "hawk": "กราฟแสดงจำนวนสัตว์ในสวนมะม่วงหลังเริ่มอนุรักษ์เหยี่ยว หมายเลขใดคือเหยี่ยว ซึ่งควบคุมสัตว์อื่นจากบนลงล่าง (top-down)",
+    "lizard": "กราฟแสดงจำนวนสัตว์ในสวนมะม่วงหลังเริ่มอนุรักษ์เหยี่ยว หมายเลขใดคือกิ้งก่า ซึ่งถูกเหยี่ยวล่าโดยตรง",
+    "ladybird": "กราฟแสดงจำนวนสัตว์ในสวนมะม่วงหลังเริ่มอนุรักษ์เหยี่ยว หมายเลขใดคือด้วงเต่าลาย ซึ่งมีผู้ล่าน้อยลง",
+    "mealybug": "กราฟแสดงจำนวนสัตว์ในสวนมะม่วงหลังเริ่มอนุรักษ์เหยี่ยว หมายเลขใดคือเพลี้ยแป้ง ซึ่งเปลี่ยนแปลงช้าที่สุด",
+}
+
+
+@question_type("biology.posn2569_q116", display_name={"th": "การควบคุมจากผู้ล่าในห่วงโซ่อาหาร"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class OrchardCascade(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ORCHARD_GRAPHS), rng.choice(tuple(ORCHARD_STEMS))
+        return _numbered(
+            116, ORCHARD_STEMS[case], spec, q116.solve(case=case, parts=spec.parts),
+            "เมื่อผู้ล่าเพิ่ม เหยื่อจะลด แล้วเหยื่อของเหยื่อจะเพิ่ม",
+            "ระบบนิเวศ", "ห่วงโซ่อาหารในสวนมะม่วงและกราฟจำนวนสัตว์สี่เส้น หมายเลข 1 ถึง 4")
+
+
+FIRE_STEMS = {
+    "secondary": "ภาพแสดงพื้นที่สี่แห่ง ภาพใดจะเกิดการเปลี่ยนแปลงแทนที่แบบทุติยภูมิ (secondary succession)",
+    "primary": "ภาพแสดงพื้นที่สี่แห่ง ภาพใดจะเกิดการเปลี่ยนแปลงแทนที่แบบปฐมภูมิ (primary succession)",
+    "fuel": "ภาพแสดงพื้นที่สี่แห่ง ภาพใดเสี่ยงต่อไฟป่ารุนแรงที่สุด เพราะมีเชื้อเพลิงสะสมมาก",
+    "light": "ภาพแสดงพื้นที่สี่แห่ง ภาพใดเป็นป่าเต็งรังที่มีไฟอ่อน ๆ เป็นประจำ พื้นป่าจึงโล่ง",
+}
+
+
+@question_type("biology.posn2569_q117", display_name={"th": "ไฟป่าและการเปลี่ยนแปลงแทนที่"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class ForestFires(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FIRE_PANELS), rng.choice(tuple(FIRE_STEMS))
+        return _panel(
+            117, FIRE_STEMS[case], spec, q117.solve(case=case, parts=spec.parts),
+            "ดูว่ายังมีดิน เมล็ด และรากเหลืออยู่หรือไม่ และดูปริมาณเชื้อเพลิง",
+            "ระบบนิเวศ", "ภาพพื้นที่สี่แห่ง A ถึง D หลังไฟป่า หลังภูเขาไฟระเบิด และป่าสองแบบ")
+
+
+PARTNERSHIP_STEMS = {
+    "odd": "ภาพแสดงสิ่งมีชีวิตที่อยู่ร่วมกัน ภาพใดฝ่ายหนึ่งได้ประโยชน์ ส่วนอีกฝ่ายไม่ได้และไม่เสียประโยชน์",
+    "lichen": "ภาพแสดงสิ่งมีชีวิตที่อยู่ร่วมกัน ภาพใดฝ่ายหนึ่งสังเคราะห์ด้วยแสงให้ อีกฝ่ายให้ที่อยู่และความชื้น",
+    "ants": "ภาพแสดงสิ่งมีชีวิตที่อยู่ร่วมกัน ภาพใดฝ่ายหนึ่งให้น้ำหวาน อีกฝ่ายช่วยป้องกันแมลงกินใบ",
+    "termite": "ภาพแสดงสิ่งมีชีวิตที่อยู่ร่วมกัน ภาพใดฝ่ายหนึ่งช่วยย่อยเซลลูโลสให้อีกฝ่าย",
+}
+
+
+@question_type("biology.posn2569_q118", display_name={"th": "ความสัมพันธ์ระหว่างสิ่งมีชีวิต"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class ClosePartners(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PARTNERSHIP_PANELS), rng.choice(tuple(PARTNERSHIP_STEMS))
+        return _panel(
+            118, PARTNERSHIP_STEMS[case], spec, q118.solve(case=case, parts=spec.parts),
+            "ถามทีละฝ่ายว่าได้ประโยชน์ เสียประโยชน์ หรือไม่มีผล",
+            "ระบบนิเวศ", "ภาพนกยางกับควาย ไลเคน มดกับต้นไม้ และปลวก A ถึง D")
+
+
+FOREST_STEMS = {
+    "even": "ภาพแสดงต้นไม้ 4 ชนิดในป่าสี่แห่ง ภาพใดมีความหลากหลายสูงที่สุด เพราะมีครบทุกชนิดในจำนวนเท่ากัน",
+    "three": "ภาพแสดงต้นไม้ 4 ชนิดในป่าสี่แห่ง ภาพใดมีจำนวนชนิดน้อยที่สุด แม้มีจำนวนต้นมากที่สุด",
+    "ruled": "ภาพแสดงต้นไม้ 4 ชนิดในป่าสี่แห่ง ภาพใดมีครบ 4 ชนิด แต่ชนิดเดียวมีมากกว่าครึ่งของทั้งหมด",
+    "forty": "ภาพแสดงต้นไม้ 4 ชนิดในป่าสี่แห่ง ภาพใดมีชนิดที่พบมากที่สุดเป็นร้อยละ 40 ของทั้งหมด",
+}
+
+
+@question_type("biology.posn2569_q119", display_name={"th": "ความหลากหลายของต้นไม้ในป่า"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class ForestPlots(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FOREST_PANELS), rng.choice(tuple(FOREST_STEMS))
+        return _panel(
+            119, FOREST_STEMS[case], spec, q119.solve(case=case, parts=spec.parts),
+            "นับทั้งจำนวนชนิดและสัดส่วนของแต่ละชนิด",
+            "ระบบนิเวศ", "ภาพต้นไม้สี่ชนิดสี่สีในป่าสี่แห่ง A ถึง D")
+
+
+BIOME_STEMS = {
+    "rain": "ภาพแสดงไบโอมบนบก พร้อมอุณหภูมิเฉลี่ยและปริมาณน้ำฝนต่อปี ภาพใดเป็นป่าดิบชื้น ซึ่งมีไม้ต้นเขียวตลอดปีหลายชั้น",
+    "savanna": "ภาพแสดงไบโอมบนบก พร้อมอุณหภูมิเฉลี่ยและปริมาณน้ำฝนต่อปี ภาพใดเป็นสะวันนา ซึ่งเป็นทุ่งหญ้าเขตร้อนที่มีต้นไม้กระจายอยู่",
+    "leaves": "ภาพแสดงไบโอมบนบก พร้อมอุณหภูมิเฉลี่ยและปริมาณน้ำฝนต่อปี ภาพใดเป็นป่าผลัดใบเขตอบอุ่น",
+    "grass": "ภาพแสดงไบโอมบนบก พร้อมอุณหภูมิเฉลี่ยและปริมาณน้ำฝนต่อปี ภาพใดเป็นทุ่งหญ้าเขตอบอุ่น",
+}
+
+
+@question_type("biology.posn2569_q120", display_name={"th": "ไบโอมบนบก"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class BiomeViews(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BIOME_PANELS), rng.choice(tuple(BIOME_STEMS))
+        return _panel(
+            120, BIOME_STEMS[case], spec, q120.solve(case=case, parts=spec.parts),
+            "แยกเขตร้อนกับเขตอบอุ่นด้วยอุณหภูมิ แล้วดูปริมาณน้ำฝน",
+            "ระบบนิเวศ", "ภาพไบโอมสี่แบบ A ถึง D พร้อมอุณหภูมิและน้ำฝน")

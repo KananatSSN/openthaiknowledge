@@ -4371,6 +4371,16 @@ SCIENCE_POSN_BIOLOGY_KEYS = frozenset({
     "biology.posn2569_q108",
     "biology.posn2569_q109",
     "biology.posn2569_q110",
+    "biology.posn2569_q111",
+    "biology.posn2569_q112",
+    "biology.posn2569_q113",
+    "biology.posn2569_q114",
+    "biology.posn2569_q115",
+    "biology.posn2569_q116",
+    "biology.posn2569_q117",
+    "biology.posn2569_q118",
+    "biology.posn2569_q119",
+    "biology.posn2569_q120",
 })
 SCIENCE_PLACEMENTS.update({
     "biology.posn2560_q01": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "โครงสร้างของเซลล์", "outside_scope"),
@@ -4613,6 +4623,16 @@ SCIENCE_PLACEMENTS.update({
     "biology.posn2569_q108": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความหลากหลายของสิ่งมีชีวิต", "outside_scope"),
     "biology.posn2569_q109": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความหลากหลายของสิ่งมีชีวิต", "outside_scope"),
     "biology.posn2569_q110": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความหลากหลายของสิ่งมีชีวิต", "outside_scope"),
+    "biology.posn2569_q111": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความหลากหลายของสิ่งมีชีวิต", "outside_scope"),
+    "biology.posn2569_q112": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ประชากร", "outside_scope"),
+    "biology.posn2569_q113": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ประชากร", "outside_scope"),
+    "biology.posn2569_q114": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ประชากร", "outside_scope"),
+    "biology.posn2569_q115": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ทรัพยากรและสิ่งแวดล้อม", "outside_scope"),
+    "biology.posn2569_q116": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบนิเวศ", "outside_scope"),
+    "biology.posn2569_q117": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบนิเวศ", "outside_scope"),
+    "biology.posn2569_q118": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบนิเวศ", "outside_scope"),
+    "biology.posn2569_q119": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบนิเวศ", "outside_scope"),
+    "biology.posn2569_q120": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบนิเวศ", "outside_scope"),
 })
 
 # Reviewed waves of the POSN 2560–2562 chemistry papers; school indicators
