@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "กล้องจุลทรรศน์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.objective_and_brightness.procedure",
+      "kind": "procedure",
+      "title": "กำลังขยายกับความสว่างของภาพ",
+      "statement": "เลนส์กำลังขยายสูงให้ภาพใหญ่ขึ้น พื้นที่ที่เห็นแคบลง และภาพมืดลง จึงต้องเปิดไดอะแฟรมให้กว้างขึ้น",
+      "steps": [
+        "ดูการเปลี่ยนขนาดของเซลล์",
+        "ดูการเปลี่ยนความสว่าง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 6
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q06"
+      ],
+      "note": "Recast on original views beside a 10x view; the brightness steps are illustrative."
+    }
+  ]
+}

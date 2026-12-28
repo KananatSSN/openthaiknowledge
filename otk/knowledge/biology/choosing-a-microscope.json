@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "กล้องจุลทรรศน์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.choosing_a_microscope.procedure",
+      "kind": "procedure",
+      "title": "การเลือกใช้กล้องจุลทรรศน์",
+      "statement": "กล้องเชิงประกอบใช้แสงผ่านตัวอย่างบาง สเตอริโอดูวัตถุทั้งชิ้น SEM ดูพื้นผิวสามมิติ TEM ดูโครงสร้างภายในเซลล์",
+      "steps": [
+        "ดูว่าภาพเป็นสีจริงหรือขาวดำ",
+        "ดูว่าเห็นพื้นผิวหรือเห็นภายใน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 8
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q08"
+      ],
+      "note": "Recast on four original images; TEM added."
+    }
+  ]
+}

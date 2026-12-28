@@ -48,6 +48,8 @@ from otk.sets._support import hormone_diagrams as hormone
 from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
+from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import molecule_diagrams as molecules
 from otk.sets._support import gene_diagrams as genes
 from otk.sets._support import homeostasis_diagrams as homeostasis
 from otk.sets._support import nerve_diagrams as nerves
@@ -321,6 +323,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (movement.CILIUM_PLATES, "movement_pictures:make_cilium_section"),
     (movement.MOVER_PANELS, "movement_pictures:make_animal_movement"),
     (movement.SCENT_PANELS, "movement_pictures:make_scent_signals"),
+    # Glucose stores, membranes, proteins and polysaccharides: molecule_pictures.py
+    (molecules.STORE_PANELS, "molecule_pictures:make_glucose_stores"),
+    (molecules.TAIL_PANELS, "molecule_pictures:make_membrane_tails"),
+    (molecules.RNASE_PANELS, "molecule_pictures:make_rnase_states"),
+    (molecules.GLUCAN_PANELS, "molecule_pictures:make_straw_polymers"),
+    (molecules.CHANGE_PANELS, "molecule_pictures:make_protein_changes"),
+    # Views, scales, microscope images, the cytoskeleton and egg cells: microscope_pictures.py
+    (microscope.VIEW_PANELS, "microscope_pictures:make_field_views"),
+    (microscope.MICROMETERS, "microscope_pictures:make_micrometer"),
+    (microscope.SCOPE_PANELS, "microscope_pictures:make_microscope_images"),
+    (microscope.SKELETON_PANELS, "microscope_pictures:make_cytoskeleton_jobs"),
+    (microscope.EGG_PANELS, "microscope_pictures:make_egg_cell_stages"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

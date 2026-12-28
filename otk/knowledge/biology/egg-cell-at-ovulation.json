@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแบ่งเซลล์แบบไมโอซิส",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.egg_cell_at_ovulation.procedure",
+      "kind": "procedure",
+      "title": "ระยะของเซลล์ไข่มนุษย์",
+      "statement": "เซลล์ที่ตกไข่คือ secondary oocyte ที่หยุดในเมทาเฟส II มีโครโมโซมชุดเดียว แต่ละแท่งมีสองโครมาทิด",
+      "steps": [
+        "นับ polar body",
+        "ดูว่าฮอมอโลกัสโครโมโซมยังเข้าคู่กันหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 10
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q10"
+      ],
+      "note": "Recast on four original stages; human egg spindles are drawn without centrioles."
+    }
+  ]
+}

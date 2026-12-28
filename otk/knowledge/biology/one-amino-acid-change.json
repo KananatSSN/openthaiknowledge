@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารอินทรีย์ในสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.one_amino_acid_change.procedure",
+      "kind": "procedure",
+      "title": "ผลของการเปลี่ยนกรดแอมิโนหนึ่งหน่วย",
+      "statement": "ลำดับกรดแอมิโนกำหนดการพับตัว การเปลี่ยนที่กระทบรูปร่างของช่องจับทำให้โปรตีนเสียหน้าที่ แต่บางตำแหน่งไม่มีผล",
+      "steps": [
+        "เทียบลำดับว่าต่างกันกี่หน่วย",
+        "ดูว่าสารตั้งต้นยังเข้าช่องได้หรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 5
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q05"
+      ],
+      "note": "Recast on four original mutants."
+    }
+  ]
+}

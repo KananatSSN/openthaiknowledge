@@ -4261,6 +4261,16 @@ SCIENCE_POSN_BIOLOGY_KEYS = frozenset({
     "biology.posn2560_q128",
     "biology.posn2560_q129",
     "biology.posn2560_q130",
+    "biology.posn2569_q01",
+    "biology.posn2569_q02",
+    "biology.posn2569_q03",
+    "biology.posn2569_q04",
+    "biology.posn2569_q05",
+    "biology.posn2569_q06",
+    "biology.posn2569_q07",
+    "biology.posn2569_q08",
+    "biology.posn2569_q09",
+    "biology.posn2569_q10",
 })
 SCIENCE_PLACEMENTS.update({
     "biology.posn2560_q01": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "โครงสร้างของเซลล์", "outside_scope"),
@@ -4393,6 +4403,16 @@ SCIENCE_PLACEMENTS.update({
     "biology.posn2560_q128": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การเคลื่อนที่ของสิ่งมีชีวิต", "outside_scope"),
     "biology.posn2560_q129": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การเคลื่อนที่ของสิ่งมีชีวิต", "outside_scope"),
     "biology.posn2560_q130": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พฤติกรรมของสัตว์", "outside_scope"),
+    "biology.posn2569_q01": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สารอินทรีย์ในสิ่งมีชีวิต", "outside_scope"),
+    "biology.posn2569_q02": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "เยื่อหุ้มเซลล์", "outside_scope"),
+    "biology.posn2569_q03": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สารอินทรีย์ในสิ่งมีชีวิต", "outside_scope"),
+    "biology.posn2569_q04": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สารอินทรีย์ในสิ่งมีชีวิต", "outside_scope"),
+    "biology.posn2569_q05": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สารอินทรีย์ในสิ่งมีชีวิต", "outside_scope"),
+    "biology.posn2569_q06": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กล้องจุลทรรศน์", "outside_scope"),
+    "biology.posn2569_q07": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กล้องจุลทรรศน์", "outside_scope"),
+    "biology.posn2569_q08": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "กล้องจุลทรรศน์", "outside_scope"),
+    "biology.posn2569_q09": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "โครงสร้างของเซลล์", "outside_scope"),
+    "biology.posn2569_q10": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การแบ่งเซลล์แบบไมโอซิส", "outside_scope"),
 })
 
 # Reviewed waves of the POSN 2560–2562 chemistry papers; school indicators

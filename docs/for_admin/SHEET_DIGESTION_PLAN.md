@@ -59,6 +59,14 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
+### Biology POSN 2569 bank — in progress, 10/120 (2026-12-29)
+
+- Branch: `digest/posn2569-biology`, here and in the bank repository.
+- Questions 1–10 are done; next is wave 2, questions 11–20.
+- `docs/for_admin/sheet_digestion_biology2569.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
+- Run `otk/tests/test_mistakes.py` and `otk/tests/test_sheetpipe_bank.py` in every wave, besides the targeted batch.
+- Plates come in 8 balanced orders (`balanced` in `molecule_diagrams.py`), not 24: the explorer build has a 20-minute limit in CI.
+
 ### Biology POSN 2560 bank — complete, 2026-12-25
 
 - Branch: `digest/posn2560-biology`, here and in the bank repository.
@@ -4172,3 +4180,12 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Paper problem: q128's ค (earthworm) can be argued, as dynein also works inside most animal cells; ข (paramecium) is recorded.
 - Full suite on the finished paper: 105,161 passed, 272 skipped, 3 failed. Two were fixed and their test files rerun: the finished paper's bank note still said PARTIAL, and q51's mistake keys had capital letters (now lower case; its golden hash was re-recorded, its stems and choices are unchanged). The third, `tu3848_math` q29 (singular matrix), predates this paper and is still open.
 - `test_mistakes.py` is not in the per-wave batch, so q51's keys went unnoticed from wave 6; run it whenever a wave adds named mistakes.
+
+### 2026-12-29 — POSN 2569 biology, wave 1 (questions 1–10)
+
+- New paper: 120 questions, no answer key found. The text layer is readable; tables and figures were read from rendered pages.
+- Ten solvers, generators and knowledge units on organic molecules, membranes, microscopes, the cytoskeleton and egg cells.
+- Ten new plate families: `otk/pictures/molecule_pictures.py` (glucose stores, membrane tails, ribonuclease, straw polysaccharides, protein changes) and `otk/pictures/microscope_pictures.py` (fields of view, micrometer scales, microscope images, cytoskeleton, egg cells).
+- Paper problem: q7 numbers its stage scale 0 to 100 but draws 20 small divisions; only the 20 give a printed option (ค, 75 µm).
+- Cue audit: q7's answer was usually the second-smallest number; its wrong choices now fall on both sides. All ten are clear.
+- Targeted batch run; the full suite was not, as no shared code changed.

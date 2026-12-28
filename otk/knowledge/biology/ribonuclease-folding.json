@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารอินทรีย์ในสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.ribonuclease_folding.procedure",
+      "kind": "procedure",
+      "title": "การคลายตัวและพับตัวของ ribonuclease",
+      "statement": "urea ทำลายพันธะไฮโดรเจนและแรงที่ช่วยพับ β-mercaptoethanol รีดิวซ์พันธะไดซัลไฟด์ ลำดับกรดแอมิโนกำหนดรูปร่างสามมิติ",
+      "steps": [
+        "ดูว่ามีสารใดอยู่ขณะที่พันธะไดซัลไฟด์เกิด",
+        "ถ้ายังมี urea พันธะจะจับคู่แบบสุ่ม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 3
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q03"
+      ],
+      "note": "Recast on four original drawings; disulfide bonds hold tertiary, not secondary, structure."
+    }
+  ]
+}
