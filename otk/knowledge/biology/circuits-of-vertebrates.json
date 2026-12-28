@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหมุนเวียนเลือด",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.circuits_of_vertebrates.procedure",
+      "kind": "procedure",
+      "title": "ระบบหมุนเวียนเลือดของสัตว์มีกระดูกสันหลัง",
+      "statement": "ปลามีวงจรเดียว สัตว์สะเทินน้ำสะเทินบกมีเวนตริเคิลเดียว สัตว์เลื้อยคลานมีผนังกั้นไม่สมบูรณ์ สัตว์ปีกและสัตว์เลี้ยงลูกด้วยน้ำนมมีหัวใจสี่ห้องสมบูรณ์",
+      "steps": [
+        "นับห้องหัวใจ",
+        "ดูอวัยวะแลกเปลี่ยนแก๊ส"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 73
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q73"
+      ],
+      "note": "Redrawn, not copied. Crocodiles, the exception among reptiles, are left out."
+    }
+  ]
+}

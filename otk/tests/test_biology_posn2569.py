@@ -11,6 +11,9 @@ from PIL import Image
 from otk.core import generate
 from otk.pictures import molecule_pictures
 from otk.pictures.registry import diagram_path
+from otk.sets._support import circuit_diagrams as circuit
+from otk.sets._support import defence_diagrams as defence
+from otk.sets._support import kidney_diagrams as kidney
 from otk.sets._support import breath_diagrams as breath
 from otk.sets._support import digestion_diagrams as digestion
 from otk.sets._support import chloroplast_diagrams as chloroplast
@@ -27,7 +30,7 @@ from otk.sets._support import population_diagrams as populations
 from otk.sets._support import wood_diagrams as wood
 from otk.sets.biology.olympiad import posn2569 as sets
 
-NUMBERS = tuple(range(1, 71))
+NUMBERS = tuple(range(1, 81))
 FAMILIES = (molecules.STORE_PANELS, molecules.TAIL_PANELS, molecules.RNASE_PANELS, molecules.GLUCAN_PANELS,
             molecules.CHANGE_PANELS, scopes.VIEW_PANELS, scopes.MICROMETERS, scopes.SCOPE_PANELS,
             scopes.SKELETON_PANELS, scopes.EGG_PANELS,
@@ -50,7 +53,11 @@ FAMILIES = (molecules.STORE_PANELS, molecules.TAIL_PANELS, molecules.RNASE_PANEL
             breath.GILL_PANELS, breath.PH_GRAPHS, breath.BREATHING_PANELS,
             breath.BIRD_PLATES, breath.SYSTEM_PANELS, digestion.GUT_PANELS,
             digestion.INTESTINE_PLATES, digestion.GASTRIN_PANELS, digestion.JUICE_PANELS,
-            digestion.PROTEASE_PLATES)
+            digestion.PROTEASE_PLATES,
+            circuit.FLOW_PANELS, circuit.VOLUME_PANELS, circuit.CIRCUIT_PANELS,
+            circuit.LYMPH_PLATES, defence.SKIN_PLATES, defence.IMMUNE_PANELS,
+            defence.ANTIBODY_GRAPHS, kidney.HANDLING_PANELS, kidney.DUCT_PLATES,
+            kidney.FLUID_PANELS)
 #: Families that are not four parts in eight balanced orders.
 UNBALANCED = (scopes.MICROMETERS, division.MASS_GRAPHS, cloning.PCR_CARDS, populations.FLOCKS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
@@ -74,7 +81,11 @@ PANEL_STEMS = {1: sets.STORE_STEMS, 2: sets.TAIL_STEMS, 3: sets.RNASE_STEMS, 4: 
                61: sets.GUT_STEMS, 62: sets.INTESTINE_STEMS, 63: sets.GASTRIN_STEMS,
                64: sets.JUICE_STEMS, 65: sets.PROTEASE_STEMS, 66: sets.GILL_STEMS,
                67: sets.PH_STEMS, 68: sets.BREATHING_STEMS, 69: sets.BIRD_STEMS,
-               70: sets.SYSTEM_STEMS}
+               70: sets.SYSTEM_STEMS,
+               71: sets.FLOW_STEMS, 72: sets.VOLUME_STEMS, 73: sets.CIRCUIT_STEMS,
+               74: sets.LYMPH_STEMS, 75: sets.SKIN_STEMS, 76: sets.IMMUNE_STEMS,
+               77: sets.ANTIBODY_STEMS, 78: sets.HANDLING_STEMS, 79: sets.DUCT_STEMS,
+               80: sets.FLUID_STEMS}
 
 
 def solver(n):
@@ -290,9 +301,29 @@ def test_the_digestion_and_breath_plates_draw_what_the_solvers_say():
     assert solver(61).FACTS == digestion.GUTS and solver(63).FACTS == digestion.GASTRIN_CASES
     assert solver(64).FACTS == digestion.DUODENUM_TESTS and solver(68).FACTS == breath.BREATHING
     assert solver(70).FACTS == breath.BLOOD_SYSTEMS and breath.DEAD_SPACE == 150
+    assert shown(71) == "capillary"  # ง
+    assert shown(72) == "exercise"  # ง
+    assert shown(73) == "bird"  # ง
+    assert shown(74) == "lymph_capillary"  # ก
+    assert shown(75) == "neutrophil"  # ก
+    assert shown(76) == "cytotoxic_t"  # ข
+    assert shown(77) == "antiserum"  # ก
+    assert shown(78) == "part_taken_back"  # ก
+    assert shown(79) == "channel"  # ง
+    assert shown(80) == "creatinine"  # ค
+    assert solver(78).paper() == ["ก"]
     for name, ((w0, w1, b0, b1), opposite) in breath.GILLS.items():
         assert solver(66).FACTS[name] == (w0, w1, b0, b1, opposite)
         assert w0 - w1 == b1 - b0                          # equal flows: what the water loses the blood gains
     assert {volume * rate for volume, rate in breath.BREATHING.values()} == {6000}
     ends = {name: values[-1] - values[0] for name, values in breath.PH_CURVES.items()}
     assert ends["fast_deep"] > 0 > ends["too_shallow"] and ends["quiet"] == ends["fast_then_normal"] == 0
+
+
+def test_the_circuit_defence_and_kidney_plates_draw_what_the_solvers_say():
+    assert solver(72).FACTS == circuit.HEART_VOLUMES and solver(73).FACTS == circuit.CIRCUITS
+    assert solver(78).FACTS == kidney.HANDLING and solver(80).FACTS == kidney.FLUID_LEVELS
+    curves = defence.ANTIBODY_CURVES
+    assert curves["antiserum"][1] > 0 == curves["one_vaccine"][1]
+    assert curves["two_vaccines"][:6] == curves["one_vaccine"][:6]
+    assert max(curves["two_vaccines"]) > 3 * max(curves["one_vaccine"])

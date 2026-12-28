@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การรักษาดุลยภาพของร่างกาย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.adh_and_water_channels.procedure",
+      "kind": "procedure",
+      "title": "ADH กับการดูดน้ำกลับ",
+      "statement": "ADH จับตัวรับที่เซลล์ท่อรวม ทำให้ช่องน้ำย้ายไปที่เยื่อด้านในท่อ น้ำถูกดูดกลับมากขึ้นและปัสสาวะเข้มข้นขึ้น",
+      "steps": [
+        "หาจุดที่ ADH จับ",
+        "ไล่ไปจนถึงช่องน้ำ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 79
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q79"
+      ],
+      "note": "Recast on one cell of the collecting duct."
+    }
+  ]
+}

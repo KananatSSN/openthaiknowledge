@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การรักษาดุลยภาพของร่างกาย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.blocking_glucose_uptake_in_kidney.procedure",
+      "kind": "procedure",
+      "title": "การกรองและการดูดกลับของหน่วยไต",
+      "statement": "เมื่อยับยั้ง SGLT กลูโคสถูกดูดกลับน้อยลงจึงพบในปัสสาวะ ส่วนอัลบูมินไม่ถูกกรอง และครีเอทินีนไม่ถูกดูดกลับเช่นเดิม",
+      "steps": [
+        "ดูว่าสารถูกกรองหรือไม่",
+        "ดูว่าถูกดูดกลับเท่าใด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 78
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q78"
+      ],
+      "note": "Creatinine is also secreted a little; the stem says 'close to'."
+    }
+  ]
+}

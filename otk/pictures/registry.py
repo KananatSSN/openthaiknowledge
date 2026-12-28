@@ -49,6 +49,9 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import circuit_diagrams as circuit
+from otk.sets._support import defence_diagrams as defence
+from otk.sets._support import kidney_diagrams as kidney
 from otk.sets._support import breath_diagrams as breath
 from otk.sets._support import digestion_diagrams as digestion
 from otk.sets._support import chloroplast_diagrams as chloroplast
@@ -419,6 +422,19 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (digestion.GASTRIN_PANELS, "digestion_pictures:make_gastrin_cases"),
     (digestion.JUICE_PANELS, "digestion_pictures:make_pancreatic_juice"),
     (digestion.PROTEASE_PLATES, "digestion_pictures:make_protease_cascade"),
+    # Blood flow, heart volumes, vertebrate circuits and lymph: circuit_pictures.py
+    (circuit.FLOW_PANELS, "circuit_pictures:make_blood_flows"),
+    (circuit.VOLUME_PANELS, "circuit_pictures:make_heart_volumes"),
+    (circuit.CIRCUIT_PANELS, "circuit_pictures:make_vertebrate_circuits"),
+    (circuit.LYMPH_PLATES, "circuit_pictures:make_lymph_route"),
+    # Inflamed skin, immune cells and antibody levels: defence_pictures.py
+    (defence.SKIN_PLATES, "defence_pictures:make_inflamed_skin"),
+    (defence.IMMUNE_PANELS, "defence_pictures:make_immune_cells"),
+    (defence.ANTIBODY_GRAPHS, "defence_pictures:make_antibody_levels"),
+    # Nephron handling, the collecting duct, and plasma, filtrate and urine: kidney_pictures.py
+    (kidney.HANDLING_PANELS, "kidney_pictures:make_nephron_handling"),
+    (kidney.DUCT_PLATES, "kidney_pictures:make_collecting_duct"),
+    (kidney.FLUID_PANELS, "kidney_pictures:make_fluid_levels"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

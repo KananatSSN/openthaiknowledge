@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การรักษาดุลยภาพของร่างกาย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.plasma_filtrate_and_urine.procedure",
+      "kind": "procedure",
+      "title": "พลาสมา ของเหลวที่กรองได้ และปัสสาวะ",
+      "statement": "โปรตีนไม่ผ่านการกรอง กลูโคสถูกดูดกลับหมด ส่วนครีเอทินีนไม่ถูกดูดกลับจึงเข้มข้นที่สุดในปัสสาวะ",
+      "steps": [
+        "ดูของเหลวที่กรองได้",
+        "เทียบปัสสาวะกับพลาสมา"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 80
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q80"
+      ],
+      "note": "Rounded values; the creatinine panel has its own scale."
+    }
+  ]
+}

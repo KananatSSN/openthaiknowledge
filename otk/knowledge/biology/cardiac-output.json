@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหมุนเวียนเลือด",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.cardiac_output.procedure",
+      "kind": "procedure",
+      "title": "ปริมาตรเลือดที่หัวใจสูบฉีดต่อนาที",
+      "statement": "cardiac output เท่ากับ stroke volume คูณอัตราการเต้นของหัวใจ และ stroke volume ลดลงเมื่อเลือดกลับเข้าหัวใจน้อย",
+      "steps": [
+        "หา stroke volume จากกราฟ",
+        "คูณอัตราการเต้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 72
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q72"
+      ],
+      "note": "Volumes are typical values, rounded."
+    }
+  ]
+}

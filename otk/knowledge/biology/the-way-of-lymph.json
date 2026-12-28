@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหมุนเวียนเลือด",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.the_way_of_lymph.procedure",
+      "kind": "procedure",
+      "title": "ทางเดินของน้ำเหลือง",
+      "statement": "หลอดน้ำเหลืองฝอยรับของเหลวและโปรตีนที่ออกจากเลือด ส่งผ่านต่อมน้ำเหลือง แล้วคืนสู่หลอดเลือดเวน",
+      "steps": [
+        "หาจุดที่ของเหลวออกจากเลือด",
+        "ไล่ทางกลับ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 74
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q74"
+      ],
+      "note": "Recast on an original route map."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบภูมิคุ้มกัน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.antiserum_and_vaccine.procedure",
+      "kind": "procedure",
+      "title": "แอนติบอดีจากเซรุ่มและวัคซีน",
+      "statement": "เซรุ่มคือแอนติบอดีที่ plasma cell ของสัตว์อื่นสร้าง ให้ผลทันทีแต่ลดลงเร็ว วัคซีนกระตุ้นให้ร่างกายสร้างแอนติบอดีและเซลล์ความจำ",
+      "steps": [
+        "ดูว่าแอนติบอดีสูงทันทีหรือไม่",
+        "ดูผลของเข็มที่สอง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 77
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q77"
+      ],
+      "note": "Recast on antibody curves; the curves are schematic."
+    }
+  ]
+}
