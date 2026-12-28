@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เนื้อเยื่อและโครงสร้างของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.cells_of_the_leaf.procedure",
+      "kind": "procedure",
+      "title": "เซลล์ชนิดต่าง ๆ ในใบ",
+      "statement": "เซลล์คุม ขน และ subsidiary cell อยู่ในเอพิเดอร์มิส ส่วน bundle sheath cell ล้อมมัดท่อลำเลียงภายในใบ",
+      "steps": [
+        "หาตำแหน่งของเซลล์",
+        "บอกเนื้อเยื่อ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 47
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q47"
+      ],
+      "note": "Recast on a leaf section."
+    }
+  ]
+}

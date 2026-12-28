@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.embryo_sac_stages.procedure",
+      "kind": "procedure",
+      "title": "การเจริญของถุงเอ็มบริโอ",
+      "statement": "เมกะสปอร์แบ่งนิวเคลียสแบบไมโทซิส 3 ครั้งได้ 8 นิวเคลียส แล้วแบ่งเป็น 7 เซลล์ เพราะเซลล์กลางมี 2 นิวเคลียส",
+      "steps": [
+        "นับนิวเคลียส",
+        "นับเซลล์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 41
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q41"
+      ],
+      "note": "Recast on four stages; the 2560 plate shows only the mature sac."
+    }
+  ]
+}

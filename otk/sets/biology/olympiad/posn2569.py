@@ -29,11 +29,18 @@ from otk.sets._support.cloning_diagrams import (
 from otk.sets._support.population_diagrams import (
     BARRIER_PANELS, COUPLE_PANELS, FLOCKS, GENOTYPE_PANELS, LIMB_PANELS, PET_PANELS,
 )
+from otk.sets._support.botany_diagrams import (
+    MERISTEM_PLATES, ORIGIN_PANELS, POLLEN_PLATES, SAC_PANELS, SIDE_ROOT_PLATES,
+)
+from otk.sets._support.wood_diagrams import (
+    CELL_PANELS, LEAF_CELL_PLATES, RING_PLATES, SECONDARY_PLATES, STEM_PANELS,
+)
 from otk.sheets.posn2569_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
     q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
     q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
+    q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -860,3 +867,193 @@ class GenotypeBars(_Base):
             40, GENOTYPE_STEMS[case], spec, q40.solve(case=case, parts=spec.parts),
             "หา q จากร้อยละของ tt แล้วตรวจว่า Tt เท่ากับ 2pq หรือไม่",
             "พันธุศาสตร์ประชากร", "แผนภูมิแท่งจีโนไทป์ TT Tt และ tt ของประชากรสี่กลุ่ม A ถึง D")
+
+
+SAC_STAGE_STEMS = {
+    "mature": "ภาพแสดงการเจริญของถุงเอ็มบริโอในออวุล ภาพใดเป็นถุงเอ็มบริโอที่เจริญเต็มที่ มี 7 เซลล์ 8 นิวเคลียส",
+    "two mitoses": "ภาพแสดงการเจริญของถุงเอ็มบริโอในออวุล ภาพใดเกิดหลังนิวเคลียสของเมกะสปอร์แบ่งแบบไมโทซิสครบ 2 ครั้ง",
+    "three mitoses, no walls": "ภาพแสดงการเจริญของถุงเอ็มบริโอในออวุล ภาพใดเกิดหลังนิวเคลียสแบ่งแบบไมโทซิสครบ 3 ครั้ง แต่ยังไม่แบ่งเป็นเซลล์ย่อย",
+    "after meiosis": "ภาพแสดงการเจริญของถุงเอ็มบริโอในออวุล ภาพใดเกิดหลังไมโอซิสสิ้นสุด โดยเหลือเมกะสปอร์ที่ทำหน้าที่ได้เพียงเซลล์เดียว",
+}
+
+
+@question_type("biology.posn2569_q41", display_name={"th": "การเจริญของถุงเอ็มบริโอ"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืชดอก")
+class SacStages(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SAC_PANELS), rng.choice(tuple(SAC_STAGE_STEMS))
+        return _panel(
+            41, SAC_STAGE_STEMS[case], spec, q41.solve(case=case, parts=spec.parts),
+            "นับนิวเคลียสก่อน แล้วดูว่ามีเยื่อแบ่งเป็นเซลล์แล้วหรือยัง",
+            "การสืบพันธุ์ของพืชดอก", "ภาพออวุลสี่ระยะ A ถึง D แสดงจำนวนนิวเคลียสในถุงเอ็มบริโอ")
+
+
+ORIGIN_STEMS = {
+    "multiple": "ภาพแสดงดอกและผลที่เกิดขึ้น ภาพใดเป็นผลรวม (multiple fruit)",
+    "aggregate": "ภาพแสดงดอกและผลที่เกิดขึ้น ภาพใดเป็นผลกลุ่ม (aggregate fruit)",
+    "simple": "ภาพแสดงดอกและผลที่เกิดขึ้น ภาพใดเป็นผลเดี่ยวที่เกิดจากดอกเดี่ยว",
+    "many simple": "ภาพแสดงดอกและผลที่เกิดขึ้น ภาพใดเกิดจากช่อดอก แต่แต่ละดอกให้ผลเดี่ยวแยกจากกัน",
+}
+
+
+@question_type("biology.posn2569_q42", display_name={"th": "จากดอกสู่ผลแบบต่าง ๆ"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืชดอก")
+class FruitOrigins(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ORIGIN_PANELS), rng.choice(tuple(ORIGIN_STEMS))
+        return _panel(
+            42, ORIGIN_STEMS[case], spec, q42.solve(case=case, parts=spec.parts),
+            "นับจำนวนดอก แล้วนับเกสรเพศเมียในแต่ละดอก และดูว่าผลย่อยเชื่อมกันหรือไม่",
+            "การสืบพันธุ์ของพืชดอก", "ภาพดอกกับผลสี่แบบ A ถึง D")
+
+
+POLLEN_STEMS = {
+    "two cells of pollen": "ขั้นตอนหมายเลขใดเป็นไมโทซิสที่ให้ generative cell และ tube cell",
+    "halves": "ขั้นตอนหมายเลขใดลดจำนวนชุดโครโมโซมลงครึ่งหนึ่ง",
+    "two sperm": "ขั้นตอนหมายเลขใดเป็นไมโทซิสที่ให้สเปิร์ม 2 เซลล์",
+    "no division": "ขั้นตอนหมายเลขใดเกิดหลังการถ่ายเรณู โดยไม่มีการแบ่งนิวเคลียส",
+}
+
+
+@question_type("biology.posn2569_q43", display_name={"th": "การเกิดเรณูและสเปิร์มของพืชดอก"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืชดอก")
+class PollenSteps(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(POLLEN_PLATES), rng.choice(tuple(POLLEN_STEMS))
+        return _numbered(
+            43, POLLEN_STEMS[case], spec, q43.solve(case=case, parts=spec.parts),
+            "นับนิวเคลียสก่อนและหลังลูกศรแต่ละเส้น แล้วดูจำนวนชุดโครโมโซม",
+            "การสืบพันธุ์ของพืชดอก", "แผนภาพการเกิดเรณู การงอกหลอดเรณู และสเปิร์ม ลูกศรหมายเลข 1 ถึง 4")
+
+
+MERISTEM_STEMS = {
+    "only in the grass": "เนื้อเยื่อเจริญหมายเลขใดพบในหญ้าแต่ไม่พบในไม้ต้นใบเลี้ยงคู่",
+    "only in the tree": "เนื้อเยื่อเจริญหมายเลขใดพบในไม้ต้นใบเลี้ยงคู่แต่ไม่พบในหญ้า",
+    "new leaves": "เนื้อเยื่อเจริญหมายเลขใดสร้างใบใหม่และตาข้าง",
+    "longer roots": "เนื้อเยื่อเจริญหมายเลขใดทำให้รากยาวลงไปในดิน",
+}
+
+
+@question_type("biology.posn2569_q44", display_name={"th": "ตำแหน่งของเนื้อเยื่อเจริญ"},
+               level=LEVEL, subject=SUBJECT, topic="เนื้อเยื่อและโครงสร้างของพืช")
+class MeristemPlaces(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MERISTEM_PLATES), rng.choice(tuple(MERISTEM_STEMS))
+        return _numbered(
+            44, MERISTEM_STEMS[case], spec, q44.solve(case=case, parts=spec.parts),
+            "ถามว่าเนื้อเยื่อเจริญนั้นทำให้พืชยาวขึ้นหรืออ้วนขึ้น และพืชชนิดใดมีการเติบโตทุติยภูมิ",
+            "เนื้อเยื่อและโครงสร้างของพืช", "ภาพหญ้าและไม้ต้น ส่วนสีส้มคือเนื้อเยื่อเจริญ มีหมายเลข 1 ถึง 4")
+
+
+SIDE_ROOT_STEMS = {
+    "side root": "ภาพแสดงรากตัดตามขวางขณะสร้างรากแขนง เนื้อเยื่อหมายเลขใดแบ่งเซลล์แล้วพัฒนาเป็นเนื้อเยื่อเจริญปลายรากของรากแขนง",
+    "suberin band": "ภาพแสดงรากตัดตามขวางขณะสร้างรากแขนง เนื้อเยื่อหมายเลขใดมีแถบแคสพาเรียนกั้นการลำเลียงน้ำทางผนังเซลล์",
+    "root hairs": "ภาพแสดงรากตัดตามขวางขณะสร้างรากแขนง เนื้อเยื่อหมายเลขใดมีเซลล์ที่ยื่นออกเป็นขนราก",
+    "stores food": "ภาพแสดงรากตัดตามขวางขณะสร้างรากแขนง เนื้อเยื่อหมายเลขใดเป็นพาเรงคิมาหลายชั้นที่สะสมอาหาร",
+}
+
+
+@question_type("biology.posn2569_q45", display_name={"th": "จุดกำเนิดของรากแขนง"},
+               level=LEVEL, subject=SUBJECT, topic="เนื้อเยื่อและโครงสร้างของพืช")
+class SideRoot(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SIDE_ROOT_PLATES), rng.choice(tuple(SIDE_ROOT_STEMS))
+        return _numbered(
+            45, SIDE_ROOT_STEMS[case], spec, q45.solve(case=case, parts=spec.parts),
+            "ไล่ชั้นจากนอกเข้าใน แล้วดูว่ารากแขนงเริ่มงอกจากชั้นใด",
+            "เนื้อเยื่อและโครงสร้างของพืช", "ภาพตัดขวางของรากที่มีรากแขนงแทงออก มีหมายเลข 1 ถึง 4")
+
+
+SECONDARY_STEMS = {
+    "living, from cork cambium": "ภาพแสดงลำต้นที่มีการเติบโตทุติยภูมิ หมายเลขใดเป็นพาเรงคิมาที่มีชีวิตและเกิดจาก cork cambium (phellogen)",
+    "dead, from cork cambium": "ภาพแสดงลำต้นที่มีการเติบโตทุติยภูมิ หมายเลขใดเป็นเซลล์ที่ตายเมื่อเจริญเต็มที่และเกิดจาก cork cambium (phellogen)",
+    "carries sugar": "ภาพแสดงลำต้นที่มีการเติบโตทุติยภูมิ หมายเลขใดเกิดจาก vascular cambium และลำเลียงน้ำตาล",
+    "carries water": "ภาพแสดงลำต้นที่มีการเติบโตทุติยภูมิ หมายเลขใดเกิดจาก vascular cambium และลำเลียงน้ำ",
+}
+
+
+@question_type("biology.posn2569_q46", display_name={"th": "เนื้อเยื่อจากการเติบโตทุติยภูมิ"},
+               level=LEVEL, subject=SUBJECT, topic="เนื้อเยื่อและโครงสร้างของพืช")
+class SecondaryTissues(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SECONDARY_PLATES), rng.choice(tuple(SECONDARY_STEMS))
+        return _numbered(
+            46, SECONDARY_STEMS[case], spec, q46.solve(case=case, parts=spec.parts),
+            "แคมเบียมแต่ละวงสร้างเซลล์ออกด้านนอกและเข้าด้านใน ดูว่าหมายเลขนั้นอยู่ด้านใดของวงใด",
+            "เนื้อเยื่อและโครงสร้างของพืช", "ภาพตัดขวางของเปลือกและเนื้อไม้ มีเนื้อเยื่อหมายเลข 1 ถึง 4")
+
+
+LEAF_CELL_STEMS = {
+    "not epidermis": "เซลล์หมายเลขใดไม่ได้อยู่ในเนื้อเยื่อเอพิเดอร์มิส",
+    "opens the pore": "เซลล์หมายเลขใดเปลี่ยนความเต่งแล้วทำให้ปากใบเปิดหรือปิด",
+    "sticks out": "เซลล์หมายเลขใดยื่นจากผิวใบ ช่วยลดการสูญเสียน้ำและป้องกันแมลง",
+    "beside the guard cells": "เซลล์หมายเลขใดคือ subsidiary cell",
+}
+
+
+@question_type("biology.posn2569_q47", display_name={"th": "เซลล์ชนิดต่าง ๆ ในใบ"},
+               level=LEVEL, subject=SUBJECT, topic="เนื้อเยื่อและโครงสร้างของพืช")
+class LeafCells(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LEAF_CELL_PLATES), rng.choice(tuple(LEAF_CELL_STEMS))
+        return _numbered(
+            47, LEAF_CELL_STEMS[case], spec, q47.solve(case=case, parts=spec.parts),
+            "ดูว่าเซลล์นั้นอยู่ที่ผิวใบหรืออยู่ภายในใบ",
+            "เนื้อเยื่อและโครงสร้างของพืช", "ภาพตัดขวางของใบ มีเซลล์หมายเลข 1 ถึง 4")
+
+
+STEM_STEMS = {
+    "scattered": "ภาพตัดขวางของลำต้น สีแดงคือไซเล็ม สีน้ำเงินคือโฟลเอ็ม ภาพใดเป็นลำต้นพืชใบเลี้ยงเดี่ยวที่มีมัดท่อลำเลียงกระจายทั่วเนื้อเยื่อพื้น",
+    "ring": "ภาพตัดขวางของลำต้น สีแดงคือไซเล็ม สีน้ำเงินคือโฟลเอ็ม ภาพใดเป็นลำต้นพืชใบเลี้ยงคู่ที่ยังไม่มีการเติบโตทุติยภูมิ",
+    "thickened": "ภาพตัดขวางของลำต้น สีแดงคือไซเล็ม สีน้ำเงินคือโฟลเอ็ม ภาพใดเป็นลำต้นที่ vascular cambium สร้างไซเล็มทุติยภูมิแล้วหลายปี",
+    "hollow": "ภาพตัดขวางของลำต้น สีแดงคือไซเล็ม สีน้ำเงินคือโฟลเอ็ม ภาพใดเป็นลำต้นพืชใบเลี้ยงเดี่ยวที่กลางลำต้นกลวง เช่น ไผ่",
+}
+
+
+@question_type("biology.posn2569_q48", display_name={"th": "ลำต้นพืชใบเลี้ยงเดี่ยวและใบเลี้ยงคู่"},
+               level=LEVEL, subject=SUBJECT, topic="เนื้อเยื่อและโครงสร้างของพืช")
+class StemKinds(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(STEM_PANELS), rng.choice(tuple(STEM_STEMS))
+        return _panel(
+            48, STEM_STEMS[case], spec, q48.solve(case=case, parts=spec.parts),
+            "ดูการเรียงของมัดท่อลำเลียง และดูว่ามีวงเนื้อไม้หรือช่องว่างกลางลำต้นหรือไม่",
+            "เนื้อเยื่อและโครงสร้างของพืช", "ภาพตัดขวางของลำต้นสี่แบบ A ถึง D")
+
+
+RING_STEMS = {
+    "dry season": "ภาพเนื้อไม้จากกล้องจุลทรรศน์ ต้นไม้นี้โตมากหรือน้อยตามปริมาณน้ำ หมายเลขใดชี้เซลล์ที่ vascular cambium สร้างในฤดูแล้ง",
+    "wet season": "ภาพเนื้อไม้จากกล้องจุลทรรศน์ ต้นไม้นี้โตมากหรือน้อยตามปริมาณน้ำ หมายเลขใดชี้เซลล์ที่ vascular cambium สร้างในฤดูฝน",
+    "driest year": "ภาพเนื้อไม้จากกล้องจุลทรรศน์ ต้นไม้นี้โตมากหรือน้อยตามปริมาณน้ำ วงปีหมายเลขใดเกิดในปีที่แล้งที่สุด",
+    "wettest year": "ภาพเนื้อไม้จากกล้องจุลทรรศน์ ต้นไม้นี้โตมากหรือน้อยตามปริมาณน้ำ วงปีหมายเลขใดเกิดในปีที่มีฝนมากที่สุด",
+}
+
+
+@question_type("biology.posn2569_q49", display_name={"th": "การอ่านวงปี"},
+               level=LEVEL, subject=SUBJECT, topic="เนื้อเยื่อและโครงสร้างของพืช")
+class YearRings(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(RING_PLATES), rng.choice(tuple(RING_STEMS))
+        return _numbered(
+            49, RING_STEMS[case], spec, q49.solve(case=case, parts=spec.parts),
+            "น้ำมากทำให้เซลล์ไซเล็มใหญ่และวงปีกว้าง น้ำน้อยให้ผลตรงข้าม",
+            "เนื้อเยื่อและโครงสร้างของพืช", "ภาพเนื้อไม้หกวงปีเรียงจากไส้ไม้ถึงเปลือก มีหมายเลข 1 ถึง 4")
+
+
+CONDUCTING_STEMS = {
+    "open ends": "ภาพใดเป็นเซลล์ที่ลำเลียงน้ำ ไม่มีชีวิตเมื่อเจริญเต็มที่ และมีผนังด้านปลายเปิดถึงกัน",
+    "through pits": "ภาพใดเป็นเซลล์ลำเลียงน้ำที่ปลายแหลม และน้ำผ่านระหว่างเซลล์ทางรูพรุนเท่านั้น",
+    "stores food": "ภาพใดเป็นเซลล์ในไซเล็มที่ยังมีชีวิตและสะสมแป้ง",
+    "carries sugar": "ภาพใดเป็นเซลล์ที่ลำเลียงน้ำตาลโดยมีเซลล์ข้างเคียงช่วย",
+}
+
+
+@question_type("biology.posn2569_q50", display_name={"th": "เซลล์ในเนื้อเยื่อลำเลียง"},
+               level=LEVEL, subject=SUBJECT, topic="เนื้อเยื่อและโครงสร้างของพืช")
+class ConductingCells(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CELL_PANELS), rng.choice(tuple(CONDUCTING_STEMS))
+        return _panel(
+            50, CONDUCTING_STEMS[case], spec, q50.solve(case=case, parts=spec.parts),
+            "ดูว่าเซลล์มีนิวเคลียสหรือไซโทพลาซึมหรือไม่ และปลายเซลล์เปิดหรือปิด",
+            "เนื้อเยื่อและโครงสร้างของพืช", "ภาพเซลล์พืชสี่แบบ A ถึง D")

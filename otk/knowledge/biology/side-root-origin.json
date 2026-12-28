@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เนื้อเยื่อและโครงสร้างของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.side_root_origin.procedure",
+      "kind": "procedure",
+      "title": "จุดกำเนิดของรากแขนง",
+      "statement": "รากแขนงเกิดจากเพริไซเคิลที่กลับมาแบ่งเซลล์ แล้วแทงผ่านเอนโดเดอร์มิส คอร์เทกซ์ และเอพิเดอร์มิส",
+      "steps": [
+        "ไล่ชั้นของราก",
+        "หาชั้นที่รากแขนงเริ่ม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 45
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q45"
+      ],
+      "note": "Recast on an original root section."
+    }
+  ]
+}

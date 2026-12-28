@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import botany_diagrams as botany
+from otk.sets._support import wood_diagrams as wood
 from otk.sets._support import cloning_diagrams as cloning
 from otk.sets._support import population_diagrams as populations
 from otk.sets._support import chromosome_diagrams as chromosomes
@@ -377,6 +379,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (populations.FLOCKS, "population_pictures:make_sheep_flock"),
     (populations.BARRIER_PANELS, "population_pictures:make_species_barriers"),
     (populations.GENOTYPE_PANELS, "population_pictures:make_genotype_bars"),
+    # Embryo sac stages, flowers to fruits, pollen, meristems and a side root: botany_pictures.py
+    (botany.SAC_PANELS, "botany_pictures:make_sac_stages"),
+    (botany.ORIGIN_PANELS, "botany_pictures:make_fruit_origins"),
+    (botany.POLLEN_PLATES, "botany_pictures:make_pollen_steps"),
+    (botany.MERISTEM_PLATES, "botany_pictures:make_meristem_places"),
+    (botany.SIDE_ROOT_PLATES, "botany_pictures:make_side_root"),
+    # Secondary tissues, leaf cells, stems, year rings and conducting cells: wood_pictures.py
+    (wood.SECONDARY_PLATES, "wood_pictures:make_secondary_tissues"),
+    (wood.LEAF_CELL_PLATES, "wood_pictures:make_leaf_cells"),
+    (wood.STEM_PANELS, "wood_pictures:make_stem_kinds"),
+    (wood.RING_PLATES, "wood_pictures:make_year_rings"),
+    (wood.CELL_PANELS, "wood_pictures:make_conducting_cells"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

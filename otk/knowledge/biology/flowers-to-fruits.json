@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.flowers_to_fruits.procedure",
+      "kind": "procedure",
+      "title": "จากดอกสู่ผลแบบต่าง ๆ",
+      "statement": "ผลเดี่ยวเกิดจากเกสรเพศเมียหนึ่งอัน ผลกลุ่มจากหลายอันในดอกเดียว ผลรวมจากหลายดอกที่เชื่อมกัน",
+      "steps": [
+        "นับดอก",
+        "นับเกสรเพศเมียในแต่ละดอก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 42
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q42"
+      ],
+      "note": "A bunch of separate simple fruits added as a contrast."
+    }
+  ]
+}

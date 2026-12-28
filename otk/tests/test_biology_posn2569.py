@@ -11,6 +11,7 @@ from PIL import Image
 from otk.core import generate
 from otk.pictures import molecule_pictures
 from otk.pictures.registry import diagram_path
+from otk.sets._support import botany_diagrams as botany
 from otk.sets._support import chromosome_diagrams as chromosomes
 from otk.sets._support import cloning_diagrams as cloning
 from otk.sets._support import cross_diagrams as crosses
@@ -19,9 +20,10 @@ from otk.sets._support import microscope_diagrams as scopes
 from otk.sets._support import molecule_diagrams as molecules
 from otk.sets._support import pathway_diagrams as pathways
 from otk.sets._support import population_diagrams as populations
+from otk.sets._support import wood_diagrams as wood
 from otk.sets.biology.olympiad import posn2569 as sets
 
-NUMBERS = tuple(range(1, 41))
+NUMBERS = tuple(range(1, 51))
 FAMILIES = (molecules.STORE_PANELS, molecules.TAIL_PANELS, molecules.RNASE_PANELS, molecules.GLUCAN_PANELS,
             molecules.CHANGE_PANELS, scopes.VIEW_PANELS, scopes.MICROMETERS, scopes.SCOPE_PANELS,
             scopes.SKELETON_PANELS, scopes.EGG_PANELS,
@@ -33,7 +35,10 @@ FAMILIES = (molecules.STORE_PANELS, molecules.TAIL_PANELS, molecules.RNASE_PANEL
             crosses.FRUIT_PANELS, crosses.GRID_PANELS, crosses.RATIO_PANELS, crosses.FLY_PANELS,
             cloning.PCR_CARDS, cloning.GEL_PLATES, cloning.PLASMID_PLATES, cloning.MAP_PANELS,
             populations.COUPLE_PANELS, populations.PET_PANELS, populations.LIMB_PANELS, populations.FLOCKS,
-            populations.BARRIER_PANELS, populations.GENOTYPE_PANELS)
+            populations.BARRIER_PANELS, populations.GENOTYPE_PANELS,
+            botany.SAC_PANELS, botany.ORIGIN_PANELS, botany.POLLEN_PLATES, botany.MERISTEM_PLATES,
+            botany.SIDE_ROOT_PLATES, wood.SECONDARY_PLATES, wood.LEAF_CELL_PLATES, wood.STEM_PANELS,
+            wood.RING_PLATES, wood.CELL_PANELS)
 #: Families that are not four parts in eight balanced orders.
 UNBALANCED = (scopes.MICROMETERS, division.MASS_GRAPHS, cloning.PCR_CARDS, populations.FLOCKS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
@@ -46,7 +51,10 @@ PANEL_STEMS = {1: sets.STORE_STEMS, 2: sets.TAIL_STEMS, 3: sets.RNASE_STEMS, 4: 
                23: sets.ANAPHASE_STEMS, 24: sets.GENE_STEMS, 26: sets.STALL_STEMS, 27: sets.FRUIT_STEMS,
                28: sets.GRID_STEMS, 29: sets.RATIO_STEMS, 30: sets.FLY_STEMS, 31: sets.COUPLE_STEMS,
                33: sets.GEL_STEMS, 34: sets.PLASMID_STEMS, 35: sets.PET_STEMS, 36: sets.MAP_STEMS,
-               37: sets.LIMB_STEMS, 39: sets.BARRIER_STEMS, 40: sets.GENOTYPE_STEMS}
+               37: sets.LIMB_STEMS, 39: sets.BARRIER_STEMS, 40: sets.GENOTYPE_STEMS, 41: sets.SAC_STAGE_STEMS,
+               42: sets.ORIGIN_STEMS, 43: sets.POLLEN_STEMS, 44: sets.MERISTEM_STEMS,
+               45: sets.SIDE_ROOT_STEMS, 46: sets.SECONDARY_STEMS, 47: sets.LEAF_CELL_STEMS,
+               48: sets.STEM_STEMS, 49: sets.RING_STEMS, 50: sets.CONDUCTING_STEMS}
 
 
 def solver(n):
@@ -115,6 +123,16 @@ def test_the_papers_own_answers():
     assert solver(38).ANSWER == 980                    # ค
     assert shown(39) == "short_tube"                   # ก
     assert shown(40) == "p_04"                         # ก: p = 0.4 and 48 % Tt
+    assert shown(41) == "mature"                       # ข
+    assert shown(42) == "multiple"                     # ง
+    assert shown(43) == "first_mitosis"                # ข
+    assert solver(44).paper() == ["ง"]
+    assert shown(45) == "pericycle"                    # ข
+    assert shown(46) == "phelloderm"                   # ค
+    assert shown(47) == "bundle_sheath"                # ก
+    assert shown(48) == "scattered"                    # ง
+    assert shown(49) == "late_wood"                    # ก
+    assert shown(50) == "vessel_member"                # ค
 
 
 @pytest.mark.parametrize("n", NUMBERS)
@@ -187,6 +205,8 @@ def test_solvers_and_plates_hold_the_same_numbers():
     assert solver(35).PET_STORIES == populations.PET_STORIES
     assert solver(36).RESTRICTION_MAPS == cloning.RESTRICTION_MAPS
     assert solver(40).GENOTYPES == populations.GENOTYPES
+    assert solver(41).FACTS == botany.SAC_STAGES and solver(42).FACTS == botany.FRUIT_ORIGINS
+    assert solver(49).RING_WIDTHS == wood.RING_WIDTHS
     for part, carbons in pathways.KREBS_ACIDS.items():
         assert solver(15).FACTS[part][0] == carbons
 
