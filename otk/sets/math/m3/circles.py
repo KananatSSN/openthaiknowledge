@@ -8,6 +8,7 @@ Sets moved here from: math, math_diagrams_geo, math_geometry, math_m3.
 
 from __future__ import annotations
 
+import math
 from random import Random
 
 from otk.core.content import text
@@ -295,3 +296,54 @@ class SquareCircleRadiusM3(ChoiceType):
         stem = (f"สี่เหลี่ยมจัตุรัส ABCD ยาวด้านละ {side} เซนติเมตร วงกลมวงหนึ่งผ่านจุด A และ D "
                 "และสัมผัสด้าน BC รัศมีของวงกลมยาวกี่เซนติเมตร")
         return stem, str(answer), [str(w) for w in wrongs]
+
+
+_PAPERS_PREOLYMPIAD = "openthaiknowledge-bank/mathematics/level/upper-secondary/"
+
+
+@question_type("math.incircle_right_triangle_m3", display_name={"th": "รัศมีวงกลมแนบในรูปสามเหลี่ยมมุมฉาก"},
+               level={"th": "ม.3"}, topic="วงกลม")
+class IncircleRightTriangleM3(ChoiceType):
+    """The tangents from each corner are equal, so the hypotenuse is (a − r) + (b − r) and r = (a + b − c)/2."""
+    PROVENANCE = Provenance("adapted", sources=(
+        _PAPERS_PREOLYMPIAD + "30890-2566-5.pdf, ข้อ 77", _PAPERS_PREOLYMPIAD + "30894-2568-7.pdf, ข้อ 74"))
+
+    def compose(self, rng: Random):
+        a, b, c = rng.choice(((3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29)))
+        k = 2 * rng.randint(1, 4)
+        a, b, c = a * k, b * k, c * k
+        r = (a + b - c) // 2
+        # The halving left out; the radius of the circle through the corners; area over the whole perimeter;
+        # half the shorter leg; the difference of the longer leg and the hypotenuse.
+        pool = [w for w in dict.fromkeys((2 * r, c // 2, r // 2, a // 2, c - b)) if w != r]
+        given = rng.choice((
+            f"ด้านประกอบมุมฉากยาว {a} เซนติเมตร และ {b} เซนติเมตร",
+            f"ด้านประกอบมุมฉากด้านหนึ่งยาว {a} เซนติเมตร และด้านตรงข้ามมุมฉากยาว {c} เซนติเมตร",
+        ))
+        stem = f"รูปสามเหลี่ยมมุมฉากมี{given} วงกลมที่สัมผัสด้านทั้งสามจากภายในมีรัศมียาวกี่เซนติเมตร"
+        return stem, str(r), [str(w) for w in rng.sample(pool, 3)]
+
+
+@question_type("math.tangent_secant_length_m3", display_name={"th": "เส้นสัมผัสกับเส้นตัดวงกลมจากจุดเดียวกัน"},
+               level={"th": "ม.3"}, topic="วงกลม")
+class TangentSecantLengthM3(ChoiceType):
+    """Triangles PTA and PBT are similar, so PT² = PA × PB."""
+    PROVENANCE = Provenance("adapted", sources=(_PAPERS_PREOLYMPIAD + "30890-2566-5.pdf, ข้อ 78",))
+
+    def compose(self, rng: Random):
+        while True:
+            m, j, n = 2 * rng.randint(1, 3), rng.randint(1, 5), rng.randint(2, 7)
+            if j < n and math.gcd(j, n) == 1 and m * n * n <= 150:
+                break
+        near, far, tangent = m * j * j, m * n * n, m * j * n
+        lead = ("จุด P อยู่ภายนอกวงกลม PT สัมผัสวงกลมที่ T เส้นตรงจาก P ตัดวงกลมที่ A และ B โดย A อยู่ระหว่าง P กับ B ")
+        if rng.random() < 0.5:
+            # The whole secant; the chord; halfway between PA and PB; PA added to the tangent.
+            pool = (far, far - near, (near + far) // 2, tangent + near)
+            stem, answer = lead + f"ถ้า PA = {near} หน่วย และ AB = {far - near} หน่วย PT ยาวกี่หน่วย", tangent
+        else:
+            # PB instead of AB; the tangent less PA; PA added; the tangent itself.
+            pool = (far, tangent - near, far + near, tangent)
+            stem, answer = lead + f"ถ้า PT = {tangent} หน่วย และ PA = {near} หน่วย AB ยาวกี่หน่วย", far - near
+        wrongs = [w for w in dict.fromkeys(pool) if w != answer]
+        return stem, str(answer), [str(w) for w in rng.sample(wrongs, 3)]

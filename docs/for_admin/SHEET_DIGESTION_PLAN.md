@@ -4180,3 +4180,12 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Knowledge: `sheet_digestion_wichasaman_wave4.py`. One new unit, `math.stats.data-types` (primary or secondary, quantitative or qualitative data), covered by existing sets. No new generators.
 - Readings named in docstrings: 2564/1 item 4 and 2565/1 item 20 use the printed normal table (`check` uses the exact distribution, with a wider `TOL`); 2564/1 item 29 is the population variance; 2564/1 item 30 asks for the smallest solution though only one exists; 2565/2 items 18 and 20 use quartile positions r(n + 1)/4.
 - The other วิชาสามัญ files still "new" (`19975`–`19979`, `19986`–`19990` and the `103…` scans) look like other editions of sittings already green; `4242564-2564.pdf` holds the เม.ย. 2564 Math 1 questions again.
+
+### 2026-12-29 — พรีโอลิมปิก คณิตศาสตร์, southern border provinces, 2565–2568
+
+- The four camp selection papers in the bank's upper-secondary folder are green, 340 of 340 items: `preolympiad30891_math` (2565, 80), `preolympiad30890_math` (2566, 80), `preolympiad30886_math` (2567, 100) and `preolympiad30894_math` (2568, 80). All items have four options (ก ข ค ง, written (1)–(4)). The content is ม.1–ม.3 with some ม.4–ม.5, so the sheets are filed as level `ม.3`.
+- No paper prints an answer key and no other sheet holds these questions: every answer rests on its solver, a separate check, and a second read of the transcript against the page.
+- Knowledge: `sheet_digestion_preolympiad.py` (one unit per question) and `sheet_digestion_preolympiad_sheets.py` (sheet records). Eleven new units in seven `preolympiad-*` files, mostly skills whose problem sets existed but had no unit.
+- New sets: `math.factorial_prime_power_m1` (2567/22), `math.incircle_right_triangle_m3` (2566/77, 2568/74; it also covers the older unit `math.entrance.incircle-right-triangle`) and `math.tangent_secant_length_m3` (2566/78). Checks: `test_math_bank_preolympiad.py`.
+- Defective questions, noted on the item: 2565/44, 2566/55 and 2568/20 have no fitting option; 2566/27 and 2568/42 have two; 2567/19 is not determined; 2568/19 has three wrong conclusions where one is asked for.
+- Readings chosen, also on the item: 2565/16, 2565/20, 2565/50, 2566/46, 2566/52, 2566/57, 2567/11, 2567/88, 2567/89, 2568/40, 2568/51.
