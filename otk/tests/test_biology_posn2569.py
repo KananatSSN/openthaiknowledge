@@ -11,6 +11,8 @@ from PIL import Image
 from otk.core import generate
 from otk.pictures import molecule_pictures
 from otk.pictures.registry import diagram_path
+from otk.sets._support import lineage_diagrams as lineage
+from otk.sets._support import thallus_diagrams as thallus
 from otk.sets._support import brood_diagrams as brood
 from otk.sets._support import endocrine_diagrams as endocrine
 from otk.sets._support import action_diagrams as action
@@ -34,7 +36,7 @@ from otk.sets._support import population_diagrams as populations
 from otk.sets._support import wood_diagrams as wood
 from otk.sets.biology.olympiad import posn2569 as sets
 
-NUMBERS = tuple(range(1, 101))
+NUMBERS = tuple(range(1, 111))
 FAMILIES = (molecules.STORE_PANELS, molecules.TAIL_PANELS, molecules.RNASE_PANELS, molecules.GLUCAN_PANELS,
             molecules.CHANGE_PANELS, scopes.VIEW_PANELS, scopes.MICROMETERS, scopes.SCOPE_PANELS,
             scopes.SKELETON_PANELS, scopes.EGG_PANELS,
@@ -69,7 +71,11 @@ FAMILIES = (molecules.STORE_PANELS, molecules.TAIL_PANELS, molecules.RNASE_PANEL
             brood.FERTILISING_PANELS, brood.CUCKOO_PANELS, brood.GASTRULA_PANELS,
             brood.FLY_CELL_PANELS, brood.CLAM_CHARTS, endocrine.RECEPTOR_PANELS,
             endocrine.CALCIUM_PLATES, endocrine.EGG_LINE_PANELS, endocrine.CYCLE_GRAPHS,
-            endocrine.TESTIS_PANELS)
+            endocrine.TESTIS_PANELS,
+            lineage.CYCAD_PLATES, lineage.SEED_PANELS, lineage.VERTEBRATE_PANELS,
+            lineage.BIRTH_PANELS, lineage.BODY_PANELS, thallus.PARTNER_PANELS,
+            thallus.PROTIST_LIGHT_PANELS, thallus.ROT_PANELS, thallus.ALGA_PANELS,
+            thallus.LIVERWORT_PLATES)
 #: Families that are not four parts in eight balanced orders.
 UNBALANCED = (scopes.MICROMETERS, division.MASS_GRAPHS, cloning.PCR_CARDS, populations.FLOCKS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
@@ -105,7 +111,11 @@ PANEL_STEMS = {1: sets.STORE_STEMS, 2: sets.TAIL_STEMS, 3: sets.RNASE_STEMS, 4: 
                91: sets.RECEPTOR_STEMS, 92: sets.CALCIUM_STEMS, 93: sets.EGG_LINE_STEMS,
                94: sets.CYCLE_STEMS, 95: sets.FERTILISING_STEMS, 96: sets.CUCKOO_STEMS,
                97: sets.GASTRULA_STEMS, 98: sets.TESTIS_STEMS, 99: sets.FLY_CELL_STEMS,
-               100: sets.CLAM_STEMS}
+               100: sets.CLAM_STEMS,
+               101: sets.PARTNER_STEMS, 102: sets.PROTIST_LIGHT_STEMS, 103: sets.ROT_STEMS,
+               104: sets.ALGA_STEMS, 105: sets.LIVERWORT_STEMS, 106: sets.CYCAD_STEMS,
+               107: sets.SEED_STEMS, 108: sets.VERTEBRATE_STEMS, 109: sets.BIRTH_STEMS,
+               110: sets.BODY_STEMS}
 
 
 def solver(n):
@@ -353,6 +363,21 @@ def test_the_digestion_and_breath_plates_draw_what_the_solvers_say():
     assert shown(98) == "sertoli_damage"  # ค
     assert shown(99) == "male"  # ข
     assert shown(100) == "medium"  # ค
+    assert shown(101) == "rhizobium"  # ก
+    assert shown(102) == "euglena"  # ข
+    assert shown(103) == "white_rot"  # ง
+    assert shown(104) == "red"  # ข
+    assert shown(105) == "spore"  # ก
+    assert shown(106) == "embryo"  # ง
+    assert shown(107) == "pod"  # ค
+    assert shown(108) == "lamprey"  # ข
+    assert shown(109) == "guppy"  # ค
+    assert shown(110) == "false_cavity"  # ข
+    assert solver(101).paper() == ["ก"]
+    assert solver(102).paper() == ["ข"]
+    assert solver(104).paper() == ["ข"]
+    assert solver(107).paper() == ["ค"]
+    assert solver(109).paper() == ["ค"]
     assert solver(91).paper() == ["ค"]
     assert solver(93).paper() == ["ง"]
     assert solver(99).paper() == ["ข"]
@@ -392,3 +417,12 @@ def test_the_endocrine_and_brood_plates_draw_what_the_solvers_say():
     # A male's gametes are what is left of his cell when each pair is parted.
     others, sexes = brood.FLY_CELLS["male"]
     assert {(others // 2, sex) for sex in sexes} == {brood.FLY_CELLS["x_gamete"], brood.FLY_CELLS["y_gamete"]}
+
+
+def test_the_thallus_and_lineage_plates_draw_what_the_solvers_say():
+    assert solver(103).FACTS == thallus.ROTS
+    for alga, pigments in thallus.ALGAE.items():
+        special = solver(104).FACTS[alga][0].replace("chlorophyll", "Chl").capitalize()
+        assert special in pigments
+        assert sum(special in other for other in thallus.ALGAE.values()) == (2 if special == "Chl c" else 1)
+    assert {animal: facts[3] for animal, facts in solver(108).FACTS.items()} == lineage.FOUR_VERTEBRATES

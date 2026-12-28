@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import lineage_diagrams as lineage
+from otk.sets._support import thallus_diagrams as thallus
 from otk.sets._support import brood_diagrams as brood
 from otk.sets._support import endocrine_diagrams as endocrine
 from otk.sets._support import action_diagrams as action
@@ -463,6 +465,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (endocrine.EGG_LINE_PANELS, "endocrine_pictures:make_egg_line"),
     (endocrine.CYCLE_GRAPHS, "endocrine_pictures:make_cycle_hormones"),
     (endocrine.TESTIS_PANELS, "endocrine_pictures:make_testis_cases"),
+    # A cycad seed, seeds and fruit, four vertebrates, ways of birth and body cavities: lineage_pictures.py
+    (lineage.CYCAD_PLATES, "lineage_pictures:make_cycad_seed"),
+    (lineage.SEED_PANELS, "lineage_pictures:make_seed_covers"),
+    (lineage.VERTEBRATE_PANELS, "lineage_pictures:make_four_vertebrates"),
+    (lineage.BIRTH_PANELS, "lineage_pictures:make_birth_ways"),
+    (lineage.BODY_PANELS, "lineage_pictures:make_body_cavities"),
+    # Bacteria with plants, protists, rotten wood, algal pigments and a liverwort: thallus_pictures.py
+    (thallus.PARTNER_PANELS, "thallus_pictures:make_nitrogen_partners"),
+    (thallus.PROTIST_LIGHT_PANELS, "thallus_pictures:make_light_protists"),
+    (thallus.ROT_PANELS, "thallus_pictures:make_rotting_wood"),
+    (thallus.ALGA_PANELS, "thallus_pictures:make_algal_pigments"),
+    (thallus.LIVERWORT_PLATES, "thallus_pictures:make_liverwort_life"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

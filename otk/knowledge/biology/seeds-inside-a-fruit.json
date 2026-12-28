@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.seeds_inside_a_fruit.procedure",
+      "kind": "procedure",
+      "title": "เมล็ดที่มีผลห่อหุ้ม",
+      "statement": "พืชดอกเท่านั้นที่มีเมล็ดอยู่ในผล พืชเมล็ดเปลือยมีเมล็ดแต่ไม่มีผล ส่วนเฟิร์นสร้างสปอร์",
+      "steps": [
+        "ดูว่ามีเมล็ดหรือไม่",
+        "ดูว่ามีผลหุ้มหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 107
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q107"
+      ],
+      "note": "Recast on four plants."
+    }
+  ]
+}

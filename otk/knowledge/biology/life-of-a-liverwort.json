@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.life_of_a_liverwort.procedure",
+      "kind": "procedure",
+      "title": "วัฏจักรชีวิตของลิเวอร์เวิร์ต",
+      "statement": "ลิเวอร์เวิร์ตมีแกมีโทไฟต์ (n) เป็นระยะเด่น สปอโรไฟต์ (2n) อาศัยอยู่บนแกมีโทไฟต์และสร้างสปอร์ด้วยไมโอซิส",
+      "steps": [
+        "แยกระยะ n กับ 2n",
+        "ดูว่าสิ่งใดสร้างสปอร์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 105
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q105"
+      ],
+      "note": "Spores and pollen are both haploid, so ก turns on pollen being a gametophyte, not a spore."
+    }
+  ]
+}

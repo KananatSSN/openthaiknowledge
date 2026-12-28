@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.protists_that_photosynthesise.procedure",
+      "kind": "procedure",
+      "title": "ยูแคริโอตที่สังเคราะห์ด้วยแสงได้",
+      "statement": "ยูกลีนา สไปโรไจรา วอลวอกซ์ และสาหร่ายไฟมีคลอโรพลาสต์ ส่วนราน้ำ ราเมือก อะมีบา และพารามีเซียมไม่มี",
+      "steps": [
+        "หาคลอโรพลาสต์",
+        "ดูรูปแบบการอยู่รวมกัน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 102
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q102"
+      ],
+      "note": "Recast on four drawings."
+    }
+  ]
+}

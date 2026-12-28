@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2569 bank — in progress, 100/120 (2026-12-29)
+### Biology POSN 2569 bank — in progress, 110/120 (2026-12-29)
 
 - Branch: `digest/posn2569-biology`, here and in the bank repository.
-- Questions 1–100 are done; next is wave 11, questions 101–110.
+- Questions 1–110 are done; next is wave 12, questions 111–120.
 - `docs/for_admin/sheet_digestion_biology2569.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - Run `otk/tests/test_mistakes.py` and `otk/tests/test_sheetpipe_bank.py` in every wave, besides the targeted batch.
 - Plates come in 8 balanced orders (`balanced` in `molecule_diagrams.py`), not 24: the explorer build has a 20-minute limit in CI.
@@ -4256,4 +4256,12 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten solvers, generators and knowledge units on hormone receptors, calcium, egg-cell division, the monthly cycle, fertilisation, behaviour, gastrulas, the testis, fruit-fly chromosomes and foraging.
 - Ten new plate families: `otk/pictures/endocrine_pictures.py` (receptors, calcium balance, egg-cell line, monthly cycle, testis cases) and `otk/pictures/brood_pictures.py` (places of fertilisation, cuckoo tests, gastrulas, fruit-fly cells, clam energy).
 - Q99: the caption says oocyte, but the cell shows a Y chromosome, so it is a male's; the answer (ข) does not depend on it.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-29 — POSN 2569 biology, wave 11 (questions 101–110)
+
+- Ten solvers, generators and knowledge units on bacteria, protists, fungi, algae, plant life cycles, seeds, vertebrates, birth and body cavities.
+- Ten new plate families: `otk/pictures/thallus_pictures.py` (bacteria with plants, protists, rotten wood, algal pigments, a liverwort) and `otk/pictures/lineage_pictures.py` (a cycad seed, seeds and fruit, four vertebrates, ways of birth, body cavities).
+- Q105: spores and pollen are both haploid; ก is wrong because pollen is a small gametophyte, not a spore.
+- Eight more long stems spaced (Q23, 30, 34, 57, 69, 85, 86, 105): line length is now measured in Tahoma's own widths, not letters.
 - Targeted batch run; the full suite was not, as no shared code changed.

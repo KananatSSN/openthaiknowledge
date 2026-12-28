@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.white_rot_and_brown_rot.procedure",
+      "kind": "procedure",
+      "title": "การย่อยสลายเนื้อไม้ของรา",
+      "statement": "ราไวต์รอตเป็นราที่สร้างเบซิดิโอสปอร์ ย่อยลิกนินจนเหลือเซลลูโลสสีขาว ส่วนราบราวน์รอตย่อยเซลลูโลสจนเหลือลิกนินสีน้ำตาล",
+      "steps": [
+        "อ่านกราฟลิกนิน",
+        "อ่านกราฟเซลลูโลส"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 103
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q103"
+      ],
+      "note": "Recast on rotten wood; the 2560 plate already compares spores."
+    }
+  ]
+}

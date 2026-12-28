@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.pigments_of_algae.procedure",
+      "kind": "procedure",
+      "title": "รงควัตถุของสาหร่าย",
+      "statement": "สาหร่ายสีแดงมีไฟโคบิลิน สาหร่ายสีเขียวมีคลอโรฟิลล์ บี ส่วนไดอะตอมและสาหร่ายสีน้ำตาลมีคลอโรฟิลล์ ซี",
+      "steps": [
+        "ตัดรงควัตถุที่มีเหมือนกัน",
+        "ดูรงควัตถุที่ต่าง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 104
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q104"
+      ],
+      "note": "Recast on four algae."
+    }
+  ]
+}

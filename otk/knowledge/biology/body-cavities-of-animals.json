@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.body_cavities_of_animals.procedure",
+      "kind": "procedure",
+      "title": "ช่องลำตัวของสัตว์",
+      "statement": "ช่องตัวเทียมมีมีโซเดิร์มเฉพาะใต้ผนังลำตัว ช่องตัวแท้มีมีโซเดิร์มหุ้มทั้งผนังลำตัวและทางเดินอาหาร",
+      "steps": [
+        "หาชั้นมีโซเดิร์ม",
+        "ดูช่องว่างและทางเดินอาหาร"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 110
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q110"
+      ],
+      "note": "Recast on four cross-sections."
+    }
+  ]
+}
