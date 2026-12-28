@@ -116,6 +116,9 @@
     },
     {
      "tag": "สมาคมคณิตฯ ม.ปลาย (พ.ย. 2567/5)"
+    },
+    {
+     "tag": "วิชาสามัญ คณิตศาสตร์ 1 (มี.ค. 2565/24)"
     }
    ],
    "note": "Found in the ฟังก์ชัน folder; its set was built with that chapter (math_bank_functions.py)",

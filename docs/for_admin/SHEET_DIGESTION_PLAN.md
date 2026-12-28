@@ -4172,3 +4172,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Paper problem: q128's ค (earthworm) can be argued, as dynein also works inside most animal cells; ข (paramecium) is recorded.
 - Full suite on the finished paper: 105,161 passed, 272 skipped, 3 failed. Two were fixed and their test files rerun: the finished paper's bank note still said PARTIAL, and q51's mistake keys had capital letters (now lower case; its golden hash was re-recorded, its stems and choices are unchanged). The third, `tu3848_math` q29 (singular matrix), predates this paper and is still open.
 - `test_mistakes.py` is not in the per-wave batch, so q51's keys went unnoticed from wave 6; run it whenever a wave adds named mistakes.
+
+### 2026-12-29 — วิชาสามัญ คณิตศาสตร์ 1/2, OneClickMath edition, wave 4: เม.ย. 2564 and มี.ค. 2565
+
+- The last three วิชาสามัญ papers in the bank's upper-secondary folder are green, 90 of 90 items, level `ม.6`: `wichasaman19980_math` (Math 1, เม.ย. 2564), `wichasaman19981_math` (Math 1, มี.ค. 2565) and `wichasaman19991_math` (Math 2, มี.ค. 2565). Items 1–25 have five options; 26–30 are fill-in.
+- These files print no answer key. 86 questions also stand in the Rathcenter chapter worksheets (`กสพท คณิต1/2 (…)`), and 85 have a usable key there; every one agrees. `sheet_digestion_wichasaman_sheets.py` compares them at build time and records the source in each item's note. The other five rest on the solver and its check alone: Math 1 เม.ย. 2564 item 6; Math 1 มี.ค. 2565 items 2 and 13; Math 2 มี.ค. 2565 items 13 and 14.
+- Knowledge: `sheet_digestion_wichasaman_wave4.py`. One new unit, `math.stats.data-types` (primary or secondary, quantitative or qualitative data), covered by existing sets. No new generators.
+- Readings named in docstrings: 2564/1 item 4 and 2565/1 item 20 use the printed normal table (`check` uses the exact distribution, with a wider `TOL`); 2564/1 item 29 is the population variance; 2564/1 item 30 asks for the smallest solution though only one exists; 2565/2 items 18 and 20 use quartile positions r(n + 1)/4.
+- The other วิชาสามัญ files still "new" (`19975`–`19979`, `19986`–`19990` and the `103…` scans) look like other editions of sittings already green; `4242564-2564.pdf` holds the เม.ย. 2564 Math 1 questions again.
