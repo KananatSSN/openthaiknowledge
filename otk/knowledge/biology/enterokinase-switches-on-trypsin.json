@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบย่อยอาหาร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.enterokinase_switches_on_trypsin.procedure",
+      "kind": "procedure",
+      "title": "การกระตุ้นเอนไซม์ย่อยโปรตีน",
+      "statement": "enterokinase เปลี่ยน trypsinogen เป็น trypsin ซึ่งกระตุ้น zymogen ตัวอื่นและ trypsinogen ต่อ",
+      "steps": [
+        "หาเอนไซม์ตัวแรก",
+        "ไล่ตามลำดับการกระตุ้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 65
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q65"
+      ],
+      "note": "Recast as a map of the whole cascade."
+    }
+  ]
+}

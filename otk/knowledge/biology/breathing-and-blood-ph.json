@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแลกเปลี่ยนแก๊ส",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.breathing_and_blood_ph.procedure",
+      "kind": "procedure",
+      "title": "การหายใจกับ pH ของเลือด",
+      "statement": "การหายใจเร็วและลึกขับ CO₂ ออกมาก H⁺ ลดลง pH ของเลือดจึงสูงขึ้น",
+      "steps": [
+        "ดูว่า CO₂ เพิ่มหรือลด",
+        "ดูทิศของ pH"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 67
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q67"
+      ],
+      "note": "Curves are schematic."
+    }
+  ]
+}

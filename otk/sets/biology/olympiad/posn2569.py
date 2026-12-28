@@ -41,6 +41,12 @@ from otk.sets._support.chloroplast_diagrams import (
 from otk.sets._support.growth_diagrams import (
     CULTURE_PANELS, DROUGHT_GRAPHS, FLOW_MODEL_PLATES, HORMONE_TEST_PANELS, ROOT_PATH_PLATES,
 )
+from otk.sets._support.breath_diagrams import (
+    BIRD_PLATES, BREATHING_PANELS, GILL_PANELS, PH_GRAPHS, SYSTEM_PANELS,
+)
+from otk.sets._support.digestion_diagrams import (
+    GASTRIN_PANELS, GUT_PANELS, INTESTINE_PLATES, JUICE_PANELS, PROTEASE_PLATES,
+)
 from otk.sheets.posn2569_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -48,6 +54,7 @@ from otk.sheets.posn2569_biology import (
     q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
     q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
     q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
+    q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1254,3 +1261,193 @@ class DroughtAba(_Base):
             60, DROUGHT_STEMS[case], spec, q60.solve(case=case, parts=spec.parts),
             "ใบสร้างกรดแอบไซซิกมากเมื่อขาดน้ำ และลดลงเมื่อได้รับน้ำ",
             "การตอบสนองของพืช", "กราฟกรดแอบไซซิกในใบ 10 วัน มีหมายเลข 1 ถึง 4 และภาพต้นไม้ใต้กราฟ")
+
+
+GUT_STEMS = {
+    "meat": "ภาพทางเดินอาหารของสัตว์เลี้ยงลูกด้วยน้ำนมที่มีมวลใกล้เคียงกัน สีเขียวคือซีคัม ภาพใดน่าจะเป็นสัตว์กินเนื้อ",
+    "both": "ภาพทางเดินอาหารของสัตว์เลี้ยงลูกด้วยน้ำนมที่มีมวลใกล้เคียงกัน สีเขียวคือซีคัม ภาพใดน่าจะเป็นสัตว์ที่กินทั้งพืชและสัตว์",
+    "caecum": "ภาพทางเดินอาหารของสัตว์เลี้ยงลูกด้วยน้ำนมที่มีมวลใกล้เคียงกัน สีเขียวคือซีคัม ภาพใดน่าจะเป็นสัตว์กินพืชที่หมักเซลลูโลสในซีคัมเป็นหลัก",
+    "rumen": "ภาพทางเดินอาหารของสัตว์เลี้ยงลูกด้วยน้ำนมที่มีมวลใกล้เคียงกัน สีเขียวคือซีคัม ภาพใดน่าจะเป็นสัตว์กินพืชที่หมักเซลลูโลสในกระเพาะรูเมน",
+}
+
+
+@question_type("biology.posn2569_q61", display_name={"th": "ทางเดินอาหารกับชนิดของอาหาร"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบย่อยอาหาร")
+class AnimalGuts(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GUT_PANELS), rng.choice(tuple(GUT_STEMS))
+        return _panel(
+            61, GUT_STEMS[case], spec, q61.solve(case=case, parts=spec.parts),
+            "พืชย่อยยากกว่าเนื้อ จึงต้องใช้ทางเดินอาหารที่ยาวและมีที่หมัก",
+            "ระบบย่อยอาหาร", "ภาพทางเดินอาหารของสัตว์สี่ชนิด A ถึง D พร้อมอัตราส่วนความยาว")
+
+
+INTESTINE_STEMS = {
+    "bile salts": "ภาพทางเดินอาหารของมนุษย์ ถ้าตัดส่วนหมายเลขใดออก ร่างกายจะดูดเกลือน้ำดีกลับไม่ได้ และดูดซึมไขมันได้ไม่ดีในระยะยาว",
+    "juices": "ภาพทางเดินอาหารของมนุษย์ ส่วนหมายเลขใดรับน้ำดีและน้ำย่อยจากตับอ่อน",
+    "sugar": "ภาพทางเดินอาหารของมนุษย์ ส่วนหมายเลขใดดูดซึมกลูโคสและกรดแอมิโนมากที่สุด",
+    "faeces": "ภาพทางเดินอาหารของมนุษย์ ส่วนหมายเลขใดดูดน้ำกลับจนกากอาหารเป็นก้อน",
+}
+
+
+@question_type("biology.posn2569_q62", display_name={"th": "การดูดซึมในลำไส้แต่ละส่วน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบย่อยอาหาร")
+class IntestinePlaces(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(INTESTINE_PLATES), rng.choice(tuple(INTESTINE_STEMS))
+        return _numbered(
+            62, INTESTINE_STEMS[case], spec, q62.solve(case=case, parts=spec.parts),
+            "ไล่ลำดับจากกระเพาะอาหารไปยังลำไส้ใหญ่ แล้วนึกว่าเกลือน้ำดีถูกใช้ซ้ำอย่างไร",
+            "ระบบย่อยอาหาร", "ภาพลำไส้ของมนุษย์ มีหมายเลข 1 ถึง 4")
+
+
+GASTRIN_STEMS = {
+    "cells lost": "กราฟแสดงระดับ gastrin กรด และ pepsin ในกระเพาะอาหาร ภาพใดเป็นผู้ป่วยที่เซลล์สร้าง gastrin ถูกทำลาย",
+    "healthy": "กราฟแสดงระดับ gastrin กรด และ pepsin ในกระเพาะอาหาร ภาพใดเป็นคนปกติ",
+    "tumour": "กราฟแสดงระดับ gastrin กรด และ pepsin ในกระเพาะอาหาร ภาพใดเป็นผู้ป่วยที่มีเนื้องอกหลั่ง gastrin มากเกินไป",
+    "drug": "กราฟแสดงระดับ gastrin กรด และ pepsin ในกระเพาะอาหาร ภาพใดเป็นผู้ที่ได้รับยายับยั้งการหลั่งกรด ทำให้ร่างกายหลั่ง gastrin เพิ่มเพื่อชดเชย",
+}
+
+
+@question_type("biology.posn2569_q63", display_name={"th": "แกสตรินและการหลั่งกรด"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบย่อยอาหาร")
+class GastrinCases(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GASTRIN_PANELS), rng.choice(tuple(GASTRIN_STEMS))
+        return _panel(
+            63, GASTRIN_STEMS[case], spec, q63.solve(case=case, parts=spec.parts),
+            "gastrin กระตุ้นการหลั่งกรด และกรดเปลี่ยน pepsinogen เป็น pepsin",
+            "ระบบย่อยอาหาร", "กราฟแท่งของ gastrin กรด และ pepsin สี่ภาพ A ถึง D")
+
+
+JUICE_STEMS = {
+    "cck": "ภาพแสดงผลตรวจน้ำย่อยจากตับอ่อนหลังใส่สารลงในดูโอดีนัม ภาพใดเป็นผลของสารที่กระตุ้นการหลั่ง cholecystokinin (CCK) เพียงอย่างเดียว",
+    "secretin": "ภาพแสดงผลตรวจน้ำย่อยจากตับอ่อนหลังใส่สารลงในดูโอดีนัม ภาพใดเป็นผลของสารที่กระตุ้นการหลั่ง secretin เพียงอย่างเดียว",
+    "both": "ภาพแสดงผลตรวจน้ำย่อยจากตับอ่อนหลังใส่สารลงในดูโอดีนัม ภาพใดเป็นผลของอาหารที่ทั้งเป็นกรดและมีไขมันมาก",
+    "neither": "ภาพแสดงผลตรวจน้ำย่อยจากตับอ่อนหลังใส่สารลงในดูโอดีนัม ภาพใดเป็นผลของน้ำเกลือที่ไม่กระตุ้นฮอร์โมนใดเลย",
+}
+
+
+@question_type("biology.posn2569_q64", display_name={"th": "ฮอร์โมนที่ควบคุมตับอ่อน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบย่อยอาหาร")
+class PancreaticJuice(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(JUICE_PANELS), rng.choice(tuple(JUICE_STEMS))
+        return _panel(
+            64, JUICE_STEMS[case], spec, q64.solve(case=case, parts=spec.parts),
+            "secretin ทำให้ตับอ่อนหลั่ง HCO₃⁻ ส่วน CCK ทำให้ตับอ่อนหลั่งเอนไซม์",
+            "ระบบย่อยอาหาร", "ภาพดูโอดีนัม ตับอ่อน และหลอดทดลองสองหลอด สี่ภาพ A ถึง D")
+
+
+PROTEASE_STEMS = {
+    "missing": "ถ้าร่างกายขาดเอนไซม์หมายเลขใดแต่กำเนิด เอนไซม์อีกสามชนิดในภาพจะไม่ถูกกระตุ้น",
+    "activator": "เอนไซม์หมายเลขใดคือ trypsin ซึ่งกระตุ้นเอนไซม์ย่อยโปรตีนชนิดอื่นต่อ",
+    "inside": "เอนไซม์หมายเลขใดถูก trypsin กระตุ้น แล้วตัดพันธะเพปไทด์ภายในสายพอลิเพปไทด์",
+    "end": "เอนไซม์หมายเลขใดตัดกรดแอมิโนออกจากปลายสายพอลิเพปไทด์ทีละตัว",
+}
+
+
+@question_type("biology.posn2569_q65", display_name={"th": "การกระตุ้นเอนไซม์ย่อยโปรตีน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบย่อยอาหาร")
+class ProteaseCascade(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PROTEASE_PLATES), rng.choice(tuple(PROTEASE_STEMS))
+        return _numbered(
+            65, PROTEASE_STEMS[case], spec, q65.solve(case=case, parts=spec.parts),
+            "ลูกศรสีชี้ว่าเอนไซม์ใดกระตุ้นขั้นตอนใด ให้ไล่ย้อนไปจนถึงตัวแรก",
+            "ระบบย่อยอาหาร", "แผนภาพการกระตุ้นเอนไซม์ย่อยโปรตีนในดูโอดีนัม มีเอนไซม์หมายเลข 1 ถึง 4")
+
+
+GILL_STEMS = {
+    "reversed": "กราฟแสดง PO₂ ของน้ำและเลือดตามแนวซี่เหงือก โดยอัตราการไหลของน้ำและเลือดเท่ากัน ภาพใดเป็นการทดลองที่กลับทิศน้ำ ให้ไหลไปทางเดียวกับเลือด",
+    "normal": "กราฟแสดง PO₂ ของน้ำและเลือดตามแนวซี่เหงือก โดยอัตราการไหลของน้ำและเลือดเท่ากัน ภาพใดที่ปลาได้รับออกซิเจนมากที่สุด",
+    "poor water": "กราฟแสดง PO₂ ของน้ำและเลือดตามแนวซี่เหงือก โดยอัตราการไหลของน้ำและเลือดเท่ากัน ภาพใดเป็นปลาปกติที่อยู่ในน้ำซึ่งมีออกซิเจนละลายน้อย",
+    "thick": "กราฟแสดง PO₂ ของน้ำและเลือดตามแนวซี่เหงือก โดยอัตราการไหลของน้ำและเลือดเท่ากัน ภาพใดเป็นปลาที่เหงือกหนาขึ้น ออกซิเจนจึงแพร่ผ่านได้ช้า",
+}
+
+
+@question_type("biology.posn2569_q66", display_name={"th": "การไหลสวนทางในเหงือกปลา"},
+               level=LEVEL, subject=SUBJECT, topic="การแลกเปลี่ยนแก๊ส")
+class GillOxygen(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GILL_PANELS), rng.choice(tuple(GILL_STEMS))
+        return _panel(
+            66, GILL_STEMS[case], spec, q66.solve(case=case, parts=spec.parts),
+            "ดูทิศลูกศรของน้ำและเลือด แล้วดูว่า PO₂ ของเลือดขาออกสูงเท่าใด",
+            "การแลกเปลี่ยนแก๊ส", "กราฟ PO₂ ของน้ำและเลือดตามแนวซี่เหงือกสี่ภาพ A ถึง D")
+
+
+PH_STEMS = {
+    "hyper": "กราฟแสดง pH ของเลือดเมื่อเริ่มเปลี่ยนการหายใจในนาทีที่ 2 เส้นหมายเลขใดเป็นผู้ที่หายใจเร็วและลึกผิดปกติตลอดเวลา",
+    "recovers": "กราฟแสดง pH ของเลือดเมื่อเริ่มเปลี่ยนการหายใจในนาทีที่ 2 เส้นหมายเลขใดเป็นผู้ที่หายใจเร็วและลึก 3 นาที แล้วกลับมาหายใจปกติ",
+    "quiet": "กราฟแสดง pH ของเลือดเมื่อเริ่มเปลี่ยนการหายใจในนาทีที่ 2 เส้นหมายเลขใดเป็นผู้ที่หายใจตามปกติตลอดเวลา",
+    "retains": "กราฟแสดง pH ของเลือดเมื่อเริ่มเปลี่ยนการหายใจในนาทีที่ 2 เส้นหมายเลขใดเป็นผู้ที่หายใจตื้นและช้าจนมี CO₂ สะสมในเลือด",
+}
+
+
+@question_type("biology.posn2569_q67", display_name={"th": "การหายใจกับ pH ของเลือด"},
+               level=LEVEL, subject=SUBJECT, topic="การแลกเปลี่ยนแก๊ส")
+class BloodPh(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PH_GRAPHS), rng.choice(tuple(PH_STEMS))
+        return _numbered(
+            67, PH_STEMS[case], spec, q67.solve(case=case, parts=spec.parts),
+            "CO₂ ในเลือดทำให้เกิดกรดคาร์บอนิก ถ้าขับ CO₂ ออกมาก pH จะเปลี่ยนไปทางใด",
+            "การแลกเปลี่ยนแก๊ส", "กราฟ pH ของเลือดตามเวลาสี่เส้น หมายเลข 1 ถึง 4")
+
+
+BREATHING_STEMS = {
+    "4200": "กราฟแสดงปริมาตรอากาศที่หายใจ แถบสีเทาคือ dead space 150 mL ภาพใดมีอากาศใหม่เข้าถึงถุงลม 4,200 mL ต่อนาที",
+    "2400": "กราฟแสดงปริมาตรอากาศที่หายใจ แถบสีเทาคือ dead space 150 mL ภาพใดมีอากาศใหม่เข้าถึงถุงลม 2,400 mL ต่อนาที",
+    "most": "กราฟแสดงปริมาตรอากาศที่หายใจ แถบสีเทาคือ dead space 150 mL ทุกภาพหายใจนาทีละ 6,000 mL ภาพใดมีอากาศใหม่เข้าถึงถุงลมมากที่สุด",
+    "none": "กราฟแสดงปริมาตรอากาศที่หายใจ แถบสีเทาคือ dead space 150 mL ทุกภาพหายใจนาทีละ 6,000 mL ภาพใดแทบไม่มีอากาศใหม่เข้าถึงถุงลมเลย",
+}
+
+
+@question_type("biology.posn2569_q68", display_name={"th": "อากาศที่แลกเปลี่ยนแก๊สได้จริง"},
+               level=LEVEL, subject=SUBJECT, topic="การแลกเปลี่ยนแก๊ส")
+class BreathingPatterns(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BREATHING_PANELS), rng.choice(tuple(BREATHING_STEMS))
+        return _panel(
+            68, BREATHING_STEMS[case], spec, q68.solve(case=case, parts=spec.parts),
+            "หักปริมาตร dead space ออกจากอากาศแต่ละครั้งก่อน แล้วจึงคูณจำนวนครั้งต่อนาที",
+            "การแลกเปลี่ยนแก๊ส", "กราฟปริมาตรอากาศที่หายใจในครึ่งนาที สี่ภาพ A ถึง D")
+
+
+BIRD_STEMS = {
+    "exchange": "ภาพแสดงทางเดินอากาศของนก หมายเลขใดเป็นบริเวณที่แลกเปลี่ยนแก๊ส โดยอากาศไหลผ่านในทิศทางเดียว",
+    "fresh store": "ภาพแสดงทางเดินอากาศของนก หมายเลขใดเก็บอากาศใหม่ไว้ก่อนส่งเข้าปอด",
+    "used store": "ภาพแสดงทางเดินอากาศของนก หมายเลขใดรับอากาศที่ผ่านการแลกเปลี่ยนแก๊สแล้วจากปอด",
+    "way in": "ภาพแสดงทางเดินอากาศของนก หมายเลขใดเป็นทางที่อากาศทั้งหมดต้องผ่านเมื่อเข้าสู่ร่างกาย",
+}
+
+
+@question_type("biology.posn2569_q69", display_name={"th": "อากาศไหลทางเดียวในปอดนก"},
+               level=LEVEL, subject=SUBJECT, topic="การแลกเปลี่ยนแก๊ส")
+class BirdAirway(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BIRD_PLATES), rng.choice(tuple(BIRD_STEMS))
+        return _numbered(
+            69, BIRD_STEMS[case], spec, q69.solve(case=case, parts=spec.parts),
+            "ไล่ตามลูกศรสีน้ำเงินจากปาก แล้วดูว่าสีลูกศรเปลี่ยนที่ใด",
+            "การแลกเปลี่ยนแก๊ส", "ภาพนกตัดตามยาวแสดงหลอดลม ปอด และถุงลม มีหมายเลข 1 ถึง 4")
+
+
+SYSTEM_STEMS = {
+    "open": "ภาพแสดงระบบหมุนเวียนเลือดของสัตว์ ภาพใดมีหัวใจแต่ไม่มีหลอดเลือดฝอย",
+    "two chambers": "ภาพแสดงระบบหมุนเวียนเลือดของสัตว์ ภาพใดมีหลอดเลือดฝอยสองชุดต่อกัน และหัวใจสองห้อง",
+    "pairs": "ภาพแสดงระบบหมุนเวียนเลือดของสัตว์ ภาพใดเป็นระบบปิด ที่มีหลอดเลือดหดตัวได้หลายคู่ ทำหน้าที่เป็นหัวใจ",
+    "none": "ภาพแสดงระบบหมุนเวียนเลือดของสัตว์ ภาพใดไม่มีระบบหมุนเวียนเลือด แต่ส่งสารอาหารผ่านทางเดินอาหารที่แตกแขนง",
+}
+
+
+@question_type("biology.posn2569_q70", display_name={"th": "ระบบหมุนเวียนเลือดแบบเปิดและแบบปิด"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบหมุนเวียนเลือด")
+class BloodSystems(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SYSTEM_PANELS), rng.choice(tuple(SYSTEM_STEMS))
+        return _panel(
+            70, SYSTEM_STEMS[case], spec, q70.solve(case=case, parts=spec.parts),
+            "ดูว่าเลือดไหลออกจากหลอดเลือดสู่ช่องว่างลำตัว หรืออยู่ในหลอดเลือดตลอด",
+            "ระบบหมุนเวียนเลือด", "ภาพสัตว์สี่ชนิด A ถึง D แสดงหัวใจและหลอดเลือด")

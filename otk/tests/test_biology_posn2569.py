@@ -11,6 +11,8 @@ from PIL import Image
 from otk.core import generate
 from otk.pictures import molecule_pictures
 from otk.pictures.registry import diagram_path
+from otk.sets._support import breath_diagrams as breath
+from otk.sets._support import digestion_diagrams as digestion
 from otk.sets._support import chloroplast_diagrams as chloroplast
 from otk.sets._support import growth_diagrams as growth
 from otk.sets._support import botany_diagrams as botany
@@ -25,7 +27,7 @@ from otk.sets._support import population_diagrams as populations
 from otk.sets._support import wood_diagrams as wood
 from otk.sets.biology.olympiad import posn2569 as sets
 
-NUMBERS = tuple(range(1, 61))
+NUMBERS = tuple(range(1, 71))
 FAMILIES = (molecules.STORE_PANELS, molecules.TAIL_PANELS, molecules.RNASE_PANELS, molecules.GLUCAN_PANELS,
             molecules.CHANGE_PANELS, scopes.VIEW_PANELS, scopes.MICROMETERS, scopes.SCOPE_PANELS,
             scopes.SKELETON_PANELS, scopes.EGG_PANELS,
@@ -44,7 +46,11 @@ FAMILIES = (molecules.STORE_PANELS, molecules.TAIL_PANELS, molecules.RNASE_PANEL
             chloroplast.NADPH_GRAPHS, chloroplast.LEAF_PLATES, chloroplast.MEMBRANE_PLATES,
             chloroplast.MUTANT_PANELS, chloroplast.CALVIN_PLATES, growth.ROOT_PATH_PLATES,
             growth.FLOW_MODEL_PLATES, growth.CULTURE_PANELS, growth.HORMONE_TEST_PANELS,
-            growth.DROUGHT_GRAPHS)
+            growth.DROUGHT_GRAPHS,
+            breath.GILL_PANELS, breath.PH_GRAPHS, breath.BREATHING_PANELS,
+            breath.BIRD_PLATES, breath.SYSTEM_PANELS, digestion.GUT_PANELS,
+            digestion.INTESTINE_PLATES, digestion.GASTRIN_PANELS, digestion.JUICE_PANELS,
+            digestion.PROTEASE_PLATES)
 #: Families that are not four parts in eight balanced orders.
 UNBALANCED = (scopes.MICROMETERS, division.MASS_GRAPHS, cloning.PCR_CARDS, populations.FLOCKS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
@@ -64,7 +70,11 @@ PANEL_STEMS = {1: sets.STORE_STEMS, 2: sets.TAIL_STEMS, 3: sets.RNASE_STEMS, 4: 
                51: sets.ROOT_PATH_STEMS, 52: sets.FLOW_MODEL_STEMS, 53: sets.NADPH_STEMS,
                54: sets.LEAF_PLATE_STEMS, 55: sets.MEMBRANE_STEMS, 56: sets.MUTANT_STEMS,
                57: sets.CALVIN_STEMS, 58: sets.CULTURE_STEMS, 59: sets.HORMONE_TEST_STEMS,
-               60: sets.DROUGHT_STEMS}
+               60: sets.DROUGHT_STEMS,
+               61: sets.GUT_STEMS, 62: sets.INTESTINE_STEMS, 63: sets.GASTRIN_STEMS,
+               64: sets.JUICE_STEMS, 65: sets.PROTEASE_STEMS, 66: sets.GILL_STEMS,
+               67: sets.PH_STEMS, 68: sets.BREATHING_STEMS, 69: sets.BIRD_STEMS,
+               70: sets.SYSTEM_STEMS}
 
 
 def solver(n):
@@ -155,6 +165,18 @@ def test_the_papers_own_answers():
     assert shown(60) == "driest"  # ง
     assert solver(54).paper() == ["ข"]
     assert solver(60).paper() == ["ง"]
+    assert shown(61) == "carnivore"  # ก
+    assert shown(62) == "ileum_end"  # ค
+    assert shown(63) == "no_g_cells"  # ค
+    assert shown(64) == "fat_and_peptides"  # ง
+    assert shown(65) == "enterokinase"  # ข
+    assert shown(66) == "reversed"  # ข
+    assert shown(67) == "fast_deep"  # ค
+    assert shown(68) == "normal"  # ข
+    assert shown(69) == "lung"  # ง
+    assert shown(70) == "shrimp"  # ก
+    assert solver(66).paper() == ["ข"]
+    assert solver(68).paper() == ["ข"]
 
 
 @pytest.mark.parametrize("n", NUMBERS)
@@ -262,3 +284,15 @@ def test_the_chloroplast_and_growth_plates_draw_what_the_solvers_say():
     # Three turns of the cycle: carbon in equals carbon out.
     steps = solver(57).FACTS.values()
     assert sum(step[0] for step in steps) == sum(step[3] for step in steps)
+
+
+def test_the_digestion_and_breath_plates_draw_what_the_solvers_say():
+    assert solver(61).FACTS == digestion.GUTS and solver(63).FACTS == digestion.GASTRIN_CASES
+    assert solver(64).FACTS == digestion.DUODENUM_TESTS and solver(68).FACTS == breath.BREATHING
+    assert solver(70).FACTS == breath.BLOOD_SYSTEMS and breath.DEAD_SPACE == 150
+    for name, ((w0, w1, b0, b1), opposite) in breath.GILLS.items():
+        assert solver(66).FACTS[name] == (w0, w1, b0, b1, opposite)
+        assert w0 - w1 == b1 - b0                          # equal flows: what the water loses the blood gains
+    assert {volume * rate for volume, rate in breath.BREATHING.values()} == {6000}
+    ends = {name: values[-1] - values[0] for name, values in breath.PH_CURVES.items()}
+    assert ends["fast_deep"] > 0 > ends["too_shallow"] and ends["quiet"] == ends["fast_then_normal"] == 0

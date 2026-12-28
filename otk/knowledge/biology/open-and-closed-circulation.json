@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหมุนเวียนเลือด",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.open_and_closed_circulation.procedure",
+      "kind": "procedure",
+      "title": "ระบบหมุนเวียนเลือดแบบเปิดและแบบปิด",
+      "statement": "ระบบเปิดของกุ้งปล่อยเลือดสู่ช่องว่างลำตัวโดยไม่มีหลอดเลือดฝอย ส่วนพลานาเรียไม่มีระบบหมุนเวียนเลือด",
+      "steps": [
+        "ดูว่ามีหัวใจหรือไม่",
+        "ดูว่ามีหลอดเลือดฝอยหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 70
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q70"
+      ],
+      "note": "A planarian lacks capillaries too, but it has no blood system; the prawn is the answer meant."
+    }
+  ]
+}

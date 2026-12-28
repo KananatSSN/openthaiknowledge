@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import breath_diagrams as breath
+from otk.sets._support import digestion_diagrams as digestion
 from otk.sets._support import chloroplast_diagrams as chloroplast
 from otk.sets._support import growth_diagrams as growth
 from otk.sets._support import botany_diagrams as botany
@@ -405,6 +407,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (growth.CULTURE_PANELS, "growth_pictures:make_tissue_cultures"),
     (growth.HORMONE_TEST_PANELS, "growth_pictures:make_hormone_tests"),
     (growth.DROUGHT_GRAPHS, "growth_pictures:make_drought_aba"),
+    # Oxygen along a gill, blood pH, breathing patterns, a bird's airway and blood systems: breath_pictures.py
+    (breath.GILL_PANELS, "breath_pictures:make_gill_oxygen"),
+    (breath.PH_GRAPHS, "breath_pictures:make_blood_ph"),
+    (breath.BREATHING_PANELS, "breath_pictures:make_breathing_patterns"),
+    (breath.BIRD_PLATES, "breath_pictures:make_bird_airway"),
+    (breath.SYSTEM_PANELS, "breath_pictures:make_blood_systems"),
+    # Animal guts, the intestine, gastrin, pancreatic juice and protein enzymes: digestion_pictures.py
+    (digestion.GUT_PANELS, "digestion_pictures:make_animal_guts"),
+    (digestion.INTESTINE_PLATES, "digestion_pictures:make_intestine_places"),
+    (digestion.GASTRIN_PANELS, "digestion_pictures:make_gastrin_cases"),
+    (digestion.JUICE_PANELS, "digestion_pictures:make_pancreatic_juice"),
+    (digestion.PROTEASE_PLATES, "digestion_pictures:make_protease_cascade"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

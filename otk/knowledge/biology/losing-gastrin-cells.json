@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบย่อยอาหาร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.losing_gastrin_cells.procedure",
+      "kind": "procedure",
+      "title": "แกสตรินและการหลั่งกรด",
+      "statement": "เมื่อไม่มี gastrin กรดและ pepsinogen ลดลง pepsin จึงลดลงและ pH ในกระเพาะอาหารสูงขึ้น",
+      "steps": [
+        "ดูระดับ gastrin",
+        "ดูผลต่อกรดและ pepsin"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 63
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q63"
+      ],
+      "note": "Bar heights are schematic."
+    }
+  ]
+}

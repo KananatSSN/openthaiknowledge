@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2569 bank — in progress, 60/120 (2026-12-29)
+### Biology POSN 2569 bank — in progress, 70/120 (2026-12-29)
 
 - Branch: `digest/posn2569-biology`, here and in the bank repository.
-- Questions 1–60 are done; next is wave 7, questions 61–70.
+- Questions 1–70 are done; next is wave 8, questions 71–80.
 - `docs/for_admin/sheet_digestion_biology2569.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - Run `otk/tests/test_mistakes.py` and `otk/tests/test_sheetpipe_bank.py` in every wave, besides the targeted batch.
 - Plates come in 8 balanced orders (`balanced` in `molecule_diagrams.py`), not 24: the explorer build has a 20-minute limit in CI.
@@ -4228,4 +4228,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten solvers, generators and knowledge units on root transport, phloem, photosynthesis, C3 and C4 leaves, plant hormones and drought.
 - Ten new plate families: `otk/pictures/chloroplast_pictures.py` (NADPH curves, C3 and C4 leaf, thylakoid membrane, mutants, Calvin cycle) and `otk/pictures/growth_pictures.py` (root paths, pressure-flow model, tissue cultures, hormone tests, drought).
 - q52: ค is the clear error; ง is loosely worded, as pressure drives phloem flow, not water potential.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-29 — POSN 2569 biology, wave 7 (questions 61–70)
+
+- Ten solvers, generators and knowledge units on digestion, gas exchange and blood systems.
+- Ten new plate families: `otk/pictures/digestion_pictures.py` (animal guts, intestine, gastrin, pancreatic juice, protein enzymes) and `otk/pictures/breath_pictures.py` (gill oxygen, blood pH, breathing patterns, a bird's airway, blood systems).
+- q70: a planarian also lacks capillaries, but it has no blood system at all; the prawn (ก) is the answer meant.
 - Targeted batch run; the full suite was not, as no shared code changed.

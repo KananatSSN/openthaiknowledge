@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแลกเปลี่ยนแก๊ส",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.reversing_water_in_a_gill.procedure",
+      "kind": "procedure",
+      "title": "การไหลสวนทางในเหงือกปลา",
+      "statement": "เมื่อน้ำและเลือดไหลทางเดียวกันด้วยอัตราเท่ากัน PO₂ จะเข้าหาค่าเฉลี่ย ส่วนการไหลสวนทางทำให้เลือดได้ออกซิเจนมากกว่า",
+      "steps": [
+        "หาทิศการไหล",
+        "เทียบ PO₂ ของเลือดขาออก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 66
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q66"
+      ],
+      "note": "Every drawn case gains in blood what it loses in water."
+    }
+  ]
+}

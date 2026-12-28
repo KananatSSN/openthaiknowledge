@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบย่อยอาหาร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.losing_the_last_ileum.procedure",
+      "kind": "procedure",
+      "title": "การดูดซึมในลำไส้แต่ละส่วน",
+      "statement": "ไอเลียมส่วนปลายดูดเกลือน้ำดีและวิตามิน B₁₂ กลับ ถ้าขาดไปจะดูดซึมไขมันและวิตามินที่ละลายในไขมันได้ไม่ดี",
+      "steps": [
+        "หาหน้าที่เฉพาะของแต่ละส่วน",
+        "ดูผลเมื่อขาดส่วนนั้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 62
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q62"
+      ],
+      "note": "Recast on a map of the intestine."
+    }
+  ]
+}
