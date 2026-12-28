@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.lethal_dominant_allele.procedure",
+      "kind": "procedure",
+      "title": "แอลลีลที่ทำให้ตายเมื่อเป็นฮอมอไซกัส",
+      "statement": "เมื่อฮอมอไซกัสเด่นตายก่อนเป็นตัวเต็มวัย ลูกของเฮเทอโรไซกัสสองตัวจะเหลือสัดส่วน 2 : 1",
+      "steps": [
+        "เขียนลูกทั้งสี่แบบ",
+        "ตัดแบบที่ตายออก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 30
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q30"
+      ],
+      "note": "Three other crosses added."
+    }
+  ]
+}

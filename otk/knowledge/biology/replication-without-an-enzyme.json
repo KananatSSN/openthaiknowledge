@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การจำลองดีเอ็นเอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.replication_without_an_enzyme.procedure",
+      "kind": "procedure",
+      "title": "การจำลองดีเอ็นเอเมื่อขาดเอนไซม์",
+      "statement": "DNA ligase สร้างพันธะฟอสโฟไดเอสเทอร์เชื่อมชิ้น Okazaki ถ้าขาดไป สาย lagging จะขาดเป็นช่วง",
+      "steps": [
+        "บอกหน้าที่ของเอนไซม์",
+        "ดูว่างานขั้นใดหยุด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 26
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q26"
+      ],
+      "note": "Recast on four forks, each with one enzyme missing or none."
+    }
+  ]
+}

@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2569 bank — in progress, 20/120 (2026-12-29)
+### Biology POSN 2569 bank — in progress, 30/120 (2026-12-29)
 
 - Branch: `digest/posn2569-biology`, here and in the bank repository.
-- Questions 1–20 are done; next is wave 3, questions 21–30.
+- Questions 1–30 are done; next is wave 4, questions 31–40.
 - `docs/for_admin/sheet_digestion_biology2569.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - Run `otk/tests/test_mistakes.py` and `otk/tests/test_sheetpipe_bank.py` in every wave, besides the targeted batch.
 - Plates come in 8 balanced orders (`balanced` in `molecule_diagrams.py`), not 24: the explorer build has a 20-minute limit in CI.
@@ -4196,4 +4196,12 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten new plate families: `otk/pictures/pathway_pictures.py` (protein route, membrane crossings, Krebs-cycle acids, tracers, fermentation) and `otk/pictures/division_pictures.py` (block cells, mass graphs, division stages, crossing over, gametes).
 - q14's generator draws its own mass graphs; the paper's own graph is read in the solver.
 - q15: isocitric acid also loses CO₂ while oxidised, but the paper does not offer it; the plate leaves it out.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-29 — POSN 2569 biology, wave 3 (questions 21–30)
+
+- Ten solvers, generators and knowledge units on nondisjunction, linkage, the centromere, mutations, DNA per cell, replication, and ratios from one-gene and two-gene crosses.
+- Ten new plate families: `otk/pictures/chromosome_pictures.py` (meiosis faults, gene places, anaphase faults, gene map, DNA per cell, forks missing an enzyme) and `otk/pictures/cross_pictures.py` (tomatoes, two-gene flowers, flower ratios, curly-winged flies).
+- The cross solvers are checked by building the offspring from the gametes; the drawn counts are compared with that.
+- The 2560 plates on replication, dominance and spermatocytes were looked at first; the new ones ask different things.
 - Targeted batch run; the full suite was not, as no shared code changed.

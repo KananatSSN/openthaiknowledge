@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import chromosome_diagrams as chromosomes
+from otk.sets._support import cross_diagrams as crosses
 from otk.sets._support import pathway_diagrams as pathways
 from otk.sets._support import division_diagrams as division
 from otk.sets._support import molecule_diagrams as molecules
@@ -349,6 +351,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (division.STAGE_PANELS, "division_pictures:make_division_counts"),
     (division.EXCHANGE_PANELS, "division_pictures:make_crossing_over"),
     (division.GAMETE_PANELS, "division_pictures:make_sex_gametes"),
+    # Meiosis and anaphase faults, gene places, a gene map, DNA per cell and forks: chromosome_pictures.py
+    (chromosomes.MEIOSIS_PANELS, "chromosome_pictures:make_meiosis_faults"),
+    (chromosomes.PLACE_PANELS, "chromosome_pictures:make_linked_genes"),
+    (chromosomes.ANAPHASE_PANELS, "chromosome_pictures:make_anaphase_faults"),
+    (chromosomes.GENE_PLATES, "chromosome_pictures:make_gene_map"),
+    (chromosomes.DNA_PLATES, "chromosome_pictures:make_dna_amounts"),
+    (chromosomes.FORK_PANELS, "chromosome_pictures:make_fork_faults"),
+    # Offspring to count - fruits, flowers and flies: cross_pictures.py
+    (crosses.FRUIT_PANELS, "cross_pictures:make_fruit_test_cross"),
+    (crosses.GRID_PANELS, "cross_pictures:make_two_gene_flowers"),
+    (crosses.RATIO_PANELS, "cross_pictures:make_flower_ratios"),
+    (crosses.FLY_PANELS, "cross_pictures:make_curly_flies"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

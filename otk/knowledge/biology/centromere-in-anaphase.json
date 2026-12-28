@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแบ่งเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.centromere_in_anaphase.procedure",
+      "kind": "procedure",
+      "title": "เซนโทรเมียร์กับแอนาเฟส",
+      "statement": "เซนโทรเมียร์เป็นที่เกาะของเส้นใยสปินเดิล โครโมโซมที่ไม่มีเซนโทรเมียร์จึงเคลื่อนไปขั้วเซลล์ไม่ได้",
+      "steps": [
+        "หาตำแหน่งที่เส้นใยสปินเดิลจับ",
+        "ดูผลในแอนาเฟส"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 23
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q23"
+      ],
+      "note": "Recast on four anaphase cells."
+    }
+  ]
+}

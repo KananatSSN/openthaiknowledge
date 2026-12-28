@@ -4281,6 +4281,16 @@ SCIENCE_POSN_BIOLOGY_KEYS = frozenset({
     "biology.posn2569_q18",
     "biology.posn2569_q19",
     "biology.posn2569_q20",
+    "biology.posn2569_q21",
+    "biology.posn2569_q22",
+    "biology.posn2569_q23",
+    "biology.posn2569_q24",
+    "biology.posn2569_q25",
+    "biology.posn2569_q26",
+    "biology.posn2569_q27",
+    "biology.posn2569_q28",
+    "biology.posn2569_q29",
+    "biology.posn2569_q30",
 })
 SCIENCE_PLACEMENTS.update({
     "biology.posn2560_q01": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "โครงสร้างของเซลล์", "outside_scope"),
@@ -4433,6 +4443,16 @@ SCIENCE_PLACEMENTS.update({
     "biology.posn2569_q18": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การแบ่งเซลล์", "outside_scope"),
     "biology.posn2569_q19": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การแบ่งเซลล์แบบไมโอซิส", "outside_scope"),
     "biology.posn2569_q20": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความผิดปกติของโครโมโซม", "outside_scope"),
+    "biology.posn2569_q21": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความผิดปกติของโครโมโซม", "outside_scope"),
+    "biology.posn2569_q22": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ลิงเกจและการรวมกลุ่มอย่างอิสระ", "outside_scope"),
+    "biology.posn2569_q23": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การแบ่งเซลล์", "outside_scope"),
+    "biology.posn2569_q24": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "มิวเทชัน", "outside_scope"),
+    "biology.posn2569_q25": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การแบ่งเซลล์แบบไมโอซิส", "outside_scope"),
+    "biology.posn2569_q26": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การจำลองดีเอ็นเอ", "outside_scope"),
+    "biology.posn2569_q27": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การถ่ายทอดลักษณะทางพันธุกรรม", "outside_scope"),
+    "biology.posn2569_q28": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การถ่ายทอดลักษณะทางพันธุกรรม", "outside_scope"),
+    "biology.posn2569_q29": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การถ่ายทอดลักษณะทางพันธุกรรม", "outside_scope"),
+    "biology.posn2569_q30": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การถ่ายทอดลักษณะทางพันธุกรรม", "outside_scope"),
 })
 
 # Reviewed waves of the POSN 2560–2562 chemistry papers; school indicators

@@ -17,9 +17,16 @@ from otk.sets._support.division_diagrams import (
 from otk.sets._support.pathway_diagrams import (
     CROSSING_PLATES, FERMENT_PLATES, KREBS_PLATES, ROUTE_PLATES, TRACER_PLATES,
 )
+from otk.sets._support.chromosome_diagrams import (
+    ANAPHASE_PANELS, DNA_PLATES, FORK_PANELS, GENE_PLATES, MEIOSIS_PANELS, PLACE_PANELS,
+)
+from otk.sets._support.cross_diagrams import (
+    FLY_PANELS, FRUIT_PANELS, GRID_PANELS, RATIO_PANELS,
+)
 from otk.sheets.posn2569_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
+    q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -463,3 +470,193 @@ class SexGametes(_Base):
             20, GAMETE_STEMS[case], spec, q20.solve(case=case, parts=spec.parts),
             "รวมโครโมโซมเพศของไข่กับอสุจิในแต่ละภาพ แล้วดูว่าเซลล์สืบพันธุ์ของใครมีจำนวนผิดไป",
             "ความผิดปกติของโครโมโซม", "ภาพเซลล์ไข่และอสุจิสี่คู่ A ถึง D พร้อมโครโมโซมเพศ")
+
+
+FAULT_STEMS = {
+    "meiosis I": "ภาพแสดงแกมีตสี่เซลล์จากการแบ่งเซลล์แบบไมโอซิสของสิ่งมีชีวิตที่มี 2n = 6 ภาพใดเกิดจาก nondisjunction ของโครโมโซมหนึ่งคู่ในไมโอซิส I",
+    "meiosis II": "ภาพแสดงแกมีตสี่เซลล์จากการแบ่งเซลล์แบบไมโอซิสของสิ่งมีชีวิตที่มี 2n = 6 ภาพใดเกิดจาก nondisjunction ของโครโมโซมหนึ่งแท่งในไมโอซิส II ของเซลล์เพียงเซลล์เดียว",
+    "two pairs": "ภาพแสดงแกมีตสี่เซลล์จากการแบ่งเซลล์แบบไมโอซิสของสิ่งมีชีวิตที่มี 2n = 6 ภาพใดเกิดจาก nondisjunction ของโครโมโซมสองคู่ในไมโอซิส I",
+    "no fault": "ภาพแสดงแกมีตสี่เซลล์จากการแบ่งเซลล์แบบไมโอซิสของสิ่งมีชีวิตที่มี 2n = 6 ภาพใดเกิดจากการแบ่งเซลล์ที่โครโมโซมแยกจากกันตามปกติ",
+}
+
+
+@question_type("biology.posn2569_q21", display_name={"th": "แกมีตเมื่อโครโมโซมไม่แยกจากกัน"},
+               level=LEVEL, subject=SUBJECT, topic="ความผิดปกติของโครโมโซม")
+class MeiosisFaults(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MEIOSIS_PANELS), rng.choice(tuple(FAULT_STEMS))
+        return _panel(
+            21, FAULT_STEMS[case], spec, q21.solve(case=case, parts=spec.parts),
+            "นับโครโมโซมในแต่ละแกมีต แล้วไล่ย้อนว่าความผิดพลาดเกิดก่อนหรือหลังเซลล์แบ่งเป็นสองเซลล์",
+            "ความผิดปกติของโครโมโซม", "ภาพแผนผังไมโอซิสสี่แบบ A ถึง D แสดงโครโมโซมในแกมีตสี่เซลล์")
+
+
+LINK_STEMS = {
+    "independent": "พืชต้นหนึ่งมีจีโนไทป์ AaBb ตำแหน่งยีนบนโครโมโซมในภาพใดทำให้แอลลีลของยีนทั้งสองรวมกลุ่มอย่างอิสระเพราะอยู่บนโครโมโซมต่างคู่กัน",
+    "mostly AB and ab": "พืชต้นหนึ่งมีจีโนไทป์ AaBb ตำแหน่งยีนบนโครโมโซมในภาพใดทำให้ได้แกมีต AB และ ab เกือบทั้งหมด",
+    "mostly Ab and aB": "พืชต้นหนึ่งมีจีโนไทป์ AaBb ตำแหน่งยีนบนโครโมโซมในภาพใดทำให้ได้แกมีต Ab และ aB เกือบทั้งหมด",
+    "linked, most crossing over": "พืชต้นหนึ่งมีจีโนไทป์ AaBb ตำแหน่งยีนบนโครโมโซมในภาพใดมียีนทั้งสองอยู่บนโครโมโซมคู่เดียวกัน และเกิด crossing over ระหว่างยีนได้บ่อยที่สุด",
+}
+
+
+@question_type("biology.posn2569_q22", display_name={"th": "ตำแหน่งยีนกับชนิดของแกมีต"},
+               level=LEVEL, subject=SUBJECT, topic="ลิงเกจและการรวมกลุ่มอย่างอิสระ")
+class LinkedGenes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PLACE_PANELS), rng.choice(tuple(LINK_STEMS))
+        return _panel(
+            22, LINK_STEMS[case], spec, q22.solve(case=case, parts=spec.parts),
+            "ดูว่ายีนอยู่บนโครโมโซมคู่เดียวกันหรือไม่ แอลลีลใดอยู่แท่งเดียวกัน และอยู่ห่างกันเท่าใด",
+            "ลิงเกจและการรวมกลุ่มอย่างอิสระ", "ภาพโครโมโซมสี่แบบ A ถึง D แสดงตำแหน่งแอลลีล A a B b")
+
+
+ANAPHASE_STEMS = {
+    "lost centromere": "ภาพแสดงแอนาเฟสของไมโทซิส เซลล์ใดเกิดขึ้นเมื่อโครโมโซมสีแดงสูญเสียเซนโทรเมียร์",
+    "two centromeres": "ภาพแสดงแอนาเฟสของไมโทซิส เซลล์ใดเกิดขึ้นเมื่อโครมาทิดสีแดงแต่ละเส้นมีเซนโทรเมียร์สองแห่ง และถูกดึงไปคนละขั้ว",
+    "sisters did not part": "ภาพแสดงแอนาเฟสของไมโทซิส เซลล์ใดจะให้เซลล์ลูกที่มีโครโมโซมเกินมาหนึ่งแท่งและขาดไปหนึ่งแท่ง",
+    "as usual": "ภาพแสดงแอนาเฟสของไมโทซิส เซลล์ใดจะให้เซลล์ลูกสองเซลล์ที่มีโครโมโซมครบเหมือนกัน",
+}
+
+
+@question_type("biology.posn2569_q23", display_name={"th": "เซนโทรเมียร์กับแอนาเฟส"},
+               level=LEVEL, subject=SUBJECT, topic="การแบ่งเซลล์")
+class AnaphaseFaults(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ANAPHASE_PANELS), rng.choice(tuple(ANAPHASE_STEMS))
+        return _panel(
+            23, ANAPHASE_STEMS[case], spec, q23.solve(case=case, parts=spec.parts),
+            "เส้นใยสปินเดิลจับโครโมโซมที่เซนโทรเมียร์ ดูว่าเซนโทรเมียร์ของแท่งสีแดงไปอยู่ที่ใด",
+            "การแบ่งเซลล์", "ภาพเซลล์ในแอนาเฟสสี่เซลล์ A ถึง D โครโมโซมสีแดงต่างกัน")
+
+
+GENE_STEMS = {
+    "no mRNA": "ยีนของแบคทีเรียมีจำนวน codon เท่าเดิม แต่ไม่พบทั้ง mRNA และโปรตีน นิวคลีโอไทด์น่าจะขาดหายไปที่หมายเลขใด",
+    "mRNA, wrong start": "การแทนที่เบสที่หมายเลขใดทำให้ยังมี mRNA แต่ไรโบโซมเริ่มแปลรหัสที่ตำแหน่งเดิมไม่ได้",
+    "reading frame shifts": "การเพิ่มนิวคลีโอไทด์ 1 ตัวที่หมายเลขใดทำให้กรดอะมิโนที่อยู่ถัดไปเปลี่ยนไปเกือบทั้งหมด",
+    "protein too long": "การแทนที่เบสที่หมายเลขใดทำให้ได้สายพอลิเพปไทด์ยาวกว่าปกติ",
+}
+
+
+@question_type("biology.posn2569_q24", display_name={"th": "ตำแหน่งมิวเทชันกับการแสดงออกของยีน"},
+               level=LEVEL, subject=SUBJECT, topic="มิวเทชัน")
+class GeneMap(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GENE_PLATES), rng.choice(tuple(GENE_STEMS))
+        return _numbered(
+            24, GENE_STEMS[case], spec, q24.solve(case=case, parts=spec.parts),
+            "ไล่ทีละขั้นว่าความผิดปกติเกิดที่การถอดรหัส การเริ่มแปลรหัส หรือการหยุดแปลรหัส",
+            "มิวเทชัน", "แผนภาพยีน mRNA และโปรตีน มีส่วนของยีนหมายเลข 1 ถึง 4")
+
+
+DNA_FACTORS = {0.5: "half", 1: "same", 2: "double", 4: "four_times", 8: "eight_times"}
+
+
+@question_type("biology.posn2569_q25", display_name={"th": "ปริมาณดีเอ็นเอในการสร้างอสุจิ"},
+               level=LEVEL, subject=SUBJECT, topic="การแบ่งเซลล์แบบไมโอซิส")
+class DnaAmounts(_Base):
+    def build(self, rng, **params):
+        spec, sperm = rng.choice(DNA_PLATES), rng.choice((4, 6, 8, 10, 12))
+        # 4, 2 and 1 times the sperm's DNA are asked equally often.
+        stage = rng.choice(("dividing", "primary", "secondary", "secondary", "sperm", "sperm"))
+        answer = q25.solve(stage, sperm)
+        factors = rng.choice(((0.5, 1, 2, 4), (1, 2, 4, 8)))
+        return _question(
+            25, "ภาพแสดงเซลล์ในการสร้างอสุจิของสัตว์ที่มี 2n = 4 ถ้าอสุจิมี DNA ในนิวเคลียส "
+            f"{sperm} พิโกกรัม เซลล์หมายเลข {spec.parts.index(stage) + 1} มี DNA ในนิวเคลียสกี่พิโกกรัม",
+            f"{answer} พิโกกรัม",
+            [(f"picks_{DNA_FACTORS[k]}", f"{int(k * sperm)} พิโกกรัม") for k in factors if k * sperm != answer],
+            "นับโครมาทิดทั้งหมดในเซลล์นั้น แล้วเทียบกับจำนวนโครมาทิดในอสุจิ",
+            "การแบ่งเซลล์แบบไมโอซิส", (spec.asset_id, "ภาพเซลล์สี่ระยะในการสร้างอสุจิ หมายเลข 1 ถึง 4 แสดงโครโมโซม"))
+
+
+STALL_STEMS = {
+    "ligase": "ภาพแสดงการจำลอง DNA สีน้ำเงินคือสายแม่แบบ สีแดงคือสายใหม่ ภาพใดเกิดขึ้นเมื่อเซลล์ขาด DNA ligase",
+    "primase": "ภาพแสดงการจำลอง DNA สีน้ำเงินคือสายแม่แบบ สีแดงคือสายใหม่ ภาพใดเกิดขึ้นเมื่อเซลล์ขาด primase ตั้งแต่เริ่มต้น",
+    "helicase": "ภาพแสดงการจำลอง DNA สีน้ำเงินคือสายแม่แบบ สีแดงคือสายใหม่ ภาพใดเกิดขึ้นเมื่อเซลล์ขาด helicase ตั้งแต่เริ่มต้น",
+    "all work": "ภาพแสดงการจำลอง DNA สีน้ำเงินคือสายแม่แบบ สีแดงคือสายใหม่ ภาพใดเกิดขึ้นเมื่อเอนไซม์ทุกชนิดทำงานได้ตามปกติ",
+}
+
+
+@question_type("biology.posn2569_q26", display_name={"th": "การจำลองดีเอ็นเอเมื่อขาดเอนไซม์"},
+               level=LEVEL, subject=SUBJECT, topic="การจำลองดีเอ็นเอ")
+class ForkFaults(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FORK_PANELS), rng.choice(tuple(STALL_STEMS))
+        return _panel(
+            26, STALL_STEMS[case], spec, q26.solve(case=case, parts=spec.parts),
+            "ไล่ลำดับงาน คือแยกสายแม่แบบ สร้าง primer ต่อสายใหม่ แล้วเชื่อมชิ้นส่วนเข้าด้วยกัน",
+            "การจำลองดีเอ็นเอ", "ภาพ replication fork สี่แบบ A ถึง D")
+
+
+#: The genotype of the round red parent, asked by the offspring of its test cross.
+FRUIT_STEMS = {genotype: "มะเขือเทศผลกลม (A) ข่มผลยาว (a) และผลสีแดง (B) ข่มผลสีเหลือง (b) "
+               f"ผสมต้น {genotype} กับต้นผลยาวสีเหลือง ภาพใดแสดงสัดส่วนของรุ่นลูก"
+               for genotype in ("AABB", "AaBB", "AABb", "AaBb")}
+
+
+@question_type("biology.posn2569_q27", display_name={"th": "การผสมทดสอบสองลักษณะ"},
+               level=LEVEL, subject=SUBJECT, topic="การถ่ายทอดลักษณะทางพันธุกรรม")
+class FruitTestCross(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FRUIT_PANELS), rng.choice(tuple(FRUIT_STEMS))
+        return _panel(
+            27, FRUIT_STEMS[case], spec, q27.solve(case=case, parts=spec.parts),
+            "หาชนิดแกมีตของต้นที่นำมาทดสอบก่อน เพราะต้นผลยาวสีเหลืองให้แกมีต ab เท่านั้น",
+            "การถ่ายทอดลักษณะทางพันธุกรรม", "ภาพผลมะเขือเทศรุ่นลูกสี่กลุ่ม A ถึง D กลุ่มละ 8 ผล")
+
+
+GRID_STEMS = {
+    "either is enough": "ผสม AaBb × AaBb ได้ลูก 16 ต้นตามสัดส่วนที่คาดไว้ ภาพใดถูกต้อง ถ้ามีแอลลีลเด่นของยีนใดยีนหนึ่งอย่างน้อยหนึ่งแอลลีลก็ได้ดอกสีม่วง",
+    "both are needed": "ผสม AaBb × AaBb ได้ลูก 16 ต้นตามสัดส่วนที่คาดไว้ ภาพใดถูกต้อง ถ้าต้องมีแอลลีลเด่นของยีนทั้งสองจึงได้ดอกสีม่วง นอกนั้นเป็นสีขาว",
+    "aa is white": "ผสม AaBb × AaBb ได้ลูก 16 ต้นตามสัดส่วนที่คาดไว้ ภาพใดถูกต้อง ถ้า aa ได้ดอกสีขาวเสมอ ส่วน A_B_ ได้สีม่วง และ A_bb ได้สีชมพู",
+    "A is purple": "ผสม AaBb × AaBb ได้ลูก 16 ต้นตามสัดส่วนที่คาดไว้ ภาพใดถูกต้อง ถ้า A_ ได้ดอกสีม่วงเสมอ ส่วน aaB_ ได้สีชมพู และ aabb ได้สีขาว",
+}
+
+
+@question_type("biology.posn2569_q28", display_name={"th": "ยีนสองคู่ควบคุมสีดอก"},
+               level=LEVEL, subject=SUBJECT, topic="การถ่ายทอดลักษณะทางพันธุกรรม")
+class TwoGeneFlowers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GRID_PANELS), rng.choice(tuple(GRID_STEMS))
+        return _panel(
+            28, GRID_STEMS[case], spec, q28.solve(case=case, parts=spec.parts),
+            "เริ่มจาก 9 A_B_ : 3 A_bb : 3 aaB_ : 1 aabb แล้วรวมกลุ่มที่มีสีเดียวกัน",
+            "การถ่ายทอดลักษณะทางพันธุกรรม", "ภาพดอกไม้รุ่นลูกสี่กลุ่ม A ถึง D กลุ่มละ 16 ดอก")
+
+
+RATIO_STEMS = {
+    "incomplete, Aa x Aa": "แอลลีล A ให้ดอกสีแดง แอลลีล a ให้ดอกสีขาว ภาพใดแสดงสัดส่วนลูกของ Aa × Aa ในกรณีที่อัตราส่วนฟีโนไทป์เหมือนกับอัตราส่วนจีโนไทป์",
+    "complete, Aa x Aa": "แอลลีล A ให้ดอกสีแดง แอลลีล a ให้ดอกสีขาว ภาพใดแสดงสัดส่วนลูกของ Aa × Aa เมื่อ A ข่ม a อย่างสมบูรณ์",
+    "complete, Aa x aa": "แอลลีล A ให้ดอกสีแดง แอลลีล a ให้ดอกสีขาว ภาพใดแสดงสัดส่วนลูกของ Aa × aa เมื่อ A ข่ม a อย่างสมบูรณ์",
+    "incomplete, Aa x AA": "แอลลีล A ให้ดอกสีแดง แอลลีล a ให้ดอกสีขาว ภาพใดแสดงสัดส่วนลูกของ Aa × AA เมื่อ A ข่ม a ไม่สมบูรณ์",
+}
+
+
+@question_type("biology.posn2569_q29", display_name={"th": "อัตราส่วนจีโนไทป์และฟีโนไทป์"},
+               level=LEVEL, subject=SUBJECT, topic="การถ่ายทอดลักษณะทางพันธุกรรม")
+class FlowerRatios(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(RATIO_PANELS), rng.choice(tuple(RATIO_STEMS))
+        return _panel(
+            29, RATIO_STEMS[case], spec, q29.solve(case=case, parts=spec.parts),
+            "เขียนจีโนไทป์ของลูกทั้งสี่แบบก่อน แล้วดูว่า Aa มีสีเหมือน AA หรือไม่",
+            "การถ่ายทอดลักษณะทางพันธุกรรม", "ภาพดอกไม้รุ่นลูกสี่กลุ่ม A ถึง D กลุ่มละ 4 ดอก")
+
+
+FLY_STEMS = {
+    "curly x curly": "ในแมลงหวี่ แอลลีล Cy ทำให้ปีกโค้งและเป็นแอลลีลเด่น ตัวที่เป็น CyCy ตายตั้งแต่ระยะตัวอ่อน ภาพใดแสดงสัดส่วนลูกตัวเต็มวัยของพ่อและแม่ปีกโค้ง",
+    "if CyCy lived": "ในแมลงหวี่ แอลลีล Cy ทำให้ปีกโค้งและเป็นแอลลีลเด่น ถ้าสมมติว่าตัวที่เป็น CyCy มีชีวิตรอดและมีปีกโค้ง ภาพใดแสดงสัดส่วนลูกตัวเต็มวัยของพ่อและแม่ที่เป็นเฮเทอโรไซกัสทั้งคู่",
+    "curly x straight": "ในแมลงหวี่ แอลลีล Cy ทำให้ปีกโค้งและเป็นแอลลีลเด่น ตัวที่เป็น CyCy ตายตั้งแต่ระยะตัวอ่อน ภาพใดแสดงสัดส่วนลูกตัวเต็มวัยของพ่อปีกโค้งกับแม่ปีกปกติ",
+    "straight x straight": "ในแมลงหวี่ แอลลีล Cy ทำให้ปีกโค้งและเป็นแอลลีลเด่น ตัวที่เป็น CyCy ตายตั้งแต่ระยะตัวอ่อน ภาพใดแสดงสัดส่วนลูกตัวเต็มวัยของพ่อและแม่ปีกปกติ",
+}
+
+
+@question_type("biology.posn2569_q30", display_name={"th": "แอลลีลที่ทำให้ตายเมื่อเป็นฮอมอไซกัส"},
+               level=LEVEL, subject=SUBJECT, topic="การถ่ายทอดลักษณะทางพันธุกรรม")
+class CurlyFlies(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FLY_PANELS), rng.choice(tuple(FLY_STEMS))
+        return _panel(
+            30, FLY_STEMS[case], spec, q30.solve(case=case, parts=spec.parts),
+            "แมลงหวี่ปีกโค้งตัวเต็มวัยต้องเป็นเฮเทอโรไซกัส เขียนลูกทั้งสี่แบบแล้วตัดแบบที่ตายออก",
+            "การถ่ายทอดลักษณะทางพันธุกรรม", "ภาพแมลงหวี่ตัวเต็มวัยสี่กลุ่ม A ถึง D กลุ่มละ 12 ตัว มีทั้งปีกโค้งและปีกปกติ")

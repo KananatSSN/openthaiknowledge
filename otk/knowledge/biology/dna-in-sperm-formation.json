@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแบ่งเซลล์แบบไมโอซิส",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.dna_in_sperm_formation.procedure",
+      "kind": "procedure",
+      "title": "ปริมาณดีเอ็นเอในการสร้างอสุจิ",
+      "statement": "สเปอร์มาโทโกเนียมที่กำลังแบ่งก่อน cytokinesis มี DNA 4 เท่าของอสุจิ",
+      "steps": [
+        "นับชุดโครโมโซม",
+        "ดูว่าผ่านระยะ S แล้วหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 25
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q25"
+      ],
+      "note": "Three other cells and amounts added."
+    }
+  ]
+}

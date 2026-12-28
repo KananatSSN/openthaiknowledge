@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "มิวเทชัน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.mutation_place_and_expression.procedure",
+      "kind": "procedure",
+      "title": "ตำแหน่งมิวเทชันกับการแสดงออกของยีน",
+      "statement": "มิวเทชันที่ promoter ทำให้ไม่มีการถอดรหัส ส่วนมิวเทชันที่ start หรือ stop codon ยังมี mRNA",
+      "steps": [
+        "ดูว่ามี mRNA หรือไม่",
+        "ดูว่าโปรตีนผิดปกติอย่างไร"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 24
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q24"
+      ],
+      "note": "Recast on an original gene map."
+    }
+  ]
+}

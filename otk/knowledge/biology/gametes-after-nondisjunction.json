@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความผิดปกติของโครโมโซม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.gametes_after_nondisjunction.procedure",
+      "kind": "procedure",
+      "title": "แกมีตเมื่อโครโมโซมไม่แยกจากกัน",
+      "statement": "nondisjunction หนึ่งคู่ในไมโอซิส I ให้แกมีต n+1 สองเซลล์และ n−1 สองเซลล์ ส่วนในไมโอซิส II ให้ n, n, n+1, n−1",
+      "steps": [
+        "หา n",
+        "ดูว่าผิดพลาดในไมโอซิสใด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 21
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q21"
+      ],
+      "note": "Drawn for 2n = 6; the solver also counts the printed case, 2n = 12."
+    }
+  ]
+}

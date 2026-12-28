@@ -11,26 +11,33 @@ from PIL import Image
 from otk.core import generate
 from otk.pictures import molecule_pictures
 from otk.pictures.registry import diagram_path
+from otk.sets._support import chromosome_diagrams as chromosomes
+from otk.sets._support import cross_diagrams as crosses
 from otk.sets._support import division_diagrams as division
 from otk.sets._support import microscope_diagrams as scopes
 from otk.sets._support import molecule_diagrams as molecules
 from otk.sets._support import pathway_diagrams as pathways
 from otk.sets.biology.olympiad import posn2569 as sets
 
-NUMBERS = tuple(range(1, 21))
+NUMBERS = tuple(range(1, 31))
 FAMILIES = (molecules.STORE_PANELS, molecules.TAIL_PANELS, molecules.RNASE_PANELS, molecules.GLUCAN_PANELS,
             molecules.CHANGE_PANELS, scopes.VIEW_PANELS, scopes.MICROMETERS, scopes.SCOPE_PANELS,
             scopes.SKELETON_PANELS, scopes.EGG_PANELS,
             pathways.ROUTE_PLATES, pathways.CROSSING_PLATES, pathways.KREBS_PLATES, pathways.TRACER_PLATES,
             pathways.FERMENT_PLATES, division.BLOCK_PANELS, division.MASS_GRAPHS, division.STAGE_PANELS,
-            division.EXCHANGE_PANELS, division.GAMETE_PANELS)
+            division.EXCHANGE_PANELS, division.GAMETE_PANELS,
+            chromosomes.MEIOSIS_PANELS, chromosomes.PLACE_PANELS, chromosomes.ANAPHASE_PANELS,
+            chromosomes.GENE_PLATES, chromosomes.DNA_PLATES, chromosomes.FORK_PANELS,
+            crosses.FRUIT_PANELS, crosses.GRID_PANELS, crosses.RATIO_PANELS, crosses.FLY_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: Questions whose choices are the four panels (or numbers) of a plate, and the stems their cases use.
 PANEL_STEMS = {1: sets.STORE_STEMS, 2: sets.TAIL_STEMS, 3: sets.RNASE_STEMS, 4: sets.GLUCAN_STEMS,
                5: sets.CHANGE_STEMS, 6: sets.VIEW_STEMS, 8: sets.SCOPE_STEMS, 9: sets.SKELETON_STEMS,
                10: sets.EGG_STEMS, 11: sets.ROUTE_STEMS, 12: sets.CROSSING_STEMS, 13: sets.BLOCK_STEMS,
                15: sets.KREBS_STEMS, 16: sets.TRACER_STEMS, 17: sets.FERMENT_STEMS, 18: sets.STAGE_STEMS,
-               19: sets.EXCHANGE_STEMS, 20: sets.GAMETE_STEMS}
+               19: sets.EXCHANGE_STEMS, 20: sets.GAMETE_STEMS, 21: sets.FAULT_STEMS, 22: sets.LINK_STEMS,
+               23: sets.ANAPHASE_STEMS, 24: sets.GENE_STEMS, 26: sets.STALL_STEMS, 27: sets.FRUIT_STEMS,
+               28: sets.GRID_STEMS, 29: sets.RATIO_STEMS, 30: sets.FLY_STEMS}
 
 
 def solver(n):
@@ -78,6 +85,16 @@ def test_the_papers_own_answers():
         46, 92, 46, 46]                                # ข
     assert shown(19) == "non_sisters"                  # ง is false
     assert shown(20) == "egg_two_x"                    # ข is false: the mother can be the source
+    assert solver(21).paper() == ["ก"]                 # 5, 5, 7, 7
+    assert shown(22) == "different_pairs"              # ข
+    assert shown(23) == "no_centromere"                # ค
+    assert shown(24) == "promoter"                     # ข
+    assert solver(25).ANSWER == 4                      # ค
+    assert shown(26) == "no_ligase"                    # ง
+    assert solver(27).PARAMS["case"] == "AaBB" and shown(27) == "two_shapes"  # ข
+    assert solver(28).punnett("either is enough") == (15, 0, 1)  # ก
+    assert [k for k in solver(29).LOOKS if solver(29).same_ratio(k)] == ["incomplete", "codominance"]  # ข
+    assert shown(30) == "two_to_one"                   # ข
 
 
 @pytest.mark.parametrize("n", NUMBERS)
@@ -96,6 +113,10 @@ def test_answers_follow_from_the_stem_and_picture(n):
         if n == 7:
             length = int(re.search(r"ยาว (\d+) ช่อง", stem)[1])
             assert answer == f"{check(spec.stage, spec.microns, spec.ocular, length)} µm"
+        elif n == 25:
+            sperm = int(re.search(r"(\d+) พิโกกรัม", stem)[1])
+            stage = spec.parts[int(re.search(r"หมายเลข (\d)", stem)[1]) - 1]
+            assert answer == f"{check(stage, sperm)} พิโกกรัม"
         elif n == 14:
             case, = (c for c, words in sets.MASS_STEMS.items() if stem.endswith(words))
             options = tuple(int(c.rstrip("%")) for c in choices)
@@ -131,6 +152,10 @@ def test_solvers_and_plates_hold_the_same_numbers():
     assert solver(6).VIEW == scopes.VIEWS
     assert solver(13).BLOCKS == division.BLOCKS
     assert solver(20).GAMETES == division.GAMETES
+    assert solver(21).MEIOSES == chromosomes.MEIOSES and solver(22).GENE_PLACES == chromosomes.GENE_PLACES
+    assert solver(25).SPERM_STAGES == chromosomes.SPERM_STAGES
+    assert solver(27).FRUITS == crosses.FRUITS and solver(28).GRIDS == crosses.GRIDS
+    assert solver(29).RATIOS == crosses.RATIOS and solver(30).FLIES == crosses.FLIES
     for part, carbons in pathways.KREBS_ACIDS.items():
         assert solver(15).FACTS[part][0] == carbons
 
