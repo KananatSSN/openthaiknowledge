@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2569 bank — in progress, 50/120 (2026-12-29)
+### Biology POSN 2569 bank — in progress, 60/120 (2026-12-29)
 
 - Branch: `digest/posn2569-biology`, here and in the bank repository.
-- Questions 1–50 are done; next is wave 6, questions 51–60.
+- Questions 1–60 are done; next is wave 7, questions 61–70.
 - `docs/for_admin/sheet_digestion_biology2569.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - Run `otk/tests/test_mistakes.py` and `otk/tests/test_sheetpipe_bank.py` in every wave, besides the targeted batch.
 - Plates come in 8 balanced orders (`balanced` in `molecule_diagrams.py`), not 24: the explorer build has a 20-minute limit in CI.
@@ -4221,4 +4221,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten new plate families: `otk/pictures/botany_pictures.py` (embryo sac stages, flowers to fruits, pollen steps, meristem places, side root) and `otk/pictures/wood_pictures.py` (secondary tissues, leaf cells, stem kinds, year rings, conducting cells).
 - The 2560 plant plates were looked at first; the new ones show stages, places and cells that those do not. Two stem drawings are shared.
 - q43 asks about pollen in general: two cells when shed (some plants shed three-celled pollen).
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-29 — POSN 2569 biology, wave 6 (questions 51–60)
+
+- Ten solvers, generators and knowledge units on root transport, phloem, photosynthesis, C3 and C4 leaves, plant hormones and drought.
+- Ten new plate families: `otk/pictures/chloroplast_pictures.py` (NADPH curves, C3 and C4 leaf, thylakoid membrane, mutants, Calvin cycle) and `otk/pictures/growth_pictures.py` (root paths, pressure-flow model, tissue cultures, hormone tests, drought).
+- q52: ค is the clear error; ง is loosely worded, as pressure drives phloem flow, not water potential.
 - Targeted batch run; the full suite was not, as no shared code changed.

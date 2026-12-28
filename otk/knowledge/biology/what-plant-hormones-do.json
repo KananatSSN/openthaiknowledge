@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การตอบสนองของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_plant_hormones_do.procedure",
+      "kind": "procedure",
+      "title": "ผลของฮอร์โมนพืช",
+      "statement": "เอทิลีนเร่งการสุกและการร่วง ไซโทไคนินชะลอการเสื่อม ออกซินยับยั้งตาข้าง จิบเบอเรลลินทำให้ต้นสูง",
+      "steps": [
+        "ดูสิ่งที่เปลี่ยนไป",
+        "จับคู่กับฮอร์โมน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 59
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q59"
+      ],
+      "note": "Recast on four before-and-after experiments."
+    }
+  ]
+}

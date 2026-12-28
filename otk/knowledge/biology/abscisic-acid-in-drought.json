@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การตอบสนองของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.abscisic_acid_in_drought.procedure",
+      "kind": "procedure",
+      "title": "กรดแอบไซซิกเมื่อพืชขาดน้ำ",
+      "statement": "กรดแอบไซซิกสูงในใบที่ขาดน้ำ ใบใกล้ร่วง และเมล็ดพักตัว และทำให้ปากใบปิด",
+      "steps": [
+        "ดูช่วงที่ขาดน้ำ",
+        "ดูว่า ABA เพิ่มหรือลด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 60
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q60"
+      ],
+      "note": "Recast on a drought experiment; the curve is schematic."
+    }
+  ]
+}

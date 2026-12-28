@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์ด้วยแสง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.nadph_without_carbon_dioxide.procedure",
+      "kind": "procedure",
+      "title": "NADPH ในคลอโรพลาสต์เมื่อได้รับแสง",
+      "statement": "เมื่อมีแสงแต่ไม่มี CO₂ วัฏจักรคัลวินไม่ใช้ NADPH จึงมี NADPH สะสม",
+      "steps": [
+        "ดูว่ามีการสร้าง NADPH หรือไม่",
+        "ดูว่ามีการใช้ NADPH หรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 53
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q53"
+      ],
+      "note": "The curves are schematic."
+    }
+  ]
+}

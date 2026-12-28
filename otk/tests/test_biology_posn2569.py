@@ -11,6 +11,8 @@ from PIL import Image
 from otk.core import generate
 from otk.pictures import molecule_pictures
 from otk.pictures.registry import diagram_path
+from otk.sets._support import chloroplast_diagrams as chloroplast
+from otk.sets._support import growth_diagrams as growth
 from otk.sets._support import botany_diagrams as botany
 from otk.sets._support import chromosome_diagrams as chromosomes
 from otk.sets._support import cloning_diagrams as cloning
@@ -23,7 +25,7 @@ from otk.sets._support import population_diagrams as populations
 from otk.sets._support import wood_diagrams as wood
 from otk.sets.biology.olympiad import posn2569 as sets
 
-NUMBERS = tuple(range(1, 51))
+NUMBERS = tuple(range(1, 61))
 FAMILIES = (molecules.STORE_PANELS, molecules.TAIL_PANELS, molecules.RNASE_PANELS, molecules.GLUCAN_PANELS,
             molecules.CHANGE_PANELS, scopes.VIEW_PANELS, scopes.MICROMETERS, scopes.SCOPE_PANELS,
             scopes.SKELETON_PANELS, scopes.EGG_PANELS,
@@ -38,7 +40,11 @@ FAMILIES = (molecules.STORE_PANELS, molecules.TAIL_PANELS, molecules.RNASE_PANEL
             populations.BARRIER_PANELS, populations.GENOTYPE_PANELS,
             botany.SAC_PANELS, botany.ORIGIN_PANELS, botany.POLLEN_PLATES, botany.MERISTEM_PLATES,
             botany.SIDE_ROOT_PLATES, wood.SECONDARY_PLATES, wood.LEAF_CELL_PLATES, wood.STEM_PANELS,
-            wood.RING_PLATES, wood.CELL_PANELS)
+            wood.RING_PLATES, wood.CELL_PANELS,
+            chloroplast.NADPH_GRAPHS, chloroplast.LEAF_PLATES, chloroplast.MEMBRANE_PLATES,
+            chloroplast.MUTANT_PANELS, chloroplast.CALVIN_PLATES, growth.ROOT_PATH_PLATES,
+            growth.FLOW_MODEL_PLATES, growth.CULTURE_PANELS, growth.HORMONE_TEST_PANELS,
+            growth.DROUGHT_GRAPHS)
 #: Families that are not four parts in eight balanced orders.
 UNBALANCED = (scopes.MICROMETERS, division.MASS_GRAPHS, cloning.PCR_CARDS, populations.FLOCKS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
@@ -54,7 +60,11 @@ PANEL_STEMS = {1: sets.STORE_STEMS, 2: sets.TAIL_STEMS, 3: sets.RNASE_STEMS, 4: 
                37: sets.LIMB_STEMS, 39: sets.BARRIER_STEMS, 40: sets.GENOTYPE_STEMS, 41: sets.SAC_STAGE_STEMS,
                42: sets.ORIGIN_STEMS, 43: sets.POLLEN_STEMS, 44: sets.MERISTEM_STEMS,
                45: sets.SIDE_ROOT_STEMS, 46: sets.SECONDARY_STEMS, 47: sets.LEAF_CELL_STEMS,
-               48: sets.STEM_STEMS, 49: sets.RING_STEMS, 50: sets.CONDUCTING_STEMS}
+               48: sets.STEM_STEMS, 49: sets.RING_STEMS, 50: sets.CONDUCTING_STEMS,
+               51: sets.ROOT_PATH_STEMS, 52: sets.FLOW_MODEL_STEMS, 53: sets.NADPH_STEMS,
+               54: sets.LEAF_PLATE_STEMS, 55: sets.MEMBRANE_STEMS, 56: sets.MUTANT_STEMS,
+               57: sets.CALVIN_STEMS, 58: sets.CULTURE_STEMS, 59: sets.HORMONE_TEST_STEMS,
+               60: sets.DROUGHT_STEMS}
 
 
 def solver(n):
@@ -133,6 +143,18 @@ def test_the_papers_own_answers():
     assert shown(48) == "scattered"                    # ง
     assert shown(49) == "late_wood"                    # ก
     assert shown(50) == "vessel_member"                # ค
+    assert shown(51) == "casparian_strip"  # ก
+    assert shown(52) == "source_bulb"  # ค
+    assert shown(53) == "light_no_co2"  # ก
+    assert shown(54) == "c3_mesophyll"  # ข
+    assert shown(55) == "photosystem_1"  # ก
+    assert shown(56) == "no_reductase"  # ง
+    assert shown(57) == "reduction"  # ข
+    assert shown(58) == "roots"  # ง
+    assert shown(59) == "ethylene"  # ค
+    assert shown(60) == "driest"  # ง
+    assert solver(54).paper() == ["ข"]
+    assert solver(60).paper() == ["ง"]
 
 
 @pytest.mark.parametrize("n", NUMBERS)
@@ -226,3 +248,17 @@ def test_plates_are_sharp_and_keep_a_clear_margin(asset_id, tmp_path, monkeypatc
                 (0, picture.height - 4, picture.width, picture.height),
                 (picture.width - 4, 0, picture.width, picture.height)):
         assert picture.crop(box).getextrema()[0] > 245
+
+
+def test_the_chloroplast_and_growth_plates_draw_what_the_solvers_say():
+    curves = chloroplast.NADPH_CURVES
+    assert max(curves, key=lambda name: curves[name][-1]) == "light_no_co2"
+    for name, (atp, nadph) in chloroplast.MUTANTS.items():
+        light, reductase, synthase = solver(56).FACTS[name]
+        assert (atp > 0, nadph > 0) == (light and synthase, light and reductase)
+    assert solver(58).FACTS == growth.CULTURES
+    aba, stages = growth.ABA_DAYS, growth.DROUGHT_STAGES
+    assert aba[int(stages["driest"])] == max(aba) and aba[int(stages["watered"])] == min(aba)
+    # Three turns of the cycle: carbon in equals carbon out.
+    steps = solver(57).FACTS.values()
+    assert sum(step[0] for step in steps) == sum(step[3] for step in steps)

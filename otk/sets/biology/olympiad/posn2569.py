@@ -35,12 +35,19 @@ from otk.sets._support.botany_diagrams import (
 from otk.sets._support.wood_diagrams import (
     CELL_PANELS, LEAF_CELL_PLATES, RING_PLATES, SECONDARY_PLATES, STEM_PANELS,
 )
+from otk.sets._support.chloroplast_diagrams import (
+    CALVIN_PLATES, LEAF_PLATES, MEMBRANE_PLATES, MUTANT_PANELS, NADPH_GRAPHS,
+)
+from otk.sets._support.growth_diagrams import (
+    CULTURE_PANELS, DROUGHT_GRAPHS, FLOW_MODEL_PLATES, HORMONE_TEST_PANELS, ROOT_PATH_PLATES,
+)
 from otk.sheets.posn2569_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
     q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
     q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
     q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
+    q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1057,3 +1064,193 @@ class ConductingCells(_Base):
             50, CONDUCTING_STEMS[case], spec, q50.solve(case=case, parts=spec.parts),
             "ดูว่าเซลล์มีนิวเคลียสหรือไซโทพลาซึมหรือไม่ และปลายเซลล์เปิดหรือปิด",
             "เนื้อเยื่อและโครงสร้างของพืช", "ภาพเซลล์พืชสี่แบบ A ถึง D")
+
+
+ROOT_PATH_STEMS = {
+    "suberin": "โครงสร้างหมายเลขใดมีซูเบอรินและขวางการลำเลียงน้ำทางผนังเซลล์",
+    "through walls": "หมายเลขใดคือการลำเลียงแบบ apoplast",
+    "through cytoplasm": "หมายเลขใดคือการลำเลียงแบบ symplast",
+    "up the plant": "หมายเลขใดคือส่วนที่ลำเลียงน้ำขึ้นสู่ลำต้น",
+}
+
+
+@question_type("biology.posn2569_q51", display_name={"th": "เส้นทางของน้ำเข้าสู่ราก"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงในพืช")
+class RootPaths(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ROOT_PATH_PLATES), rng.choice(tuple(ROOT_PATH_STEMS))
+        return _numbered(
+            51, ROOT_PATH_STEMS[case], spec, q51.solve(case=case, parts=spec.parts),
+            "เส้นประอยู่ในผนังเซลล์ ส่วนเส้นทึบผ่านไซโทพลาซึม ดูว่าเส้นใดถูกกั้นและถูกกั้นที่ใด",
+            "การลำเลียงในพืช", "ภาพเส้นทางน้ำจากดินผ่านเซลล์รากเข้าสู่เวสเซล มีหมายเลข 1 ถึง 4")
+
+
+FLOW_MODEL_STEMS = {
+    "source": "ภาพแสดงแบบจำลองการลำเลียงอาหาร ส่วนหมายเลขใดแทนแหล่งสร้างที่น้ำออสโมซิสเข้า และความดันสูงขึ้น",
+    "sink": "ภาพแสดงแบบจำลองการลำเลียงอาหาร ส่วนหมายเลขใดแทนแหล่งรับที่มีซูโครสน้อยและความดันต่ำกว่า",
+    "phloem": "ภาพแสดงแบบจำลองการลำเลียงอาหาร ส่วนหมายเลขใดแทนโฟลเอ็ม",
+    "xylem": "ภาพแสดงแบบจำลองการลำเลียงอาหาร ส่วนหมายเลขใดแทนไซเล็ม",
+}
+
+
+@question_type("biology.posn2569_q52", display_name={"th": "แบบจำลองการลำเลียงในโฟลเอ็ม"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงในพืช")
+class FlowModel(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FLOW_MODEL_PLATES), rng.choice(tuple(FLOW_MODEL_STEMS))
+        return _numbered(
+            52, FLOW_MODEL_STEMS[case], spec, q52.solve(case=case, parts=spec.parts),
+            "ดูว่าน้ำเข้าหรือออกจากกระเปาะใด แล้วตามลูกศรของสารละลายซูโครสไป",
+            "การลำเลียงในพืช", "แบบจำลองกระเปาะสองใบในอ่างน้ำ ต่อกันด้วยท่อบนและท่อล่าง มีหมายเลข 1 ถึง 4")
+
+
+NADPH_STEMS = {
+    "no co2": "คลอโรพลาสต์ในสารละลายที่มี NADP⁺, ADP และ Pi เริ่มได้รับแสงที่นาทีที่ 1 กราฟหมายเลขใดเป็นหลอดที่ไม่มี CO₂",
+    "co2": "คลอโรพลาสต์ในสารละลายที่มี NADP⁺, ADP และ Pi เริ่มได้รับแสงที่นาทีที่ 1 กราฟหมายเลขใดเป็นหลอดที่มี CO₂ และได้รับแสงตลอด",
+    "dark": "คลอโรพลาสต์สี่หลอดอยู่ในสารละลายที่มี NADP⁺, ADP และ Pi กราฟหมายเลขใดเป็นหลอดที่ไม่ได้รับแสงเลย",
+    "light off": "คลอโรพลาสต์สี่หลอดอยู่ในสารละลายที่มี NADP⁺, ADP และ Pi กราฟหมายเลขใดเป็นหลอดที่ปิดแสงในนาทีที่ 4 แต่วัฏจักรคัลวินยังใช้ NADPH ต่อ",
+}
+
+
+@question_type("biology.posn2569_q53", display_name={"th": "NADPH ในคลอโรพลาสต์เมื่อได้รับแสง"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class NadphCurves(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(NADPH_GRAPHS), rng.choice(tuple(NADPH_STEMS))
+        return _numbered(
+            53, NADPH_STEMS[case], spec, q53.solve(case=case, parts=spec.parts),
+            "แสงทำให้เกิด NADPH ส่วนวัฏจักรคัลวินใช้ NADPH เมื่อมี CO₂",
+            "การสังเคราะห์ด้วยแสง", "กราฟร้อยละของ NADPH ตามเวลาในคลอโรพลาสต์สี่หลอด เส้นหมายเลข 1 ถึง 4")
+
+
+LEAF_PLATE_STEMS = {
+    "first product PGA": "ภาพตัดขวางของใบพืช X และ Y เซลล์หมายเลขใดตรึง CO₂ จากอากาศแล้วได้ PGA เป็นสารเสถียรชนิดแรก",
+    "pep": "ภาพตัดขวางของใบพืช X และ Y เซลล์หมายเลขใดตรึง CO₂ ด้วยเอนไซม์ PEP carboxylase",
+    "calvin in c4": "ภาพตัดขวางของใบพืช X และ Y เซลล์หมายเลขใดเป็นที่เกิดวัฏจักรคัลวินของพืช C₄",
+    "no fixing": "ภาพตัดขวางของใบพืช X และ Y เซลล์หมายเลขใดไม่มีคลอโรพลาสต์และไม่ตรึง CO₂",
+}
+
+
+@question_type("biology.posn2569_q54", display_name={"th": "ใบพืช C₃ และ C₄"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class LeafPlates(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LEAF_PLATES), rng.choice(tuple(LEAF_PLATE_STEMS))
+        return _numbered(
+            54, LEAF_PLATE_STEMS[case], spec, q54.solve(case=case, parts=spec.parts),
+            "พืช C₄ มีเซลล์สีเขียวเรียงเป็นสองวงรอบมัดท่อลำเลียง",
+            "การสังเคราะห์ด้วยแสง", "ภาพตัดขวางของใบพืช X และใบพืช Y มีเซลล์หมายเลข 1 ถึง 4")
+
+
+MEMBRANE_STEMS = {
+    "paraquat": "พาราควอตแย่งอิเล็กตรอนที่จะส่งไปยัง ferredoxin (Fd) อิเล็กตรอนที่ถูกแย่งมาจากโครงสร้างหมายเลขใดโดยตรง",
+    "water": "โครงสร้างหมายเลขใดได้รับอิเล็กตรอนทดแทนจากการแยกโมเลกุลของน้ำ",
+    "pump": "โครงสร้างหมายเลขใดรับอิเล็กตรอนจาก PQ และปั๊ม H⁺ เข้าสู่ลูเมน",
+    "atp": "โครงสร้างหมายเลขใดใช้การแพร่ของ H⁺ ออกจากลูเมนเพื่อสร้าง ATP",
+}
+
+
+@question_type("biology.posn2569_q55", display_name={"th": "การถ่ายทอดอิเล็กตรอนบนเยื่อไทลาคอยด์"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class ThylakoidMembrane(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MEMBRANE_PLATES), rng.choice(tuple(MEMBRANE_STEMS))
+        return _numbered(
+            55, MEMBRANE_STEMS[case], spec, q55.solve(case=case, parts=spec.parts),
+            "ไล่ตามลูกศรสีเหลืองซึ่งเป็นทางเดินของอิเล็กตรอนจากน้ำไปยัง NADP⁺",
+            "การสังเคราะห์ด้วยแสง", "ภาพเยื่อไทลาคอยด์ที่มีโปรตีนเชิงซ้อนหมายเลข 1 ถึง 4 และทางเดินของอิเล็กตรอน")
+
+
+MUTANT_STEMS = {
+    "no reductase": "กราฟแสดง ATP และ NADPH ที่คลอโรพลาสต์สร้างทันทีเมื่อเริ่มทดลอง ภาพใดเป็นคลอโรพลาสต์ในแสงที่เอนไซม์ ferredoxin-NADP⁺ reductase (FNR) เสียหน้าที่",
+    "healthy": "กราฟแสดง ATP และ NADPH ที่คลอโรพลาสต์สร้างทันทีเมื่อเริ่มทดลอง ภาพใดเป็นคลอโรพลาสต์ปกติที่ได้รับแสง",
+    "no synthase": "กราฟแสดง ATP และ NADPH ที่คลอโรพลาสต์สร้างทันทีเมื่อเริ่มทดลอง ภาพใดเป็นคลอโรพลาสต์ในแสงที่ ATP synthase เสียหน้าที่",
+    "dark": "กราฟแสดง ATP และ NADPH ที่คลอโรพลาสต์สร้างทันทีเมื่อเริ่มทดลอง ภาพใดเป็นคลอโรพลาสต์ปกติที่อยู่ในที่มืด",
+}
+
+
+@question_type("biology.posn2569_q56", display_name={"th": "คลอโรพลาสต์ที่ขาดเอนไซม์"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class ChloroplastMutants(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MUTANT_PANELS), rng.choice(tuple(MUTANT_STEMS))
+        return _panel(
+            56, MUTANT_STEMS[case], spec, q56.solve(case=case, parts=spec.parts),
+            "ถามทีละอย่างว่าส่วนที่เสียไปใช้สร้าง ATP หรือ NADPH และยังมีการถ่ายทอดอิเล็กตรอนแบบเป็นวัฏจักรหรือไม่",
+            "การสังเคราะห์ด้วยแสง", "กราฟแท่งของ ATP และ NADPH สี่ภาพ A ถึง D")
+
+
+CALVIN_STEMS = {
+    "takes nadph": "แผนภาพวัฏจักรคัลวิน ขั้นหมายเลขใดใช้ทั้ง ATP และ NADPH จากปฏิกิริยาแสง",
+    "takes co2": "แผนภาพวัฏจักรคัลวิน ขั้นหมายเลขใดเร่งโดยเอนไซม์ rubisco",
+    "makes rubp": "แผนภาพวัฏจักรคัลวิน ขั้นหมายเลขใดสร้างสารตั้งต้นที่รับ CO₂ ขึ้นมาใหม่",
+    "sugar": "แผนภาพวัฏจักรคัลวิน ลูกศรหมายเลขใดคือผลิตภัณฑ์ที่นำไปสร้างกลูโคสและซูโครส",
+}
+
+
+@question_type("biology.posn2569_q57", display_name={"th": "ขั้นตอนของวัฏจักรคัลวิน"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class CalvinSteps(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CALVIN_PLATES), rng.choice(tuple(CALVIN_STEMS))
+        return _numbered(
+            57, CALVIN_STEMS[case], spec, q57.solve(case=case, parts=spec.parts),
+            "นับคาร์บอนที่เข้าและออกจากแต่ละขั้น แล้วดูว่าขั้นใดมีพลังงานเข้ามา",
+            "การสังเคราะห์ด้วยแสง", "แผนภาพวัฏจักรคัลวินที่มี RuBP, PGA และ G3P ขั้นตอนหมายเลข 1 ถึง 4")
+
+
+CULTURE_STEMS = {
+    "auxin like": "เลี้ยงเนื้อเยื่อพืชในอาหารสี่สูตร ภาพใดได้รับออกซินมากกว่าไซโทไคนินมาก",
+    "cytokinin": "เลี้ยงเนื้อเยื่อพืชในอาหารสี่สูตร ภาพใดได้รับไซโทไคนินมากกว่าออกซินมาก",
+    "both": "เลี้ยงเนื้อเยื่อพืชในอาหารสี่สูตร ภาพใดได้รับออกซินและไซโทไคนินในปริมาณใกล้เคียงกัน",
+    "neither": "เลี้ยงเนื้อเยื่อพืชในอาหารสี่สูตร ภาพใดไม่ได้รับทั้งออกซินและไซโทไคนิน",
+}
+
+
+@question_type("biology.posn2569_q58", display_name={"th": "ออกซินและไซโทไคนินในการเพาะเลี้ยงเนื้อเยื่อ"},
+               level=LEVEL, subject=SUBJECT, topic="การตอบสนองของพืช")
+class TissueCultures(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CULTURE_PANELS), rng.choice(tuple(CULTURE_STEMS))
+        return _panel(
+            58, CULTURE_STEMS[case], spec, q58.solve(case=case, parts=spec.parts),
+            "ออกซินมากชักนำให้เกิดราก ไซโทไคนินมากชักนำให้เกิดยอด",
+            "การตอบสนองของพืช", "ภาพขวดเพาะเลี้ยงเนื้อเยื่อสี่ขวด A ถึง D")
+
+
+HORMONE_TEST_STEMS = {
+    "ripens": "ภาพแสดงก่อนและหลังการทดลอง ภาพใดแสดงผลของเอทิลีน",
+    "tall": "ภาพแสดงก่อนและหลังการทดลอง ภาพใดแสดงผลของจิบเบอเรลลินต่อต้นพืชแคระ",
+    "tip cut": "ภาพแสดงก่อนและหลังการทดลอง ภาพใดแสดงผลของการลดออกซินจากปลายยอด",
+    "stays green": "ภาพแสดงก่อนและหลังการทดลอง ภาพใดแสดงผลของการทาไซโทไคนินบนใบที่เด็ดมาเพียงจุดเดียว",
+}
+
+
+@question_type("biology.posn2569_q59", display_name={"th": "ผลของฮอร์โมนพืช"},
+               level=LEVEL, subject=SUBJECT, topic="การตอบสนองของพืช")
+class HormoneTests(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(HORMONE_TEST_PANELS), rng.choice(tuple(HORMONE_TEST_STEMS))
+        return _panel(
+            59, HORMONE_TEST_STEMS[case], spec, q59.solve(case=case, parts=spec.parts),
+            "ดูว่าสิ่งที่เปลี่ยนคือความสูง ตาข้าง การสุก หรือการเสื่อมตามอายุ",
+            "การตอบสนองของพืช", "ภาพการทดลองฮอร์โมนพืชสี่แบบ A ถึง D แต่ละภาพมีก่อนและหลัง")
+
+
+DROUGHT_STEMS = {
+    "most aba": "กราฟแสดงกรดแอบไซซิก (ABA) ในใบ หมายเลขใดเป็นเวลาที่ปากใบมีแรงกระตุ้นให้ปิดมากที่สุด",
+    "rising": "กราฟแสดงกรดแอบไซซิก (ABA) ในใบ หมายเลขใดเป็นช่วงที่ใบกำลังสะสม ABA เพิ่มขึ้นเพราะเริ่มขาดน้ำ",
+    "falling": "กราฟแสดงกรดแอบไซซิก (ABA) ในใบ หมายเลขใดเป็นช่วงที่ปากใบเริ่มกลับมาเปิดหลังได้รับน้ำอีกครั้ง",
+    "low": "กราฟแสดงกรดแอบไซซิก (ABA) ในใบ หมายเลขใดเป็นช่วงที่พืชยังไม่เคยขาดน้ำ",
+}
+
+
+@question_type("biology.posn2569_q60", display_name={"th": "กรดแอบไซซิกเมื่อพืชขาดน้ำ"},
+               level=LEVEL, subject=SUBJECT, topic="การตอบสนองของพืช")
+class DroughtAba(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(DROUGHT_GRAPHS), rng.choice(tuple(DROUGHT_STEMS))
+        return _numbered(
+            60, DROUGHT_STEMS[case], spec, q60.solve(case=case, parts=spec.parts),
+            "ใบสร้างกรดแอบไซซิกมากเมื่อขาดน้ำ และลดลงเมื่อได้รับน้ำ",
+            "การตอบสนองของพืช", "กราฟกรดแอบไซซิกในใบ 10 วัน มีหมายเลข 1 ถึง 4 และภาพต้นไม้ใต้กราฟ")

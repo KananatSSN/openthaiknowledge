@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงในพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.water_paths_into_a_root.procedure",
+      "kind": "procedure",
+      "title": "เส้นทางของน้ำเข้าสู่ราก",
+      "statement": "น้ำในผนังเซลล์ถูกแถบแคสพาเรียนที่มีซูเบอรินกั้นที่เอนโดเดอร์มิส จึงต้องผ่านเยื่อหุ้มเซลล์ก่อนเข้าสู่ไซเล็ม",
+      "steps": [
+        "แยกเส้นทาง apoplast และ symplast",
+        "หาจุดที่ถูกกั้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 51
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q51"
+      ],
+      "note": "Recast on an original row of root cells."
+    }
+  ]
+}

@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import chloroplast_diagrams as chloroplast
+from otk.sets._support import growth_diagrams as growth
 from otk.sets._support import botany_diagrams as botany
 from otk.sets._support import wood_diagrams as wood
 from otk.sets._support import cloning_diagrams as cloning
@@ -391,6 +393,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (wood.STEM_PANELS, "wood_pictures:make_stem_kinds"),
     (wood.RING_PLATES, "wood_pictures:make_year_rings"),
     (wood.CELL_PANELS, "wood_pictures:make_conducting_cells"),
+    # NADPH over time, C3 and C4 leaves, the thylakoid, mutants and the Calvin cycle: chloroplast_pictures.py
+    (chloroplast.NADPH_GRAPHS, "chloroplast_pictures:make_nadph_curves"),
+    (chloroplast.LEAF_PLATES, "chloroplast_pictures:make_c3_and_c4_leaf"),
+    (chloroplast.MEMBRANE_PLATES, "chloroplast_pictures:make_thylakoid_membrane"),
+    (chloroplast.MUTANT_PANELS, "chloroplast_pictures:make_chloroplast_mutants"),
+    (chloroplast.CALVIN_PLATES, "chloroplast_pictures:make_calvin_steps"),
+    # Root paths, the pressure-flow model, cultures, hormone tests and drought: growth_pictures.py
+    (growth.ROOT_PATH_PLATES, "growth_pictures:make_root_paths"),
+    (growth.FLOW_MODEL_PLATES, "growth_pictures:make_flow_model"),
+    (growth.CULTURE_PANELS, "growth_pictures:make_tissue_cultures"),
+    (growth.HORMONE_TEST_PANELS, "growth_pictures:make_hormone_tests"),
+    (growth.DROUGHT_GRAPHS, "growth_pictures:make_drought_aba"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

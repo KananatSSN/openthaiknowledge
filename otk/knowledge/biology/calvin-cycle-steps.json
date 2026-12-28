@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์ด้วยแสง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.calvin_cycle_steps.procedure",
+      "kind": "procedure",
+      "title": "ขั้นตอนของวัฏจักรคัลวิน",
+      "statement": "วัฏจักรคัลวินตรึง CO₂ แล้วใช้ ATP และ NADPH จากปฏิกิริยาแสงสร้าง G3P และใช้ ATP สร้าง RuBP กลับคืน",
+      "steps": [
+        "ดูสารที่เข้าสู่แต่ละขั้น",
+        "ดูสารที่ออก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 57
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q57"
+      ],
+      "note": "Three turns: 3 CO2 in, 9 ATP, 6 NADPH, one G3P out."
+    }
+  ]
+}

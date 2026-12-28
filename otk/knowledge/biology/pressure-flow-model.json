@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงในพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.pressure_flow_model.procedure",
+      "kind": "procedure",
+      "title": "แบบจำลองการลำเลียงในโฟลเอ็ม",
+      "statement": "ซูโครสเข้าหลอดตะแกรงที่แหล่งสร้าง น้ำจึงออสโมซิสตามเข้าไป ความดันสูงขึ้นและดันสารละลายไปยังแหล่งรับ",
+      "steps": [
+        "หาด้านที่มีซูโครสมาก",
+        "ดูทิศของน้ำและความดัน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 52
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q52"
+      ],
+      "note": "ง is loosely worded: pressure, not water potential, drives the flow; ค is the clear error."
+    }
+  ]
+}
