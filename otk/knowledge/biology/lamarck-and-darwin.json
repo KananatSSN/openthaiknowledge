@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "วิวัฒนาการ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.lamarck_and_darwin.procedure",
+      "kind": "procedure",
+      "title": "ลามาร์กและดาร์วินกับแบคทีเรียย่อยพลาสติก",
+      "statement": "ลามาร์กเห็นว่าสิ่งแวดล้อมทำให้แต่ละตัวเปลี่ยนแล้วถ่ายทอด ดาร์วินเห็นว่าตัวที่มีลักษณะเหมาะสมอยู่ก่อนรอดและสืบพันธุ์มากกว่า",
+      "steps": [
+        "ดูว่าลักษณะมีอยู่ก่อนหรือไม่",
+        "ดูว่ามีการคัดเลือกหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 35
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q35"
+      ],
+      "note": "Recast on four populations."
+    }
+  ]
+}

@@ -23,10 +23,17 @@ from otk.sets._support.chromosome_diagrams import (
 from otk.sets._support.cross_diagrams import (
     FLY_PANELS, FRUIT_PANELS, GRID_PANELS, RATIO_PANELS,
 )
+from otk.sets._support.cloning_diagrams import (
+    GEL_PLATES, MAP_PANELS, PCR_CARDS, PLASMID_PLATES,
+)
+from otk.sets._support.population_diagrams import (
+    BARRIER_PANELS, COUPLE_PANELS, FLOCKS, GENOTYPE_PANELS, LIMB_PANELS, PET_PANELS,
+)
 from otk.sheets.posn2569_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
     q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
+    q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -660,3 +667,196 @@ class CurlyFlies(_Base):
             30, FLY_STEMS[case], spec, q30.solve(case=case, parts=spec.parts),
             "แมลงหวี่ปีกโค้งตัวเต็มวัยต้องเป็นเฮเทอโรไซกัส เขียนลูกทั้งสี่แบบแล้วตัดแบบที่ตายออก",
             "การถ่ายทอดลักษณะทางพันธุกรรม", "ภาพแมลงหวี่ตัวเต็มวัยสี่กลุ่ม A ถึง D กลุ่มละ 12 ตัว มีทั้งปีกโค้งและปีกปกติ")
+
+
+COUPLE_STEMS = {
+    "carrier mother": "แอลลีล B′ ทำให้ศีรษะล้าน ชายล้านเมื่อมี B′ อย่างน้อยหนึ่งแอลลีล หญิงล้านเมื่อเป็น B′B′ พ่อแม่คู่ใดเมื่อมีลูกสาวศีรษะล้าน จึงบอกได้ว่าแม่เป็นเฮเทอโรไซกัส",
+    "all sons, no daughter": "แอลลีล B′ ทำให้ศีรษะล้าน ชายล้านเมื่อมี B′ อย่างน้อยหนึ่งแอลลีล หญิงล้านเมื่อเป็น B′B′ พ่อแม่คู่ใดมีลูกชายศีรษะล้านทุกคน แต่ไม่มีลูกสาวศีรษะล้านเลย",
+    "all sons, maybe daughters": "แอลลีล B′ ทำให้ศีรษะล้าน ชายล้านเมื่อมี B′ อย่างน้อยหนึ่งแอลลีล หญิงล้านเมื่อเป็น B′B′ พ่อแม่คู่ใดมีลูกชายศีรษะล้านทุกคน และมีลูกสาวศีรษะล้านได้",
+    "sons may keep hair": "แอลลีล B′ ทำให้ศีรษะล้าน ชายล้านเมื่อมี B′ อย่างน้อยหนึ่งแอลลีล หญิงล้านเมื่อเป็น B′B′ พ่อแม่คู่ใดไม่มีลูกสาวศีรษะล้านเลย และมีลูกชายศีรษะไม่ล้านได้",
+}
+
+
+@question_type("biology.posn2569_q31", display_name={"th": "ศีรษะล้านกับจีโนไทป์ของพ่อแม่"},
+               level=LEVEL, subject=SUBJECT, topic="การถ่ายทอดลักษณะทางพันธุกรรม")
+class BaldCouples(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(COUPLE_PANELS), rng.choice(tuple(COUPLE_STEMS))
+        return _panel(
+            31, COUPLE_STEMS[case], spec, q31.solve(case=case, parts=spec.parts),
+            "เขียนจีโนไทป์ที่เป็นไปได้ของพ่อและแม่ก่อน แล้วดูว่าลูกได้ B′ จากใครบ้าง",
+            "การถ่ายทอดลักษณะทางพันธุกรรม", "ภาพพ่อแม่สี่คู่ A ถึง D มีทั้งศีรษะล้านและไม่ล้าน")
+
+
+@question_type("biology.posn2569_q32", display_name={"th": "ความยาวของผลิตภัณฑ์ PCR"},
+               level=LEVEL, subject=SUBJECT, topic="เทคโนโลยีทางดีเอ็นเอ")
+class PcrProduct(_Base):
+    def build(self, rng, **params):
+        spec = rng.choice(PCR_CARDS)
+        answer = q32.solve(spec.sequence, spec.forward, spec.reverse)
+        size = len(spec.reverse)
+        # Where the strand reads like the reverse primer it cannot pair with it.
+        trap = spec.sequence.index(spec.reverse) + size - spec.sequence.index(spec.forward)
+        ends = rng.choice((("without_primers", answer - 2 * size), ("primers_twice", answer + 2 * size)))
+        return _question(
+            32, "ภาพแสดง DNA สายหนึ่งจากปลาย 5′ ไป 3′ ตัวเลขคือลำดับเบสตัวแรกของแถว ถ้าทำ PCR ด้วย forward primer "
+            f"5′-{spec.forward}-3′ และ reverse primer 3′-{spec.reverse}-5′ จะได้ผลิตภัณฑ์ยาวกี่คู่เบส",
+            f"{answer} bp", [("picks_same_letters", f"{trap} bp"), ("picks_one_short", f"{answer - 1} bp"),
+                             (f"picks_{ends[0]}", f"{ends[1]} bp")],
+            "reverse primer จับกับสายในภาพด้วยเบสคู่สม จึงต้องหาตำแหน่งที่มีเบสคู่สมกับ primer ไม่ใช่ตำแหน่งที่มีเบสเหมือนกัน",
+            "เทคโนโลยีทางดีเอ็นเอ", (spec.asset_id, "ลำดับเบส 150 เบสของ DNA หนึ่งสาย แบ่งเป็นแถวละ 30 เบส"))
+
+
+GEL_STEMS = {
+    "largest share": "ตรวจ GMO ในตัวอย่างพืชด้วย PCR ยีน A พบในพืชทุกต้นและใช้บอกปริมาณ DNA ในตัวอย่าง ตัวอย่างหมายเลขใดมีสัดส่วน GMO มากที่สุด",
+    "none": "ตรวจ GMO ในตัวอย่างพืชด้วย PCR ยีน A พบในพืชทุกต้นและใช้บอกปริมาณ DNA ในตัวอย่าง ตัวอย่างหมายเลขใดไม่พบ GMO",
+    "most DNA": "ตรวจ GMO ในตัวอย่างพืชด้วย PCR ยีน A พบในพืชทุกต้นและใช้บอกปริมาณ DNA ในตัวอย่าง ตัวอย่างหมายเลขใดใส่ DNA ลงไปมากที่สุด",
+    "smallest share": "ตรวจ GMO ในตัวอย่างพืชด้วย PCR ยีน A พบในพืชทุกต้นและใช้บอกปริมาณ DNA ในตัวอย่าง ตัวอย่างหมายเลขใดพบ GMO แต่มีสัดส่วนน้อยที่สุด",
+}
+
+
+@question_type("biology.posn2569_q33", display_name={"th": "การอ่านเจลตรวจ GMO"},
+               level=LEVEL, subject=SUBJECT, topic="เทคโนโลยีทางดีเอ็นเอ")
+class GmoGel(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GEL_PLATES), rng.choice(tuple(GEL_STEMS))
+        return _numbered(
+            33, GEL_STEMS[case], spec, q33.solve(case=case, parts=spec.parts),
+            "เทียบแถบ GMO กับแถบยีน A ในช่องเดียวกัน อย่าดูเฉพาะความหนาของแถบ GMO",
+            "เทคโนโลยีทางดีเอ็นเอ", "ภาพเจลอิเล็กโทรโฟรีซิส มีตัวอย่างหมายเลข 1 ถึง 4 และตัวควบคุม")
+
+
+PLASMID_STEMS = {
+    "no resistance": "แทรกยีน D ลงในพลาสมิดแล้วถ่ายเข้า E. coli ที่ไม่ดื้อยา แทรกที่หมายเลขใดแล้วเซลล์ไม่เติบโตบนอาหารที่มี ampicillin แม้พลาสมิดยังจำลองตัวเองได้",
+    "white": "แทรกยีน D ลงในพลาสมิดแล้วถ่ายเข้า E. coli ที่ไม่ดื้อยา แทรกที่หมายเลขใดแล้วเซลล์เติบโตบนอาหารที่มี ampicillin และ X-gal ได้โคโลนีสีขาว",
+    "no copies": "แทรกยีน D ลงในพลาสมิดแล้วถ่ายเข้า E. coli ที่ไม่ดื้อยา แทรกที่หมายเลขใดแล้วพลาสมิดจำลองตัวเองในเซลล์ไม่ได้",
+    "still blue": "แทรกยีน D ลงในพลาสมิดแล้วถ่ายเข้า E. coli ที่ไม่ดื้อยา แทรกที่หมายเลขใดแล้วเซลล์ยังเติบโตบนอาหารที่มี ampicillin และ X-gal ได้โคโลนีสีน้ำเงิน",
+}
+
+
+@question_type("biology.posn2569_q34", display_name={"th": "ตำแหน่งแทรกยีนในพลาสมิด"},
+               level=LEVEL, subject=SUBJECT, topic="เทคโนโลยีทางดีเอ็นเอ")
+class PlasmidSites(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PLASMID_PLATES), rng.choice(tuple(PLASMID_STEMS))
+        return _numbered(
+            34, PLASMID_STEMS[case], spec, q34.solve(case=case, parts=spec.parts),
+            "ดูว่ายีนใดบนพลาสมิดถูกตัดขาด แล้วยีนนั้นมีหน้าที่อะไร",
+            "เทคโนโลยีทางดีเอ็นเอ", "แผนที่พลาสมิดวงกลม มียีน ampR lacZ และ ori กับตำแหน่งตัดหมายเลข 1 ถึง 4")
+
+
+PET_STEMS = {
+    "Darwin": "แบคทีเรียสีเขียวย่อยพลาสติก PET ได้ สีน้ำตาลย่อยไม่ได้ กากบาทคือเซลล์ที่ตาย ภาพใดแสดงการเกิดแบคทีเรียที่ย่อย PET ตามแนวคิดของดาร์วิน",
+    "Lamarck": "แบคทีเรียสีเขียวย่อยพลาสติก PET ได้ สีน้ำตาลย่อยไม่ได้ กากบาทคือเซลล์ที่ตาย ภาพใดแสดงการเกิดแบคทีเรียที่ย่อย PET ตามแนวคิดของลามาร์ก",
+    "nothing to select": "แบคทีเรียสีเขียวย่อยพลาสติก PET ได้ สีน้ำตาลย่อยไม่ได้ กากบาทคือเซลล์ที่ตาย ภาพใดแสดงประชากรที่สูญหายไปเพราะไม่มีความแปรผันของลักษณะนี้มาก่อน",
+    "no selection": "แบคทีเรียสีเขียวย่อยพลาสติก PET ได้ สีน้ำตาลย่อยไม่ได้ กากบาทคือเซลล์ที่ตาย ภาพใดแสดงประชากรที่ไม่มีการคัดเลือกโดยธรรมชาติต่อลักษณะนี้",
+}
+
+
+@question_type("biology.posn2569_q35", display_name={"th": "ลามาร์กและดาร์วินกับแบคทีเรียย่อยพลาสติก"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการ")
+class PetBacteria(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PET_PANELS), rng.choice(tuple(PET_STEMS))
+        return _panel(
+            35, PET_STEMS[case], spec, q35.solve(case=case, parts=spec.parts),
+            "ดูว่าเซลล์ที่ย่อย PET ได้มีอยู่ก่อนหรือเกิดขึ้นหลังพบพลาสติก และมีเซลล์ใดตายบ้าง",
+            "วิวัฒนาการ", "ภาพประชากรแบคทีเรียสี่แบบ A ถึง D แต่ละแบบมีสามช่วงเวลา")
+
+
+def _map_stem(part):
+    alone, both = ([f"{size:,}" for size in sizes] for sizes in q36.results(part))
+    return (f"พลาสมิดวงกลมขนาด 3,000 bp ตัดด้วย EcoRI ได้ชิ้นส่วนขนาด {alone[0]} และ {alone[1]} bp "
+            f"ตัดด้วย HindIII ร่วมกับ NotI ได้ขนาด {both[0]} bp, {both[1]} bp และ {both[2]} bp "
+            "ภาพใดเป็นแผนที่ของพลาสมิดนี้")
+
+
+MAP_STEMS = {part: _map_stem(part) for part in q36.RESTRICTION_MAPS}
+
+
+@question_type("biology.posn2569_q36", display_name={"th": "แผนที่ตำแหน่งตัดบนพลาสมิด"},
+               level=LEVEL, subject=SUBJECT, topic="เทคโนโลยีทางดีเอ็นเอ")
+class RestrictionMaps(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MAP_PANELS), rng.choice(tuple(MAP_STEMS))
+        return _panel(
+            36, MAP_STEMS[case], spec, q36.solve(case=case, parts=spec.parts),
+            "วัดระยะระหว่างตำแหน่งตัดที่อยู่ติดกันรอบวง แล้วเทียบกับขนาดชิ้นส่วนทีละชุดเอนไซม์",
+            "เทคโนโลยีทางดีเอ็นเอ", "แผนที่พลาสมิดสี่แบบ A ถึง D แสดงตำแหน่งตัดของ NotI HindIII และ EcoRI")
+
+
+LIMB_STEMS = {
+    "neither": "อวัยวะคู่ใดมีโครงสร้างกำเนิดต่างกันและทำหน้าที่ต่างกัน",
+    "homologous": "อวัยวะคู่ใดมีโครงสร้างกำเนิดเดียวกันแต่ทำหน้าที่ต่างกัน",
+    "analogous": "อวัยวะคู่ใดมีโครงสร้างกำเนิดต่างกันแต่ทำหน้าที่เหมือนกัน",
+    "both": "อวัยวะคู่ใดมีโครงสร้างกำเนิดเดียวกันและใช้หยิบจับเหมือนกัน",
+}
+
+
+@question_type("biology.posn2569_q37", display_name={"th": "โครงสร้างกำเนิดและหน้าที่ของรยางค์"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการ")
+class LimbPairs(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LIMB_PANELS), rng.choice(tuple(LIMB_STEMS))
+        return _panel(
+            37, LIMB_STEMS[case], spec, q37.solve(case=case, parts=spec.parts),
+            "ดูว่าทั้งสองมีกระดูกชุดเดียวกันหรือไม่ แล้วจึงเทียบหน้าที่",
+            "วิวัฒนาการ", "ภาพรยางค์สี่คู่ A ถึง D ของมนุษย์ ชิมแปนซี ค้างคาว นก และผีเสื้อ")
+
+
+@question_type("biology.posn2569_q38", display_name={"th": "จำนวนแกะตามสมดุลฮาร์ดี-ไวน์เบิร์ก"},
+               level=LEVEL, subject=SUBJECT, topic="พันธุศาสตร์ประชากร")
+class SheepFlock(_Base):
+    def build(self, rng, **params):
+        spec, scale = rng.choice(FLOCKS), rng.choice((10, 20, 30, 50))
+        wanted = rng.choice(("WW", "Ww"))
+        black, total = spec.black * scale, 100 * scale
+        counts = {"pure_white": q38.solve(black, total, "WW"), "mixed_white": q38.solve(black, total, "Ww"),
+                  "all_white": total - black, "black": black}
+        answer = counts["pure_white" if wanted == "WW" else "mixed_white"]
+        name = "ขนสีขาวพันธุ์แท้" if wanted == "WW" else "ขนสีขาวที่เป็นเฮเทอโรไซกัส"
+        return _question(
+            38, "แอลลีล W ให้ขนสีขาวและข่มแอลลีล w ที่ให้ขนสีดำ ประชากรแกะ "
+            f"{total:,} ตัวอยู่ในสมดุลฮาร์ดี-ไวน์เบิร์ก และมีสัดส่วนแกะขาวต่อแกะดำเหมือนแกะ 100 ตัวในภาพ "
+            f"ประชากรนี้มีแกะ{name}กี่ตัว",
+            f"{answer:,} ตัว", [(f"picks_{key}", f"{value:,} ตัว") for key, value in counts.items() if value != answer],
+            "แกะดำเป็น ww จึงหา q² จากภาพก่อน แล้วหา q และ p", "พันธุศาสตร์ประชากร",
+            (spec.asset_id, "ภาพแกะ 100 ตัว 5 แถว แถวละ 20 ตัว มีทั้งขนสีขาวและสีดำ"))
+
+
+BARRIER_STEMS = {
+    "pollen arrives, no fertilisation": "พืชสองชนิดเติบโตในป่าเดียวกันแต่ไม่เกิดลูกผสมที่สืบพันธุ์ต่อได้ ภาพใดเป็นการแยกก่อนระยะไซโกต แม้เรณูตกบนยอดเกสรเพศเมียแล้ว",
+    "pollen never exchanged": "พืชสองชนิดเติบโตในป่าเดียวกันแต่ไม่เกิดลูกผสมที่สืบพันธุ์ต่อได้ ภาพใดเป็นการแยกก่อนระยะไซโกต เพราะไม่มีโอกาสถ่ายเรณูระหว่างกัน",
+    "hybrid dies early": "พืชสองชนิดเติบโตในป่าเดียวกันแต่ไม่เกิดลูกผสมที่สืบพันธุ์ต่อได้ ภาพใดเป็นการแยกหลังระยะไซโกต เพราะลูกผสมตายตั้งแต่ยังเป็นเอ็มบริโอ",
+    "hybrid cannot breed": "พืชสองชนิดเติบโตในป่าเดียวกันแต่ไม่เกิดลูกผสมที่สืบพันธุ์ต่อได้ ภาพใดเป็นการแยกหลังระยะไซโกต เพราะลูกผสมโตได้แต่เป็นหมัน",
+}
+
+
+@question_type("biology.posn2569_q39", display_name={"th": "กลไกการแยกเหตุการสืบพันธุ์"},
+               level=LEVEL, subject=SUBJECT, topic="การเกิดสปีชีส์ใหม่")
+class SpeciesBarriers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BARRIER_PANELS), rng.choice(tuple(BARRIER_STEMS))
+        return _panel(
+            39, BARRIER_STEMS[case], spec, q39.solve(case=case, parts=spec.parts),
+            "ถามว่าเกิดไซโกตหรือยัง ถ้าเกิดแล้วลูกผสมไปได้ไกลเพียงใด",
+            "การเกิดสปีชีส์ใหม่", "ภาพกลไกการแยกเหตุการสืบพันธุ์ของพืชสี่แบบ A ถึง D")
+
+
+GENOTYPE_STEMS = {
+    "64 % toxic": "แอลลีล T ทำให้พืชสร้างสารพิษป้องกันแมลงและข่ม t แผนภูมิแสดงร้อยละของแต่ละจีโนไทป์ ประชากรใดอยู่ในสมดุลฮาร์ดี-ไวน์เบิร์ก และมีพืชที่สร้างสารพิษร้อยละ 64",
+    "84 % toxic": "แอลลีล T ทำให้พืชสร้างสารพิษป้องกันแมลงและข่ม t แผนภูมิแสดงร้อยละของแต่ละจีโนไทป์ ประชากรใดอยู่ในสมดุลฮาร์ดี-ไวน์เบิร์ก และมีพืชที่สร้างสารพิษร้อยละ 84",
+    "p is 0.2": "แอลลีล T ทำให้พืชสร้างสารพิษป้องกันแมลงและข่ม t แผนภูมิแสดงร้อยละของแต่ละจีโนไทป์ ประชากรใดอยู่ในสมดุลฮาร์ดี-ไวน์เบิร์ก และมีความถี่ของแอลลีล T เท่ากับ 0.2",
+    "out of balance": "แอลลีล T ทำให้พืชสร้างสารพิษป้องกันแมลงและข่ม t แผนภูมิแสดงร้อยละของแต่ละจีโนไทป์ ประชากรใดไม่อยู่ในสมดุลฮาร์ดี-ไวน์เบิร์ก",
+}
+
+
+@question_type("biology.posn2569_q40", display_name={"th": "ความถี่จีโนไทป์ในสมดุลฮาร์ดี-ไวน์เบิร์ก"},
+               level=LEVEL, subject=SUBJECT, topic="พันธุศาสตร์ประชากร")
+class GenotypeBars(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GENOTYPE_PANELS), rng.choice(tuple(GENOTYPE_STEMS))
+        return _panel(
+            40, GENOTYPE_STEMS[case], spec, q40.solve(case=case, parts=spec.parts),
+            "หา q จากร้อยละของ tt แล้วตรวจว่า Tt เท่ากับ 2pq หรือไม่",
+            "พันธุศาสตร์ประชากร", "แผนภูมิแท่งจีโนไทป์ TT Tt และ tt ของประชากรสี่กลุ่ม A ถึง D")

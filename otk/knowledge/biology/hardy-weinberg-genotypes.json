@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.hardy_weinberg_genotypes.procedure",
+      "kind": "procedure",
+      "title": "ความถี่จีโนไทป์ในสมดุลฮาร์ดี-ไวน์เบิร์ก",
+      "statement": "ในสมดุลฮาร์ดี-ไวน์เบิร์ก สัดส่วน TT : Tt : tt เท่ากับ p² : 2pq : q²",
+      "steps": [
+        "หา q จาก tt",
+        "ตรวจ 2pq กับ Tt"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 40
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q40"
+      ],
+      "note": "A population out of balance with the same 64 % added."
+    }
+  ]
+}

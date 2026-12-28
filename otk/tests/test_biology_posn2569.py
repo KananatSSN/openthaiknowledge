@@ -12,14 +12,16 @@ from otk.core import generate
 from otk.pictures import molecule_pictures
 from otk.pictures.registry import diagram_path
 from otk.sets._support import chromosome_diagrams as chromosomes
+from otk.sets._support import cloning_diagrams as cloning
 from otk.sets._support import cross_diagrams as crosses
 from otk.sets._support import division_diagrams as division
 from otk.sets._support import microscope_diagrams as scopes
 from otk.sets._support import molecule_diagrams as molecules
 from otk.sets._support import pathway_diagrams as pathways
+from otk.sets._support import population_diagrams as populations
 from otk.sets.biology.olympiad import posn2569 as sets
 
-NUMBERS = tuple(range(1, 31))
+NUMBERS = tuple(range(1, 41))
 FAMILIES = (molecules.STORE_PANELS, molecules.TAIL_PANELS, molecules.RNASE_PANELS, molecules.GLUCAN_PANELS,
             molecules.CHANGE_PANELS, scopes.VIEW_PANELS, scopes.MICROMETERS, scopes.SCOPE_PANELS,
             scopes.SKELETON_PANELS, scopes.EGG_PANELS,
@@ -28,7 +30,12 @@ FAMILIES = (molecules.STORE_PANELS, molecules.TAIL_PANELS, molecules.RNASE_PANEL
             division.EXCHANGE_PANELS, division.GAMETE_PANELS,
             chromosomes.MEIOSIS_PANELS, chromosomes.PLACE_PANELS, chromosomes.ANAPHASE_PANELS,
             chromosomes.GENE_PLATES, chromosomes.DNA_PLATES, chromosomes.FORK_PANELS,
-            crosses.FRUIT_PANELS, crosses.GRID_PANELS, crosses.RATIO_PANELS, crosses.FLY_PANELS)
+            crosses.FRUIT_PANELS, crosses.GRID_PANELS, crosses.RATIO_PANELS, crosses.FLY_PANELS,
+            cloning.PCR_CARDS, cloning.GEL_PLATES, cloning.PLASMID_PLATES, cloning.MAP_PANELS,
+            populations.COUPLE_PANELS, populations.PET_PANELS, populations.LIMB_PANELS, populations.FLOCKS,
+            populations.BARRIER_PANELS, populations.GENOTYPE_PANELS)
+#: Families that are not four parts in eight balanced orders.
+UNBALANCED = (scopes.MICROMETERS, division.MASS_GRAPHS, cloning.PCR_CARDS, populations.FLOCKS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: Questions whose choices are the four panels (or numbers) of a plate, and the stems their cases use.
 PANEL_STEMS = {1: sets.STORE_STEMS, 2: sets.TAIL_STEMS, 3: sets.RNASE_STEMS, 4: sets.GLUCAN_STEMS,
@@ -37,7 +44,9 @@ PANEL_STEMS = {1: sets.STORE_STEMS, 2: sets.TAIL_STEMS, 3: sets.RNASE_STEMS, 4: 
                15: sets.KREBS_STEMS, 16: sets.TRACER_STEMS, 17: sets.FERMENT_STEMS, 18: sets.STAGE_STEMS,
                19: sets.EXCHANGE_STEMS, 20: sets.GAMETE_STEMS, 21: sets.FAULT_STEMS, 22: sets.LINK_STEMS,
                23: sets.ANAPHASE_STEMS, 24: sets.GENE_STEMS, 26: sets.STALL_STEMS, 27: sets.FRUIT_STEMS,
-               28: sets.GRID_STEMS, 29: sets.RATIO_STEMS, 30: sets.FLY_STEMS}
+               28: sets.GRID_STEMS, 29: sets.RATIO_STEMS, 30: sets.FLY_STEMS, 31: sets.COUPLE_STEMS,
+               33: sets.GEL_STEMS, 34: sets.PLASMID_STEMS, 35: sets.PET_STEMS, 36: sets.MAP_STEMS,
+               37: sets.LIMB_STEMS, 39: sets.BARRIER_STEMS, 40: sets.GENOTYPE_STEMS}
 
 
 def solver(n):
@@ -95,6 +104,17 @@ def test_the_papers_own_answers():
     assert solver(28).punnett("either is enough") == (15, 0, 1)  # ก
     assert [k for k in solver(29).LOOKS if solver(29).same_ratio(k)] == ["incomplete", "codominance"]  # ข
     assert shown(30) == "two_to_one"                   # ข
+    assert solver(31).paper() == ({"father_bald", "both_bald"}, {1, 2})  # ก
+    assert solver(32).ANSWER == 170                    # ค
+    assert solver(33).paper() == "S6"                  # ง
+    assert shown(34) == "in_amp" and solver(34).FACTS["in_amp"][1]  # ค
+    assert shown(35) == "darwin"                       # ง
+    fits = solver(36).paper()
+    assert set(fits) == {"ก", "ข", "ค"} and min(fits, key=fits.get) == "ข"
+    assert shown(37) == "arm_butterfly"                # ข is false
+    assert solver(38).ANSWER == 980                    # ค
+    assert shown(39) == "short_tube"                   # ก
+    assert shown(40) == "p_04"                         # ก: p = 0.4 and 48 % Tt
 
 
 @pytest.mark.parametrize("n", NUMBERS)
@@ -113,6 +133,13 @@ def test_answers_follow_from_the_stem_and_picture(n):
         if n == 7:
             length = int(re.search(r"ยาว (\d+) ช่อง", stem)[1])
             assert answer == f"{check(spec.stage, spec.microns, spec.ocular, length)} µm"
+        elif n == 32:
+            forward, reverse = re.findall(r"′-([ACGT]+)-", stem)
+            assert answer == f"{check(spec.sequence, forward, reverse)} bp"
+        elif n == 38:
+            total = int(re.search(r"([\d,]+) ตัว", stem)[1].replace(",", ""))
+            found = check(spec.black * total // 100, total, "WW" if "พันธุ์แท้" in stem else "Ww")
+            assert answer == f"{found:,} ตัว"
         elif n == 25:
             sperm = int(re.search(r"(\d+) พิโกกรัม", stem)[1])
             stage = spec.parts[int(re.search(r"หมายเลข (\d)", stem)[1]) - 1]
@@ -128,9 +155,9 @@ def test_answers_follow_from_the_stem_and_picture(n):
 
 
 def test_ids_are_unique_and_every_part_stands_equally_often_in_every_place():
-    assert len(SPECS) == sum(map(len, FAMILIES)) == 8 * len(FAMILIES)
+    assert len(SPECS) == sum(map(len, FAMILIES)) == 8 * (len(FAMILIES) - 1) + len(populations.FLOCKS)
     for family in FAMILIES:
-        if family in (scopes.MICROMETERS, division.MASS_GRAPHS):
+        if family in UNBALANCED:
             continue
         for place in range(4):
             assert set(Counter(spec.parts[place] for spec in family).values()) == {2}
@@ -156,6 +183,10 @@ def test_solvers_and_plates_hold_the_same_numbers():
     assert solver(25).SPERM_STAGES == chromosomes.SPERM_STAGES
     assert solver(27).FRUITS == crosses.FRUITS and solver(28).GRIDS == crosses.GRIDS
     assert solver(29).RATIOS == crosses.RATIOS and solver(30).FLIES == crosses.FLIES
+    assert solver(31).COUPLES == populations.COUPLES and solver(33).GEL_LANES == cloning.GEL_LANES
+    assert solver(35).PET_STORIES == populations.PET_STORIES
+    assert solver(36).RESTRICTION_MAPS == cloning.RESTRICTION_MAPS
+    assert solver(40).GENOTYPES == populations.GENOTYPES
     for part, carbons in pathways.KREBS_ACIDS.items():
         assert solver(15).FACTS[part][0] == carbons
 

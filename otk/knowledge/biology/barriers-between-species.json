@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเกิดสปีชีส์ใหม่",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.barriers_between_species.procedure",
+      "kind": "procedure",
+      "title": "กลไกการแยกเหตุการสืบพันธุ์",
+      "statement": "การแยกก่อนระยะไซโกตทำให้ไม่เกิดการปฏิสนธิ การแยกหลังระยะไซโกตทำให้ลูกผสมตายหรือเป็นหมัน",
+      "steps": [
+        "ดูว่าเกิดไซโกตหรือไม่",
+        "ดูว่าลูกผสมสืบพันธุ์ได้หรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 39
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q39"
+      ],
+      "note": "Recast on four barriers between plants."
+    }
+  ]
+}

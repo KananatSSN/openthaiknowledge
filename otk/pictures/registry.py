@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import cloning_diagrams as cloning
+from otk.sets._support import population_diagrams as populations
 from otk.sets._support import chromosome_diagrams as chromosomes
 from otk.sets._support import cross_diagrams as crosses
 from otk.sets._support import pathway_diagrams as pathways
@@ -363,6 +365,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (crosses.GRID_PANELS, "cross_pictures:make_two_gene_flowers"),
     (crosses.RATIO_PANELS, "cross_pictures:make_flower_ratios"),
     (crosses.FLY_PANELS, "cross_pictures:make_curly_flies"),
+    # PCR template, GMO gel, plasmid and restriction maps: cloning_pictures.py
+    (cloning.PCR_CARDS, "cloning_pictures:make_pcr_template"),
+    (cloning.GEL_PLATES, "cloning_pictures:make_gmo_gel"),
+    (cloning.PLASMID_PLATES, "cloning_pictures:make_plasmid_sites"),
+    (cloning.MAP_PANELS, "cloning_pictures:make_restriction_maps"),
+    # Couples, plastic-eating bacteria, limbs, sheep, barriers and genotypes: population_pictures.py
+    (populations.COUPLE_PANELS, "population_pictures:make_bald_couples"),
+    (populations.PET_PANELS, "population_pictures:make_pet_bacteria"),
+    (populations.LIMB_PANELS, "population_pictures:make_limb_pairs"),
+    (populations.FLOCKS, "population_pictures:make_sheep_flock"),
+    (populations.BARRIER_PANELS, "population_pictures:make_species_barriers"),
+    (populations.GENOTYPE_PANELS, "population_pictures:make_genotype_bars"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

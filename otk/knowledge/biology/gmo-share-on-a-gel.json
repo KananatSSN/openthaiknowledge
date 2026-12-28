@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เทคโนโลยีทางดีเอ็นเอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.gmo_share_on_a_gel.procedure",
+      "kind": "procedure",
+      "title": "การอ่านเจลตรวจ GMO",
+      "statement": "เทียบแถบ GMO กับแถบของยีนที่มีในพืชทุกต้น จึงบอกสัดส่วน GMO ได้โดยไม่ขึ้นกับปริมาณ DNA",
+      "steps": [
+        "ดูแถบยีนอ้างอิง",
+        "เทียบกับแถบ GMO ในช่องเดียวกัน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 33
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q33"
+      ],
+      "note": "Read as the share of GMO (S6). S3 has the thickest GMO band but also the most DNA."
+    }
+  ]
+}

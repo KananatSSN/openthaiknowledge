@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เทคโนโลยีทางดีเอ็นเอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.plasmid_insertion_site.procedure",
+      "kind": "procedure",
+      "title": "ตำแหน่งแทรกยีนในพลาสมิด",
+      "statement": "การแทรกยีนในยีนใดทำให้ยีนนั้นเสียหน้าที่ แทรกใน ampR ทำให้ไม่ดื้อ ampicillin แทรกใน lacZ ทำให้โคโลนีขาว",
+      "steps": [
+        "หายีนที่ถูกตัด",
+        "บอกผลของการเสียยีนนั้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 34
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q34"
+      ],
+      "note": "Recast on a simple original plasmid."
+    }
+  ]
+}
