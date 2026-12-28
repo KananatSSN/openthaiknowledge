@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงสารผ่านเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.tissue_mass_in_sucrose.procedure",
+      "kind": "procedure",
+      "title": "มวลของเนื้อเยื่อพืชในสารละลายซูโครส",
+      "statement": "เนื้อเยื่อได้น้ำเมื่อสารละลายเจือจางกว่าจุดสมดุล และเสียน้ำเมื่อเข้มข้นกว่า จุดสมดุลสูงแสดงว่าสารในเซลล์เข้มข้น",
+      "steps": [
+        "หาจุดที่เส้นตัดศูนย์ของแต่ละเนื้อเยื่อ",
+        "เทียบความเข้มข้นที่ใช้กับจุดสมดุล"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 14
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q14"
+      ],
+      "note": "Masses in the generated graphs are illustrative."
+    }
+  ]
+}

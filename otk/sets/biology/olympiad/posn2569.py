@@ -11,7 +11,16 @@ from otk.sets._support.microscope_diagrams import (
 from otk.sets._support.molecule_diagrams import (
     CHANGE_PANELS, GLUCAN_PANELS, RNASE_PANELS, STORE_PANELS, TAIL_PANELS,
 )
-from otk.sheets.posn2569_biology import q01, q02, q03, q04, q05, q06, q07, q08, q09, q10
+from otk.sets._support.division_diagrams import (
+    BLOCK_PANELS, EXCHANGE_PANELS, GAMETE_PANELS, MASS_GRAPHS, STAGE_PANELS,
+)
+from otk.sets._support.pathway_diagrams import (
+    CROSSING_PLATES, FERMENT_PLATES, KREBS_PLATES, ROUTE_PLATES, TRACER_PLATES,
+)
+from otk.sheets.posn2569_biology import (
+    q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
+    q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
+)
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
 SUBJECT = "ชีวะ"
@@ -249,3 +258,208 @@ class EggCellStages(_Base):
             10, EGG_STEMS[case], spec, q10.solve(case=case, parts=spec.parts),
             "ดูจำนวน polar body และดูว่า homologous chromosome ยังเข้าคู่กันอยู่หรือไม่",
             "การแบ่งเซลล์แบบไมโอซิส", "ภาพเซลล์ไข่ของมนุษย์สี่ระยะ A ถึง D")
+
+
+def _numbered(number, stem, spec, answer, hint, topic, alt):
+    """A question whose choices are the four numbers on a plate."""
+    return _question(
+        number, stem, f"หมายเลข {answer}",
+        [(f"picks_{part}", f"หมายเลข {i + 1}")
+         for i, part in enumerate(spec.parts) if i + 1 != answer],
+        hint, topic, (spec.asset_id, alt))
+
+
+ROUTE_STEMS = {
+    "finished and packed": "โปรตีนที่จะส่งออกนอกเซลล์ถูกตัดแต่งสายคาร์โบไฮเดรต คัดแยก และบรรจุลงเวสิเคิลที่หมายเลขใด",
+    "membrane protein": "โปรตีนที่จะไปอยู่บนเยื่อหุ้มเซลล์ส่วนใหญ่ถูกสังเคราะห์ที่หมายเลขใด",
+    "mitochondrial protein": "โปรตีนส่วนใหญ่ในไมโทคอนเดรียมียีนอยู่ในนิวเคลียสของเซลล์ โปรตีนเหล่านี้ถูกสังเคราะห์ที่หมายเลขใด",
+    "breaks proteins down": "โปรตีนที่เซลล์นำเข้ามาโดย endocytosis ส่วนใหญ่ถูกย่อยที่หมายเลขใด",
+}
+
+
+@question_type("biology.posn2569_q11", display_name={"th": "เส้นทางของโปรตีนที่สร้างใหม่"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์โปรตีน")
+class ProteinRoute(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ROUTE_PLATES), rng.choice(tuple(ROUTE_STEMS))
+        return _numbered(
+            11, ROUTE_STEMS[case], spec, q11.solve(case=case, parts=spec.parts),
+            "โปรตีนที่ส่งออกหรืออยู่บนเยื่อหุ้มเดินทางผ่านถุงของเยื่อหุ้ม ส่วนโปรตีนของไมโทคอนเดรียไม่ผ่านทางนี้",
+            "การสังเคราะห์โปรตีน", "ภาพเซลล์ มีเส้นทางของโปรตีนและโครงสร้างหมายเลข 1 ถึง 4")
+
+
+CROSSING_STEMS = {
+    "fastest water": "น้ำผ่านเยื่อหุ้มเซลล์ได้เร็วที่สุดทางหมายเลขใด",
+    "water without protein": "น้ำผ่านเยื่อหุ้มเซลล์ด้วย simple diffusion โดยไม่ใช้โปรตีนทางหมายเลขใด",
+    "carrier": "หมายเลขใดเป็น facilitated diffusion ที่โปรตีนจับกับสารแล้วเปลี่ยนรูปร่าง",
+    "active": "หมายเลขใดลำเลียงสารจากที่ความเข้มข้นต่ำไปยังที่ความเข้มข้นสูง",
+}
+
+
+@question_type("biology.posn2569_q12", display_name={"th": "ทางผ่านเยื่อหุ้มเซลล์ของน้ำ"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงสารผ่านเซลล์")
+class WaterCrossing(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CROSSING_PLATES), rng.choice(tuple(CROSSING_STEMS))
+        return _numbered(
+            12, CROSSING_STEMS[case], spec, q12.solve(case=case, parts=spec.parts),
+            "ดูว่ามีโปรตีนช่วยหรือไม่ โปรตีนเป็นช่องหรือเป็นตัวพา และต้องใช้พลังงานหรือไม่",
+            "การลำเลียงสารผ่านเซลล์", "ภาพเยื่อหุ้มเซลล์ มีทางลำเลียงสารสี่แบบ หมายเลข 1 ถึง 4")
+
+
+BLOCK_STEMS = {
+    "fastest": "เซลล์จำลองทุกภาพสร้างจากลูกบาศก์ขนาดเท่ากัน 8 ก้อน ภาพใดรับสารด้วย simple diffusion ได้เร็วที่สุดเมื่อเทียบต่อปริมาตร",
+    "slowest": "เซลล์จำลองทุกภาพสร้างจากลูกบาศก์ขนาดเท่ากัน 8 ก้อน ภาพใดรับสารด้วย simple diffusion ได้ช้าที่สุดเมื่อเทียบต่อปริมาตร",
+    3.5: "เซลล์จำลองทุกภาพสร้างจากลูกบาศก์ยาวด้านละ 1 µm จำนวน 8 ก้อน ภาพใดมีพื้นที่ผิวต่อปริมาตรเท่ากับ 3.5 ต่อ µm",
+    4.25: "เซลล์จำลองทุกภาพสร้างจากลูกบาศก์ยาวด้านละ 1 µm จำนวน 8 ก้อน ภาพใดมีพื้นที่ผิวต่อปริมาตรเท่ากับ 4.25 ต่อ µm",
+}
+
+
+@question_type("biology.posn2569_q13", display_name={"th": "พื้นที่ผิวต่อปริมาตรกับการแพร่"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงสารผ่านเซลล์")
+class BlockCells(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BLOCK_PANELS), rng.choice(tuple(BLOCK_STEMS))
+        return _panel(
+            13, BLOCK_STEMS[case], spec, q13.solve(case=case, parts=spec.parts),
+            "ปริมาตรเท่ากันทุกภาพ จึงนับเฉพาะหน้าของลูกบาศก์ที่สัมผัสกับภายนอก",
+            "การลำเลียงสารผ่านเซลล์", "ภาพเซลล์จำลองสี่แบบ A ถึง D แต่ละแบบมีลูกบาศก์ 8 ก้อน")
+
+
+MASS_STEMS = {
+    "both gain": "แช่ในสารละลายซูโครสเข้มข้นเท่าใด เนื้อเยื่อทั้งสองจึงมีมวลเพิ่มขึ้น",
+    "opposite": "แช่ในสารละลายซูโครสเข้มข้นเท่าใด เนื้อเยื่อหนึ่งจึงมีมวลเพิ่มขึ้นแต่อีกเนื้อเยื่อหนึ่งมีมวลลดลง",
+    "both lose": "แช่ในสารละลายซูโครสเข้มข้นเท่าใด เนื้อเยื่อทั้งสองจึงเสียน้ำและมีมวลลดลง",
+    "unchanged": "แช่ในสารละลายซูโครสเข้มข้นเท่าใด เนื้อเยื่อหนึ่งจึงมีมวลคงเดิมแต่อีกเนื้อเยื่อหนึ่งมีมวลลดลง",
+}
+
+
+@question_type("biology.posn2569_q14", display_name={"th": "มวลของเนื้อเยื่อพืชในสารละลายซูโครส"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงสารผ่านเซลล์")
+class TissueMass(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MASS_GRAPHS), rng.choice(tuple(MASS_STEMS))
+        low, high = sorted(2 * line.index(0) for line in (spec.a, spec.b))
+        options = {"both_gain": rng.randrange(0, low, 2), "opposite": rng.randrange(low + 2, high, 2),
+                   "unchanged": high, "both_lose": rng.randrange(high + 2, 21, 2)}
+        answer = q14.solve(case, spec.a, spec.b, tuple(options.values()))
+        return _question(
+            14, "กราฟแสดงการเปลี่ยนแปลงมวลของเนื้อเยื่อพืช A และ B หลังแช่ในสารละลายซูโครส 24 ชั่วโมง " + MASS_STEMS[case],
+            f"{answer}%", [(f"picks_{name}", f"{value}%") for name, value in options.items() if value != answer],
+            "ที่เส้น 0 น้ำเข้าและออกเท่ากัน เหนือเส้นนี้เนื้อเยื่อได้น้ำ ใต้เส้นนี้เสียน้ำ อ่านทั้งสองเส้นที่ความเข้มข้นเดียวกัน",
+            "การลำเลียงสารผ่านเซลล์",
+            (spec.asset_id, "กราฟการเปลี่ยนแปลงมวลร้อยละของเนื้อเยื่อ A และ B ที่ซูโครส 0 ถึง 20 เปอร์เซ็นต์"))
+
+
+KREBS_STEMS = {
+    "in the cycle": "ทรงกลมแทนอะตอมคาร์บอน สารหมายเลขใดอยู่ในวัฏจักรเครบส์และเป็นสารตั้งต้นของ oxidative decarboxylation",
+    "before the cycle": "ทรงกลมแทนอะตอมคาร์บอน สารหมายเลขใดเกิด oxidative decarboxylation ก่อนเข้าวัฏจักรเครบส์",
+    "takes acetyl CoA": "ทรงกลมแทนอะตอมคาร์บอน สารหมายเลขใดรวมกับ acetyl CoA แล้วได้กรดซิตริก",
+    "gives FADH2": "ทรงกลมแทนอะตอมคาร์บอน สารหมายเลขใดถูกออกซิไดซ์แล้วส่งอิเล็กตรอนให้ FAD",
+}
+
+
+@question_type("biology.posn2569_q15", display_name={"th": "กรดในวัฏจักรเครบส์"},
+               level=LEVEL, subject=SUBJECT, topic="การหายใจระดับเซลล์")
+class KrebsAcids(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(KREBS_PLATES), rng.choice(tuple(KREBS_STEMS))
+        return _numbered(
+            15, KREBS_STEMS[case], spec, q15.solve(case=case, parts=spec.parts),
+            "นับอะตอมคาร์บอนก่อนและหลังแต่ละขั้น ถ้าหายไปหนึ่งอะตอมแสดงว่าปล่อย CO₂",
+            "การหายใจระดับเซลล์", "แผนภาพวัฏจักรเครบส์ แสดงจำนวนคาร์บอนของกรดแต่ละชนิด มีหมายเลข 1 ถึง 4")
+
+
+TRACER_STEMS = {
+    "18O in O2": "ให้เซลล์หายใจด้วย O₂ ที่ติดฉลาก ¹⁸O จะพบ ¹⁸O ในสารที่ตำแหน่งหมายเลขใดเป็นแห่งแรก",
+    "14C breathed out": "ให้เซลล์ใช้กลูโคสที่ติดฉลาก ¹⁴C คาร์บอนนี้ออกจากไมโทคอนเดรียไปกับลมหายใจออกในรูปสารหมายเลขใด",
+    "32P in phosphate": "เติมหมู่ฟอสเฟต (Pi) ที่ติดฉลาก ³²P ลงในไมโทคอนเดรีย จะพบ ³²P ในผลิตภัณฑ์หมายเลขใด",
+    "14C in a fatty acid": "ให้เซลล์ใช้กรดไขมันที่ติดฉลาก ¹⁴C สารหมายเลขใดนำ ¹⁴C เข้าสู่วัฏจักรเครบส์",
+}
+
+
+@question_type("biology.posn2569_q16", display_name={"th": "การติดตามอะตอมในการหายใจ"},
+               level=LEVEL, subject=SUBJECT, topic="การหายใจระดับเซลล์")
+class TracerEnds(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TRACER_PLATES), rng.choice(tuple(TRACER_STEMS))
+        return _numbered(
+            16, TRACER_STEMS[case], spec, q16.solve(case=case, parts=spec.parts),
+            "ถามว่าอะตอมนั้นเข้าร่วมปฏิกิริยาที่จุดใด แล้วสารที่เกิดขึ้น ณ จุดนั้นคืออะไร",
+            "การหายใจระดับเซลล์", "ภาพไมโทคอนเดรียแสดงวัฏจักรเครบส์และการถ่ายทอดอิเล็กตรอน มีหมายเลข 1 ถึง 4")
+
+
+FERMENT_STEMS = {
+    "kept going": "เมื่อไม่มีออกซิเจน การหมักช่วยให้กระบวนการหมายเลขใดสร้าง ATP ต่อไปได้",
+    "remakes NAD": "ขั้นหมายเลขใดเปลี่ยน NADH กลับเป็น NAD⁺ โดยไม่ใช้ออกซิเจน",
+    "stops first": "เมื่อขาดออกซิเจน กระบวนการหมายเลขใดหยุดเป็นลำดับแรก",
+    "makes acetyl CoA": "ขั้นหมายเลขใดปล่อย CO₂ และได้สารที่นำหมู่ 2 คาร์บอนเข้าสู่วัฏจักรเครบส์",
+}
+
+
+@question_type("biology.posn2569_q17", display_name={"th": "บทบาทของการหมัก"},
+               level=LEVEL, subject=SUBJECT, topic="การหายใจระดับเซลล์")
+class FermentationMap(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FERMENT_PLATES), rng.choice(tuple(FERMENT_STEMS))
+        return _numbered(
+            17, FERMENT_STEMS[case], spec, q17.solve(case=case, parts=spec.parts),
+            "ไล่ดูว่าขั้นใดใช้ NAD⁺ ขั้นใดสร้าง NAD⁺ และขั้นใดต้องมีออกซิเจน",
+            "การหายใจระดับเซลล์", "แผนภาพจากกลูโคสถึงไพรูเวต การหมัก และไมโทคอนเดรีย มีหมายเลข 1 ถึง 4")
+
+
+STAGE_STEMS = {
+    "92 in all": "ภาพแสดงเซลล์สัตว์ที่มี 2n = 4 ถ้าเป็นเซลล์ของมนุษย์ ระยะในภาพใดจะมีโครโมโซมในเซลล์ 92 แท่ง",
+    "one row of doubles": "ภาพแสดงเซลล์สัตว์ที่มี 2n = 4 ถ้าเป็นเซลล์ของมนุษย์ ระยะในภาพใดจะมีโครโมโซม 46 แท่งเรียงเป็นแถวเดียวกลางเซลล์ แต่ละแท่งมีสองโครมาทิด",
+    "partners part": "ภาพแสดงเซลล์สัตว์ที่มี 2n = 4 ระยะในภาพใดที่ homologous chromosome แยกจากกัน โดยแต่ละแท่งยังมีสองโครมาทิด",
+    "46 single": "ภาพแสดงเซลล์สัตว์ที่มี 2n = 4 ถ้าเป็นเซลล์ของมนุษย์ ระยะในภาพใดจะมีโครโมโซม 46 แท่ง แต่ละแท่งมีโครมาทิดเดียว",
+}
+
+
+@question_type("biology.posn2569_q18", display_name={"th": "จำนวนโครโมโซมในระยะแบ่งเซลล์"},
+               level=LEVEL, subject=SUBJECT, topic="การแบ่งเซลล์")
+class DivisionCounts(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(STAGE_PANELS), rng.choice(tuple(STAGE_STEMS))
+        return _panel(
+            18, STAGE_STEMS[case], spec, q18.solve(case=case, parts=spec.parts),
+            "นับจำนวนเซนโทรเมียร์ทั้งเซลล์ และดูว่าแต่ละแท่งมีหนึ่งหรือสองโครมาทิด",
+            "การแบ่งเซลล์", "ภาพเซลล์ที่กำลังแบ่งสี่ระยะ A ถึง D")
+
+
+EXCHANGE_STEMS = {
+    "crossing over": "ตัวเลขบอกคู่ของโครโมโซม ภาพใดแสดง crossing over ที่เกิดตามปกติใน prophase I",
+    "nothing new": "ตัวเลขบอกคู่ของโครโมโซม ภาพใดมีการแลกเปลี่ยนชิ้นส่วน แต่ไม่ทำให้เกิดการรวมกันใหม่ของแอลลีล",
+    "translocation": "ตัวเลขบอกคู่ของโครโมโซม ภาพใดแสดง translocation ซึ่งเป็นความผิดปกติของโครโมโซม",
+    "before": "ตัวเลขบอกคู่ของโครโมโซม ภาพใดแสดง homologous chromosome ที่ยังไม่มีการแลกเปลี่ยนชิ้นส่วน",
+}
+
+
+@question_type("biology.posn2569_q19", display_name={"th": "การแลกเปลี่ยนชิ้นส่วนของโครโมโซม"},
+               level=LEVEL, subject=SUBJECT, topic="การแบ่งเซลล์แบบไมโอซิส")
+class CrossingOver(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(EXCHANGE_PANELS), rng.choice(tuple(EXCHANGE_STEMS))
+        return _panel(
+            19, EXCHANGE_STEMS[case], spec, q19.solve(case=case, parts=spec.parts),
+            "ดูว่าลูกศรเชื่อมโครมาทิดของแท่งเดียวกันหรือต่างแท่ง และสองแท่งนั้นเป็นคู่เดียวกันหรือไม่",
+            "การแบ่งเซลล์แบบไมโอซิส", "ภาพโครโมโซมสี่แบบ A ถึง D ลูกศรแสดงแขนที่แลกเปลี่ยนกัน")
+
+
+GAMETE_STEMS = {
+    "XXY from the mother": "ภาพแสดงโครโมโซมเพศในเซลล์ไข่และอสุจิ การปฏิสนธิในภาพใดให้ลูกที่มีกลุ่มอาการ Klinefelter จากความผิดพลาดในการสร้างเซลล์ไข่ของแม่",
+    "XXY from the father": "ภาพแสดงโครโมโซมเพศในเซลล์ไข่และอสุจิ การปฏิสนธิในภาพใดให้ลูกที่มีกลุ่มอาการ Klinefelter จากความผิดพลาดในการสร้างอสุจิของพ่อ",
+    "XYY": "ภาพแสดงโครโมโซมเพศในเซลล์ไข่และอสุจิ การปฏิสนธิในภาพใดให้ลูกที่มีกลุ่มอาการ Jacob (47,XYY)",
+    "X0": "ภาพแสดงโครโมโซมเพศในเซลล์ไข่และอสุจิ การปฏิสนธิในภาพใดให้ลูกที่มีกลุ่มอาการ Turner (45,X)",
+}
+
+
+@question_type("biology.posn2569_q20", display_name={"th": "การไม่แยกของโครโมโซมเพศ"},
+               level=LEVEL, subject=SUBJECT, topic="ความผิดปกติของโครโมโซม")
+class SexGametes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GAMETE_PANELS), rng.choice(tuple(GAMETE_STEMS))
+        return _panel(
+            20, GAMETE_STEMS[case], spec, q20.solve(case=case, parts=spec.parts),
+            "รวมโครโมโซมเพศของไข่กับอสุจิในแต่ละภาพ แล้วดูว่าเซลล์สืบพันธุ์ของใครมีจำนวนผิดไป",
+            "ความผิดปกติของโครโมโซม", "ภาพเซลล์ไข่และอสุจิสี่คู่ A ถึง D พร้อมโครโมโซมเพศ")

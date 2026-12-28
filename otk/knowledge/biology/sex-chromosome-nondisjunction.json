@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความผิดปกติของโครโมโซม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.sex_chromosome_nondisjunction.procedure",
+      "kind": "procedure",
+      "title": "การไม่แยกของโครโมโซมเพศ",
+      "statement": "XXY เกิดได้จากความผิดพลาดของพ่อหรือแม่ ส่วน XYY เกิดจากอสุจิที่มี Y สองแท่งซึ่งผิดพลาดในไมโอซิส II",
+      "steps": [
+        "รวมโครโมโซมเพศของไข่และอสุจิ",
+        "ดูว่าเซลล์สืบพันธุ์ใดมีจำนวนผิด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 20
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q20"
+      ],
+      "note": "Recast on four fertilisations; Turner syndrome added."
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 # ชีวะ (`biology`)
 
-771 sets in 210 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
+781 sets in 210 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
 
 ## p1 — ป.1
 
@@ -277,4 +277,4 @@
 | File | Unit | Indicators | Sets |
 |---|---|---|---:|
 | [`posn2560`](olympiad/posn2560.py) | Generators for reviewed POSN camp-selection biology questions (2560). | — | 130 |
-| [`posn2569`](olympiad/posn2569.py) | Generators for reviewed POSN camp-selection biology questions (2569). | — | 10 |
+| [`posn2569`](olympiad/posn2569.py) | Generators for reviewed POSN camp-selection biology questions (2569). | — | 20 |

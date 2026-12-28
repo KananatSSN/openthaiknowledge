@@ -11,19 +11,26 @@ from PIL import Image
 from otk.core import generate
 from otk.pictures import molecule_pictures
 from otk.pictures.registry import diagram_path
+from otk.sets._support import division_diagrams as division
 from otk.sets._support import microscope_diagrams as scopes
 from otk.sets._support import molecule_diagrams as molecules
+from otk.sets._support import pathway_diagrams as pathways
 from otk.sets.biology.olympiad import posn2569 as sets
 
-NUMBERS = tuple(range(1, 11))
+NUMBERS = tuple(range(1, 21))
 FAMILIES = (molecules.STORE_PANELS, molecules.TAIL_PANELS, molecules.RNASE_PANELS, molecules.GLUCAN_PANELS,
             molecules.CHANGE_PANELS, scopes.VIEW_PANELS, scopes.MICROMETERS, scopes.SCOPE_PANELS,
-            scopes.SKELETON_PANELS, scopes.EGG_PANELS)
+            scopes.SKELETON_PANELS, scopes.EGG_PANELS,
+            pathways.ROUTE_PLATES, pathways.CROSSING_PLATES, pathways.KREBS_PLATES, pathways.TRACER_PLATES,
+            pathways.FERMENT_PLATES, division.BLOCK_PANELS, division.MASS_GRAPHS, division.STAGE_PANELS,
+            division.EXCHANGE_PANELS, division.GAMETE_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
-#: Questions whose choices are the four panels, and the stems their cases use.
+#: Questions whose choices are the four panels (or numbers) of a plate, and the stems their cases use.
 PANEL_STEMS = {1: sets.STORE_STEMS, 2: sets.TAIL_STEMS, 3: sets.RNASE_STEMS, 4: sets.GLUCAN_STEMS,
                5: sets.CHANGE_STEMS, 6: sets.VIEW_STEMS, 8: sets.SCOPE_STEMS, 9: sets.SKELETON_STEMS,
-               10: sets.EGG_STEMS}
+               10: sets.EGG_STEMS, 11: sets.ROUTE_STEMS, 12: sets.CROSSING_STEMS, 13: sets.BLOCK_STEMS,
+               15: sets.KREBS_STEMS, 16: sets.TRACER_STEMS, 17: sets.FERMENT_STEMS, 18: sets.STAGE_STEMS,
+               19: sets.EXCHANGE_STEMS, 20: sets.GAMETE_STEMS}
 
 
 def solver(n):
@@ -41,7 +48,8 @@ def draw(n, seed):
 def shown(n):
     """The part the solver picks for the paper's own case."""
     m = solver(n)
-    return m.PARAMS["parts"]["ABCD".index(m.ANSWER)]
+    place = m.ANSWER - 1 if isinstance(m.ANSWER, int) else "ABCD".index(m.ANSWER)
+    return m.PARAMS["parts"][place]
 
 
 def test_the_papers_own_answers():
@@ -58,6 +66,18 @@ def test_the_papers_own_answers():
         "compound", "stereo", "sem"]                   # ก
     assert shown(9) == "spindle"                       # ค tubulin
     assert shown(10) == "metaphase2"                   # ข is false: two chromatids each
+    assert shown(11) == "golgi"                        # ก
+    assert shown(12) == "aquaporin"                    # ง is false: the lipid is the slow way
+    assert shown(13) == "separate"                     # ก more surface for the volume
+    a, b = solver(14).A, solver(14).B
+    assert b[4] < 0 and a[2] > 0 and a.index(0) > b.index(0) and abs(a[5]) < abs(b[5])  # only ค holds
+    assert shown(15) == "ketoglutarate"                # ข
+    assert shown(16) == "water"                        # ก
+    assert shown(17) == "glycolysis"                   # ก
+    assert [solver(18).count(s)[0] for s in ("metaphase", "anaphase", "anaphase1", "anaphase2")] == [
+        46, 92, 46, 46]                                # ข
+    assert shown(19) == "non_sisters"                  # ง is false
+    assert shown(20) == "egg_two_x"                    # ข is false: the mother can be the source
 
 
 @pytest.mark.parametrize("n", NUMBERS)
@@ -76,15 +96,20 @@ def test_answers_follow_from_the_stem_and_picture(n):
         if n == 7:
             length = int(re.search(r"ยาว (\d+) ช่อง", stem)[1])
             assert answer == f"{check(spec.stage, spec.microns, spec.ocular, length)} µm"
+        elif n == 14:
+            case, = (c for c, words in sets.MASS_STEMS.items() if stem.endswith(words))
+            options = tuple(int(c.rstrip("%")) for c in choices)
+            assert answer == f"{check(case, spec.a, spec.b, options)}%"
         else:
             case, = (c for c, words in PANEL_STEMS[n].items() if words == stem)
-            assert answer == f"ภาพ {check(case=case, parts=spec.parts)}"
+            found = check(case=case, parts=spec.parts)
+            assert answer == (f"หมายเลข {found}" if isinstance(found, int) else f"ภาพ {found}")
 
 
 def test_ids_are_unique_and_every_part_stands_equally_often_in_every_place():
-    assert len(SPECS) == sum(map(len, FAMILIES)) == 80
+    assert len(SPECS) == sum(map(len, FAMILIES)) == 8 * len(FAMILIES)
     for family in FAMILIES:
-        if family is scopes.MICROMETERS:
+        if family in (scopes.MICROMETERS, division.MASS_GRAPHS):
             continue
         for place in range(4):
             assert set(Counter(spec.parts[place] for spec in family).values()) == {2}
@@ -104,6 +129,16 @@ def test_solvers_and_plates_hold_the_same_numbers():
         assert molecules.GLUCOSE_UNITS // solver(1).CHAIN[part] == count
     assert solver(2).MELTING == dict(molecules.TAILS.values())
     assert solver(6).VIEW == scopes.VIEWS
+    assert solver(13).BLOCKS == division.BLOCKS
+    assert solver(20).GAMETES == division.GAMETES
+    for part, carbons in pathways.KREBS_ACIDS.items():
+        assert solver(15).FACTS[part][0] == carbons
+
+
+def test_each_tissue_loses_more_the_stronger_the_sucrose_and_balances_once():
+    for graph in division.MASS_GRAPHS:
+        for line in (graph.a, graph.b):
+            assert list(line) == sorted(line, reverse=True) and line.count(0) == 1 and len(line) == 11
 
 
 @pytest.mark.parametrize("asset_id", [family[0].asset_id for family in FAMILIES])

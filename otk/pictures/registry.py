@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import pathway_diagrams as pathways
+from otk.sets._support import division_diagrams as division
 from otk.sets._support import molecule_diagrams as molecules
 from otk.sets._support import gene_diagrams as genes
 from otk.sets._support import homeostasis_diagrams as homeostasis
@@ -335,6 +337,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (microscope.SCOPE_PANELS, "microscope_pictures:make_microscope_images"),
     (microscope.SKELETON_PANELS, "microscope_pictures:make_cytoskeleton_jobs"),
     (microscope.EGG_PANELS, "microscope_pictures:make_egg_cell_stages"),
+    # New proteins, membranes, the Krebs cycle, tracers and fermentation: pathway_pictures.py
+    (pathways.ROUTE_PLATES, "pathway_pictures:make_protein_route"),
+    (pathways.CROSSING_PLATES, "pathway_pictures:make_water_crossing"),
+    (pathways.KREBS_PLATES, "pathway_pictures:make_krebs_acids"),
+    (pathways.TRACER_PLATES, "pathway_pictures:make_tracer_ends"),
+    (pathways.FERMENT_PLATES, "pathway_pictures:make_fermentation_map"),
+    # Block cells, tissue mass, division, crossing over and gametes: division_pictures.py
+    (division.BLOCK_PANELS, "division_pictures:make_block_cells"),
+    (division.MASS_GRAPHS, "division_pictures:make_tissue_mass"),
+    (division.STAGE_PANELS, "division_pictures:make_division_counts"),
+    (division.EXCHANGE_PANELS, "division_pictures:make_crossing_over"),
+    (division.GAMETE_PANELS, "division_pictures:make_sex_gametes"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

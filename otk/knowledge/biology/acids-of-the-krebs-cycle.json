@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.acids_of_the_krebs_cycle.procedure",
+      "kind": "procedure",
+      "title": "กรดในวัฏจักรเครบส์",
+      "statement": "กรดแอลฟาคีโตกลูตาริก 5 คาร์บอนถูกออกซิไดซ์พร้อมปล่อย CO₂ ได้สาร 4 คาร์บอน กรดไพรูวิกเกิดปฏิกิริยาแบบเดียวกันก่อนเข้าวัฏจักร",
+      "steps": [
+        "นับคาร์บอนก่อนและหลังขั้นนั้น",
+        "ดูว่าสารอยู่ในวัฏจักรหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 15
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q15"
+      ],
+      "note": "Isocitric acid also loses CO2 while oxidised; it is not a choice and is left out of the plate."
+    }
+  ]
+}

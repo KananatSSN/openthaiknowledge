@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_fermentation_is_for.procedure",
+      "kind": "procedure",
+      "title": "บทบาทของการหมัก",
+      "statement": "การหมักเปลี่ยน NADH กลับเป็น NAD⁺ ไกลโคลิซิสจึงดำเนินต่อได้โดยไม่ต้องมีออกซิเจน",
+      "steps": [
+        "หาขั้นที่ใช้ NAD⁺",
+        "หาขั้นที่สร้าง NAD⁺ คืน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 17
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q17"
+      ],
+      "note": "Recast on an original pathway map."
+    }
+  ]
+}

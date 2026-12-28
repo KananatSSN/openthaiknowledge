@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงสารผ่านเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.water_across_membranes.procedure",
+      "kind": "procedure",
+      "title": "ทางผ่านเยื่อหุ้มเซลล์ของน้ำ",
+      "statement": "น้ำผ่านชั้นไขมันได้ช้า และผ่าน aquaporin ได้เร็วกว่ามาก ทั้งสองทางไม่ใช้พลังงาน",
+      "steps": [
+        "ดูว่ามีโปรตีนช่วยหรือไม่",
+        "ดูทิศของความเข้มข้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 12
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q12"
+      ],
+      "note": "Recast on an original membrane."
+    }
+  ]
+}
