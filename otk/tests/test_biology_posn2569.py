@@ -11,6 +11,8 @@ from PIL import Image
 from otk.core import generate
 from otk.pictures import molecule_pictures
 from otk.pictures.registry import diagram_path
+from otk.sets._support import action_diagrams as action
+from otk.sets._support import sense_diagrams as sense
 from otk.sets._support import circuit_diagrams as circuit
 from otk.sets._support import defence_diagrams as defence
 from otk.sets._support import kidney_diagrams as kidney
@@ -30,7 +32,7 @@ from otk.sets._support import population_diagrams as populations
 from otk.sets._support import wood_diagrams as wood
 from otk.sets.biology.olympiad import posn2569 as sets
 
-NUMBERS = tuple(range(1, 81))
+NUMBERS = tuple(range(1, 91))
 FAMILIES = (molecules.STORE_PANELS, molecules.TAIL_PANELS, molecules.RNASE_PANELS, molecules.GLUCAN_PANELS,
             molecules.CHANGE_PANELS, scopes.VIEW_PANELS, scopes.MICROMETERS, scopes.SCOPE_PANELS,
             scopes.SKELETON_PANELS, scopes.EGG_PANELS,
@@ -57,7 +59,11 @@ FAMILIES = (molecules.STORE_PANELS, molecules.TAIL_PANELS, molecules.RNASE_PANEL
             circuit.FLOW_PANELS, circuit.VOLUME_PANELS, circuit.CIRCUIT_PANELS,
             circuit.LYMPH_PLATES, defence.SKIN_PLATES, defence.IMMUNE_PANELS,
             defence.ANTIBODY_GRAPHS, kidney.HANDLING_PANELS, kidney.DUCT_PLATES,
-            kidney.FLUID_PANELS)
+            kidney.FLUID_PANELS,
+            action.SWIMMER_PANELS, action.GUT_MOVE_PANELS, action.BRIDGE_PANELS,
+            action.THYROID_PLATES, action.AXIS_PANELS, sense.INSECT_PLATES,
+            sense.RETINA_PLATES, sense.TREE_PLATES, sense.REFLEX_PLATES,
+            sense.HEARING_PLATES)
 #: Families that are not four parts in eight balanced orders.
 UNBALANCED = (scopes.MICROMETERS, division.MASS_GRAPHS, cloning.PCR_CARDS, populations.FLOCKS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
@@ -85,7 +91,11 @@ PANEL_STEMS = {1: sets.STORE_STEMS, 2: sets.TAIL_STEMS, 3: sets.RNASE_STEMS, 4: 
                71: sets.FLOW_STEMS, 72: sets.VOLUME_STEMS, 73: sets.CIRCUIT_STEMS,
                74: sets.LYMPH_STEMS, 75: sets.SKIN_STEMS, 76: sets.IMMUNE_STEMS,
                77: sets.ANTIBODY_STEMS, 78: sets.HANDLING_STEMS, 79: sets.DUCT_STEMS,
-               80: sets.FLUID_STEMS}
+               80: sets.FLUID_STEMS,
+               81: sets.INSECT_STEMS, 82: sets.RETINA_STEMS, 83: sets.TREE_STEMS,
+               84: sets.REFLEX_STEMS, 85: sets.HEARING_STEMS, 86: sets.SWIMMER_STEMS,
+               87: sets.GUT_MOVE_STEMS, 88: sets.BRIDGE_STEMS, 89: sets.THYROID_STEMS,
+               90: sets.AXIS_STEMS}
 
 
 def solver(n):
@@ -311,6 +321,18 @@ def test_the_digestion_and_breath_plates_draw_what_the_solvers_say():
     assert shown(78) == "part_taken_back"  # ก
     assert shown(79) == "channel"  # ง
     assert shown(80) == "creatinine"  # ค
+    assert shown(81) == "ganglion"  # ก
+    assert shown(82) == "rod"  # ก
+    assert shown(83) == "crocodile"  # ค
+    assert shown(84) == "relay"  # ง
+    assert shown(85) == "hair_cell"  # ง
+    assert shown(86) == "sperm"  # ก
+    assert shown(87) == "peristalsis"  # ค
+    assert shown(88) == "rigor"  # ข
+    assert shown(89) == "c_cell"  # ข
+    assert shown(90) == "hypothalamus"  # ก
+    assert solver(85).paper() == ["ง"]
+    assert solver(90).paper() == ["ก"]
     assert solver(78).paper() == ["ก"]
     for name, ((w0, w1, b0, b1), opposite) in breath.GILLS.items():
         assert solver(66).FACTS[name] == (w0, w1, b0, b1, opposite)
@@ -327,3 +349,13 @@ def test_the_circuit_defence_and_kidney_plates_draw_what_the_solvers_say():
     assert curves["antiserum"][1] > 0 == curves["one_vaccine"][1]
     assert curves["two_vaccines"][:6] == curves["one_vaccine"][:6]
     assert max(curves["two_vaccines"]) > 3 * max(curves["one_vaccine"])
+
+
+def test_the_sense_and_action_plates_draw_what_the_solvers_say():
+    traits = dict(sense.TREE)
+    assert solver(83).FACTS == {name: traits[name] for name in sense.TREE_ANIMALS}
+    # The crocodile shares more of its way with the bird than any other numbered animal does.
+    shared = {name: len(set(traits[name]) & set(traits["bird"])) - len(set(traits[name]) - set(traits["bird"]))
+              for name in sense.TREE_ANIMALS}
+    assert max(shared, key=shared.get) == "crocodile"
+    assert solver(88).FACTS == action.BRIDGES and solver(90).FACTS == action.AXIS_FAULTS

@@ -56,6 +56,12 @@ from otk.sets._support.defence_diagrams import (
 from otk.sets._support.kidney_diagrams import (
     DUCT_PLATES, FLUID_PANELS, HANDLING_PANELS,
 )
+from otk.sets._support.action_diagrams import (
+    AXIS_PANELS, BRIDGE_PANELS, GUT_MOVE_PANELS, SWIMMER_PANELS, THYROID_PLATES,
+)
+from otk.sets._support.sense_diagrams import (
+    HEARING_PLATES, INSECT_PLATES, REFLEX_PLATES, RETINA_PLATES, TREE_PLATES,
+)
 from otk.sheets.posn2569_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -65,6 +71,7 @@ from otk.sheets.posn2569_biology import (
     q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
     q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
     q71, q72, q73, q74, q75, q76, q77, q78, q79, q80,
+    q81, q82, q83, q84, q85, q86, q87, q88, q89, q90,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1651,3 +1658,193 @@ class FluidLevels(_Base):
             80, FLUID_STEMS[case], spec, q80.solve(case=case, parts=spec.parts),
             "ถามว่าสารผ่านการกรองหรือไม่ และถูกดูดกลับมากกว่าหรือน้อยกว่าน้ำ",
             "การรักษาดุลยภาพของร่างกาย", "กราฟแท่งความเข้มข้นในพลาสมา ของเหลวที่กรองได้ และปัสสาวะ สี่ภาพ A ถึง D")
+
+
+INSECT_STEMS = {
+    "ganglion": "ภาพแสดงระบบประสาทของแมลง หมายเลขใดคือปมประสาทประจำปล้อง ที่ควบคุมการทำงานของปล้องนั้น",
+    "cord": "ภาพแสดงระบบประสาทของแมลง หมายเลขใดคือเส้นประสาทใหญ่ด้านท้อง ซึ่งไม่พบในเอไคโนเดิร์ม",
+    "brain": "ภาพแสดงระบบประสาทของแมลง หมายเลขใดคือสมอง ที่เกิดจากปมประสาทหลายปมรวมกัน",
+    "leg": "ภาพแสดงระบบประสาทของแมลง หมายเลขใดเป็นส่วนของระบบประสาทรอบนอก",
+}
+
+
+@question_type("biology.posn2569_q81", display_name={"th": "ระบบประสาทของแมลง"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class InsectNerves(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(INSECT_PLATES), rng.choice(tuple(INSECT_STEMS))
+        return _numbered(
+            81, INSECT_STEMS[case], spec, q81.solve(case=case, parts=spec.parts),
+            "แมลงมีสมองที่หัว และมีเส้นประสาทใหญ่ทอดไปตามด้านท้องของลำตัว",
+            "ระบบประสาท", "ภาพแมลงที่มองเห็นสมอง เส้นประสาทด้านท้อง และปมประสาท หมายเลข 1 ถึง 4")
+
+
+RETINA_STEMS = {
+    "dark and light": "ภาพแสดงชั้นเซลล์ในจอประสาทตา แสงเข้าจากด้านล่าง หมายเลขใดคือเซลล์ที่รับรู้ความมืดและความสว่าง และทำงานได้ดีเมื่อแสงน้อย",
+    "colour": "ภาพแสดงชั้นเซลล์ในจอประสาทตา แสงเข้าจากด้านล่าง หมายเลขใดคือเซลล์ที่รับรู้สีเมื่อมีแสงมาก",
+    "passes on": "ภาพแสดงชั้นเซลล์ในจอประสาทตา แสงเข้าจากด้านล่าง หมายเลขใดรับสัญญาณจากเซลล์รับแสง แล้วส่งต่อไปยังเซลล์ปมประสาท",
+    "stray light": "ภาพแสดงชั้นเซลล์ในจอประสาทตา แสงเข้าจากด้านล่าง หมายเลขใดมีเม็ดสีดูดซับแสง ไม่ให้สะท้อนกลับ",
+}
+
+
+@question_type("biology.posn2569_q82", display_name={"th": "เซลล์ในจอประสาทตา"},
+               level=LEVEL, subject=SUBJECT, topic="อวัยวะรับความรู้สึก")
+class RetinaCells(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(RETINA_PLATES), rng.choice(tuple(RETINA_STEMS))
+        return _numbered(
+            82, RETINA_STEMS[case], spec, q82.solve(case=case, parts=spec.parts),
+            "เซลล์รูปแท่งมีจำนวนมากและเรียวยาว เซลล์รูปกรวยปลายแหลมและมีจำนวนน้อยกว่า",
+            "อวัยวะรับความรู้สึก", "ภาพชั้นเซลล์ในจอประสาทตา มีเซลล์หมายเลข 1 ถึง 4")
+
+
+TREE_STEMS = {
+    "crocodile": "แผนภาพวิวัฒนาการของสัตว์มีกระดูกสันหลัง ขีดสีส้มคือลักษณะที่เกิดขึ้นใหม่ หมายเลขใดน่าจะเป็นจระเข้",
+    "shark": "แผนภาพวิวัฒนาการของสัตว์มีกระดูกสันหลัง ขีดสีส้มคือลักษณะที่เกิดขึ้นใหม่ หมายเลขใดน่าจะเป็นปลาฉลาม",
+    "frog": "แผนภาพวิวัฒนาการของสัตว์มีกระดูกสันหลัง ขีดสีส้มคือลักษณะที่เกิดขึ้นใหม่ หมายเลขใดน่าจะเป็นกบ",
+    "human": "แผนภาพวิวัฒนาการของสัตว์มีกระดูกสันหลัง ขีดสีส้มคือลักษณะที่เกิดขึ้นใหม่ หมายเลขใดน่าจะเป็นมนุษย์",
+}
+
+
+@question_type("biology.posn2569_q83", display_name={"th": "สายวิวัฒนาการของสัตว์มีกระดูกสันหลัง"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการของสิ่งมีชีวิต")
+class VertebrateTree(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TREE_PLATES), rng.choice(tuple(TREE_STEMS))
+        return _numbered(
+            83, TREE_STEMS[case], spec, q83.solve(case=case, parts=spec.parts),
+            "ไล่จากรากของแผนภาพไปยังปลายกิ่ง แล้วจดลักษณะที่ผ่านระหว่างทาง",
+            "วิวัฒนาการของสิ่งมีชีวิต", "แผนภาพกิ่งก้านของสัตว์มีกระดูกสันหลังเจ็ดกลุ่ม สี่กลุ่มเป็นหมายเลข 1 ถึง 4")
+
+
+REFLEX_STEMS = {
+    "central": "ภาพแสดงรีเฟล็กซ์เมื่อนิ้วแตะของร้อน หมายเลขใดคือเซลล์ประสาท ที่อยู่ในระบบประสาทส่วนกลางทั้งเซลล์",
+    "first": "ภาพแสดงรีเฟล็กซ์เมื่อนิ้วแตะของร้อน หมายเลขใดคือเซลล์ประสาทรับความรู้สึก",
+    "out": "ภาพแสดงรีเฟล็กซ์เมื่อนิ้วแตะของร้อน หมายเลขใดคือเซลล์ประสาทสั่งการ",
+    "acts": "ภาพแสดงรีเฟล็กซ์เมื่อนิ้วแตะของร้อน หมายเลขใดคือหน่วยปฏิบัติงานที่ทำให้มือกระตุกกลับ",
+}
+
+
+@question_type("biology.posn2569_q84", display_name={"th": "เส้นทางของรีเฟล็กซ์"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class ReflexArc(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(REFLEX_PLATES), rng.choice(tuple(REFLEX_STEMS))
+        return _numbered(
+            84, REFLEX_STEMS[case], spec, q84.solve(case=case, parts=spec.parts),
+            "ไล่ลูกศรจากนิ้วเข้าไปในไขสันหลัง แล้วกลับออกมา",
+            "ระบบประสาท", "ภาพเส้นทางประสาทจากนิ้วผ่านไขสันหลังไปยังกล้ามเนื้อ หมายเลข 1 ถึง 4")
+
+
+HEARING_STEMS = {
+    "receptor": "ภาพแสดงโครงสร้างในท่อคอเคลียของหูส่วนใน หมายเลขใดคือเซลล์ขนที่เปลี่ยนการสั่นเป็นสัญญาณประสาท",
+    "shakes": "ภาพแสดงโครงสร้างในท่อคอเคลียของหูส่วนใน หมายเลขใดคือเยื่อฐานที่สั่นตามของเหลวในคอเคลีย",
+    "lid": "ภาพแสดงโครงสร้างในท่อคอเคลียของหูส่วนใน หมายเลขใดคือเยื่อด้านบนที่แตะขนของเซลล์ แล้วทำให้ขนเอนไปมา",
+    "to the brain": "ภาพแสดงโครงสร้างในท่อคอเคลียของหูส่วนใน หมายเลขใดนำสัญญาณไปยังสมอง",
+}
+
+
+@question_type("biology.posn2569_q85", display_name={"th": "เซลล์รับเสียงในคอเคลีย"},
+               level=LEVEL, subject=SUBJECT, topic="อวัยวะรับความรู้สึก")
+class HearingCells(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(HEARING_PLATES), rng.choice(tuple(HEARING_STEMS))
+        return _numbered(
+            85, HEARING_STEMS[case], spec, q85.solve(case=case, parts=spec.parts),
+            "การสั่นเริ่มจากด้านล่าง ดันเซลล์ขึ้นไปชนเยื่อด้านบน",
+            "อวัยวะรับความรู้สึก", "ภาพอวัยวะรับเสียงในคอเคลีย มีหมายเลข 1 ถึง 4")
+
+
+SWIMMER_STEMS = {
+    "inside membrane": "ภาพแสดงการเคลื่อนที่ของเซลล์ ภาพใดเคลื่อนที่ด้วยแฟลเจลลัม ที่มีไมโครทิวบูลอยู่ภายในเยื่อหุ้มเซลล์",
+    "cilia": "ภาพแสดงการเคลื่อนที่ของเซลล์ ภาพใดเคลื่อนที่ด้วยซิเลียจำนวนมากที่โบกพัดเป็นจังหวะ",
+    "turns": "ภาพแสดงการเคลื่อนที่ของเซลล์ ภาพใดเคลื่อนที่ด้วยแฟลเจลลัมที่หมุนด้วยมอเตอร์ที่ผนังเซลล์",
+    "flows": "ภาพแสดงการเคลื่อนที่ของเซลล์ ภาพใดเคลื่อนที่ด้วยเท้าเทียม ที่เกิดจากการต่อสายแอกติน",
+}
+
+
+@question_type("biology.posn2569_q86", display_name={"th": "การเคลื่อนที่ของเซลล์"},
+               level=LEVEL, subject=SUBJECT, topic="การเคลื่อนที่ของสิ่งมีชีวิต")
+class CellSwimmers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SWIMMER_PANELS), rng.choice(tuple(SWIMMER_STEMS))
+        return _panel(
+            86, SWIMMER_STEMS[case], spec, q86.solve(case=case, parts=spec.parts),
+            "ดูว่าสิ่งที่ใช้เคลื่อนที่มีกี่เส้น โบกพัดหรือหมุน และมีเยื่อหุ้มหรือไม่",
+            "การเคลื่อนที่ของสิ่งมีชีวิต", "ภาพเซลล์ที่เคลื่อนที่ได้สี่ชนิด A ถึง D")
+
+
+GUT_MOVE_STEMS = {
+    "like a worm": "ภาพแสดงการเคลื่อนไหวของลำไส้เล็ก ภาพใดเป็นคลื่นการหดตัวที่ดันอาหารไปข้างหน้า คล้ายคลื่นการหดตัวของไส้เดือนดิน",
+    "mixes": "ภาพแสดงการเคลื่อนไหวของลำไส้เล็ก ภาพใดบีบเป็นช่วง ๆ เพื่อคลุกเคล้าอาหารกับน้ำย่อย",
+    "shortens": "ภาพแสดงการเคลื่อนไหวของลำไส้เล็ก ภาพใดกล้ามเนื้อตามยาวหดตัว ทำให้ลำไส้สั้นและกว้างขึ้น",
+    "rest": "ภาพแสดงการเคลื่อนไหวของลำไส้เล็ก ภาพใดกล้ามเนื้อวงและกล้ามเนื้อตามยาวคลายตัวทั้งคู่",
+}
+
+
+@question_type("biology.posn2569_q87", display_name={"th": "การเคลื่อนไหวของลำไส้เล็ก"},
+               level=LEVEL, subject=SUBJECT, topic="การเคลื่อนที่ของสิ่งมีชีวิต")
+class GutMovements(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GUT_MOVE_PANELS), rng.choice(tuple(GUT_MOVE_STEMS))
+        return _panel(
+            87, GUT_MOVE_STEMS[case], spec, q87.solve(case=case, parts=spec.parts),
+            "กล้ามเนื้อวงทำให้ลำไส้แคบลง กล้ามเนื้อตามยาวทำให้ลำไส้สั้นลง",
+            "การเคลื่อนที่ของสิ่งมีชีวิต", "ภาพลำไส้เล็กตัดตามยาวสี่ภาพ A ถึง D แสดงการหดตัวต่างกัน")
+
+
+BRIDGE_STEMS = {
+    "dead": "ภาพแสดงหัวไมโอซินกับสายแอกตินในกล้ามเนื้อ ภาพใดอธิบายการแข็งเกร็งของกล้ามเนื้อหลังเสียชีวิต",
+    "lets go": "ภาพแสดงหัวไมโอซินกับสายแอกตินในกล้ามเนื้อ ภาพใดเป็นขณะที่ ATP ทำให้หัวไมโอซินหลุดจากแอกติน",
+    "ready": "ภาพแสดงหัวไมโอซินกับสายแอกตินในกล้ามเนื้อ ภาพใดเป็นขณะที่ ATP ถูกสลายแล้ว และหัวไมโอซินพร้อมจับแอกติน",
+    "pulls": "ภาพแสดงหัวไมโอซินกับสายแอกตินในกล้ามเนื้อ ภาพใดเป็นขณะที่หัวไมโอซินดึงสายแอกตินให้เคลื่อนที่",
+}
+
+
+@question_type("biology.posn2569_q88", display_name={"th": "วัฏจักรการหดตัวของกล้ามเนื้อ"},
+               level=LEVEL, subject=SUBJECT, topic="การเคลื่อนที่ของสิ่งมีชีวิต")
+class CrossBridges(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BRIDGE_PANELS), rng.choice(tuple(BRIDGE_STEMS))
+        return _panel(
+            88, BRIDGE_STEMS[case], spec, q88.solve(case=case, parts=spec.parts),
+            "ดูว่าหัวไมโอซินจับแอกตินหรือไม่ และมีสารใดเกาะอยู่",
+            "การเคลื่อนที่ของสิ่งมีชีวิต", "ภาพหัวไมโอซินและสายแอกตินสี่ภาพ A ถึง D")
+
+
+THYROID_STEMS = {
+    "calcium": "ภาพแสดงเนื้อเยื่อต่อมไทรอยด์ หมายเลขใดคือเซลล์ที่สร้างแคลซิโทนิน ซึ่งช่วยลดแคลเซียมในเลือด",
+    "thyroxine": "ภาพแสดงเนื้อเยื่อต่อมไทรอยด์ หมายเลขใดคือเซลล์ที่สร้างไทรอกซิน ซึ่งควบคุมอัตราเมแทบอลิซึม",
+    "store": "ภาพแสดงเนื้อเยื่อต่อมไทรอยด์ หมายเลขใดเก็บสารตั้งต้นของไทรอกซินไว้นอกเซลล์",
+    "carry": "ภาพแสดงเนื้อเยื่อต่อมไทรอยด์ หมายเลขใดรับฮอร์โมนไปส่งทั่วร่างกาย",
+}
+
+
+@question_type("biology.posn2569_q89", display_name={"th": "เซลล์ในต่อมไทรอยด์"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class ThyroidTissue(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(THYROID_PLATES), rng.choice(tuple(THYROID_STEMS))
+        return _numbered(
+            89, THYROID_STEMS[case], spec, q89.solve(case=case, parts=spec.parts),
+            "เซลล์ที่เรียงเป็นวงสร้างไทรอกซิน ส่วนเซลล์ระหว่างวงสร้างฮอร์โมนอีกชนิดหนึ่ง",
+            "ระบบต่อมไร้ท่อ", "ภาพเนื้อเยื่อต่อมไทรอยด์จากกล้องจุลทรรศน์ มีหมายเลข 1 ถึง 4")
+
+
+AXIS_STEMS = {
+    "top": "กราฟแสดงระดับ TRH, TSH และไทรอกซิน (T₄) ในเลือด ภาพใดเป็นผู้ป่วยที่ไฮโพทาลามัสผิดปกติ",
+    "middle": "กราฟแสดงระดับ TRH, TSH และไทรอกซิน (T₄) ในเลือด ภาพใดเป็นผู้ป่วยที่ต่อมใต้สมองส่วนหน้าผิดปกติ",
+    "bottom": "กราฟแสดงระดับ TRH, TSH และไทรอกซิน (T₄) ในเลือด ภาพใดเป็นผู้ป่วยที่ต่อมไทรอยด์สร้างไทรอกซินได้น้อย",
+    "too much": "กราฟแสดงระดับ TRH, TSH และไทรอกซิน (T₄) ในเลือด ภาพใดเป็นผู้ป่วยที่ต่อมไทรอยด์สร้างไทรอกซินมากเกินไป",
+}
+
+
+@question_type("biology.posn2569_q90", display_name={"th": "ความผิดปกติของแกนฮอร์โมนไทรอยด์"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class HormoneAxis(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(AXIS_PANELS), rng.choice(tuple(AXIS_STEMS))
+        return _panel(
+            90, AXIS_STEMS[case], spec, q90.solve(case=case, parts=spec.parts),
+            "หาฮอร์โมนตัวแรกที่ผิดปกติ แล้วดูการยับยั้งย้อนกลับจากไทรอกซิน",
+            "ระบบต่อมไร้ท่อ", "กราฟแท่งแนวนอนของ TRH, TSH และ T₄ สี่ภาพ A ถึง D")

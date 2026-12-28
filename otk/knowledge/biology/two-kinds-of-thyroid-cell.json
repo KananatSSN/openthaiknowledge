@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.two_kinds_of_thyroid_cell.procedure",
+      "kind": "procedure",
+      "title": "เซลล์ในต่อมไทรอยด์",
+      "statement": "เซลล์ฟอลลิเคิลสร้างไทรอกซินซึ่งควบคุมเมแทบอลิซึมและการเจริญ ส่วนเซลล์ซีสร้างแคลซิโทนินซึ่งลดแคลเซียมในเลือด",
+      "steps": [
+        "หาเซลล์ที่เรียงเป็นวง",
+        "หาเซลล์ที่อยู่ระหว่างวง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 89
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q89"
+      ],
+      "note": "Recast on thyroid tissue."
+    }
+  ]
+}

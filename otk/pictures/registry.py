@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import action_diagrams as action
+from otk.sets._support import sense_diagrams as sense
 from otk.sets._support import circuit_diagrams as circuit
 from otk.sets._support import defence_diagrams as defence
 from otk.sets._support import kidney_diagrams as kidney
@@ -435,6 +437,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (kidney.HANDLING_PANELS, "kidney_pictures:make_nephron_handling"),
     (kidney.DUCT_PLATES, "kidney_pictures:make_collecting_duct"),
     (kidney.FLUID_PANELS, "kidney_pictures:make_fluid_levels"),
+    # Cells that move, gut movements, cross-bridges, thyroid tissue and a hormone axis: action_pictures.py
+    (action.SWIMMER_PANELS, "action_pictures:make_cell_swimmers"),
+    (action.GUT_MOVE_PANELS, "action_pictures:make_gut_movements"),
+    (action.BRIDGE_PANELS, "action_pictures:make_cross_bridges"),
+    (action.THYROID_PLATES, "action_pictures:make_thyroid_tissue"),
+    (action.AXIS_PANELS, "action_pictures:make_hormone_axis"),
+    # An insect's nerves, the retina, a vertebrate tree, a reflex and hearing cells: sense_pictures.py
+    (sense.INSECT_PLATES, "sense_pictures:make_insect_nerves"),
+    (sense.RETINA_PLATES, "sense_pictures:make_retina_cells"),
+    (sense.TREE_PLATES, "sense_pictures:make_animal_branches"),
+    (sense.REFLEX_PLATES, "sense_pictures:make_reflex_arc"),
+    (sense.HEARING_PLATES, "sense_pictures:make_hearing_cells"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเคลื่อนที่ของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.myosin_and_rigor.procedure",
+      "kind": "procedure",
+      "title": "วัฏจักรการหดตัวของกล้ามเนื้อ",
+      "statement": "ATP จำเป็นต่อการปล่อยหัวไมโอซินจากแอกติน เมื่อขาด ATP หัวไมโอซินจึงจับค้างและกล้ามเนื้อแข็งเกร็ง",
+      "steps": [
+        "ดูว่าหัวไมโอซินจับแอกตินหรือไม่",
+        "ดูสารที่เกาะ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 88
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q88"
+      ],
+      "note": "Recast on the four states of a cross-bridge."
+    }
+  ]
+}
