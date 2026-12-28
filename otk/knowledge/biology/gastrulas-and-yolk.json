@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเจริญของเอ็มบริโอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.gastrulas_and_yolk.procedure",
+      "kind": "procedure",
+      "title": "ระยะแกสทรูลาของสัตว์ต่างชนิด",
+      "statement": "ปริมาณไข่แดงกำหนดรูปแบบแกสทรูเลชัน ไข่ที่มีไข่แดงมากของสัตว์ปีกมีเอ็มบริโอเป็นแผ่นและเซลล์เคลื่อนลงทาง primitive streak",
+      "steps": [
+        "ดูไข่แดง",
+        "ดูทางที่เซลล์เคลื่อนเข้า"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 97
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q97"
+      ],
+      "note": "Recast on four sections of gastrulas."
+    }
+  ]
+}

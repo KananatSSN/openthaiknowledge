@@ -11,6 +11,8 @@ from PIL import Image
 from otk.core import generate
 from otk.pictures import molecule_pictures
 from otk.pictures.registry import diagram_path
+from otk.sets._support import brood_diagrams as brood
+from otk.sets._support import endocrine_diagrams as endocrine
 from otk.sets._support import action_diagrams as action
 from otk.sets._support import sense_diagrams as sense
 from otk.sets._support import circuit_diagrams as circuit
@@ -32,7 +34,7 @@ from otk.sets._support import population_diagrams as populations
 from otk.sets._support import wood_diagrams as wood
 from otk.sets.biology.olympiad import posn2569 as sets
 
-NUMBERS = tuple(range(1, 91))
+NUMBERS = tuple(range(1, 101))
 FAMILIES = (molecules.STORE_PANELS, molecules.TAIL_PANELS, molecules.RNASE_PANELS, molecules.GLUCAN_PANELS,
             molecules.CHANGE_PANELS, scopes.VIEW_PANELS, scopes.MICROMETERS, scopes.SCOPE_PANELS,
             scopes.SKELETON_PANELS, scopes.EGG_PANELS,
@@ -63,7 +65,11 @@ FAMILIES = (molecules.STORE_PANELS, molecules.TAIL_PANELS, molecules.RNASE_PANEL
             action.SWIMMER_PANELS, action.GUT_MOVE_PANELS, action.BRIDGE_PANELS,
             action.THYROID_PLATES, action.AXIS_PANELS, sense.INSECT_PLATES,
             sense.RETINA_PLATES, sense.TREE_PLATES, sense.REFLEX_PLATES,
-            sense.HEARING_PLATES)
+            sense.HEARING_PLATES,
+            brood.FERTILISING_PANELS, brood.CUCKOO_PANELS, brood.GASTRULA_PANELS,
+            brood.FLY_CELL_PANELS, brood.CLAM_CHARTS, endocrine.RECEPTOR_PANELS,
+            endocrine.CALCIUM_PLATES, endocrine.EGG_LINE_PANELS, endocrine.CYCLE_GRAPHS,
+            endocrine.TESTIS_PANELS)
 #: Families that are not four parts in eight balanced orders.
 UNBALANCED = (scopes.MICROMETERS, division.MASS_GRAPHS, cloning.PCR_CARDS, populations.FLOCKS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
@@ -95,7 +101,11 @@ PANEL_STEMS = {1: sets.STORE_STEMS, 2: sets.TAIL_STEMS, 3: sets.RNASE_STEMS, 4: 
                81: sets.INSECT_STEMS, 82: sets.RETINA_STEMS, 83: sets.TREE_STEMS,
                84: sets.REFLEX_STEMS, 85: sets.HEARING_STEMS, 86: sets.SWIMMER_STEMS,
                87: sets.GUT_MOVE_STEMS, 88: sets.BRIDGE_STEMS, 89: sets.THYROID_STEMS,
-               90: sets.AXIS_STEMS}
+               90: sets.AXIS_STEMS,
+               91: sets.RECEPTOR_STEMS, 92: sets.CALCIUM_STEMS, 93: sets.EGG_LINE_STEMS,
+               94: sets.CYCLE_STEMS, 95: sets.FERTILISING_STEMS, 96: sets.CUCKOO_STEMS,
+               97: sets.GASTRULA_STEMS, 98: sets.TESTIS_STEMS, 99: sets.FLY_CELL_STEMS,
+               100: sets.CLAM_STEMS}
 
 
 def solver(n):
@@ -333,6 +343,19 @@ def test_the_digestion_and_breath_plates_draw_what_the_solvers_say():
     assert shown(90) == "hypothalamus"  # ก
     assert solver(85).paper() == ["ง"]
     assert solver(90).paper() == ["ก"]
+    assert shown(91) == "intracellular"  # ค
+    assert shown(92) == "intestine"  # ค
+    assert shown(93) == "primary"  # ง
+    assert shown(94) == "estrogen"  # ก
+    assert shown(95) == "seahorse"  # ข
+    assert shown(96) == "touch"  # ง
+    assert shown(97) == "bird"  # ก
+    assert shown(98) == "sertoli_damage"  # ค
+    assert shown(99) == "male"  # ข
+    assert shown(100) == "medium"  # ค
+    assert solver(91).paper() == ["ค"]
+    assert solver(93).paper() == ["ง"]
+    assert solver(99).paper() == ["ข"]
     assert solver(78).paper() == ["ก"]
     for name, ((w0, w1, b0, b1), opposite) in breath.GILLS.items():
         assert solver(66).FACTS[name] == (w0, w1, b0, b1, opposite)
@@ -359,3 +382,13 @@ def test_the_sense_and_action_plates_draw_what_the_solvers_say():
               for name in sense.TREE_ANIMALS}
     assert max(shared, key=shared.get) == "crocodile"
     assert solver(88).FACTS == action.BRIDGES and solver(90).FACTS == action.AXIS_FAULTS
+
+
+def test_the_endocrine_and_brood_plates_draw_what_the_solvers_say():
+    egg = 20 / (endocrine.EGG_LINE["ovum"][0] * endocrine.EGG_LINE["ovum"][1])
+    assert solver(93).FACTS == {cell: (count, strands, round(count * strands * egg)) for cell, (count, strands) in endocrine.EGG_LINE.items()}
+    assert solver(98).FACTS == endocrine.TESTIS_CASES
+    assert solver(99).FACTS == brood.FLY_CELLS and solver(100).FACTS == brood.CLAMS
+    # A male's gametes are what is left of his cell when each pair is parted.
+    others, sexes = brood.FLY_CELLS["male"]
+    assert {(others // 2, sex) for sex in sexes} == {brood.FLY_CELLS["x_gamete"], brood.FLY_CELLS["y_gamete"]}

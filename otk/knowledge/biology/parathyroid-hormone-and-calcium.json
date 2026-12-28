@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.parathyroid_hormone_and_calcium.procedure",
+      "kind": "procedure",
+      "title": "การรักษาระดับแคลเซียมในเลือด",
+      "statement": "PTH เพิ่มแคลเซียมในเลือดโดยกระตุ้นการสลายกระดูก การดูดกลับที่ท่อหน่วยไต และการดูดซึมที่ลำไส้ผ่านวิตามินดี",
+      "steps": [
+        "ดูว่าแคลเซียมมาจากที่ใด",
+        "ดูว่าไปที่ใด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 92
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q92"
+      ],
+      "note": "Recast on the organs that raise calcium."
+    }
+  ]
+}

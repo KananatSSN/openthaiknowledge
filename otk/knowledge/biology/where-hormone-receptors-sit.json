@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.where_hormone_receptors_sit.procedure",
+      "kind": "procedure",
+      "title": "ตำแหน่งของตัวรับฮอร์โมน",
+      "statement": "ฮอร์โมนสเตอรอยด์จับตัวรับภายในเซลล์ ส่วนฮอร์โมนโปรตีนและอะดรีนาลินจับตัวรับที่เยื่อหุ้มเซลล์",
+      "steps": [
+        "ดูว่าฮอร์โมนละลายในไขมันหรือไม่",
+        "ดูตำแหน่งตัวรับ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 91
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q91"
+      ],
+      "note": "Recast on four kinds of receptor."
+    }
+  ]
+}

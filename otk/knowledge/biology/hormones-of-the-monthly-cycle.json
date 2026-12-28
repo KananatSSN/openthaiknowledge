@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบสืบพันธุ์ของมนุษย์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.hormones_of_the_monthly_cycle.procedure",
+      "kind": "procedure",
+      "title": "ฮอร์โมนในรอบประจำเดือน",
+      "statement": "เอสโทรเจนที่สูงก่อนวันตกไข่กระตุ้นให้ LH หลั่งมาก หลังไข่ตกคอร์ปัสลูเทียมสร้างโพรเจสเทอโรน",
+      "steps": [
+        "หาจุดสูงสุดของแต่ละเส้น",
+        "เทียบกับวันตกไข่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 94
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q94"
+      ],
+      "note": "Curves drawn afresh, with the lining of the womb beneath."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแบ่งเซลล์แบบไมโอซิส",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.dna_along_the_egg_line.procedure",
+      "kind": "procedure",
+      "title": "โครโมโซมและดีเอ็นเอในการสร้างไข่",
+      "statement": "ก่อนแบ่งเซลล์ ดีเอ็นเอจำลองตัวเป็นสองเท่า ไมโอซิส I ลดจำนวนโครโมโซม ไมโอซิส II แยกโครมาทิด",
+      "steps": [
+        "นับโครโมโซม",
+        "นับโครมาทิด",
+        "คูณปริมาณดีเอ็นเอ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 93
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q93"
+      ],
+      "note": "Same numbers, asked on drawn cells."
+    }
+  ]
+}

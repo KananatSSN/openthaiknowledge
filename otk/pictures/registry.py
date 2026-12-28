@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import brood_diagrams as brood
+from otk.sets._support import endocrine_diagrams as endocrine
 from otk.sets._support import action_diagrams as action
 from otk.sets._support import sense_diagrams as sense
 from otk.sets._support import circuit_diagrams as circuit
@@ -449,6 +451,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (sense.TREE_PLATES, "sense_pictures:make_animal_branches"),
     (sense.REFLEX_PLATES, "sense_pictures:make_reflex_arc"),
     (sense.HEARING_PLATES, "sense_pictures:make_hearing_cells"),
+    # Fertilisation, a cuckoo chick, gastrulas, fruit-fly chromosomes and a sea otter's food: brood_pictures.py
+    (brood.FERTILISING_PANELS, "brood_pictures:make_fertilising_places"),
+    (brood.CUCKOO_PANELS, "brood_pictures:make_cuckoo_tests"),
+    (brood.GASTRULA_PANELS, "brood_pictures:make_gastrula_kinds"),
+    (brood.FLY_CELL_PANELS, "brood_pictures:make_fly_cells"),
+    (brood.CLAM_CHARTS, "brood_pictures:make_clam_energy"),
+    # Hormone receptors, calcium balance, the egg-cell line, the monthly cycle and the testis: endocrine_pictures.py
+    (endocrine.RECEPTOR_PANELS, "endocrine_pictures:make_receptor_kinds"),
+    (endocrine.CALCIUM_PLATES, "endocrine_pictures:make_calcium_balance"),
+    (endocrine.EGG_LINE_PANELS, "endocrine_pictures:make_egg_line"),
+    (endocrine.CYCLE_GRAPHS, "endocrine_pictures:make_cycle_hormones"),
+    (endocrine.TESTIS_PANELS, "endocrine_pictures:make_testis_cases"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

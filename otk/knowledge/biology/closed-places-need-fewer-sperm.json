@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พฤติกรรมของสัตว์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.closed_places_need_fewer_sperm.procedure",
+      "kind": "procedure",
+      "title": "บริเวณที่เกิดการปฏิสนธิในสัตว์",
+      "statement": "เมื่อปฏิสนธิในที่ปิด อสุจิพบไข่ได้ง่ายและไม่ต้องแข่งกับเพศผู้ตัวอื่น จึงใช้อสุจิต่อไข่น้อย",
+      "steps": [
+        "ดูว่าไข่อยู่ที่ใด",
+        "ดูว่าอสุจิกระจายไปได้หรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 95
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q95"
+      ],
+      "note": "Recast on four places of fertilisation."
+    }
+  ]
+}

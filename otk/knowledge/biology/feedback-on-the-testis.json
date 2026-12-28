@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบสืบพันธุ์ของมนุษย์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.feedback_on_the_testis.procedure",
+      "kind": "procedure",
+      "title": "การควบคุมการสร้างอสุจิด้วยฮอร์โมน",
+      "statement": "เซลล์เซอร์โทไลสร้างอินฮิบินยับยั้ง FSH เซลล์เลย์ดิกสร้างเทสโทสเทอโรนยับยั้ง LH เมื่อเซลล์ใดเสียหาย ฮอร์โมนที่ถูกยับยั้งจะสูงขึ้น",
+      "steps": [
+        "หาฮอร์โมนที่ต่ำ",
+        "หาฮอร์โมนที่สูงเพราะขาดการยับยั้ง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 98
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q98"
+      ],
+      "note": "Levels are schematic."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พฤติกรรมของสัตว์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.best_net_energy_from_food.procedure",
+      "kind": "procedure",
+      "title": "การเลือกอาหารให้ได้พลังงานสุทธิสูงสุด",
+      "statement": "การคัดเลือกโดยธรรมชาติส่งเสริมการเลือกอาหารที่ให้พลังงานสุทธิสูงสุด คือพลังงานที่ได้ลบพลังงานที่ใช้",
+      "steps": [
+        "อ่านพลังงานทั้งสองแท่ง",
+        "ลบกัน",
+        "เทียบทุกขนาด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 100
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q100"
+      ],
+      "note": "Numbers are made up for the exercise."
+    }
+  ]
+}

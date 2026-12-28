@@ -62,6 +62,12 @@ from otk.sets._support.action_diagrams import (
 from otk.sets._support.sense_diagrams import (
     HEARING_PLATES, INSECT_PLATES, REFLEX_PLATES, RETINA_PLATES, TREE_PLATES,
 )
+from otk.sets._support.brood_diagrams import (
+    CLAM_CHARTS, CUCKOO_PANELS, FERTILISING_PANELS, FLY_CELL_PANELS, GASTRULA_PANELS,
+)
+from otk.sets._support.endocrine_diagrams import (
+    CALCIUM_PLATES, CYCLE_GRAPHS, EGG_LINE_PANELS, RECEPTOR_PANELS, TESTIS_PANELS,
+)
 from otk.sheets.posn2569_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -72,6 +78,7 @@ from otk.sheets.posn2569_biology import (
     q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
     q71, q72, q73, q74, q75, q76, q77, q78, q79, q80,
     q81, q82, q83, q84, q85, q86, q87, q88, q89, q90,
+    q91, q92, q93, q94, q95, q96, q97, q98, q99, q100,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1848,3 +1855,193 @@ class HormoneAxis(_Base):
             90, AXIS_STEMS[case], spec, q90.solve(case=case, parts=spec.parts),
             "หาฮอร์โมนตัวแรกที่ผิดปกติ แล้วดูการยับยั้งย้อนกลับจากไทรอกซิน",
             "ระบบต่อมไร้ท่อ", "กราฟแท่งแนวนอนของ TRH, TSH และ T₄ สี่ภาพ A ถึง D")
+
+
+RECEPTOR_STEMS = {
+    "steroid": "ภาพแสดงตัวรับสัญญาณของเซลล์ ภาพใดเป็นตัวรับของโพรเจสเทอโรน ซึ่งเป็นสเตอรอยด์",
+    "adrenaline": "ภาพแสดงตัวรับสัญญาณของเซลล์ ภาพใดเป็นตัวรับของอะดรีนาลิน ซึ่งทำงานผ่าน G protein และ cAMP",
+    "insulin": "ภาพแสดงตัวรับสัญญาณของเซลล์ ภาพใดเป็นตัวรับของอินซูลิน ซึ่งเติมหมู่ฟอสเฟตให้โปรตีน",
+    "ions": "ภาพแสดงตัวรับสัญญาณของเซลล์ ภาพใดเป็นตัวรับที่เปิดช่องให้ไอออนไหลเข้าเซลล์",
+}
+
+
+@question_type("biology.posn2569_q91", display_name={"th": "ตำแหน่งของตัวรับฮอร์โมน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class ReceptorKinds(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(RECEPTOR_PANELS), rng.choice(tuple(RECEPTOR_STEMS))
+        return _panel(
+            91, RECEPTOR_STEMS[case], spec, q91.solve(case=case, parts=spec.parts),
+            "ฮอร์โมนสเตอรอยด์ละลายในไขมัน จึงผ่านเยื่อหุ้มเซลล์ได้",
+            "ระบบต่อมไร้ท่อ", "ภาพตัวรับสัญญาณสี่แบบ A ถึง D บนเยื่อหุ้มเซลล์หรือภายในเซลล์")
+
+
+CALCIUM_STEMS = {
+    "from food": "ภาพแสดงการรักษาระดับแคลเซียมในเลือด หมายเลขใดดูดซึมแคลเซียมจากอาหารมากขึ้น โดยอาศัยวิตามินดี",
+    "bone": "ภาพแสดงการรักษาระดับแคลเซียมในเลือด หมายเลขใดคือเซลล์ที่สลายกระดูก เพื่อปล่อยแคลเซียมสู่เลือด",
+    "kidney": "ภาพแสดงการรักษาระดับแคลเซียมในเลือด หมายเลขใดดูดแคลเซียมกลับ จากของเหลวที่จะกลายเป็นปัสสาวะ",
+    "gland": "ภาพแสดงการรักษาระดับแคลเซียมในเลือด หมายเลขใดหลั่งฮอร์โมน PTH เมื่อแคลเซียมในเลือดต่ำ",
+}
+
+
+@question_type("biology.posn2569_q92", display_name={"th": "การรักษาระดับแคลเซียมในเลือด"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class CalciumBalance(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CALCIUM_PLATES), rng.choice(tuple(CALCIUM_STEMS))
+        return _numbered(
+            92, CALCIUM_STEMS[case], spec, q92.solve(case=case, parts=spec.parts),
+            "PTH ทำให้แคลเซียมในเลือดสูงขึ้น ไล่ดูลูกศรที่นำแคลเซียมเข้าสู่เลือด",
+            "ระบบต่อมไร้ท่อ", "ภาพต่อม กระดูก ท่อหน่วยไต และลำไส้ที่ช่วยเพิ่มแคลเซียมในเลือด หมายเลข 1 ถึง 4")
+
+
+EGG_LINE_STEMS = {
+    "eighty": "สัตว์ชนิดหนึ่งมี 2n = 6 เซลล์ไข่แต่ละเซลล์มีดีเอ็นเอ 20 pg ภาพใดเป็นเซลล์ที่มีดีเอ็นเอ 80 pg",
+    "forty, 2n": "สัตว์ชนิดหนึ่งมี 2n = 6 เซลล์ไข่แต่ละเซลล์มีดีเอ็นเอ 20 pg ภาพใดเป็นเซลล์ที่มีโครโมโซม 6 แท่ง และมีดีเอ็นเอ 40 pg",
+    "forty, n": "สัตว์ชนิดหนึ่งมี 2n = 6 เซลล์ไข่แต่ละเซลล์มีดีเอ็นเอ 20 pg ภาพใดเป็นเซลล์ที่มีโครโมโซม 3 แท่ง และมีดีเอ็นเอ 40 pg",
+    "twenty": "สัตว์ชนิดหนึ่งมี 2n = 6 เซลล์ไข่แต่ละเซลล์มีดีเอ็นเอ 20 pg ภาพใดเป็นเซลล์ไข่ที่แบ่งแบบไมโอซิสเสร็จแล้ว",
+}
+
+
+@question_type("biology.posn2569_q93", display_name={"th": "โครโมโซมและดีเอ็นเอในการสร้างไข่"},
+               level=LEVEL, subject=SUBJECT, topic="การแบ่งเซลล์แบบไมโอซิส")
+class EggLine(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(EGG_LINE_PANELS), rng.choice(tuple(EGG_LINE_STEMS))
+        return _panel(
+            93, EGG_LINE_STEMS[case], spec, q93.solve(case=case, parts=spec.parts),
+            "นับจำนวนโครมาทิด ปริมาณดีเอ็นเอแปรตามจำนวนโครมาทิด",
+            "การแบ่งเซลล์แบบไมโอซิส", "ภาพเซลล์สี่ภาพ A ถึง D มีจำนวนโครโมโซมและโครมาทิดต่างกัน")
+
+
+CYCLE_STEMS = {
+    "feedback": "กราฟแสดงระดับฮอร์โมนในรอบประจำเดือน หมายเลขใดเพิ่มสูงก่อนวันตกไข่ แล้วกระตุ้นการหลั่ง LH แบบป้อนกลับทางบวก",
+    "ovulation": "กราฟแสดงระดับฮอร์โมนในรอบประจำเดือน หมายเลขใดคือฮอร์โมนที่เหนี่ยวนำให้ไข่ตก",
+    "luteum": "กราฟแสดงระดับฮอร์โมนในรอบประจำเดือน หมายเลขใดสร้างจากคอร์ปัสลูเทียมเป็นหลัก และทำให้เยื่อบุมดลูกพร้อมรับการฝังตัว",
+    "early": "กราฟแสดงระดับฮอร์โมนในรอบประจำเดือน หมายเลขใดกระตุ้นให้ฟอลลิเคิลเจริญในช่วงต้นรอบ",
+}
+
+
+@question_type("biology.posn2569_q94", display_name={"th": "ฮอร์โมนในรอบประจำเดือน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบสืบพันธุ์ของมนุษย์")
+class CycleHormones(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CYCLE_GRAPHS), rng.choice(tuple(CYCLE_STEMS))
+        return _numbered(
+            94, CYCLE_STEMS[case], spec, q94.solve(case=case, parts=spec.parts),
+            "หาวันที่แต่ละเส้นสูงที่สุด ไข่ตกประมาณวันที่ 14",
+            "ระบบสืบพันธุ์ของมนุษย์", "กราฟฮอร์โมนสี่ชนิดตลอด 28 วัน หมายเลข 1 ถึง 4 พร้อมความหนาของเยื่อบุมดลูก")
+
+
+FERTILISING_STEMS = {
+    "pouch": "ภาพแสดงบริเวณที่ไข่ของสัตว์ได้รับการผสม ภาพใดไข่ได้รับการผสมในถุงปิดของเพศผู้ จึงใช้อสุจิเพียงเล็กน้อย",
+    "open": "ภาพแสดงบริเวณที่ไข่ของสัตว์ได้รับการผสม ภาพใดอสุจิเจือจางในน้ำมากที่สุด จึงต้องปล่อยอสุจิจำนวนมาก",
+    "inside": "ภาพแสดงบริเวณที่ไข่ของสัตว์ได้รับการผสม ภาพใดเป็นการปฏิสนธิภายในร่างกายของเพศเมีย",
+    "nest": "ภาพแสดงบริเวณที่ไข่ของสัตว์ได้รับการผสม ภาพใดเป็นการปฏิสนธิภายนอก โดยวางไข่รวมกันที่พื้นน้ำ",
+}
+
+
+@question_type("biology.posn2569_q95", display_name={"th": "บริเวณที่เกิดการปฏิสนธิในสัตว์"},
+               level=LEVEL, subject=SUBJECT, topic="พฤติกรรมของสัตว์")
+class FertilisingPlaces(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FERTILISING_PANELS), rng.choice(tuple(FERTILISING_STEMS))
+        return _panel(
+            95, FERTILISING_STEMS[case], spec, q95.solve(case=case, parts=spec.parts),
+            "ดูว่าไข่กับอสุจิอยู่ในที่ปิดหรือกระจายอยู่ในน้ำ",
+            "พฤติกรรมของสัตว์", "ภาพม้าน้ำ ปลา และฉลาม A ถึง D แสดงบริเวณที่ไข่พบอสุจิ")
+
+
+CUCKOO_STEMS = {
+    "pushes": "ภาพแสดงการทดลองกับลูกนกคัคคูที่เพิ่งฟักและยังไม่ลืมตา ภาพใดลูกนกจะแสดงพฤติกรรมดันวัตถุออกจากรัง",
+    "sight": "ภาพแสดงการทดลองกับลูกนกคัคคูที่เพิ่งฟักและยังไม่ลืมตา ภาพใดทดสอบว่าการมองเห็นวัตถุกลมเป็นสิ่งเร้าหรือไม่",
+    "sound": "ภาพแสดงการทดลองกับลูกนกคัคคูที่เพิ่งฟักและยังไม่ลืมตา ภาพใดทดสอบว่าเสียงร้องของลูกนกตัวอื่นเป็นสิ่งเร้าหรือไม่",
+    "hunger": "ภาพแสดงการทดลองกับลูกนกคัคคูที่เพิ่งฟักและยังไม่ลืมตา ภาพใดทดสอบว่าความหิวอย่างเดียวเป็นสิ่งเร้าหรือไม่",
+}
+
+
+@question_type("biology.posn2569_q96", display_name={"th": "สิ่งเร้าของลูกนกคัคคู"},
+               level=LEVEL, subject=SUBJECT, topic="พฤติกรรมของสัตว์")
+class CuckooTests(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CUCKOO_PANELS), rng.choice(tuple(CUCKOO_STEMS))
+        return _panel(
+            96, CUCKOO_STEMS[case], spec, q96.solve(case=case, parts=spec.parts),
+            "ลูกนกยังไม่ลืมตาและใช้หลังดันไข่ สิ่งเร้าจึงควรสัมผัสกับบริเวณนั้น",
+            "พฤติกรรมของสัตว์", "ภาพลูกนกในรังสี่ภาพ A ถึง D ได้รับสิ่งเร้าต่างกัน")
+
+
+GASTRULA_STEMS = {
+    "bird": "ภาพแสดงระยะแกสทรูลาของสัตว์ ภาพใดเป็นเอ็มบริโอของสัตว์ปีก ซึ่งเจริญเป็นแผ่นอยู่บนไข่แดงก้อนใหญ่",
+    "urchin": "ภาพแสดงระยะแกสทรูลาของสัตว์ ภาพใดเป็นเม่นทะเล ซึ่งผนังชั้นเดียวบุ๋มเข้าไปเป็นท่อ",
+    "frog": "ภาพแสดงระยะแกสทรูลาของสัตว์ ภาพใดเป็นกบ ซึ่งมีเซลล์สะสมไข่แดงอัดอยู่ด้านล่าง และโผล่ที่บลาสโทพอร์",
+    "mammal": "ภาพแสดงระยะแกสทรูลาของสัตว์ ภาพใดเป็นสัตว์เลี้ยงลูกด้วยน้ำนม ซึ่งฝังตัวอยู่ในมดลูก",
+}
+
+
+@question_type("biology.posn2569_q97", display_name={"th": "ระยะแกสทรูลาของสัตว์ต่างชนิด"},
+               level=LEVEL, subject=SUBJECT, topic="การเจริญของเอ็มบริโอ")
+class GastrulaKinds(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GASTRULA_PANELS), rng.choice(tuple(GASTRULA_STEMS))
+        return _panel(
+            97, GASTRULA_STEMS[case], spec, q97.solve(case=case, parts=spec.parts),
+            "ดูปริมาณไข่แดง และดูว่าเซลล์เคลื่อนเข้าไปด้านในทางใด",
+            "การเจริญของเอ็มบริโอ", "ภาพตัดขวางเอ็มบริโอระยะแกสทรูลาสี่ภาพ A ถึง D")
+
+
+TESTIS_STEMS = {
+    "sertoli": "ภาพแสดงหลอดสร้างอสุจิ และระดับฮอร์โมนของชายสี่คน (T คือเทสโทสเทอโรน Inh. คืออินฮิบิน) ภาพใดเป็นชายที่เซลล์เซอร์โทไลเสียหาย",
+    "leydig": "ภาพแสดงหลอดสร้างอสุจิ และระดับฮอร์โมนของชายสี่คน (T คือเทสโทสเทอโรน Inh. คืออินฮิบิน) ภาพใดเป็นชายที่เซลล์เลย์ดิกเสียหาย",
+    "pituitary": "ภาพแสดงหลอดสร้างอสุจิ และระดับฮอร์โมนของชายสี่คน (T คือเทสโทสเทอโรน Inh. คืออินฮิบิน) ภาพใดเป็นชายที่ต่อมใต้สมองส่วนหน้าหลั่งฮอร์โมนได้น้อย",
+    "healthy": "ภาพแสดงหลอดสร้างอสุจิ และระดับฮอร์โมนของชายสี่คน (T คือเทสโทสเทอโรน Inh. คืออินฮิบิน) ภาพใดเป็นชายที่สร้างอสุจิได้ตามปกติ",
+}
+
+
+@question_type("biology.posn2569_q98", display_name={"th": "การควบคุมการสร้างอสุจิด้วยฮอร์โมน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบสืบพันธุ์ของมนุษย์")
+class TestisCases(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TESTIS_PANELS), rng.choice(tuple(TESTIS_STEMS))
+        return _panel(
+            98, TESTIS_STEMS[case], spec, q98.solve(case=case, parts=spec.parts),
+            "อินฮิบินยับยั้ง FSH ส่วนเทสโทสเทอโรนยับยั้ง LH",
+            "ระบบสืบพันธุ์ของมนุษย์", "ภาพตัดขวางหลอดสร้างอสุจิและกราฟแท่งฮอร์โมนของชายสี่คน A ถึง D")
+
+
+FLY_CELL_STEMS = {
+    "male": "ภาพแสดงโครโมโซมในเซลล์ของแมลงหวี่ ภาพใดเป็นเซลล์ของตัวที่สร้างเซลล์สืบพันธุ์ได้ 2 แบบ คือ 3 + X และ 3 + Y",
+    "female": "ภาพแสดงโครโมโซมในเซลล์ของแมลงหวี่ ภาพใดเป็นเซลล์ร่างกายของเพศเมีย",
+    "egg": "ภาพแสดงโครโมโซมในเซลล์ของแมลงหวี่ ภาพใดเป็นเซลล์ไข่ปกติ",
+    "son": "ภาพแสดงโครโมโซมในเซลล์ของแมลงหวี่ ภาพใดเป็นเซลล์สืบพันธุ์ ที่ผสมกับไข่ปกติแล้วได้ลูกเพศผู้",
+}
+
+
+@question_type("biology.posn2569_q99", display_name={"th": "โครโมโซมของแมลงหวี่"},
+               level=LEVEL, subject=SUBJECT, topic="การถ่ายทอดลักษณะทางพันธุกรรม")
+class FlyCells(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FLY_CELL_PANELS), rng.choice(tuple(FLY_CELL_STEMS))
+        return _panel(
+            99, FLY_CELL_STEMS[case], spec, q99.solve(case=case, parts=spec.parts),
+            "แมลงหวี่มี 2n = 8 เพศผู้เป็น XY เพศเมียเป็น XX",
+            "การถ่ายทอดลักษณะทางพันธุกรรม", "ภาพโครโมโซมของแมลงหวี่ในเซลล์สี่ภาพ A ถึง D")
+
+
+CLAM_STEMS = {
+    "best": "กราฟแสดงพลังงานที่นากทะเลได้จากหอยแต่ละขนาด และพลังงานที่ใช้ นากทะเลควรเลือกหอยหมายเลขใด ตามหลักการคัดเลือกโดยธรรมชาติ",
+    "loses": "กราฟแสดงพลังงานที่นากทะเลได้จากหอยแต่ละขนาด และพลังงานที่ใช้ หอยหมายเลขใดกินแล้วเสียพลังงานมากกว่าที่ได้รับ",
+    "eighteen": "กราฟแสดงพลังงานที่นากทะเลได้จากหอยแต่ละขนาด และพลังงานที่ใช้ หอยหมายเลขใดให้พลังงานสุทธิ 18 kJ",
+    "four": "กราฟแสดงพลังงานที่นากทะเลได้จากหอยแต่ละขนาด และพลังงานที่ใช้ หอยหมายเลขใดให้พลังงานสุทธิ 4 kJ",
+}
+
+
+@question_type("biology.posn2569_q100", display_name={"th": "การเลือกอาหารให้ได้พลังงานสุทธิสูงสุด"},
+               level=LEVEL, subject=SUBJECT, topic="พฤติกรรมของสัตว์")
+class ClamEnergy(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CLAM_CHARTS), rng.choice(tuple(CLAM_STEMS))
+        return _numbered(
+            100, CLAM_STEMS[case], spec, q100.solve(case=case, parts=spec.parts),
+            "พลังงานสุทธิ = พลังงานที่ได้จากเนื้อหอย − พลังงานที่ใช้",
+            "พฤติกรรมของสัตว์", "กราฟแท่งพลังงานที่ได้และพลังงานที่ใช้ของหอยสี่ขนาด หมายเลข 1 ถึง 4")
