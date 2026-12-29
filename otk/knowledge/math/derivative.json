@@ -140,6 +140,9 @@
     },
     {
      "tag": "Entrance คณิตศาสตร์ 2 (ต.ค. 2546/28)"
+    },
+    {
+     "tag": "Entrance คณิตศาสตร์ 1 (ต.ค. 2545/30)"
     }
    ],
    "note": "Found in the ฟังก์ชัน folder; its set was built with that chapter (math_bank_functions.py)",
@@ -397,6 +400,18 @@
     },
     {
      "tag": "Entrance คณิตศาสตร์ 2 (ต.ค. 2546/6)"
+    },
+    {
+     "tag": "Entrance คณิตศาสตร์ 2 (มี.ค. 2546/6)"
+    },
+    {
+     "tag": "Entrance คณิตศาสตร์ 2 (มี.ค. 2546/28)"
+    },
+    {
+     "tag": "Entrance คณิตศาสตร์ 2 (ต.ค. 2545/6)"
+    },
+    {
+     "tag": "Entrance คณิตศาสตร์ 2 (ต.ค. 2545/28)"
     }
    ],
    "covered_by": [

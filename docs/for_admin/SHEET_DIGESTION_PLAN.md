@@ -4254,3 +4254,13 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Knowledge: the same two scripts as above, all items mapped by hand. Four new units: `math.stats.quartile-deviation`, `math.stats.simple-price-index` and `math.stats.real-income`, each with a new set (`math.quartile_deviation_m6`, `math.simple_price_index_m6`, `math.real_income_m6`), and `math.stats.mean-deviation`, whose set `math.mean_absolute_deviation_m6` had no unit.
 - Readings, also on the item: quartile place r(n + 1)/4 for listed data, rn/4 for grouped data.
 - Next in `secondary-6/`: the retyped Entrance papers `15363`–`15372` and `15378`–`15384` (sittings 2541–2546), then `15385`–`15406` (พ.ศ. 2520–2541).
+
+### 2026-12-30 — Entrance คณิตศาสตร์ 1 and 2, ต.ค. 2545 and มี.ค. 2546
+
+- Four papers are green, 144 of 144 items, level `ม.6`: `entrance15363_math` (Math 1, sat 12 มี.ค. 2546), `entrance15378_math` (Math 2, 11 มี.ค. 2546), `entrance15364_math` (Math 1, 11 ต.ค. 2545) and `entrance15379_math` (Math 2, 10 ต.ค. 2545), all from the retyped PhetCH edition. Items 1–8 are fill-in; part 2 is printed 1–28 again with four options, and is counted on here as 9–36.
+- **No key**: every answer rests on its solver and separate check; the record of each item says so.
+- `19937`, `19966` and `19963` are scans of the originals of `15363`, `15364` and `15379`. They print no key and are marked ignored, but the transcripts were compared with them. No scan of `15378` was found. `19965` is a scan of Math 1 sat 13 มี.ค. 2545, probably the original of `15365`, still "new".
+- Paper problems: Math 2 มี.ค. 2546/3 has two solutions, 4 and √17 − 3; the whole number is recorded. Math 2 มี.ค. 2546/33 asks which c makes Σ|xᵢ − c| least, and every c from 9 to 12 does, so all four options are right; the median, 10.5 (option 4), is recorded. Math 1 ต.ค. 2545/28 prints x → a⁻¹ for x → a⁻ in the original; the retyped copy corrects it.
+- Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
+- Readings, also on the item: quartile place r(n + 1)/4 for listed data, rn/4 for grouped data; variances divide by n; Math 2 ต.ค. 2545/32 takes every road as equally likely.
+- Next in `secondary-6/`: the retyped Entrance papers `15365`–`15372` and `15380`–`15384` (sittings 2541–มี.ค. 2545), then `15385`–`15406` (พ.ศ. 2520–2541).
