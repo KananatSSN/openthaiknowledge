@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารอินทรีย์ในสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.reducing_sugars_and_benedict.procedure",
+      "kind": "procedure",
+      "title": "น้ำตาลรีดิวซ์กับสารละลายเบเนดิกต์",
+      "statement": "สารละลายเบเนดิกต์ให้ตะกอนสีแดงอิฐกับน้ำตาลที่มีหมู่แอลดีไฮด์หรือคีโตนอิสระ ซูโครสไม่มีหมู่นี้ จึงไม่ให้ผล",
+      "steps": [
+        "หาปลายที่เปิดได้",
+        "เทียบจำนวนปลายกับจำนวนหน่วยน้ำตาล"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 5
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q05"
+      ],
+      "note": "Recast on four drawn sugars."
+    }
+  ]
+}

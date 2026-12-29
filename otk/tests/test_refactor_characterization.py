@@ -69,6 +69,7 @@ def test_pdf_output_contract_is_frozen():
 def test_sheet_publication_manifest_is_frozen():
     expected = {
         "posn2560_biology": (130, 130, 130, 0),
+        "posn2568_biology": (10, 10, 10, 0),
         "posn2569_biology": (120, 120, 120, 0),
         "anet_2549_math": (35, 35, 0, 0),
         "anet_2550_math": (35, 35, 0, 0),
@@ -590,4 +591,5 @@ def test_sheet_publication_manifest_is_frozen():
     # wave 4 two (roots of different index, sin x cos x), wave 5 two (integer triples,
     # remainder conditions), wave 6 one (powers equal to 1).
     # POSN 2569 biology waves 1 to 12 add ten each.
-    assert len(REGISTRY) == 6430
+    # POSN 2568 biology waves 1 to 1 add ten each.
+    assert len(REGISTRY) == 6440

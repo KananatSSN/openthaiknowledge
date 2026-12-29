@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "กระบวนการทางวิทยาศาสตร์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.reporting_results_as_found.procedure",
+      "kind": "procedure",
+      "title": "การรายงานผลการทดลองตามจริง",
+      "statement": "นักวิจัยต้องรายงานผลตามที่พบ แม้ไม่สอดคล้องกับสมมติฐาน การตัด แก้ หรือสร้างข้อมูลถือว่าผิดจริยธรรม",
+      "steps": [
+        "เทียบรายงานกับบันทึกผลจริงทีละค่า",
+        "ดูว่ามีค่าหาย ค่าเปลี่ยน หรือค่าเกินมาหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 1
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q01"
+      ],
+      "note": "Recast on four original reports of one notebook."
+    }
+  ]
+}

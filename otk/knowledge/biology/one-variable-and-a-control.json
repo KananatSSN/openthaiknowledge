@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "กระบวนการทางวิทยาศาสตร์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.one_variable_and_a_control.procedure",
+      "kind": "procedure",
+      "title": "ตัวแปรและชุดควบคุมในการทดลอง",
+      "statement": "การทดลองที่สรุปผลได้ต้องเปลี่ยนตัวแปรต้นเพียงอย่างเดียว ควบคุมตัวแปรอื่นให้เท่ากัน และมีชุดควบคุมไว้เปรียบเทียบ",
+      "steps": [
+        "หาตัวแปรที่ผู้ทดลองตั้งใจเปลี่ยน",
+        "ตรวจว่าตัวแปรอื่นเท่ากันทุกชุด",
+        "หาชุดที่ไม่ได้รับตัวแปรต้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 2
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q02"
+      ],
+      "note": "Recast on four original pairs of wells."
+    }
+  ]
+}

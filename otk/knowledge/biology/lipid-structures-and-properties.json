@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารอินทรีย์ในสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.lipid_structures_and_properties.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างของลิพิดชนิดต่าง ๆ",
+      "statement": "กรดไขมันไม่อิ่มตัวมีพันธะคู่ จึงหลอมเหลวที่อุณหภูมิต่ำและถูกออกซิไดซ์ง่าย ฟอสโฟลิพิดและสเตอรอลเป็นส่วนประกอบของเยื่อหุ้มเซลล์",
+      "steps": [
+        "นับพันธะคู่ในกรดไขมัน",
+        "ดูว่ามีหมู่ฟอสเฟตหรือวงแหวนสี่วงหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 4
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q04"
+      ],
+      "note": "Recast on four original structures. Plant sterols are not used directly to make human sex hormones."
+    }
+  ]
+}

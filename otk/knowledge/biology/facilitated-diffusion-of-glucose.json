@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงสารผ่านเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.facilitated_diffusion_of_glucose.procedure",
+      "kind": "procedure",
+      "title": "การแพร่แบบฟาซิลิเทตของกลูโคส",
+      "statement": "การแพร่แบบฟาซิลิเทตใช้โปรตีนตัวพาแต่ไม่ใช้ ATP อัตราขึ้นกับความต่างของความเข้มข้นและจำนวนตัวพา จึงมีค่าสูงสุดเมื่อตัวพาถูกใช้หมด",
+      "steps": [
+        "ถามว่าการลำเลียงนี้ใช้ ATP หรือไม่",
+        "อัตราสูงสุดบอกจำนวนตัวพา สารแย่งจับทำให้ต้องใช้กลูโคสมากขึ้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 10
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q10"
+      ],
+      "note": "Recast on original uptake curves. True at the start only: a cell with ATP soon traps glucose as glucose 6-phosphate."
+    }
+  ]
+}

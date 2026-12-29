@@ -59,6 +59,13 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
+### Biology POSN 2568 bank — in progress, 10/100 (2026-12-29)
+
+- Branch: `digest/posn2568-biology`, here and in the bank repository, started from `digest/posn2569-biology`.
+- Questions 1–10 are done; next is wave 2, questions 11–20.
+- `docs/for_admin/sheet_digestion_biology2568.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
+- Plates come in 8 balanced orders, as for 2569.
+
 ### Biology POSN 2569 bank — complete, 2026-12-29
 
 - Branch: `digest/posn2569-biology`, here and in the bank repository.
@@ -4289,3 +4296,12 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - New sets: `math.factorial_prime_power_m1` (2567/22), `math.incircle_right_triangle_m3` (2566/77, 2568/74; it also covers the older unit `math.entrance.incircle-right-triangle`) and `math.tangent_secant_length_m3` (2566/78). Checks: `test_math_bank_preolympiad.py`.
 - Defective questions, noted on the item: 2565/44, 2566/55 and 2568/20 have no fitting option; 2566/27 and 2568/42 have two; 2567/19 is not determined; 2568/19 has three wrong conclusions where one is asked for.
 - Readings chosen, also on the item: 2565/16, 2565/20, 2565/50, 2566/46, 2566/52, 2566/57, 2567/11, 2567/88, 2567/89, 2568/40, 2568/51.
+
+### 2026-12-29 — POSN 2568 biology, wave 1 (questions 1–10)
+
+- New paper: 100 questions, no answer key found. The text layer is readable; figures are read from rendered pages.
+- Ten solvers, generators and knowledge units on reporting results, controls, engineering design, lipids, reducing sugars, side chains, elements, water, enzymes and facilitated diffusion.
+- Ten new plate families: `otk/pictures/inquiry_pictures.py` (reports of one notebook, IL-2 wells, design steps, element shares, glucose uptake) and `otk/pictures/compound_pictures.py` (lipids, sugar ends, side chains, water, an enzyme's energy hill).
+- Q10: ข holds for the start only; a cell with ATP soon traps glucose as glucose 6-phosphate.
+- Each paper of this size adds 5 to 7 minutes to the explorer build in CI (22 of 30 minutes used after 2569); keep drawn pictures between runs before this one is merged.
+- Targeted batch run; the full suite was not, as no shared code changed.

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารอินทรีย์ในสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.side_chains_and_protein_properties.procedure",
+      "kind": "procedure",
+      "title": "หมู่ข้างของกรดแอมิโนกับสมบัติของโปรตีน",
+      "statement": "หมู่ข้างกำหนดสมบัติของโปรตีน วงแหวนของไทโรซีนดูดกลืนแสงที่ 280 nm ซิสเทอีนสร้างพันธะไดซัลไฟด์ กลูตาเมตมีประจุลบ และไลซีนมีประจุบวก",
+      "steps": [
+        "แยกหมู่ข้างออกจากส่วนที่เหมือนกัน",
+        "มองหาวงแหวน กำมะถัน และประจุ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 6
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q06"
+      ],
+      "note": "Structures redrawn as they are at pH 7."
+    }
+  ]
+}

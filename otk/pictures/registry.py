@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import compound_diagrams as compound
+from otk.sets._support import inquiry_diagrams as inquiry
 from otk.sets._support import census_diagrams as census
 from otk.sets._support import habitat_diagrams as habitat
 from otk.sets._support import lineage_diagrams as lineage
@@ -491,6 +493,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (habitat.FIRE_PANELS, "habitat_pictures:make_forest_fires"),
     (habitat.FOREST_PANELS, "habitat_pictures:make_forest_plots"),
     (habitat.BIOME_PANELS, "habitat_pictures:make_biome_views"),
+    # lipids, sugar ends, side chains, water and enzyme energy: compound_pictures.py
+    (compound.LIPID_PANELS, "compound_pictures:make_lipid_kinds"),
+    (compound.SUGAR_PANELS, "compound_pictures:make_sugar_ends"),
+    (compound.SIDE_CHAIN_PANELS, "compound_pictures:make_side_chains"),
+    (compound.WATER_PLATES, "compound_pictures:make_water_bonds"),
+    (compound.ENERGY_GRAPHS, "compound_pictures:make_energy_hill"),
+    # reports, wells, design steps, element shares and glucose uptake: inquiry_pictures.py
+    (inquiry.REPORT_PANELS, "inquiry_pictures:make_report_graphs"),
+    (inquiry.WELL_PANELS, "inquiry_pictures:make_il2_wells"),
+    (inquiry.DESIGN_PANELS, "inquiry_pictures:make_design_steps"),
+    (inquiry.ELEMENT_PANELS, "inquiry_pictures:make_element_shares"),
+    (inquiry.UPTAKE_GRAPHS, "inquiry_pictures:make_glucose_uptake"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารอินทรีย์ในสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.elements_of_organic_compounds.procedure",
+      "kind": "procedure",
+      "title": "ธาตุองค์ประกอบของสารอินทรีย์",
+      "statement": "คาร์โบไฮเดรตและไตรกลีเซอไรด์มี C, H, O โปรตีนมี N เสมอและมักมี S กรดนิวคลีอิกมี N และ P แต่ไม่มี S",
+      "steps": [
+        "ดูว่ามี N, P และ S หรือไม่",
+        "ถ้ามีเพียง C, H, O ให้เทียบสัดส่วนของ O กับ C"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 7
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q07"
+      ],
+      "note": "Shares worked out from starch, tristearin, serum albumin and the four DNA nucleotides."
+    }
+  ]
+}

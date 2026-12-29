@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เอนไซม์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.enzymes_and_activation_energy.procedure",
+      "kind": "procedure",
+      "title": "เอนไซม์กับพลังงานกระตุ้น",
+      "statement": "เอนไซม์ลดพลังงานกระตุ้น ทำให้ปฏิกิริยาเกิดเร็วขึ้น แต่ไม่เปลี่ยนพลังงานของสารตั้งต้นและผลิตภัณฑ์",
+      "steps": [
+        "หาระดับของสารตั้งต้น ยอดกราฟ และผลิตภัณฑ์",
+        "พลังงานกระตุ้นคือระยะจากสารตั้งต้นถึงยอด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 9
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q09"
+      ],
+      "note": "Recast on an original energy graph."
+    }
+  ]
+}

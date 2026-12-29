@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "กระบวนการทางวิทยาศาสตร์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.steps_of_engineering_design.procedure",
+      "kind": "procedure",
+      "title": "ขั้นตอนการออกแบบเชิงวิศวกรรม",
+      "statement": "กระบวนการออกแบบเชิงวิศวกรรมเริ่มจากระบุปัญหา รวบรวมข้อมูล ออกแบบวิธี ลงมือทำ ทดสอบและประเมินผล แล้วจึงนำเสนอ",
+      "steps": [
+        "ดูว่ามีผลการวัดแล้วหรือยัง",
+        "การเปรียบเทียบผลที่วัดได้คือขั้นทดสอบและประเมินผล"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 3
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q03"
+      ],
+      "note": "Recast on four original scenes."
+    }
+  ]
+}

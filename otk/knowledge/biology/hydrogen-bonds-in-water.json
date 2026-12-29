@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "น้ำและสารอนินทรีย์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.hydrogen_bonds_in_water.procedure",
+      "kind": "procedure",
+      "title": "พันธะและขั้วของโมเลกุลน้ำ",
+      "statement": "ออกซิเจนในน้ำดึงอิเล็กตรอนแรงกว่าไฮโดรเจน โมเลกุลจึงมีขั้วและยึดกันด้วยพันธะไฮโดรเจน การสลายพันธะนี้ใช้ความร้อนมาก น้ำจึงมีความจุความร้อนจำเพาะสูง",
+      "steps": [
+        "แยกพันธะภายในโมเลกุลกับระหว่างโมเลกุล",
+        "ออกซิเจนมีขั้ว δ− ไฮโดรเจนมีขั้ว δ+"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 8
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q08"
+      ],
+      "note": "Recast on one drawn group of water molecules."
+    }
+  ]
+}
