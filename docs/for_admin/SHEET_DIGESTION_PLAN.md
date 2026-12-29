@@ -4275,3 +4275,14 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
 - Readings, also on the item: grouped quartiles use rn/4; variances divide by n; Math 1 ต.ค. 2544/35 does not predict X from an equation made for Y.
 - Next in `secondary-6/`: the retyped Entrance papers `15367`–`15372` and `15382`–`15384` (sittings 2541–มี.ค. 2544), then `15385`–`15406` (พ.ศ. 2520–2541). By their cover pages the remaining scans are `19958` (Math 1, 13 มี.ค. 2544), `19973` (Math 1, 12 ต.ค. 2543), `19967` (Math 2, 10 ต.ค. 2543) and `19949` (Math 1, 13 มี.ค. 2543).
+
+### 2026-12-30 — Entrance คณิตศาสตร์ 1 and 2, ต.ค. 2543 and มี.ค. 2544
+
+- Four papers are green, 144 of 144 items, level `ม.6`: `entrance15367_math` (Math 1, sat 13 มี.ค. 2544), `entrance15382_math` (Math 2, 12 มี.ค. 2544), `entrance15368_math` (Math 1, 12 ต.ค. 2543) and `entrance15383_math` (Math 2, 10 ต.ค. 2543), all from the retyped PhetCH edition.
+- Numbering: 1–8 are fill-in and part 2 is counted on as 9–36, except in `15368`, which prints its 28 option questions first (1–28) and the fill-in part second (29–36 here).
+- **No key**: every answer rests on its solver and separate check; the record of each item says so.
+- `19958`, `19973` and `19967` are scans of the originals of `15367`, `15368` and `15383`. They print no key and are marked ignored, but the transcripts were compared with them. No scan of `15382` was found.
+- One misprint in the retyped copy matters: Math 2 ต.ค. 2543 part 2 no. 20 (item 28) has 3x⁻³ under the last bar where the original has 3x³. The transcript follows the original; with the retyped form no option is right.
+- Readings, also on the item: Math 1 มี.ค. 2544/8 takes the median as the c that makes the sum of distances least, though any c from 7 to 9 does; Math 2 มี.ค. 2544/36 asks for the time at z = −1.5, although "ไม่น้อยกว่า" as printed keeps the slower runners.
+- Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
+- Next in `secondary-6/`: the retyped Entrance papers `15369`–`15372` and `15384` (sittings 2541–มี.ค. 2543), then `15385`–`15406` (พ.ศ. 2520–2541). By its cover page the remaining scan `19949` is Math 1, 13 มี.ค. 2543.

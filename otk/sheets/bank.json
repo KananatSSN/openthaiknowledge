@@ -34527,6 +34527,9 @@
    "pages": 17,
    "text_chars": 11809,
    "layout": "numbered",
+   "items": 36,
+   "sheet_id": "entrance15367_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -34537,6 +34540,9 @@
    "pages": 17,
    "text_chars": 11391,
    "layout": "numbered",
+   "items": 36,
+   "sheet_id": "entrance15368_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -34691,6 +34697,9 @@
    "pages": 17,
    "text_chars": 11703,
    "layout": "numbered",
+   "items": 36,
+   "sheet_id": "entrance15382_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -34701,6 +34710,9 @@
    "pages": 17,
    "text_chars": 10208,
    "layout": "numbered",
+   "items": 36,
+   "sheet_id": "entrance15383_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -35297,7 +35309,8 @@
    "pages": 17,
    "layout": "no-text",
    "scan_pages": 17,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "scan of the original of 15367 (Math 1, 13 มี.ค. 2544), no key; transcript compared with it"
   },
   {
    "path": "mathematics/level/secondary-6/19963-Entrance-2545-2-36.pdf",
@@ -35351,7 +35364,8 @@
    "pages": 14,
    "layout": "no-text",
    "scan_pages": 14,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "scan of the original of 15383 (Math 2, 10 ต.ค. 2543), no key; transcript compared with it"
   },
   {
    "path": "mathematics/level/secondary-6/19969-Entrance-2547-1-35.pdf",
@@ -35383,7 +35397,8 @@
    "pages": 14,
    "layout": "no-text",
    "scan_pages": 14,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "scan of the original of 15368 (Math 1, 12 ต.ค. 2543), no key; transcript compared with it"
   },
   {
    "path": "mathematics/level/secondary-6/19982-A-Level-2566-1-PDF-30.pdf",
