@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารอินทรีย์ในสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.bonds_that_fold_a_protein.procedure",
+      "kind": "procedure",
+      "title": "พันธะที่รักษารูปร่างของโปรตีน",
+      "statement": "โปรตีนม้วนพับด้วยพันธะไฮโดรเจน พันธะไดซัลไฟด์ และแรงระหว่างหมู่ที่ไม่ชอบน้ำ พันธะเอสเทอร์พบในไขมัน",
+      "steps": [
+        "หาสายพอลิเพปไทด์ในภาพ",
+        "ดูอะตอมที่เชื่อมระหว่างสาย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 8
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q08"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

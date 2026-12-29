@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแบ่งเซลล์แบบไมโอซิส",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.chromatids_in_a_bivalent.procedure",
+      "kind": "procedure",
+      "title": "โครโมโซมในการแบ่งเซลล์แต่ละระยะ",
+      "statement": "เมื่อโครโมโซมคู่เหมือนเข้าคู่กัน แต่ละคู่มี 4 โครมาทิด ไมโอซิส II มีโครโมโซมครึ่งชุดที่ยังมี 2 โครมาทิด",
+      "steps": [
+        "นับโครงสร้างในเซลล์",
+        "นับโครมาทิดต่อโครงสร้าง",
+        "เทียบกับจำนวน 2n"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 7
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q07"
+      ],
+      "note": "Recast on four original cells with 2n = 6."
+    }
+  ]
+}

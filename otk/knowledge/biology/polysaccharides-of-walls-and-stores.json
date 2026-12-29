@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารอินทรีย์ในสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.polysaccharides_of_walls_and_stores.procedure",
+      "kind": "procedure",
+      "title": "พอลิแซ็กคาไรด์ในพืชและสัตว์",
+      "statement": "เซลลูโลสเป็นสายตรงที่กลูโคสพลิกสลับด้าน แป้งมีกลูโคสหันด้านเดียวกัน amylopectin มีกิ่ง ไคทินมีหมู่ N-acetyl",
+      "steps": [
+        "ดูทิศของหมู่ข้าง",
+        "ดูกิ่งและหมู่ที่มีไนโตรเจน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 9
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q09"
+      ],
+      "note": "Recast on four original chains."
+    }
+  ]
+}

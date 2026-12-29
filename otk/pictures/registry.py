@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import carbon_diagrams as carbon
+from otk.sets._support import onset_diagrams as onset
 from otk.sets._support import tally_diagrams as tally
 from otk.sets._support import reef_diagrams as reef
 from otk.sets._support import instinct_diagrams as instinct
@@ -631,6 +633,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (reef.CHAIN_PLATES, "reef_pictures:make_chain_poison"),
     (reef.WATER_STEP_PANELS, "reef_pictures:make_enriched_water"),
     (reef.WOLF_PLATES, "reef_pictures:make_wolves_removed"),
+    # the road from glucose, Krebs acids, ATP ledgers, amino acids and long sugars: carbon_pictures.py
+    (carbon.ROAD_PLATES, "carbon_pictures:make_glucose_road"),
+    (carbon.ACID_PANELS, "carbon_pictures:make_acid_skeletons"),
+    (carbon.LEDGER_PANELS, "carbon_pictures:make_atp_ledgers"),
+    (carbon.CHANGE_PLATES, "carbon_pictures:make_amino_changes"),
+    (carbon.POLYMER_PANELS, "carbon_pictures:make_wall_polymers"),
+    # dividing cells, seedling organelles, chromosome sets, bonds and membrane routes: onset_pictures.py
+    (onset.DIVIDING_PANELS, "onset_pictures:make_division_cells"),
+    (onset.ORGANELLE_PANELS, "onset_pictures:make_seedling_organelles"),
+    (onset.CHROMOSOME_PANELS, "onset_pictures:make_paired_chromosomes"),
+    (onset.BOND_PANELS, "onset_pictures:make_fold_bonds"),
+    (onset.ROUTE_PANELS, "onset_pictures:make_membrane_routes"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.net_atp_from_one_glucose.procedure",
+      "kind": "procedure",
+      "title": "ATP สุทธิจากกลูโคส",
+      "statement": "การหมักได้ ATP สุทธิ 2 โมเลกุลต่อกลูโคส เพราะไกลโคลิซิสใช้ 2 และสร้าง 4 ส่วนการหายใจแบบใช้ออกซิเจนได้ราว 30 ถึง 32",
+      "steps": [
+        "นับ ATP ที่ใช้",
+        "นับ ATP ที่สร้าง",
+        "ลบกัน แล้วดูผลิตภัณฑ์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 5
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q05"
+      ],
+      "note": "The aerobic panel uses 30 net, the lower of the two usual textbook values."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.carbon_counts_in_the_krebs_cycle.procedure",
+      "kind": "procedure",
+      "title": "สารตัวกลางใน Krebs cycle",
+      "statement": "citrate มี 6 คาร์บอน α-ketoglutarate มี 5 คาร์บอน succinate และ oxaloacetate มี 4 คาร์บอน",
+      "steps": [
+        "นับอะตอมคาร์บอนทั้งหมด",
+        "ดูหมู่คีโตและหมู่คาร์บอกซิล"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 4
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q04"
+      ],
+      "note": "Recast on four original molecular models."
+    }
+  ]
+}

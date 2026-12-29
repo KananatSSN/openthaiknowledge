@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_happens_in_glycolysis.procedure",
+      "kind": "procedure",
+      "title": "ปฏิกิริยาในไกลโคลิซิส",
+      "statement": "ไกลโคลิซิสใช้ ATP 2 โมเลกุล สร้าง ATP 4 โมเลกุลและ NADH ได้ไพรูเวต 3 คาร์บอน ยังไม่มีการปล่อยคาร์บอนไดออกไซด์",
+      "steps": [
+        "นับคาร์บอนของสารแต่ละขั้น",
+        "ดู ATP NADH และคาร์บอนไดออกไซด์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 3
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q03"
+      ],
+      "note": "Recast on an original pathway."
+    }
+  ]
+}

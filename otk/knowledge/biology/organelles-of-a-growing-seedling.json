@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.organelles_of_a_growing_seedling.procedure",
+      "kind": "procedure",
+      "title": "ออร์แกเนลล์ในต้นกล้า",
+      "statement": "เมล็ดที่กำลังงอกมี glyoxysome ใบที่โตในที่มืดมี etioplast เมื่อได้รับแสงจึงเปลี่ยนเป็นคลอโรพลาสต์ที่มีกรานา",
+      "steps": [
+        "นับเยื่อหุ้มออร์แกเนลล์",
+        "ดูโครงสร้างภายใน",
+        "จับคู่กับระยะของต้นกล้า"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 2
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q02"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

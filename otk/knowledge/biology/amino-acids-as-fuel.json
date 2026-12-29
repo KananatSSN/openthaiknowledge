@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.amino_acids_as_fuel.procedure",
+      "kind": "procedure",
+      "title": "การเปลี่ยนแปลงของกรดแอมิโน",
+      "statement": "กรดแอมิโนต้องถูกตัดหมู่แอมิโนออกก่อน จากนั้นโครงคาร์บอนจึงเข้าสู่ไกลโคลิซิสหรือ Krebs cycle",
+      "steps": [
+        "หาหมู่ที่หายไปหรือเพิ่มมา",
+        "ตั้งชื่อปฏิกิริยาตามโมเลกุลที่หลุดออก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 6
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q06"
+      ],
+      "note": "Recast on an original diagram."
+    }
+  ]
+}

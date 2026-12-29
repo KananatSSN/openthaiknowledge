@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแบ่งเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.plant_and_animal_cells_dividing.procedure",
+      "kind": "procedure",
+      "title": "การแบ่งเซลล์พืชและเซลล์สัตว์",
+      "statement": "เซลล์พืชมีผนังเซลล์และพลาสทิด แบ่งไซโทพลาซึมด้วย cell plate เซลล์สัตว์มีเซนโทรโซม และเยื่อหุ้มเซลล์คอดเข้าหากัน",
+      "steps": [
+        "ดูผนังเซลล์และเซนโทรโซม",
+        "ดูระยะของโครโมโซมหรือนิวเคลียส"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 1
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q01"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

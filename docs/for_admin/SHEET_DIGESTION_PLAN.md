@@ -59,6 +59,14 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
+### Biology POSN 2567 bank — in progress, 10/100 (2026-12-30)
+
+- Branch: `digest/posn2567-biology`, here and in the bank repository, started from `digest/posn2568-biology`.
+- Questions 1–10 are done; next is wave 2, questions 11–20.
+- `docs/for_admin/sheet_digestion_biology2567.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
+- The text layer swaps some Thai vowels and tone marks for symbols, so read wording from the rendered pages where it matters.
+- Plates come in 8 balanced orders, as for 2568.
+
 ### Biology POSN 2568 bank — complete, 2026-12-30
 
 - Branch: `digest/posn2568-biology`, here and in the bank repository, started from `digest/posn2569-biology`.
@@ -4370,3 +4378,10 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten new plate families: `otk/pictures/tally_pictures.py` and `otk/pictures/reef_pictures.py`.
 - Q96: the paper's table has equal deaths each year, not an equal death rate, so it is only loosely Type II; ข is recorded and the set does not name the type for that table.
 - Full suite at 100/100: 121,560 passed, 317 skipped, 1 failed (`tu3848_math` q29, an old failure seen only on this machine).
+
+### 2026-12-30 — POSN 2567 biology, wave 1 (questions 1–10)
+
+- New paper: 100 questions, no answer key found. The text layer is readable but damages some Thai vowels; figures are read from rendered pages.
+- Ten solvers, generators and knowledge units on dividing cells, seedling organelles, glycolysis, Krebs acids, net ATP, amino acids as fuel, bivalents, protein bonds, polysaccharides and membrane transport.
+- Ten new plate families: `otk/pictures/onset_pictures.py` and `otk/pictures/carbon_pictures.py`.
+- Targeted batch run; the full suite was not, as no shared code changed.

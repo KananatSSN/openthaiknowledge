@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงสารผ่านเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.which_way_across_the_membrane.procedure",
+      "kind": "procedure",
+      "title": "รูปแบบการลำเลียงผ่านเยื่อหุ้มเซลล์",
+      "statement": "สารที่ละลายในลิพิดแพร่ผ่านได้เอง ไอออนแพร่ผ่านโปรตีน การลำเลียงทวนความเข้มข้นต้องใช้ ATP หรือเกรเดียนต์ของสารอื่น",
+      "steps": [
+        "ดูว่าผ่านโปรตีนหรือชั้นลิพิด",
+        "เทียบความเข้มข้นสองด้าน",
+        "หาแหล่งพลังงาน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 10
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q10"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}
