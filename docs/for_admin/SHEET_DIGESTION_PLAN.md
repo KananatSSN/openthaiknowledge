@@ -4418,3 +4418,10 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - 2558/19: with x, y ≥ 0 options 2 and 5 allow the same bags; option 2 states the two needs. 2558/39 takes the sample standard deviation.
 - Knowledge: the existing O-NET scripts. The worksheet claims of มี.ค. 2562/26 (a mean) and /28 (a standard deviation) stood in each other's units and were swapped back.
 - Also identified in `secondary-6/`: `9960`, `10175`, `10180` and `9592` are the เพชรยอดมงกุฎ ม.ปลาย contests of 2547–2550 (next), and `30662` and `29093` are the government scholarship papers of 2568 and 2569.
+
+### เพชรยอดมงกุฎ ม.ปลาย, พ.ศ. 2547 and 2550 (`9960`, `9592`; 100 questions, all green)
+
+- 2547 (ครั้งที่ 2) has 60 answers to fill in, 2550 (ครั้งที่ 5) 40 four-option questions. Both are scans with a printed key.
+- **Key**: the solvers differ from it on 2547/6, 33, 37, 45, 57 and 2550/22; the reason is in each item's `note`. 2547/14 is misprinted (no limit as printed) and 2547/45 contradicts itself; the intended reading is used.
+- Knowledge: `sheet_digestion_phetyod_m6.py` (claims) and `sheet_digestion_phetyod_m6_sheets.py` (`sheet.json`); no new units or sets.
+- Next: `10175` (2548) and `10180` (ครั้งที่ 4) of the same contest.
