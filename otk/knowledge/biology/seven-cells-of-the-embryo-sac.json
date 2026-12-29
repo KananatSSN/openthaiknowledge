@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.seven_cells_of_the_embryo_sac.procedure",
+      "kind": "procedure",
+      "title": "เซลล์ในถุงเอ็มบริโอ",
+      "statement": "เมกะสปอร์แบ่งไมโทซิส 3 ครั้ง ได้ถุงเอ็มบริโอที่มี 7 เซลล์ 8 นิวเคลียส ได้แก่ เซลล์ไข่ ซินเนอร์จิด 2 เซลล์กลาง 1 และแอนติโพดัล 3 พืชดอกไม่มีอาร์คีโกเนียม",
+      "steps": [
+        "หาไมโครไพล์",
+        "หาเซลล์ไข่",
+        "นับนิวเคลียสในเซลล์กลาง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 28
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q28"
+      ],
+      "note": "Archegonia belong to mosses, ferns and most gymnosperms."
+    }
+  ]
+}

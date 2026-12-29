@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การตอบสนองของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.unbroken_dark_makes_short_day_plants_flower.procedure",
+      "kind": "procedure",
+      "title": "ช่วงมืดวิกฤตกับการออกดอก",
+      "statement": "พืชวันสั้นออกดอกเมื่อช่วงมืดต่อเนื่องยาวถึงค่าวิกฤต แสงที่คั่นกลางคืนทำให้ไม่ออกดอก แต่ความมืดที่คั่นกลางวันไม่มีผล",
+      "steps": [
+        "หาช่วงมืดแต่ละช่วง",
+        "เลือกช่วงที่ยาวที่สุด",
+        "เทียบกับค่าวิกฤต"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 22
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q22"
+      ],
+      "note": "The paper's plant has a critical night of 16 h; ours has 12 h and new treatments."
+    }
+  ]
+}

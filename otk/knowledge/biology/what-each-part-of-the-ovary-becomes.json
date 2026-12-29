@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_each_part_of_the_ovary_becomes.procedure",
+      "kind": "procedure",
+      "title": "การเปลี่ยนแปลงของรังไข่หลังปฏิสนธิ",
+      "statement": "ผนังรังไข่เจริญเป็นผนังผล (pericarp) ผนังออวุลเป็นเปลือกเมล็ด เซลล์ไข่เป็นเอ็มบริโอ และเซลล์กลางเป็นเอนโดสเปิร์ม",
+      "steps": [
+        "หาผนังรังไข่",
+        "หาออวุล",
+        "แยกเซลล์ในถุงเอ็มบริโอ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 29
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q29"
+      ],
+      "note": "The exocarp of option ง is only the outer layer of the pericarp."
+    }
+  ]
+}

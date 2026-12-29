@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.reading_a_floral_formula.procedure",
+      "kind": "procedure",
+      "title": "สูตรดอกและแผนภาพดอก",
+      "statement": "พืชใบเลี้ยงเดี่ยวมีส่วนของดอกเป็น 3 หรือเท่าของ 3 ดอกสมบูรณ์เพศมีทั้งเกสรเพศผู้และเพศเมีย ดอกที่ไม่มีเกสรเพศเมียไม่ติดผล",
+      "steps": [
+        "นับกลีบเลี้ยงและกลีบดอก",
+        "นับเกสรเพศผู้",
+        "ดูเกสรเพศเมีย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 24
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q24"
+      ],
+      "note": "In a real lily the sepals look like petals."
+    }
+  ]
+}

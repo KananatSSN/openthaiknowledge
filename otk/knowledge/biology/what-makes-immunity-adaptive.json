@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบภูมิคุ้มกัน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_makes_immunity_adaptive.procedure",
+      "kind": "procedure",
+      "title": "ภูมิคุ้มกันแบบจำเพาะและไม่จำเพาะ",
+      "statement": "ภูมิคุ้มกันแบบจำเพาะมีลิมโฟไซต์ที่มีตัวรับหลากหลาย แต่ละเซลล์จำเพาะต่อแอนติเจนหนึ่งแบบ ใช้เวลาหลายวันในครั้งแรก และมีเซลล์ความจำ",
+      "steps": [
+        "ดูว่าจำเพาะหรือไม่",
+        "ดูตัวรับ",
+        "ดูการตอบสนองครั้งที่สอง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 21
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q21"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

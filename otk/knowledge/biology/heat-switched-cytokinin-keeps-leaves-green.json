@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การตอบสนองของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.heat_switched_cytokinin_keeps_leaves_green.procedure",
+      "kind": "procedure",
+      "title": "ไซโทไคนินกับการแก่ของใบ",
+      "statement": "ยีนที่ถูกกระตุ้นด้วยความร้อนทำให้ใบสร้างไซโทไคนินเพิ่มขึ้นมาก ไซโทไคนินชะลอการแก่ของใบ",
+      "steps": [
+        "ดูว่าได้รับความร้อนหรือไม่",
+        "อ่านแท่งกราฟ",
+        "ดูสีใบหลัง 12 สัปดาห์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 25
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q25"
+      ],
+      "note": "Bar heights are model values. In the paper's 24-hour table the gene without heat is about level with the control, so ค does not hold."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.heartwood_and_sapwood.procedure",
+      "kind": "procedure",
+      "title": "เนื้อเยื่อของลำต้นไม้ยืนต้น",
+      "statement": "แก่นไม้อยู่กลางลำต้น สีเข้ม แข็ง และไม่ลำเลียงน้ำ กระพี้อยู่ด้านนอก สีอ่อน และยังลำเลียงน้ำ เปลือกไม้คือเนื้อเยื่อทั้งหมดที่อยู่นอก vascular cambium",
+      "steps": [
+        "หาชั้นสีเขียวที่แบ่งตัว",
+        "แยกด้านในกับด้านนอก",
+        "ดูสีของเนื้อไม้"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 26
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q26"
+      ],
+      "note": "The cambium is drawn green and thicker than life."
+    }
+  ]
+}

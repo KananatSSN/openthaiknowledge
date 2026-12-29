@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.nerve_cord_under_the_gut.procedure",
+      "kind": "procedure",
+      "title": "ตำแหน่งเส้นประสาทขนาดใหญ่ของสัตว์",
+      "statement": "สัตว์ขาปล้องอย่างปูมีเส้นประสาทขนาดใหญ่ด้านท้อง สัตว์มีกระดูกสันหลังมีไขสันหลังด้านหลัง ดาวทะเลมีวงแหวนประสาท",
+      "steps": [
+        "หาทางเดินอาหาร",
+        "ดูตำแหน่งเส้นประสาท",
+        "จับคู่กับกลุ่มสัตว์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 30
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q30"
+      ],
+      "note": "A real crab's ventral ganglia are fused into one mass; the plate spreads them out."
+    }
+  ]
+}

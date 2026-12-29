@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การตอบสนองของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.fruits_that_ripen_after_picking.procedure",
+      "kind": "procedure",
+      "title": "การสุกของผลไม้",
+      "statement": "ผลไม้ที่บ่มสุกได้ เช่น กล้วย มะม่วง และทุเรียน มีการหายใจและเอทิลีนเพิ่มสูงขณะสุก ส่วนองุ่นหรือสับปะรดไม่มีช่วงดังกล่าว",
+      "steps": [
+        "หาจุดสูงสุดของการหายใจ",
+        "อ่านวันที่",
+        "เทียบกับเอทิลีน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 27
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q27"
+      ],
+      "note": "Days are model values."
+    }
+  ]
+}

@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import corolla_diagrams as corolla
+from otk.sets._support import ripen_diagrams as ripen
 from otk.sets._support import pairing_diagrams as pairing
 from otk.sets._support import upkeep_diagrams as upkeep
 from otk.sets._support import border_diagrams as border
@@ -799,6 +801,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (upkeep.SENSOR_PLATES, "upkeep_pictures:make_breath_sensors"),
     (upkeep.CLOT_PANELS, "upkeep_pictures:make_clot_steps"),
     (upkeep.DRIVE_PANELS, "upkeep_pictures:make_heart_and_vessel"),
+    # floral diagrams, a cut trunk, an embryo sac, an ovary and nerve cords: corolla_pictures.py
+    (corolla.FLOWER_PLAN_PANELS, "corolla_pictures:make_floral_diagrams"),
+    (corolla.TRUNK_PLATES, "corolla_pictures:make_trunk_slice"),
+    (corolla.SAC_PLATES, "corolla_pictures:make_embryo_sac_cells"),
+    (corolla.FATE_PLATES, "corolla_pictures:make_ovary_fates"),
+    (corolla.CORD_PANELS, "corolla_pictures:make_cord_places"),
+    # kinds of immunity, broken nights, directions of growth, cytokinin and ripening: ripen_pictures.py
+    (ripen.GUARD_PANELS, "ripen_pictures:make_guard_kinds"),
+    (ripen.NIGHT_PANELS, "ripen_pictures:make_night_breaks"),
+    (ripen.TURN_PANELS, "ripen_pictures:make_growing_toward"),
+    (ripen.LEAF_PANELS, "ripen_pictures:make_cytokinin_leaves"),
+    (ripen.PEAK_PANELS, "ripen_pictures:make_ripening_curves"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

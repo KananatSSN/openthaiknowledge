@@ -9,13 +9,15 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import corolla_diagrams as corolla
+from otk.sets._support import ripen_diagrams as ripen
 from otk.sets._support import pairing_diagrams as pairing
 from otk.sets._support import upkeep_diagrams as upkeep
 from otk.sets._support import border_diagrams as border
 from otk.sets._support import ferment_diagrams as ferment
 from otk.sets.biology.olympiad import posn2565 as sets
 
-NUMBERS = tuple(range(1, 21))
+NUMBERS = tuple(range(1, 31))
 FAMILIES = (border.DUTY_PANELS, border.MOLECULE_PLATES, border.DOOR_PANELS,
             border.SUGAR_PANELS, border.WAY_PANELS, ferment.LOOP_PLATES,
             ferment.FOUND_PANELS, ferment.FUEL_PANELS, ferment.COLCHICINE_PANELS,
@@ -23,7 +25,11 @@ FAMILIES = (border.DUTY_PANELS, border.MOLECULE_PLATES, border.DOOR_PANELS,
             pairing.TALLY_PANELS, pairing.TESTCROSS_PANELS, pairing.COUPLE_PANELS,
             pairing.FEATHER_PANELS, upkeep.FOOD_PANELS, upkeep.SPLIT_PANELS,
             upkeep.REACTION_PANELS, upkeep.SENSOR_PLATES, upkeep.CLOT_PANELS,
-            upkeep.DRIVE_PANELS)
+            upkeep.DRIVE_PANELS,
+            corolla.FLOWER_PLAN_PANELS, corolla.TRUNK_PLATES, corolla.SAC_PLATES,
+            corolla.FATE_PLATES, corolla.CORD_PANELS, ripen.GUARD_PANELS,
+            ripen.NIGHT_PANELS, ripen.TURN_PANELS, ripen.LEAF_PANELS,
+            ripen.PEAK_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.DUTY_STEMS, 2: sets.MOLECULE_STEMS, 3: sets.LOOP_STEMS,
@@ -33,7 +39,11 @@ PANEL_STEMS = {1: sets.DUTY_STEMS, 2: sets.MOLECULE_STEMS, 3: sets.LOOP_STEMS,
                11: sets.TALLY_STEMS, 12: sets.TESTCROSS_STEMS, 13: sets.COUPLE_STEMS,
                14: sets.FEATHER_STEMS, 15: sets.FOOD_STEMS, 16: sets.SPLIT_STEMS,
                17: sets.REACTION_STEMS, 18: sets.SENSOR_STEMS, 19: sets.CLOT_STEMS,
-               20: sets.DRIVE_STEMS}
+               20: sets.DRIVE_STEMS,
+               21: sets.GUARD_STEMS, 22: sets.NIGHT_STEMS, 23: sets.TURN_STEMS,
+               24: sets.FLOWER_PLAN_STEMS, 25: sets.LEAF_STEMS, 26: sets.TRUNK_STEMS,
+               27: sets.PEAK_STEMS, 28: sets.SAC_STEMS, 29: sets.FATE_STEMS,
+               30: sets.CORD_STEMS}
 
 
 def solver(n):
@@ -149,3 +159,32 @@ def test_the_pairing_and_upkeep_plates_draw_what_the_solvers_say():
     assert solver(18).FACTS == upkeep.SENSORS
     assert solver(19).FACTS == upkeep.STEPS
     assert solver(20).FACTS == upkeep.DRIVES
+    assert shown(21) == "many_kinds"  # ก
+    assert shown(22) == "long_night"  # ง
+    assert shown(23) == "to_water"  # ค
+    assert shown(24) == "lily"  # ก
+    assert shown(25) == "gene_hot"  # ก
+    assert shown(26) == "heartwood"  # ง
+    assert shown(27) == "natural"  # ง
+    assert shown(28) == "egg"  # ข
+    assert shown(29) == "wall"  # ก
+    assert shown(30) == "crab"  # ง
+    assert solver(22).paper() == ["ง"]
+    assert solver(24).paper() == ["ก"]
+    assert solver(25).paper() == ["ก"]
+    assert solver(28).paper() == ["ข"]
+
+
+def test_the_corolla_and_ripen_plates_draw_what_the_solvers_say():
+    assert solver(21).FACTS == ripen.GUARDS
+    assert solver(22).FACTS == ripen.NIGHTS
+    assert all(sum(hours for hours, _ in day) == 24 for day in ripen.NIGHTS.values())
+    assert [name for name in ripen.NIGHTS if ripen.longest_dark(name) >= ripen.CRITICAL_NIGHT] == ["long_night"]
+    assert solver(23).FACTS == ripen.TURNS
+    assert solver(24).FACTS == corolla.FLOWERS
+    assert solver(25).FACTS == ripen.LEAVES
+    assert solver(26).FACTS == corolla.TRUNK
+    assert solver(27).FACTS == ripen.PEAKS
+    assert solver(28).FACTS == corolla.SAC
+    assert solver(29).FACTS == corolla.FATES
+    assert solver(30).FACTS == corolla.CORDS
