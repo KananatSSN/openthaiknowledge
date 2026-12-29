@@ -10,6 +10,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import harvest_diagrams as harvest
+from otk.sets._support import stele_diagrams as stele
 from otk.sets._support import branch_diagrams as branch
 from otk.sets._support import tubule_diagrams as tubule
 from otk.sets._support import microbe_diagrams as microbe
@@ -22,7 +24,7 @@ from otk.sets._support import carbon_diagrams as carbon
 from otk.sets._support import onset_diagrams as onset
 from otk.sets.biology.olympiad import posn2567 as sets
 
-NUMBERS = tuple(range(1, 51))
+NUMBERS = tuple(range(1, 61))
 FAMILIES = (carbon.ROAD_PLATES, carbon.ACID_PANELS, carbon.LEDGER_PANELS,
             carbon.CHANGE_PLATES, carbon.POLYMER_PANELS, onset.DIVIDING_PANELS,
             onset.ORGANELLE_PANELS, onset.CHROMOSOME_PANELS, onset.BOND_PANELS,
@@ -42,7 +44,11 @@ FAMILIES = (carbon.ROAD_PLATES, carbon.ACID_PANELS, carbon.LEDGER_PANELS,
             branch.VASCULAR_PANELS, branch.OPENING_PANELS, branch.SECTION_PANELS,
             branch.WASTE_PANELS, branch.STEP_PANELS, tubule.TAKEN_BACK_PANELS,
             tubule.THIRST_PLATES, tubule.ION_PANELS, tubule.FORK_PLATES,
-            tubule.MESSAGE_PLATES)
+            tubule.MESSAGE_PLATES,
+            harvest.TRAFFIC_PLATES, harvest.HOUR_PANELS, harvest.IODINE_PANELS,
+            harvest.POINT_PLATES, harvest.SAP_PANELS, stele.MUTANT_PANELS,
+            stele.STEM_PLATES, stele.LEAF_AND_BARK_PLATES, stele.ORIGIN_PANELS,
+            stele.CONDUCTOR_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.DIVIDING_STEMS, 2: sets.ORGANELLE_STEMS, 3: sets.ROAD_STEMS,
@@ -64,7 +70,11 @@ PANEL_STEMS = {1: sets.DIVIDING_STEMS, 2: sets.ORGANELLE_STEMS, 3: sets.ROAD_STE
                41: sets.VASCULAR_STEMS, 42: sets.OPENING_STEMS, 43: sets.SECTION_STEMS,
                44: sets.WASTE_STEMS, 45: sets.TAKEN_BACK_STEMS, 46: sets.THIRST_STEMS,
                47: sets.ION_STEMS, 48: sets.FORK_STEMS, 49: sets.MESSAGE_STEMS,
-               50: sets.STEP_STEMS}
+               50: sets.STEP_STEMS,
+               51: sets.MUTANT_STEMS, 52: sets.STEM_STEMS, 53: sets.LEAF_AND_BARK_STEMS,
+               54: sets.ORIGIN_STEMS, 55: sets.CONDUCTOR_STEMS, 56: sets.TRAFFIC_STEMS,
+               57: sets.HOUR_STEMS, 58: sets.IODINE_STEMS, 59: sets.POINT_STEMS,
+               60: sets.SAP_STEMS}
 
 
 def solver(n):
@@ -252,5 +262,35 @@ def test_the_branch_and_tubule_plates_draw_what_the_solvers_say():
     assert solver(45).FACTS == tubule.TAKEN_BACK
     assert solver(47).FACTS == {name: tuple(ion and ion.translate(plain) for ion in ions) for name, ions in tubule.ION_TRAFFIC.items()}
     assert solver(50).FACTS == branch.STEPS
+    assert shown(51) == "silent"  # ข
+    assert shown(52) == "collenchyma"  # ง
+    assert shown(53) == "phelloderm"  # ก
+    assert shown(54) == "root_hair"  # ค
+    assert shown(55) == "sieve_tube"  # ง
+    assert shown(56) == "splitting"  # ก
+    assert shown(57) == "bean"  # ง
+    assert shown(58) == "young_tip"  # ค
+    assert shown(59) == "c4_high"  # ค
+    assert shown(60) == "phloem"  # ข
+    assert solver(52).paper() == ["ง"]
+    assert solver(58).paper() == ["ค"]
     for number, parts in ((46, tubule.THIRST), (48, tubule.FORK), (49, tubule.MESSAGE)):
+        assert tuple(solver(number).FACTS) == parts
+
+
+def test_the_harvest_and_stele_plates_draw_what_the_solvers_say():
+    for name, (message, _) in stele.MUTANTS.items():
+        assert solver(51).FACTS[name] == stele.peptide(message)
+    assert solver(54).FACTS == stele.ORIGINS
+    assert solver(55).FACTS == stele.CONDUCTORS
+    for name, values in harvest.HOURS.items():                 # one value every two hours from midnight
+        day, night = sum(values[3:10]), sum(values[:3]) + sum(values[10:])
+        assert solver(57).FACTS[name] == (day > 20, night > 0, max(values))
+    assert solver(58).FACTS == harvest.IODINE
+    assert solver(59).FACTS == harvest.POINTS
+    assert solver(60).FACTS == harvest.SAPS
+    slope = {name: harvest.rate(kind, ppm + 10) - harvest.rate(kind, ppm) for name, (kind, ppm) in harvest.POINTS.items()}
+    assert min(slope, key=slope.get) == "c4_high" and max(slope, key=slope.get) == "c3_low"
+    assert harvest.rate("C4", 320) > harvest.rate("C3", 320) and harvest.rate("C3", 700) > harvest.rate("C4", 700)
+    for number, parts in ((52, stele.STEM), (53, stele.LEAF_AND_BARK), (56, harvest.TRAFFIC)):
         assert tuple(solver(number).FACTS) == parts

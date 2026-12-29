@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์ด้วยแสง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.where_iodine_finds_starch.procedure",
+      "kind": "procedure",
+      "title": "การทดสอบแป้งในมันฝรั่ง",
+      "statement": "หัวมันฝรั่งและใบแก่ที่ได้รับแสงตลอดวันมีแป้งจึงให้สีน้ำเงินเข้ม ยอดอ่อนตอนเช้าใช้อาหารไปแล้วจึงไม่เปลี่ยนสี",
+      "steps": [
+        "ดูว่าส่วนนั้นสร้างหรือสะสมแป้ง",
+        "ดูเวลาที่เก็บ",
+        "อ่านสี"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 58
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q58"
+      ],
+      "note": "Recast on four original drawings; green pigment is taken out before the test."
+    }
+  ]
+}

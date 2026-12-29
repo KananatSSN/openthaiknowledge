@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import harvest_diagrams as harvest
+from otk.sets._support import stele_diagrams as stele
 from otk.sets._support import branch_diagrams as branch
 from otk.sets._support import tubule_diagrams as tubule
 from otk.sets._support import microbe_diagrams as microbe
@@ -701,6 +703,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (tubule.ION_PANELS, "tubule_pictures:make_tubule_ions"),
     (tubule.FORK_PLATES, "tubule_pictures:make_fork_workers"),
     (tubule.MESSAGE_PLATES, "tubule_pictures:make_message_to_protein"),
+    # photosynthesis at work, gas by the hour, iodine tests, carbon dioxide curves and saps: harvest_pictures.py
+    (harvest.TRAFFIC_PLATES, "harvest_pictures:make_thylakoid_traffic"),
+    (harvest.HOUR_PANELS, "harvest_pictures:make_gas_by_hour"),
+    (harvest.IODINE_PANELS, "harvest_pictures:make_iodine_tests"),
+    (harvest.POINT_PLATES, "harvest_pictures:make_co2_curves"),
+    (harvest.SAP_PANELS, "harvest_pictures:make_sap_contents"),
+    # changed genes, tissues of stem, leaf and bark, meristem products and conducting cells: stele_pictures.py
+    (stele.MUTANT_PANELS, "stele_pictures:make_mutant_products"),
+    (stele.STEM_PLATES, "stele_pictures:make_stem_tissues"),
+    (stele.LEAF_AND_BARK_PLATES, "stele_pictures:make_leaf_and_bark"),
+    (stele.ORIGIN_PANELS, "stele_pictures:make_meristem_products"),
+    (stele.CONDUCTOR_PANELS, "stele_pictures:make_pipeline_cells"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

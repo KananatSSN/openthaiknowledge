@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์ด้วยแสง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.photosynthesis_and_breathing_by_the_hour.procedure",
+      "kind": "procedure",
+      "title": "การสังเคราะห์ด้วยแสงและการหายใจในหนึ่งวัน",
+      "statement": "พืชหายใจตลอดเวลา พืช C₃ และ C₄ นำคาร์บอนไดออกไซด์เข้าในเวลากลางวัน พืช CAM เช่น กระบองเพชร นำเข้าในเวลากลางคืน",
+      "steps": [
+        "ดูช่วงกลางคืน",
+        "ดูช่วงกลางวัน",
+        "เทียบอัตราสูงสุด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 57
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q57"
+      ],
+      "note": "The curves are typical shapes, not measurements."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์ด้วยแสง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.when_carbon_dioxide_is_limiting.procedure",
+      "kind": "procedure",
+      "title": "คาร์บอนไดออกไซด์กับพืช C3 และ C4",
+      "statement": "ที่คาร์บอนไดออกไซด์ต่ำ อัตราของพืช C₃ และ C₄ ยังเพิ่มได้ พืช C₄ อิ่มตัวเร็วกว่า พืช C₃ ได้ประโยชน์จากคาร์บอนไดออกไซด์สูงมากกว่า",
+      "steps": [
+        "หาจุดบนแกนนอน",
+        "แยกเส้นของพืชแต่ละกลุ่ม",
+        "ดูความชันที่จุดนั้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 59
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q59"
+      ],
+      "note": "The curves are computed from simple saturating formulas shaped like the paper's."
+    }
+  ]
+}

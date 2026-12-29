@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เนื้อเยื่อและโครงสร้างของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.cells_missing_from_leaves.procedure",
+      "kind": "procedure",
+      "title": "เซลล์ที่ไม่พบในใบ",
+      "statement": "phelloderm เกิดจาก cork cambium ในลำต้นและรากที่เติบโตทุติยภูมิ ใบทั่วไปมีเอพิเดอร์มิส พาเรงคิมา และคอลเลงคิมา",
+      "steps": [
+        "หาชั้น cork cambium",
+        "ดูเซลล์ที่อยู่ด้านใน",
+        "เทียบกับเซลล์ในใบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 53
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q53"
+      ],
+      "note": "Recast on one original section."
+    }
+  ]
+}

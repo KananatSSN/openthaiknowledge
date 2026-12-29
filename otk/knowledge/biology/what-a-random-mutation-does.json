@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "มิวเทชัน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_a_random_mutation_does.procedure",
+      "kind": "procedure",
+      "title": "ผลของการกลายต่อสายพอลิเพปไทด์",
+      "statement": "การเปลี่ยนเบสอาจไม่เปลี่ยนกรดแอมิโน เปลี่ยนหนึ่งหน่วย หรือทำให้สายสั้นลง การเพิ่มหรือขาดเบสทำให้กรอบการอ่านรหัสเลื่อน",
+      "steps": [
+        "นับเบส",
+        "แบ่งเป็นโคดอน",
+        "เทียบกรดแอมิโนกับแบบเดิม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 51
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q51"
+      ],
+      "note": "Option ค (the method can study a plant gene's work) is arguable; ข is certain. The peptides are translated in the tests."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เนื้อเยื่อและโครงสร้างของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.tissues_of_a_young_stem.procedure",
+      "kind": "procedure",
+      "title": "เนื้อเยื่อในลำต้น",
+      "statement": "ไซเล็มลำเลียงน้ำ โฟลเอ็มลำเลียงอาหารและมี companion cell ที่ยังมีนิวเคลียส เอพิเดอร์มิสมาจาก protoderm คอลเลงคิมามีผนังหนาไม่สม่ำเสมอ",
+      "steps": [
+        "ไล่ชั้นจากผิวเข้าใน",
+        "ดูผนังเซลล์",
+        "แยกไซเล็มกับโฟลเอ็มในมัดท่อลำเลียง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 52
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q52"
+      ],
+      "note": "Recast on one original section."
+    }
+  ]
+}

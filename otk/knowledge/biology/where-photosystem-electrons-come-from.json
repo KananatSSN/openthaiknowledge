@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์ด้วยแสง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.where_photosystem_electrons_come_from.procedure",
+      "kind": "procedure",
+      "title": "ปฏิกิริยาแสงและการตรึงคาร์บอน",
+      "statement": "น้ำแตกตัวให้อิเล็กตรอนแก่ PS II โปรตอนที่สะสมในลูเมนขับ ATP synthase ปฏิกิริยาแสงได้ NADPH การตรึงคาร์บอนได้ PGA ก่อน",
+      "steps": [
+        "หาแหล่งอิเล็กตรอน",
+        "ตามการเคลื่อนที่ของโปรตอน",
+        "ดูผลิตภัณฑ์ในสโตรมา"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 56
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q56"
+      ],
+      "note": "Recast on one original drawing."
+    }
+  ]
+}

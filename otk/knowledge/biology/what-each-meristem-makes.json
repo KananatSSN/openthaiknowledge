@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เนื้อเยื่อและโครงสร้างของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_each_meristem_makes.procedure",
+      "kind": "procedure",
+      "title": "เนื้อเยื่อเจริญกับเนื้อเยื่อที่เกิดขึ้น",
+      "statement": "เซลล์คุมและขนรากมาจาก protoderm เพริไซเคิลมาจาก procambium ซึ่งเป็นเนื้อเยื่อเจริญปฐมภูมิ เปลือกไม้มาจากเนื้อเยื่อเจริญทุติยภูมิ",
+      "steps": [
+        "ระบุโครงสร้าง",
+        "แยกการเติบโตปฐมภูมิกับทุติยภูมิ",
+        "จับคู่กับเนื้อเยื่อเจริญ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 54
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q54"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

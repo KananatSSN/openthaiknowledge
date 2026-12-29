@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เนื้อเยื่อและโครงสร้างของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.vessel_and_sieve_tube_members.procedure",
+      "kind": "procedure",
+      "title": "เซลล์ในไซเล็มและโฟลเอ็ม",
+      "statement": "vessel member และ sieve tube member ไม่มีนิวเคลียสเมื่อเจริญเต็มที่ แต่ sieve tube member ยังมีเยื่อหุ้มเซลล์และไซโทพลาซึม",
+      "steps": [
+        "หานิวเคลียส",
+        "ดูไซโทพลาซึม",
+        "ดูผนังและปลายเซลล์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 55
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q55"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_phloem_sap_holds.procedure",
+      "kind": "procedure",
+      "title": "สารที่ลำเลียงในโฟลเอ็ม",
+      "statement": "พืชส่วนใหญ่ลำเลียงน้ำตาลในรูปซูโครสทางโฟลเอ็ม ไซเล็มลำเลียงน้ำและไอออน แป้งเป็นรูปที่สะสม",
+      "steps": [
+        "ดูตำแหน่งที่ภาพขยาย",
+        "แยกชนิดโมเลกุล"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 60
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q60"
+      ],
+      "note": "Recast on four original drawings; many nectars also hold sucrose."
+    }
+  ]
+}
