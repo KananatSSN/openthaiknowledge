@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์โปรตีน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.from_template_strand_to_peptide.procedure",
+      "kind": "procedure",
+      "title": "การถอดรหัสและการแปลรหัส",
+      "statement": "mRNA มีโคดอน tRNA มีแอนติโคดอน ไรโบโซมสร้างพันธะเพปไทด์และเคลื่อนจากปลาย 5′ ไป 3′ ของ mRNA",
+      "steps": [
+        "แยกดีเอ็นเอกับอาร์เอ็นเอด้วยเบส",
+        "จับคู่โคดอนกับแอนติโคดอน",
+        "หาไรโบโซม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 49
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q49"
+      ],
+      "note": "Recast on one original drawing; the bases pair correctly throughout."
+    }
+  ]
+}

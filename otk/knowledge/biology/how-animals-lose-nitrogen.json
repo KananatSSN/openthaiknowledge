@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบขับถ่าย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.how_animals_lose_nitrogen.procedure",
+      "kind": "procedure",
+      "title": "อวัยวะขับถ่ายของสัตว์",
+      "statement": "พลานาเรียใช้เฟลมเซลล์ ผึ้งใช้หลอดมัลพิเกียนขับกรดยูริก ไส้เดือนใช้เมทาเนฟริเดียม ปลากระดูกแข็งกำจัดแอมโมเนียผ่านเหงือกเป็นหลัก",
+      "steps": [
+        "ระบุชนิดของเสีย",
+        "ดูโครงสร้างอวัยวะ",
+        "จับคู่กับสัตว์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 44
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q44"
+      ],
+      "note": "Earthworms release both ammonia and urea; the plate follows the paper's urea."
+    }
+  ]
+}

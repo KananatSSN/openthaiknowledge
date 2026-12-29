@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2567 bank — in progress, 40/100 (2026-12-30)
+### Biology POSN 2567 bank — in progress, 50/100 (2026-12-30)
 
 - Branch: `digest/posn2567-biology`, here and in the bank repository, started from `digest/posn2568-biology`.
-- Questions 1–40 are done; next is wave 5, questions 41–50.
+- Questions 1–50 are done; next is wave 6, questions 51–60.
 - `docs/for_admin/sheet_digestion_biology2567.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - The text layer swaps some Thai vowels and tone marks for symbols, so read wording from the rendered pages where it matters.
 - Plates come in 8 balanced orders, as for 2568.
@@ -4404,4 +4404,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 
 - Ten solvers, generators and knowledge units on botulinum toxin, dopamine, head ganglia, neurotransmitters and hormones, rods and cones, taste papillae, receptor kinds, viruses and prions, protists, and fungi.
 - Ten new plate families: `otk/pictures/microbe_pictures.py` and `otk/pictures/relay_pictures.py`. The brain drawing of wave 3 is shared through one helper.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-30 — POSN 2567 biology, wave 5 (questions 41–50)
+
+- Ten solvers, generators and knowledge units on vascular plants, protostomes, body sections, waste organs, reabsorption, thirst, tubule ions, the replication fork, translation and recombinant plasmids.
+- Ten new plate families: `otk/pictures/branch_pictures.py` and `otk/pictures/tubule_pictures.py`.
+- Paper issue: Q47 option ค is loosely worded, since one kidney pump does trade potassium for hydrogen ions.
 - Targeted batch run; the full suite was not, as no shared code changed.

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.workers_at_a_replication_fork.procedure",
+      "kind": "procedure",
+      "title": "เอนไซม์ในการจำลองดีเอ็นเอ",
+      "statement": "helicase แยกสายดีเอ็นเอ primase สร้าง RNA primer DNA polymerase ต่อที่ปลาย 3′ ของ primer แล้ว ligase เชื่อมชิ้นดีเอ็นเอ",
+      "steps": [
+        "หาจุดแยกสาย",
+        "หาจุดเริ่มของสายใหม่",
+        "ดูทิศการต่อและรอยต่อ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 48
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q48"
+      ],
+      "note": "Recast on one original drawing; primer removal is left out."
+    }
+  ]
+}

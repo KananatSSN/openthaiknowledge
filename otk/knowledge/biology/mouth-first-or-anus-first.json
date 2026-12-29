@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.mouth_first_or_anus_first.procedure",
+      "kind": "procedure",
+      "title": "การเกิดช่องปากและทวารหนัก",
+      "statement": "โพรโทสโตม เช่น หอย แมลง และแอนเนลิด เกิดปากก่อน ดิวเทอโรสโตม เช่น ดาวทะเล เพรียงหัวหอม และสัตว์มีกระดูกสันหลัง เกิดทวารหนักก่อน",
+      "steps": [
+        "หาช่องที่เปิดก่อน",
+        "ดูว่าเจริญเป็นปากหรือทวารหนัก",
+        "จัดสัตว์เข้ากลุ่ม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 42
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q42"
+      ],
+      "note": "Insects do not show spiral cleavage, so the stems name molluscs and annelids for it."
+    }
+  ]
+}

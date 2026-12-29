@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบขับถ่าย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.where_the_nephron_takes_things_back.procedure",
+      "kind": "procedure",
+      "title": "บริเวณที่ดูดกลับสารในหน่วยไต",
+      "statement": "กลูโคสและกรดแอมิโนดูดกลับที่ท่อขดส่วนต้น ยูเรียดูดกลับที่ท่อรวมได้ ไฮโดรเจนคาร์บอเนตดูดกลับหลายช่วงของท่อ",
+      "steps": [
+        "ไล่ท่อทีละช่วง",
+        "ดูช่วงที่ดูดกลับ",
+        "จับคู่กับสาร"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 45
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q45"
+      ],
+      "note": "The thin descending limb takes back little bicarbonate, so the plate leaves it plain and the stem says nearly the whole tubule."
+    }
+  ]
+}

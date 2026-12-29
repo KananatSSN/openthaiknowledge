@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบขับถ่าย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.how_kidneys_steady_blood_acidity.procedure",
+      "kind": "procedure",
+      "title": "ไตกับสมดุลกรดเบส",
+      "statement": "เมื่อเลือดเป็นกรด ไตขับ H⁺ และ NH₄⁺ และส่ง HCO₃⁻ กลับเข้าเลือด เมื่อเลือดเป็นเบส ไตขับ HCO₃⁻",
+      "steps": [
+        "ดูไอออนในปัสสาวะ",
+        "ดูไอออนที่เข้าเลือด",
+        "ตัดสินผลต่อความเป็นกรด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 47
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q47"
+      ],
+      "note": "ค is the intended wrong option; in real kidneys one pump trades potassium for hydrogen ions, so the option is loosely worded."
+    }
+  ]
+}

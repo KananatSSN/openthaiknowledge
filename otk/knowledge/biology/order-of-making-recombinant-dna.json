@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เทคโนโลยีทางดีเอ็นเอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.order_of_making_recombinant_dna.procedure",
+      "kind": "procedure",
+      "title": "ขั้นตอนการสร้างดีเอ็นเอสายผสม",
+      "statement": "ตัดพลาสมิดด้วยเอนไซม์ตัดจำเพาะ เชื่อมด้วย DNA ligase ถ่ายเข้าสู่เซลล์เจ้าบ้าน แล้วคัดเลือกเซลล์ที่ได้ดีเอ็นเอสายผสม",
+      "steps": [
+        "หาขั้นที่ตัดดีเอ็นเอ",
+        "ดูการเชื่อม",
+        "ดูการเข้าสู่เซลล์และการคัดเลือก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 50
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q50"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

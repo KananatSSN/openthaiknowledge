@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.branches_of_vascular_plants.procedure",
+      "kind": "procedure",
+      "title": "กลุ่มของพืชมีท่อลำเลียง",
+      "statement": "ไลโคไฟต์มี microphyll เฟิร์นมี megaphyll และสร้างสปอร์ spermatophytes สร้างเมล็ด แบ่งเป็นพืชเมล็ดเปลือยและพืชดอก",
+      "steps": [
+        "ดูเส้นใบ",
+        "ดูว่าสร้างสปอร์หรือเมล็ด",
+        "ดูว่าเมล็ดมีผลหุ้มหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 41
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q41"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

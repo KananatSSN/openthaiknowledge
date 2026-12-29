@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.layers_cavities_and_notochords.procedure",
+      "kind": "procedure",
+      "title": "ชั้นเนื้อเยื่อ ช่องลำตัว และโนโทคอร์ด",
+      "statement": "ไฮดรามีเนื้อเยื่อสองชั้น หนอนตัวแบนมีสามชั้นแต่ไม่มีช่องลำตัว ไส้เดือนมีช่องลำตัวแท้ สัตว์กลุ่มคอร์เดตมี notochord",
+      "steps": [
+        "นับชั้นเนื้อเยื่อ",
+        "หาช่องลำตัว",
+        "หา notochord"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 43
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q43"
+      ],
+      "note": "Recast on four original sections."
+    }
+  ]
+}

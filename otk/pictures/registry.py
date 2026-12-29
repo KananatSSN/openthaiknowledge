@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import branch_diagrams as branch
+from otk.sets._support import tubule_diagrams as tubule
 from otk.sets._support import microbe_diagrams as microbe
 from otk.sets._support import relay_diagrams as relay
 from otk.sets._support import origin_diagrams as origin
@@ -687,6 +689,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (relay.PLAN_PANELS, "relay_pictures:make_nerve_plans"),
     (relay.MESSENGER_PANELS, "relay_pictures:make_messenger_routes"),
     (relay.CONE_PLATES, "relay_pictures:make_cone_spectra"),
+    # vascular plants, embryos, body sections, waste organs and plasmid steps: branch_pictures.py
+    (branch.VASCULAR_PANELS, "branch_pictures:make_vascular_groups"),
+    (branch.OPENING_PANELS, "branch_pictures:make_first_openings"),
+    (branch.SECTION_PANELS, "branch_pictures:make_body_sections"),
+    (branch.WASTE_PANELS, "branch_pictures:make_waste_organs"),
+    (branch.STEP_PANELS, "branch_pictures:make_plasmid_steps"),
+    # reabsorption, thirst, tubule ions, a replication fork and translation: tubule_pictures.py
+    (tubule.TAKEN_BACK_PANELS, "tubule_pictures:make_reabsorption_maps"),
+    (tubule.THIRST_PLATES, "tubule_pictures:make_thirst_loop"),
+    (tubule.ION_PANELS, "tubule_pictures:make_tubule_ions"),
+    (tubule.FORK_PLATES, "tubule_pictures:make_fork_workers"),
+    (tubule.MESSAGE_PLATES, "tubule_pictures:make_message_to_protein"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

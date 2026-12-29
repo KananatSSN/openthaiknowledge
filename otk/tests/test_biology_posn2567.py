@@ -10,6 +10,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import branch_diagrams as branch
+from otk.sets._support import tubule_diagrams as tubule
 from otk.sets._support import microbe_diagrams as microbe
 from otk.sets._support import relay_diagrams as relay
 from otk.sets._support import origin_diagrams as origin
@@ -20,7 +22,7 @@ from otk.sets._support import carbon_diagrams as carbon
 from otk.sets._support import onset_diagrams as onset
 from otk.sets.biology.olympiad import posn2567 as sets
 
-NUMBERS = tuple(range(1, 41))
+NUMBERS = tuple(range(1, 51))
 FAMILIES = (carbon.ROAD_PLATES, carbon.ACID_PANELS, carbon.LEDGER_PANELS,
             carbon.CHANGE_PLATES, carbon.POLYMER_PANELS, onset.DIVIDING_PANELS,
             onset.ORGANELLE_PANELS, onset.CHROMOSOME_PANELS, onset.BOND_PANELS,
@@ -36,7 +38,11 @@ FAMILIES = (carbon.ROAD_PLATES, carbon.ACID_PANELS, carbon.LEDGER_PANELS,
             microbe.PAPILLA_PANELS, microbe.TRIGGER_PANELS, microbe.AGENT_PANELS,
             microbe.PROTIST_PANELS, microbe.FUNGUS_PANELS, relay.SYNAPSE_PANELS,
             relay.SOURCE_PLATES, relay.PLAN_PANELS, relay.MESSENGER_PANELS,
-            relay.CONE_PLATES)
+            relay.CONE_PLATES,
+            branch.VASCULAR_PANELS, branch.OPENING_PANELS, branch.SECTION_PANELS,
+            branch.WASTE_PANELS, branch.STEP_PANELS, tubule.TAKEN_BACK_PANELS,
+            tubule.THIRST_PLATES, tubule.ION_PANELS, tubule.FORK_PLATES,
+            tubule.MESSAGE_PLATES)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.DIVIDING_STEMS, 2: sets.ORGANELLE_STEMS, 3: sets.ROAD_STEMS,
@@ -54,7 +60,11 @@ PANEL_STEMS = {1: sets.DIVIDING_STEMS, 2: sets.ORGANELLE_STEMS, 3: sets.ROAD_STE
                31: sets.SYNAPSE_STEMS, 32: sets.SOURCE_STEMS, 33: sets.PLAN_STEMS,
                34: sets.MESSENGER_STEMS, 35: sets.CONE_STEMS, 36: sets.PAPILLA_STEMS,
                37: sets.TRIGGER_STEMS, 38: sets.AGENT_STEMS, 39: sets.PROTIST_STEMS,
-               40: sets.FUNGUS_STEMS}
+               40: sets.FUNGUS_STEMS,
+               41: sets.VASCULAR_STEMS, 42: sets.OPENING_STEMS, 43: sets.SECTION_STEMS,
+               44: sets.WASTE_STEMS, 45: sets.TAKEN_BACK_STEMS, 46: sets.THIRST_STEMS,
+               47: sets.ION_STEMS, 48: sets.FORK_STEMS, 49: sets.MESSAGE_STEMS,
+               50: sets.STEP_STEMS}
 
 
 def solver(n):
@@ -219,4 +229,28 @@ def test_the_microbe_and_relay_plates_draw_what_the_solvers_say():
     assert solver(38).FACTS == microbe.AGENTS
     assert solver(39).FACTS == microbe.PROTISTS
     assert solver(40).FACTS == microbe.FUNGI
+    assert shown(41) == "fern"  # ง
+    assert shown(42) == "mouth_first"  # ค
+    assert shown(43) == "lamprey"  # ง
+    assert shown(44) == "gill"  # ง
+    assert shown(45) == "bicarbonate"  # ง
+    assert shown(46) == "sensor"  # ค
+    assert shown(47) == "acid_day"  # ค
+    assert shown(48) == "primer"  # ข
+    assert shown(49) == "ribosome"  # ค
+    assert shown(50) == "cut"  # ง
+    assert solver(50).paper() == ["ง"]
     assert tuple(solver(32).FACTS) == relay.SOURCES
+
+
+def test_the_branch_and_tubule_plates_draw_what_the_solvers_say():
+    plain = str.maketrans("⁺⁻₃₄", "+-34")
+    assert solver(41).FACTS == branch.VASCULAR
+    assert solver(42).FACTS == branch.OPENINGS
+    assert solver(43).FACTS == branch.SECTIONS
+    assert solver(44).FACTS == branch.WASTE
+    assert solver(45).FACTS == tubule.TAKEN_BACK
+    assert solver(47).FACTS == {name: tuple(ion and ion.translate(plain) for ion in ions) for name, ions in tubule.ION_TRAFFIC.items()}
+    assert solver(50).FACTS == branch.STEPS
+    for number, parts in ((46, tubule.THIRST), (48, tubule.FORK), (49, tubule.MESSAGE)):
+        assert tuple(solver(number).FACTS) == parts

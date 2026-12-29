@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบขับถ่าย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.when_blood_gets_too_concentrated.procedure",
+      "kind": "procedure",
+      "title": "การรักษาดุลยภาพของน้ำ",
+      "statement": "เมื่อเลือดเข้มข้นขึ้น osmoreceptor ในไฮโพทาลามัสถูกกระตุ้น ต่อมใต้สมองส่วนหลังหลั่ง ADH มากขึ้น ท่อรวมดูดน้ำกลับมากขึ้น",
+      "steps": [
+        "หาตัวรับรู้",
+        "ตามฮอร์โมน",
+        "ดูผลที่ไต"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 46
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q46"
+      ],
+      "note": "Recast on one original drawing."
+    }
+  ]
+}

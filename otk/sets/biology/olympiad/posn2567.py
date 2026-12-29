@@ -29,11 +29,18 @@ from otk.sets._support.microbe_diagrams import (
 from otk.sets._support.relay_diagrams import (
     CONE_PLATES, MESSENGER_PANELS, PLAN_PANELS, SOURCE_PLATES, SYNAPSE_PANELS,
 )
+from otk.sets._support.branch_diagrams import (
+    OPENING_PANELS, SECTION_PANELS, STEP_PANELS, VASCULAR_PANELS, WASTE_PANELS,
+)
+from otk.sets._support.tubule_diagrams import (
+    FORK_PLATES, ION_PANELS, MESSAGE_PLATES, TAKEN_BACK_PANELS, THIRST_PLATES,
+)
 from otk.sheets.posn2567_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
     q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
     q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
+    q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -836,3 +843,193 @@ class FungusForms(_Base):
             40, FUNGUS_STEMS[case], spec, q40.solve(case=case, parts=spec.parts),
             "ดูว่าเป็นเซลล์เดี่ยวหรือเส้นใย แล้วดูลักษณะของสปอร์และรากพืช",
             "ความหลากหลายของสิ่งมีชีวิต", "ภาพฟังไจสี่แบบ A ถึง D")
+
+
+VASCULAR_STEMS = {
+    "spores": "ภาพแสดงพืชมีท่อลำเลียงสี่กลุ่ม พร้อมใบขยาย ภาพใดอยู่ในกลุ่ม monilophytes ซึ่งมี megaphyll แต่ไม่สร้างเมล็ด",
+    "one_vein": "ภาพแสดงพืชมีท่อลำเลียงสี่กลุ่ม พร้อมใบขยาย ภาพใดมีใบแบบ microphyll",
+    "naked": "ภาพแสดงพืชมีท่อลำเลียงสี่กลุ่ม พร้อมใบขยาย ภาพใดสร้างเมล็ดที่ไม่มีรังไข่หุ้ม",
+    "covered": "ภาพแสดงพืชมีท่อลำเลียงสี่กลุ่ม พร้อมใบขยาย ภาพใดมีเมล็ดเจริญอยู่ภายในผล",
+}
+
+
+@question_type("biology.posn2567_q41", display_name={"th": "กลุ่มของพืชมีท่อลำเลียง"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class VascularGroups(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(VASCULAR_PANELS), rng.choice(tuple(VASCULAR_STEMS))
+        return _panel(
+            41, VASCULAR_STEMS[case], spec, q41.solve(case=case, parts=spec.parts),
+            "นับเส้นใบในภาพขยายก่อน แล้วหาอับสปอร์ เมล็ด หรือผล",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพพืชมีท่อลำเลียงสี่กลุ่ม A ถึง D พร้อมใบขยาย")
+
+
+OPENING_STEMS = {
+    "proto": "ภาพแสดงเอ็มบริโอของสัตว์ บางภาพเป็นระยะ 8 เซลล์มองจากด้านบน บางภาพเป็นระยะที่ทางเดินอาหารกำลังเกิด ภาพใดคือสัตว์ที่ช่องแรกเจริญเป็นปาก เช่น แมลง",
+    "deutero": "ภาพแสดงเอ็มบริโอของสัตว์ บางภาพเป็นระยะ 8 เซลล์มองจากด้านบน บางภาพเป็นระยะที่ทางเดินอาหารกำลังเกิด ภาพใดคือสัตว์ที่ช่องแรกเจริญเป็นทวารหนัก เช่น ดาวทะเลและเต่า",
+    "twisted": "ภาพแสดงเอ็มบริโอของสัตว์ บางภาพเป็นระยะ 8 เซลล์มองจากด้านบน บางภาพเป็นระยะที่ทางเดินอาหารกำลังเกิด ภาพใดแบ่งเซลล์แบบเกลียว ซึ่งพบในหอยและแม่เพรียง",
+    "stacked": "ภาพแสดงเอ็มบริโอของสัตว์ บางภาพเป็นระยะ 8 เซลล์มองจากด้านบน บางภาพเป็นระยะที่ทางเดินอาหารกำลังเกิด ภาพใดแบ่งเซลล์แบบรัศมี ซึ่งพบในเม่นทะเล",
+}
+
+
+@question_type("biology.posn2567_q42", display_name={"th": "การเกิดช่องปากและทวารหนัก"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class FirstOpenings(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(OPENING_PANELS), rng.choice(tuple(OPENING_STEMS))
+        return _panel(
+            42, OPENING_STEMS[case], spec, q42.solve(case=case, parts=spec.parts),
+            "ระยะ 8 เซลล์ให้ดูว่าเซลล์ชั้นบนวางตรงหรือเยื้อง ส่วนระยะเกิดทางเดินอาหารให้ดูว่าช่องที่เปิดอยู่แล้วเป็นอะไร",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพเอ็มบริโอสี่ภาพ A ถึง D")
+
+
+SECTION_STEMS = {
+    "rod": "ภาพแสดงลำตัวตัดขวางของสัตว์สี่ชนิด ภาพใดมี notochord",
+    "two": "ภาพแสดงลำตัวตัดขวางของสัตว์สี่ชนิด ภาพใดมีเนื้อเยื่อเพียงสองชั้น",
+    "solid": "ภาพแสดงลำตัวตัดขวางของสัตว์สี่ชนิด ภาพใดมีเนื้อเยื่อสามชั้น แต่ไม่มีช่องลำตัว",
+    "coelom": "ภาพแสดงลำตัวตัดขวางของสัตว์สี่ชนิด ภาพใดมีช่องลำตัว แต่ไม่มี notochord",
+}
+
+
+@question_type("biology.posn2567_q43", display_name={"th": "ชั้นเนื้อเยื่อ ช่องลำตัว และโนโทคอร์ด"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class BodySections(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SECTION_PANELS), rng.choice(tuple(SECTION_STEMS))
+        return _panel(
+            43, SECTION_STEMS[case], spec, q43.solve(case=case, parts=spec.parts),
+            "นับชั้นสีก่อน แล้วหาช่องว่างรอบทางเดินอาหารและแท่งค้ำจุนสีเขียว",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพตัดขวางลำตัวสัตว์สี่ชนิด A ถึง D")
+
+
+WASTE_STEMS = {
+    "fish": "ภาพแสดงอวัยวะที่กำจัดของเสียที่มีไนโตรเจน ของสัตว์สี่ชนิด ภาพใดคืออวัยวะที่ปลากัดใช้กำจัดแอมโมเนียเป็นหลัก",
+    "flat": "ภาพแสดงอวัยวะที่กำจัดของเสียที่มีไนโตรเจน ของสัตว์สี่ชนิด ภาพใดคือ protonephridium ของพลานาเรีย",
+    "bee": "ภาพแสดงอวัยวะที่กำจัดของเสียที่มีไนโตรเจน ของสัตว์สี่ชนิด ภาพใดคือ Malpighian tubule ของผึ้ง",
+    "worm": "ภาพแสดงอวัยวะที่กำจัดของเสียที่มีไนโตรเจน ของสัตว์สี่ชนิด ภาพใดคือ metanephridium ของไส้เดือนดิน",
+}
+
+
+@question_type("biology.posn2567_q44", display_name={"th": "อวัยวะขับถ่ายของสัตว์"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบขับถ่าย")
+class WasteOrgans(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WASTE_PANELS), rng.choice(tuple(WASTE_STEMS))
+        return _panel(
+            44, WASTE_STEMS[case], spec, q44.solve(case=case, parts=spec.parts),
+            "ดูปลายท่อว่าเป็นเซลล์มีแฟลเจลลา ปากกรวย หรือปลายตันที่ติดกับทางเดินอาหาร",
+            "ระบบขับถ่าย", "ภาพอวัยวะขับถ่ายสี่แบบ A ถึง D")
+
+
+TAKEN_BACK_STEMS = {
+    "longest": "ภาพแสดงหน่วยไตที่ดูดกลับสารสี่ชนิด แถบสีส้มคือบริเวณที่ดูดกลับ ภาพใดคือไฮโดรเจนคาร์บอเนตไอออน ซึ่งดูดกลับได้เกือบตลอดท่อ รวมทั้งท่อขดส่วนปลาย",
+    "sugar": "ภาพแสดงหน่วยไตที่ดูดกลับสารสี่ชนิด แถบสีส้มคือบริเวณที่ดูดกลับ ภาพใดคือกลูโคสและกรดแอมิโน ซึ่งดูดกลับที่ท่อขดส่วนต้นเท่านั้น",
+    "down": "ภาพแสดงหน่วยไตที่ดูดกลับสารสี่ชนิด แถบสีส้มคือบริเวณที่ดูดกลับ ภาพใดคือน้ำ ซึ่งดูดกลับที่ห่วงเฮนเลขาลงด้วย",
+    "recycle": "ภาพแสดงหน่วยไตที่ดูดกลับสารสี่ชนิด แถบสีส้มคือบริเวณที่ดูดกลับ ภาพใดคือยูเรีย ซึ่งดูดกลับที่ท่อขดส่วนต้นและท่อรวม",
+}
+
+
+@question_type("biology.posn2567_q45", display_name={"th": "บริเวณที่ดูดกลับสารในหน่วยไต"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบขับถ่าย")
+class ReabsorptionMaps(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TAKEN_BACK_PANELS), rng.choice(tuple(TAKEN_BACK_STEMS))
+        return _panel(
+            45, TAKEN_BACK_STEMS[case], spec, q45.solve(case=case, parts=spec.parts),
+            "ไล่จากโกลเมอรูลัสไปท่อรวม แล้วจดว่าส่วนใดเป็นสีส้ม",
+            "ระบบขับถ่าย", "ภาพหน่วยไตสี่ภาพ A ถึง D แสดงบริเวณที่ดูดกลับสาร")
+
+
+THIRST_STEMS = {
+    "sense": "ภาพแสดงการตอบสนองของร่างกาย เมื่อเลือดมีความเข้มข้นสูงขึ้น หมายเลขใดเป็นที่อยู่ของ osmoreceptor",
+    "hormone": "ภาพแสดงการตอบสนองของร่างกาย เมื่อเลือดมีความเข้มข้นสูงขึ้น หมายเลขใดหลั่ง ADH เข้าสู่เลือดมากขึ้น",
+    "duct": "ภาพแสดงการตอบสนองของร่างกาย เมื่อเลือดมีความเข้มข้นสูงขึ้น หมายเลขใดดูดน้ำกลับมากขึ้น จนปัสสาวะเข้มข้น",
+    "thirst": "ภาพแสดงการตอบสนองของร่างกาย เมื่อเลือดมีความเข้มข้นสูงขึ้น หมายเลขใดเป็นผลของการกระหายน้ำ ซึ่งเพิ่มน้ำให้ร่างกายโดยตรง",
+}
+
+
+@question_type("biology.posn2567_q46", display_name={"th": "การรักษาดุลยภาพของน้ำ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบขับถ่าย")
+class ThirstLoop(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(THIRST_PLATES), rng.choice(tuple(THIRST_STEMS))
+        return _numbered(
+            46, THIRST_STEMS[case], spec, q46.solve(case=case, parts=spec.parts),
+            "เริ่มจากส่วนที่รับรู้ในสมอง ตามฮอร์โมนในเลือดไปยังไต",
+            "ระบบขับถ่าย", "ภาพศีรษะ หลอดเลือด และท่อรวมของไต มีหมายเลข 1 ถึง 4")
+
+
+ION_STEMS = {
+    "acid": "ภาพแสดงการแลกเปลี่ยนไอออน ของเซลล์ท่อหน่วยไตสี่กรณี ภาพใดลดความเป็นกรดของเลือด โดยขับ H⁺ ออกโดยตรง",
+    "ammonia": "ภาพแสดงการแลกเปลี่ยนไอออน ของเซลล์ท่อหน่วยไตสี่กรณี ภาพใดลดความเป็นกรดของเลือด โดยขับแอมโมเนียมไอออน",
+    "base": "ภาพแสดงการแลกเปลี่ยนไอออน ของเซลล์ท่อหน่วยไตสี่กรณี ภาพใดเกิดเมื่อเลือดเป็นเบสมากเกินไป",
+    "failure": "ภาพแสดงการแลกเปลี่ยนไอออน ของเซลล์ท่อหน่วยไตสี่กรณี ภาพใดคือภาวะไตวาย ซึ่งทำให้เลือดเป็นกรดมากขึ้น",
+}
+
+
+@question_type("biology.posn2567_q47", display_name={"th": "ไตกับสมดุลกรดเบส"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบขับถ่าย")
+class TubuleIons(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ION_PANELS), rng.choice(tuple(ION_STEMS))
+        return _panel(
+            47, ION_STEMS[case], spec, q47.solve(case=case, parts=spec.parts),
+            "ดูว่าไอออนใดออกไปกับปัสสาวะ และไอออนใดกลับเข้าเลือด",
+            "ระบบขับถ่าย", "ภาพเซลล์ท่อหน่วยไตสี่กรณี A ถึง D")
+
+
+FORK_STEMS = {
+    "start": "ภาพแสดงการจำลองดีเอ็นเอ หมายเลขใดคือ RNA สายสั้น ซึ่งนิวคลีโอไทด์ตัวแรกของดีเอ็นเอสายใหม่มาต่อ",
+    "unzip": "ภาพแสดงการจำลองดีเอ็นเอ หมายเลขใดสลายพันธะไฮโดรเจนระหว่างสายแม่แบบ",
+    "seal": "ภาพแสดงการจำลองดีเอ็นเอ หมายเลขใดสร้างพันธะฟอสโฟไดเอสเทอร์ เชื่อมชิ้นดีเอ็นเอเข้าด้วยกัน",
+    "build": "ภาพแสดงการจำลองดีเอ็นเอ หมายเลขใดต่อนิวคลีโอไทด์ที่ปลาย 3′ ของสายใหม่อย่างต่อเนื่อง",
+}
+
+
+@question_type("biology.posn2567_q48", display_name={"th": "เอนไซม์ในการจำลองดีเอ็นเอ"},
+               level=LEVEL, subject=SUBJECT, topic="สารพันธุกรรม")
+class ForkWorkers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FORK_PLATES), rng.choice(tuple(FORK_STEMS))
+        return _numbered(
+            48, FORK_STEMS[case], spec, q48.solve(case=case, parts=spec.parts),
+            "หาจุดที่สายคู่แยกออก แล้วดูปลายของสายใหม่และรอยต่อระหว่างชิ้น",
+            "สารพันธุกรรม", "ภาพส้อมการจำลองดีเอ็นเอ มีหมายเลข 1 ถึง 4")
+
+
+MESSAGE_STEMS = {
+    "bond": "ภาพแสดงการถ่ายทอดข้อมูลจากดีเอ็นเอไปเป็นโปรตีน หมายเลขใดทำหน้าที่สร้างพันธะเพปไทด์",
+    "dna": "ภาพแสดงการถ่ายทอดข้อมูลจากดีเอ็นเอไปเป็นโปรตีน หมายเลขใดคือดีเอ็นเอสายแม่แบบ",
+    "read": "ภาพแสดงการถ่ายทอดข้อมูลจากดีเอ็นเอไปเป็นโปรตีน หมายเลขใดมีโคดอนที่กำหนดชนิดของกรดแอมิโน",
+    "match": "ภาพแสดงการถ่ายทอดข้อมูลจากดีเอ็นเอไปเป็นโปรตีน หมายเลขใดคือแอนติโคดอนบน tRNA",
+}
+
+
+@question_type("biology.posn2567_q49", display_name={"th": "การถอดรหัสและการแปลรหัส"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์โปรตีน")
+class MessageToProtein(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MESSAGE_PLATES), rng.choice(tuple(MESSAGE_STEMS))
+        return _numbered(
+            49, MESSAGE_STEMS[case], spec, q49.solve(case=case, parts=spec.parts),
+            "ดูว่าสายใดมีเบส T และสายใดมีเบส U แล้วหาโมเลกุลที่นำกรดแอมิโนมา",
+            "การสังเคราะห์โปรตีน", "ภาพดีเอ็นเอแม่แบบ mRNA tRNA และไรโบโซม มีหมายเลข 1 ถึง 4")
+
+
+STEP_STEMS = {
+    "first": "ภาพแสดงขั้นตอนการโคลนยีนด้วยพลาสมิด โดยไม่ได้เรียงลำดับ ภาพใดเป็นขั้นตอนแรก",
+    "second": "ภาพแสดงขั้นตอนการโคลนยีนด้วยพลาสมิด โดยไม่ได้เรียงลำดับ ภาพใดใช้ DNA ligase และเป็นขั้นตอนที่สอง",
+    "third": "ภาพแสดงขั้นตอนการโคลนยีนด้วยพลาสมิด โดยไม่ได้เรียงลำดับ ภาพใดคือการถ่ายดีเอ็นเอสายผสมเข้าสู่เซลล์เจ้าบ้าน",
+    "last": "ภาพแสดงขั้นตอนการโคลนยีนด้วยพลาสมิด โดยไม่ได้เรียงลำดับ ภาพใดเป็นขั้นตอนสุดท้าย",
+}
+
+
+@question_type("biology.posn2567_q50", display_name={"th": "ขั้นตอนการสร้างดีเอ็นเอสายผสม"},
+               level=LEVEL, subject=SUBJECT, topic="เทคโนโลยีทางดีเอ็นเอ")
+class PlasmidSteps(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(STEP_PANELS), rng.choice(tuple(STEP_STEMS))
+        return _panel(
+            50, STEP_STEMS[case], spec, q50.solve(case=case, parts=spec.parts),
+            "ดูว่าวงพลาสมิดยังเปิดอยู่ ปิดแล้ว หรือเข้าไปอยู่ในเซลล์แล้ว",
+            "เทคโนโลยีทางดีเอ็นเอ", "ภาพขั้นตอนการโคลนยีนสี่ภาพ A ถึง D ไม่เรียงลำดับ")
