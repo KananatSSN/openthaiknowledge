@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเคลื่อนที่ของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.actin_or_microtubules.procedure",
+      "kind": "procedure",
+      "title": "ไซโทสเกเลตันกับการเคลื่อนที่",
+      "statement": "ไมโครฟิลาเมนต์ (แอกทิน) ค้ำจุนไมโครวิลลัสและทำให้เกิดเท้าเทียม ส่วนไมโครทูบูลอยู่ในซิเลีย แฟลเจลลัม และเส้นใยสปินเดิล",
+      "steps": [
+        "ดูส่วนที่ใช้เคลื่อนที่",
+        "นึกถึงเส้นใยข้างใน",
+        "เทียบกับไมโครวิลลัส"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 99
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q99"
+      ],
+      "note": "Schematic; sizes are not to scale."
+    }
+  ]
+}

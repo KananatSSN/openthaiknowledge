@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import envoy_diagrams as envoy
+from otk.sets._support import wingbeat_diagrams as wingbeat
 from otk.sets._support import burrow_diagrams as burrow
 from otk.sets._support import offspring_diagrams as offspring
 from otk.sets._support import glade_diagrams as glade
@@ -29,7 +31,7 @@ from otk.sets._support import border_diagrams as border
 from otk.sets._support import ferment_diagrams as ferment
 from otk.sets.biology.olympiad import posn2565 as sets
 
-NUMBERS = tuple(range(1, 91))
+NUMBERS = tuple(range(1, 101))
 FAMILIES = (border.DUTY_PANELS, border.MOLECULE_PLATES, border.DOOR_PANELS,
             border.SUGAR_PANELS, border.WAY_PANELS, ferment.LOOP_PLATES,
             ferment.FOUND_PANELS, ferment.FUEL_PANELS, ferment.COLCHICINE_PANELS,
@@ -65,7 +67,11 @@ FAMILIES = (border.DUTY_PANELS, border.MOLECULE_PLATES, border.DOOR_PANELS,
             burrow.FAMILY_PANELS, burrow.LITTER_PANELS, burrow.RULE_PANELS,
             burrow.DARWIN_PANELS, burrow.POOL_PANELS, offspring.SHARE_PANELS,
             offspring.TILE_PANELS, offspring.RATIO_PANELS, offspring.GRID_PANELS,
-            offspring.PRIME_PANELS)
+            offspring.PRIME_PANELS,
+            envoy.SIGNAL_PANELS, envoy.FORMULA_PANELS, envoy.GROWTH_PANELS,
+            envoy.FAULT_PANELS, envoy.TRIGGER_PANELS, wingbeat.ISOLATION_PANELS,
+            wingbeat.EVENT_PANELS, wingbeat.LENGTH_PANELS, wingbeat.MOVER_PANELS,
+            wingbeat.STROKE_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.DUTY_STEMS, 2: sets.MOLECULE_STEMS, 3: sets.LOOP_STEMS,
@@ -103,7 +109,11 @@ PANEL_STEMS = {1: sets.DUTY_STEMS, 2: sets.MOLECULE_STEMS, 3: sets.LOOP_STEMS,
                81: sets.SHARE_STEMS, 82: sets.TILE_STEMS, 83: sets.RATIO_STEMS,
                84: sets.GRID_STEMS, 85: sets.PRIME_STEMS, 86: sets.KIN_STEMS,
                87: sets.LITTER_STEMS, 88: sets.RULE_STEMS, 89: sets.DARWIN_STEMS,
-               90: sets.POOL_STEMS}
+               90: sets.POOL_STEMS,
+               91: sets.APART_STEMS, 92: sets.CHANCE_STEMS, 93: sets.ENVOY_STEMS,
+               94: sets.FORMULA_STEMS, 95: sets.GROWTH_STEMS, 96: sets.SARCOMERE_STEMS,
+               97: sets.FAULT_STEMS, 98: sets.TRIGGER_STEMS, 99: sets.MOVER_STEMS,
+               100: sets.STROKE_STEMS}
 
 
 def solver(n):
@@ -406,3 +416,38 @@ def test_the_offspring_and_burrow_plates_draw_what_the_solvers_say():
     assert solver(88).FACTS == burrow.RULES
     assert solver(89).FACTS == burrow.DARWIN
     assert solver(90).FACTS == burrow.POOLS
+    assert shown(91) == "breakdown"  # ข
+    assert shown(92) == "founder"  # ข
+    assert shown(93) == "hormone"  # ก
+    assert shown(94) == "steroid"  # ข
+    assert shown(95) == "acromegaly"  # ข
+    assert shown(96) == "short"  # ก
+    assert shown(97) == "antibody"  # ค
+    assert shown(98) == "sugar"  # ก
+    assert shown(99) == "amoeba"  # ค
+    assert shown(100) == "bee_down"  # ค
+    assert solver(91).paper() == ["ข"]
+    assert solver(92).paper() == ["ข"]
+    assert solver(93).paper() == ["ก"]
+    assert solver(94).paper() == ["ข"]
+    assert solver(95).paper() == ["ข"]
+    assert solver(96).paper() == ["ก"]
+    assert solver(97).paper() == ["ค"]
+    assert solver(98).paper() == ["ก"]
+    assert solver(99).paper() == ["ค"]
+    assert solver(100).paper() == ["ค"]
+
+
+def test_the_envoy_and_wingbeat_plates_draw_what_the_solvers_say():
+    assert solver(91).FACTS == wingbeat.ISOLATION
+    assert solver(92).FACTS == wingbeat.EVENTS
+    assert solver(93).FACTS == envoy.SIGNALS
+    for name, drawn in envoy.FORMULAS.items():
+        assert solver(94).FACTS[name] == {**{e: drawn.count(e) for e in "CNOI"}, "rings": drawn.rings()}
+    assert solver(95).FACTS == envoy.GROWTH
+    assert solver(96).FACTS == wingbeat.LENGTHS
+    assert (wingbeat.MYOSIN, wingbeat.ACTIN) == (1.6, 1.0)
+    assert solver(97).FACTS == envoy.FAULTS
+    assert solver(98).FACTS == envoy.TRIGGERS
+    assert solver(99).FACTS == wingbeat.MOVERS
+    assert solver(100).FACTS == wingbeat.STROKES

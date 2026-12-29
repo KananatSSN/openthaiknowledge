@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเคลื่อนที่ของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.how_a_bee_and_a_dragonfly_beat_their_wings.procedure",
+      "kind": "procedure",
+      "title": "กล้ามเนื้อกับการบินของแมลง",
+      "statement": "กล้ามเนื้อตามยาวของผึ้งหดตัว เปลือกหุ้มส่วนอกโค้งขึ้น ปีกจึงกดลง กล้ามเนื้อยึดเปลือกหุ้มส่วนอกหดตัว ปีกจึงยกขึ้น สองชุดทำงานแบบสภาวะตรงข้าม แมลงปอใช้กล้ามเนื้อที่ยึดกับโคนปีกโดยตรง",
+      "steps": [
+        "ดูว่าเป็นแมลงใด",
+        "ดูกล้ามเนื้อที่หดตัว",
+        "ดูทิศของปีก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 100
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q100"
+      ],
+      "note": "Muscles that steer the wings are left out."
+    }
+  ]
+}

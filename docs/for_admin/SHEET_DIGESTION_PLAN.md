@@ -59,10 +59,11 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2565 bank — in progress, 90/100 (2026-12-30)
+### Biology POSN 2565 bank — complete, 2026-12-30
 
 - Branch: `digest/posn2565-biology`, here and in the bank repository, started from `digest/posn2567-biology`.
-- Questions 1–90 are done; next is wave 10, questions 91–100.
+- **100/100 complete:** every question has an independent solver, a generator and a knowledge unit.
+- Paper faults to know about: question 84 has two false options (ค and ง), and question 87 has none, so no answer is recorded for it.
 - `docs/for_admin/sheet_digestion_biology2565.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - The PDF is a scan of 20 pages with no text layer and no answer key; every question is read from rendered pages.
 - POSN 2566 is skipped: its PDF needs an open password that the bank does not record.
@@ -4511,4 +4512,10 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten solvers, generators and knowledge units on multi-trait crosses, gametes, ratios, incomplete dominance, ABO blood groups, multiple alleles, natural selection and gene pools; the genetics solvers build each of the paper's crosses in full.
 - Two paper faults recorded: question 84 has two false options (ค and ง), and question 87 has none, since all four coats can occur.
 - Ten new plate families: `otk/pictures/offspring_pictures.py` and `otk/pictures/burrow_pictures.py`.
+- Targeted batch passed.
+
+### 2026-12-30 — POSN 2565 biology, wave 10 (questions 91–100)
+
+- Ten solvers, generators and knowledge units on reproductive isolation, genetic drift, hormones and other signals, hormone formulas, growth hormone, sarcomeres, toxic goitre, hormone triggers, the cytoskeleton and insect flight.
+- Ten new plate families: `otk/pictures/envoy_pictures.py` and `otk/pictures/wingbeat_pictures.py`; the formulas are drawn from atom-and-bond lists whose atom and ring counts a test compares with the solver's.
 - Targeted batch passed.

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "วิวัฒนาการของประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.founders_and_bottlenecks_are_chance.procedure",
+      "kind": "procedure",
+      "title": "ผู้ก่อตั้งและคอขวด",
+      "statement": "ปรากฏการณ์ผู้ก่อตั้งและคอขวดทำให้เกิดเจเนติกดริฟต์แบบสุ่มในประชากรขนาดเล็ก และมักลดความแปรผันทางพันธุกรรม",
+      "steps": [
+        "ดูจำนวนที่เหลือ",
+        "ดูว่าเหลือเพราะอะไร",
+        "เทียบกับกลไก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 92
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q92"
+      ],
+      "note": "Colours stand for alleles."
+    }
+  ]
+}

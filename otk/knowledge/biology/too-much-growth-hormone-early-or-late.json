@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.too_much_growth_hormone_early_or_late.procedure",
+      "kind": "procedure",
+      "title": "โรคจากโกรทฮอร์โมนผิดปกติ",
+      "statement": "GH มากเกินก่อนกระดูกหยุดยาวทำให้เกิดสภาพยักษ์ มากเกินหลังจากนั้นทำให้เกิดอะโครเมกาลี GH น้อยในวัยเด็กทำให้เกิดสภาพแคระ",
+      "steps": [
+        "ดูแถบระดับปกติ",
+        "ดูช่วงอายุที่ผิดปกติ",
+        "ระบุโรค"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 95
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q95"
+      ],
+      "note": "Levels are relative; real GH is released in pulses and falls with age."
+    }
+  ]
+}

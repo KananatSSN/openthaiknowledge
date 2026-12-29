@@ -59,6 +59,12 @@ from otk.sets._support.burrow_diagrams import (
 from otk.sets._support.offspring_diagrams import (
     GRID_PANELS, PRIME_PANELS, RATIO_PANELS, SHARE_PANELS, TILE_PANELS,
 )
+from otk.sets._support.envoy_diagrams import (
+    FAULT_PANELS, FORMULA_PANELS, GROWTH_PANELS, SIGNAL_PANELS, TRIGGER_PANELS,
+)
+from otk.sets._support.wingbeat_diagrams import (
+    EVENT_PANELS, ISOLATION_PANELS, LENGTH_PANELS, MOVER_PANELS, STROKE_PANELS,
+)
 from otk.sheets.posn2565_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -69,6 +75,7 @@ from otk.sheets.posn2565_biology import (
     q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
     q71, q72, q73, q74, q75, q76, q77, q78, q79, q80,
     q81, q82, q83, q84, q85, q86, q87, q88, q89, q90,
+    q91, q92, q93, q94, q95, q96, q97, q98, q99, q100,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1821,3 +1828,193 @@ class PoolOfAlleles(_Base):
             90, POOL_STEMS[case], spec, q90.solve(case=case, parts=spec.parts),
             "นับแอลลีล A แล้วหารด้วยจำนวนแอลลีลทั้งหมด 20",
             "วิวัฒนาการของประชากร", "ภาพยีนพูลของประชากรสี่กลุ่ม A ถึง D")
+
+
+APART_STEMS = {
+    "after": "ภาพแสดงสิ่งที่แยกสิ่งมีชีวิตสองกลุ่ม ออกจากกันทางการสืบพันธุ์ ภาพใดคือการแยกหลังระยะไซโกต",
+    "place": "ภาพแสดงสิ่งที่แยกสิ่งมีชีวิตสองกลุ่ม ออกจากกันทางการสืบพันธุ์ ภาพใดคือการแยกเนื่องจากแหล่งที่อยู่",
+    "signal": "ภาพแสดงสิ่งที่แยกสิ่งมีชีวิตสองกลุ่ม ออกจากกันทางการสืบพันธุ์ ภาพใดคือการแยกเนื่องจากพฤติกรรมการผสมพันธุ์",
+    "body": "ภาพแสดงสิ่งที่แยกสิ่งมีชีวิตสองกลุ่ม ออกจากกันทางการสืบพันธุ์ ภาพใดคือการแยกเนื่องจากโครงสร้างของร่างกาย",
+}
+
+
+@question_type("biology.posn2565_q91", display_name={"th": "การแยกเหตุการสืบพันธุ์"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการของประชากร")
+class ApartByWhat(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ISOLATION_PANELS), rng.choice(tuple(APART_STEMS))
+        return _panel(
+            91, APART_STEMS[case], spec, q91.solve(case=case, parts=spec.parts),
+            "ถ้ามีลูกผสมเกิดขึ้นแล้ว แสดงว่าแยกกันหลังระยะไซโกต",
+            "วิวัฒนาการของประชากร", "ภาพการแยกเหตุการสืบพันธุ์สี่แบบ A ถึง D")
+
+
+CHANCE_STEMS = {
+    "start": "ภาพแสดงการเปลี่ยนแปลงของประชากรสี่แบบ ภาพใดคือปรากฏการณ์ผู้ก่อตั้ง",
+    "neck": "ภาพแสดงการเปลี่ยนแปลงของประชากรสี่แบบ ภาพใดเปรียบได้กับปรากฏการณ์คอขวด",
+    "chosen": "ภาพแสดงการเปลี่ยนแปลงของประชากรสี่แบบ ภาพใดคือการคัดเลือกโดยธรรมชาติ",
+    "gene": "ภาพแสดงการเปลี่ยนแปลงของประชากรสี่แบบ ภาพใดคือการถ่ายเทยีนระหว่างประชากร",
+}
+
+
+@question_type("biology.posn2565_q92", display_name={"th": "ผู้ก่อตั้งและคอขวด"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการของประชากร")
+class ChanceOrChoice(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(EVENT_PANELS), rng.choice(tuple(CHANCE_STEMS))
+        return _panel(
+            92, CHANCE_STEMS[case], spec, q92.solve(case=case, parts=spec.parts),
+            "ดูว่าผู้ที่เหลืออยู่ได้มาโดยบังเอิญ ถูกเลือก หรือย้ายไปมา",
+            "วิวัฒนาการของประชากร", "ภาพการเปลี่ยนแปลงของประชากรสี่แบบ A ถึง D")
+
+
+ENVOY_STEMS = {
+    "hormone": "ภาพแสดงการทำงานของสารสี่ชนิดในร่างกาย ภาพใดแสดงการทำงานของฮอร์โมน",
+    "near": "ภาพแสดงการทำงานของสารสี่ชนิดในร่างกาย ภาพใดคือสารที่ออกฤทธิ์กับเซลล์ข้างเคียง",
+    "clot": "ภาพแสดงการทำงานของสารสี่ชนิดในร่างกาย ภาพใดคือสารที่เปลี่ยนเป็นเอนไซม์ในการแข็งตัวของเลือด",
+    "nerve": "ภาพแสดงการทำงานของสารสี่ชนิดในร่างกาย ภาพใดคือสารสื่อประสาท",
+}
+
+
+@question_type("biology.posn2565_q93", display_name={"th": "ฮอร์โมนกับสารสื่อสารอื่น"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class SignalsFromOrgans(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SIGNAL_PANELS), rng.choice(tuple(ENVOY_STEMS))
+        return _panel(
+            93, ENVOY_STEMS[case], spec, q93.solve(case=case, parts=spec.parts),
+            "ฮอร์โมนไปกับเลือดและออกฤทธิ์ที่อวัยวะเป้าหมายซึ่งอยู่ไกล",
+            "ระบบต่อมไร้ท่อ", "ภาพการทำงานของสารสี่ชนิด A ถึง D")
+
+
+FORMULA_STEMS = {
+    "testis": "ภาพแสดงสูตรโครงสร้างของสารสี่ชนิดในร่างกาย ภาพใดคือฮอร์โมนสเตอรอยด์จากอัณฑะ",
+    "thyroid": "ภาพแสดงสูตรโครงสร้างของสารสี่ชนิดในร่างกาย ภาพใดคือฮอร์โมนจากต่อมไทรอยด์",
+    "amino": "ภาพแสดงสูตรโครงสร้างของสารสี่ชนิดในร่างกาย ภาพใดคือกรดแอมิโนที่เป็นสารสื่อประสาท",
+    "peptide": "ภาพแสดงสูตรโครงสร้างของสารสี่ชนิดในร่างกาย ภาพใดคือฮอร์โมนที่เป็นเพปไทด์",
+}
+
+
+@question_type("biology.posn2565_q94", display_name={"th": "สูตรโครงสร้างของฮอร์โมน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class MessengerFormulas(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FORMULA_PANELS), rng.choice(tuple(FORMULA_STEMS))
+        return _panel(
+            94, FORMULA_STEMS[case], spec, q94.solve(case=case, parts=spec.parts),
+            "สเตอรอยด์มีวงแหวนสี่วงติดกัน ไทรอกซินมีไอโอดีน เพปไทด์มีไนโตรเจนหลายตำแหน่ง",
+            "ระบบต่อมไร้ท่อ", "ภาพสูตรโครงสร้างสี่แบบ A ถึง D")
+
+
+GROWTH_STEMS = {
+    "late": "กราฟแสดงระดับโกรทฮอร์โมน (GH) ตามอายุของคนสี่คน ภาพใดทำให้เกิดอะโครเมกาลี",
+    "early": "กราฟแสดงระดับโกรทฮอร์โมน (GH) ตามอายุของคนสี่คน ภาพใดทำให้เกิดสภาพยักษ์",
+    "low": "กราฟแสดงระดับโกรทฮอร์โมน (GH) ตามอายุของคนสี่คน ภาพใดทำให้เกิดสภาพแคระ",
+    "well": "กราฟแสดงระดับโกรทฮอร์โมน (GH) ตามอายุของคนสี่คน ภาพใดคือคนที่มี GH ปกติตลอดชีวิต",
+}
+
+
+@question_type("biology.posn2565_q95", display_name={"th": "โรคจากโกรทฮอร์โมนผิดปกติ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class GrowthHormoneAges(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GROWTH_PANELS), rng.choice(tuple(GROWTH_STEMS))
+        return _panel(
+            95, GROWTH_STEMS[case], spec, q95.solve(case=case, parts=spec.parts),
+            "อะโครเมกาลีเกิดเมื่อ GH มากเกินหลังจากกระดูกหยุดยาวแล้ว",
+            "ระบบต่อมไร้ท่อ", "กราฟระดับโกรทฮอร์โมนของคนสี่คน A ถึง D")
+
+
+SARCOMERE_STEMS = {
+    "most": "ภาพแสดงซาร์โคเมียร์สี่ระยะ ภาพใดหดตัวมากจนแอกทินสองฝั่งซ้อนทับกัน",
+    "tips": "ภาพแสดงซาร์โคเมียร์สี่ระยะ ภาพใดที่ปลายแอกทินสองฝั่งแตะกันพอดี",
+    "none": "ภาพแสดงซาร์โคเมียร์สี่ระยะ ภาพใดออกแรงหดตัวไม่ได้เพราะไมโอซินไม่ซ้อนกับแอกทิน",
+    "some": "ภาพแสดงซาร์โคเมียร์สี่ระยะ ภาพใดที่แอกทินซ้อนกับไมโอซินบางส่วนและยังมี H zone",
+}
+
+
+@question_type("biology.posn2565_q96", display_name={"th": "ความยาวของซาร์โคเมียร์"},
+               level=LEVEL, subject=SUBJECT, topic="การเคลื่อนที่ของสิ่งมีชีวิต")
+class SarcomereLengths(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LENGTH_PANELS), rng.choice(tuple(SARCOMERE_STEMS))
+        return _panel(
+            96, SARCOMERE_STEMS[case], spec, q96.solve(case=case, parts=spec.parts),
+            "ความยาวของแอกทินและไมโอซินคงที่ ระยะที่ซ้อนกันเท่านั้นที่เปลี่ยน",
+            "การเคลื่อนที่ของสิ่งมีชีวิต", "ภาพซาร์โคเมียร์สี่ระยะ A ถึง D")
+
+
+FAULT_STEMS = {
+    "toxic": "ภาพแสดงต่อมใต้สมอง ต่อมไทรอยด์ และระดับฮอร์โมนของคนสี่คน ภาพใดคือโรคคอพอกเป็นพิษจากแอนติบอดี",
+    "iodine": "ภาพแสดงต่อมใต้สมอง ต่อมไทรอยด์ และระดับฮอร์โมนของคนสี่คน ภาพใดเกิดจากการขาดไอโอดีน",
+    "tumour": "ภาพแสดงต่อมใต้สมอง ต่อมไทรอยด์ และระดับฮอร์โมนของคนสี่คน ภาพใดเกิดจากเนื้องอกที่สร้าง TSH มากเกินไป",
+    "failure": "ภาพแสดงต่อมใต้สมอง ต่อมไทรอยด์ และระดับฮอร์โมนของคนสี่คน ภาพใดเกิดจากต่อมใต้สมองทำงานน้อยเกินไป",
+}
+
+
+@question_type("biology.posn2565_q97", display_name={"th": "ไทรอกซินและ TSH ผิดปกติ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class ThyroidLoopFaults(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FAULT_PANELS), rng.choice(tuple(FAULT_STEMS))
+        return _panel(
+            97, FAULT_STEMS[case], spec, q97.solve(case=case, parts=spec.parts),
+            "ไทรอกซินที่สูงยับยั้งการหลั่ง TSH แบบป้อนกลับ",
+            "ระบบต่อมไร้ท่อ", "ภาพระดับฮอร์โมนของคนสี่คน A ถึง D")
+
+
+TRIGGER_STEMS = {
+    "sugar": "ภาพแสดงสิ่งเร้าที่ทำให้ต่อมหลั่งฮอร์โมนสี่แบบ ภาพใดคือการควบคุมการหลั่งอินซูลิน",
+    "gland": "ภาพแสดงสิ่งเร้าที่ทำให้ต่อมหลั่งฮอร์โมนสี่แบบ ภาพใดถูกกระตุ้นด้วยฮอร์โมนจากต่อมอื่น",
+    "nerve": "ภาพแสดงสิ่งเร้าที่ทำให้ต่อมหลั่งฮอร์โมนสี่แบบ ภาพใดถูกกระตุ้นด้วยกระแสประสาท",
+    "calcium": "ภาพแสดงสิ่งเร้าที่ทำให้ต่อมหลั่งฮอร์โมนสี่แบบ ภาพใดคือการควบคุมการหลั่งพาราทอร์โมน",
+}
+
+
+@question_type("biology.posn2565_q98", display_name={"th": "สิ่งเร้าที่ควบคุมการหลั่งฮอร์โมน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class WhatTriggersRelease(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TRIGGER_PANELS), rng.choice(tuple(TRIGGER_STEMS))
+        return _panel(
+            98, TRIGGER_STEMS[case], spec, q98.solve(case=case, parts=spec.parts),
+            "ดูสิ่งที่อยู่ก่อนลูกศร: สารในเลือด ฮอร์โมน หรือเซลล์ประสาท",
+            "ระบบต่อมไร้ท่อ", "ภาพสิ่งเร้าสี่แบบ A ถึง D")
+
+
+MOVER_STEMS = {
+    "actin": "ภาพแสดงการเคลื่อนที่ของเซลล์และส่วนของเซลล์ ภาพใดอาศัยไมโครฟิลาเมนต์แบบเดียวกับในไมโครวิลลัส",
+    "short": "ภาพแสดงการเคลื่อนที่ของเซลล์และส่วนของเซลล์ ภาพใดเคลื่อนที่ด้วยซิเลีย",
+    "whip": "ภาพแสดงการเคลื่อนที่ของเซลล์และส่วนของเซลล์ ภาพใดเคลื่อนที่ด้วยแฟลเจลลัม",
+    "pull": "ภาพแสดงการเคลื่อนที่ของเซลล์และส่วนของเซลล์ ภาพใดไมโครทูบูลดึงโครโมโซมไปยังขั้วเซลล์",
+}
+
+
+@question_type("biology.posn2565_q99", display_name={"th": "ไซโทสเกเลตันกับการเคลื่อนที่"},
+               level=LEVEL, subject=SUBJECT, topic="การเคลื่อนที่ของสิ่งมีชีวิต")
+class MovingByWhat(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MOVER_PANELS), rng.choice(tuple(MOVER_STEMS))
+        return _panel(
+            99, MOVER_STEMS[case], spec, q99.solve(case=case, parts=spec.parts),
+            "แกนของไมโครวิลลัสเป็นแอกทิน ส่วนซิเลียและแฟลเจลลัมมีไมโครทูบูล",
+            "การเคลื่อนที่ของสิ่งมีชีวิต", "ภาพการเคลื่อนที่สี่แบบ A ถึง D")
+
+
+STROKE_STEMS = {
+    "bee_down": "ภาพแสดงอกของแมลงตัดขวาง สีเข้มคือกล้ามเนื้อที่หดตัว ภาพใดคือผึ้งขณะที่กล้ามเนื้อตามยาวหดตัว",
+    "bee_up": "ภาพแสดงอกของแมลงตัดขวาง สีเข้มคือกล้ามเนื้อที่หดตัว ภาพใดคือผึ้งขณะที่กล้ามเนื้อยึดเปลือกหุ้มส่วนอกหดตัว",
+    "fly_down": "ภาพแสดงอกของแมลงตัดขวาง สีเข้มคือกล้ามเนื้อที่หดตัว ภาพใดคือแมลงปอขณะกดปีกลง",
+    "fly_up": "ภาพแสดงอกของแมลงตัดขวาง สีเข้มคือกล้ามเนื้อที่หดตัว ภาพใดคือแมลงปอขณะยกปีกขึ้น",
+}
+
+
+@question_type("biology.posn2565_q100", display_name={"th": "กล้ามเนื้อกับการบินของแมลง"},
+               level=LEVEL, subject=SUBJECT, topic="การเคลื่อนที่ของสิ่งมีชีวิต")
+class BeeWingStrokes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(STROKE_PANELS), rng.choice(tuple(STROKE_STEMS))
+        return _panel(
+            100, STROKE_STEMS[case], spec, q100.solve(case=case, parts=spec.parts),
+            "กล้ามเนื้อของผึ้งดึงเปลือกหุ้มส่วนอก ส่วนของแมลงปอดึงโคนปีกโดยตรง",
+            "การเคลื่อนที่ของสิ่งมีชีวิต", "ภาพอกของแมลงตัดขวางสี่ภาพ A ถึง D")

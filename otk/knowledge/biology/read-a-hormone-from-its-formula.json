@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.read_a_hormone_from_its_formula.procedure",
+      "kind": "procedure",
+      "title": "สูตรโครงสร้างของฮอร์โมน",
+      "statement": "เทสโทสเทอโรนเป็นสเตอรอยด์ มีวงแหวนสี่วงติดกัน ไทรอกซินมีไอโอดีนสี่อะตอม กลูตาเมตเป็นกรดแอมิโน และ TRH เป็นเพปไทด์ที่มีกรดแอมิโนสามหน่วย",
+      "steps": [
+        "นับวงแหวน",
+        "หาไอโอดีนและไนโตรเจน",
+        "ระบุชนิดของสาร"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 94
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q94"
+      ],
+      "note": "Hydrogens on carbon and the direction of bonds are left out."
+    }
+  ]
+}

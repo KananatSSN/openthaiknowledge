@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import envoy_diagrams as envoy
+from otk.sets._support import wingbeat_diagrams as wingbeat
 from otk.sets._support import burrow_diagrams as burrow
 from otk.sets._support import offspring_diagrams as offspring
 from otk.sets._support import glade_diagrams as glade
@@ -897,6 +899,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (offspring.RATIO_PANELS, "offspring_pictures:make_ratio_bars"),
     (offspring.GRID_PANELS, "offspring_pictures:make_flower_grids"),
     (offspring.PRIME_PANELS, "offspring_pictures:make_prime_pairs"),
+    # organ signals, formulas, growth hormone, thyroid faults and triggers: envoy_pictures.py
+    (envoy.SIGNAL_PANELS, "envoy_pictures:make_signals_from_organs"),
+    (envoy.FORMULA_PANELS, "envoy_pictures:make_messenger_formulas"),
+    (envoy.GROWTH_PANELS, "envoy_pictures:make_growth_hormone_ages"),
+    (envoy.FAULT_PANELS, "envoy_pictures:make_thyroid_loop_faults"),
+    (envoy.TRIGGER_PANELS, "envoy_pictures:make_what_triggers_release"),
+    # isolation, chance, sarcomeres, moving cells and wing strokes: wingbeat_pictures.py
+    (wingbeat.ISOLATION_PANELS, "wingbeat_pictures:make_apart_by_what"),
+    (wingbeat.EVENT_PANELS, "wingbeat_pictures:make_chance_or_choice"),
+    (wingbeat.LENGTH_PANELS, "wingbeat_pictures:make_sarcomere_lengths"),
+    (wingbeat.MOVER_PANELS, "wingbeat_pictures:make_moving_by_what"),
+    (wingbeat.STROKE_PANELS, "wingbeat_pictures:make_bee_wing_strokes"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

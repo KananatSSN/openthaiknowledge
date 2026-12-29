@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเคลื่อนที่ของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.filaments_slide_they_do_not_shrink.procedure",
+      "kind": "procedure",
+      "title": "ความยาวของซาร์โคเมียร์",
+      "statement": "เมื่อกล้ามเนื้อหดตัว ซาร์โคเมียร์สั้นลงแต่แอกทินและไมโอซินยาวเท่าเดิม แคลเซียมออกจากซาร์โคพลาสมิกเรติคูลัม จับกับโทรโพนิน และถูกปั๊มกลับโดยใช้พลังงาน",
+      "steps": [
+        "หาไมโอซินและแอกทิน",
+        "ดูระยะที่ซ้อนกัน",
+        "ดูระยะระหว่าง Z line"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 96
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q96"
+      ],
+      "note": "Lengths are rounded; actin and myosin are drawn to one scale."
+    }
+  ]
+}

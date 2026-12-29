@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.where_a_thyroid_fault_lies.procedure",
+      "kind": "procedure",
+      "title": "ไทรอกซินและ TSH ผิดปกติ",
+      "statement": "คอพอกเป็นพิษมีแอนติบอดีกระตุ้นไทรอยด์ ไทรอกซินจึงสูงและ TSH ต่ำ ขาดไอโอดีนทำให้ไทรอกซินต่ำและ TSH สูง ถ้าผิดที่ต่อมใต้สมอง ทั้งสองค่าจะสูงหรือต่ำไปด้วยกัน",
+      "steps": [
+        "เทียบกับเส้นระดับปกติ",
+        "ดู TSH",
+        "หาต่อมที่ผิดปกติ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 97
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q97"
+      ],
+      "note": "Bar heights are not measured values."
+    }
+  ]
+}

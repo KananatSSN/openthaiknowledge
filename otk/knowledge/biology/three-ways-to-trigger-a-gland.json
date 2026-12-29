@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.three_ways_to_trigger_a_gland.procedure",
+      "kind": "procedure",
+      "title": "สิ่งเร้าที่ควบคุมการหลั่งฮอร์โมน",
+      "statement": "การหลั่งฮอร์โมนถูกกระตุ้นได้สามทาง คือระดับสารในเลือด เช่น กลูโคสกับอินซูลิน ฮอร์โมนจากต่อมอื่น เช่น TSH กับไทรอกซิน และกระแสประสาท เช่น อะดรีนาลิน",
+      "steps": [
+        "หาสิ่งเร้า",
+        "หาต่อมที่ตอบสนอง",
+        "ระบุแบบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 98
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q98"
+      ],
+      "note": "Growth hormone also answers other signals; the paper means its releasing hormone."
+    }
+  ]
+}

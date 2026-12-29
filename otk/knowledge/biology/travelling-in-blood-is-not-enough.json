@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.travelling_in_blood_is_not_enough.procedure",
+      "kind": "procedure",
+      "title": "ฮอร์โมนกับสารสื่อสารอื่น",
+      "statement": "ฮอร์โมนเป็นสารสื่อสารที่ลำเลียงไปกับเลือดและออกฤทธิ์ที่เซลล์เป้าหมาย โปรทรอมบินอยู่ในเลือดแต่ไม่ใช่สารสื่อสาร ฮิสทามีนในกระเพาะออกฤทธิ์กับเซลล์ข้างเคียง",
+      "steps": [
+        "ดูว่าสารไปทางใด",
+        "ดูว่าออกฤทธิ์ที่ใด",
+        "ระบุชนิด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 93
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q93"
+      ],
+      "note": "A is atrial natriuretic peptide, B is histamine and C is prothrombin."
+    }
+  ]
+}
