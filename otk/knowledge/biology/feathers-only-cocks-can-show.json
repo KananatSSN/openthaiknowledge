@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.feathers_only_cocks_can_show.procedure",
+      "kind": "procedure",
+      "title": "ลักษณะที่แสดงออกเฉพาะเพศ",
+      "statement": "ลักษณะที่แสดงเฉพาะเพศ (sex-limited) พบในเพศเดียวเท่านั้น แม้อีกเพศมีจีโนไทป์เดียวกัน ส่วน sex-influenced พบได้ทั้งสองเพศ แต่เฮเทอโรไซโกตแสดงต่างกัน",
+      "steps": [
+        "หาจีโนไทป์เดียวกัน",
+        "เทียบสองเพศ",
+        "ดู Hh และ hh"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 14
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q14"
+      ],
+      "note": "Option ง is not tested by the counts alone, but a gene on a sex chromosome would not give 12:4 and 16:0."
+    }
+  ]
+}

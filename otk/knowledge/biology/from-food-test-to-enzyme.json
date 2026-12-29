@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารอินทรีย์ในสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.from_food_test_to_enzyme.procedure",
+      "kind": "procedure",
+      "title": "การทดสอบสารอาหาร",
+      "statement": "อาหารที่ทำให้ไอโอดีนเป็นสีน้ำเงินคือแป้ง ซึ่งย่อยด้วยอะไมเลสจากน้ำลายและตับอ่อน",
+      "steps": [
+        "อ่านสีไอโอดีน",
+        "อ่านสีไบยูเร็ต",
+        "ดูรอยบนกระดาษ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 15
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q15"
+      ],
+      "note": "Colours are model colours."
+    }
+  ]
+}

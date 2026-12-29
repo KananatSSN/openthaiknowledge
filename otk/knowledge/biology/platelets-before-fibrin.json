@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหมุนเวียนเลือด",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.platelets_before_fibrin.procedure",
+      "kind": "procedure",
+      "title": "ลำดับการห้ามเลือด",
+      "statement": "เมื่อหลอดเลือดฉีกขาด หลอดเลือดหดตัว เกล็ดเลือดมาเกาะและถูกกระตุ้น จากนั้นโพรทรอมบินเป็นทรอมบิน ซึ่งเปลี่ยนไฟบริโนเจนเป็นไฟบริน",
+      "steps": [
+        "ดูความกว้างของหลอดเลือด",
+        "หาเกล็ดเลือด",
+        "หาเส้นใย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 19
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q19"
+      ],
+      "note": "In the body the steps overlap."
+    }
+  ]
+}

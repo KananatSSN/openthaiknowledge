@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบย่อยอาหาร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.digestion_is_hydrolysis.procedure",
+      "kind": "procedure",
+      "title": "ปฏิกิริยาในการย่อยอาหาร",
+      "statement": "การย่อยอาหารทางเคมีเป็นไฮโดรลิซิส คือใช้น้ำสลายพันธะ เอนไซม์ช่วยลดพลังงานกระตุ้นของปฏิกิริยา",
+      "steps": [
+        "หาโมเลกุลน้ำ",
+        "ดูทิศของลูกศร",
+        "ดูพันธะก่อนและหลัง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 17
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q17"
+      ],
+      "note": "Combustion is also a redox reaction; the last case asks for the picture that shows the electrons."
+    }
+  ]
+}

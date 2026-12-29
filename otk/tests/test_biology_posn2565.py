@@ -9,21 +9,31 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import pairing_diagrams as pairing
+from otk.sets._support import upkeep_diagrams as upkeep
 from otk.sets._support import border_diagrams as border
 from otk.sets._support import ferment_diagrams as ferment
 from otk.sets.biology.olympiad import posn2565 as sets
 
-NUMBERS = tuple(range(1, 11))
+NUMBERS = tuple(range(1, 21))
 FAMILIES = (border.DUTY_PANELS, border.MOLECULE_PLATES, border.DOOR_PANELS,
             border.SUGAR_PANELS, border.WAY_PANELS, ferment.LOOP_PLATES,
             ferment.FOUND_PANELS, ferment.FUEL_PANELS, ferment.COLCHICINE_PANELS,
-            ferment.KIND_PANELS)
+            ferment.KIND_PANELS,
+            pairing.TALLY_PANELS, pairing.TESTCROSS_PANELS, pairing.COUPLE_PANELS,
+            pairing.FEATHER_PANELS, upkeep.FOOD_PANELS, upkeep.SPLIT_PANELS,
+            upkeep.REACTION_PANELS, upkeep.SENSOR_PLATES, upkeep.CLOT_PANELS,
+            upkeep.DRIVE_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.DUTY_STEMS, 2: sets.MOLECULE_STEMS, 3: sets.LOOP_STEMS,
                4: sets.FOUND_STEMS, 5: sets.DOOR_STEMS, 6: sets.FUEL_STEMS,
                7: sets.COLCHICINE_STEMS, 8: sets.KIND_STEMS, 9: sets.SUGAR_STEMS,
-               10: sets.WAY_STEMS}
+               10: sets.WAY_STEMS,
+               11: sets.TALLY_STEMS, 12: sets.TESTCROSS_STEMS, 13: sets.COUPLE_STEMS,
+               14: sets.FEATHER_STEMS, 15: sets.FOOD_STEMS, 16: sets.SPLIT_STEMS,
+               17: sets.REACTION_STEMS, 18: sets.SENSOR_STEMS, 19: sets.CLOT_STEMS,
+               20: sets.DRIVE_STEMS}
 
 
 def solver(n):
@@ -108,3 +118,34 @@ def test_the_border_and_ferment_plates_draw_what_the_solvers_say():
     assert solver(8).FACTS == ferment.KINDS
     assert solver(9).FACTS == border.SUGARS
     assert solver(10).FACTS == border.WAYS
+    assert shown(11) == "sex_changes_it"  # ค
+    assert shown(12) == "near"  # ง
+    assert shown(13) == "mixed_short"  # ง
+    assert shown(14) == "limited"  # ก
+    assert shown(15) == "starch"  # ค
+    assert shown(16) == "villus"  # ข
+    assert shown(17) == "hydrolysis"  # ข
+    assert shown(18) == "medulla"  # ข
+    assert shown(19) == "plug"  # ค
+    assert shown(20) == "bleeding"  # ค
+    assert solver(11).paper() == ["ค"]
+    assert solver(12).paper() == ["ง"]
+    assert solver(13).paper() == ["ง"]
+    assert solver(14).paper() == ["ก"]
+    assert solver(19).paper() == ["ค"]
+    assert solver(20).paper() == ["ค"]
+
+
+def test_the_pairing_and_upkeep_plates_draw_what_the_solvers_say():
+    assert solver(11).FACTS == pairing.TALLIES
+    assert solver(12).FACTS == pairing.TESTCROSS
+    assert {name: pairing.recombinants(name) for name in pairing.TESTCROSS} == {"free": 50, "near": 20, "locked": 0, "swapped": 20}
+    assert solver(13).FACTS == pairing.COUPLES
+    assert all(solver(13).legs(couple) == pairing.short_legs(name) for name, couple in pairing.COUPLES.items())
+    assert solver(14).FACTS == pairing.FEATHERS
+    assert solver(15).FACTS == upkeep.FOODS
+    assert solver(16).FACTS == upkeep.SPLITS
+    assert solver(17).FACTS == upkeep.REACTIONS
+    assert solver(18).FACTS == upkeep.SENSORS
+    assert solver(19).FACTS == upkeep.STEPS
+    assert solver(20).FACTS == upkeep.DRIVES

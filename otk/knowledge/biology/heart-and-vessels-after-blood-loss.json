@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหมุนเวียนเลือด",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.heart_and_vessels_after_blood_loss.procedure",
+      "kind": "procedure",
+      "title": "การตอบสนองเมื่อเสียเลือด",
+      "statement": "เมื่อเสียเลือด ความดันเลือดลดลง ประสาทซิมพาเทติกจึงกระตุ้นหัวใจให้เต้นเร็วขึ้น และทำให้หลอดเลือดหดตัว",
+      "steps": [
+        "นับคลื่นหัวใจ",
+        "ดูรูหลอดเลือด",
+        "จับคู่กับสถานการณ์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 20
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q20"
+      ],
+      "note": "Traces are drawn for one equal length of time."
+    }
+  ]
+}

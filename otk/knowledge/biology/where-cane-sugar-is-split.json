@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบย่อยอาหาร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.where_cane_sugar_is_split.procedure",
+      "kind": "procedure",
+      "title": "แหล่งของเอนไซม์ย่อยอาหาร",
+      "statement": "ซูโครสในน้ำอ้อยถูกย่อยเป็นกลูโคสและฟรักโทส ด้วยเอนไซม์ซูเครสที่ผนังลำไส้เล็ก ปากและตับอ่อนมีเอนไซม์ย่อยแป้ง",
+      "steps": [
+        "ระบุอวัยวะ",
+        "ดูสารตั้งต้น",
+        "ดูหน่วยที่ได้"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 16
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q16"
+      ],
+      "note": "The pancreas also sends enzymes for protein and fat; only starch is drawn."
+    }
+  ]
+}

@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import pairing_diagrams as pairing
+from otk.sets._support import upkeep_diagrams as upkeep
 from otk.sets._support import border_diagrams as border
 from otk.sets._support import ferment_diagrams as ferment
 from otk.sets._support import mover_diagrams as mover
@@ -785,6 +787,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (ferment.FUEL_PANELS, "ferment_pictures:make_fuel_carbons"),
     (ferment.COLCHICINE_PANELS, "ferment_pictures:make_colchicine_cells"),
     (ferment.KIND_PANELS, "ferment_pictures:make_big_molecules"),
+    # fly counts, test crosses, X chromosomes of couples and feathers of cocks and hens: pairing_pictures.py
+    (pairing.TALLY_PANELS, "pairing_pictures:make_fly_tallies"),
+    (pairing.TESTCROSS_PANELS, "pairing_pictures:make_testcross_bars"),
+    (pairing.COUPLE_PANELS, "pairing_pictures:make_short_leg_couples"),
+    (pairing.FEATHER_PANELS, "pairing_pictures:make_chicken_feathers"),
+    # food tests, enzyme places, reactions, breathing, clotting and blood loss: upkeep_pictures.py
+    (upkeep.FOOD_PANELS, "upkeep_pictures:make_food_test_tubes"),
+    (upkeep.SPLIT_PANELS, "upkeep_pictures:make_sugar_splitters"),
+    (upkeep.REACTION_PANELS, "upkeep_pictures:make_reaction_kinds"),
+    (upkeep.SENSOR_PLATES, "upkeep_pictures:make_breath_sensors"),
+    (upkeep.CLOT_PANELS, "upkeep_pictures:make_clot_steps"),
+    (upkeep.DRIVE_PANELS, "upkeep_pictures:make_heart_and_vessel"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหายใจ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.acid_in_the_brain_fluid_speeds_breathing.procedure",
+      "kind": "procedure",
+      "title": "การควบคุมการหายใจ",
+      "statement": "CO₂ ที่เพิ่มขึ้นทำให้น้ำเลี้ยงสมองและไขสันหลังเป็นกรดมากขึ้น ตัวรับที่เมดัลลาออบลองกาตาจึงกระตุ้นให้หายใจเร็วขึ้น",
+      "steps": [
+        "หาก้านสมอง",
+        "แยกพอนส์กับเมดัลลา",
+        "หาตัวรับที่หลอดเลือดแดง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 18
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q18"
+      ],
+      "note": "The artery sensors sit in the carotid arteries and the aorta, not the pulmonary artery of options ค and ง."
+    }
+  ]
+}

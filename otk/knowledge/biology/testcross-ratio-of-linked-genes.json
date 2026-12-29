@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.testcross_ratio_of_linked_genes.procedure",
+      "kind": "procedure",
+      "title": "การผสมทดสอบกับยีนที่อยู่บนโครโมโซมเดียวกัน",
+      "statement": "การผสมทดสอบของยีนที่แยกอิสระให้ลูก 1:1:1:1 ถ้ายีนอยู่บนโครโมโซมเดียวกัน ลูกแบบเดิมจะมากกว่าแบบที่เกิดจากครอสซิงโอเวอร์ เช่น 4:1:1:4",
+      "steps": [
+        "หาแท่งที่สูง",
+        "จับคู่แอลลีลเดิม",
+        "ดูลูกแบบใหม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 12
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q12"
+      ],
+      "note": "The ratio in ข does not come from any simple cross of two double heterozygotes."
+    }
+  ]
+}

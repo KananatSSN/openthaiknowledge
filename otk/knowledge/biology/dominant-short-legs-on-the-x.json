@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.dominant_short_legs_on_the_x.procedure",
+      "kind": "procedure",
+      "title": "ยีนเด่นบนโครโมโซม X ของแมลงหวี่",
+      "statement": "พ่อที่มีแอลลีลเด่นบน X ให้ลูกสาวแสดงลักษณะทั้งหมด แต่ลูกชายไม่แสดง ผลต่างกันเมื่อสลับพ่อแม่จึงชี้ว่ายีนอยู่บนโครโมโซม X",
+      "steps": [
+        "หาแอลลีลของแม่",
+        "หาแอลลีลบน X ของพ่อ",
+        "แยกลูกตามเพศ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 13
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q13"
+      ],
+      "note": "The 3:1 in ง counts both sexes together: all daughters and half the sons."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.black_in_males_yellow_in_females.procedure",
+      "kind": "procedure",
+      "title": "ลักษณะที่เพศมีผลต่อการแสดงออก",
+      "statement": "ถ้าผลของการผสมสลับพ่อแม่เหมือนกัน แต่อัตราส่วนในสองเพศกลับกัน (3:1 กับ 1:3) ยีนอยู่บนออโตโซม และเพศมีอิทธิพลต่อการแสดงออก",
+      "steps": [
+        "แยกตามเพศ",
+        "หาอัตราส่วน",
+        "เทียบสองเพศ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 11
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q11"
+      ],
+      "note": "The question continues on page 3."
+    }
+  ]
+}
