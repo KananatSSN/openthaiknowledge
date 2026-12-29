@@ -143,6 +143,19 @@ def _rows(stem: str):
     return [tuple(int(v) for v in re.findall(r"\d+", line)) for line in stem.split("\n") if re.fullmatch(r"\d+ – \d+ \| \d+", line.strip())]
 
 
+def test_descriptive_or_inferential():
+    asked = set()
+    for seed in SEEDS:
+        stem, right, texts = _q("descriptive_or_inferential_m6", seed)
+        # only an inference goes from a few cases (a number, a random draw) to a whole group
+        shown = (right, *(t for t in texts if t != right))
+        infers = [bool(re.search(r"\d+ (?:คน|หลอด|ครัวเรือน|ผล)", c)) for c in shown]
+        assert infers == [("อนุมาน" in stem)] + [("พรรณนา" in stem)] * (len(texts) - 1)
+        assert all(("ทุก" in c) != i for c, i in zip(shown, infers))
+        asked.add(stem)
+    assert len(asked) == 2
+
+
 def test_applied_and_tables():
     for seed in SEEDS:
         stem, right, _ = _q("stratified_share_m6", seed)

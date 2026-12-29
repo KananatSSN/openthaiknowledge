@@ -908,7 +908,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
     ),
     (B, "ม.6", "สถิติประยุกต์"): (
         ("data_type_classify", "population_or_sample_m6", "primary_secondary_data_m6",
-         "discrete_or_continuous_m6"),
+         "discrete_or_continuous_m6", "descriptive_or_inferential_m6"),
         ("classify_data_type", "sampling_method_m6", "biased_survey_m6", "systematic_sampling_m6"),
         ("measurement_scale", "stratified_share_m6"),
     ),

@@ -2,7 +2,7 @@
 
 # Problem sets by unit
 
-6,310 sets in 1,318 unit files. Each subject's `README.md` lists its units with their indicators.
+6,311 sets in 1,318 unit files. Each subject's `README.md` lists its units with their indicators.
 
 ## math — คณิตศาสตร์
 
@@ -218,7 +218,7 @@
 
 | File | Unit | Sets |
 |---|---|---|
-| [`applied_statistics.py`](math/m6/applied_statistics.py) | สถิติประยุกต์ | `math.data_type_classify`, `math.classify_data_type`, `math.measurement_scale`, `math.population_or_sample_m6`, `math.sampling_method_m6`, `math.primary_secondary_data_m6`, `math.biased_survey_m6`, `math.discrete_or_continuous_m6`, `math.stratified_share_m6`, `math.systematic_sampling_m6` |
+| [`applied_statistics.py`](math/m6/applied_statistics.py) | สถิติประยุกต์ | `math.data_type_classify`, `math.classify_data_type`, `math.measurement_scale`, `math.population_or_sample_m6`, `math.sampling_method_m6`, `math.primary_secondary_data_m6`, `math.biased_survey_m6`, `math.discrete_or_continuous_m6`, `math.stratified_share_m6`, `math.systematic_sampling_m6`, `math.descriptive_or_inferential_m6` |
 | [`area_between_curves.py`](math/m6/area_between_curves.py) | พื้นที่ระหว่างเส้นโค้ง | `math.area_integral_setup_m6`, `math.area_region_picture_m6`, `math.area_two_curves_m6`, `math.area_between_curves`, `math.area_absolute_line_parabola_m6`, `math.area_cubic_axis_lobes_m6`, `math.area_crossing_curves_bounded_m6`, `math.parabola_and_line_m6`, `math.facing_parabolas_m6`, `math.cubic_and_line_m6` |
 | [`area_under_curves.py`](math/m6/area_under_curves.py) | พื้นที่ | `math.area_power_curve_m5`, `math.area_under_curve`, `math.parabola_area_m6`, `math.area_between_curve_and_line`, `math.area_under_line_m6`, `math.area_under_cubic_m6`, `math.area_inside_parabola_m6`, `math.area_under_root_m6`, `math.area_under_shifted_square_m6`, `math.area_below_axis_m6` |
 | [`arithmetic_sequences.py`](math/m6/arithmetic_sequences.py) | ลำดับเลขคณิต | `math.sequence_terms_m6`, `math.arithmetic_nth_term`, `math.arithmetic_sequence`, `math.arithmetic_series_word_m6`, `math.arithmetic_series_tricks_m6`, `math.sequence_patterns_m6`, `math.arithmetic_series_sum`, `math.term_from_two_terms_m6`, `math.count_terms_m6`, `math.sum_of_multiples_m6` |

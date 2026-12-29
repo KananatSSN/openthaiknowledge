@@ -4198,3 +4198,13 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Paper problem: 2567/10 prints "x = −4, 1" where x ≠ −4, 1 is meant (the other copy is right).
 - Readings, also on the item: 2566/18 counts guests as different people; 2566/23 and 24 are unlabelled graphs read by proportion; 2567/5 is the population variance; 2568/25 uses the dashed tangent, although the drawn curve has a corner there; 2568/30 allows one subject to a half-day.
 - The other copies of these four sittings in `secondary-6/` (also `23533`, `23564`, `30669`, `30677`, `409600`, `409626`) are still "new"; the last six were not compared.
+
+### 2026-12-29 — A-Level คณิตศาสตร์ประยุกต์ 2, มี.ค. 2566–2569
+
+- Four papers are green, 120 of 120 items, level `ม.6`: `alevel19992_math` (2566), `alevel19993_math` (2567) and `alevel19994_math` (2568) from the OneClickMath edition, and `alevel23413_math` (2569) from the TCAS paper. Items 1–25 have five options; 26–30 are fill-in.
+- Keys: the TCAS paper prints its own (PDF p. 27). For the others the keys of `409661-A-Level-2-2566.pdf`, `4242573-2-A-Level-2567.pdf` (items 27–30 in another order) and `5436-A-Level-2-2568.pdf` were used, with 53 items of 2566 and 2567 also keyed in the Rathcenter chapter worksheets (`A-level 2 (มี.ค. 256x/n)`). All agree with the solvers; `sheet_digestion_alevel_math2_sheets.py` compares them when it builds the records.
+- The 2568 key gives free marks for items 4 and 9. As printed, each has exactly one right option ((1) and (4)), which the solvers give; the reason for the free marks is not stated in the bank.
+- Knowledge: `sheet_digestion_alevel_math2.py`. One new unit, `math.stats.population-inference` (2567/18 and 21), and one new set for it, `math.descriptive_or_inferential_m6`; the older set `math.population_or_sample_m6` had no unit.
+- Paper problems: the dividing lines of the figure in 2567/10 do not meet as printed, and are read as meeting; 2567/27 does not say clearly who tosses for whom (both readings give 1/2).
+- Readings, also on the item: 2566/24 percentile place k(n + 1)/100; 2566/30, 2567/26 and 2568/30 population variance; 2567/14 the two parts of the deposit compound apart; 2567/20 every student answers all five questions; 2568/12 deposits at the start of the month; 2568/14 skew judged from mean, median and mode; 2568/25 and 2569/28 quartile place r(n + 1)/4; 2569/2 ⊂ allows equality; 2569/14 10,000 baht replaces 6,000 from year 21.
+- The other copies of these sittings in `secondary-6/` (`20066`, `20068`, `20077`, `23562`, `4242565`, `4242575` and the key sources above) are still "new"; apart from the keys they were not compared item by item.
