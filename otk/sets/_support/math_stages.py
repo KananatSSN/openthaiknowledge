@@ -830,7 +830,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
          "set_region_algebra_m4", "set_extremal_m4"),
     ),
     (B, "ม.4", "ตรรกศาสตร์"): (
-        ("truth_value", "logic_compound_value_m4", "proposition_identify_m4"),
+        ("truth_value", "logic_compound_value_m4", "proposition_identify_m4",
+         "simple_proposition_m4"),
         ("logic_negation", "quantifier_truth_m4", "logic_quantifier_finite_m4",
          "logic_deduce_values_m4", "logic_verbal_deduction_m4"),
         ("logic_equivalence_m4", "valid_argument", "logic_tautology_m4",

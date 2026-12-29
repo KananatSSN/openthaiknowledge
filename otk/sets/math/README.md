@@ -2,7 +2,7 @@
 
 # คณิตศาสตร์ (`math`)
 
-2,773 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
+2,774 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
 
 ## p1 — ป.1
 
@@ -177,7 +177,7 @@
 | [`finding_parabolas`](m4/finding_parabolas.py) | หาสมการพาราโบลา | ค เพิ่มเติม การวัดและเรขาคณิต 1 ม.4/1 | 10 |
 | [`functions`](m4/functions.py) | ฟังก์ชัน | ค เพิ่มเติม จำนวนและพีชคณิต 2 ม.4/2 | 10 |
 | [`logarithms`](m4/logarithms.py) | ลอการิทึม | ค เพิ่มเติม จำนวนและพีชคณิต 2 ม.4/3, ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.4/4 | 10 |
-| [`logic`](m4/logic.py) | ตรรกศาสตร์ | ค 1.1 ม.4/1, ค เพิ่มเติม จำนวนและพีชคณิต 1 ม.4/2 | 12 |
+| [`logic`](m4/logic.py) | ตรรกศาสตร์ | ค 1.1 ม.4/1, ค เพิ่มเติม จำนวนและพีชคณิต 1 ม.4/2 | 13 |
 | [`polynomial_division`](m4/polynomial_division.py) | การหารพหุนาม | ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.4/1 | 11 |
 | [`probability_of_events`](m4/probability_of_events.py) | ความน่าจะเป็นของเหตุการณ์ | ค 3.2 ม.4/2 | 10 |
 | [`quadratic`](m4/quadratic.py) | เรนจ์ของฟังก์ชันกำลังสอง | ค เพิ่มเติม จำนวนและพีชคณิต 2 ม.4/2 | 10 |

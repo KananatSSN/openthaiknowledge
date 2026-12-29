@@ -34319,6 +34319,9 @@
    "pages": 34,
    "layout": "no-text",
    "scan_pages": 34,
+   "items": 40,
+   "sheet_id": "onet103073_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -35573,7 +35576,8 @@
    "pages": 33,
    "layout": "no-text",
    "scan_pages": 33,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Original scan of the paper digested from 20012 (onet20012_math); its answer sheet (pp. 32-33) is that sheet's key. Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
    "path": "mathematics/level/secondary-6/27103-O-NET-.6-2564-04.pdf",
@@ -35584,6 +35588,9 @@
    "text_chars": 58,
    "layout": "no-text",
    "scan_pages": 23,
+   "items": 25,
+   "sheet_id": "onet27103_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -35988,6 +35995,9 @@
    "pages": 21,
    "layout": "no-text",
    "scan_pages": 21,
+   "items": 25,
+   "sheet_id": "onet7783_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {

@@ -2,7 +2,7 @@
 
 # Problem sets by unit
 
-6,311 sets in 1,318 unit files. Each subject's `README.md` lists its units with their indicators.
+6,312 sets in 1,318 unit files. Each subject's `README.md` lists its units with their indicators.
 
 ## math — คณิตศาสตร์
 
@@ -179,7 +179,7 @@
 | [`finding_parabolas.py`](math/m4/finding_parabolas.py) | หาสมการพาราโบลา | `math.determine_quadratic`, `math.parabola_from_roots_m4`, `math.parabola_three_points_m4`, `math.parabola_a_from_point_m4`, `math.parabola_y_intercept_vertex_m4`, `math.vertex_from_roots_m4`, `math.b_from_three_points_m4`, `math.axis_from_equal_heights_m4`, `math.max_from_roots_m4`, `math.equation_from_vertex_m4` |
 | [`functions.py`](math/m4/functions.py) | ฟังก์ชัน | `math.inverse_function_value_m4`, `math.inverse_function_formula_m4`, `math.graph_transform_point_m4`, `math.graph_shift_m4`, `math.inverse_point_m4`, `math.inverse_scaled_shift_m4`, `math.even_function_m4`, `math.reflected_point_m4`, `math.stretched_point_m4`, `math.inverse_cubic_value_m4` |
 | [`logarithms.py`](math/m4/logarithms.py) | ลอการิทึม | `math.logarithm`, `math.log_change_of_base`, `math.log_laws`, `math.log_mixed_bases_m5`, `math.exp_log_graph_m4`, `math.exp_log_graph_picture_m4`, `math.log_equation`, `math.log_equation_advanced_m5`, `math.log_inequality_m5`, `math.logarithm_application_m4` |
-| [`logic.py`](math/m4/logic.py) | ตรรกศาสตร์ | `math.truth_value`, `math.logic_negation`, `math.valid_argument`, `math.logic_compound_value_m4`, `math.proposition_identify_m4`, `math.logic_deduce_values_m4`, `math.logic_verbal_deduction_m4`, `math.logic_quantifier_finite_m4`, `math.quantifier_truth_m4`, `math.logic_tautology_m4`, `math.logic_custom_connective_m4`, `math.logic_equivalence_m4` |
+| [`logic.py`](math/m4/logic.py) | ตรรกศาสตร์ | `math.truth_value`, `math.logic_negation`, `math.valid_argument`, `math.logic_compound_value_m4`, `math.proposition_identify_m4`, `math.logic_deduce_values_m4`, `math.logic_verbal_deduction_m4`, `math.logic_quantifier_finite_m4`, `math.quantifier_truth_m4`, `math.logic_tautology_m4`, `math.logic_custom_connective_m4`, `math.logic_equivalence_m4`, `math.simple_proposition_m4` |
 | [`polynomial_division.py`](math/m4/polynomial_division.py) | การหารพหุนาม | `math.remainder_theorem`, `math.polynomial_division`, `math.synthetic_division`, `math.polynomial_unknown_coefficients_m4`, `math.remainder_arithmetic_m4`, `math.polynomial_long_division_m4`, `math.polynomial_equation_m4`, `math.polynomial_inequality_m4`, `math.coefficient_from_remainder_m4`, `math.coefficient_from_factor_m4`, `math.conjugate_root_cubic_m4` |
 | [`probability_of_events.py`](math/m4/probability_of_events.py) | ความน่าจะเป็นของเหตุการณ์ | `math.sample_space_m4`, `math.event_probability_m4`, `math.probability_by_choosing_m4`, `math.exactly_k_heads_m4`, `math.card_from_deck_m4`, `math.one_of_each_m4`, `math.at_least_one_head_m4`, `math.divisible_by_both_m4`, `math.together_probability_m4`, `math.dice_total_above_m4` |
 | [`quadratic.py`](math/m4/quadratic.py) | เรนจ์ของฟังก์ชันกำลังสอง | `math.quadratic_max_min_word`, `math.quadratic_range_open_interval`, `math.quadratic_range`, `math.quadratic_range_half_line_m4`, `math.quadratic_range_open_domain_m4`, `math.quadratic_integer_optimum_m4`, `math.max_area_fence_m4`, `math.max_area_wall_m4`, `math.max_product_fixed_sum_m4`, `math.argmin_quadratic_m4` |

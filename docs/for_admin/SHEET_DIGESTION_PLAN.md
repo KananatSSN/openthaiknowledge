@@ -4217,3 +4217,12 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Knowledge: `sheet_digestion_onet_m6.py`; 12 items had no worksheet twin and are mapped by hand. No new units or generators.
 - Readings, also on the item: 2564/23 compares spread by the coefficient of variation, as the worksheet key does (s alone gives the reverse order), and prints x₅ where set 1 has 8 values; percentile and quartile places are k(n + 1)/100 and r(n + 1)/4.
 - The scanned O-NET papers in `secondary-6/` (`103073`, `27098`, `27103`, `7783`, `103128`, `103143`, `103154`) are still "new".
+
+### 2026-12-29 — O-NET คณิตศาสตร์ ม.6, school years 2562, 2564 and 2568 (scans)
+
+- Three scanned papers are green, 90 of 90 items, level `ม.6`: `onet103073_math` (sat 29 ก.พ. 2563, 40 items), `onet27103_math` (26 ก.พ. 2565, 25) and `onet7783_math` (school year 2568, no date printed, 25). Fill-in items: 33–40, 21–25 and 21–25; 2568/1 is three yes/no statements; the rest have five options.
+- Each file ends with a filled-in answer sheet, and all 90 answers agree with it.
+- `27098-O-NET-.6-2563-04-64.pdf` is the original scan of the paper digested from `20012` (มี.ค. 2564). It is marked ignored, but its answer sheet confirms all 32 answers of `onet20012_math`, including items 5 and 6, which had no key before.
+- Knowledge: the same two scripts as above, `sheet_digestion_onet_m6.py` and `sheet_digestion_onet_m6_sheets.py`; 32 of the 90 items had no worksheet twin and are mapped by hand. One new unit, `math.logic.simple-proposition` (2568/3), with one new set, `math.simple_proposition_m4`.
+- Readings, also on the item: ก.พ. 2563/28 is the sample deviation (n − 1), which is the only one among the options; ก.พ. 2565/15 is the population deviation, as the answer sheet has it; 2568/1 lets A ⊂ B include A = B; the bars of ก.พ. 2565/25 are read off the scale.
+- Still "new" in `secondary-6/`: the O-NET papers `103154` (2551), `103143` (2552) and `103128` (2553), which have four options and no worksheet twins.

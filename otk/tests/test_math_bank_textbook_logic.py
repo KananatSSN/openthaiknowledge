@@ -53,3 +53,12 @@ def test_items_offer_full_distinct_choices_and_are_reproducible():
         texts = [c.model_dump_json() for c in q.choices]
         assert len(texts) == want and len(set(texts)) == want, seed
         assert q.model_dump_json() == generate(KEY, rng=random.Random(seed)).model_dump_json()
+
+
+@pytest.mark.parametrize("seed", range(60))
+def test_simple_proposition_choices_split_at_a_connective_as_asked(seed):
+    q = generate("math.simple_proposition_m4", rng=random.Random(seed))
+    want_joined = "เชิงประกอบ" in q.stem[0].text
+    joined = [any(w in c.content[0].text for w in ("แล้ว", " และ", " หรือ", "ก็ต่อเมื่อ")) for c in q.choices]
+    assert joined[q.answer] is want_joined
+    assert joined.count(want_joined) == 1

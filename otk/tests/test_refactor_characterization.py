@@ -79,6 +79,9 @@ def test_sheet_publication_manifest_is_frozen():
         "onet103114_math": (40, 40, 0, 0),
         "onet103096_math": (40, 40, 0, 0),
         "onet20012_math": (32, 32, 0, 0),
+        "onet103073_math": (40, 40, 0, 0),
+        "onet27103_math": (25, 25, 0, 0),
+        "onet7783_math": (25, 25, 0, 0),
         "posn2560_biology": (130, 130, 130, 0),
         "anet_2549_math": (35, 35, 0, 0),
         "anet_2550_math": (35, 35, 0, 0),
@@ -599,4 +602,4 @@ def test_sheet_publication_manifest_is_frozen():
     # wave 2 one (colour rows), wave 3 two (digit conditions, squares adding to 0),
     # wave 4 two (roots of different index, sin x cos x), wave 5 two (integer triples,
     # remainder conditions), wave 6 one (powers equal to 1).
-    assert len(REGISTRY) == 6311
+    assert len(REGISTRY) == 6312

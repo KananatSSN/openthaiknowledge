@@ -642,3 +642,45 @@ class LogicEquivalenceM4(QuestionType):
         return _texts([text(f"ข้อความ “ถ้า{p} แล้ว{q}” สมมูลกับข้อความใด")], f"ถ้า{nq} แล้ว{np_}",
                       [f"ถ้า{q} แล้ว{p}", f"ถ้า{np_} แล้ว{nq}", f"{p} และ{nq}"], self.topic)
 LogicEquivalenceM4.PROVENANCE = Provenance("original")
+
+
+@question_type("math.simple_proposition_m4",
+               display_name={"th": "ประพจน์เชิงเดียวและประพจน์เชิงประกอบ"},
+               level=M4, topic=TOPIC)
+class SimplePropositionM4(QuestionType):
+    """Tell one statement from two statements joined by a connective."""
+
+    ASKS = (("ข้อใดเป็นประพจน์เชิงเดียว", True), ("ข้อใดเป็นประพจน์เชิงประกอบ", False))
+    # One clause each, as long as a joined pair, so that length does not give the answer away.
+    SIMPLE = (
+        "ภาคเหนือของประเทศไทยมีพรมแดนติดกับประเทศลาว",
+        "แม่น้ำเจ้าพระยาไหลลงสู่ทะเลที่จังหวัดสมุทรปราการ",
+        "มานะเดินไปโรงเรียนกับน้องสาวทุกเช้าวันจันทร์",
+        "ผลบวกของมุมภายในของรูปสามเหลี่ยมเท่ากับ 180 องศา",
+        "จำนวนเฉพาะที่เป็นจำนวนคู่มีเพียงจำนวนเดียว",
+        "ดวงจันทร์โคจรรอบโลกโดยใช้เวลาประมาณหนึ่งเดือน",
+        "วีระไม่ได้ส่งการบ้านวิชาคณิตศาสตร์เมื่อวานนี้",
+        "รูปสี่เหลี่ยมจัตุรัสทุกรูปมีเส้นทแยงมุมยาวเท่ากัน",
+        "ห้องสมุดของโรงเรียนเปิดให้บริการถึงห้าโมงเย็น",
+        "เดชาเล่นปิงปองเก่งที่สุดในบรรดานักเรียนห้องนี้",
+    )
+    CLAUSES = (
+        ("แดดออก", "มานะออกไปวิ่ง"), ("ฝนตกหนัก", "มานีอยู่บ้าน"), ("วีระตื่นสาย", "วีระไปโรงเรียนสาย"),
+        ("5 เป็นจำนวนคี่", "8 เป็นจำนวนคู่"), ("√5 เป็นจำนวนอตรรกยะ", "5 > 2"),
+        ("6 หารด้วย 3 ลงตัว", "6 หารด้วย 4 ลงตัว"), ("อำนาจชกมวย", "เดชาไม่เล่นปิงปอง"),
+        ("สมชายทำการบ้าน", "สมหญิงอ่านหนังสือ"), ("ร้านอาหารปิด", "ปรีชาทำอาหารเอง"),
+        ("สุดาเล่นดนตรี", "สุดาร้องเพลง"),
+    )
+    JOINS = ("ถ้า{0} แล้ว{1}", "{0} และ{1}", "{0} หรือ{1}", "{0} ก็ต่อเมื่อ {1}")
+
+    def build(self, rng: Random) -> GeneratedQuestion:
+        ask, simple = rng.choice(self.ASKS)
+        if simple:
+            pairs, joins = rng.sample(self.CLAUSES, 3), rng.sample(self.JOINS, 3)
+            right = rng.choice(self.SIMPLE)
+            wrongs = [j.format(*p) for j, p in zip(joins, pairs)]
+        else:
+            right = rng.choice(self.JOINS).format(*rng.choice(self.CLAUSES))
+            wrongs = rng.sample(self.SIMPLE, 3)
+        return _texts([text(ask)], right, wrongs, self.topic)
+SimplePropositionM4.PROVENANCE = Provenance("original")
