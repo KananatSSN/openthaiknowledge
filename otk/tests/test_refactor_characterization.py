@@ -71,6 +71,7 @@ def test_sheet_publication_manifest_is_frozen():
         "posn2560_biology": (130, 130, 130, 0),
         "posn2568_biology": (100, 100, 100, 0),
         "posn2567_biology": (100, 100, 100, 0),
+        "posn2565_biology": (10, 10, 10, 0),
         "posn2569_biology": (120, 120, 120, 0),
         "anet_2549_math": (35, 35, 0, 0),
         "anet_2550_math": (35, 35, 0, 0),
@@ -594,4 +595,5 @@ def test_sheet_publication_manifest_is_frozen():
     # POSN 2569 biology waves 1 to 12 add ten each.
     # POSN 2568 biology waves 1 to 10 add ten each.
     # POSN 2567 biology waves 1 to 10 add ten each.
-    assert len(REGISTRY) == 6630
+    # POSN 2565 biology waves 1 to 1 add ten each.
+    assert len(REGISTRY) == 6640

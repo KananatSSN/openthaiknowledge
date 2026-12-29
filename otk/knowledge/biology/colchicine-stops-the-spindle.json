@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแบ่งเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.colchicine_stops_the_spindle.procedure",
+      "kind": "procedure",
+      "title": "ผลของ colchicine ต่อการแบ่งเซลล์",
+      "statement": "colchicine ยับยั้งการสร้างเส้นใยสปินเดิล โครมาทิดจึงไม่ถูกแยก แต่ละโครโมโซมยังมี 2 โครมาทิด และเซลล์ไม่แบ่งไซโทพลาซึม",
+      "steps": [
+        "หาเส้นใยสปินเดิล",
+        "นับโครมาทิดต่อโครโมโซม",
+        "นับเซลล์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 7
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q07"
+      ],
+      "note": "Option ง follows the cell while the drug is present."
+    }
+  ]
+}

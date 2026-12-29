@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.muscle_molecules_with_and_without_oxygen.procedure",
+      "kind": "procedure",
+      "title": "สารในกล้ามเนื้อเมื่อมีและขาดออกซิเจน",
+      "statement": "กลูโคสและ NADH พบทั้งเมื่อมีและขาดออกซิเจน คาร์บอนไดออกไซด์เกิดเมื่อมีออกซิเจน กรดแลกติกสะสมเมื่อขาดออกซิเจน กล้ามเนื้อไม่สร้างเอทานอล",
+      "steps": [
+        "แยกสองสภาวะ",
+        "ดูว่าเกิดในไกลโคลิซิสหรือไม่",
+        "ดูผลของการหมักในกล้ามเนื้อ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 4
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q04"
+      ],
+      "note": "A resting muscle makes a little lactate as well; the plate shows what builds up."
+    }
+  ]
+}

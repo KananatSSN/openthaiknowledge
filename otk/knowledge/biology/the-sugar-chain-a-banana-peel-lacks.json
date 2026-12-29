@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารอินทรีย์ในสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.the_sugar_chain_a_banana_peel_lacks.procedure",
+      "kind": "procedure",
+      "title": "แหล่งที่พบพอลิแซ็กคาไรด์",
+      "statement": "เปลือกกล้วยมีเพกทิน เซลลูโลส และแป้ง แต่ไม่มีไคทิน ซึ่งพบในโครงร่างภายนอกของสัตว์ขาปล้องและผนังเซลล์ของฟังไจ",
+      "steps": [
+        "ระบุแหล่ง",
+        "แยกพืชกับสัตว์",
+        "จับคู่กับชนิดของสาร"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 9
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q09"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงสารผ่านเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.who_supplies_the_membranes_pumps.procedure",
+      "kind": "procedure",
+      "title": "การลำเลียงสารผ่านเยื่อหุ้มเซลล์",
+      "statement": "กอลจิบอดีส่งโปรตีนลำเลียงไปยังเยื่อหุ้มเซลล์ วิตามินดีละลายในไขมันจึงแพร่ผ่านได้ น้ำผ่านโปรตีนช่องได้เร็ว และ facilitated diffusion ไม่ใช้พลังงาน",
+      "steps": [
+        "ระบุสาร",
+        "ดูทางผ่าน",
+        "ดูว่าใช้พลังงานหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 10
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q10"
+      ],
+      "note": "Option ค is reached by ruling out the other three; the Golgi body supplies the pumps but does not itself do active transport."
+    }
+  ]
+}

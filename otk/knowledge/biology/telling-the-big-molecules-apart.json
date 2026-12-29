@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารอินทรีย์ในสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.telling_the_big_molecules_apart.procedure",
+      "kind": "procedure",
+      "title": "ประเภทของสารชีวโมเลกุล",
+      "statement": "เกลียวแอลฟาเป็นสายพอลิเพปไทด์สายเดียวที่ขดและยึดด้วยพันธะไฮโดรเจน ส่วนกรดนิวคลีอิกเป็นเกลียวคู่ที่มีคู่เบสอยู่ตรงกลาง",
+      "steps": [
+        "นับจำนวนสาย",
+        "ดูหน่วยย่อย",
+        "ดูพันธะระหว่างสาย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 8
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q08"
+      ],
+      "note": "The plate is a new drawing, not a copy of the paper's helix."
+    }
+  ]
+}

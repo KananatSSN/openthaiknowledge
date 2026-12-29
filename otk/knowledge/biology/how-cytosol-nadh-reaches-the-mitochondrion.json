@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.how_cytosol_nadh_reaches_the_mitochondrion.procedure",
+      "kind": "procedure",
+      "title": "การผ่านเยื่อหุ้มไมโทคอนเดรีย",
+      "statement": "NADH ในไซโทซอลผ่านเยื่อหุ้มชั้นในของไมโทคอนเดรียไม่ได้ จึงส่งอิเล็กตรอนให้สารตัวกลางนำเข้าไปแทน",
+      "steps": [
+        "หาด้านในของไมโทคอนเดรีย",
+        "ดูสิ่งที่ผ่านเยื่อหุ้ม",
+        "แยกโมเลกุลจากอิเล็กตรอน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 5
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q05"
+      ],
+      "note": "The shuttle is drawn as one carrier; real shuttles use several proteins."
+    }
+  ]
+}

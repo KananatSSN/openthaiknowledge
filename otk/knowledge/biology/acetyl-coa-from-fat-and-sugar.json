@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.acetyl_coa_from_fat_and_sugar.procedure",
+      "kind": "procedure",
+      "title": "acetyl CoA จากไขมันและน้ำตาล",
+      "statement": "กรดไขมันถูกตัดทีละ 2 คาร์บอนเป็น acetyl CoA จึงได้มากกว่ากลูโคส ซึ่งให้เพียง 2 โมเลกุล",
+      "steps": [
+        "นับคาร์บอน",
+        "แยกน้ำตาลจากกรดไขมัน",
+        "หารด้วย 2"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 6
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q06"
+      ],
+      "note": "Fat is also more reduced than sugar, which adds to its energy."
+    }
+  ]
+}

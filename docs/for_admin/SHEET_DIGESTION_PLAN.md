@@ -59,6 +59,15 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
+### Biology POSN 2565 bank — in progress, 10/100 (2026-12-30)
+
+- Branch: `digest/posn2565-biology`, here and in the bank repository, started from `digest/posn2567-biology`.
+- Questions 1–10 are done; next is wave 2, questions 11–20.
+- `docs/for_admin/sheet_digestion_biology2565.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
+- The PDF is a scan of 20 pages with no text layer and no answer key; every question is read from rendered pages.
+- POSN 2566 is skipped: its PDF needs an open password that the bank does not record.
+- Plates come in 8 balanced orders, as for 2567.
+
 ### Biology POSN 2567 bank — complete, 2026-12-30
 
 - Branch: `digest/posn2567-biology`, here and in the bank repository, started from `digest/posn2568-biology`.
@@ -4447,3 +4456,10 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten new plate families: `otk/pictures/summons_pictures.py` and `otk/pictures/mover_pictures.py`.
 - The paper is complete: 100 solvers, 100 generators, 100 knowledge units.
 - Full suite: 123,197 passed, 317 skipped, 1 failed (`tu3848_math` q29, the known local-only failure in an untouched maths sheet). Ruff clean.
+
+### 2026-12-30 — POSN 2565 biology, wave 1 (questions 1–10)
+
+- Ten solvers, generators and knowledge units on membrane work and molecules, fermentation, muscle respiration, the NADH shuttle, fat as fuel, colchicine, biomolecules, polysaccharides and transport.
+- Ten new plate families: `otk/pictures/border_pictures.py` and `otk/pictures/ferment_pictures.py`.
+- Q1: signalling is also membrane work, but no option lists all four jobs. Q10: ค is reached by ruling out the others.
+- Targeted batch passed.

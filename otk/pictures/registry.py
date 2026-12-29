@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import border_diagrams as border
+from otk.sets._support import ferment_diagrams as ferment
 from otk.sets._support import mover_diagrams as mover
 from otk.sets._support import summons_diagrams as summons
 from otk.sets._support import kinship_diagrams as kinship
@@ -771,6 +773,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (summons.TEST_PANELS, "summons_pictures:make_thyroid_blood_tests"),
     (summons.LIVER_PANELS, "summons_pictures:make_liver_signals"),
     (summons.ORGAN_PANELS, "summons_pictures:make_altitude_organs"),
+    # work and molecules of the cell membrane, doors of a mitochondrion, long sugars and ways across: border_pictures.py
+    (border.DUTY_PANELS, "border_pictures:make_surface_duties"),
+    (border.MOLECULE_PLATES, "border_pictures:make_membrane_molecules"),
+    (border.DOOR_PANELS, "border_pictures:make_mitochondrion_doors"),
+    (border.SUGAR_PANELS, "border_pictures:make_sugar_chain_places"),
+    (border.WAY_PANELS, "border_pictures:make_crossing_ways"),
+    # yeast without air, a working muscle, fuel carbons, colchicine and big molecules: ferment_pictures.py
+    (ferment.LOOP_PLATES, "ferment_pictures:make_yeast_loop"),
+    (ferment.FOUND_PANELS, "ferment_pictures:make_muscle_with_air"),
+    (ferment.FUEL_PANELS, "ferment_pictures:make_fuel_carbons"),
+    (ferment.COLCHICINE_PANELS, "ferment_pictures:make_colchicine_cells"),
+    (ferment.KIND_PANELS, "ferment_pictures:make_big_molecules"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

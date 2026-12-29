@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.molecules_that_build_the_cell_surface.procedure",
+      "kind": "procedure",
+      "title": "โมเลกุลในเยื่อหุ้มเซลล์",
+      "statement": "ไกลโคโปรตีนเป็นโปรตีนที่มีสายน้ำตาล หลายชนิดเป็นตัวรับสัญญาณ ฟอสโฟลิพิดเรียงเป็นสองชั้น คอเลสเทอรอลแทรกระหว่างหาง และโปรตีนช่องให้ไอออนผ่าน",
+      "steps": [
+        "หาชั้นไขมัน",
+        "หาโปรตีน",
+        "ดูว่ามีสายน้ำตาลหรือช่อง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 2
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q02"
+      ],
+      "note": "Schematic; molecules are not to scale."
+    }
+  ]
+}
