@@ -161,6 +161,9 @@
     },
     {
      "tag": "Entrance คณิตศาสตร์ 1 (ต.ค. 2541/22)"
+    },
+    {
+     "tag": "Entrance คณิตศาสตร์ กข. (พ.ศ. 2531/25)"
     }
    ],
    "note": "Found in the ฟังก์ชัน folder; its set was built with that chapter (math_bank_functions.py)",
@@ -517,6 +520,9 @@
     },
     {
      "tag": "Entrance คณิตศาสตร์ กข. (พ.ศ. 2532/27)"
+    },
+    {
+     "tag": "Entrance คณิตศาสตร์ กข. (พ.ศ. 2531/25)"
     }
    ],
    "covered_by": [

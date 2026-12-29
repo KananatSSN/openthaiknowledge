@@ -4341,3 +4341,13 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Every parsed stem and option was compared with the typed transcript; both papers match exactly.
 - Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
 - Next in `secondary-6/`: `15395`–`15406` (Entrance, พ.ศ. 2520–2531).
+
+### 2026-12-30 — Entrance คณิตศาสตร์ กข., พ.ศ. 2530 and 2531
+
+- Two papers are green, 94 of 94 items, level `ม.6`: `entrance15395_math` (พ.ศ. 2531) and `entrance15396_math` (พ.ศ. 2530), 47 items each: 1–41 with options, then fill-in printed 1–6, counted on as 42–47. Both are the retyped PhetCH edition.
+- **Key**: both print one on the last page. It agrees with the solvers on 45 of 47 items in 2531 and 46 of 47 in 2530; the reasons are on the records.
+- 2531/4: options 3 and 4 are both counterexamples (key: 4). 2531/34: the key's 2/15 is a share of all 300 smokers; of those asked about it is 8/13. 2530/22: the key's option 3 is true; option 2 is the wrong one.
+- 2531/47 takes x below the mode (66.2; 113.8 would also fit). 2530/42 reads the 290 families without mangosteen as among the 790 growers.
+- Every parsed stem and option was compared with the typed transcript; both papers match exactly.
+- Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
+- Next in `secondary-6/`: `15397`–`15406` (Entrance, พ.ศ. 2520–2529).
