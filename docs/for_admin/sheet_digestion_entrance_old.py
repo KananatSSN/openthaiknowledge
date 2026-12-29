@@ -5,8 +5,10 @@
 (มี.ค. 2547), ``{15362,15377}-Entrance-2546-{1,2}.pdf`` (ต.ค. 2546), ``{15363,15378}-Entrance-2546-{1,2}.pdf``
 (มี.ค. 2546), ``{15364,15379}-Entrance-2545-{1,2}.pdf`` (ต.ค. 2545), ``{15365,15380}-Entrance-2545-{1,2}.pdf``
 (มี.ค. 2545), ``{15366,15381}-Entrance-2544-{1,2}.pdf`` (ต.ค. 2544), ``{15367,15382}-Entrance-2544-{1,2}.pdf``
-(มี.ค. 2544) and ``{15368,15383}-Entrance-2543-{1,2}.pdf`` (ต.ค. 2543), 36 questions each: คณิตศาสตร์ 1 (รหัส 04) and
-คณิตศาสตร์ 2 (รหัส 09). Every question is claimed by its exam tag, ``Entrance คณิตศาสตร์ 1 (<sitting>/n)``. The second
+(มี.ค. 2544) and ``{15368,15383}-Entrance-2543-{1,2}.pdf`` (ต.ค. 2543), 36 questions each, and ``15369-Entrance-2543-1.pdf``
+(มี.ค. 2543), ``15370-Entrance-2542-1.pdf`` (ต.ค. 2542), ``15371-Entrance-2542-1.pdf`` (มี.ค. 2542) and
+``15372-Entrance-2541-1.pdf`` (ต.ค. 2541), 34 each, and ``15384-Entrance-2543-2-2.pdf`` (มี.ค. 2543), 35: คณิตศาสตร์ 1
+(รหัส 04) and คณิตศาสตร์ 2 (รหัส 09). Every question is claimed by its exam tag, ``Entrance คณิตศาสตร์ 1 (<sitting>/n)``. The second
 part is numbered from 1 again in print; the transcripts and the tags count on, 11–35 or 9–36.
 
 Three new units: the standard score (its sets were in the registry already), and the median of a grouped table and the
@@ -342,9 +344,71 @@ OWN = {
         'counting.labelled-groups', 'probability.classical', 'probability.complement', 'stats.central',
         'stats.transform-sums', 'stats.spread+stats.standard-score',
     ),
+    (1, 'มี.ค. 2543'): (
+        'set.basics+counting.multiplication', 'expeq.same-base', 'matrix.det-properties', 'probability.classical',
+        'stats.regression-line', 'stats.real-income', 'ineq.integer-count+set.operations',
+        'real.remainders+set.basics', 'logic.negation', 'logic.argument-validity', 'function.domain-range',
+        'derivative.rules+function.composition-inverse', 'trig.sine-rule+trig.area-sine', 'trig.inverse-compose',
+        'circle.tangency+line.point-distance', 'parabola.from-features+circle.basics', 'log.basics+radical.simplify',
+        'matrix.det-properties+trig.equation-substitution', 'line.linear-programming', 'vector.dot-angle',
+        'vector.identities', 'complex.polar-roots', 'complex.modulus-rules', 'sequence.arithmetic+series.sigma',
+        'calculus.cubic-critical-points', 'calculus.accumulation+calculus.extrema-basics', 'derivative.rules',
+        'counting.multiplication', 'counting.adjacency', 'stats.position+stats.standard-score',
+        'function.composition-inverse+function.domain-range', 'calculus.limits-continuity', 'probability.complement',
+        'stats.spread+stats.central',
+    ),
+    (2, 'มี.ค. 2543'): (
+        'trig.right-triangle-ratios', 'abs.inequality', 'matrix.matrix-equation', 'calculus.limits-continuity',
+        'stats.spread', 'set.three-set-formula', 'set.operations', 'logic.equivalence', 'real.order-properties',
+        'function.domain-range', 'logic.equivalence+logic.negation', 'calculus.extrema-basics',
+        'function.domain-range', 'trig.equation-substitution', 'function.composition-inverse', 'circle.tangency',
+        'conic.standard-forms', 'function.domain-range', 'log.basics', 'calculus.limits-continuity',
+        'matrix.matrix-equation', 'calculus.tangent-conditions', 'calculus.tangent-conditions',
+        'calculus.accumulation', 'calculus.accumulation+real.intervals-inequalities', 'stats.central',
+        'counting.multiplication', 'stats.standard-score', 'probability.complement', 'log.equation-advanced',
+        'line.slope-equation', 'calculus.accumulation+line.slope-equation', 'matrix.det-properties',
+        'stats.simple-price-index', 'probability.table',
+    ),
+    (1, 'ต.ค. 2542'): (
+        'function.composition-inverse', 'conic.general-form', 'expeq.advanced', 'matrix.det-properties',
+        'derivative.rules', 'counting.adjacency', 'function.composition-inverse+set.operations',
+        'real.gcd-lcm-product', 'real.intervals-inequalities+abs.inequality', 'logic.quantifier-real',
+        'logic.argument-validity', 'trig.inverse-compose+function.composition-inverse', 'trig.unit-circle-values',
+        'line.slope-equation', 'parabola.from-features+circle.basics', 'log.equation-advanced',
+        'matrix.det-properties', 'line.linear-programming', 'vector.dot-angle', 'vector.identities',
+        'complex.polynomial-solve+complex.modulus-rules', 'complex.polar-roots', 'sequence.arithmetic',
+        'calculus.limits-continuity', 'calculus.accumulation+calculus.extrema-basics', 'counting.permutation',
+        'probability.complement', 'stats.spread+stats.presentation', 'stats.regression-line', 'stats.real-income',
+        'trig.inverse-compose', 'derivative.composite+calculus.accumulation', 'probability.random-arrangement',
+        'random.normal-table+stats.position',
+    ),
+    (1, 'มี.ค. 2542'): (
+        'set.operations', 'real.gcd-lcm-product', 'matrix.det-properties', 'log.mixed-bases', 'complex.modulus-rules',
+        'derivative.rules', 'logic.equivalence', 'logic.argument-validity', 'logic.quantifier-real',
+        'function.domain-range', 'circle.tangency', 'series.infinite-geometric+trig.sum-double-formulas',
+        'trig.inverse-compose', 'log.equation-advanced', 'conic.standard-forms+circle.basics', 'conic.standard-forms',
+        'matrix.cramer+matrix.det-properties', 'line.linear-programming', 'vector.basics', 'vector.identities',
+        'complex.conjugate-root+poly.remainder-theorem', 'calculus.limits-continuity',
+        'calculus.cubic-critical-points', 'calculus.accumulation+trig.sum-double-formulas',
+        'counting.binomial-theorem', 'probability.sequential-no-replacement', 'counting.multiplication',
+        'stats.grouped-median', 'stats.data-from-conditions+stats.spread', 'stats.simple-price-index',
+        'function.domain-range', 'series.sigma', 'set.basics+set.operations', 'random.normal-table+stats.spread',
+    ),
+    (1, 'ต.ค. 2541'): (
+        'set.basics', 'line.slope-equation', 'trig.inverse-compose', 'vector.dot-angle', 'stats.regression-line',
+        'probability.random-arrangement', 'real.gcd-lcm-product', 'real.intervals-inequalities+abs.inequality',
+        'logic.equivalence', 'logic.argument-validity', 'real.equations+counting.multiplication',
+        'function.domain-range', 'parabola.from-features+conic.general-form', 'log.equation-advanced',
+        'complex.arithmetic', 'poly.unknown-coefficients', 'matrix.adjugate',
+        'probability.classical+matrix.det-properties', 'line.linear-programming', 'set.divisibility-counting',
+        'calculus.limits-continuity', 'derivative.composite', 'calculus.parabola-area', 'calculus.accumulation',
+        'counting.adjacency', 'counting.permutation', 'set.venn-read+probability.classical', 'stats.real-income',
+        'stats.central', 'random.normal-table+stats.standard-score', 'counting.complement',
+        'function.composition-inverse', 'series.infinite-geometric', 'calculus.limits-continuity+derivative.rules',
+    ),
 }
 
 if __name__ == '__main__':
-    assert [len(v) for v in OWN.values()] == [35] * 4 + [36] * 16
+    assert [len(v) for v in OWN.values()] == [35] * 4 + [36] * 16 + [34, 35, 34, 34, 34]
     apply([('math.' + uid, f'Entrance คณิตศาสตร์ {paper} ({sitting}/{n})') for (paper, sitting), units in OWN.items()
            for n, joined in enumerate(units, 1) for uid in joined.split('+')], {}, NEW_UNITS, {})

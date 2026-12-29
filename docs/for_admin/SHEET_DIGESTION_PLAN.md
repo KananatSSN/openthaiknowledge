@@ -4286,3 +4286,14 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Readings, also on the item: Math 1 มี.ค. 2544/8 takes the median as the c that makes the sum of distances least, though any c from 7 to 9 does; Math 2 มี.ค. 2544/36 asks for the time at z = −1.5, although "ไม่น้อยกว่า" as printed keeps the slower runners.
 - Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
 - Next in `secondary-6/`: the retyped Entrance papers `15369`–`15372` and `15384` (sittings 2541–มี.ค. 2543), then `15385`–`15406` (พ.ศ. 2520–2541). By its cover page the remaining scan `19949` is Math 1, 13 มี.ค. 2543.
+
+### 2026-12-30 — Entrance คณิตศาสตร์ 1, ต.ค. 2541 to มี.ค. 2543, and คณิตศาสตร์ 2, มี.ค. 2543
+
+- Five papers are green, 171 of 171 items, level `ม.6`: `entrance15369_math` (Math 1, sat 13 มี.ค. 2543), `entrance15384_math` (Math 2, same day), `entrance15370_math` (Math 1, ต.ค. 2542), `entrance15371_math` (Math 1, มี.ค. 2542) and `entrance15372_math` (Math 1, ต.ค. 2541), all from the retyped PhetCH edition. These were the last retyped Entrance papers.
+- Numbering: the Math 1 papers have 34 items, fill-in 1–6 and then printed 1–24 and 25–28, counted on as 7–30 and 31–34. Math 2 has 35: 1–29 with options, then fill-in printed 1–6, counted on as 30–35.
+- **Key**: `15370`, `15371` and `15372` print one on PDF page 17 (from mathcenter.net). It agrees with the solvers on 100 of 102 items. It is wrong on two of `15371`: item 9 (key 4, right 3) and item 31 (key 4, right 1); both records say why. `15369` and `15384` have no key.
+- `19949` is a scan of the original of `15369`. It prints no key and is marked ignored, but the transcript was compared with it. No scan of the other four was found.
+- No right option as printed: Math 2 มี.ค. 2543/14 adds the solutions on 0 ≤ x < 2π, which gives 5π; π/6 (option 1) fits 0 ≤ x < π/2 and is recorded.
+- Reading, also on the item: Math 1 มี.ค. 2542/27 follows the key's 144, which tells the two mixed rooms apart; with rooms that are all alike it would be 72, also an option.
+- Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
+- Next in `secondary-6/`: `15385`–`15406` (Entrance, พ.ศ. 2520–2541).

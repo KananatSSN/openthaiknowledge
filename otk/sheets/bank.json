@@ -34553,6 +34553,9 @@
    "pages": 16,
    "text_chars": 11520,
    "layout": "numbered",
+   "items": 34,
+   "sheet_id": "entrance15369_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -34563,6 +34566,9 @@
    "pages": 17,
    "text_chars": 11929,
    "layout": "numbered",
+   "items": 34,
+   "sheet_id": "entrance15370_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -34573,6 +34579,9 @@
    "pages": 17,
    "text_chars": 11370,
    "layout": "numbered",
+   "items": 34,
+   "sheet_id": "entrance15371_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -34583,6 +34592,9 @@
    "pages": 17,
    "text_chars": 11489,
    "layout": "numbered",
+   "items": 34,
+   "sheet_id": "entrance15372_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -34723,6 +34735,9 @@
    "pages": 15,
    "text_chars": 10359,
    "layout": "numbered",
+   "items": 35,
+   "sheet_id": "entrance15384_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -35288,7 +35303,8 @@
    "pages": 15,
    "layout": "no-text",
    "scan_pages": 15,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "scan of the original of 15369-Entrance-2543-1.pdf; no key; transcript compared with it"
   },
   {
    "path": "mathematics/level/secondary-6/19957-Entrance-2544-2-36.pdf",
