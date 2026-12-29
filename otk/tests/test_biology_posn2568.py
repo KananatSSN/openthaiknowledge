@@ -9,13 +9,15 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import heredity_diagrams as heredity
+from otk.sets._support import toolkit_diagrams as toolkit
 from otk.sets._support import organelle_diagrams as organelle
 from otk.sets._support import vesicle_diagrams as vesicle
 from otk.sets._support import compound_diagrams as compound
 from otk.sets._support import inquiry_diagrams as inquiry
 from otk.sets.biology.olympiad import posn2568 as sets
 
-NUMBERS = tuple(range(1, 21))
+NUMBERS = tuple(range(1, 31))
 FAMILIES = (compound.LIPID_PANELS, compound.SUGAR_PANELS, compound.SIDE_CHAIN_PANELS,
             compound.WATER_PLATES, compound.ENERGY_GRAPHS, inquiry.REPORT_PANELS,
             inquiry.WELL_PANELS, inquiry.DESIGN_PANELS, inquiry.ELEMENT_PANELS,
@@ -23,7 +25,11 @@ FAMILIES = (compound.LIPID_PANELS, compound.SUGAR_PANELS, compound.SIDE_CHAIN_PA
             organelle.PLAN_PANELS, organelle.MIX_PANELS, organelle.LINEUP_PANELS,
             organelle.PLANT_CELL_PANELS, organelle.PLOIDY_PANELS, vesicle.VESICLE_PANELS,
             vesicle.MITO_PANELS, vesicle.ATP_PLATES, vesicle.OBJECTIVE_PANELS,
-            vesicle.BASE_PANELS)
+            vesicle.BASE_PANELS,
+            heredity.CHILD_PANELS, heredity.TRISOMY_PANELS, heredity.RABBIT_PANELS,
+            heredity.CARRIER_TREES, heredity.PEA_PANELS, toolkit.SQUASH_PANELS,
+            toolkit.ANTICODON_PANELS, toolkit.CUT_PANELS, toolkit.PROFILE_PANELS,
+            toolkit.GENE_CARRIER_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.REPORT_STEMS, 2: sets.WELL_STEMS, 3: sets.DESIGN_STEMS,
@@ -33,7 +39,11 @@ PANEL_STEMS = {1: sets.REPORT_STEMS, 2: sets.WELL_STEMS, 3: sets.DESIGN_STEMS,
                11: sets.VESICLE_STEMS, 12: sets.MITO_STEMS, 13: sets.ATP_STEMS,
                14: sets.OBJECTIVE_STEMS, 15: sets.PLAN_STEMS, 16: sets.MIX_STEMS,
                17: sets.LINEUP_STEMS, 18: sets.PLANT_CELL_STEMS, 19: sets.PLOIDY_STEMS,
-               20: sets.BASE_STEMS}
+               20: sets.BASE_STEMS,
+               21: sets.SQUASH_STEMS, 22: sets.ANTICODON_STEMS, 23: sets.CHILD_STEMS,
+               24: sets.TRISOMY_STEMS, 25: sets.RABBIT_STEMS, 26: sets.CARRIER_STEMS,
+               27: sets.PEA_STEMS, 28: sets.CUT_STEMS, 29: sets.PROFILE_STEMS,
+               30: sets.GENE_CARRIER_STEMS}
 
 
 def solver(n):
@@ -76,6 +86,18 @@ def test_the_papers_own_answers():
     assert shown(18) == "companion"  # ง
     assert shown(19) == "megasporocyte"  # ค
     assert shown(20) == "single_dna"  # ข
+    assert shown(21) == "metaphase"  # ง
+    assert shown(22) == "met"  # ก
+    assert shown(23) == "wavy_b"  # ข
+    assert shown(24) == "same_twice"  # ง
+    assert shown(25) == "chinchilla"  # ข
+    assert shown(26) == "sure_carrier"  # ง
+    assert shown(27) == "two_traits"  # ข
+    assert shown(28) == "five_end"  # ข
+    assert shown(29) == "mixed"  # ง
+    assert shown(30) == "virus"  # ข
+    assert solver(23).paper() == ["ข"]
+    assert solver(25).paper() == ["ข"]
     assert solver(19).paper() == ["ค"]
 
 
@@ -145,3 +167,26 @@ def test_the_vesicle_and_organelle_plates_draw_what_the_solvers_say():
     assert solver(19).FACTS == organelle.PLOIDIES
     assert {k: v[:4] for k, v in solver(20).FACTS.items()} == vesicle.BASES
     assert all(sum(shares) == 100 for shares in vesicle.BASES.values())
+
+
+def test_the_heredity_and_toolkit_plates_draw_what_the_solvers_say():
+    assert solver(23).FACTS == heredity.CHILDREN
+    couples = {"paper": (("Hh", "BB"), ("hh", "Ai")), "a_only": (("Hh", "AA"), ("hh", "ii")),
+               "ab_only": (("Hh", "AA"), ("Hh", "BB")), "a_or_o": (("HH", "Ai"), ("Hh", "Ai"))}
+    for case, couple in couples.items():
+        looks = {solver(23).look(g) for g in solver(23).children(*couple)}
+        assert [k for k, v in heredity.CHILDREN.items() if v in looks] == [solver(23).PICTURE[case]]
+    for kind, own in heredity.SETS_OF_21.items():
+        hers = [k for k in own if k.startswith("m")]
+        assert solver(24).FACTS[kind] == (len(own), len(hers), len(set(hers)))
+    assert tuple(solver(25).FACTS) == heredity.COATS
+    for kind, (parents, first, later) in heredity.PEA_CROSSES.items():
+        seen = tuple({"".join(map(str, seed)) for seed in seeds} for seeds in (parents, first, later))
+        assert solver(27).FACTS[kind] == seen
+    assert {k: v[:2] for k, v in solver(21).FACTS.items()} == toolkit.SQUASHES
+    for kind, anticodon in toolkit.ANTICODONS.items():
+        assert solver(22).FACTS[kind] == (anticodon, anticodon.translate(str.maketrans("ACGU", "UGCA")))
+    assert solver(28).FACTS == toolkit.SITES
+    for kind, (one, two) in toolkit.PROFILES.items():
+        first, second = ({band for place in sample for band in place} for sample in (one, two))
+        assert solver(29).FACTS[kind] == (len(first & second), len(second))

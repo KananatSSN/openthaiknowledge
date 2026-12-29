@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.hair_and_blood_group_of_children.procedure",
+      "kind": "procedure",
+      "title": "เส้นผมและหมู่เลือดของลูก",
+      "statement": "หาฟีโนไทป์ของลูกทีละลักษณะแล้วคูณกัน พ่อแม่ Hh IᴮIᴮ กับ hh Iᴬi มีลูกได้ 4 จีโนไทป์และ 4 ฟีโนไทป์",
+      "steps": [
+        "หาจีโนไทป์ของพ่อแม่จากข้อมูลครอบครัว",
+        "แยกแกมีตทีละยีน แล้วจับคู่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 23
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q23"
+      ],
+      "note": "Recast on four drawn children, only one of whom fits each couple."
+    }
+  ]
+}

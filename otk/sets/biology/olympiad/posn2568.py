@@ -17,9 +17,16 @@ from otk.sets._support.organelle_diagrams import (
 from otk.sets._support.vesicle_diagrams import (
     ATP_PLATES, BASE_PANELS, MITO_PANELS, OBJECTIVE_PANELS, VESICLE_PANELS,
 )
+from otk.sets._support.heredity_diagrams import (
+    CARRIER_TREES, CHILD_PANELS, PEA_PANELS, RABBIT_PANELS, TRISOMY_PANELS,
+)
+from otk.sets._support.toolkit_diagrams import (
+    ANTICODON_PANELS, CUT_PANELS, GENE_CARRIER_PANELS, PROFILE_PANELS, SQUASH_PANELS,
+)
 from otk.sheets.posn2568_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
+    q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -442,3 +449,193 @@ class BaseShares(_Base):
             20, BASE_STEMS[case], spec, q20.solve(case=case, parts=spec.parts),
             "T หรือ U บอกชนิด ส่วนการมี A เท่ากับคู่ของมันและ G เท่ากับ C บอกว่าเป็นสายคู่",
             "สารพันธุกรรม", "กราฟแท่งร้อยละของเบสในกรดนิวคลีอิกสี่ชนิด A ถึง D")
+
+
+SQUASH_STEMS = {
+    "both": "ภาพแสดงเซลล์หอมแดงจำลองที่มี 2n=4 ขณะแบ่งเซลล์ ภาพใดคือระยะเมทาเฟสของไมโทซิส ซึ่งแต่ละโครโมโซมมีสองโครมาทิด",
+    "one": "ภาพแสดงเซลล์หอมแดงจำลองที่มี 2n=4 ขณะแบ่งเซลล์ ภาพใดมีโครโมโซมที่ประกอบด้วยหนึ่งโครมาทิด",
+    "apart": "ภาพแสดงเซลล์หอมแดงจำลองที่มี 2n=4 ขณะแบ่งเซลล์ ภาพใดคือระยะที่ฮอมอโลกัสโครโมโซมกำลังแยกจากกัน",
+    "half": "ภาพแสดงเซลล์หอมแดงจำลองที่มี 2n=4 ขณะแบ่งเซลล์ ภาพใดมีจำนวนโมเลกุลดีเอ็นเอต่อหนึ่งเซลล์น้อยที่สุด",
+}
+
+
+@question_type("biology.posn2568_q21", display_name={"th": "โครมาทิดในระยะแบ่งเซลล์ของพืช"},
+               level=LEVEL, subject=SUBJECT, topic="การแบ่งเซลล์")
+class SquashCells(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SQUASH_PANELS), rng.choice(tuple(SQUASH_STEMS))
+        return _panel(
+            21, SQUASH_STEMS[case], spec, q21.solve(case=case, parts=spec.parts),
+            "นับโครมาทิดของแต่ละโครโมโซม แล้วดูว่าภาพนั้นมีกี่เซลล์",
+            "การแบ่งเซลล์", "ภาพเซลล์พืชกำลังแบ่งสี่ระยะ A ถึง D")
+
+
+ANTICODON_STEMS = {
+    "start": "ภาพแสดง tRNA สี่ชนิด ตัวย่อด้านบนคือกรดแอมิโน tRNA ในภาพใดจับกับ codon 5′-AUG-3′ บน mRNA",
+    "reverse": "ภาพแสดง tRNA สี่ชนิด ตัวย่อด้านบนคือกรดแอมิโน tRNA ในภาพใดจับกับ codon 5′-GUA-3′ บน mRNA",
+    "template": "ภาพแสดง tRNA สี่ชนิด ตัวย่อด้านบนคือกรดแอมิโน mRNA ถอดรหัสจาก DNA แม่แบบ 3′-ACC-5′ จะจับกับ tRNA ในภาพใด",
+    "coding": "ภาพแสดง tRNA สี่ชนิด ตัวย่อด้านบนคือกรดแอมิโน DNA สายที่ไม่ใช่แม่แบบมีลำดับ 5′-TTT-3′ codon ที่ได้จะจับกับ tRNA ในภาพใด",
+}
+
+
+@question_type("biology.posn2568_q22", display_name={"th": "โคดอนกับแอนติโคดอน"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์โปรตีน")
+class CodonPartners(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ANTICODON_PANELS), rng.choice(tuple(ANTICODON_STEMS))
+        return _panel(
+            22, ANTICODON_STEMS[case], spec, q22.solve(case=case, parts=spec.parts),
+            "codon กับ anticodon จับกันแบบสวนทิศ ให้เขียนปลาย 5′ และ 3′ กำกับทุกครั้ง",
+            "การสังเคราะห์โปรตีน", "ภาพ tRNA สี่ชนิด A ถึง D พร้อมลำดับเบสของแอนติโคดอน")
+
+
+CHILD_STEMS = {
+    "paper": "ภาพแสดงลักษณะเส้นผมและเม็ดเลือดแดงของเด็กสี่คน ผมหยิก (HH) ผมหยักศก (Hh) และผมตรง (hh) เป็นการเด่นไม่สมบูรณ์ แม่ผมหยักศก หมู่เลือด B (IᴮIᴮ) พ่อผมตรง หมู่เลือด A (Iᴬi) เด็กในภาพใดเป็นลูกของคู่นี้ได้",
+    "a_only": "ภาพแสดงลักษณะเส้นผมและเม็ดเลือดแดงของเด็กสี่คน ผมหยิก (HH) ผมหยักศก (Hh) และผมตรง (hh) เป็นการเด่นไม่สมบูรณ์ แม่ผมหยักศก หมู่เลือด A (IᴬIᴬ) พ่อผมตรง หมู่เลือด O เด็กในภาพใดเป็นลูกของคู่นี้ได้",
+    "ab_only": "ภาพแสดงลักษณะเส้นผมและเม็ดเลือดแดงของเด็กสี่คน ผมหยิก (HH) ผมหยักศก (Hh) และผมตรง (hh) เป็นการเด่นไม่สมบูรณ์ พ่อแม่ผมหยักศกทั้งคู่ แม่หมู่เลือด A (IᴬIᴬ) พ่อหมู่เลือด B (IᴮIᴮ) เด็กในภาพใดเป็นลูกของคู่นี้ได้",
+    "a_or_o": "ภาพแสดงลักษณะเส้นผมและเม็ดเลือดแดงของเด็กสี่คน ผมหยิก (HH) ผมหยักศก (Hh) และผมตรง (hh) เป็นการเด่นไม่สมบูรณ์ แม่ผมหยิก พ่อผมหยักศก และทั้งคู่มีหมู่เลือด A (Iᴬi) เด็กในภาพใดเป็นลูกของคู่นี้ได้",
+}
+
+
+@question_type("biology.posn2568_q23", display_name={"th": "เส้นผมและหมู่เลือดของลูก"},
+               level=LEVEL, subject=SUBJECT, topic="การถ่ายทอดลักษณะทางพันธุกรรม")
+class ChildTraits(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CHILD_PANELS), rng.choice(tuple(CHILD_STEMS))
+        return _panel(
+            23, CHILD_STEMS[case], spec, q23.solve(case=case, parts=spec.parts),
+            "หาฟีโนไทป์ที่เป็นไปได้ทีละลักษณะ แล้วตัดเด็กที่ไม่ตรงออก",
+            "การถ่ายทอดลักษณะทางพันธุกรรม", "ภาพเส้นผมและเม็ดเลือดแดงของเด็กสี่คน A ถึง D แสดงแอนติเจน A และ B")
+
+
+TRISOMY_STEMS = {
+    "sisters": "ภาพแสดงโครโมโซมคู่ที่ 21 ของเด็กสี่คน ไม่คิดการแลกเปลี่ยนชิ้นส่วน ภาพใดเกิดจากซิสเตอร์โครมาทิดไม่แยกจากกัน ในไมโอซิส II ของแม่",
+    "homologues": "ภาพแสดงโครโมโซมคู่ที่ 21 ของเด็กสี่คน ไม่คิดการแลกเปลี่ยนชิ้นส่วน ภาพใดเกิดจากฮอมอโลกัสโครโมโซมไม่แยกจากกัน ในไมโอซิส I ของแม่",
+    "father": "ภาพแสดงโครโมโซมคู่ที่ 21 ของเด็กสี่คน ไม่คิดการแลกเปลี่ยนชิ้นส่วน ภาพใดได้รับโครโมโซมคู่ที่ 21 เกินมาจากพ่อ",
+    "two": "ภาพแสดงโครโมโซมคู่ที่ 21 ของเด็กสี่คน ไม่คิดการแลกเปลี่ยนชิ้นส่วน ภาพใดไม่เป็นกลุ่มอาการดาวน์",
+}
+
+
+@question_type("biology.posn2568_q24", display_name={"th": "ที่มาของโครโมโซมคู่ที่ 21 เกิน"},
+               level=LEVEL, subject=SUBJECT, topic="ความผิดปกติของโครโมโซม")
+class TrisomySets(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TRISOMY_PANELS), rng.choice(tuple(TRISOMY_STEMS))
+        return _panel(
+            24, TRISOMY_STEMS[case], spec, q24.solve(case=case, parts=spec.parts),
+            "นับว่ามาจากแม่กี่แท่ง แล้วดูว่าแท่งจากแม่เหมือนกันหรือต่างกัน",
+            "ความผิดปกติของโครโมโซม", "ภาพโครโมโซมคู่ที่ 21 ของเด็กสี่คน A ถึง D พร้อมคำอธิบายโครโมโซมของพ่อและแม่")
+
+
+RABBIT_STEMS = {
+    "paper": "สีขนกระต่ายมีแอลลีลเรียงจากเด่นมากไปน้อย คือ C (agouti), c1 (chinchilla), c2 (himalayan) และ c3 (albino) ภาพ A ถึง D คือกระต่ายสี่สี พ่อ Cc1 ผสมกับแม่ c2c2 ลูกที่ไม่ใช่สี agouti มีสีขนดังภาพใด",
+    "white": "สีขนกระต่ายมีแอลลีลเรียงจากเด่นมากไปน้อย คือ C (agouti), c1 (chinchilla), c2 (himalayan) และ c3 (albino) ภาพ A ถึง D คือกระต่ายสี่สี พ่อ c2c3 ผสมกับแม่ c2c3 ลูกที่ไม่ใช่สี himalayan มีสีขนดังภาพใด",
+    "top": "สีขนกระต่ายมีแอลลีลเรียงจากเด่นมากไปน้อย คือ C (agouti), c1 (chinchilla), c2 (himalayan) และ c3 (albino) ภาพ A ถึง D คือกระต่ายสี่สี พ่อ Cc3 ผสมกับแม่ c3c3 ลูกที่ไม่ใช่สี albino มีสีขนดังภาพใด",
+    "points": "สีขนกระต่ายมีแอลลีลเรียงจากเด่นมากไปน้อย คือ C (agouti), c1 (chinchilla), c2 (himalayan) และ c3 (albino) ภาพ A ถึง D คือกระต่ายสี่สี พ่อ c1c2 ผสมกับแม่ c2c3 ลูกที่ไม่ใช่สี chinchilla มีสีขนดังภาพใด",
+}
+
+
+@question_type("biology.posn2568_q25", display_name={"th": "มัลติเพิลแอลลีลของสีขนกระต่าย"},
+               level=LEVEL, subject=SUBJECT, topic="การถ่ายทอดลักษณะทางพันธุกรรม")
+class RabbitCoats(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(RABBIT_PANELS), rng.choice(tuple(RABBIT_STEMS))
+        return _panel(
+            25, RABBIT_STEMS[case], spec, q25.solve(case=case, parts=spec.parts),
+            "เขียนจีโนไทป์ของลูกทุกแบบ แล้วดูว่าแอลลีลใดเด่นกว่า",
+            "การถ่ายทอดลักษณะทางพันธุกรรม", "ภาพกระต่ายสี่ตัว A ถึง D มีสีขนต่างกัน")
+
+
+CARRIER_STEMS = {
+    "must": "แผนภาพแสดงครอบครัวที่มีโรคฮีโมฟีเลีย ซึ่งเป็นลักษณะด้อยบนโครโมโซม X หมายเลขใดไม่เป็นโรค แต่เป็นพาหะแน่นอน",
+    "half": "แผนภาพแสดงครอบครัวที่มีโรคฮีโมฟีเลีย ซึ่งเป็นลักษณะด้อยบนโครโมโซม X หมายเลขใดมีโอกาสเป็นพาหะ 1/2",
+    "none": "แผนภาพแสดงครอบครัวที่มีโรคฮีโมฟีเลีย ซึ่งเป็นลักษณะด้อยบนโครโมโซม X หมายเลขใดไม่มีแอลลีลของโรคแน่นอน",
+    "gives": "แผนภาพแสดงครอบครัวที่มีโรคฮีโมฟีเลีย ซึ่งเป็นลักษณะด้อยบนโครโมโซม X หมายเลขใดถ่ายทอดแอลลีลของโรคให้ลูกสาวทุกคน แต่ไม่ถ่ายทอดให้ลูกชาย",
+}
+
+
+@question_type("biology.posn2568_q26", display_name={"th": "พงศาวลีของโรคฮีโมฟีเลีย"},
+               level=LEVEL, subject=SUBJECT, topic="การถ่ายทอดลักษณะทางพันธุกรรม")
+class CarrierTree(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CARRIER_TREES), rng.choice(tuple(CARRIER_STEMS))
+        return _numbered(
+            26, CARRIER_STEMS[case], spec, q26.solve(case=case, parts=spec.parts),
+            "ผู้ชายมีโครโมโซม X แท่งเดียวซึ่งได้จากแม่ และให้แท่งนั้นกับลูกสาวเท่านั้น",
+            "การถ่ายทอดลักษณะทางพันธุกรรม", "พงศาวลีสามรุ่นของครอบครัวที่มีโรคฮีโมฟีเลีย มีหมายเลข 1 ถึง 4")
+
+
+PEA_STEMS = {
+    "new": "ภาพแสดงการผสมถั่วลันเตาสี่แบบ และเมล็ดที่ได้ในแต่ละรุ่น ภาพใดได้ลักษณะแบบใหม่ในรุ่น F₂ ที่ไม่พบในรุ่น P และ F₁",
+    "back": "ภาพแสดงการผสมถั่วลันเตาสี่แบบ และเมล็ดที่ได้ในแต่ละรุ่น ภาพใดมีลักษณะด้อยหายไปในรุ่น F₁ แล้วกลับมาในรุ่น F₂ โดยไม่มีลักษณะแบบใหม่",
+    "tester": "ภาพแสดงการผสมถั่วลันเตาสี่แบบ และเมล็ดที่ได้ในแต่ละรุ่น ภาพใดนำ F₁ ไปผสมกับต้นที่มีลักษณะด้อย เพื่อหาจีโนไทป์ของ F₁",
+    "pure": "ภาพแสดงการผสมถั่วลันเตาสี่แบบ และเมล็ดที่ได้ในแต่ละรุ่น ภาพใดเป็นการผสมภายในพันธุ์แท้เดียวกัน",
+}
+
+
+@question_type("biology.posn2568_q27", display_name={"th": "การผสมสองลักษณะกับลักษณะแบบใหม่"},
+               level=LEVEL, subject=SUBJECT, topic="การถ่ายทอดลักษณะทางพันธุกรรม")
+class PeaCrosses(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PEA_PANELS), rng.choice(tuple(PEA_STEMS))
+        return _panel(
+            27, PEA_STEMS[case], spec, q27.solve(case=case, parts=spec.parts),
+            "เทียบชนิดของเมล็ดในรุ่นสุดท้ายกับรุ่น P และ F₁",
+            "การถ่ายทอดลักษณะทางพันธุกรรม", "ภาพการผสมถั่วลันเตาสี่แบบ A ถึง D แสดงรูปร่างและสีของเมล็ด")
+
+
+CUT_STEMS = {
+    "sticky5": "ภาพแสดง DNA หลังถูกตัดด้วยเอนไซม์สี่ชนิด ภาพใดได้ปลายเหนียว ที่ปลาย 5′ ยื่นออกมา",
+    "flat": "ภาพแสดง DNA หลังถูกตัดด้วยเอนไซม์สี่ชนิด ภาพใดได้ปลายทู่",
+    "sticky3": "ภาพแสดง DNA หลังถูกตัดด้วยเอนไซม์สี่ชนิด ภาพใดได้ปลายเหนียว ที่ปลาย 3′ ยื่นออกมา",
+    "one": "ภาพแสดง DNA หลังถูกตัดด้วยเอนไซม์สี่ชนิด ภาพใดตัดดีเอ็นเอเพียงสายเดียว จึงใช้แยกชิ้นดีเอ็นเอออกจากกันไม่ได้",
+}
+
+
+@question_type("biology.posn2568_q28", display_name={"th": "ปลายดีเอ็นเอจากเอนไซม์ตัดจำเพาะ"},
+               level=LEVEL, subject=SUBJECT, topic="เทคโนโลยีทางดีเอ็นเอ")
+class CutEnds(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CUT_PANELS), rng.choice(tuple(CUT_STEMS))
+        return _panel(
+            28, CUT_STEMS[case], spec, q28.solve(case=case, parts=spec.parts),
+            "ดูรอยตัดของสองสายว่าตรงกันหรือเหลื่อมกัน แล้วอ่านปลายของส่วนที่ยื่น",
+            "เทคโนโลยีทางดีเอ็นเอ", "ภาพดีเอ็นเอสายคู่ที่ถูกตัดสี่แบบ A ถึง D พร้อมลำดับเบส")
+
+
+PROFILE_STEMS = {
+    "foreign": "ภาพแสดงลายพิมพ์ดีเอ็นเอจาก PCR ที่ตรวจยีนสามตำแหน่ง ภาพใดแสดงว่าตัวอย่างที่ 2 มีดีเอ็นเอจากแหล่งอื่นปนอยู่กับตัวอย่างที่ 1",
+    "clone": "ภาพแสดงลายพิมพ์ดีเอ็นเอจาก PCR ที่ตรวจยีนสามตำแหน่ง ภาพใดมาจากพืชสองต้น ที่ได้จากการเพาะเลี้ยงเนื้อเยื่อของต้นแม่เดียวกัน",
+    "child": "ภาพแสดงลายพิมพ์ดีเอ็นเอจาก PCR ที่ตรวจยีนสามตำแหน่ง ภาพใดมาจากแม่กับลูก ซึ่งมีแอลลีลร่วมกันหนึ่งแอลลีลในทุกตำแหน่ง",
+    "none": "ภาพแสดงลายพิมพ์ดีเอ็นเอจาก PCR ที่ตรวจยีนสามตำแหน่ง ภาพใดมาจากสองคน ที่ไม่มีแอลลีลร่วมกันเลยในตำแหน่งที่ตรวจ",
+}
+
+
+@question_type("biology.posn2568_q29", display_name={"th": "ลายพิมพ์ดีเอ็นเอจาก PCR"},
+               level=LEVEL, subject=SUBJECT, topic="เทคโนโลยีทางดีเอ็นเอ")
+class ProfileGels(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PROFILE_PANELS), rng.choice(tuple(PROFILE_STEMS))
+        return _panel(
+            29, PROFILE_STEMS[case], spec, q29.solve(case=case, parts=spec.parts),
+            "นับแถบของตัวอย่างที่ 2 แล้วดูว่าตรงกับตัวอย่างที่ 1 กี่แถบ",
+            "เทคโนโลยีทางดีเอ็นเอ", "ภาพเจลสี่แผ่น A ถึง D แต่ละแผ่นมีสองตัวอย่าง")
+
+
+GENE_CARRIER_STEMS = {
+    "therapy": "ภาพแสดงพาหะของยีนสี่แบบ ภาพใดคือไวรัสที่ถูกทำให้ไม่ก่อโรค ซึ่งใช้มากในยีนบำบัดของมนุษย์",
+    "clone": "ภาพแสดงพาหะของยีนสี่แบบ ภาพใดใช้เพิ่มจำนวนยีนใน E. coli โดยตรง",
+    "plant": "ภาพแสดงพาหะของยีนสี่แบบ ภาพใดคือแบคทีเรียที่ใช้ถ่ายยีนเข้าสู่เซลล์พืช",
+    "fat": "ภาพแสดงพาหะของยีนสี่แบบ ภาพใดนำยีนเข้าเซลล์มนุษย์ โดยหลอมรวมกับเยื่อหุ้มเซลล์และไม่ใช้ไวรัส",
+}
+
+
+@question_type("biology.posn2568_q30", display_name={"th": "พาหะนำยีนเข้าสู่เซลล์"},
+               level=LEVEL, subject=SUBJECT, topic="เทคโนโลยีทางดีเอ็นเอ")
+class GeneCarriers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GENE_CARRIER_PANELS), rng.choice(tuple(GENE_CARRIER_STEMS))
+        return _panel(
+            30, GENE_CARRIER_STEMS[case], spec, q30.solve(case=case, parts=spec.parts),
+            "ดูว่าส่วนที่ห่อหุ้มยีนเป็นโปรตีน เซลล์แบคทีเรีย หรือลิพิด",
+            "เทคโนโลยีทางดีเอ็นเอ", "ภาพพาหะของยีนสี่แบบ A ถึง D สีแดงคือยีนที่ต้องการนำเข้า")

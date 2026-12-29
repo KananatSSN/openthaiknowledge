@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแบ่งเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.chromatids_in_dividing_plant_cells.procedure",
+      "kind": "procedure",
+      "title": "โครมาทิดในระยะแบ่งเซลล์ของพืช",
+      "statement": "โครโมโซมมีสองโครมาทิดจนถึงเมทาเฟส และมีหนึ่งโครมาทิดหลังแยกในแอนาเฟสของไมโทซิสหรือแอนาเฟส II ส่วนแอนาเฟส I แยกเฉพาะฮอมอโลกัสโครโมโซม",
+      "steps": [
+        "ดูว่าซิสเตอร์โครมาทิดแยกจากกันแล้วหรือยัง",
+        "นับโมเลกุลดีเอ็นเอในเยื่อหุ้มเซลล์เดียวกัน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 21
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q21"
+      ],
+      "note": "Recast on four original drawings of a 2n = 4 plant."
+    }
+  ]
+}

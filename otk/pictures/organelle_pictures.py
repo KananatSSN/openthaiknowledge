@@ -166,11 +166,13 @@ def _double(c: Canvas, x: float, y: float, long: float, colour: str, angle: floa
     c.solid(ellipse(x, y, 7, 7), "#f4e3a0", depth=4, width=1.8)
 
 
-def _spindle(c: Canvas, cx: float, cy: float, reach: float, ys) -> None:
+def _spindle(c: Canvas, cx: float, cy: float, reach: float, ys, poles: bool = True) -> None:
+    """Fibres from both ends; ``poles`` draws centrosomes, which plant cells lack."""
     for side in (-1, 1):
         for y in ys:
             c.line([(cx + side * reach, cy), (cx + side * 14, y)], 2.4, "#9ab0c4")
-        c.solid(ellipse(cx + side * reach, cy, 9, 9), "#4f9a8a", depth=5, width=1.8)
+        if poles:
+            c.solid(ellipse(cx + side * reach, cy, 9, 9), "#4f9a8a", depth=5, width=1.8)
 
 
 def make_lineups(spec) -> Path:

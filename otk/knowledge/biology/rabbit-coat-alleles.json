@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.rabbit_coat_alleles.procedure",
+      "kind": "procedure",
+      "title": "มัลติเพิลแอลลีลของสีขนกระต่าย",
+      "statement": "ยีนที่มีหลายแอลลีลเรียงลำดับความเด่น แต่ละตัวมีเพียงสองแอลลีล ฟีโนไทป์เป็นไปตามแอลลีลที่เด่นกว่า",
+      "steps": [
+        "หาจีโนไทป์ของพ่อแม่จากลูกที่เกิดแล้ว",
+        "เขียนลูกทุกแบบ แล้วใช้แอลลีลที่เด่นกว่าบอกสี"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 25
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q25"
+      ],
+      "note": "The paper's c(ch), c(h) and c are written c1, c2 and c3."
+    }
+  ]
+}

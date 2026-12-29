@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import heredity_diagrams as heredity
+from otk.sets._support import toolkit_diagrams as toolkit
 from otk.sets._support import organelle_diagrams as organelle
 from otk.sets._support import vesicle_diagrams as vesicle
 from otk.sets._support import compound_diagrams as compound
@@ -519,6 +521,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (vesicle.ATP_PLATES, "vesicle_pictures:make_atp_stages"),
     (vesicle.OBJECTIVE_PANELS, "vesicle_pictures:make_objective_lenses"),
     (vesicle.BASE_PANELS, "vesicle_pictures:make_base_shares"),
+    # children, chromosomes 21, rabbits, a family tree and pea crosses: heredity_pictures.py
+    (heredity.CHILD_PANELS, "heredity_pictures:make_child_traits"),
+    (heredity.TRISOMY_PANELS, "heredity_pictures:make_trisomy_sets"),
+    (heredity.RABBIT_PANELS, "heredity_pictures:make_rabbit_coats"),
+    (heredity.CARRIER_TREES, "heredity_pictures:make_carrier_tree"),
+    (heredity.PEA_PANELS, "heredity_pictures:make_pea_crosses"),
+    # dividing plant cells, tRNA, cut DNA, DNA profiles and gene carriers: toolkit_pictures.py
+    (toolkit.SQUASH_PANELS, "toolkit_pictures:make_squash_cells"),
+    (toolkit.ANTICODON_PANELS, "toolkit_pictures:make_codon_partners"),
+    (toolkit.CUT_PANELS, "toolkit_pictures:make_cut_ends"),
+    (toolkit.PROFILE_PANELS, "toolkit_pictures:make_profile_gels"),
+    (toolkit.GENE_CARRIER_PANELS, "toolkit_pictures:make_gene_carriers"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

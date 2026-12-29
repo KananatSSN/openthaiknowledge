@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.new_combinations_in_f2.procedure",
+      "kind": "procedure",
+      "title": "การผสมสองลักษณะกับลักษณะแบบใหม่",
+      "statement": "เมื่อผสมสองลักษณะ แอลลีลของยีนต่างคู่แยกกันอย่างอิสระ รุ่น F₂ จึงมีการรวมลักษณะแบบใหม่ที่ไม่พบในรุ่น P และ F₁",
+      "steps": [
+        "เขียนชนิดของเมล็ดที่พบในแต่ละรุ่น",
+        "หาชนิดที่มีเฉพาะในรุ่น F₂"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 27
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q27"
+      ],
+      "note": "Recast on four drawn pea crosses."
+    }
+  ]
+}

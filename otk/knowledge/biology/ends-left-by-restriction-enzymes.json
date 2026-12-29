@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เทคโนโลยีทางดีเอ็นเอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.ends_left_by_restriction_enzymes.procedure",
+      "kind": "procedure",
+      "title": "ปลายดีเอ็นเอจากเอนไซม์ตัดจำเพาะ",
+      "statement": "เอนไซม์ตัดจำเพาะที่ใช้โคลนยีนพบในแบคทีเรีย ตัดที่ลำดับจำเพาะ ไม่ใช้ ATP และให้ปลายเหนียวหรือปลายทู่",
+      "steps": [
+        "หารอยตัดของแต่ละสาย",
+        "ถ้าตรงกันเป็นปลายทู่ ถ้าเหลื่อมกันเป็นปลายเหนียว"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 28
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q28"
+      ],
+      "note": "Sites drawn are those of EcoRI, SmaI and PstI, and a one-strand cut."
+    }
+  ]
+}

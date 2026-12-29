@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.carriers_in_a_haemophilia_family.procedure",
+      "kind": "procedure",
+      "title": "พงศาวลีของโรคฮีโมฟีเลีย",
+      "statement": "ชายที่เป็นโรคให้แอลลีลกับลูกสาวทุกคนแต่ไม่ให้ลูกชาย ลูกสาวของแม่ที่เป็นพาหะมีโอกาสเป็นพาหะ 1/2 ชายที่ไม่เป็นโรคไม่มีแอลลีลนี้",
+      "steps": [
+        "หาแม่ของชายที่เป็นโรค ซึ่งต้องเป็นพาหะ",
+        "ตามโครโมโซม X จากพ่อไปลูกสาว และจากแม่ไปลูกทุกคน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 26
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q26"
+      ],
+      "note": "Recast on an original family of three generations."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เทคโนโลยีทางดีเอ็นเอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.comparing_dna_profiles.procedure",
+      "kind": "procedure",
+      "title": "ลายพิมพ์ดีเอ็นเอจาก PCR",
+      "statement": "PCR แสดงความต่างได้เมื่อลำดับดีเอ็นเอต่างกัน แฝดแท้และพืชจากเนื้อเยื่อต้นเดียวกันมีแถบเหมือนกัน ดีเอ็นเอที่ปนเปื้อนทำให้มีแถบเพิ่ม",
+      "steps": [
+        "นับแถบในแต่ละตัวอย่าง",
+        "หาแถบที่ตรงกันและแถบที่เกินมา"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 29
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q29"
+      ],
+      "note": "Recast on four original gels."
+    }
+  ]
+}

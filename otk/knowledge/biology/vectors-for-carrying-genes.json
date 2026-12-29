@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เทคโนโลยีทางดีเอ็นเอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.vectors_for_carrying_genes.procedure",
+      "kind": "procedure",
+      "title": "พาหะนำยีนเข้าสู่เซลล์",
+      "statement": "ไวรัสที่ถูกทำให้ไม่ก่อโรคและถุงลิพิดใช้นำยีนเข้าเซลล์มนุษย์ พลาสมิดใช้ในแบคทีเรีย และ Agrobacterium ใช้กับพืช",
+      "steps": [
+        "ดูว่าต้องการนำยีนเข้าเซลล์ชนิดใด",
+        "เลือกพาหะที่เข้าสู่เซลล์ชนิดนั้นได้"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 30
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q30"
+      ],
+      "note": "Recast on four original carriers. Plasmids are also used in human cells, but mostly inside another carrier."
+    }
+  ]
+}

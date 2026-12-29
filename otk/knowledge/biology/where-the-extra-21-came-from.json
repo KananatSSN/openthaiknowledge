@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความผิดปกติของโครโมโซม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.where_the_extra_21_came_from.procedure",
+      "kind": "procedure",
+      "title": "ที่มาของโครโมโซมคู่ที่ 21 เกิน",
+      "statement": "ถ้าผิดพลาดในไมโอซิส I ลูกได้ฮอมอโลกัสทั้งสองแท่งของแม่ ถ้าผิดพลาดในไมโอซิส II ลูกได้แท่งเดียวกันสองชุด การแลกเปลี่ยนชิ้นส่วนทำให้ยีนบางตำแหน่งต่างกันได้",
+      "steps": [
+        "นับโครโมโซมที่มาจากพ่อและแม่",
+        "เทียบแท่งที่มาจากคนเดียวกันว่าเหมือนหรือต่าง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 24
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q24"
+      ],
+      "note": "Recast on four children's chromosomes, without crossing over."
+    }
+  ]
+}

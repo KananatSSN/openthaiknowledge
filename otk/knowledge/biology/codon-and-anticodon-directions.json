@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์โปรตีน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.codon_and_anticodon_directions.procedure",
+      "kind": "procedure",
+      "title": "โคดอนกับแอนติโคดอน",
+      "statement": "codon กับ anticodon จับกันแบบสวนทิศ แอนติโคดอน 3′-UAC-5′ จับกับ codon 5′-AUG-3′ ซึ่งถอดรหัสจากดีเอ็นเอแม่แบบ 3′-TAC-5′",
+      "steps": [
+        "เขียน codon จากปลาย 5′ ไป 3′",
+        "จับคู่เบสกับแอนติโคดอนจากปลาย 3′ ไป 5′"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 22
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q22"
+      ],
+      "note": "Option ค is also doubtful: 5'-ATG-3' is the coding strand, not the template. ก is recorded as the plain error."
+    }
+  ]
+}
