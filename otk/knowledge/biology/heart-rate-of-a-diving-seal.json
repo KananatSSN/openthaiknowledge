@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหมุนเวียนเลือด",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.heart_rate_of_a_diving_seal.procedure",
+      "kind": "procedure",
+      "title": "อัตราการเต้นของหัวใจขณะดำน้ำ",
+      "statement": "สัตว์ที่ดำน้ำลึกลดอัตราการเต้นของหัวใจและส่งเลือดไปเฉพาะอวัยวะสำคัญเพื่อประหยัด O₂ เมื่อขึ้นสู่ผิวน้ำหัวใจจึงเต้นเร็วขึ้น",
+      "steps": [
+        "นับจำนวนครั้งที่หัวใจเต้นในเวลาที่กำหนด",
+        "เทียบกับช่วงก่อนดำน้ำ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 61
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q61"
+      ],
+      "note": "Option ข also fits diving mammals in part (much haemoglobin and myoglobin), but a slow heart is the usual answer."
+    }
+  ]
+}

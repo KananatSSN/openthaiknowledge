@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบภูมิคุ้มกัน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.steps_of_an_allergy.procedure",
+      "kind": "procedure",
+      "title": "ขั้นตอนการเกิดภูมิแพ้",
+      "statement": "ครั้งแรก B cell สร้าง IgE ซึ่งไปเกาะบน mast cell เมื่อได้รับสารซ้ำ สารจับกับ IgE ทำให้ mast cell หลั่ง histamine และเกิดอาการ",
+      "steps": [
+        "หาขั้นที่สร้าง IgE",
+        "เรียงขั้นที่เกิดบน mast cell จนถึงการหลั่งสาร"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 64
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q64"
+      ],
+      "note": "Fine dust itself is mostly an irritant that worsens allergy; the sets say only allergen."
+    }
+  ]
+}

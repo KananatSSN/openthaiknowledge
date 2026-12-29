@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบภูมิคุ้มกัน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.telling_white_blood_cells_apart.procedure",
+      "kind": "procedure",
+      "title": "ชนิดของเซลล์เม็ดเลือดขาว",
+      "statement": "neutrophil มีนิวเคลียสหลายพูและจับกินแบคทีเรีย basophil มีแกรนูลเข้มและหลั่งฮีสตามีน eosinophil มีแกรนูลสีส้ม ส่วน lymphocyte มีนิวเคลียสกลมใหญ่",
+      "steps": [
+        "นับพูของนิวเคลียส",
+        "ดูสีและขนาดของแกรนูล"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 62
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q62"
+      ],
+      "note": "Recast on four drawn cells."
+    }
+  ]
+}

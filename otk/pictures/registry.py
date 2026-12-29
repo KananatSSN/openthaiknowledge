@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import guard_diagrams as guard
+from otk.sets._support import filter_diagrams as filter_plates
 from otk.sets._support import fuel_diagrams as fuel
 from otk.sets._support import airway_diagrams as airway
 from otk.sets._support import sprout_diagrams as sprout
@@ -575,6 +577,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (airway.BIRD_PLATES, "airway_pictures:make_bird_air_path"),
     (airway.AIR_SAC_PANELS, "airway_pictures:make_air_sac_states"),
     (airway.FISH_PLATES, "airway_pictures:make_fish_blood_path"),
+    # a diving seal, white blood cells, graft rejection, allergy and nerve routes: guard_pictures.py
+    (guard.DIVE_PANELS, "guard_pictures:make_seal_dive"),
+    (guard.WHITE_CELL_PANELS, "guard_pictures:make_white_blood_cells"),
+    (guard.GRAFT_PANELS, "guard_pictures:make_graft_attack"),
+    (guard.ALLERGY_PLATES, "guard_pictures:make_allergy_steps"),
+    (guard.ROUTE_PANELS, "guard_pictures:make_nerve_routes"),
+    # a nephron, excretory organs, water balance, an eye and receptor cells: filter_pictures.py
+    (filter_plates.NEPHRON_PLATES, "filter_pictures:make_nephron_parts"),
+    (filter_plates.EXCRETORY_PANELS, "filter_pictures:make_excretory_organs"),
+    (filter_plates.WATER_PANELS, "filter_pictures:make_water_and_adh"),
+    (filter_plates.EYE_PLATES, "filter_pictures:make_eye_parts"),
+    (filter_plates.RECEPTOR_PANELS, "filter_pictures:make_receptor_cells"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

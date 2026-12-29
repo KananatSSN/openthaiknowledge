@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2568 bank — in progress, 60/100 (2026-12-29)
+### Biology POSN 2568 bank — in progress, 70/100 (2026-12-29)
 
 - Branch: `digest/posn2568-biology`, here and in the bank repository, started from `digest/posn2569-biology`.
-- Questions 1–60 are done; next is wave 7, questions 61–70.
+- Questions 1–70 are done; next is wave 8, questions 71–80.
 - `docs/for_admin/sheet_digestion_biology2568.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - Plates come in 8 balanced orders, as for 2569.
 
@@ -4341,4 +4341,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten solvers, generators and knowledge units on stomata, leaf sections, the light reactions and Calvin cycle, guts, digestive juices, gas-exchange organs, swallowing, a bird's air path, air sacs and fish blood.
 - Ten new plate families: `otk/pictures/fuel_pictures.py` and `otk/pictures/airway_pictures.py`.
 - Q55: ก is recorded, though strictly the enzymes sit in the microvilli membrane rather than being secreted.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-29 — POSN 2568 biology, wave 7 (questions 61–70)
+
+- Ten solvers, generators and knowledge units on a diving seal's heart, white blood cells, graft rejection, allergy, the nephron, excretory organs, water balance, motor nerve routes, the eye and receptors.
+- Ten new plate families: `otk/pictures/guard_pictures.py` and `otk/pictures/filter_pictures.py`.
+- Q61: ข fits diving mammals in part; ก is recorded. Q69: ง is loose (D is the ciliary body, not the lens); ค is the plain error.
 - Targeted batch run; the full suite was not, as no shared code changed.

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบขับถ่าย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.adh_and_saving_water.procedure",
+      "kind": "procedure",
+      "title": "ADH กับการรักษาสมดุลน้ำ",
+      "statement": "เมื่อขาดน้ำ ADH หลั่งมาก ท่อรวมดูดกลับน้ำมาก ปัสสาวะจึงน้อยและเข้มข้น เมื่อดื่มน้ำมาก ADH ลดลง ปัสสาวะจึงมากและเจือจาง",
+      "steps": [
+        "ดูปริมาณ ADH",
+        "ดูว่าท่อรวมดูดกลับน้ำหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 67
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q67"
+      ],
+      "note": "Recast on four drawn states."
+    }
+  ]
+}

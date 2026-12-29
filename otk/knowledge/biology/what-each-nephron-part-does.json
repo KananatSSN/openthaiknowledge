@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบขับถ่าย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_each_nephron_part_does.procedure",
+      "kind": "procedure",
+      "title": "หน้าที่ของส่วนต่าง ๆ ในหน่วยไต",
+      "statement": "ห่วงเฮนเลขาขึ้นลำเลียงเกลือสู่เมดัลลาโดยน้ำผ่านไม่ได้ ถ้าถูกยับยั้ง เมดัลลาไม่เข้มข้น ท่อรวมดูดน้ำกลับได้น้อย ปัสสาวะจึงมากและเจือจาง",
+      "steps": [
+        "หาส่วนที่ลำเลียงเกลือ",
+        "คิดผลต่อการดูดกลับน้ำที่ท่อรวม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 65
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q65"
+      ],
+      "note": "Recast on an original nephron."
+    }
+  ]
+}

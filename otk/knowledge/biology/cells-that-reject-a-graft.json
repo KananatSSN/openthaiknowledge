@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบภูมิคุ้มกัน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.cells_that_reject_a_graft.procedure",
+      "kind": "procedure",
+      "title": "การปฏิเสธอวัยวะที่ปลูกถ่าย",
+      "statement": "T cell ทั้ง CD4 และ CD8 จดจำ MHC ที่แปลกปลอมและเริ่มการปฏิเสธอวัยวะเฉียบพลัน CD8 ทำลายเซลล์ ส่วน CD4 หลั่ง cytokine",
+      "steps": [
+        "หาเซลล์ที่มีตัวรับจับกับ MHC",
+        "แยกว่าทำลายเซลล์เองหรือส่งสัญญาณ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 63
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q63"
+      ],
+      "note": "Recast on four drawn cells."
+    }
+  ]
+}

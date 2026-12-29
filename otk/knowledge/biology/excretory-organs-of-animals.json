@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบขับถ่าย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.excretory_organs_of_animals.procedure",
+      "kind": "procedure",
+      "title": "อวัยวะขับถ่ายของสัตว์",
+      "statement": "โพรโทเนฟริเดียมมีปลายปิดและกรองของเหลวระหว่างเซลล์ เมตาเนฟริเดียมมีปลายเปิดรับของเหลวจากช่องว่างลำตัว",
+      "steps": [
+        "ดูปลายที่รับของเหลว",
+        "ระบุแหล่งของของเหลวที่กรอง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 66
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q66"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

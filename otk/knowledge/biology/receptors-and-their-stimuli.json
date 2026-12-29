@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาทและอวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.receptors_and_their_stimuli.procedure",
+      "kind": "procedure",
+      "title": "ชนิดของตัวรับความรู้สึก",
+      "statement": "เซลล์ขนในหูชั้นในรับแรงที่ทำให้ขนเอน จึงเป็น mechanoreceptor เซลล์รับรสเป็น chemoreceptor เซลล์รูปแท่งเป็น photoreceptor",
+      "steps": [
+        "ระบุสิ่งเร้าในภาพ",
+        "จับคู่กับชนิดของตัวรับ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 70
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q70"
+      ],
+      "note": "Recast on four drawn receptors."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาทและอวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.parts_of_the_eye.procedure",
+      "kind": "procedure",
+      "title": "ส่วนประกอบของนัยน์ตา",
+      "statement": "ม่านตามีสารสีที่ให้สีตา เลนส์ปรับโฟกัส โฟเวียมีเฉพาะเซลล์รูปกรวย จุดบอดไม่มีเซลล์รับแสง",
+      "steps": [
+        "ระบุส่วนจากตำแหน่ง",
+        "จับคู่กับหน้าที่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 69
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q69"
+      ],
+      "note": "Option ง is loose: D is the ciliary body, but it is the lens that stiffens with age. ค is the plain error."
+    }
+  ]
+}

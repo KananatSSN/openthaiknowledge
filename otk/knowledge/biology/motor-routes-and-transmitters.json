@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาทและอวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.motor_routes_and_transmitters.procedure",
+      "kind": "procedure",
+      "title": "วิถีประสาทสั่งการและสารสื่อประสาท",
+      "statement": "เซลล์ก่อนปมประสาทหลั่ง acetylcholine ทุกแบบ ปลายทางของ sympathetic มักหลั่ง norepinephrine ของ parasympathetic หลั่ง acetylcholine ส่วนต่อมหมวกไตหลั่ง epinephrine เข้าเลือด",
+      "steps": [
+        "หาปมประสาทหรือต่อมบนวิถี",
+        "ระบุสารที่ปลายทาง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 68
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q68"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

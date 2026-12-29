@@ -41,6 +41,12 @@ from otk.sets._support.fuel_diagrams import (
 from otk.sets._support.airway_diagrams import (
     AIR_SAC_PANELS, BIRD_PLATES, BREATHER_PANELS, FISH_PLATES, SWALLOW_PLATES,
 )
+from otk.sets._support.guard_diagrams import (
+    ALLERGY_PLATES, DIVE_PANELS, GRAFT_PANELS, ROUTE_PANELS, WHITE_CELL_PANELS,
+)
+from otk.sets._support.filter_diagrams import (
+    EXCRETORY_PANELS, EYE_PLATES, NEPHRON_PLATES, RECEPTOR_PANELS, WATER_PANELS,
+)
 from otk.sheets.posn2568_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -48,6 +54,7 @@ from otk.sheets.posn2568_biology import (
     q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
     q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
     q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
+    q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1230,3 +1237,193 @@ class FishBloodPath(_Base):
             60, FISH_STEMS[case], spec, q60.solve(case=case, parts=spec.parts),
             "เลือดผ่านหัวใจครั้งเดียวต่อหนึ่งรอบ ความดันลดลงทุกครั้งที่ผ่านหลอดเลือดฝอย",
             "ระบบหมุนเวียนเลือด", "แผนภาพหัวใจ เหงือก และหลอดเลือดของปลา มีหมายเลข 1 ถึง 4")
+
+
+DIVE_STEMS = {
+    "slowest": "ภาพแสดงแมวน้ำสี่ช่วงเวลา กราฟใต้ภาพคือคลื่นไฟฟ้าหัวใจใน 10 วินาที ภาพใดใช้ O₂ ของร่างกายอย่างประหยัดที่สุด เพราะหัวใจเต้นช้าที่สุด",
+    "slowing": "ภาพแสดงแมวน้ำสี่ช่วงเวลา กราฟใต้ภาพคือคลื่นไฟฟ้าหัวใจใน 10 วินาที ภาพใดหัวใจเต้นประมาณ 30 ครั้งต่อนาที",
+    "refill": "ภาพแสดงแมวน้ำสี่ช่วงเวลา กราฟใต้ภาพคือคลื่นไฟฟ้าหัวใจใน 10 วินาที ภาพใดหัวใจเต้นเร็วเพื่อรับ O₂ ทดแทนหลังดำน้ำ",
+    "rest": "ภาพแสดงแมวน้ำสี่ช่วงเวลา กราฟใต้ภาพคือคลื่นไฟฟ้าหัวใจใน 10 วินาที ภาพใดหัวใจเต้นประมาณ 60 ครั้งต่อนาที",
+}
+
+
+@question_type("biology.posn2568_q61", display_name={"th": "อัตราการเต้นของหัวใจขณะดำน้ำ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบหมุนเวียนเลือด")
+class SealDive(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(DIVE_PANELS), rng.choice(tuple(DIVE_STEMS))
+        return _panel(
+            61, DIVE_STEMS[case], spec, q61.solve(case=case, parts=spec.parts),
+            "นับยอดสูงของกราฟใน 10 วินาที แล้วคูณด้วย 6",
+            "ระบบหมุนเวียนเลือด", "ภาพแมวน้ำที่ผิวน้ำและใต้น้ำ A ถึง D พร้อมคลื่นไฟฟ้าหัวใจ")
+
+
+WHITE_CELL_STEMS = {
+    "pus": "ภาพแสดงเซลล์เม็ดเลือดขาวสี่ชนิดหลังย้อมสี ภาพใดคือเซลล์ที่จับกินแบคทีเรีย และพบมากในหนอง",
+    "histamine": "ภาพแสดงเซลล์เม็ดเลือดขาวสี่ชนิดหลังย้อมสี ภาพใดคือ basophil ซึ่งหลั่ง histamine",
+    "worm": "ภาพแสดงเซลล์เม็ดเลือดขาวสี่ชนิดหลังย้อมสี ภาพใดคือเซลล์ที่เพิ่มขึ้นมากเมื่อมีพยาธิ และมีแกรนูลติดสีส้ม",
+    "memory": "ภาพแสดงเซลล์เม็ดเลือดขาวสี่ชนิดหลังย้อมสี ภาพใดคือเซลล์ที่จดจำแอนติเจน และพัฒนาเป็นเซลล์ความจำได้",
+}
+
+
+@question_type("biology.posn2568_q62", display_name={"th": "ชนิดของเซลล์เม็ดเลือดขาว"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบภูมิคุ้มกัน")
+class WhiteBloodCells(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WHITE_CELL_PANELS), rng.choice(tuple(WHITE_CELL_STEMS))
+        return _panel(
+            62, WHITE_CELL_STEMS[case], spec, q62.solve(case=case, parts=spec.parts),
+            "ดูจำนวนพูของนิวเคลียสก่อน แล้วดูขนาดและสีของแกรนูล",
+            "ระบบภูมิคุ้มกัน", "ภาพเซลล์เม็ดเลือดขาวสี่ชนิด A ถึง D ท่ามกลางเม็ดเลือดแดง")
+
+
+GRAFT_STEMS = {
+    "kill": "ภาพแสดงเซลล์ของผู้รับการปลูกถ่ายอวัยวะสี่แบบ ภาพใดคือเซลล์ที่จดจำ MHC แล้วทำลายเซลล์ของอวัยวะโดยตรง",
+    "help": "ภาพแสดงเซลล์ของผู้รับการปลูกถ่ายอวัยวะสี่แบบ ภาพใดคือเซลล์ที่จดจำ MHC แล้วหลั่ง cytokine กระตุ้นเซลล์อื่น",
+    "body": "ภาพแสดงเซลล์ของผู้รับการปลูกถ่ายอวัยวะสี่แบบ ภาพใดคือเซลล์ที่หลั่งแอนติบอดี",
+    "eat": "ภาพแสดงเซลล์ของผู้รับการปลูกถ่ายอวัยวะสี่แบบ ภาพใดกำลังจับกินชิ้นส่วนเซลล์",
+}
+
+
+@question_type("biology.posn2568_q63", display_name={"th": "การปฏิเสธอวัยวะที่ปลูกถ่าย"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบภูมิคุ้มกัน")
+class GraftAttack(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GRAFT_PANELS), rng.choice(tuple(GRAFT_STEMS))
+        return _panel(
+            63, GRAFT_STEMS[case], spec, q63.solve(case=case, parts=spec.parts),
+            "T cell ใช้ตัวรับบนผิวเซลล์จับกับ MHC โดยตรง",
+            "ระบบภูมิคุ้มกัน", "ภาพเซลล์ภูมิคุ้มกันสี่แบบ A ถึง D กับเซลล์ของอวัยวะที่ปลูกถ่าย")
+
+
+ALLERGY_STEMS = {
+    "last": "ภาพแสดงการเกิดภูมิแพ้ต่อสารก่อภูมิแพ้ชนิดหนึ่ง หมายเลขไม่ได้เรียงตามลำดับ หมายเลขใดทำให้จาม น้ำมูกไหล และตาแดง",
+    "first": "ภาพแสดงการเกิดภูมิแพ้ต่อสารก่อภูมิแพ้ชนิดหนึ่ง หมายเลขไม่ได้เรียงตามลำดับ หมายเลขใดเกิดขึ้นก่อน เมื่อได้รับสารก่อภูมิแพ้ครั้งแรก",
+    "arm": "ภาพแสดงการเกิดภูมิแพ้ต่อสารก่อภูมิแพ้ชนิดหนึ่ง หมายเลขไม่ได้เรียงตามลำดับ หมายเลขใดคือขั้นที่ IgE เกาะบน mast cell โดยยังไม่มีอาการ",
+    "again": "ภาพแสดงการเกิดภูมิแพ้ต่อสารก่อภูมิแพ้ชนิดหนึ่ง หมายเลขไม่ได้เรียงตามลำดับ หมายเลขใดคือขั้นที่ได้รับสารก่อภูมิแพ้อีกครั้ง และสารนั้นจับกับ IgE บน mast cell",
+}
+
+
+@question_type("biology.posn2568_q64", display_name={"th": "ขั้นตอนการเกิดภูมิแพ้"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบภูมิคุ้มกัน")
+class AllergySteps(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ALLERGY_PLATES), rng.choice(tuple(ALLERGY_STEMS))
+        return _numbered(
+            64, ALLERGY_STEMS[case], spec, q64.solve(case=case, parts=spec.parts),
+            "IgE ต้องถูกสร้างและเกาะบน mast cell ก่อน จึงจะเกิดอาการเมื่อได้รับสารซ้ำ",
+            "ระบบภูมิคุ้มกัน", "ภาพสี่ขั้นของการเกิดภูมิแพ้ มีหมายเลข 1 ถึง 4 แสดง IgE และ mast cell")
+
+
+NEPHRON_PART_STEMS = {
+    "loop": "ภาพแสดงหน่วยไตของคน ยาที่ยับยั้งการลำเลียงเกลือที่หมายเลขใด ทำให้ปัสสาวะมากและเจือจาง",
+    "adh": "ภาพแสดงหน่วยไตของคน หมายเลขใดดูดกลับน้ำได้มากขึ้นเมื่อมี ADH",
+    "filter": "ภาพแสดงหน่วยไตของคน หมายเลขใดกรองพลาสมาออกจากเลือด",
+    "sugar": "ภาพแสดงหน่วยไตของคน หมายเลขใดดูดกลับกลูโคสและกรดแอมิโนเกือบทั้งหมด",
+}
+
+
+@question_type("biology.posn2568_q65", display_name={"th": "หน้าที่ของส่วนต่าง ๆ ในหน่วยไต"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบขับถ่าย")
+class NephronParts(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(NEPHRON_PLATES), rng.choice(tuple(NEPHRON_PART_STEMS))
+        return _numbered(
+            65, NEPHRON_PART_STEMS[case], spec, q65.solve(case=case, parts=spec.parts),
+            "ห่วงเฮนเลส่วนขาขึ้นลำเลียงเกลือออก แต่ไม่ยอมให้น้ำผ่าน",
+            "ระบบขับถ่าย", "แผนภาพหน่วยไตในคอร์เทกซ์และเมดัลลา มีหมายเลข 1 ถึง 4")
+
+
+EXCRETORY_STEMS = {
+    "meta": "ภาพแสดงอวัยวะขับถ่ายสี่แบบ ภาพใดรับของเหลวจากช่องว่างลำตัวผ่านปลายเปิดรูปกรวย",
+    "proto": "ภาพแสดงอวัยวะขับถ่ายสี่แบบ ภาพใดคือ protonephridium ซึ่งมีปลายปิดและมีซิเลียโบกพัด",
+    "gut": "ภาพแสดงอวัยวะขับถ่ายสี่แบบ ภาพใดพบในแมลง และส่งของเสียเข้าสู่ทางเดินอาหาร",
+    "press": "ภาพแสดงอวัยวะขับถ่ายสี่แบบ ภาพใดกรองของเหลวโดยใช้ความดันเลือด ในกลุ่มหลอดเลือดฝอย",
+}
+
+
+@question_type("biology.posn2568_q66", display_name={"th": "อวัยวะขับถ่ายของสัตว์"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบขับถ่าย")
+class ExcretoryOrgans(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(EXCRETORY_PANELS), rng.choice(tuple(EXCRETORY_STEMS))
+        return _panel(
+            66, EXCRETORY_STEMS[case], spec, q66.solve(case=case, parts=spec.parts),
+            "ดูปลายด้านรับของเหลวว่าปิด เปิดเป็นกรวย หรือหุ้มหลอดเลือด",
+            "ระบบขับถ่าย", "ภาพอวัยวะขับถ่ายสี่แบบ A ถึง D")
+
+
+WATER_ADH_STEMS = {
+    "dry": "ภาพแสดงท่อรวมของไตและปัสสาวะที่ได้ในสี่ภาวะ ภาพใดเกิดกับคนที่ขาดน้ำดื่มในทะเลทราย",
+    "full": "ภาพแสดงท่อรวมของไตและปัสสาวะที่ได้ในสี่ภาวะ ภาพใดเกิดหลังดื่มน้ำปริมาณมาก",
+    "deaf": "ภาพแสดงท่อรวมของไตและปัสสาวะที่ได้ในสี่ภาวะ ภาพใดเกิดกับคนที่ท่อรวมไม่ตอบสนองต่อ ADH",
+    "normal": "ภาพแสดงท่อรวมของไตและปัสสาวะที่ได้ในสี่ภาวะ ภาพใดเกิดกับคนที่ได้รับน้ำพอดี",
+}
+
+
+@question_type("biology.posn2568_q67", display_name={"th": "ADH กับการรักษาสมดุลน้ำ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบขับถ่าย")
+class WaterAndAdh(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WATER_PANELS), rng.choice(tuple(WATER_ADH_STEMS))
+        return _panel(
+            67, WATER_ADH_STEMS[case], spec, q67.solve(case=case, parts=spec.parts),
+            "ADH ทำให้ท่อรวมดูดกลับน้ำ ให้ดูทั้งจำนวน ADH และปริมาณปัสสาวะ",
+            "ระบบขับถ่าย", "ภาพท่อรวมของไตสี่ภาวะ A ถึง D พร้อมถ้วยปัสสาวะ")
+
+
+NERVE_ROUTE_STEMS = {
+    "rest": "ภาพแสดงวิถีประสาทสั่งการสี่แบบ ภาพใดทำให้หัวใจเต้นช้าลง โดยใช้สารสื่อประสาทชนิดเดียวกันทั้งสองจุด",
+    "alert": "ภาพแสดงวิถีประสาทสั่งการสี่แบบ ภาพใดคือประสาท sympathetic ที่ทำให้หัวใจเต้นเร็วขึ้น",
+    "gland": "ภาพแสดงวิถีประสาทสั่งการสี่แบบ ภาพใดหลั่งสารเข้าสู่กระแสเลือด เพื่อตอบสนองต่อความเครียดระยะสั้น",
+    "will": "ภาพแสดงวิถีประสาทสั่งการสี่แบบ ภาพใดควบคุมกล้ามเนื้อโครงร่าง โดยใช้เซลล์ประสาทเพียงเซลล์เดียว",
+}
+
+
+@question_type("biology.posn2568_q68", display_name={"th": "วิถีประสาทสั่งการและสารสื่อประสาท"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาทและอวัยวะรับความรู้สึก")
+class NerveRoutes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ROUTE_PANELS), rng.choice(tuple(NERVE_ROUTE_STEMS))
+        return _panel(
+            68, NERVE_ROUTE_STEMS[case], spec, q68.solve(case=case, parts=spec.parts),
+            "ดูความยาวของเส้นประสาทก่อนปมประสาท และสีของสารที่ปลายทาง",
+            "ระบบประสาทและอวัยวะรับความรู้สึก", "ภาพวิถีประสาทสี่แบบ A ถึง D จากเซลล์ประสาทถึงอวัยวะ")
+
+
+EYE_STEMS = {
+    "colour": "ภาพแสดงนัยน์ตาคนตัดตามยาว หมายเลขใดสะสมสารสีที่ทำให้ตาแต่ละคนมีสีต่างกัน",
+    "sharp": "ภาพแสดงนัยน์ตาคนตัดตามยาว หมายเลขใดมีเซลล์รูปกรวยหนาแน่น แต่ไม่มีเซลล์รูปแท่ง",
+    "blind": "ภาพแสดงนัยน์ตาคนตัดตามยาว หมายเลขใดไม่มีเซลล์รับแสง เพราะเป็นทางออกของเส้นประสาท",
+    "old": "ภาพแสดงนัยน์ตาคนตัดตามยาว หมายเลขใดยืดหยุ่นน้อยลงเมื่ออายุมาก ทำให้มองใกล้ไม่ชัด",
+}
+
+
+@question_type("biology.posn2568_q69", display_name={"th": "ส่วนประกอบของนัยน์ตา"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาทและอวัยวะรับความรู้สึก")
+class EyeParts(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(EYE_PLATES), rng.choice(tuple(EYE_STEMS))
+        return _numbered(
+            69, EYE_STEMS[case], spec, q69.solve(case=case, parts=spec.parts),
+            "แสงผ่านกระจกตา ช่องม่านตา เลนส์ แล้วตกบนจอตา",
+            "ระบบประสาทและอวัยวะรับความรู้สึก", "ภาพนัยน์ตาตัดตามยาว แสงเข้าทางซ้าย มีหมายเลข 1 ถึง 4")
+
+
+RECEPTOR_CELL_STEMS = {
+    "mechano": "ภาพแสดงเซลล์รับความรู้สึกหรือปลายประสาทสี่แบบ ภาพใดคือ mechanoreceptor",
+    "chemo": "ภาพแสดงเซลล์รับความรู้สึกหรือปลายประสาทสี่แบบ ภาพใดคือ chemoreceptor",
+    "photo": "ภาพแสดงเซลล์รับความรู้สึกหรือปลายประสาทสี่แบบ ภาพใดคือ photoreceptor",
+    "thermo": "ภาพแสดงเซลล์รับความรู้สึกหรือปลายประสาทสี่แบบ ภาพใดคือ thermoreceptor",
+}
+
+
+@question_type("biology.posn2568_q70", display_name={"th": "ชนิดของตัวรับความรู้สึก"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาทและอวัยวะรับความรู้สึก")
+class ReceptorCells(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(RECEPTOR_PANELS), rng.choice(tuple(RECEPTOR_CELL_STEMS))
+        return _panel(
+            70, RECEPTOR_CELL_STEMS[case], spec, q70.solve(case=case, parts=spec.parts),
+            "ดูสิ่งเร้าที่มาถึงเซลล์ เช่น แรง สารเคมี แสง หรือความร้อน",
+            "ระบบประสาทและอวัยวะรับความรู้สึก", "ภาพเซลล์รับความรู้สึกสี่แบบ A ถึง D พร้อมสิ่งเร้า")
