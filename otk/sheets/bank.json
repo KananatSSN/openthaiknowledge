@@ -35786,7 +35786,8 @@
    "pages": 12,
    "text_chars": 14122,
    "layout": "numbered",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Second copy of 3574 (set B, English, ASMOPSS ม.6 2569); the paper is digested as asmopss3568_math. Its key gives one answer (238.8) for item 24"
   },
   {
    "path": "mathematics/level/secondary-6/29885-ASMOPSS-2569-.6-A.pdf",
@@ -35797,7 +35798,8 @@
    "text_chars": 14316,
    "layout": "numbered",
    "glyph_damage": 103,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Second copy of 3568 (set A, ASMOPSS ม.6 2569), digested as asmopss3568_math. Its key gives one answer (238.8) for item 24"
   },
   {
    "path": "mathematics/level/secondary-6/30662-6-2568.pdf",
@@ -35965,6 +35967,9 @@
    "text_chars": 9644,
    "layout": "numbered",
    "glyph_damage": 93,
+   "items": 25,
+   "sheet_id": "asmopss3545_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -35975,7 +35980,8 @@
    "pages": 9,
    "text_chars": 9516,
    "layout": "numbered",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Set B: the English version of 3545 (ASMOPSS ม.6 2567), which is digested as asmopss3545_math"
   },
   {
    "path": "mathematics/level/secondary-6/3547-ASMOPSS-2568-.6-B.pdf",
@@ -35985,7 +35991,8 @@
    "pages": 9,
    "text_chars": 9549,
    "layout": "numbered",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Set B: the English version of 3548 (ASMOPSS ม.6 2568), which is digested as asmopss3548_math"
   },
   {
    "path": "mathematics/level/secondary-6/3548-ASMOPSS-2568-.6-A.pdf",
@@ -35995,6 +36002,9 @@
    "pages": 9,
    "text_chars": 9412,
    "layout": "numbered",
+   "items": 25,
+   "sheet_id": "asmopss3548_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -36006,6 +36016,9 @@
    "text_chars": 14323,
    "layout": "numbered",
    "glyph_damage": 103,
+   "items": 25,
+   "sheet_id": "asmopss3568_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -36016,7 +36029,8 @@
    "pages": 12,
    "text_chars": 14126,
    "layout": "numbered",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Set B: the English version of 3568 (ASMOPSS ม.6 2569), which is digested as asmopss3568_math"
   },
   {
    "path": "mathematics/level/secondary-6/4-A-Level-1-2568.pdf",

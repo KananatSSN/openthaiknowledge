@@ -4402,3 +4402,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Every parsed stem and option was compared with the typed transcript; both papers match exactly.
 - Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
 - Next in `secondary-6/`: the ASMOPSS ม.6 papers (`3545`–`3548`, `3568`, `3574`; `29884` and `29885` have the same sizes as `3574` and `3568`). The A-Level and วิชาสามัญ files still "new" there look like other editions of sittings already green; compare before digesting any.
+
+### ASMOPSS ม.6, พ.ศ. 2567–2569 (`3545`, `3548`, `3568`; 75 questions, all green)
+
+- National round, 25 answers to fill in; items 21–25 are in English. Set A (Thai) is digested. Set B of each year (`3546`, `3547`, `3574`) is the same paper in English, and `29885`/`29884` are second copies of the 2569 files; those five are `ignored`.
+- **Key**: it agrees on all of 2569. The solvers differ from it on 2567/3, 6, 8, 10, 20, 21 and 2568/6, 9; sets A and B print those questions alike, and the reason is in each item's `note`.
+- 2568/3: the functional equation contradicts itself; 753 follows from y = 1, the intended way.
+- Knowledge: `sheet_digestion_asmopss_m6.py` (claims) and `sheet_digestion_asmopss_m6_sheets.py` (`sheet.json`); no new units or sets.
+- Next in `secondary-6/`: the O-NET ม.6 scans and collections and the Entrance scans of 2547–2550 and 2558. The A-Level and วิชาสามัญ files still "new" there look like other editions of sittings already green; compare before digesting any. Otherwise go on to `upper-secondary/` and the lower levels.
