@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเคลื่อนที่ของสัตว์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.animals_that_push_against_water_inside.procedure",
+      "kind": "procedure",
+      "title": "โครงร่างที่ใช้ในการเคลื่อนที่",
+      "statement": "ไส้เดือนดิน แมงกะพรุน และปลิงทะเลใช้แรงดันของของเหลวในร่างกายเป็นโครงร่าง กุ้งมังกรใช้โครงร่างภายนอกที่แข็ง",
+      "steps": [
+        "ระบุสัตว์",
+        "ดูว่ามีเปลือกแข็งหรือไม่",
+        "ดูวิธีเคลื่อนที่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 99
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q99"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

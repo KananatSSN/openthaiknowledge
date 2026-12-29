@@ -10,6 +10,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import mover_diagrams as mover
+from otk.sets._support import summons_diagrams as summons
 from otk.sets._support import kinship_diagrams as kinship
 from otk.sets._support import progeny_diagrams as progeny
 from otk.sets._support import meadow_diagrams as meadow
@@ -30,7 +32,7 @@ from otk.sets._support import carbon_diagrams as carbon
 from otk.sets._support import onset_diagrams as onset
 from otk.sets.biology.olympiad import posn2567 as sets
 
-NUMBERS = tuple(range(1, 91))
+NUMBERS = tuple(range(1, 101))
 FAMILIES = (carbon.ROAD_PLATES, carbon.ACID_PANELS, carbon.LEDGER_PANELS,
             carbon.CHANGE_PLATES, carbon.POLYMER_PANELS, onset.DIVIDING_PANELS,
             onset.ORGANELLE_PANELS, onset.CHROMOSOME_PANELS, onset.BOND_PANELS,
@@ -66,7 +68,11 @@ FAMILIES = (carbon.ROAD_PLATES, carbon.ACID_PANELS, carbon.LEDGER_PANELS,
             kinship.GENE_PANELS, kinship.PARENT_PANELS, kinship.BLOOD_PANELS,
             kinship.ISLAND_PANELS, kinship.POOL_PANELS, progeny.IDEA_PANELS,
             progeny.GAMETE_PANELS, progeny.LOBE_PANELS, progeny.FLOWER_CROSS_PANELS,
-            progeny.RABBIT_PANELS)
+            progeny.RABBIT_PANELS,
+            mover.ROW_PLATES, mover.RECESSIVE_PANELS, mover.MUSCLE_PLATES,
+            mover.SOFT_PANELS, mover.JOINT_PANELS, summons.TARGET_PANELS,
+            summons.SETOFF_PANELS, summons.TEST_PANELS, summons.LIVER_PANELS,
+            summons.ORGAN_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.DIVIDING_STEMS, 2: sets.ORGANELLE_STEMS, 3: sets.ROAD_STEMS,
@@ -104,7 +110,11 @@ PANEL_STEMS = {1: sets.DIVIDING_STEMS, 2: sets.ORGANELLE_STEMS, 3: sets.ROAD_STE
                81: sets.IDEA_STEMS, 82: sets.GAMETE_STEMS, 83: sets.LOBE_STEMS,
                84: sets.GENE_STEMS, 85: sets.PARENT_STEMS, 86: sets.FLOWER_CROSS_STEMS,
                87: sets.RABBIT_STEMS, 88: sets.BLOOD_STEMS, 89: sets.ISLAND_STEMS,
-               90: sets.POOL_STEMS}
+               90: sets.POOL_STEMS,
+               91: sets.ROW_STEMS, 92: sets.RECESSIVE_STEMS, 93: sets.TARGET_STEMS,
+               94: sets.SETOFF_STEMS, 95: sets.TEST_STEMS, 96: sets.LIVER_STEMS,
+               97: sets.ALTITUDE_STEMS, 98: sets.MUSCLE_STEMS, 99: sets.SOFT_STEMS,
+               100: sets.JOINT_STEMS}
 
 
 def solver(n):
@@ -418,3 +428,33 @@ def test_the_kinship_and_progeny_plates_draw_what_the_solvers_say():
     assert all(solver(88).kinds(pair) == kinship.blood_kinds(name) for name, pair in kinship.BLOOD.items())
     assert solver(89).FACTS == kinship.ISLANDS
     assert solver(90).FACTS == kinship.POOLS
+    assert shown(91) == "nearest"  # ข
+    assert shown(92) == "tenth"  # ข
+    assert shown(93) == "two_makers"  # ข
+    assert shown(94) == "hormone"  # ก
+    assert shown(95) == "thyroid_weak"  # ก
+    assert shown(96) == "glucagon"  # ค
+    assert shown(97) == "kidney"  # ก
+    assert shown(98) == "store"  # ข
+    assert shown(99) == "lobster"  # ง
+    assert shown(100) == "ball"  # ง
+    assert solver(91).paper() == ["ข"]
+    assert solver(92).paper() == ["ข"]
+    assert solver(98).paper() == ["ข"]
+    assert solver(99).paper() == ["ง"]
+
+
+def test_the_mover_and_summons_plates_draw_what_the_solvers_say():
+    assert solver(91).FACTS == {name: mover.differences(name) for name in mover.ROWS}
+    assert all(len(letters) == len(mover.STANDARD) for letters in mover.ROWS.values())
+    assert solver(92).FACTS == mover.RECESSIVES
+    assert solver(93).FACTS == summons.TARGETS
+    assert solver(94).FACTS == summons.TRIGGERS
+    assert solver(95).FACTS == summons.TESTS
+    assert summons.verdict("thyroid_weak") == ("thyroid", "too little") and summons.verdict("pituitary_wild") == ("pituitary", "too much")
+    assert summons.verdict("thyroid_wild") == ("thyroid", "too much") and summons.verdict("pituitary_weak") == ("pituitary", "too little")
+    assert solver(96).FACTS == summons.LIVER
+    assert solver(97).FACTS == summons.ORGANS
+    assert solver(98).FACTS == mover.MUSCLE
+    assert solver(99).FACTS == mover.SOFT
+    assert {name: axes for name, (axes, _) in solver(100).FACTS.items()} == mover.JOINTS

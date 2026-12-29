@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.hormones_need_a_fitting_receptor.procedure",
+      "kind": "procedure",
+      "title": "ฮอร์โมนกับตัวรับ",
+      "statement": "ฮอร์โมนทุกชนิดต้องจับกับตัวรับที่พอดีกัน ตัวรับอาจอยู่ที่ผิวเซลล์หรือในเซลล์ ฮอร์โมนบางชนิดสร้างจากอวัยวะมากกว่าหนึ่งแห่ง",
+      "steps": [
+        "หาตัวรับ",
+        "เทียบรูปร่าง",
+        "ดูแหล่งที่สร้าง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 93
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q93"
+      ],
+      "note": "Somatostatin, from the hypothalamus and the pancreas, is the model for the first picture."
+    }
+  ]
+}

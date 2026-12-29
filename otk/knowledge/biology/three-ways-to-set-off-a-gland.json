@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.three_ways_to_set_off_a_gland.procedure",
+      "kind": "procedure",
+      "title": "สิ่งเร้าที่กระตุ้นการหลั่งฮอร์โมน",
+      "statement": "ต่อมไร้ท่อถูกกระตุ้นได้ด้วยฮอร์โมนอื่น เช่น TSH ด้วยระดับสารในเลือด เช่น กลูโคส หรือด้วยเส้นประสาท เช่น ต่อมหมวกไตส่วนใน",
+      "steps": [
+        "หาต่อมในภาพ",
+        "ดูสิ่งที่ไปถึงต่อม",
+        "จับคู่กับชนิดสิ่งเร้า"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 94
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q94"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

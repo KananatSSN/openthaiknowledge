@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.kidney_calls_for_red_cells.procedure",
+      "kind": "procedure",
+      "title": "อวัยวะที่ตอบสนองต่อออกซิเจนต่ำ",
+      "statement": "เมื่อออกซิเจนในเลือดต่ำ ไตหลั่งอีริโทรพอยอิติน ไปกระตุ้นไขกระดูกให้สร้างเม็ดเลือดแดงมากขึ้น",
+      "steps": [
+        "ระบุอวัยวะ",
+        "ดูสิ่งที่ออกมา",
+        "จับคู่กับหน้าที่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 97
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q97"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

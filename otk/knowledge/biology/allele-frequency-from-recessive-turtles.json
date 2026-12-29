@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "วิวัฒนาการของประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.allele_frequency_from_recessive_turtles.procedure",
+      "kind": "procedure",
+      "title": "ความถี่แอลลีลในสมดุลฮาร์ดี-ไวน์เบิร์ก",
+      "statement": "ในสมดุลฮาร์ดี-ไวน์เบิร์ก สัดส่วนของ aa เท่ากับ q² ดังนั้น q เท่ากับรากที่สองของสัดส่วนนั้น และ p = 1 − q",
+      "steps": [
+        "หาสัดส่วนของ aa",
+        "ถอดรากที่สอง",
+        "ลบออกจาก 1"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 92
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q92"
+      ],
+      "note": "The four populations are invented so the counts are whole numbers."
+    }
+  ]
+}

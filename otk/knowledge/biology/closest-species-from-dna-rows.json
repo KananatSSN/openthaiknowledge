@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "วิวัฒนาการของประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.closest_species_from_dna_rows.procedure",
+      "kind": "procedure",
+      "title": "ลำดับเบสกับความใกล้ชิดทางวิวัฒนาการ",
+      "statement": "สปีชีส์ที่ใกล้ชิดกันมีลำดับเบสต่างกันน้อยตำแหน่ง เพราะแยกจากบรรพบุรุษร่วมกันมาไม่นาน",
+      "steps": [
+        "เทียบเบสตำแหน่งเดียวกัน",
+        "นับตำแหน่งที่ต่าง",
+        "เลือกค่าที่น้อยที่สุด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 91
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q91"
+      ],
+      "note": "The rows in our plate are invented; only the paper's opening letters are used to check its answer."
+    }
+  ]
+}

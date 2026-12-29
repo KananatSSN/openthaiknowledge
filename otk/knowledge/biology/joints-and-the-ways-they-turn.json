@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเคลื่อนที่ของสัตว์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.joints_and_the_ways_they_turn.procedure",
+      "kind": "procedure",
+      "title": "รูปแบบของข้อต่อ",
+      "statement": "ข้อต่อแบบลูกกลมในเบ้าเคลื่อนไหวได้หลายทิศ แบบบานพับงอได้แนวเดียว แบบเดือยหมุนรอบแกน แบบสไลด์เลื่อนผ่านกัน",
+      "steps": [
+        "ดูรูปร่างผิวข้อต่อ",
+        "นับทิศของลูกศร",
+        "จับคู่กับตัวอย่าง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 100
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q100"
+      ],
+      "note": "Drawn as simple shapes, not as particular bones."
+    }
+  ]
+}

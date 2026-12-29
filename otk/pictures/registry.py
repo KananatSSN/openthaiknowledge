@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import mover_diagrams as mover
+from otk.sets._support import summons_diagrams as summons
 from otk.sets._support import kinship_diagrams as kinship
 from otk.sets._support import progeny_diagrams as progeny
 from otk.sets._support import meadow_diagrams as meadow
@@ -757,6 +759,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (progeny.LOBE_PANELS, "progeny_pictures:make_hair_and_lobes"),
     (progeny.FLOWER_CROSS_PANELS, "progeny_pictures:make_four_oclock_crosses"),
     (progeny.RABBIT_PANELS, "progeny_pictures:make_rabbit_coat_crosses"),
+    # rows of DNA, counts of recessive turtles, a muscle fibre, soft bodies and joints: mover_pictures.py
+    (mover.ROW_PLATES, "mover_pictures:make_dna_letter_rows"),
+    (mover.RECESSIVE_PANELS, "mover_pictures:make_recessive_counts"),
+    (mover.MUSCLE_PLATES, "mover_pictures:make_calcium_store"),
+    (mover.SOFT_PANELS, "mover_pictures:make_soft_body_moves"),
+    (mover.JOINT_PANELS, "mover_pictures:make_joint_shapes"),
+    # hormones and their receptors, what sets glands off, thyroid tests, the liver and thin air: summons_pictures.py
+    (summons.TARGET_PANELS, "summons_pictures:make_hormone_targets"),
+    (summons.SETOFF_PANELS, "summons_pictures:make_gland_triggers"),
+    (summons.TEST_PANELS, "summons_pictures:make_thyroid_blood_tests"),
+    (summons.LIVER_PANELS, "summons_pictures:make_liver_signals"),
+    (summons.ORGAN_PANELS, "summons_pictures:make_altitude_organs"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

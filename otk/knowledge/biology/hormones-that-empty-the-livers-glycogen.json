@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.hormones_that_empty_the_livers_glycogen.procedure",
+      "kind": "procedure",
+      "title": "ฮอร์โมนกับการควบคุมกลูโคสที่ตับ",
+      "statement": "กลูคากอนและเอพิเนฟรินกระตุ้นตับให้สลายไกลโคเจนเป็นกลูโคส อินซูลินกระตุ้นการสร้างไกลโคเจน คอร์ติซอลกระตุ้นการสร้างกลูโคสจากกรดแอมิโน",
+      "steps": [
+        "ระบุต่อม",
+        "ดูสารตั้งต้นในเซลล์ตับ",
+        "ดูสารที่ได้"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 96
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q96"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

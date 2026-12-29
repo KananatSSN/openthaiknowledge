@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.reading_thyroxine_and_tsh_together.procedure",
+      "kind": "procedure",
+      "title": "ผลเลือดไทรอกซินและ TSH",
+      "statement": "ไทรอกซินยับยั้ง TSH แบบย้อนกลับ ถ้าสองค่าสวนทางกัน ความผิดปกติอยู่ที่ต่อมไทรอยด์ ถ้าไปทางเดียวกัน อยู่ที่ต่อมใต้สมอง",
+      "steps": [
+        "อ่านระดับไทรอกซิน",
+        "อ่านระดับ TSH",
+        "ดูว่าสวนทางหรือไปทางเดียวกัน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 95
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q95"
+      ],
+      "note": "Levels are model values. For learning feedback only, not for diagnosis."
+    }
+  ]
+}

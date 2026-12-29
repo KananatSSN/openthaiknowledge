@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเคลื่อนที่ของสัตว์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.calcium_that_starts_a_contraction.procedure",
+      "kind": "procedure",
+      "title": "แคลเซียมกับการหดตัวของกล้ามเนื้อ",
+      "statement": "สัญญาณไฟฟ้าทำให้ sarcoplasmic reticulum ปล่อย Ca²⁺ ซึ่งจับกับโปรตีนบนเส้นใยบาง หัวไมโอซินจึงเกาะ สลาย ATP และดึงเส้นใยบาง",
+      "steps": [
+        "หาถุงเก็บ Ca²⁺",
+        "ตาม Ca²⁺ ไปยังเส้นใยบาง",
+        "ดูหัวไมโอซิน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 98
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q98"
+      ],
+      "note": "Drawn as one schematic; not to scale."
+    }
+  ]
+}

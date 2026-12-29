@@ -59,6 +59,12 @@ from otk.sets._support.kinship_diagrams import (
 from otk.sets._support.progeny_diagrams import (
     FLOWER_CROSS_PANELS, GAMETE_PANELS, IDEA_PANELS, LOBE_PANELS, RABBIT_PANELS,
 )
+from otk.sets._support.mover_diagrams import (
+    JOINT_PANELS, MUSCLE_PLATES, RECESSIVE_PANELS, ROW_PLATES, SOFT_PANELS,
+)
+from otk.sets._support.summons_diagrams import (
+    LIVER_PANELS, ORGAN_PANELS, SETOFF_PANELS, TARGET_PANELS, TEST_PANELS,
+)
 from otk.sheets.posn2567_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -69,6 +75,7 @@ from otk.sheets.posn2567_biology import (
     q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
     q71, q72, q73, q74, q75, q76, q77, q78, q79, q80,
     q81, q82, q83, q84, q85, q86, q87, q88, q89, q90,
+    q91, q92, q93, q94, q95, q96, q97, q98, q99, q100,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1821,3 +1828,193 @@ class GenePoolChanges(_Base):
             90, POOL_STEMS[case], spec, q90.solve(case=case, parts=spec.parts),
             "ดูว่าการเปลี่ยนแปลงส่งต่อไปถึงลูกได้หรือไม่",
             "วิวัฒนาการของประชากร", "ภาพเหตุการณ์ในประชากรด้วงสี่ภาพ A ถึง D")
+
+
+ROW_STEMS = {
+    "close": "ภาพแสดงลำดับเบสช่วงเดียวกันของห้าสปีชีส์ แถวบนสุด (★) เป็นแถวอ้างอิง หมายเลขใดใกล้ชิดกับแถวอ้างอิงมากที่สุด",
+    "distant": "ภาพแสดงลำดับเบสช่วงเดียวกันของห้าสปีชีส์ แถวบนสุด (★) เป็นแถวอ้างอิง หมายเลขใดห่างจากแถวอ้างอิงมากที่สุด",
+    "three": "ภาพแสดงลำดับเบสช่วงเดียวกันของห้าสปีชีส์ แถวบนสุด (★) เป็นแถวอ้างอิง หมายเลขใดต่างจากแถวอ้างอิง 3 ตำแหน่ง",
+    "six": "ภาพแสดงลำดับเบสช่วงเดียวกันของห้าสปีชีส์ แถวบนสุด (★) เป็นแถวอ้างอิง หมายเลขใดต่างจากแถวอ้างอิง 6 ตำแหน่ง",
+}
+
+
+@question_type("biology.posn2567_q91", display_name={"th": "ลำดับเบสกับความใกล้ชิดทางวิวัฒนาการ"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการของประชากร")
+class DnaLetterRows(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ROW_PLATES), rng.choice(tuple(ROW_STEMS))
+        return _numbered(
+            91, ROW_STEMS[case], spec, q91.solve(case=case, parts=spec.parts),
+            "เทียบทีละกลุ่ม 5 เบส แล้วนับตำแหน่งที่ต่างกัน",
+            "วิวัฒนาการของประชากร", "ภาพลำดับเบสห้าแถว มีหมายเลข 1 ถึง 4")
+
+
+RECESSIVE_STEMS = {
+    "q1": "ภาพแสดงเต่าทะเลสี่ประชากร ประชากรละ 100 ตัว ซึ่งอยู่ในสมดุลฮาร์ดี-ไวน์เบิร์ก ภาพใดมีความถี่ของแอลลีล a เท่ากับ 0.1",
+    "q2": "ภาพแสดงเต่าทะเลสี่ประชากร ประชากรละ 100 ตัว ซึ่งอยู่ในสมดุลฮาร์ดี-ไวน์เบิร์ก ภาพใดมีความถี่ของแอลลีล a เท่ากับ 0.2",
+    "p7": "ภาพแสดงเต่าทะเลสี่ประชากร ประชากรละ 100 ตัว ซึ่งอยู่ในสมดุลฮาร์ดี-ไวน์เบิร์ก ภาพใดมีความถี่ของแอลลีล A เท่ากับ 0.7",
+    "p6": "ภาพแสดงเต่าทะเลสี่ประชากร ประชากรละ 100 ตัว ซึ่งอยู่ในสมดุลฮาร์ดี-ไวน์เบิร์ก ภาพใดมีความถี่ของแอลลีล A เท่ากับ 0.6",
+}
+
+
+@question_type("biology.posn2567_q92", display_name={"th": "ความถี่แอลลีลในสมดุลฮาร์ดี-ไวน์เบิร์ก"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการของประชากร")
+class RecessiveCounts(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(RECESSIVE_PANELS), rng.choice(tuple(RECESSIVE_STEMS))
+        return _panel(
+            92, RECESSIVE_STEMS[case], spec, q92.solve(case=case, parts=spec.parts),
+            "สัดส่วนของ aa เท่ากับ q² จึงถอดรากที่สองเพื่อหา q",
+            "วิวัฒนาการของประชากร", "ภาพเต่าทะเล 100 ตัวสี่ประชากร A ถึง D")
+
+
+TARGET_STEMS = {
+    "makers": "ภาพแสดงการทำงานของฮอร์โมนสี่แบบ ภาพใดแสดงฮอร์โมนชนิดเดียว ที่สร้างได้จากอวัยวะมากกว่าหนึ่งแห่ง",
+    "steroid": "ภาพแสดงการทำงานของฮอร์โมนสี่แบบ ภาพใดฮอร์โมนผ่านเยื่อหุ้มเซลล์ไปจับกับตัวรับภายในเซลล์",
+    "peptide": "ภาพแสดงการทำงานของฮอร์โมนสี่แบบ ภาพใดฮอร์โมนจับกับตัวรับที่ผิวเซลล์",
+    "silent": "ภาพแสดงการทำงานของฮอร์โมนสี่แบบ ภาพใดเซลล์ไม่ตอบสนองต่อฮอร์โมนนี้",
+}
+
+
+@question_type("biology.posn2567_q93", display_name={"th": "ฮอร์โมนกับตัวรับ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class HormoneTargets(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TARGET_PANELS), rng.choice(tuple(TARGET_STEMS))
+        return _panel(
+            93, TARGET_STEMS[case], spec, q93.solve(case=case, parts=spec.parts),
+            "ดูว่ารูปร่างของฮอร์โมนพอดีกับตัวรับหรือไม่ และตัวรับอยู่ที่ใด",
+            "ระบบต่อมไร้ท่อ", "ภาพการทำงานของฮอร์โมนสี่ภาพ A ถึง D")
+
+
+SETOFF_STEMS = {
+    "chain": "ภาพแสดงสิ่งที่กระตุ้นให้ต่อมไร้ท่อหลั่งฮอร์โมนสี่แบบ ภาพใดต่อมถูกกระตุ้นด้วยฮอร์โมนจากต่อมอื่น",
+    "sugar": "ภาพแสดงสิ่งที่กระตุ้นให้ต่อมไร้ท่อหลั่งฮอร์โมนสี่แบบ ภาพใดต่อมถูกกระตุ้นด้วยระดับสารในเลือดโดยตรง",
+    "fright": "ภาพแสดงสิ่งที่กระตุ้นให้ต่อมไร้ท่อหลั่งฮอร์โมนสี่แบบ ภาพใดต่อมหลั่งฮอร์โมนทันทีที่ได้รับสัญญาณประสาท เมื่อร่างกายตกใจ",
+    "night": "ภาพแสดงสิ่งที่กระตุ้นให้ต่อมไร้ท่อหลั่งฮอร์โมนสี่แบบ ภาพใดแสดงการหลั่งเมลาโทนินของต่อมไพเนียล",
+}
+
+
+@question_type("biology.posn2567_q94", display_name={"th": "สิ่งเร้าที่กระตุ้นการหลั่งฮอร์โมน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class GlandTriggers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SETOFF_PANELS), rng.choice(tuple(SETOFF_STEMS))
+        return _panel(
+            94, SETOFF_STEMS[case], spec, q94.solve(case=case, parts=spec.parts),
+            "ดูว่าสิ่งที่ไปถึงต่อมเป็นฮอร์โมน น้ำตาลในเลือด หรือเส้นประสาท",
+            "ระบบต่อมไร้ท่อ", "ภาพการกระตุ้นต่อมไร้ท่อสี่ภาพ A ถึง D")
+
+
+TEST_STEMS = {
+    "weak": "กราฟแสดงระดับฮอร์โมนในเลือดของผู้ป่วยสี่คน เทียบกับระดับปกติ ภาพใดต่อมไทรอยด์ทำงานต่ำ แต่ต่อมใต้สมองยังปกติ",
+    "calling": "กราฟแสดงระดับฮอร์โมนในเลือดของผู้ป่วยสี่คน เทียบกับระดับปกติ ภาพใดไทรอกซินต่ำเพราะต่อมใต้สมองหลั่ง TSH น้อย",
+    "over": "กราฟแสดงระดับฮอร์โมนในเลือดของผู้ป่วยสี่คน เทียบกับระดับปกติ ภาพใดต่อมไทรอยด์สร้างฮอร์โมนมากเอง จน TSH ถูกยับยั้ง",
+    "driven": "กราฟแสดงระดับฮอร์โมนในเลือดของผู้ป่วยสี่คน เทียบกับระดับปกติ ภาพใดไทรอกซินสูงเพราะต่อมใต้สมองหลั่ง TSH มากเกินไป",
+}
+
+
+@question_type("biology.posn2567_q95", display_name={"th": "ผลเลือดไทรอกซินและ TSH"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class ThyroidBloodTests(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TEST_PANELS), rng.choice(tuple(TEST_STEMS))
+        return _panel(
+            95, TEST_STEMS[case], spec, q95.solve(case=case, parts=spec.parts),
+            "ไทรอกซินยับยั้ง TSH ถ้าสองค่าสวนทางกัน ต้นเหตุอยู่ที่ต่อมไทรอยด์",
+            "ระบบต่อมไร้ท่อ", "กราฟระดับไทรอกซินและ TSH ของผู้ป่วยสี่คน A ถึง D")
+
+
+LIVER_STEMS = {
+    "hungry": "ภาพแสดงผลของฮอร์โมนสี่ชนิดต่อเซลล์ตับ ภาพใดคือกลูคากอนจากตับอ่อน",
+    "scared": "ภาพแสดงผลของฮอร์โมนสี่ชนิดต่อเซลล์ตับ ภาพใดคือเอพิเนฟรินจากต่อมหมวกไตส่วนใน",
+    "fed": "ภาพแสดงผลของฮอร์โมนสี่ชนิดต่อเซลล์ตับ ภาพใดคืออินซูลิน ซึ่งช่วยลดน้ำตาลในเลือด",
+    "lasting": "ภาพแสดงผลของฮอร์โมนสี่ชนิดต่อเซลล์ตับ ภาพใดคือคอร์ติซอล ซึ่งช่วยสร้างกลูโคสจากกรดแอมิโน",
+}
+
+
+@question_type("biology.posn2567_q96", display_name={"th": "ฮอร์โมนกับการควบคุมกลูโคสที่ตับ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class LiverSignals(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LIVER_PANELS), rng.choice(tuple(LIVER_STEMS))
+        return _panel(
+            96, LIVER_STEMS[case], spec, q96.solve(case=case, parts=spec.parts),
+            "ดูต่อมที่หลั่ง แล้วดูทิศลูกศรในเซลล์ตับ",
+            "ระบบต่อมไร้ท่อ", "ภาพผลของฮอร์โมนต่อเซลล์ตับสี่ภาพ A ถึง D")
+
+
+ALTITUDE_STEMS = {
+    "signal": "ภาพแสดงอวัยวะสี่ชนิด ที่เกี่ยวข้องกับเม็ดเลือดแดงและออกซิเจน ภาพใดหลั่งฮอร์โมนมากขึ้นเมื่ออยู่บนภูเขาสูง เพื่อกระตุ้นการสร้างเม็ดเลือดแดง",
+    "factory": "ภาพแสดงอวัยวะสี่ชนิด ที่เกี่ยวข้องกับเม็ดเลือดแดงและออกซิเจน ภาพใดเป็นแหล่งสร้างเม็ดเลือดแดงของผู้ใหญ่",
+    "scrap": "ภาพแสดงอวัยวะสี่ชนิด ที่เกี่ยวข้องกับเม็ดเลือดแดงและออกซิเจน ภาพใดทำลายเม็ดเลือดแดงที่หมดอายุ",
+    "air": "ภาพแสดงอวัยวะสี่ชนิด ที่เกี่ยวข้องกับเม็ดเลือดแดงและออกซิเจน ภาพใดรับออกซิเจนเข้าสู่เลือดโดยตรง",
+}
+
+
+@question_type("biology.posn2567_q97", display_name={"th": "อวัยวะที่ตอบสนองต่อออกซิเจนต่ำ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class AltitudeOrgans(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ORGAN_PANELS), rng.choice(tuple(ALTITUDE_STEMS))
+        return _panel(
+            97, ALTITUDE_STEMS[case], spec, q97.solve(case=case, parts=spec.parts),
+            "ดูว่าสิ่งที่ออกจากอวัยวะเป็นฮอร์โมน เม็ดเลือดแดง หรือเศษเซลล์",
+            "ระบบต่อมไร้ท่อ", "ภาพอวัยวะสี่ชนิด A ถึง D")
+
+
+MUSCLE_STEMS = {
+    "leak": "ภาพแสดงส่วนของเซลล์กล้ามเนื้อโครงร่าง จุดสีแดงคือ Ca²⁺ หมายเลขใดคือ sarcoplasmic reticulum ซึ่ง ryanodine ทำให้ Ca²⁺ รั่วออกมา",
+    "bind": "ภาพแสดงส่วนของเซลล์กล้ามเนื้อโครงร่าง จุดสีแดงคือ Ca²⁺ หมายเลขใดคือเส้นใยบางที่ Ca²⁺ มาจับ แล้วเปิดตำแหน่งให้ไมโอซินเกาะ",
+    "pull": "ภาพแสดงส่วนของเซลล์กล้ามเนื้อโครงร่าง จุดสีแดงคือ Ca²⁺ หมายเลขใดสลาย ATP แล้วดึงเส้นใยบาง",
+    "wire": "ภาพแสดงส่วนของเซลล์กล้ามเนื้อโครงร่าง จุดสีแดงคือ Ca²⁺ หมายเลขใดนำสัญญาณไฟฟ้าจากผิวเซลล์เข้าด้านใน",
+}
+
+
+@question_type("biology.posn2567_q98", display_name={"th": "แคลเซียมกับการหดตัวของกล้ามเนื้อ"},
+               level=LEVEL, subject=SUBJECT, topic="การเคลื่อนที่ของสัตว์")
+class CalciumStore(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MUSCLE_PLATES), rng.choice(tuple(MUSCLE_STEMS))
+        return _numbered(
+            98, MUSCLE_STEMS[case], spec, q98.solve(case=case, parts=spec.parts),
+            "ตาม Ca²⁺ จากถุงเก็บลงไปยังเส้นใยบาง",
+            "การเคลื่อนที่ของสัตว์", "ภาพส่วนของเซลล์กล้ามเนื้อ มีหมายเลข 1 ถึง 4")
+
+
+SOFT_STEMS = {
+    "hard": "ภาพแสดงสัตว์ไม่มีกระดูกสันหลังสี่ชนิด ภาพใดไม่ได้ใช้ hydrostatic skeleton ในการเคลื่อนที่",
+    "rings": "ภาพแสดงสัตว์ไม่มีกระดูกสันหลังสี่ชนิด ภาพใดเคลื่อนที่โดยหดกล้ามเนื้อวง และกล้ามเนื้อตามยาวสลับกันเป็นปล้อง",
+    "bell": "ภาพแสดงสัตว์ไม่มีกระดูกสันหลังสี่ชนิด ภาพใดเคลื่อนที่โดยบีบน้ำออกจากใต้ลำตัวรูปร่ม",
+    "feet": "ภาพแสดงสัตว์ไม่มีกระดูกสันหลังสี่ชนิด ภาพใดเป็นเอไคโนเดิร์มที่มีผนังลำตัวนุ่มและมีทิวบ์ฟีต",
+}
+
+
+@question_type("biology.posn2567_q99", display_name={"th": "โครงร่างที่ใช้ในการเคลื่อนที่"},
+               level=LEVEL, subject=SUBJECT, topic="การเคลื่อนที่ของสัตว์")
+class SoftBodyMoves(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SOFT_PANELS), rng.choice(tuple(SOFT_STEMS))
+        return _panel(
+            99, SOFT_STEMS[case], spec, q99.solve(case=case, parts=spec.parts),
+            "สัตว์ที่มีเปลือกแข็งและขาเป็นข้อใช้โครงร่างภายนอก",
+            "การเคลื่อนที่ของสัตว์", "ภาพสัตว์ไม่มีกระดูกสันหลังสี่ชนิด A ถึง D")
+
+
+JOINT_STEMS = {
+    "free": "ภาพแสดงข้อต่อสี่แบบ ลูกศรคือทิศการเคลื่อนไหว ภาพใดเคลื่อนไหวได้อิสระในหลายทิศทาง เช่น ข้อต่อสะโพก",
+    "elbow": "ภาพแสดงข้อต่อสี่แบบ ลูกศรคือทิศการเคลื่อนไหว ภาพใดงอและเหยียดได้ในแนวเดียว เช่น ข้อศอก",
+    "neck": "ภาพแสดงข้อต่อสี่แบบ ลูกศรคือทิศการเคลื่อนไหว ภาพใดหมุนรอบแกน เช่น ข้อต่อที่ใช้หันศีรษะ",
+    "wrist": "ภาพแสดงข้อต่อสี่แบบ ลูกศรคือทิศการเคลื่อนไหว ภาพใดเลื่อนผ่านกันได้เล็กน้อย เช่น ข้อต่อระหว่างกระดูกข้อมือ",
+}
+
+
+@question_type("biology.posn2567_q100", display_name={"th": "รูปแบบของข้อต่อ"},
+               level=LEVEL, subject=SUBJECT, topic="การเคลื่อนที่ของสัตว์")
+class JointShapes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(JOINT_PANELS), rng.choice(tuple(JOINT_STEMS))
+        return _panel(
+            100, JOINT_STEMS[case], spec, q100.solve(case=case, parts=spec.parts),
+            "ดูรูปร่างของผิวที่มาพบกัน และจำนวนทิศของลูกศร",
+            "การเคลื่อนที่ของสัตว์", "ภาพข้อต่อสี่แบบ A ถึง D")
