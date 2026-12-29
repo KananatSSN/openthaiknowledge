@@ -1,4 +1,5 @@
-"""The two sets added for the Entrance papers of 2547–2548: the grouped median and the coefficient of range."""
+"""The sets added for the Entrance papers of 2546–2548: grouped median, coefficient of range, quartile deviation,
+simple price index and real income."""
 from __future__ import annotations
 
 import random
@@ -47,3 +48,38 @@ def test_coefficient_of_range(seed):
     else:
         data = sorted(int(v) for v in re.findall(r"\d+", stem))
         assert _value(right) * (data[0] + data[-1]) == data[-1] - data[0]
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_quartile_deviation(seed):
+    stem, right = _q("quartile_deviation_m6", seed)
+    data = sorted(int(v) for v in re.findall(r"\d+", stem))
+    n = len(data)
+    # The quartile leaves a quarter of the n + 1 gaps on its own side.
+    q1, = [x for x in data if 4 * sum(y <= x for y in data) == n + 1]
+    q3, = [x for x in data if 4 * sum(y >= x for y in data) == n + 1]
+    bottom = q3 + q1 if "สัมประสิทธิ์" in stem else 2
+    assert _value(right) * bottom == q3 - q1
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_simple_price_index(seed):
+    stem, right = _q("simple_price_index_m6", seed)
+    rows = [tuple(map(int, r)) for r in re.findall(r"\| (\d+) \| (\d+)(?!\d)", stem)]
+    assert len(rows) == 3
+    if "ราคารวม" in stem:
+        assert int(right) * sum(b for b, _ in rows) == 100 * sum(p for _, p in rows)
+    else:
+        a, b, c = (b for b, _ in rows)
+        p, q, r = (p for _, p in rows)
+        assert 3 * int(right) * a * b * c == 100 * (p * b * c + q * a * c + r * a * b)
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_real_income(seed):
+    stem, right = _q("real_income_m6", seed)
+    right = int(re.sub(r"\D", "", right))
+    cpi = int(re.search(r"เท่ากับ (\d+) เมื่อ", stem)[1])
+    given = int(re.search(r"เดือนละ ([\d,]+) บาท", stem)[1].replace(",", ""))
+    money, real = (given, right) if "แท้จริงต่อเดือน" in stem else (right, given)
+    assert real * cpi == 100 * money

@@ -895,7 +895,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("range_of_data", "sd_from_variance_m6"),
         ("variance", "standard_deviation", "mean_absolute_deviation_m6", "iqr_from_data_m6",
          "scaled_sd_m6"),
-        ("coefficient_of_variation_m6", "coefficient_of_range_m6", "stats_transform_m6", "variance_from_sums_m6"),
+        ("coefficient_of_variation_m6", "coefficient_of_range_m6", "quartile_deviation_m6", "stats_transform_m6",
+         "variance_from_sums_m6"),
     ),
     (B, "ม.6", "ค่ามาตรฐาน"): (
         ("z_score", "z_score_from_value", "z_properties_m6", "z_after_shift_m6"),
@@ -912,7 +913,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("data_type_classify", "population_or_sample_m6", "primary_secondary_data_m6",
          "discrete_or_continuous_m6", "descriptive_or_inferential_m6", "statistics_steps_m6"),
         ("classify_data_type", "sampling_method_m6", "biased_survey_m6", "systematic_sampling_m6"),
-        ("measurement_scale", "stratified_share_m6"),
+        ("measurement_scale", "stratified_share_m6", "simple_price_index_m6", "real_income_m6"),
     ),
     # ── สสวท. เพิ่มเติม ────────────────────────────────────────────────────
     (A, "ม.4", "สมการและอสมการเศษส่วน"): (

@@ -252,6 +252,32 @@ class CoefficientOfRangeM6(QuestionType):
 CoefficientOfRangeM6.PROVENANCE = Provenance("original")
 
 
+@question_type("math.quartile_deviation_m6", display_name={"th": "ส่วนเบี่ยงเบนควอร์ไทล์และสัมประสิทธิ์"},
+               level=M6, topic="การวัดการกระจาย")
+class QuartileDeviationM6(QuestionType):
+    """(Q₃ − Q₁)/2 or (Q₃ − Q₁)/(Q₃ + Q₁), with 7 or 11 numbers so that the quartiles are two of them."""
+
+    def build(self, rng: Random) -> GeneratedQuestion:
+        n, relative = rng.choice((7, 11)), rng.random() < 0.5
+        while True:
+            data = sorted(rng.sample(range(10, 80), n))
+            q1, q3 = data[(n + 1) // 4 - 1], data[3 * (n + 1) // 4 - 1]
+            coef = Fraction(q3 - q1, q3 + q1)
+            if q3 - q1 >= 6 and (not relative or coef.denominator <= 25):
+                break
+        shown = data[:]
+        rng.shuffle(shown)
+        name = "สัมประสิทธิ์ของส่วนเบี่ยงเบนควอร์ไทล์" if relative else "ส่วนเบี่ยงเบนควอร์ไทล์"
+        stem = [text(f"{name}ของข้อมูล {', '.join(map(str, shown))} เท่ากับเท่าใด")]
+        lo, hi = data[0], data[-1]
+        if relative:
+            # Upside down; the coefficient of range; over the third quartile.
+            return _num_q(stem, coef, [1 / coef, Fraction(hi - lo, hi + lo), Fraction(q3 - q1, q3)], self.topic)
+        # Not halved; the middle of the quartiles; half the range.
+        return _num_q(stem, Fraction(q3 - q1, 2), [q3 - q1, Fraction(q3 + q1, 2), Fraction(hi - lo, 2)], self.topic)
+QuartileDeviationM6.PROVENANCE = Provenance("original")
+
+
 from otk.core.provenance import Provenance  # noqa: E402
 from otk.core.registry import QuestionType, question_type  # noqa: E402
 from otk.kit.math_problems import MathType, WordProblem  # noqa: E402

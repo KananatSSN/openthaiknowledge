@@ -90,11 +90,14 @@ class MeasurementScale(ChoiceType):
 
 from fractions import Fraction  # noqa: E402
 
+from otk.core.content import text  # noqa: E402
 from otk.core.provenance import Provenance  # noqa: E402
-from otk.core.registry import question_type  # noqa: E402
+from otk.core.question import GeneratedQuestion  # noqa: E402
+from otk.core.registry import QuestionType, question_type  # noqa: E402
 from otk.kit.concept_bank import Concept, ConceptBankType  # noqa: E402
 from otk.kit.math_problems import ChoiceType, MathDraw, WordProblem  # noqa: E402
 from otk.kit.math_problems import frac_tex  # noqa: E402
+from otk.sets._support.math_bank_stats import _num_q  # noqa: E402
 from otk.sets._support.math_m6 import M6 as LEVEL  # noqa: E402
 
 
@@ -306,3 +309,47 @@ class StatisticsStepsM6(ChoiceType):
         # Steps taken too early or done already.
         wrong = [s for i, s in enumerate(self.STEPS) if i not in (at, at - 1)]
         return f"{plan} {ask}", self.STEPS[at], rng.sample(wrong, 3)
+
+
+@question_type("math.simple_price_index_m6", display_name={"th": "ดัชนีราคาอย่างง่าย"}, level=LEVEL,
+               topic="สถิติประยุกต์")
+class SimplePriceIndexM6(QuestionType):
+    """The simple price index of three goods, from the total prices or from the average of the price relatives."""
+    GOODS = (("ข้าวสาร", "น้ำมันพืช", "ไข่ไก่"), ("สมุด", "ปากกา", "ไม้บรรทัด"), ("พัดลม", "เตารีด", "หม้อหุงข้าว"))
+
+    def build(self, rng: Random) -> GeneratedQuestion:
+        while True:
+            base = [10 * rng.randint(4, 40) for _ in range(3)]
+            now = [b * rng.choice((90, 105, 110, 115, 120, 125, 130, 140, 150)) // 100 for b in base]
+            total = Fraction(100 * sum(now), sum(base))
+            relative = sum(Fraction(100 * p, b) for p, b in zip(now, base)) / 3
+            if total.denominator == relative.denominator == 1 and total != relative and min(total, relative) > 102:
+                break
+        year, by_total = rng.randint(2550, 2566), rng.random() < 0.5
+        rows = "\n".join(f"{g} | {b} | {p}" for g, b, p in zip(rng.choice(self.GOODS), base, now))
+        method = "แบบใช้ราคารวม" if by_total else "แบบใช้ค่าเฉลี่ยราคาสัมพัทธ์"
+        prompt = (f"ราคาต่อหน่วย (บาท) ของสินค้าสามชนิด\nสินค้า | พ.ศ. {year} | พ.ศ. {year + 1}\n{rows}\n"
+                  f"ดัชนีราคาอย่างง่าย{method}ของ พ.ศ. {year + 1} เทียบกับ พ.ศ. {year} เท่ากับเท่าใด")
+        right, other = (total, relative) if by_total else (relative, total)
+        # The other method; only the rise; the fall counted from 100 for a rise.
+        return _num_q([text(prompt)], right, [other, right - 100, 200 - right], self.topic)
+
+
+@question_type("math.real_income_m6", display_name={"th": "รายได้ที่แท้จริงกับดัชนีราคาผู้บริโภค"}, level=LEVEL,
+               topic="สถิติประยุกต์")
+class RealIncomeM6(QuestionType):
+    """Real income = 100 · income / CPI, asked in either direction."""
+
+    def build(self, rng: Random) -> GeneratedQuestion:
+        real, cpi = 2000 * rng.randint(5, 25), rng.choice((105, 110, 115, 120, 125, 130, 140, 150))
+        money, year = real * cpi // 100, rng.randint(2550, 2566)
+        intro = f"ดัชนีราคาผู้บริโภคของ พ.ศ. {year} เท่ากับ {cpi} เมื่อเทียบกับปีฐาน"
+        if rng.random() < 0.5:
+            prompt = f"{intro} ถ้าปีนั้นสมชายมีรายได้เดือนละ {money:,} บาท รายได้ที่แท้จริงต่อเดือนของเขาเท่ากับกี่บาท"
+            # The percentage taken off the income; the income itself; the index multiplied in again.
+            right, wrong = real, (money * (200 - cpi) // 100, money, money * cpi // 100)
+        else:
+            prompt = f"{intro} ถ้าปีนั้นสมชายมีรายได้ที่แท้จริงเดือนละ {real:,} บาท เขามีรายได้เป็นตัวเงินเดือนละกี่บาท"
+            # The real income itself; the percentage taken off; the index added to the whole.
+            right, wrong = money, (real, real * (200 - cpi) // 100, real + money)
+        return _num_q([text(prompt)], right, list(wrong), self.topic)
