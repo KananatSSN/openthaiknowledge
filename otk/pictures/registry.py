@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import hatch_diagrams as hatch
+from otk.sets._support import parch_diagrams as parch
 from otk.sets._support import amplify_diagrams as amplify
 from otk.sets._support import strata_diagrams as strata
 from otk.sets._support import menagerie_diagrams as menagerie
@@ -855,6 +857,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (strata.STEM_PLATES, "strata_pictures:make_stem_strip"),
     (strata.SLICE_PLATES, "strata_pictures:make_leaf_slice"),
     (strata.PIPE_PANELS, "strata_pictures:make_pipe_troubles"),
+    # egg cells, sperm, tadpoles, helped conception, embryos and DNA counts: hatch_pictures.py
+    (hatch.EGG_PANELS, "hatch_pictures:make_egg_stages"),
+    (hatch.SPERM_PLATES, "hatch_pictures:make_sperm_parts"),
+    (hatch.FROG_PANELS, "hatch_pictures:make_thyroxine_frogs"),
+    (hatch.HELP_PANELS, "hatch_pictures:make_ways_to_conceive"),
+    (hatch.EMBRYO_PANELS, "hatch_pictures:make_early_embryos"),
+    (hatch.GERM_PLATES, "hatch_pictures:make_germ_layers_slice"),
+    (hatch.COUNT_PANELS, "hatch_pictures:make_dna_histograms"),
+    # guard cells, root walls and an aphid's meal: parch_pictures.py
+    (parch.PORE_PANELS, "parch_pictures:make_guard_cell_states"),
+    (parch.WALL_PLATES, "parch_pictures:make_root_water_walls"),
+    (parch.APHID_PLATES, "parch_pictures:make_aphid_meal"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

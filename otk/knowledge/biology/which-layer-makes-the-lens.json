@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเจริญของเอ็มบริโอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.which_layer_makes_the_lens.procedure",
+      "kind": "procedure",
+      "title": "อวัยวะที่เจริญจากชั้นเนื้อเยื่อ",
+      "statement": "เลนส์ตามาจากเอ็กโทเดิร์ม เยื่อบุกระเพาะปัสสาวะมาจากเอนโดเดิร์ม คลีเวจแบ่งเซลล์โดยไม่เพิ่มขนาด บลาสโทพอร์ของดาวทะเลเจริญเป็นทวารหนัก",
+      "steps": [
+        "ไล่จากนอกเข้าใน",
+        "หาหลอดประสาท",
+        "หาท่อทางเดินอาหาร"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 69
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q69"
+      ],
+      "note": "The muscle wall of the bladder does come from mesoderm; the pairing in ข is judged by its lining."
+    }
+  ]
+}

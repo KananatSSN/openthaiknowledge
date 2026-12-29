@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2565 bank — in progress, 60/100 (2026-12-30)
+### Biology POSN 2565 bank — in progress, 70/100 (2026-12-30)
 
 - Branch: `digest/posn2565-biology`, here and in the bank repository, started from `digest/posn2567-biology`.
-- Questions 1–60 are done; next is wave 7, questions 61–70.
+- Questions 1–70 are done; next is wave 8, questions 71–80.
 - `docs/for_admin/sheet_digestion_biology2565.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - The PDF is a scan of 20 pages with no text layer and no answer key; every question is read from rendered pages.
 - POSN 2566 is skipped: its PDF needs an open password that the bank does not record.
@@ -4492,4 +4492,10 @@ Renamed subject, venue, level and collection folders to English and updated inde
 
 - Ten solvers, generators and knowledge units on PCR, crossing over, root, stem and leaf sections, the light reactions, light and growth, phytochrome, C3, C4 and CAM plants, and blocked pipes.
 - Ten new plate families: `otk/pictures/amplify_pictures.py` and `otk/pictures/strata_pictures.py`.
+- Targeted batch passed.
+
+### 2026-12-30 — POSN 2565 biology, wave 7 (questions 61–70)
+
+- Ten solvers, generators and knowledge units on guard cells, the Casparian strip, phloem sap, polar bodies, sperm, thyroxine, helped conception, embryo layers and DNA counts.
+- Ten new plate families: `otk/pictures/parch_pictures.py` and `otk/pictures/hatch_pictures.py`.
 - Targeted batch passed.

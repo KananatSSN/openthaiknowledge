@@ -41,6 +41,12 @@ from otk.sets._support.amplify_diagrams import (
 from otk.sets._support.strata_diagrams import (
     PIPE_PANELS, ROOT_PLATES, SLICE_PLATES, STEM_PLATES,
 )
+from otk.sets._support.hatch_diagrams import (
+    COUNT_PANELS, EGG_PANELS, EMBRYO_PANELS, FROG_PANELS, GERM_PLATES, HELP_PANELS, SPERM_PLATES,
+)
+from otk.sets._support.parch_diagrams import (
+    APHID_PLATES, PORE_PANELS, WALL_PLATES,
+)
 from otk.sheets.posn2565_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -48,6 +54,7 @@ from otk.sheets.posn2565_biology import (
     q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
     q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
     q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
+    q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1230,3 +1237,193 @@ class PipeTroubles(_Base):
             60, PIPE_STEMS[case], spec, q60.solve(case=case, parts=spec.parts),
             "ท่อน้ำอยู่ภายใต้แรงดึง จึงเกิดฟองได้ ท่ออาหารมีความดันเป็นบวก",
             "การลำเลียงของพืช", "ภาพท่อลำเลียงสี่ภาวะ A ถึง D")
+
+
+PORE_STEMS = {
+    "leaving": "ภาพแสดงเซลล์คุมสี่ภาวะ สามเหลี่ยมสีส้มคือกรดแอบไซซิก ภาพใดคือเซลล์คุมที่กำลังเสียโพแทสเซียมและน้ำ เมื่อพืชเริ่มขาดน้ำ",
+    "open": "ภาพแสดงเซลล์คุมสี่ภาวะ สามเหลี่ยมสีส้มคือกรดแอบไซซิก ภาพใดคือเซลล์คุมที่กำลังรับโพแทสเซียม และน้ำจนปากใบเปิด",
+    "closed": "ภาพแสดงเซลล์คุมสี่ภาวะ สามเหลี่ยมสีส้มคือกรดแอบไซซิก ภาพใดคือปากใบที่ปิดแล้วเพราะขาดน้ำ",
+    "mutant": "ภาพแสดงเซลล์คุมสี่ภาวะ สามเหลี่ยมสีส้มคือกรดแอบไซซิก ภาพใดคือพืชกลายพันธุ์ที่ไม่ตอบสนองต่อกรดแอบไซซิก",
+}
+
+
+@question_type("biology.posn2565_q61", display_name={"th": "เซลล์คุมเมื่อพืชขาดน้ำ"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงของพืช")
+class GuardCellStates(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PORE_PANELS), rng.choice(tuple(PORE_STEMS))
+        return _panel(
+            61, PORE_STEMS[case], spec, q61.solve(case=case, parts=spec.parts),
+            "โพแทสเซียมออกจากเซลล์คุม น้ำออกตาม ปากใบจึงปิด",
+            "การลำเลียงของพืช", "ภาพเซลล์คุมสี่ภาวะ A ถึง D")
+
+
+WALL_STEMS = {
+    "band": "ภาพแสดงทางเดินของน้ำจากดินเข้าสู่ไซเล็มของราก หมายเลขใดประกอบด้วยลิกนินและซูเบอริน ซึ่งน้ำผ่านไม่ได้",
+    "walls": "ภาพแสดงทางเดินของน้ำจากดินเข้าสู่ไซเล็มของราก หมายเลขใดคือน้ำที่เคลื่อนไปตามผนังเซลล์ (apoplast)",
+    "branch": "ภาพแสดงทางเดินของน้ำจากดินเข้าสู่ไซเล็มของราก หมายเลขใดแบ่งเซลล์สร้างรากแขนงได้",
+    "hair": "ภาพแสดงทางเดินของน้ำจากดินเข้าสู่ไซเล็มของราก หมายเลขใดคือขนราก",
+}
+
+
+@question_type("biology.posn2565_q62", display_name={"th": "แถบแคสพาเรียนกับทางเดินของน้ำ"},
+               level=LEVEL, subject=SUBJECT, topic="เนื้อเยื่อพืช")
+class RootWaterWalls(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WALL_PLATES), rng.choice(tuple(WALL_STEMS))
+        return _numbered(
+            62, WALL_STEMS[case], spec, q62.solve(case=case, parts=spec.parts),
+            "แถบแคสพาเรียนอยู่บนผนังด้านข้างของเอนโดเดอร์มิส",
+            "เนื้อเยื่อพืช", "ภาพทางเดินของน้ำในราก มีหมายเลข 1 ถึง 4")
+
+
+APHID_STEMS = {
+    "sap": "ภาพแสดงเพลี้ยใช้ปากเจาะลำต้นพืช หมายเลขใดมีซูโครส กรดอะมิโน และฟอสเฟต",
+    "water": "ภาพแสดงเพลี้ยใช้ปากเจาะลำต้นพืช หมายเลขใดลำเลียงน้ำและแร่ธาตุ",
+    "honey": "ภาพแสดงเพลี้ยใช้ปากเจาะลำต้นพืช หมายเลขใดคือมูลหวาน ซึ่งเป็นน้ำตาลส่วนเกินที่เพลี้ยขับออก",
+    "cover": "ภาพแสดงเพลี้ยใช้ปากเจาะลำต้นพืช หมายเลขใดคือเอพิเดอร์มิส",
+}
+
+
+@question_type("biology.posn2565_q63", display_name={"th": "น้ำเลี้ยงที่เพลี้ยดูดกิน"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงของพืช")
+class AphidMeal(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(APHID_PLATES), rng.choice(tuple(APHID_STEMS))
+        return _numbered(
+            63, APHID_STEMS[case], spec, q63.solve(case=case, parts=spec.parts),
+            "ดูว่าปลายปากของเพลี้ยหยุดที่ท่อใด",
+            "การลำเลียงของพืช", "ภาพเพลี้ยดูดน้ำเลี้ยงจากลำต้น มีหมายเลข 1 ถึง 4")
+
+
+EGG_STEMS = {
+    "second": "ภาพแสดงเซลล์ไข่ของมนุษย์สี่ระยะ ภาพใดเกิดโพลาร์บอดีที่สองแล้ว",
+    "ovulated": "ภาพแสดงเซลล์ไข่ของมนุษย์สี่ระยะ ภาพใดคือเซลล์ไข่ระยะที่สองที่ตกจากรังไข่ แต่ยังไม่ได้ปฏิสนธิ",
+    "entering": "ภาพแสดงเซลล์ไข่ของมนุษย์สี่ระยะ ภาพใดคือช่วงที่สเปิร์มเพิ่งเข้าเซลล์ไข่ และกระตุ้นให้ไมโอซิส II ดำเนินต่อ",
+    "waiting": "ภาพแสดงเซลล์ไข่ของมนุษย์สี่ระยะ ภาพใดคือเซลล์ไข่ระยะแรกที่หยุดอยู่ที่โพรเฟส I",
+}
+
+
+@question_type("biology.posn2565_q64", display_name={"th": "ระยะของเซลล์ไข่และโพลาร์บอดี"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์และฮอร์โมน")
+class EggStages(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(EGG_PANELS), rng.choice(tuple(EGG_STEMS))
+        return _panel(
+            64, EGG_STEMS[case], spec, q64.solve(case=case, parts=spec.parts),
+            "นับโพลาร์บอดีใต้เปลือกหุ้มเซลล์ไข่",
+            "การสืบพันธุ์และฮอร์โมน", "ภาพเซลล์ไข่สี่ระยะ A ถึง D")
+
+
+SPERM_STEMS = {
+    "enzymes": "ภาพแสดงโครงสร้างของสเปิร์ม หมายเลขใดปล่อยเอนไซม์ย่อยโซนาเพลลูซิดา และพัฒนามาจากกอลจิบอดี",
+    "genes": "ภาพแสดงโครงสร้างของสเปิร์ม หมายเลขใดคือนิวเคลียส",
+    "power": "ภาพแสดงโครงสร้างของสเปิร์ม หมายเลขใดสร้างพลังงานให้สเปิร์มเคลื่อนที่",
+    "swim": "ภาพแสดงโครงสร้างของสเปิร์ม หมายเลขใดโบกพัดให้สเปิร์มเคลื่อนที่",
+}
+
+
+@question_type("biology.posn2565_q65", display_name={"th": "โครงสร้างของสเปิร์ม"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์และฮอร์โมน")
+class SpermParts(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SPERM_PLATES), rng.choice(tuple(SPERM_STEMS))
+        return _numbered(
+            65, SPERM_STEMS[case], spec, q65.solve(case=case, parts=spec.parts),
+            "ถุงเอนไซม์ครอบอยู่ที่ส่วนหน้าของหัวสเปิร์ม",
+            "การสืบพันธุ์และฮอร์โมน", "ภาพโครงสร้างของสเปิร์ม มีหมายเลข 1 ถึง 4")
+
+
+FROG_STEMS = {
+    "change": "ภาพแสดงกบสี่ตัวกับระดับไทรอกซินและยูเรียในของเสีย ภาพใดคือช่วงที่ไทรอกซินสูงสุด และเริ่มเปลี่ยนจากขับแอมโมเนียเป็นยูเรีย",
+    "adult": "ภาพแสดงกบสี่ตัวกับระดับไทรอกซินและยูเรียในของเสีย ภาพใดคือกบโตเต็มวัยที่ขับยูเรียเป็นหลัก",
+    "young": "ภาพแสดงกบสี่ตัวกับระดับไทรอกซินและยูเรียในของเสีย ภาพใดคือลูกอ๊อดปกติที่ยังขับแอมโมเนีย",
+    "removed": "ภาพแสดงกบสี่ตัวกับระดับไทรอกซินและยูเรียในของเสีย ภาพใดคือลูกอ๊อดที่ถูกตัดต่อมไทรอยด์ จึงโตต่อโดยไม่กลายเป็นกบ",
+}
+
+
+@question_type("biology.posn2565_q66", display_name={"th": "ไทรอกซินกับการเปลี่ยนแปลงของกบ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class ThyroxineFrogs(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FROG_PANELS), rng.choice(tuple(FROG_STEMS))
+        return _panel(
+            66, FROG_STEMS[case], spec, q66.solve(case=case, parts=spec.parts),
+            "ดูแท่งสีส้มก่อน แล้วดูว่ามีขาหรือหาง",
+            "ระบบต่อมไร้ท่อ", "ภาพกบสี่ตัวกับระดับสาร A ถึง D")
+
+
+HELP_STEMS = {
+    "useless": "ภาพแสดงเทคโนโลยีช่วยการเจริญพันธุ์สี่ภาพ แถบสีแดงคือจุดที่ท่อนำไข่อุดตัน ภาพใดคือวิธีที่ใช้ไม่ได้ผลเมื่อท่อนำไข่อุดตันทั้งสองข้าง",
+    "mix": "ภาพแสดงเทคโนโลยีช่วยการเจริญพันธุ์สี่ภาพ แถบสีแดงคือจุดที่ท่อนำไข่อุดตัน ภาพใดคือการปฏิสนธินอกร่างกาย โดยให้สเปิร์มเข้าเซลล์ไข่เอง",
+    "inject": "ภาพแสดงเทคโนโลยีช่วยการเจริญพันธุ์สี่ภาพ แถบสีแดงคือจุดที่ท่อนำไข่อุดตัน ภาพใดคือการฉีดสเปิร์มหนึ่งตัวเข้าไปในเซลล์ไข่ (ICSI)",
+    "return": "ภาพแสดงเทคโนโลยีช่วยการเจริญพันธุ์สี่ภาพ แถบสีแดงคือจุดที่ท่อนำไข่อุดตัน ภาพใดคือการย้ายเอ็มบริโอเข้าสู่มดลูก",
+}
+
+
+@question_type("biology.posn2565_q67", display_name={"th": "เทคโนโลยีช่วยการเจริญพันธุ์"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์และฮอร์โมน")
+class WaysToConceive(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(HELP_PANELS), rng.choice(tuple(HELP_STEMS))
+        return _panel(
+            67, HELP_STEMS[case], spec, q67.solve(case=case, parts=spec.parts),
+            "ถ้าท่อนำไข่ตัน สเปิร์มในมดลูกจะไปพบเซลล์ไข่ไม่ได้",
+            "การสืบพันธุ์และฮอร์โมน", "ภาพเทคโนโลยีช่วยการเจริญพันธุ์สี่ภาพ A ถึง D")
+
+
+EMBRYO_STEMS = {
+    "two": "ภาพแสดงเอ็มบริโอสัตว์ผ่าครึ่งสี่แบบ ภาพใดคือแกสทรูลาของสัตว์ที่มีเนื้อเยื่อ 2 ชั้น เช่น ไฮดรา",
+    "three": "ภาพแสดงเอ็มบริโอสัตว์ผ่าครึ่งสี่แบบ ภาพใดคือแกสทรูลาของสัตว์ที่มีเนื้อเยื่อ 3 ชั้น",
+    "hollow": "ภาพแสดงเอ็มบริโอสัตว์ผ่าครึ่งสี่แบบ ภาพใดคือบลาสทูลา ซึ่งเป็นทรงกลมกลวง",
+    "solid": "ภาพแสดงเอ็มบริโอสัตว์ผ่าครึ่งสี่แบบ ภาพใดคือมอรูลา ซึ่งเป็นก้อนเซลล์ตัน",
+}
+
+
+@question_type("biology.posn2565_q68", display_name={"th": "ชั้นเนื้อเยื่อของเอ็มบริโอ"},
+               level=LEVEL, subject=SUBJECT, topic="การเจริญของเอ็มบริโอ")
+class EarlyEmbryos(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(EMBRYO_PANELS), rng.choice(tuple(EMBRYO_STEMS))
+        return _panel(
+            68, EMBRYO_STEMS[case], spec, q68.solve(case=case, parts=spec.parts),
+            "นับสีของชั้นเซลล์จากนอกเข้าใน",
+            "การเจริญของเอ็มบริโอ", "ภาพเอ็มบริโอสี่แบบ A ถึง D")
+
+
+GERM_STEMS = {
+    "lens": "ภาพแสดงภาคตัดขวางของเอ็มบริโอ สัตว์มีกระดูกสันหลังระยะนิวรูลา หมายเลขใดเจริญเป็นผิวหนังและเลนส์ตา",
+    "brain": "ภาพแสดงภาคตัดขวางของเอ็มบริโอ สัตว์มีกระดูกสันหลังระยะนิวรูลา หมายเลขใดเจริญเป็นสมองและไขสันหลัง",
+    "muscle": "ภาพแสดงภาคตัดขวางของเอ็มบริโอ สัตว์มีกระดูกสันหลังระยะนิวรูลา หมายเลขใดเจริญเป็นกล้ามเนื้อลายและกระดูกสันหลัง",
+    "lining": "ภาพแสดงภาคตัดขวางของเอ็มบริโอ สัตว์มีกระดูกสันหลังระยะนิวรูลา หมายเลขใดเจริญเป็นเยื่อบุทางเดินอาหาร และเยื่อบุกระเพาะปัสสาวะ",
+}
+
+
+@question_type("biology.posn2565_q69", display_name={"th": "อวัยวะที่เจริญจากชั้นเนื้อเยื่อ"},
+               level=LEVEL, subject=SUBJECT, topic="การเจริญของเอ็มบริโอ")
+class GermLayersSlice(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GERM_PLATES), rng.choice(tuple(GERM_STEMS))
+        return _numbered(
+            69, GERM_STEMS[case], spec, q69.solve(case=case, parts=spec.parts),
+            "เอ็กโทเดิร์มอยู่นอกสุด เอนโดเดิร์มบุท่อทางเดินอาหาร",
+            "การเจริญของเอ็มบริโอ", "ภาพภาคตัดขวางของเอ็มบริโอ มีหมายเลข 1 ถึง 4")
+
+
+COUNT_STEMS = {
+    "stopped": "กราฟแสดงจำนวนเซลล์จากอัณฑะของชายสี่คน แยกตามปริมาณดีเอ็นเอ (C) ภาพใดมีเซลล์ที่เข้าไมโอซิสแล้ว แต่ไม่ได้สเปอร์มาทิด",
+    "empty": "กราฟแสดงจำนวนเซลล์จากอัณฑะของชายสี่คน แยกตามปริมาณดีเอ็นเอ (C) ภาพใดมีเฉพาะเซลล์ 2C จึงไม่มีเซลล์ที่กำลังสร้างสเปิร์ม",
+    "healthy": "กราฟแสดงจำนวนเซลล์จากอัณฑะของชายสี่คน แยกตามปริมาณดีเอ็นเอ (C) ภาพใดมีเซลล์ C มากกว่าเซลล์ 2C หลายเท่า ซึ่งพบในชายปกติ",
+    "partly": "กราฟแสดงจำนวนเซลล์จากอัณฑะของชายสี่คน แยกตามปริมาณดีเอ็นเอ (C) ภาพใดยังสร้างสเปิร์มได้ แต่เซลล์ C กับ 2C มีจำนวนใกล้เคียงกัน",
+}
+
+
+@question_type("biology.posn2565_q70", display_name={"th": "ปริมาณดีเอ็นเอของเซลล์ในอัณฑะ"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์และฮอร์โมน")
+class DnaHistograms(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(COUNT_PANELS), rng.choice(tuple(COUNT_STEMS))
+        return _panel(
+            70, COUNT_STEMS[case], spec, q70.solve(case=case, parts=spec.parts),
+            "สเปอร์มาทิดและสเปิร์มมีดีเอ็นเอ C เซลล์ร่างกายมี 2C สเปอร์มาโทไซต์ระยะแรกมี 4C",
+            "การสืบพันธุ์และฮอร์โมน", "กราฟปริมาณดีเอ็นเอสี่กราฟ A ถึง D")

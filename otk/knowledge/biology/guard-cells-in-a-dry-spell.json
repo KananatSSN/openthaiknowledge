@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.guard_cells_in_a_dry_spell.procedure",
+      "kind": "procedure",
+      "title": "เซลล์คุมเมื่อพืชขาดน้ำ",
+      "statement": "เมื่อขาดน้ำ พืชสร้างกรดแอบไซซิก โพแทสเซียมและน้ำออกจากเซลล์คุม ปากใบปิด การแบ่งเซลล์และการเติบโตช้าลง",
+      "steps": [
+        "หาฮอร์โมน",
+        "ดูทิศของลูกศร",
+        "ดูว่าปากใบเปิดหรือปิด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 61
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q61"
+      ],
+      "note": "Losing potassium does raise the solute part of water potential, but the water lost and the falling pressure go with it; the paper's claim is read as guard cells gaining water."
+    }
+  ]
+}

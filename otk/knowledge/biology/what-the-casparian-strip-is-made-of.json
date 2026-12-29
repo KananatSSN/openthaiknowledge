@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เนื้อเยื่อพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_the_casparian_strip_is_made_of.procedure",
+      "kind": "procedure",
+      "title": "แถบแคสพาเรียนกับทางเดินของน้ำ",
+      "statement": "แถบแคสพาเรียนอยู่บนผนังเซลล์เอนโดเดอร์มิส ประกอบด้วยลิกนินและซูเบอริน บังคับให้น้ำผ่านเยื่อหุ้มเซลล์ รากแขนงเกิดจากเพริไซเคิล",
+      "steps": [
+        "ไล่จากดินเข้าไป",
+        "แยกทางในผนังกับทางในเซลล์",
+        "หาจุดที่ทางในผนังหยุด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 62
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q62"
+      ],
+      "note": "Cell layers are fewer than in a real root."
+    }
+  ]
+}

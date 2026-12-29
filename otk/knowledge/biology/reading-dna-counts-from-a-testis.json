@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์และฮอร์โมน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.reading_dna_counts_from_a_testis.procedure",
+      "kind": "procedure",
+      "title": "ปริมาณดีเอ็นเอของเซลล์ในอัณฑะ",
+      "statement": "เซลล์ C คือสเปอร์มาทิดหรือสเปิร์ม 2C คือเซลล์ร่างกายและเซลล์ก่อนไมโอซิส 4C คือสเปอร์มาโทไซต์ระยะแรก ถ้ามีเฉพาะ 2C แสดงว่าไม่มีเซลล์เข้าไมโอซิส",
+      "steps": [
+        "หายอดที่ C",
+        "หายอดที่ 4C",
+        "สรุปว่าขั้นใดขาดไป"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 70
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q70"
+      ],
+      "note": "Curves are model shapes; the paper's own graphs are not copied. For learning only, not for diagnosis."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์และฮอร์โมน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.when_both_tubes_are_blocked.procedure",
+      "kind": "procedure",
+      "title": "เทคโนโลยีช่วยการเจริญพันธุ์",
+      "statement": "การฉีดสเปิร์มเข้ามดลูกต้องอาศัยท่อนำไข่ที่เปิดอยู่ ส่วน IVF และ ICSI ทำให้ปฏิสนธินอกร่างกาย แล้วย้ายเอ็มบริโอเข้ามดลูกโดยตรง",
+      "steps": [
+        "หาจุดอุดตัน",
+        "ดูว่าปฏิสนธิที่ใด",
+        "ดูว่าต้องผ่านท่อนำไข่หรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 67
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q67"
+      ],
+      "note": "Zygote transfer into the tube itself (ZIFT) also needs a sound tube; the paper's option is read as transfer into the womb."
+    }
+  ]
+}

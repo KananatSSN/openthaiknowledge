@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import hatch_diagrams as hatch
+from otk.sets._support import parch_diagrams as parch
 from otk.sets._support import amplify_diagrams as amplify
 from otk.sets._support import strata_diagrams as strata
 from otk.sets._support import menagerie_diagrams as menagerie
@@ -23,7 +25,7 @@ from otk.sets._support import border_diagrams as border
 from otk.sets._support import ferment_diagrams as ferment
 from otk.sets.biology.olympiad import posn2565 as sets
 
-NUMBERS = tuple(range(1, 61))
+NUMBERS = tuple(range(1, 71))
 FAMILIES = (border.DUTY_PANELS, border.MOLECULE_PLATES, border.DOOR_PANELS,
             border.SUGAR_PANELS, border.WAY_PANELS, ferment.LOOP_PLATES,
             ferment.FOUND_PANELS, ferment.FUEL_PANELS, ferment.COLCHICINE_PANELS,
@@ -47,7 +49,11 @@ FAMILIES = (border.DUTY_PANELS, border.MOLECULE_PLATES, border.DOOR_PANELS,
             amplify.STAGE_PLATES, amplify.CELL_PANELS, amplify.ELECTRON_PLATES,
             amplify.BALANCE_PANELS, amplify.COLOUR_PLATES, amplify.CATCH_PANELS,
             strata.ROOT_PLATES, strata.STEM_PLATES, strata.SLICE_PLATES,
-            strata.PIPE_PANELS)
+            strata.PIPE_PANELS,
+            hatch.EGG_PANELS, hatch.SPERM_PLATES, hatch.FROG_PANELS,
+            hatch.HELP_PANELS, hatch.EMBRYO_PANELS, hatch.GERM_PLATES,
+            hatch.COUNT_PANELS, parch.PORE_PANELS, parch.WALL_PLATES,
+            parch.APHID_PLATES)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.DUTY_STEMS, 2: sets.MOLECULE_STEMS, 3: sets.LOOP_STEMS,
@@ -73,7 +79,11 @@ PANEL_STEMS = {1: sets.DUTY_STEMS, 2: sets.MOLECULE_STEMS, 3: sets.LOOP_STEMS,
                51: sets.STAGE_STEMS, 52: sets.CELL_STEMS, 53: sets.ROOT_STEMS,
                54: sets.STEM_STEMS, 55: sets.SLICE_STEMS, 56: sets.ELECTRON_STEMS,
                57: sets.BALANCE_STEMS, 58: sets.COLOUR_STEMS, 59: sets.CATCH_STEMS,
-               60: sets.PIPE_STEMS}
+               60: sets.PIPE_STEMS,
+               61: sets.PORE_STEMS, 62: sets.WALL_STEMS, 63: sets.APHID_STEMS,
+               64: sets.EGG_STEMS, 65: sets.SPERM_STEMS, 66: sets.FROG_STEMS,
+               67: sets.HELP_STEMS, 68: sets.EMBRYO_STEMS, 69: sets.GERM_STEMS,
+               70: sets.COUNT_STEMS}
 
 
 def solver(n):
@@ -293,3 +303,27 @@ def test_the_amplify_and_strata_plates_draw_what_the_solvers_say():
     assert solver(58).FACTS == amplify.COLOURS
     assert solver(59).FACTS == amplify.LEAVES
     assert solver(60).FACTS == strata.PIPES
+    assert shown(61) == "closing"  # ง
+    assert shown(62) == "strip"  # ค
+    assert shown(63) == "sieve"  # ข
+    assert shown(64) == "zygote"  # ง
+    assert shown(65) == "cap"  # ข
+    assert shown(66) == "legs"  # ก
+    assert shown(67) == "insemination"  # ก
+    assert shown(68) == "two_layers"  # ง
+    assert shown(69) == "skin"  # ค
+    assert shown(70) == "no_halving"  # ง
+    assert solver(70).paper() == ["ง"]
+
+
+def test_the_hatch_and_parch_plates_draw_what_the_solvers_say():
+    assert solver(61).FACTS == parch.PORES
+    assert solver(62).FACTS == parch.WALLS
+    assert solver(63).FACTS == parch.APHID
+    assert solver(64).FACTS == hatch.EGGS
+    assert solver(65).FACTS == hatch.SPERM
+    assert solver(66).FACTS == hatch.FROGS
+    assert solver(67).FACTS == hatch.HELP
+    assert solver(68).FACTS == hatch.EMBRYOS
+    assert solver(69).FACTS == hatch.LAYERS
+    assert solver(70).FACTS == hatch.COUNTS

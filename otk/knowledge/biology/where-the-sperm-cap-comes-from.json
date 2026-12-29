@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์และฮอร์โมน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.where_the_sperm_cap_comes_from.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างของสเปิร์ม",
+      "statement": "อะโครโซมเป็นถุงเอนไซม์ที่พัฒนามาจากกอลจิบอดี ใช้ย่อยโซนาเพลลูซิดา ไมโทคอนเดรียอยู่ที่ส่วนกลาง",
+      "steps": [
+        "หาหัว",
+        "หาถุงที่ครอบหัว",
+        "หาส่วนกลางกับหาง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 65
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q65"
+      ],
+      "note": "The tail is drawn shorter than life."
+    }
+  ]
+}

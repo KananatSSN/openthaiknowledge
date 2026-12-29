@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.thyroxine_turns_ammonia_into_urea.procedure",
+      "kind": "procedure",
+      "title": "ไทรอกซินกับการเปลี่ยนแปลงของกบ",
+      "statement": "ไทรอกซินกระตุ้นเมทามอร์โฟซิสของสัตว์สะเทินน้ำสะเทินบก รวมถึงการสร้างเอนไซม์ในวัฏจักรยูเรีย ของเสียจึงเปลี่ยนจากแอมโมเนียเป็นยูเรีย",
+      "steps": [
+        "อ่านแท่งสีส้ม",
+        "อ่านแท่งสีม่วง",
+        "ดูรูปร่าง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 66
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q66"
+      ],
+      "note": "Levels are model values."
+    }
+  ]
+}

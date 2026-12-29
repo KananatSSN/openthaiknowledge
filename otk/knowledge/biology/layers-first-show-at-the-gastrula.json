@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเจริญของเอ็มบริโอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.layers_first_show_at_the_gastrula.procedure",
+      "kind": "procedure",
+      "title": "ชั้นเนื้อเยื่อของเอ็มบริโอ",
+      "statement": "ชั้นเนื้อเยื่อของเอ็มบริโอเกิดในระยะแกสทรูลา สัตว์ diploblastic มีเอ็กโทเดิร์มกับเอนโดเดิร์ม สัตว์ triploblastic มีเมโซเดิร์มเพิ่ม",
+      "steps": [
+        "ดูว่าตันหรือกลวง",
+        "นับชั้น",
+        "ระบุสัตว์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 68
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q68"
+      ],
+      "note": "Layers are drawn as neat rings."
+    }
+  ]
+}

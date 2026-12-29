@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์และฮอร์โมน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.when_the_second_polar_body_forms.procedure",
+      "kind": "procedure",
+      "title": "ระยะของเซลล์ไข่และโพลาร์บอดี",
+      "statement": "โพลาร์บอดีแรกเกิดก่อนตกไข่เมื่อไมโอซิส I เสร็จ เซลล์ไข่หยุดที่เมทาเฟส II และจะสร้างโพลาร์บอดีที่สองเมื่อสเปิร์มเข้าปฏิสนธิ",
+      "steps": [
+        "นับโพลาร์บอดี",
+        "หาสเปิร์ม",
+        "ดูนิวเคลียส"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 64
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q64"
+      ],
+      "note": "The first polar body may itself divide; that is left out."
+    }
+  ]
+}

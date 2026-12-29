@@ -4641,6 +4641,16 @@ SCIENCE_POSN_BIOLOGY_KEYS = frozenset({
     "biology.posn2565_q58",
     "biology.posn2565_q59",
     "biology.posn2565_q60",
+    "biology.posn2565_q61",
+    "biology.posn2565_q62",
+    "biology.posn2565_q63",
+    "biology.posn2565_q64",
+    "biology.posn2565_q65",
+    "biology.posn2565_q66",
+    "biology.posn2565_q67",
+    "biology.posn2565_q68",
+    "biology.posn2565_q69",
+    "biology.posn2565_q70",
 })
 SCIENCE_PLACEMENTS.update({
     "biology.posn2560_q01": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "โครงสร้างของเซลล์", "outside_scope"),
@@ -5153,6 +5163,16 @@ SCIENCE_PLACEMENTS.update({
     "biology.posn2565_q58": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ฮอร์โมนพืชและการตอบสนอง", "outside_scope"),
     "biology.posn2565_q59": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การสังเคราะห์ด้วยแสง", "outside_scope"),
     "biology.posn2565_q60": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การลำเลียงของพืช", "outside_scope"),
+    "biology.posn2565_q61": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การลำเลียงของพืช", "outside_scope"),
+    "biology.posn2565_q62": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "เนื้อเยื่อพืช", "outside_scope"),
+    "biology.posn2565_q63": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การลำเลียงของพืช", "outside_scope"),
+    "biology.posn2565_q64": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การสืบพันธุ์และฮอร์โมน", "outside_scope"),
+    "biology.posn2565_q65": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การสืบพันธุ์และฮอร์โมน", "outside_scope"),
+    "biology.posn2565_q66": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบต่อมไร้ท่อ", "outside_scope"),
+    "biology.posn2565_q67": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การสืบพันธุ์และฮอร์โมน", "outside_scope"),
+    "biology.posn2565_q68": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การเจริญของเอ็มบริโอ", "outside_scope"),
+    "biology.posn2565_q69": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การเจริญของเอ็มบริโอ", "outside_scope"),
+    "biology.posn2565_q70": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การสืบพันธุ์และฮอร์โมน", "outside_scope"),
 })
 
 # Reviewed waves of the POSN 2560–2562 chemistry papers; school indicators
