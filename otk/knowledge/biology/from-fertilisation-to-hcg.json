@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์และฮอร์โมน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.from_fertilisation_to_hcg.procedure",
+      "kind": "procedure",
+      "title": "การปฏิสนธิและการฝังตัว",
+      "statement": "ซิเลียของท่อนำไข่พัดพาไข่ เซลล์ไข่ปล่อยสารทำให้ zona pellucida เปลี่ยน และ trophoblast สร้าง hCG รักษาคอร์ปัสลูเทียม",
+      "steps": [
+        "ระบุเซลล์ที่วาด",
+        "ดูสารที่ปล่อย",
+        "จับคู่กับผล"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 67
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q67"
+      ],
+      "note": "Option ค (faulty acrosome enzymes) is arguable, since the acrosome also carries hyaluronidase; ข is certain."
+    }
+  ]
+}

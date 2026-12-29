@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเจริญของเอ็มบริโอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.step_that_needs_moving_cells.procedure",
+      "kind": "procedure",
+      "title": "ระยะการเจริญของเอ็มบริโอ",
+      "statement": "คลีเวจแบ่งเซลล์ บลาสทูเลชันเกิดช่องว่าง แกสทรูเลชันอาศัยการเคลื่อนที่ของเซลล์เพื่อสร้างเนื้อเยื่อสามชั้น นิวรูเลชันสร้างหลอดประสาท",
+      "steps": [
+        "นับชั้นเนื้อเยื่อ",
+        "ดูการเคลื่อนที่",
+        "เรียงลำดับ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 70
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q70"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

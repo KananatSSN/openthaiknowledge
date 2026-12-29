@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.weather_that_dries_a_leaf.procedure",
+      "kind": "procedure",
+      "title": "สภาพอากาศกับการคายน้ำ",
+      "statement": "อัตราการคายน้ำสูงเมื่ออากาศร้อน ความชื้นต่ำ และปากใบเปิด พืช CAM ปิดปากใบในเวลากลางวัน",
+      "steps": [
+        "ดูปากใบ",
+        "ดูความชื้น",
+        "ดูอุณหภูมิ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 63
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q63"
+      ],
+      "note": "Temperatures, humidity and pore widths are typical values chosen for the drawing; the paper gives only words."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์และฮอร์โมน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.hormone_that_holds_back_the_polar_body.procedure",
+      "kind": "procedure",
+      "title": "ฮอร์โมนในรอบประจำเดือน",
+      "statement": "LH ที่ขึ้นสูงทำให้โอโอไซต์จบไมโอซิส I และเกิด polar body โพรเจสเทอโรนระดับสูงยับยั้งการหลั่ง LH จึงยับยั้งขั้นนี้",
+      "steps": [
+        "หาวันที่ไข่ตก",
+        "ดูเส้นก่อนและหลังวันนั้น",
+        "จับคู่กับหน้าที่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 65
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q65"
+      ],
+      "note": "Curves are schematic shapes. The answer is ours; the paper has no key."
+    }
+  ]
+}

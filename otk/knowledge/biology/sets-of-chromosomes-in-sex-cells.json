@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์และฮอร์โมน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.sets_of_chromosomes_in_sex_cells.procedure",
+      "kind": "procedure",
+      "title": "จำนวนชุดโครโมโซมของเซลล์",
+      "statement": "มดเพศผู้เจริญจากไข่ที่ไม่ได้รับการผสมจึงมีโครโมโซมชุดเดียว เช่นเดียวกับ polar body และเซลล์สืบพันธุ์",
+      "steps": [
+        "นับแท่งโครโมโซม",
+        "จับคู่แท่งที่ขนาดเท่ากัน",
+        "นับโครมาทิด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 64
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q64"
+      ],
+      "note": "Recast on four original drawings of an animal with 2n = 4."
+    }
+  ]
+}

@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import cradle_diagrams as cradle
+from otk.sets._support import vapour_diagrams as vapour
 from otk.sets._support import harvest_diagrams as harvest
 from otk.sets._support import stele_diagrams as stele
 from otk.sets._support import branch_diagrams as branch
@@ -715,6 +717,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (stele.LEAF_AND_BARK_PLATES, "stele_pictures:make_leaf_and_bark"),
     (stele.ORIGIN_PANELS, "stele_pictures:make_meristem_products"),
     (stele.CONDUCTOR_PANELS, "stele_pictures:make_pipeline_cells"),
+    # sets of chromosomes, the first week, membranes of egg and womb, and the early embryo: cradle_pictures.py
+    (cradle.SET_PANELS, "cradle_pictures:make_cell_sets"),
+    (cradle.WEEK_PANELS, "cradle_pictures:make_first_week"),
+    (cradle.EGG_PLATES, "cradle_pictures:make_egg_membranes"),
+    (cradle.WOMB_PLATES, "cradle_pictures:make_womb_membranes"),
+    (cradle.EARLY_PANELS, "cradle_pictures:make_early_steps"),
+    # pressure in plant tubes, stomatal pores, weather and leaves, and hormones of reproduction: vapour_pictures.py
+    (vapour.PRESSURE_PANELS, "vapour_pictures:make_tube_pressures"),
+    (vapour.PORE_PANELS, "vapour_pictures:make_pore_states"),
+    (vapour.WEATHER_PANELS, "vapour_pictures:make_weather_leaves"),
+    (vapour.CYCLE_PLATES, "vapour_pictures:make_cycle_curves"),
+    (vapour.PROFILE_PANELS, "vapour_pictures:make_hormone_profiles"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

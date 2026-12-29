@@ -41,6 +41,12 @@ from otk.sets._support.harvest_diagrams import (
 from otk.sets._support.stele_diagrams import (
     CONDUCTOR_PANELS, LEAF_AND_BARK_PLATES, MUTANT_PANELS, ORIGIN_PANELS, STEM_PLATES,
 )
+from otk.sets._support.cradle_diagrams import (
+    EARLY_PANELS, EGG_PLATES, SET_PANELS, WEEK_PANELS, WOMB_PLATES,
+)
+from otk.sets._support.vapour_diagrams import (
+    CYCLE_PLATES, PORE_PANELS, PRESSURE_PANELS, PROFILE_PANELS, WEATHER_PANELS,
+)
 from otk.sheets.posn2567_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -48,6 +54,7 @@ from otk.sheets.posn2567_biology import (
     q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
     q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
     q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
+    q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1230,3 +1237,193 @@ class SapContents(_Base):
             60, SAP_STEMS[case], spec, q60.solve(case=case, parts=spec.parts),
             "ซูโครสคือกลูโคสหนึ่งหน่วยจับกับฟรักโทสหนึ่งหน่วย",
             "การลำเลียงของพืช", "ภาพสารในส่วนของพืชสี่แห่ง A ถึง D")
+
+
+PRESSURE_STEMS = {
+    "pull": "ภาพแสดงแรงดันที่วัดได้ในท่อลำเลียงของพืช ภาพใดแสดงแรงดึงจากการคายน้ำ",
+    "source": "ภาพแสดงแรงดันที่วัดได้ในท่อลำเลียงของพืช ภาพใดอยู่ใกล้แหล่งสร้างน้ำตาล จึงมีแรงดันสูงที่สุด",
+    "sink": "ภาพแสดงแรงดันที่วัดได้ในท่อลำเลียงของพืช ภาพใดคือท่อลำเลียงอาหาร ใกล้แหล่งใช้น้ำตาล",
+    "push": "ภาพแสดงแรงดันที่วัดได้ในท่อลำเลียงของพืช ภาพใดแสดงแรงดันราก ซึ่งดันน้ำขึ้นเล็กน้อยเวลากลางคืน",
+}
+
+
+@question_type("biology.posn2567_q61", display_name={"th": "แรงดันในไซเล็มและโฟลเอ็ม"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงของพืช")
+class TubePressures(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PRESSURE_PANELS), rng.choice(tuple(PRESSURE_STEMS))
+        return _panel(
+            61, PRESSURE_STEMS[case], spec, q61.solve(case=case, parts=spec.parts),
+            "อ่านเครื่องหมายบนมาตรวัด แล้วดูว่าเป็นไซเล็มหรือโฟลเอ็ม",
+            "การลำเลียงของพืช", "ภาพมาตรวัดแรงดันในท่อลำเลียงสี่ภาพ A ถึง D")
+
+
+PORE_STEMS = {
+    "turgid": "ภาพแสดงเซลล์คุมในสี่สภาวะ ภาพใดเซลล์คุมเต่งที่สุด และไอน้ำกำลังออกจากใบ",
+    "pump": "ภาพแสดงเซลล์คุมในสี่สภาวะ ภาพใด K⁺ กำลังเข้าสู่เซลล์คุม ทำให้น้ำออสโมซิสตามเข้าไป",
+    "drought": "ภาพแสดงเซลล์คุมในสี่สภาวะ ภาพใดปากใบปิดเพราะพืชขาดน้ำ",
+    "dark": "ภาพแสดงเซลล์คุมในสี่สภาวะ ภาพใดปากใบปิดโดยไม่มีสัญญาณการขาดน้ำ",
+}
+
+
+@question_type("biology.posn2567_q62", display_name={"th": "การเปิดปิดปากใบ"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงของพืช")
+class PoreStates(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PORE_PANELS), rng.choice(tuple(PORE_STEMS))
+        return _panel(
+            62, PORE_STEMS[case], spec, q62.solve(case=case, parts=spec.parts),
+            "ดูความกว้างของรู ทิศของลูกศร และสามเหลี่ยม ABA",
+            "การลำเลียงของพืช", "ภาพเซลล์คุมสี่สภาวะ A ถึง D")
+
+
+WEATHER_STEMS = {
+    "fastest": "ภาพแสดงพืชในสภาพอากาศสี่แบบ พร้อมรูปากใบ ภาพใดมีอัตราการคายน้ำสูงสุด",
+    "shut": "ภาพแสดงพืชในสภาพอากาศสี่แบบ พร้อมรูปากใบ ภาพใดคือพืช CAM ที่ปิดปากใบในเวลากลางวัน",
+    "damp": "ภาพแสดงพืชในสภาพอากาศสี่แบบ พร้อมรูปากใบ ภาพใดคายน้ำได้น้อย เพราะอากาศเกือบอิ่มตัวด้วยไอน้ำ",
+    "evening": "ภาพแสดงพืชในสภาพอากาศสี่แบบ พร้อมรูปากใบ ภาพใดปากใบกำลังแคบลง เพราะแสงลดลงในยามเย็น",
+}
+
+
+@question_type("biology.posn2567_q63", display_name={"th": "สภาพอากาศกับการคายน้ำ"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงของพืช")
+class WeatherLeaves(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WEATHER_PANELS), rng.choice(tuple(WEATHER_STEMS))
+        return _panel(
+            63, WEATHER_STEMS[case], spec, q63.solve(case=case, parts=spec.parts),
+            "อากาศร้อนและแห้งดึงน้ำได้มาก แต่น้ำออกได้ต่อเมื่อปากใบเปิด",
+            "การลำเลียงของพืช", "ภาพพืชในสภาพอากาศสี่แบบ A ถึง D")
+
+
+SET_STEMS = {
+    "small": "ภาพแสดงโครโมโซมในเซลล์ของสัตว์ที่มี 2n = 4 ภาพใดคือ polar body ที่มีโครโมโซมชุดเดียว แต่ละแท่งมีสองโครมาทิด",
+    "pairs": "ภาพแสดงโครโมโซมในเซลล์ของสัตว์ที่มี 2n = 4 ภาพใดคือ primary spermatocyte ซึ่งฮอมอโลกัสโครโมโซมเข้าคู่กัน",
+    "body": "ภาพแสดงโครโมโซมในเซลล์ของสัตว์ที่มี 2n = 4 ภาพใดคือ Leydig cell ซึ่งเป็นเซลล์ร่างกาย",
+    "tail": "ภาพแสดงโครโมโซมในเซลล์ของสัตว์ที่มี 2n = 4 ภาพใดมีโครโมโซมชุดเดียว แต่ละแท่งมีโครมาทิดเดียว",
+}
+
+
+@question_type("biology.posn2567_q64", display_name={"th": "จำนวนชุดโครโมโซมของเซลล์"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์และฮอร์โมน")
+class CellSets(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SET_PANELS), rng.choice(tuple(SET_STEMS))
+        return _panel(
+            64, SET_STEMS[case], spec, q64.solve(case=case, parts=spec.parts),
+            "นับแท่งขนาดเดียวกัน ถ้ามีสองแท่งแสดงว่ามีสองชุด",
+            "การสืบพันธุ์และฮอร์โมน", "ภาพโครโมโซมในเซลล์สี่ชนิด A ถึง D")
+
+
+CYCLE_STEMS = {
+    "blocks": "กราฟแสดงระดับฮอร์โมนสี่ชนิดในรอบประจำเดือน หมายเลขใดคือโพรเจสเทอโรน ซึ่งยับยั้งการหลั่ง LH ระลอกใหม่หลังการตกไข่",
+    "surge": "กราฟแสดงระดับฮอร์โมนสี่ชนิดในรอบประจำเดือน หมายเลขใดกระตุ้นการตกไข่ และกระตุ้นให้ไมโอซิส I เสร็จสิ้น",
+    "early": "กราฟแสดงระดับฮอร์โมนสี่ชนิดในรอบประจำเดือน หมายเลขใดกระตุ้นให้ฟอลลิเคิลเจริญในช่วงต้นรอบ",
+    "follicle": "กราฟแสดงระดับฮอร์โมนสี่ชนิดในรอบประจำเดือน หมายเลขใดสร้างจากฟอลลิเคิล และเพิ่มขึ้นมากก่อน LH ขึ้นสูง",
+}
+
+
+@question_type("biology.posn2567_q65", display_name={"th": "ฮอร์โมนในรอบประจำเดือน"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์และฮอร์โมน")
+class CycleCurves(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CYCLE_PLATES), rng.choice(tuple(CYCLE_STEMS))
+        return _numbered(
+            65, CYCLE_STEMS[case], spec, q65.solve(case=case, parts=spec.parts),
+            "ดูว่าเส้นใดขึ้นสูงก่อนวันที่ 14 และเส้นใดขึ้นสูงหลังจากนั้น",
+            "การสืบพันธุ์และฮอร์โมน", "กราฟฮอร์โมนในรอบประจำเดือน มีหมายเลข 1 ถึง 4")
+
+
+PROFILE_STEMS = {
+    "placenta": "ภาพแสดงระดับฮอร์โมนของผู้หญิงสี่คน ภาพใดเป็นของผู้ที่มีรก",
+    "surge": "ภาพแสดงระดับฮอร์โมนของผู้หญิงสี่คน ภาพใดเป็นช่วงก่อนไข่ตก",
+    "luteal": "ภาพแสดงระดับฮอร์โมนของผู้หญิงสี่คน ภาพใดมีคอร์ปัสลูเทียม แต่ไม่ได้ตั้งครรภ์",
+    "stopped": "ภาพแสดงระดับฮอร์โมนของผู้หญิงสี่คน ภาพใดเป็นวัยหมดประจำเดือน ซึ่งรังไข่ไม่สร้างฮอร์โมนแล้ว",
+}
+
+
+@question_type("biology.posn2567_q66", display_name={"th": "ฮอร์โมนระหว่างตั้งครรภ์"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์และฮอร์โมน")
+class HormoneProfiles(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PROFILE_PANELS), rng.choice(tuple(PROFILE_STEMS))
+        return _panel(
+            66, PROFILE_STEMS[case], spec, q66.solve(case=case, parts=spec.parts),
+            "hCG สร้างจากรก ส่วนเอสโทรเจนและโพรเจสเทอโรนยับยั้ง LH และ FSH",
+            "การสืบพันธุ์และฮอร์โมน", "แผนภาพระดับฮอร์โมนสี่ภาพ A ถึง D")
+
+
+WEEK_STEMS = {
+    "rescue": "ภาพแสดงเหตุการณ์ช่วงการปฏิสนธิ ของสัตว์เลี้ยงลูกด้วยน้ำนม ภาพใดมีเซลล์ที่สร้างฮอร์โมน ยับยั้งการสลายของคอร์ปัสลูเทียม",
+    "block": "ภาพแสดงเหตุการณ์ช่วงการปฏิสนธิ ของสัตว์เลี้ยงลูกด้วยน้ำนม ภาพใดเซลล์ไข่ปล่อยสารออกมา เพื่อป้องกันสเปิร์มตัวอื่น",
+    "sweep": "ภาพแสดงเหตุการณ์ช่วงการปฏิสนธิ ของสัตว์เลี้ยงลูกด้วยน้ำนม ภาพใดซิเลียของท่อนำไข่ช่วยพัดพาเซลล์ไข่",
+    "enter": "ภาพแสดงเหตุการณ์ช่วงการปฏิสนธิ ของสัตว์เลี้ยงลูกด้วยน้ำนม ภาพใดสเปิร์มกำลังผ่านชั้นเซลล์ฟอลลิเคิล",
+}
+
+
+@question_type("biology.posn2567_q67", display_name={"th": "การปฏิสนธิและการฝังตัว"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์และฮอร์โมน")
+class FirstWeek(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WEEK_PANELS), rng.choice(tuple(WEEK_STEMS))
+        return _panel(
+            67, WEEK_STEMS[case], spec, q67.solve(case=case, parts=spec.parts),
+            "hCG สร้างจากเซลล์ชั้นนอกของบลาสโทซิสต์",
+            "การสืบพันธุ์และฮอร์โมน", "ภาพเหตุการณ์ช่วงการปฏิสนธิสี่ภาพ A ถึง D")
+
+
+EGG_STEMS = {
+    "water": "ภาพแสดงเอ็มบริโอในไข่ของสัตว์ปีก หมายเลขใดบรรจุของเหลว ที่ป้องกันเอ็มบริโอจากการแห้ง",
+    "waste": "ภาพแสดงเอ็มบริโอในไข่ของสัตว์ปีก หมายเลขใดเก็บของเสียประเภทไนโตรเจน",
+    "food": "ภาพแสดงเอ็มบริโอในไข่ของสัตว์ปีก หมายเลขใดมีขนาดเล็กลงเมื่อเอ็มบริโอโตขึ้น เพราะอาหารถูกใช้ไป",
+    "outer": "ภาพแสดงเอ็มบริโอในไข่ของสัตว์ปีก หมายเลขใดเป็นเยื่อชั้นนอกสุด อยู่ใต้เปลือกไข่",
+}
+
+
+@question_type("biology.posn2567_q68", display_name={"th": "เยื่อหุ้มเอ็มบริโอในไข่"},
+               level=LEVEL, subject=SUBJECT, topic="การเจริญของเอ็มบริโอ")
+class EggMembranes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(EGG_PLATES), rng.choice(tuple(EGG_STEMS))
+        return _numbered(
+            68, EGG_STEMS[case], spec, q68.solve(case=case, parts=spec.parts),
+            "ถุงที่หุ้มตัวเอ็มบริโอโดยตรงคือถุงน้ำคร่ำ",
+            "การเจริญของเอ็มบริโอ", "ภาพเอ็มบริโอในไข่ มีหมายเลข 1 ถึง 4")
+
+
+WOMB_STEMS = {
+    "trade": "ภาพแสดงเอ็มบริโอของคนในระยะแรก หมายเลขใดมีวิลลัสที่แลกเปลี่ยนแก๊สกับเลือดของแม่",
+    "blood": "ภาพแสดงเอ็มบริโอของคนในระยะแรก หมายเลขใดมีอาหารสะสมน้อยมาก แต่เป็นแหล่งสร้างเซลล์เม็ดเลือดระยะแรก",
+    "cushion": "ภาพแสดงเอ็มบริโอของคนในระยะแรก หมายเลขใดบรรจุของเหลวที่ช่วยกันกระแทก",
+    "link": "ภาพแสดงเอ็มบริโอของคนในระยะแรก หมายเลขใดมีหลอดเลือดที่เชื่อมเอ็มบริโอกับรก",
+}
+
+
+@question_type("biology.posn2567_q69", display_name={"th": "เยื่อหุ้มเอ็มบริโอของคน"},
+               level=LEVEL, subject=SUBJECT, topic="การเจริญของเอ็มบริโอ")
+class WombMembranes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WOMB_PLATES), rng.choice(tuple(WOMB_STEMS))
+        return _numbered(
+            69, WOMB_STEMS[case], spec, q69.solve(case=case, parts=spec.parts),
+            "ไล่จากชั้นนอกสุดเข้าหาตัวเอ็มบริโอ",
+            "การเจริญของเอ็มบริโอ", "ภาพเอ็มบริโอของคนในระยะแรก มีหมายเลข 1 ถึง 4")
+
+
+EARLY_STEMS = {
+    "move": "ภาพแสดงการเจริญของเอ็มบริโอสี่ระยะ โดยไม่ได้เรียงลำดับ ภาพใดเซลล์เคลื่อนที่เข้าด้านใน เพื่อสร้างเนื้อเยื่อสามชั้น",
+    "tube": "ภาพแสดงการเจริญของเอ็มบริโอสี่ระยะ โดยไม่ได้เรียงลำดับ ภาพใดกำลังสร้างหลอดประสาท",
+    "first": "ภาพแสดงการเจริญของเอ็มบริโอสี่ระยะ โดยไม่ได้เรียงลำดับ ภาพใดเกิดขึ้นเป็นลำดับแรก",
+    "hollow": "ภาพแสดงการเจริญของเอ็มบริโอสี่ระยะ โดยไม่ได้เรียงลำดับ ภาพใดเป็นเซลล์ชั้นเดียวล้อมรอบช่องว่าง",
+}
+
+
+@question_type("biology.posn2567_q70", display_name={"th": "ระยะการเจริญของเอ็มบริโอ"},
+               level=LEVEL, subject=SUBJECT, topic="การเจริญของเอ็มบริโอ")
+class EarlySteps(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(EARLY_PANELS), rng.choice(tuple(EARLY_STEMS))
+        return _panel(
+            70, EARLY_STEMS[case], spec, q70.solve(case=case, parts=spec.parts),
+            "ดูลูกศรและจำนวนชั้นของเนื้อเยื่อ",
+            "การเจริญของเอ็มบริโอ", "ภาพเอ็มบริโอสี่ระยะ A ถึง D")

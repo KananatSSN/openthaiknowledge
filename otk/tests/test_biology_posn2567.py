@@ -10,6 +10,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import cradle_diagrams as cradle
+from otk.sets._support import vapour_diagrams as vapour
 from otk.sets._support import harvest_diagrams as harvest
 from otk.sets._support import stele_diagrams as stele
 from otk.sets._support import branch_diagrams as branch
@@ -24,7 +26,7 @@ from otk.sets._support import carbon_diagrams as carbon
 from otk.sets._support import onset_diagrams as onset
 from otk.sets.biology.olympiad import posn2567 as sets
 
-NUMBERS = tuple(range(1, 61))
+NUMBERS = tuple(range(1, 71))
 FAMILIES = (carbon.ROAD_PLATES, carbon.ACID_PANELS, carbon.LEDGER_PANELS,
             carbon.CHANGE_PLATES, carbon.POLYMER_PANELS, onset.DIVIDING_PANELS,
             onset.ORGANELLE_PANELS, onset.CHROMOSOME_PANELS, onset.BOND_PANELS,
@@ -48,7 +50,11 @@ FAMILIES = (carbon.ROAD_PLATES, carbon.ACID_PANELS, carbon.LEDGER_PANELS,
             harvest.TRAFFIC_PLATES, harvest.HOUR_PANELS, harvest.IODINE_PANELS,
             harvest.POINT_PLATES, harvest.SAP_PANELS, stele.MUTANT_PANELS,
             stele.STEM_PLATES, stele.LEAF_AND_BARK_PLATES, stele.ORIGIN_PANELS,
-            stele.CONDUCTOR_PANELS)
+            stele.CONDUCTOR_PANELS,
+            cradle.SET_PANELS, cradle.WEEK_PANELS, cradle.EGG_PLATES,
+            cradle.WOMB_PLATES, cradle.EARLY_PANELS, vapour.PRESSURE_PANELS,
+            vapour.PORE_PANELS, vapour.WEATHER_PANELS, vapour.CYCLE_PLATES,
+            vapour.PROFILE_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.DIVIDING_STEMS, 2: sets.ORGANELLE_STEMS, 3: sets.ROAD_STEMS,
@@ -74,7 +80,11 @@ PANEL_STEMS = {1: sets.DIVIDING_STEMS, 2: sets.ORGANELLE_STEMS, 3: sets.ROAD_STE
                51: sets.MUTANT_STEMS, 52: sets.STEM_STEMS, 53: sets.LEAF_AND_BARK_STEMS,
                54: sets.ORIGIN_STEMS, 55: sets.CONDUCTOR_STEMS, 56: sets.TRAFFIC_STEMS,
                57: sets.HOUR_STEMS, 58: sets.IODINE_STEMS, 59: sets.POINT_STEMS,
-               60: sets.SAP_STEMS}
+               60: sets.SAP_STEMS,
+               61: sets.PRESSURE_STEMS, 62: sets.PORE_STEMS, 63: sets.WEATHER_STEMS,
+               64: sets.SET_STEMS, 65: sets.CYCLE_STEMS, 66: sets.PROFILE_STEMS,
+               67: sets.WEEK_STEMS, 68: sets.EGG_STEMS, 69: sets.WOMB_STEMS,
+               70: sets.EARLY_STEMS}
 
 
 def solver(n):
@@ -289,8 +299,32 @@ def test_the_harvest_and_stele_plates_draw_what_the_solvers_say():
     assert solver(58).FACTS == harvest.IODINE
     assert solver(59).FACTS == harvest.POINTS
     assert solver(60).FACTS == harvest.SAPS
+    assert shown(61) == "xylem_noon"  # ง
+    assert shown(62) == "open"  # ก
+    assert shown(63) == "noon_sun"  # ข
+    assert shown(64) == "polar_body"  # ค
+    assert shown(65) == "progesterone"  # ข
+    assert shown(66) == "pregnant"  # ค
+    assert shown(67) == "blastocyst"  # ข
+    assert shown(68) == "amnion"  # ก
+    assert shown(69) == "chorion"  # ก
+    assert shown(70) == "gastrula"  # ค
+    assert solver(63).paper() == ["ข"]
     slope = {name: harvest.rate(kind, ppm + 10) - harvest.rate(kind, ppm) for name, (kind, ppm) in harvest.POINTS.items()}
     assert min(slope, key=slope.get) == "c4_high" and max(slope, key=slope.get) == "c3_low"
     assert harvest.rate("C4", 320) > harvest.rate("C3", 320) and harvest.rate("C3", 700) > harvest.rate("C4", 700)
     for number, parts in ((52, stele.STEM), (53, stele.LEAF_AND_BARK), (56, harvest.TRAFFIC)):
         assert tuple(solver(number).FACTS) == parts
+
+
+def test_the_cradle_and_vapour_plates_draw_what_the_solvers_say():
+    assert solver(61).FACTS == vapour.PRESSURES
+    assert solver(62).FACTS == vapour.PORES
+    assert solver(63).FACTS == vapour.WEATHER
+    assert max(vapour.WEATHER, key=vapour.drying) == "noon_sun" and vapour.drying("drought_cam") == 0
+    assert solver(64).FACTS == cradle.SETS
+    assert solver(66).FACTS == vapour.PROFILES
+    assert solver(67).FACTS == cradle.WEEK
+    assert solver(70).FACTS == cradle.STEPS
+    for number, parts in ((65, vapour.CYCLE), (68, cradle.EGG), (69, cradle.WOMB)):
+        assert set(solver(number).FACTS) == set(parts)

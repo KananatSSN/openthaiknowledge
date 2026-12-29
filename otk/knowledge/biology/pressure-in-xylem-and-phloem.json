@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.pressure_in_xylem_and_phloem.procedure",
+      "kind": "procedure",
+      "title": "แรงดันในไซเล็มและโฟลเอ็ม",
+      "statement": "โฟลเอ็มมีแรงดันบวก สูงที่แหล่งสร้างและต่ำที่แหล่งใช้ ไซเล็มมีแรงดันลบเมื่อพืชคายน้ำ แต่แรงดันรากอาจเป็นบวกเล็กน้อยในเวลากลางคืน",
+      "steps": [
+        "แยกไซเล็มกับโฟลเอ็ม",
+        "อ่านเครื่องหมาย",
+        "เทียบขนาด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 61
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q61"
+      ],
+      "note": "Values are typical, not measurements."
+    }
+  ]
+}

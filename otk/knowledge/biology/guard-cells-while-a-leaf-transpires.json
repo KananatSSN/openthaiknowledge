@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.guard_cells_while_a_leaf_transpires.procedure",
+      "kind": "procedure",
+      "title": "การเปิดปิดปากใบ",
+      "statement": "เมื่อ K⁺ เข้าสู่เซลล์คุม น้ำออสโมซิสตามเข้าไป เซลล์คุมเต่งและปากใบเปิด เมื่อขาดน้ำ ABA ทำให้ K⁺ ออกและปากใบปิด",
+      "steps": [
+        "ดูความกว้างของรู",
+        "ตาม K⁺",
+        "หา ABA"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 62
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q62"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

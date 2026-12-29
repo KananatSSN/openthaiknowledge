@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเจริญของเอ็มบริโอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.membranes_round_a_human_embryo.procedure",
+      "kind": "procedure",
+      "title": "เยื่อหุ้มเอ็มบริโอของคน",
+      "statement": "คอเรียนของคนมีวิลลัสแลกเปลี่ยนสารกับเลือดแม่ ถุงไข่แดงสร้างเซลล์เม็ดเลือดระยะแรก ไม่ได้เก็บของเสีย",
+      "steps": [
+        "ระบุชั้นนอกสุด",
+        "หาถุงที่หุ้มเอ็มบริโอ",
+        "แยกถุงไข่แดงกับสายสะดือ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 69
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q69"
+      ],
+      "note": "Redrawn as an original schematic."
+    }
+  ]
+}

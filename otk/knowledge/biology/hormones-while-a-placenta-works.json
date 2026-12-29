@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์และฮอร์โมน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.hormones_while_a_placenta_works.procedure",
+      "kind": "procedure",
+      "title": "ฮอร์โมนระหว่างตั้งครรภ์",
+      "statement": "รกสร้าง hCG เอสโทรเจน และโพรเจสเทอโรน เอสโทรเจนกับโพรเจสเทอโรนระดับสูงยับยั้ง LH และ FSH",
+      "steps": [
+        "หา hCG",
+        "ดูฮอร์โมนรังไข่",
+        "ดู LH และ FSH"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 66
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q66"
+      ],
+      "note": "Levels are drawn as steps, not measurements."
+    }
+  ]
+}

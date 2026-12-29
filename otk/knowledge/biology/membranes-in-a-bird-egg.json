@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเจริญของเอ็มบริโอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.membranes_in_a_bird_egg.procedure",
+      "kind": "procedure",
+      "title": "เยื่อหุ้มเอ็มบริโอในไข่",
+      "statement": "ถุงน้ำคร่ำหุ้มเอ็มบริโอด้วยของเหลว แอลแลนทอยส์เก็บของเสียและแลกเปลี่ยนแก๊ส ถุงไข่แดงให้อาหาร คอเรียนอยู่ชั้นนอกสุด",
+      "steps": [
+        "หาเอ็มบริโอ",
+        "ระบุถุงที่หุ้มเอ็มบริโอ",
+        "แยกถุงที่เหลือ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 68
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q68"
+      ],
+      "note": "Redrawn as an original schematic."
+    }
+  ]
+}

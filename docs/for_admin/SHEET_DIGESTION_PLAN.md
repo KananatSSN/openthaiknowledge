@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2567 bank — in progress, 60/100 (2026-12-30)
+### Biology POSN 2567 bank — in progress, 70/100 (2026-12-30)
 
 - Branch: `digest/posn2567-biology`, here and in the bank repository, started from `digest/posn2568-biology`.
-- Questions 1–60 are done; next is wave 7, questions 61–70.
+- Questions 1–70 are done; next is wave 8, questions 71–80.
 - `docs/for_admin/sheet_digestion_biology2567.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - The text layer swaps some Thai vowels and tone marks for symbols, so read wording from the rendered pages where it matters.
 - Plates come in 8 balanced orders, as for 2568.
@@ -4418,4 +4418,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten solvers, generators and knowledge units on random mutations, stem tissues, cells missing from leaves, meristem products, conducting cells, the light reactions, gas exchange by the hour, iodine tests, carbon dioxide limits and phloem sap.
 - Ten new plate families: `otk/pictures/stele_pictures.py` and `otk/pictures/harvest_pictures.py`.
 - Paper issue: Q51 option ค is arguable beside ข, the recorded answer.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-30 — POSN 2567 biology, wave 7 (questions 61–70)
+
+- Ten solvers, generators and knowledge units on pressure in xylem and phloem, guard cells, weather and transpiration, chromosome sets, cycle hormones, pregnancy hormones, fertilisation, embryonic membranes and early development.
+- Ten new plate families: `otk/pictures/vapour_pictures.py` and `otk/pictures/cradle_pictures.py`.
+- Paper issue: Q67 option ค is arguable beside ข, the recorded answer.
 - Targeted batch run; the full suite was not, as no shared code changed.
