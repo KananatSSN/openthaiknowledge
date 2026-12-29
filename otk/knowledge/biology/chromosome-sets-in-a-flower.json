@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.chromosome_sets_in_a_flower.procedure",
+      "kind": "procedure",
+      "title": "จำนวนชุดโครโมโซมในพืชดอก",
+      "statement": "เอนโดสเปิร์มเป็น 3n เซลล์ร่างกายและเซลล์แม่สปอร์เป็น 2n ส่วนสปอร์เป็น n ในโพรเฟส I จำนวนไบวาเลนต์เท่ากับ n",
+      "steps": [
+        "หา n จากเอนโดสเปิร์มโดยหารด้วย 3",
+        "คูณกลับตามจำนวนชุดของเซลล์ที่ถาม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 19
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q19"
+      ],
+      "note": "Recast on four original cells of a 2n = 10 plant."
+    }
+  ]
+}

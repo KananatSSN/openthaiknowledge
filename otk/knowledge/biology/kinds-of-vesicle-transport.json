@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงสารผ่านเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.kinds_of_vesicle_transport.procedure",
+      "kind": "procedure",
+      "title": "เอนโดไซโทซิสและเอกโซไซโทซิส",
+      "statement": "ฟาโกไซโทซิสนำอนุภาคใหญ่เข้า พิโนไซโทซิสนำของเหลวเข้าโดยไม่จำเพาะ การนำเข้าโดยอาศัยตัวรับจำเพาะต่อสารที่จับตัวรับ ทุกแบบใช้พลังงาน",
+      "steps": [
+        "ดูว่าสารเข้าหรือออก",
+        "ดูขนาดของสารและตัวรับบนเยื่อหุ้ม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 11
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q11"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

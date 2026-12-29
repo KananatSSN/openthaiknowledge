@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "กล้องจุลทรรศน์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.changing_objective_lenses.procedure",
+      "kind": "procedure",
+      "title": "กำลังขยายของเลนส์ใกล้วัตถุ",
+      "statement": "กำลังขยายรวมเท่ากับเลนส์ใกล้วัตถุคูณเลนส์ใกล้ตา เลนส์กำลังสูงมี NA มาก จึงเห็นรายละเอียดดีขึ้น แต่ภาพแคบและมืดลง",
+      "steps": [
+        "หารกำลังขยายใหม่ด้วยกำลังขยายเดิม",
+        "เทียบ NA เพื่อดูความละเอียด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 14
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q14"
+      ],
+      "note": "Recast on four drawn objectives with usual numerical apertures."
+    }
+  ]
+}

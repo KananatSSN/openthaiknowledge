@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแบ่งเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.chromosome_lineups_in_meiosis.procedure",
+      "kind": "procedure",
+      "title": "การเรียงตัวของโครโมโซมในไมโอซิส",
+      "statement": "เมทาเฟส I มีโครโมโซมเรียงเป็นคู่กลางเซลล์ เมทาเฟส II และไมโทซิสเรียงเดี่ยว แต่เซลล์ในเมทาเฟส II มีโครโมโซมเพียงครึ่งหนึ่ง",
+      "steps": [
+        "ดูว่าโครโมโซมเข้าคู่กันหรือไม่",
+        "ดูตำแหน่งและนับจำนวนแท่งต่อเซลล์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 17
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q17"
+      ],
+      "note": "Recast on four original drawings of a 2n = 4 cell."
+    }
+  ]
+}

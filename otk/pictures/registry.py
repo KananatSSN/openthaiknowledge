@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import organelle_diagrams as organelle
+from otk.sets._support import vesicle_diagrams as vesicle
 from otk.sets._support import compound_diagrams as compound
 from otk.sets._support import inquiry_diagrams as inquiry
 from otk.sets._support import census_diagrams as census
@@ -505,6 +507,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (inquiry.DESIGN_PANELS, "inquiry_pictures:make_design_steps"),
     (inquiry.ELEMENT_PANELS, "inquiry_pictures:make_element_shares"),
     (inquiry.UPTAKE_GRAPHS, "inquiry_pictures:make_glucose_uptake"),
+    # cell plans, organelles, chromosome line-ups, plant cells and ploidy: organelle_pictures.py
+    (organelle.PLAN_PANELS, "organelle_pictures:make_cell_plans"),
+    (organelle.MIX_PANELS, "organelle_pictures:make_organelle_mix"),
+    (organelle.LINEUP_PANELS, "organelle_pictures:make_lineups"),
+    (organelle.PLANT_CELL_PANELS, "organelle_pictures:make_plant_cell_jobs"),
+    (organelle.PLOIDY_PANELS, "organelle_pictures:make_ploidy_cells"),
+    # vesicles, poisoned mitochondria, ATP stages, objectives and base shares: vesicle_pictures.py
+    (vesicle.VESICLE_PANELS, "vesicle_pictures:make_vesicle_kinds"),
+    (vesicle.MITO_PANELS, "vesicle_pictures:make_mito_poisons"),
+    (vesicle.ATP_PLATES, "vesicle_pictures:make_atp_stages"),
+    (vesicle.OBJECTIVE_PANELS, "vesicle_pictures:make_objective_lenses"),
+    (vesicle.BASE_PANELS, "vesicle_pictures:make_base_shares"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

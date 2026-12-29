@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.prokaryote_or_eukaryote.procedure",
+      "kind": "procedure",
+      "title": "เซลล์โพรแคริโอตและยูแคริโอต",
+      "statement": "เซลล์ยูแคริโอตมีนิวเคลียสและออร์แกเนลล์ที่มีเยื่อหุ้ม เซลล์โพรแคริโอตมีสารพันธุกรรมและไรโบโซมอยู่ในไซโทพลาซึมโดยไม่มีเยื่อหุ้ม",
+      "steps": [
+        "มองหาออร์แกเนลล์ที่มีเยื่อหุ้ม",
+        "ดูผนังเซลล์และคลอโรพลาสต์เพื่อแยกกลุ่มยูแคริโอต"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 15
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q15"
+      ],
+      "note": "Recast on four original cell plans."
+    }
+  ]
+}

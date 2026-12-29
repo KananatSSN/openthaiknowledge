@@ -9,21 +9,31 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import organelle_diagrams as organelle
+from otk.sets._support import vesicle_diagrams as vesicle
 from otk.sets._support import compound_diagrams as compound
 from otk.sets._support import inquiry_diagrams as inquiry
 from otk.sets.biology.olympiad import posn2568 as sets
 
-NUMBERS = tuple(range(1, 11))
+NUMBERS = tuple(range(1, 21))
 FAMILIES = (compound.LIPID_PANELS, compound.SUGAR_PANELS, compound.SIDE_CHAIN_PANELS,
             compound.WATER_PLATES, compound.ENERGY_GRAPHS, inquiry.REPORT_PANELS,
             inquiry.WELL_PANELS, inquiry.DESIGN_PANELS, inquiry.ELEMENT_PANELS,
-            inquiry.UPTAKE_GRAPHS)
+            inquiry.UPTAKE_GRAPHS,
+            organelle.PLAN_PANELS, organelle.MIX_PANELS, organelle.LINEUP_PANELS,
+            organelle.PLANT_CELL_PANELS, organelle.PLOIDY_PANELS, vesicle.VESICLE_PANELS,
+            vesicle.MITO_PANELS, vesicle.ATP_PLATES, vesicle.OBJECTIVE_PANELS,
+            vesicle.BASE_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.REPORT_STEMS, 2: sets.WELL_STEMS, 3: sets.DESIGN_STEMS,
                4: sets.LIPID_STEMS, 5: sets.SUGAR_STEMS, 6: sets.SIDE_CHAIN_STEMS,
                7: sets.ELEMENT_STEMS, 8: sets.WATER_STEMS, 9: sets.ENERGY_STEMS,
-               10: sets.UPTAKE_STEMS}
+               10: sets.UPTAKE_STEMS,
+               11: sets.VESICLE_STEMS, 12: sets.MITO_STEMS, 13: sets.ATP_STEMS,
+               14: sets.OBJECTIVE_STEMS, 15: sets.PLAN_STEMS, 16: sets.MIX_STEMS,
+               17: sets.LINEUP_STEMS, 18: sets.PLANT_CELL_STEMS, 19: sets.PLOIDY_STEMS,
+               20: sets.BASE_STEMS}
 
 
 def solver(n):
@@ -56,6 +66,17 @@ def test_the_papers_own_answers():
     assert shown(8) == "hydrogen_bond"  # ง
     assert shown(9) == "enzyme_barrier"  # ก
     assert shown(10) == "carrier"  # ข
+    assert shown(11) == "receptor"  # ค
+    assert shown(12) == "synthase_block"  # ข
+    assert shown(13) == "glycolysis"  # ข
+    assert shown(14) == "forty"  # ก
+    assert shown(15) == "bacterium"  # ก
+    assert shown(16) == "enzyme_maker"  # ค
+    assert shown(17) == "metaphase1"  # ข
+    assert shown(18) == "companion"  # ง
+    assert shown(19) == "megasporocyte"  # ค
+    assert shown(20) == "single_dna"  # ข
+    assert solver(19).paper() == ["ค"]
 
 
 @pytest.mark.parametrize("n", NUMBERS)
@@ -111,3 +132,16 @@ def test_the_inquiry_and_compound_plates_draw_what_the_solvers_say():
         normal = inquiry.uptake("carrier", glucose)
         assert inquiry.uptake("twice_carriers", glucose) == 2 * normal
         assert inquiry.uptake("lipid_only", glucose) < inquiry.uptake("competitor", glucose) < normal
+
+
+def test_the_vesicle_and_organelle_plates_draw_what_the_solvers_say():
+    for kind, (oxygen, gradient, atp) in vesicle.MITO_STATES.items():
+        runs, through, leaks = solver(12).FACTS[kind]
+        assert (oxygen > 10) == runs and (gradient > 100) == (not through) and (oxygen > 100) == leaks
+        assert (atp == 100) == (kind == "untreated")
+    assert {k: v[0] for k, v in solver(13).FACTS.items()} == vesicle.ATP_STAGES
+    assert solver(14).FACTS == {k: (p, na, oil) for k, (p, na, _, oil) in vesicle.OBJECTIVES.items()}
+    assert solver(16).FACTS == organelle.ORGANELLE_MIXES
+    assert solver(19).FACTS == organelle.PLOIDIES
+    assert {k: v[:4] for k, v in solver(20).FACTS.items()} == vesicle.BASES
+    assert all(sum(shares) == 100 for shares in vesicle.BASES.values())

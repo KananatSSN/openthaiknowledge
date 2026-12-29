@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เนื้อเยื่อพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.plant_cells_fit_their_jobs.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างของเซลล์พืชกับหน้าที่",
+      "statement": "เส้นใยมีผนังหนาและตายเมื่อโตเต็มที่ เซลล์หลอดตะแกรงมีชีวิตแต่ไม่มีนิวเคลียส เซลล์ประกบมีไมโทคอนเดรียมาก เซลล์คุมมีคลอโรพลาสต์",
+      "steps": [
+        "ดูผนังเซลล์และนิวเคลียส",
+        "ดูว่ามีไมโทคอนเดรียหรือคลอโรพลาสต์มากหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 18
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q18"
+      ],
+      "note": "Recast on four original cells. Option ค is loosely worded: the guard cells hold chloroplasts, not the pore."
+    }
+  ]
+}

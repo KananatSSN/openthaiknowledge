@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.atp_from_each_stage.procedure",
+      "kind": "procedure",
+      "title": "ขั้นตอนที่สร้าง ATP จากกลูโคส",
+      "statement": "ในการหมัก เซลล์ได้ ATP จากไกลโคลิซิสเพียง 2 โมเลกุลต่อกลูโคส ขั้นที่เหลือมีหน้าที่คืน NAD⁺ การถ่ายทอดอิเล็กตรอนให้ ATP มากที่สุดแต่ต้องใช้ออกซิเจน",
+      "steps": [
+        "ดูว่ามีออกซิเจนหรือไม่",
+        "ถ้าไม่มี เหลือเพียงไกลโคลิซิสในไซโทซอล"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 13
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q13"
+      ],
+      "note": "Recast on one original plate; 28 ATP from the electron chain is the usual estimate."
+    }
+  ]
+}

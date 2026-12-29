@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.poisons_of_the_mitochondrion.procedure",
+      "kind": "procedure",
+      "title": "สารยับยั้งการทำงานของไมโทคอนเดรีย",
+      "statement": "ปิด ATP synthase ทำให้โปรตอนสะสมและการใช้ออกซิเจนช้าลง สารที่ทำให้โปรตอนรั่วทำให้ใช้ออกซิเจนเร็วขึ้นแต่ไม่ได้ ATP ไซยาไนด์หยุดทั้งสามอย่าง",
+      "steps": [
+        "ดูว่าออกซิเจนยังถูกใช้หรือไม่",
+        "ดูว่าความต่างของโปรตอนสูงขึ้นหรือลดลง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 12
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q12"
+      ],
+      "note": "Recast on original bar charts; the values are illustrative."
+    }
+  ]
+}

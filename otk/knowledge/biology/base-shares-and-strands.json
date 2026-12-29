@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.base_shares_and_strands.procedure",
+      "kind": "procedure",
+      "title": "สัดส่วนเบสของกรดนิวคลีอิก",
+      "statement": "ไทมีนพบใน DNA ยูราซิลพบใน RNA กรดนิวคลีอิกสายคู่มี A เท่ากับ T หรือ U และ G เท่ากับ C",
+      "steps": [
+        "ดูว่ามี T หรือ U",
+        "เทียบ A กับคู่ของมัน และ G กับ C"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 20
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q20"
+      ],
+      "note": "One panel shows the paper's own figures."
+    }
+  ]
+}

@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2568 bank — in progress, 10/100 (2026-12-29)
+### Biology POSN 2568 bank — in progress, 20/100 (2026-12-29)
 
 - Branch: `digest/posn2568-biology`, here and in the bank repository, started from `digest/posn2569-biology`.
-- Questions 1–10 are done; next is wave 2, questions 11–20.
+- Questions 1–20 are done; next is wave 3, questions 21–30.
 - `docs/for_admin/sheet_digestion_biology2568.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - Plates come in 8 balanced orders, as for 2569.
 
@@ -4304,4 +4304,12 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten new plate families: `otk/pictures/inquiry_pictures.py` (reports of one notebook, IL-2 wells, design steps, element shares, glucose uptake) and `otk/pictures/compound_pictures.py` (lipids, sugar ends, side chains, water, an enzyme's energy hill).
 - Q10: ข holds for the start only; a cell with ATP soon traps glucose as glucose 6-phosphate.
 - Each paper of this size adds 5 to 7 minutes to the explorer build in CI (22 of 30 minutes used after 2569); keep drawn pictures between runs before this one is merged.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-29 — POSN 2568 biology, wave 2 (questions 11–20)
+
+- Ten solvers, generators and knowledge units on vesicles, poisoned mitochondria, ATP by stage, objective lenses, cell plans, organelles, chromosome line-ups, plant cells, chromosome sets and base shares.
+- Ten new plate families: `otk/pictures/vesicle_pictures.py` (vesicles, mitochondria, ATP stages, objectives, base shares) and `otk/pictures/organelle_pictures.py` (cell plans, organelles, line-ups, plant cells, ploidy).
+- Q18: ค is loosely worded (the guard cells hold chloroplasts, not the pore itself); ง is the clear answer.
+- Stems write 2n=10 without spaces, so a printed line does not split it.
 - Targeted batch run; the full suite was not, as no shared code changed.

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.organelles_fit_the_job.procedure",
+      "kind": "procedure",
+      "title": "ออร์แกเนลล์กับหน้าที่ของเซลล์",
+      "statement": "เซลล์ที่หลั่งโปรตีนมี RER และกอลจิมาก เซลล์ที่สร้างสเตอรอยด์มี SER มาก เซลล์ที่ใช้พลังงานมากมีไมโทคอนเดรียมาก เซลล์ที่กินสิ่งแปลกปลอมมีไลโซโซมมาก",
+      "steps": [
+        "หาออร์แกเนลล์ที่มีมากที่สุด",
+        "โยงหน้าที่ของออร์แกเนลล์กับงานของเซลล์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 16
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q16"
+      ],
+      "note": "Recast on four original cells."
+    }
+  ]
+}
