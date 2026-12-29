@@ -34289,7 +34289,8 @@
    "layout": "numbered",
    "glyph_damage": 157,
    "scan_pages": 1,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19985."
   },
   {
    "path": "mathematics/level/secondary-6/10175-6-2548.pdf",
@@ -34419,7 +34420,8 @@
    "text_chars": 250,
    "layout": "no-text",
    "scan_pages": 19,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19982."
   },
   {
    "path": "mathematics/level/secondary-6/15359-Entrance-2548-1.pdf",
@@ -35602,7 +35604,8 @@
    "text_chars": 9870,
    "layout": "numbered",
    "scan_pages": 1,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19993."
   },
   {
    "path": "mathematics/level/secondary-6/20068-A-Level-2-2566-The-Progress-30.pdf",
@@ -35614,7 +35617,8 @@
    "layout": "numbered",
    "glyph_damage": 1,
    "scan_pages": 1,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19992."
   },
   {
    "path": "mathematics/level/secondary-6/20077-A-Level-2-2568-The-Progress-30.pdf",
@@ -35625,7 +35629,8 @@
    "text_chars": 8406,
    "layout": "numbered",
    "scan_pages": 1,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19994."
   },
   {
    "path": "mathematics/level/secondary-6/23413-A-Level-2-2569-1.pdf",
@@ -35661,7 +35666,8 @@
    "pages": 19,
    "text_chars": 15638,
    "layout": "numbered",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19984."
   },
   {
    "path": "mathematics/level/secondary-6/23533-A-Level-1-2566-30.pdf",
@@ -35672,7 +35678,8 @@
    "text_chars": 20935,
    "layout": "numbered",
    "glyph_damage": 839,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19982."
   },
   {
    "path": "mathematics/level/secondary-6/23534-2-2564-2566-90.pdf",
@@ -35683,7 +35690,8 @@
    "text_chars": 59607,
    "layout": "numbered",
    "glyph_damage": 1,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Collection of Math 2 sittings, all digested from their own papers: 2564 = O-NET 2563 (20012), 2565 = 19991, 2566 = 19992, 2567 = 19993."
   },
   {
    "path": "mathematics/level/secondary-6/23547-2-2564-2567-10.pdf",
@@ -35694,7 +35702,8 @@
    "text_chars": 100603,
    "layout": "book",
    "glyph_damage": 1,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Collection of Math 2 sittings, all digested from their own papers: 2564 = O-NET 2563 (20012), 2565 = 19991, 2566 = 19992, 2567 = 19993."
   },
   {
    "path": "mathematics/level/secondary-6/23548-1-2555-2567-16-GTRmath.pdf",
@@ -35705,6 +35714,9 @@
    "text_chars": 175972,
    "layout": "book",
    "glyph_damage": 1,
+   "items": 30,
+   "sheet_id": "alevel23548_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -35716,7 +35728,8 @@
    "text_chars": 14669,
    "layout": "numbered",
    "scan_pages": 1,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19993."
   },
   {
    "path": "mathematics/level/secondary-6/23564-A-Level-1-2567-MATHTiME-30.pdf",
@@ -35727,7 +35740,8 @@
    "text_chars": 12073,
    "layout": "numbered",
    "scan_pages": 1,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19983. Its order and wording differ, and two items were recalled differently (graph question, parallelepiped volume)."
   },
   {
    "path": "mathematics/level/secondary-6/27093-O-NET-.6-2562-04-100.pdf",
@@ -35837,7 +35851,8 @@
    "layout": "numbered",
    "glyph_damage": 1,
    "scan_pages": 1,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 20001."
   },
   {
    "path": "mathematics/level/secondary-6/30667-A-Level-1-2557-57.pdf",
@@ -35848,7 +35863,8 @@
    "text_chars": 7453,
    "layout": "numbered",
    "glyph_damage": 1,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 20006."
   },
   {
    "path": "mathematics/level/secondary-6/30668-A-Level-1-2556.pdf",
@@ -35859,7 +35875,8 @@
    "text_chars": 8793,
    "layout": "numbered",
    "glyph_damage": 1,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 20007."
   },
   {
    "path": "mathematics/level/secondary-6/30669-A-Level-1-2568.pdf",
@@ -35871,7 +35888,8 @@
    "layout": "numbered",
    "glyph_damage": 64,
    "scan_pages": 1,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19984."
   },
   {
    "path": "mathematics/level/secondary-6/30670-A-Level-1-2561-61.pdf",
@@ -35882,7 +35900,8 @@
    "text_chars": 8008,
    "layout": "numbered",
    "glyph_damage": 1,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19999."
   },
   {
    "path": "mathematics/level/secondary-6/30671-A-Level-1-2564-6.-64.pdf",
@@ -35893,7 +35912,8 @@
    "text_chars": 9924,
    "layout": "numbered",
    "glyph_damage": 2,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19980."
   },
   {
    "path": "mathematics/level/secondary-6/30672-A-Level-1-2558-58.pdf",
@@ -35904,7 +35924,8 @@
    "text_chars": 7403,
    "layout": "numbered",
    "glyph_damage": 1,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 20005."
   },
   {
    "path": "mathematics/level/secondary-6/30673-A-Level-1-2559.pdf",
@@ -35915,7 +35936,8 @@
    "text_chars": 7461,
    "layout": "numbered",
    "glyph_damage": 1,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 20003."
   },
   {
    "path": "mathematics/level/secondary-6/30674-A-Level-1-2562-62.pdf",
@@ -35926,7 +35948,8 @@
    "text_chars": 7686,
    "layout": "numbered",
    "glyph_damage": 1,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19997."
   },
   {
    "path": "mathematics/level/secondary-6/30675-A-Level-1-2563-63.pdf",
@@ -35937,7 +35960,8 @@
    "text_chars": 7103,
    "layout": "numbered",
    "glyph_damage": 1,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19995."
   },
   {
    "path": "mathematics/level/secondary-6/30676-A-Level-1-5.-65.pdf",
@@ -35949,7 +35973,8 @@
    "layout": "no-text",
    "glyph_damage": 1,
    "scan_pages": 15,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19981."
   },
   {
    "path": "mathematics/level/secondary-6/30677-A-Level-1-2569.pdf",
@@ -35961,7 +35986,8 @@
    "layout": "numbered",
    "glyph_damage": 47,
    "scan_pages": 3,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19985."
   },
   {
    "path": "mathematics/level/secondary-6/30678-A-Level-1-2555.pdf",
@@ -35972,7 +35998,8 @@
    "text_chars": 7735,
    "layout": "numbered",
    "glyph_damage": 1,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 20008."
   },
   {
    "path": "mathematics/level/secondary-6/3545-ASMOPSS-2567-.6-A.pdf",
@@ -36058,7 +36085,8 @@
    "layout": "numbered",
    "glyph_damage": 89,
    "scan_pages": 1,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19984."
   },
   {
    "path": "mathematics/level/secondary-6/409600-A-Level-1-2567.pdf",
@@ -36068,7 +36096,8 @@
    "pages": 11,
    "text_chars": 11502,
    "layout": "unknown",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19983. Its order and wording differ, and two items were recalled differently (graph question, parallelepiped volume)."
   },
   {
    "path": "mathematics/level/secondary-6/409626-A-Level-1-2566.pdf",
@@ -36078,7 +36107,8 @@
    "pages": 32,
    "text_chars": 49300,
    "layout": "numbered",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19982."
   },
   {
    "path": "mathematics/level/secondary-6/409661-A-Level-2-2566.pdf",
@@ -36088,7 +36118,8 @@
    "pages": 26,
    "text_chars": 44007,
    "layout": "numbered",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19992."
   },
   {
    "path": "mathematics/level/secondary-6/4242565-2-A-Level-2566.pdf",
@@ -36099,7 +36130,8 @@
    "text_chars": 13974,
    "layout": "numbered",
    "scan_pages": 4,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19992."
   },
   {
    "path": "mathematics/level/secondary-6/4242569-2-2568.pdf",
@@ -36111,7 +36143,8 @@
    "layout": "numbered",
    "glyph_damage": 59,
    "scan_pages": 1,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19994."
   },
   {
    "path": "mathematics/level/secondary-6/4242570-1-2567.pdf",
@@ -36123,7 +36156,8 @@
    "layout": "numbered",
    "glyph_damage": 41,
    "scan_pages": 4,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19983. Its order and wording differ, and two items were recalled differently (graph question, parallelepiped volume)."
   },
   {
    "path": "mathematics/level/secondary-6/4242573-2-A-Level-2567.pdf",
@@ -36134,7 +36168,8 @@
    "text_chars": 10453,
    "layout": "numbered",
    "glyph_damage": 60,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19993."
   },
   {
    "path": "mathematics/level/secondary-6/4242575-2-A-Level-2569.pdf",
@@ -36146,7 +36181,8 @@
    "layout": "numbered",
    "glyph_damage": 59,
    "scan_pages": 3,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 23413."
   },
   {
    "path": "mathematics/level/secondary-6/4305727-LRF20260325-A-level-2.pdf",
@@ -36157,7 +36193,8 @@
    "text_chars": 31326,
    "layout": "numbered",
    "glyph_damage": 92,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Mock Math 1 paper of 30 items picked from the A-Level sittings of 2566-2569, digested as 19982-19985."
   },
   {
    "path": "mathematics/level/secondary-6/5436-A-Level-2-2568.pdf",
@@ -36169,7 +36206,8 @@
    "layout": "numbered",
    "glyph_damage": 149,
    "scan_pages": 1,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19994."
   },
   {
    "path": "mathematics/level/secondary-6/7-A-Level-1-2567-PDF.pdf",
@@ -36180,7 +36218,8 @@
    "text_chars": 8212,
    "layout": "numbered",
    "glyph_damage": 42,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another publisher's edition of the sitting digested as 19983. Its order and wording differ, and two items were recalled differently (graph question, parallelepiped volume)."
   },
   {
    "path": "mathematics/level/secondary-6/7783-O-NET-.6-2568-.6-MathM6-68.pdf",

@@ -4431,3 +4431,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Written papers of five questions with three parts each; the parts are numbered 1–15. A part with sub-parts is one question whose answer lists them.
 - **No key**: every answer rests on `solve` and an independent `check`. 2568/3 (part 1.3) is not determined as printed; the answer reads "พหุนามกำลังสอง" as a perfect square, and the item's `note` says so.
 - Knowledge: `sheet_digestion_scholarship_m6.py` (claims) and `sheet_digestion_scholarship_m6_sheets.py` (`sheet.json`); no new units or sets.
+
+### A-Level and วิชาสามัญ editions in `secondary-6/` (`23548`; 30 questions, green)
+
+- `23548` sorts the Math 1 sittings of 2555–2567 by topic, and pages 186–205 add a separate 30-item paper headed only "Alevel". Only that paper is digested (`alevel23548_math`); the key agrees with the solvers on all 30.
+- 36 other files are `ignored`, each with the bank number of the sitting it repeats: 33 publishers' editions, `4305727` (a mock paper picked from 2566–2569), and the Math 2 collections `23534` and `23547`. The วิชาสามัญ Math 2 paper of 2564 is the O-NET ม.6 paper of academic year 2563 (`onet20012_math`).
+- The editions were matched by wording, item by item, and image-only files by page renders and keys. The publishers rebuild a sitting from memory, so order and wording differ; the 2567 Math 1 editions recall two questions differently from `19983`.
+- `11448` is a contest for kindergarten to ป.6, filed under ม.6 by mistake; take it with the primary papers. Left in `secondary-6/` besides it: the OCR AS/A-Level papers with their mark schemes, and the 1,398-page collection `23519`.
+- Knowledge: `sheet_digestion_alevel_gtr.py` (claims) and `sheet_digestion_alevel_gtr_sheets.py` (`sheet.json`); no new units or sets.
