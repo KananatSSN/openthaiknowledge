@@ -3,7 +3,8 @@
 ``mathematics/level/secondary-6/{15359,15374}-Entrance-2548-{1,2}.pdf`` (มี.ค. 2548) and
 ``{15360,15375}-Entrance-2547-{1,2}.pdf`` (ต.ค. 2547), 35 questions each, and ``{15361,15376}-Entrance-2547-{1,2}.pdf``
 (มี.ค. 2547), ``{15362,15377}-Entrance-2546-{1,2}.pdf`` (ต.ค. 2546), ``{15363,15378}-Entrance-2546-{1,2}.pdf``
-(มี.ค. 2546) and ``{15364,15379}-Entrance-2545-{1,2}.pdf`` (ต.ค. 2545), 36 questions each: คณิตศาสตร์ 1 (รหัส 04) and
+(มี.ค. 2546), ``{15364,15379}-Entrance-2545-{1,2}.pdf`` (ต.ค. 2545), ``{15365,15380}-Entrance-2545-{1,2}.pdf``
+(มี.ค. 2545) and ``{15366,15381}-Entrance-2544-{1,2}.pdf`` (ต.ค. 2544), 36 questions each: คณิตศาสตร์ 1 (รหัส 04) and
 คณิตศาสตร์ 2 (รหัส 09). Every question is claimed by its exam tag, ``Entrance คณิตศาสตร์ 1 (<sitting>/n)``. The second
 part is numbered from 1 again in print; the transcripts and the tags count on, 11–35 or 9–36.
 
@@ -235,9 +236,62 @@ OWN = {
         'probability.independent-trials', 'probability.random-route', 'entrance.mean-correction',
         'stats.quartile-deviation', 'stats.standard-score+stats.spread', 'stats.simple-price-index',
     ),
+    (1, 'มี.ค. 2545'): (
+        'set.divisibility-counting', 'trig.reduction', 'log.equation-advanced', 'series.infinite-geometric',
+        'calculus.accumulation+calculus.extrema-basics', 'probability.draw-together',
+        'stats.regression-line+stats.standard-score', 'stats.simple-price-index', 'set.three-set-formula',
+        'abs.inequality+real.intervals-inequalities', 'logic.quantifier-real+logic.equivalence',
+        'logic.deduce-values', 'log.inequality+line.slope-equation', 'function.composition-inverse',
+        'function.domain-range', 'function.composition-inverse', 'trig.unit-circle-values',
+        'circle.tangency+line.point-distance', 'conic.general-form', 'expeq.advanced+log.inequality',
+        'matrix.adjugate+matrix.det-properties', 'matrix.det-properties+matrix.adjugate', 'line.linear-programming',
+        'vector.points+vector.dot-angle', 'vector.points+vector.dot-angle',
+        'complex.modulus-rules+complex.arithmetic', 'complex.arithmetic', 'calculus.limits-continuity',
+        'derivative.composite', 'derivative.rules', 'calculus.accumulation+calculus.extrema-basics',
+        'counting.complement', 'probability.random-arrangement', 'stats.quartile-deviation+stats.central',
+        'stats.central+stats.spread', 'random.normal-table+stats.spread',
+    ),
+    (2, 'มี.ค. 2545'): (
+        'set.three-set-formula', 'real.remainders', 'line.distance-midpoint+line.slope-equation',
+        'log.equation-advanced', 'derivative.rules', 'calculus.accumulation', 'counting.adjacency',
+        'stats.standard-score', 'function.relation-pairs', 'abs.piecewise-equation', 'abs.inequality',
+        'logic.deduce-values', 'logic.deduce-values', 'logic.quantifier-real', 'function.domain-range',
+        'function.composition-inverse', 'function.composition-inverse', 'function.composition-inverse',
+        'trig.unit-circle-values', 'function.monotonic', 'circle.basics+line.slope-equation', 'conic.standard-forms',
+        'expeq.advanced+log.basics', 'function.composition-inverse+log.basics', 'matrix.det-properties',
+        'matrix.det-properties', 'calculus.limits-continuity', 'calculus.tangent-conditions', 'calculus.optimization',
+        'counting.multiplication', 'probability.complement', 'probability.random-arrangement',
+        'stats.quartile-deviation', 'stats.grouped-median+stats.central', 'stats.spread', 'stats.real-income',
+    ),
+    (1, 'ต.ค. 2544'): (
+        'counting.multiplication', 'log.inequality', 'matrix.det-properties', 'complex.polar-roots',
+        'series.sequence-limit+series.infinite-geometric', 'calculus.accumulation', 'probability.union',
+        'stats.simple-price-index', 'set.basics', 'expeq.same-base', 'poly.unknown-coefficients',
+        'logic.quantifier-real+trig.identity-reduce', 'logic.evaluate-compound', 'function.domain-range',
+        'function.domain-range', 'function.composition-inverse', 'trig.sum-double-formulas',
+        'log.inequality+trig.sum-double-formulas', 'conic.general-form+circle.basics',
+        'conic.general-form+circle.tangency', 'expeq.advanced', 'matrix.det-properties+real.intervals-inequalities',
+        'line.linear-programming', 'vector.dot-angle', 'vector.points+vector.dot-angle',
+        'complex.conjugate-root+poly.remainder-theorem', 'calculus.limits-continuity', 'derivative.composite',
+        'calculus.cubic-critical-points', 'calculus.accumulation', 'counting.permutation+counting.combination',
+        'probability.draw-together', 'stats.spread', 'stats.grouped-median+stats.central', 'stats.regression-line',
+        'random.normal-table+stats.position',
+    ),
+    (2, 'ต.ค. 2544'): (
+        'set.two-set-word', 'real.factoring', 'conic.standard-forms', 'log.basics', 'calculus.limits-continuity',
+        'derivative.rules', 'counting.multiplication', 'probability.draw-together', 'set.venn-read',
+        'abs.inequality+set.operations', 'real.gcd-lcm-product', 'logic.deduce-values', 'logic.equivalence',
+        'logic.quantifier-finite', 'function.relation-pairs', 'function.domain-range', 'function.composition-inverse',
+        'function.composition-inverse', 'trig.unit-circle-values', 'trig.right-triangle-ratios',
+        'parabola.from-features+line.point-distance', 'circle.basics+conic.standard-forms',
+        'expeq.same-base+log.basics', 'log.equation-advanced', 'matrix.det-properties', 'matrix.matrix-equation',
+        'derivative.rules', 'derivative.composite', 'calculus.accumulation', 'counting.adjacency',
+        'probability.draw-together', 'stats.central+stats.data-from-conditions', 'stats.central', 'stats.spread',
+        'stats.standard-score', 'stats.simple-price-index',
+    ),
 }
 
 if __name__ == '__main__':
-    assert [len(v) for v in OWN.values()] == [35] * 4 + [36] * 8
+    assert [len(v) for v in OWN.values()] == [35] * 4 + [36] * 12
     apply([('math.' + uid, f'Entrance คณิตศาสตร์ {paper} ({sitting}/{n})') for (paper, sitting), units in OWN.items()
            for n, joined in enumerate(units, 1) for uid in joined.split('+')], {}, NEW_UNITS, {})

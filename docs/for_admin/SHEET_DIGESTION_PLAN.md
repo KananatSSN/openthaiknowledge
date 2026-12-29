@@ -4264,3 +4264,14 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
 - Readings, also on the item: quartile place r(n + 1)/4 for listed data, rn/4 for grouped data; variances divide by n; Math 2 ต.ค. 2545/32 takes every road as equally likely.
 - Next in `secondary-6/`: the retyped Entrance papers `15365`–`15372` and `15380`–`15384` (sittings 2541–มี.ค. 2545), then `15385`–`15406` (พ.ศ. 2520–2541).
+
+### 2026-12-30 — Entrance คณิตศาสตร์ 1 and 2, ต.ค. 2544 and มี.ค. 2545
+
+- Four papers are green, 144 of 144 items, level `ม.6`: `entrance15365_math` (Math 1, sat 13 มี.ค. 2545), `entrance15380_math` (Math 2, 12 มี.ค. 2545), `entrance15366_math` (Math 1, 12 ต.ค. 2544) and `entrance15381_math` (Math 2, 11 ต.ค. 2544), all from the retyped PhetCH edition. Items 1–8 are fill-in; part 2 is printed 1–28 again with four options, and is counted on here as 9–36.
+- **No key**: every answer rests on its solver and separate check; the record of each item says so.
+- `19965`, `19972` and `19957` are scans of the originals of `15365`, `15366` and `15381`. They print no key and are marked ignored, but the transcripts were compared with them. No scan of `15380` was found.
+- Two items have no right option as printed. Math 1 มี.ค. 2545/15 asks for the domain of f ∘ g, which gives 180; the answer, 30 (option 4), takes the domain of f. Math 2 มี.ค. 2545/32 asks for no two roses side by side, a chance of 1/5; the answer, 4/5 (option 1), is the chance that the three are not all together.
+- Other paper problems: Math 1 มี.ค. 2545/27 gives three products that no equilateral triangle has, so ข is judged by the identity it tests; Math 2 มี.ค. 2545/29 needs x, y > 0, or xy² has no greatest value; Math 2 มี.ค. 2545/35 says 30 students where the table has 40; Math 2 ต.ค. 2544/34 gives room 1 a sum of squares too small for its mean, and only the pooled figures are used.
+- Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
+- Readings, also on the item: grouped quartiles use rn/4; variances divide by n; Math 1 ต.ค. 2544/35 does not predict X from an equation made for Y.
+- Next in `secondary-6/`: the retyped Entrance papers `15367`–`15372` and `15382`–`15384` (sittings 2541–มี.ค. 2544), then `15385`–`15406` (พ.ศ. 2520–2541). By their cover pages the remaining scans are `19958` (Math 1, 13 มี.ค. 2544), `19973` (Math 1, 12 ต.ค. 2543), `19967` (Math 2, 10 ต.ค. 2543) and `19949` (Math 1, 13 มี.ค. 2543).
