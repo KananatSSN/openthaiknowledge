@@ -34423,6 +34423,9 @@
    "pages": 17,
    "text_chars": 11357,
    "layout": "numbered",
+   "items": 35,
+   "sheet_id": "entrance15359_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -34433,6 +34436,9 @@
    "pages": 17,
    "text_chars": 11286,
    "layout": "numbered",
+   "items": 35,
+   "sheet_id": "entrance15360_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -34563,6 +34569,9 @@
    "pages": 16,
    "text_chars": 10407,
    "layout": "numbered",
+   "items": 35,
+   "sheet_id": "entrance15374_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -34573,6 +34582,9 @@
    "pages": 16,
    "text_chars": 10288,
    "layout": "numbered",
+   "items": 35,
+   "sheet_id": "entrance15375_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -35264,7 +35276,8 @@
    "pages": 15,
    "layout": "no-text",
    "scan_pages": 15,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Scan of the original of 15359-Entrance-2548-1.pdf (Math 1, 12 March 2548); digested there as entrance15359_math. No key."
   },
   {
    "path": "mathematics/level/secondary-6/19965-Entrance-2545-1-36.pdf",
@@ -35304,7 +35317,8 @@
    "pages": 15,
    "layout": "no-text",
    "scan_pages": 15,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Scan of the original of 15360-Entrance-2547-1.pdf (Math 1, 15 October 2547); digested there as entrance15360_math. No key."
   },
   {
    "path": "mathematics/level/secondary-6/19972-Entrance-2544-1-36.pdf",

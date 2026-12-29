@@ -882,7 +882,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
     (B, "ม.6", "ค่ากลางของข้อมูล"): (
         ("choose_average_m6", "mean_frequency_table_m6", "mean_of_list_m6", "mode_of_list_m6"),
         ("weighted_mean_m6", "median_even_list_m6", "skew_from_averages_m6"),
-        ("median_mode_frequency_m6", "mean_word_m6", "stats_data_conditions_m6", "combined_mean_m6"),
+        ("median_mode_frequency_m6", "mean_word_m6", "stats_data_conditions_m6", "combined_mean_m6",
+         "median_grouped_table_m6"),
     ),
     (B, "ม.6", "การวัดตำแหน่งข้อมูล"): (
         ("box_plot_picture_m6", "quartile", "count_below_percentile_m6",
@@ -894,7 +895,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("range_of_data", "sd_from_variance_m6"),
         ("variance", "standard_deviation", "mean_absolute_deviation_m6", "iqr_from_data_m6",
          "scaled_sd_m6"),
-        ("coefficient_of_variation_m6", "stats_transform_m6", "variance_from_sums_m6"),
+        ("coefficient_of_variation_m6", "coefficient_of_range_m6", "stats_transform_m6", "variance_from_sums_m6"),
     ),
     (B, "ม.6", "ค่ามาตรฐาน"): (
         ("z_score", "z_score_from_value", "z_properties_m6", "z_after_shift_m6"),

@@ -2,7 +2,7 @@
 
 # คณิตศาสตร์ (`math`)
 
-2,777 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
+2,779 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
 
 ## p1 — ป.1
 
@@ -226,8 +226,8 @@
 | [`integration_by_parts`](m6/integration_by_parts.py) | อินทิเกรตทีละส่วน | ค เพิ่มเติม แคลคูลัส 1 ม.6/3 | 10 |
 | [`integration_by_substitution`](m6/integration_by_substitution.py) | อินทิเกรตโดยการแทนค่า | ค เพิ่มเติม แคลคูลัส 1 ม.6/3 | 10 |
 | [`limits`](m6/limits.py) | ลิมิต | ค เพิ่มเติม แคลคูลัส 1 ม.6/1, ค เพิ่มเติม จำนวนและพีชคณิต 2 ม.6/1 | 10 |
-| [`measures_of_central_tendency`](m6/measures_of_central_tendency.py) | ค่ากลางของข้อมูล | ค 3.1 ม.6/* | 11 |
-| [`measures_of_dispersion`](m6/measures_of_dispersion.py) | การวัดการกระจาย | ค 3.1 ม.6/1 | 10 |
+| [`measures_of_central_tendency`](m6/measures_of_central_tendency.py) | ค่ากลางของข้อมูล | ค 3.1 ม.6/* | 12 |
+| [`measures_of_dispersion`](m6/measures_of_dispersion.py) | การวัดการกระจาย | ค 3.1 ม.6/1 | 11 |
 | [`measures_of_position`](m6/measures_of_position.py) | การวัดตำแหน่งข้อมูล | ค 3.1 ม.6/1 | 10 |
 | [`probability_distributions`](m6/probability_distributions.py) | การแจกแจงความน่าจะเป็น | ค เพิ่มเติม สถิติและความน่าจะเป็น 1 ม.6/1 | 10 |
 | [`quantitative_data_presentation`](m6/quantitative_data_presentation.py) | การนำเสนอข้อมูลเชิงปริมาณ | ค 3.1 ม.6/1 | 10 |

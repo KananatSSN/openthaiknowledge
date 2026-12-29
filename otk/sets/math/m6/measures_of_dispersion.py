@@ -228,6 +228,30 @@ class CoefficientOfVariationM6(QuestionType):
 CoefficientOfVariationM6.PROVENANCE = Provenance("original")
 
 
+@question_type("math.coefficient_of_range_m6", display_name={"th": "สัมประสิทธิ์ของพิสัย"},
+               level=M6, topic="การวัดการกระจาย")
+class CoefficientOfRangeM6(QuestionType):
+    """(max − min)/(max + min), found from the data, or used to find the range from the sum of the two ends."""
+
+    def build(self, rng: Random) -> GeneratedQuestion:
+        while True:
+            lo, hi = rng.randint(10, 45), rng.randint(50, 99)
+            coef = Fraction(hi - lo, hi + lo)
+            if coef.denominator <= 25:
+                break
+        if rng.random() < 0.5:
+            data = [lo, hi, *rng.sample(range(lo + 1, hi), 4)]
+            rng.shuffle(data)
+            # Upside down; over the greatest value; over the least value.
+            return _num_q([text(f"สัมประสิทธิ์ของพิสัยของข้อมูล {', '.join(map(str, data))} เท่ากับเท่าใด")], coef,
+                          [1 / coef, Fraction(hi - lo, hi), Fraction(hi - lo, lo)], self.topic)
+        # The sum of the ends; the greatest value; the least value.
+        return _num_q([text("ข้อมูลชุดหนึ่งมีค่าสูงสุดและค่าต่ำสุดรวมกันเท่ากับ "
+                            f"{hi + lo} และมีสัมประสิทธิ์ของพิสัยเท่ากับ"), content_math(num(coef)),
+                       text("พิสัยของข้อมูลชุดนี้เท่ากับเท่าใด")], hi - lo, [hi + lo, hi, lo], self.topic)
+CoefficientOfRangeM6.PROVENANCE = Provenance("original")
+
+
 from otk.core.provenance import Provenance  # noqa: E402
 from otk.core.registry import QuestionType, question_type  # noqa: E402
 from otk.kit.math_problems import MathType, WordProblem  # noqa: E402

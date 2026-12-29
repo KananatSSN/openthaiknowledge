@@ -280,6 +280,12 @@
     },
     {
      "tag": "O-NET คณิตศาสตร์ ม.6 (ก.พ. 2554/40)"
+    },
+    {
+     "tag": "Entrance คณิตศาสตร์ 1 (มี.ค. 2548/35)"
+    },
+    {
+     "tag": "Entrance คณิตศาสตร์ 2 (มี.ค. 2548/34)"
     }
    ],
    "covered_by": [
@@ -289,6 +295,37 @@
     "math.box_plot_picture_m6",
     "math.boxplot_iqr",
     "math.box_plot_compare_m2"
+   ]
+  },
+  {
+   "id": "math.stats.standard-score",
+   "kind": "procedure",
+   "title": "ค่ามาตรฐาน (z) กับค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐาน",
+   "statement": "z = (x − x̄)/s บอกว่า x อยู่ห่างจากค่าเฉลี่ยกี่เท่าของส่วนเบี่ยงเบนมาตรฐาน; รู้สามค่าใน z, x, x̄, s หาค่าที่สี่ได้; ผลรวมของค่ามาตรฐานของข้อมูลทั้งชุดเป็น 0 ค่าเฉลี่ยเป็น 0 และส่วนเบี่ยงเบนมาตรฐานเป็น 1",
+   "steps": [
+    "แทนค่าที่รู้ใน z = (x − x̄)/s",
+    "แก้สมการหาค่าที่เหลือ",
+    "ถ้าให้ผลรวมของค่ามาตรฐานบางส่วน ใช้ผลรวมทั้งชุดเป็น 0"
+   ],
+   "sources": [
+    {
+     "tag": "Entrance คณิตศาสตร์ 2 (มี.ค. 2548/5)"
+    },
+    {
+     "tag": "Entrance คณิตศาสตร์ 2 (มี.ค. 2548/35)"
+    },
+    {
+     "tag": "Entrance คณิตศาสตร์ 2 (ต.ค. 2547/35)"
+    }
+   ],
+   "covered_by": [
+    "math.z_score",
+    "math.z_score_from_value",
+    "math.z_score_compare",
+    "math.z_score_word_m6",
+    "math.mean_from_z_m6",
+    "math.sd_from_z_m6",
+    "math.z_properties_m6"
    ]
   }
  ]

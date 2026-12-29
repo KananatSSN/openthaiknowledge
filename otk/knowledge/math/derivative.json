@@ -125,6 +125,12 @@
     },
     {
      "tag": "A-Level คณิตศาสตร์ประยุกต์ 1 (มี.ค. 2567/9)"
+    },
+    {
+     "tag": "Entrance คณิตศาสตร์ 1 (ต.ค. 2547/15)"
+    },
+    {
+     "tag": "Entrance คณิตศาสตร์ 2 (ต.ค. 2547/32)"
     }
    ],
    "note": "Found in the ฟังก์ชัน folder; its set was built with that chapter (math_bank_functions.py)",
@@ -364,6 +370,15 @@
     },
     {
      "tag": "A-Level คณิตศาสตร์ประยุกต์ 1 (มี.ค. 2569/30)"
+    },
+    {
+     "tag": "Entrance คณิตศาสตร์ 1 (มี.ค. 2548/15)"
+    },
+    {
+     "tag": "Entrance คณิตศาสตร์ 2 (มี.ค. 2548/27)"
+    },
+    {
+     "tag": "Entrance คณิตศาสตร์ 1 (ต.ค. 2547/21)"
     }
    ],
    "covered_by": [

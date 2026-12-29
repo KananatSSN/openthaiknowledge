@@ -161,6 +161,33 @@ class SkewFromAveragesM6(QuestionType):
 SkewFromAveragesM6.PROVENANCE = Provenance("original")
 
 
+@question_type("math.median_grouped_table_m6", display_name={"th": "มัธยฐานจากตารางอันตรภาคชั้น"},
+               level={"th": "ม.6"}, topic="ค่ากลางของข้อมูล")
+class MedianGroupedTableM6(QuestionType):
+    """L + w(n/2 − F)/f in the class where the cumulative frequency passes n/2."""
+
+    def build(self, rng: Random) -> GeneratedQuestion:
+        while True:
+            w, low, n = rng.choice((5, 10)), 10 * rng.randint(3, 6), rng.choice((40, 50, 60, 80, 100))
+            freq = [rng.randint(3, 25) for _ in range(4)]
+            freq.append(n - sum(freq))
+            j = next((i for i in range(5) if 2 * sum(freq[:i + 1]) >= n), 0)
+            before = sum(freq[:j])
+            into = Fraction(w * (n - 2 * before), 2 * freq[j]) if freq[j] > 0 else Fraction(1, 3)
+            # One decimal at most, and a point inside the class, not at its edge.
+            if freq[4] >= 3 and 1 <= j <= 3 and 0 < into < w and (10 * into).denominator == 1:
+                break
+        edge = low + w * j - Fraction(1, 2)
+        rows = "\n".join(f"{low + w * i} – {low + w * (i + 1) - 1} | {f}" for i, f in enumerate(freq))
+        stem = [text(f"คะแนน | จำนวนนักเรียน\n{rows}"),
+                text(f"คะแนนของนักเรียน {n} คนเป็นจำนวนเต็ม มัธยฐานของคะแนนชุดนี้เท่ากับเท่าใด")]
+        # The lower limit in place of the boundary; the middle of the class; the frequencies above the class added
+        # instead of those below; the boundary alone.
+        above = Fraction(w * abs(n - 2 * sum(freq[j + 1:])), 2 * freq[j])
+        return _num_q(stem, edge + into, [edge + into + Fraction(1, 2), edge + Fraction(w, 2), edge + above, edge], self.topic)
+MedianGroupedTableM6.PROVENANCE = Provenance("original")
+
+
 @question_type("math.mean_frequency_table_m6",
                display_name={"th": "ค่าเฉลี่ยเลขคณิตจากตารางแจกแจงความถี่"},
                level=M6, topic=_CENTRE_TOPIC)
