@@ -4393,3 +4393,12 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Every parsed stem and option was compared with the typed transcript; both papers match exactly.
 - Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
 - Next in `secondary-6/`: `15405`–`15406` (Entrance, พ.ศ. 2520–2521).
+
+### 2026-12-30 — Entrance คณิตศาสตร์ กข., พ.ศ. 2520 and 2521
+
+- Two papers are green, 99 of 99 items, level `ม.6`: `entrance15405_math` (พ.ศ. 2521, 50 items) and `entrance15406_math` (พ.ศ. 2520, 49 items). Both are the retyped PhetCH edition with five options. This completes the yearly กข. series (`15387`–`15406`).
+- **Key**: both print one on the last page. The solvers differ from it on 2521/40 (none; the key's "AB = 0 gives A = 0 or B = 0" is false) and 2520/41 (x − y = −2; key: none).
+- 2520/3: option 3 carries a stray fraction copied from item 1, so as printed 3 and 5 are both impossible; the key's 5 is in the transcript. 2520/42: the sentence is true in all five sets; the key names the greatest.
+- Every parsed stem and option was compared with the typed transcript; both papers match exactly.
+- Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
+- Next in `secondary-6/`: the ASMOPSS ม.6 papers (`3545`–`3548`, `3568`, `3574`; `29884` and `29885` have the same sizes as `3574` and `3568`). The A-Level and วิชาสามัญ files still "new" there look like other editions of sittings already green; compare before digesting any.
