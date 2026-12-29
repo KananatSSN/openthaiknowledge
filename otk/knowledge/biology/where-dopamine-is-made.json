@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาทและอวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.where_dopamine_is_made.procedure",
+      "kind": "procedure",
+      "title": "แหล่งสร้างสารสื่อสารในสมอง",
+      "statement": "โรคพาร์คินสันเกิดจากเซลล์สร้าง dopamine ใน substantia nigra เสื่อม ต่อมไพเนียลสร้าง melatonin กลุ่มเซลล์ raphe สร้าง serotonin",
+      "steps": [
+        "ระบุสารที่ลดลง",
+        "หาตำแหน่งเซลล์ที่สร้างสารนั้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 32
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q32"
+      ],
+      "note": "Recast on one original drawing."
+    }
+  ]
+}

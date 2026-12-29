@@ -23,10 +23,17 @@ from otk.sets._support.origin_diagrams import (
 from otk.sets._support.tropic_diagrams import (
     CUTTING_PANELS, DAY_PANELS, TEAM_PANELS, TRAP_PANELS, UPTAKE_PANELS,
 )
+from otk.sets._support.microbe_diagrams import (
+    AGENT_PANELS, FUNGUS_PANELS, PAPILLA_PANELS, PROTIST_PANELS, TRIGGER_PANELS,
+)
+from otk.sets._support.relay_diagrams import (
+    CONE_PLATES, MESSENGER_PANELS, PLAN_PANELS, SOURCE_PLATES, SYNAPSE_PANELS,
+)
 from otk.sheets.posn2567_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
     q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
+    q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -639,3 +646,193 @@ class BrainHubs(_Base):
             30, BRAIN_STEMS[case], spec, q30.solve(case=case, parts=spec.parts),
             "ศูนย์รวมกระแสประสาทเป็นก้อนกลางสมอง อยู่เหนือส่วนที่ติดกับต่อมใต้สมอง",
             "ระบบประสาทและอวัยวะรับความรู้สึก", "ภาพสมองผ่าตามแนวกลาง มีหมายเลข 1 ถึง 4")
+
+
+SYNAPSE_STEMS = {
+    "limp": "ภาพแสดงปลายประสาทที่เชื่อมกับเซลล์กล้ามเนื้อสี่แบบ ภาพใดเกิดจาก botulinum toxin ซึ่งยับยั้งการหลั่ง acetylcholine",
+    "plugged": "ภาพแสดงปลายประสาทที่เชื่อมกับเซลล์กล้ามเนื้อสี่แบบ ภาพใดเกิดจากสารที่แย่งจับตัวรับของ acetylcholine",
+    "piling": "ภาพแสดงปลายประสาทที่เชื่อมกับเซลล์กล้ามเนื้อสี่แบบ ภาพใดกล้ามเนื้อหดเกร็ง เพราะ acetylcholine ไม่ถูกสลาย",
+    "usual": "ภาพแสดงปลายประสาทที่เชื่อมกับเซลล์กล้ามเนื้อสี่แบบ ภาพใดทำงานเป็นปกติ",
+}
+
+
+@question_type("biology.posn2567_q31", display_name={"th": "สารพิษที่รอยต่อประสาทกับกล้ามเนื้อ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาทและอวัยวะรับความรู้สึก")
+class SynapseBlocks(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SYNAPSE_PANELS), rng.choice(tuple(SYNAPSE_STEMS))
+        return _panel(
+            31, SYNAPSE_STEMS[case], spec, q31.solve(case=case, parts=spec.parts),
+            "ดูว่ามีสารในช่องไซแนปส์หรือไม่ แล้วดูว่าตัวรับหรือเอนไซม์ถูกขัดขวางหรือไม่",
+            "ระบบประสาทและอวัยวะรับความรู้สึก", "ภาพรอยต่อประสาทกับกล้ามเนื้อสี่แบบ A ถึง D")
+
+
+SOURCE_STEMS = {
+    "tremor": "ภาพแสดงแหล่งสร้างสารสื่อสารในสมองของคน หมายเลขใดเมื่อเซลล์ประสาทเสื่อมลง ทำให้ dopamine ลดลงและเกิดโรคพาร์คินสัน",
+    "mood": "ภาพแสดงแหล่งสร้างสารสื่อสารในสมองของคน หมายเลขใดคือกลุ่มเซลล์ในก้านสมอง ที่สร้าง serotonin เป็นหลัก",
+    "night": "ภาพแสดงแหล่งสร้างสารสื่อสารในสมองของคน หมายเลขใดหลั่ง melatonin มากในเวลากลางคืน",
+    "relief": "ภาพแสดงแหล่งสร้างสารสื่อสารในสมองของคน หมายเลขใดคือต่อมที่หลั่ง endorphin เข้าสู่เลือด",
+}
+
+
+@question_type("biology.posn2567_q32", display_name={"th": "แหล่งสร้างสารสื่อสารในสมอง"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาทและอวัยวะรับความรู้สึก")
+class TransmitterSources(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SOURCE_PLATES), rng.choice(tuple(SOURCE_STEMS))
+        return _numbered(
+            32, SOURCE_STEMS[case], spec, q32.solve(case=case, parts=spec.parts),
+            "เซลล์ที่สร้าง dopamine เป็นแถบสีดำในสมองส่วนกลาง",
+            "ระบบประสาทและอวัยวะรับความรู้สึก", "ภาพสมองผ่าตามแนวกลาง มีหมายเลข 1 ถึง 4")
+
+
+PLAN_STEMS = {
+    "ladder": "ภาพแสดงระบบประสาทของสัตว์สี่ชนิด ภาพใดมีปมประสาทที่หัว และมีเส้นประสาทเรียงคล้ายขั้นบันได",
+    "chain": "ภาพแสดงระบบประสาทของสัตว์สี่ชนิด ภาพใดมีปมประสาทที่หัว และมีปมประสาทเรียงตามแนวท้องของลำตัว",
+    "net": "ภาพแสดงระบบประสาทของสัตว์สี่ชนิด ภาพใดมีเพียงร่างแหประสาท ไม่มีปมประสาท",
+    "ring": "ภาพแสดงระบบประสาทของสัตว์สี่ชนิด ภาพใดมีวงแหวนประสาท และเส้นประสาทแยกไปตามแขน",
+}
+
+
+@question_type("biology.posn2567_q33", display_name={"th": "ระบบประสาทของสัตว์ไม่มีกระดูกสันหลัง"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาทและอวัยวะรับความรู้สึก")
+class NervePlans(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PLAN_PANELS), rng.choice(tuple(PLAN_STEMS))
+        return _panel(
+            33, PLAN_STEMS[case], spec, q33.solve(case=case, parts=spec.parts),
+            "ปมประสาทคือจุดสีเหลือง ดูว่าอยู่ที่หัวหรือไม่ แล้วดูแนวเส้นประสาทสีส้ม",
+            "ระบบประสาทและอวัยวะรับความรู้สึก", "ภาพสัตว์สี่ชนิด A ถึง D แสดงแนวเส้นประสาท")
+
+
+MESSENGER_STEMS = {
+    "synapse": "ภาพแสดงการส่งสารจากเซลล์หนึ่งไปยังอีกเซลล์หนึ่งสี่แบบ ภาพใดคือสารสื่อประสาท เช่น acetylcholine และ serotonin",
+    "cortex": "ภาพแสดงการส่งสารจากเซลล์หนึ่งไปยังอีกเซลล์หนึ่งสี่แบบ ภาพใดคือฮอร์โมนสเตอรอยด์ เช่น cortisone",
+    "both": "ภาพแสดงการส่งสารจากเซลล์หนึ่งไปยังอีกเซลล์หนึ่งสี่แบบ ภาพใดคือฮอร์โมนที่เซลล์ประสาทหลั่งเข้าสู่เลือด เช่น oxytocin",
+    "near": "ภาพแสดงการส่งสารจากเซลล์หนึ่งไปยังอีกเซลล์หนึ่งสี่แบบ ภาพใดคือสารที่ออกฤทธิ์กับเซลล์ใกล้เคียง โดยไม่ผ่านเลือดและไม่ได้มาจากเซลล์ประสาท",
+}
+
+
+@question_type("biology.posn2567_q34", display_name={"th": "สารสื่อประสาทกับฮอร์โมน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาทและอวัยวะรับความรู้สึก")
+class MessengerRoutes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MESSENGER_PANELS), rng.choice(tuple(MESSENGER_STEMS))
+        return _panel(
+            34, MESSENGER_STEMS[case], spec, q34.solve(case=case, parts=spec.parts),
+            "ดูว่าเซลล์ที่หลั่งเป็นเซลล์ประสาทหรือไม่ แล้วดูว่าสารผ่านเลือดหรือไม่",
+            "ระบบประสาทและอวัยวะรับความรู้สึก", "ภาพการส่งสารระหว่างเซลล์สี่แบบ A ถึง D")
+
+
+CONE_STEMS = {
+    "dim": "กราฟแสดงการดูดกลืนแสงของเซลล์รับแสง สี่ชนิดในจอตาคน เส้นประคือเซลล์รูปแท่ง หมายเลขใดมีโรดอพซิน และใช้มองเห็นในที่สลัว",
+    "short": "กราฟแสดงการดูดกลืนแสงของเซลล์รับแสง สี่ชนิดในจอตาคน เส้นประคือเซลล์รูปแท่ง หมายเลขใดคือเซลล์รูปกรวยที่ไวต่อแสงสีน้ำเงิน",
+    "middle": "กราฟแสดงการดูดกลืนแสงของเซลล์รับแสง สี่ชนิดในจอตาคน เส้นประคือเซลล์รูปแท่ง หมายเลขใดคือเซลล์รูปกรวยที่ไวต่อแสงสีเขียว",
+    "long": "กราฟแสดงการดูดกลืนแสงของเซลล์รับแสง สี่ชนิดในจอตาคน เส้นประคือเซลล์รูปแท่ง หมายเลขใดคือเซลล์รูปกรวยสีแดง ซึ่งดูดกลืนแสงความยาวคลื่นยาวที่สุด",
+}
+
+
+@question_type("biology.posn2567_q35", display_name={"th": "เซลล์รูปแท่งและเซลล์รูปกรวย"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาทและอวัยวะรับความรู้สึก")
+class ConeSpectra(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CONE_PLATES), rng.choice(tuple(CONE_STEMS))
+        return _numbered(
+            35, CONE_STEMS[case], spec, q35.solve(case=case, parts=spec.parts),
+            "อ่านความยาวคลื่นตรงยอดของแต่ละเส้น แล้วเทียบกับแถบสี",
+            "ระบบประสาทและอวัยวะรับความรู้สึก", "กราฟการดูดกลืนแสงของเซลล์รับแสงสี่ชนิด มีหมายเลข 1 ถึง 4")
+
+
+PAPILLA_STEMS = {
+    "rough": "ภาพแสดงภาคตัดของปุ่มลิ้นสี่ชนิด ภาพใดไม่มีตุ่มรับรส จึงทำหน้าที่เพิ่มความสากของลิ้น",
+    "mushroom": "ภาพแสดงภาคตัดของปุ่มลิ้นสี่ชนิด ภาพใดมีรูปคล้ายดอกเห็ด และมีตุ่มรับรสอยู่ด้านบน",
+    "moat": "ภาพแสดงภาคตัดของปุ่มลิ้นสี่ชนิด ภาพใดเป็นปุ่มใหญ่ที่มีร่องล้อมรอบ พบที่โคนลิ้น",
+    "folds": "ภาพแสดงภาคตัดของปุ่มลิ้นสี่ชนิด ภาพใดเป็นรอยพับขนานกันที่ขอบลิ้น",
+}
+
+
+@question_type("biology.posn2567_q36", display_name={"th": "ปุ่มลิ้นและตุ่มรับรส"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาทและอวัยวะรับความรู้สึก")
+class TastePapillae(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PAPILLA_PANELS), rng.choice(tuple(PAPILLA_STEMS))
+        return _panel(
+            36, PAPILLA_STEMS[case], spec, q36.solve(case=case, parts=spec.parts),
+            "หาตุ่มรับรสสีเหลืองก่อน แล้วดูรูปร่างของปุ่มลิ้น",
+            "ระบบประสาทและอวัยวะรับความรู้สึก", "ภาพภาคตัดปุ่มลิ้นสี่ชนิด A ถึง D")
+
+
+TRIGGER_STEMS = {
+    "hearing": "ภาพแสดงหน่วยรับความรู้สึกสี่ชนิดขณะถูกกระตุ้น ภาพใดคือหน่วยรับแรงกล ซึ่งทำหน้าที่เกี่ยวกับการได้ยินในหูชั้นใน",
+    "pain": "ภาพแสดงหน่วยรับความรู้สึกสี่ชนิดขณะถูกกระตุ้น ภาพใดคือหน่วยรับความเจ็บปวด",
+    "chemical": "ภาพแสดงหน่วยรับความรู้สึกสี่ชนิดขณะถูกกระตุ้น ภาพใดคือหน่วยรับสารเคมี",
+    "light": "ภาพแสดงหน่วยรับความรู้สึกสี่ชนิดขณะถูกกระตุ้น ภาพใดคือหน่วยรับแสง",
+}
+
+
+@question_type("biology.posn2567_q37", display_name={"th": "ชนิดของหน่วยรับความรู้สึก"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาทและอวัยวะรับความรู้สึก")
+class ReceptorTriggers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TRIGGER_PANELS), rng.choice(tuple(TRIGGER_STEMS))
+        return _panel(
+            37, TRIGGER_STEMS[case], spec, q37.solve(case=case, parts=spec.parts),
+            "ดูว่าสิ่งที่มากระทบคือแรง การบาดเจ็บ โมเลกุล หรือแสง",
+            "ระบบประสาทและอวัยวะรับความรู้สึก", "ภาพหน่วยรับความรู้สึกสี่ชนิด A ถึง D")
+
+
+AGENT_STEMS = {
+    "cell": "ภาพแสดงสิ่งที่ก่อโรคได้สี่แบบ โดยไม่ได้วาดตามขนาดจริง ภาพใดเป็นเซลล์",
+    "coat": "ภาพแสดงสิ่งที่ก่อโรคได้สี่แบบ โดยไม่ได้วาดตามขนาดจริง ภาพใดไม่ใช่เซลล์ แต่มีทั้งกรดนิวคลีอิกและโปรตีน",
+    "bare": "ภาพแสดงสิ่งที่ก่อโรคได้สี่แบบ โดยไม่ได้วาดตามขนาดจริง ภาพใดเป็น RNA เปล่า และก่อโรคในพืช",
+    "folded": "ภาพแสดงสิ่งที่ก่อโรคได้สี่แบบ โดยไม่ได้วาดตามขนาดจริง ภาพใดเป็นโปรตีนที่ม้วนพับผิดรูป และไม่มีกรดนิวคลีอิก",
+}
+
+
+@question_type("biology.posn2567_q38", display_name={"th": "ไวรัส แบคทีเรีย ไวรอยด์ และพริออน"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class TinyAgents(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(AGENT_PANELS), rng.choice(tuple(AGENT_STEMS))
+        return _panel(
+            38, AGENT_STEMS[case], spec, q38.solve(case=case, parts=spec.parts),
+            "สีแดงคือกรดนิวคลีอิก สีฟ้าคือโปรตีน แล้วดูว่ามีเยื่อหุ้มเซลล์หรือไม่",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพสิ่งที่ก่อโรคสี่แบบ A ถึง D")
+
+
+PROTIST_STEMS = {
+    "no_mito": "ภาพแสดงโพรทิสต์เซลล์เดียวสี่ชนิด ภาพใดแสดงว่าโพรทิสต์บางชนิด ไม่มีไมโทคอนเดรียที่ใช้หายใจ และมีสองนิวเคลียสขนาดเท่ากัน",
+    "green": "ภาพแสดงโพรทิสต์เซลล์เดียวสี่ชนิด ภาพใดมีแฟลเจลลัม และมีคลอโรพลาสต์ที่มีเยื่อหุ้มสามชั้น",
+    "cilia": "ภาพแสดงโพรทิสต์เซลล์เดียวสี่ชนิด ภาพใดเคลื่อนที่ด้วยซิเลีย และมีนิวเคลียสใหญ่กับนิวเคลียสเล็ก",
+    "glass": "ภาพแสดงโพรทิสต์เซลล์เดียวสี่ชนิด ภาพใดมีผนังเซลล์ที่มีซิลิกา",
+}
+
+
+@question_type("biology.posn2567_q39", display_name={"th": "ลักษณะของโพรทิสต์"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class ProtistCells(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PROTIST_PANELS), rng.choice(tuple(PROTIST_STEMS))
+        return _panel(
+            39, PROTIST_STEMS[case], spec, q39.solve(case=case, parts=spec.parts),
+            "ดูโครงสร้างที่ใช้เคลื่อนที่ จำนวนนิวเคลียส และเปลือกหุ้ม",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพโพรทิสต์สี่ชนิด A ถึง D")
+
+
+FUNGUS_STEMS = {
+    "swims": "ภาพแสดงฟังไจสี่แบบ ภาพใดมีเซลล์สืบพันธุ์ที่มีแฟลเจลลัม",
+    "single": "ภาพแสดงฟังไจสี่แบบ ภาพใดเป็นเซลล์เดี่ยว และแตกหน่อได้",
+    "spores": "ภาพแสดงฟังไจสี่แบบ ภาพใดเป็นเส้นใย และสร้างสปอร์ที่ปลายก้าน",
+    "partner": "ภาพแสดงฟังไจสี่แบบ ภาพใดคือไมคอร์ไรซา ซึ่งอยู่ร่วมกับรากพืช",
+}
+
+
+@question_type("biology.posn2567_q40", display_name={"th": "รูปแบบของฟังไจ"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class FungusForms(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FUNGUS_PANELS), rng.choice(tuple(FUNGUS_STEMS))
+        return _panel(
+            40, FUNGUS_STEMS[case], spec, q40.solve(case=case, parts=spec.parts),
+            "ดูว่าเป็นเซลล์เดี่ยวหรือเส้นใย แล้วดูลักษณะของสปอร์และรากพืช",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพฟังไจสี่แบบ A ถึง D")

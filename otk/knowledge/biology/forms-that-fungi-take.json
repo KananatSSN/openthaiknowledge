@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.forms_that_fungi_take.procedure",
+      "kind": "procedure",
+      "title": "รูปแบบของฟังไจ",
+      "statement": "ฟังไจมีทั้งเซลล์เดี่ยวและเส้นใย ไคทริดมีสปอร์ที่มีแฟลเจลลัม ราน้ำไม่ใช่ฟังไจ ปมรากถั่วมีแบคทีเรียไรโซเบียม",
+      "steps": [
+        "ดูรูปแบบของเซลล์",
+        "ดูสปอร์",
+        "ดูความสัมพันธ์กับราก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 40
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q40"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

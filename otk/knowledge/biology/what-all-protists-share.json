@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_all_protists_share.procedure",
+      "kind": "procedure",
+      "title": "ลักษณะของโพรทิสต์",
+      "statement": "โพรทิสต์ทุกชนิดเป็นยูแคริโอตจึงมีเยื่อหุ้มนิวเคลียส ไม่มีเนื้อเยื่อแท้จริง บางชนิดไม่มีไมโทคอนเดรียที่ใช้หายใจ",
+      "steps": [
+        "แยกข้อที่กล่าวว่าทุกชนิด",
+        "หาตัวอย่างที่ขัดแย้ง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 39
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q39"
+      ],
+      "note": "Statement 4 is also true of some plastids, but no option pairs it with 1 or 3."
+    }
+  ]
+}

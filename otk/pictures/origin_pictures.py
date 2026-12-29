@@ -246,8 +246,8 @@ def make_generation_pairs(spec) -> Path:
 
 
 # ---- Q30: relay stations in the brain ---------------------------------------
-def make_brain_hubs(spec) -> Path:
-    c = Canvas(1240, 900)
+def _brain(c: Canvas) -> None:
+    """A brain cut down the middle, facing left, on a 1240 x 900 canvas."""
     c.solid(rounded(12, 12, 1228, 888, 30), "#f5f7fa", depth=0, width=2.2, edge="#c3ced9")
     pink, edge = "#f3c4bd", "#8a4a4a"
     c.solid(smooth([(260, 500), (222, 380), (268, 236), (400, 128), (580, 88), (770, 104), (930, 190), (1010, 320), (1002, 450), (930, 520), (800, 520), (640, 540), (420, 560), (330, 560)], True), pink, depth=46, shadow=7, width=3.6, edge=edge)
@@ -269,6 +269,11 @@ def make_brain_hubs(spec) -> Path:
     c.solid(smooth([(520, 478), (560, 466), (610, 486), (606, 530), (560, 556), (526, 530)], True), "#8fa8dc", depth=15, width=2.8, edge="#3a4f8a")
     c.line([(552, 550), (540, 590)], 10, "#3a4f8a")
     c.solid(ellipse(536, 606, 24, 19), "#d98a5a", depth=10, width=2.6, edge="#7a3a14")
+
+
+def make_brain_hubs(spec) -> Path:
+    c = Canvas(1240, 900)
+    _brain(c)
     places = {"thalamus": ((650, 424), (620, 44)), "hypothalamus": ((560, 508), (250, 690)), "midbrain": ((700, 526), (1130, 470)), "cerebellum": ((910, 650), (1130, 740))}
     for i, part in enumerate(spec.parts):
         c.label(*places[part], str(i + 1))

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาทและอวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.neurotransmitter_or_hormone.procedure",
+      "kind": "procedure",
+      "title": "สารสื่อประสาทกับฮอร์โมน",
+      "statement": "สารสื่อประสาทหลั่งจากปลายประสาทข้ามช่องไซแนปส์ ฮอร์โมนไปตามเลือด cortisone เป็นฮอร์โมนสเตอรอยด์จากต่อมหมวกไตส่วนนอก",
+      "steps": [
+        "ดูชนิดเซลล์ที่หลั่ง",
+        "ดูเส้นทางของสาร",
+        "ดูตำแหน่งตัวรับ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 34
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q34"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

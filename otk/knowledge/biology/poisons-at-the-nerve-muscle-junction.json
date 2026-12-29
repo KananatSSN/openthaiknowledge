@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาทและอวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.poisons_at_the_nerve_muscle_junction.procedure",
+      "kind": "procedure",
+      "title": "สารพิษที่รอยต่อประสาทกับกล้ามเนื้อ",
+      "statement": "botulinum toxin ยับยั้งการหลั่ง acetylcholine กล้ามเนื้อจึงอ่อนแรง หนังตาตก กลืนลำบาก และหายใจลำบาก ไม่ใช่อาการเกร็ง",
+      "steps": [
+        "ดูการหลั่งสาร",
+        "ดูตัวรับ",
+        "ดูการสลายสาร แล้วโยงกับการหดตัวของกล้ามเนื้อ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 31
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q31"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

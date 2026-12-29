@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.cells_and_things_that_are_not.procedure",
+      "kind": "procedure",
+      "title": "ไวรัส แบคทีเรีย ไวรอยด์ และพริออน",
+      "statement": "ไวรัสมีกรดนิวคลีอิกและโปรตีนแต่ไม่ใช่เซลล์ ไวรอยด์เป็น RNA เปล่าก่อโรคในพืช พริออนเป็นโปรตีน แบคทีเรียเป็นเซลล์",
+      "steps": [
+        "หากรดนิวคลีอิก",
+        "หาโปรตีน",
+        "ดูว่ามีเยื่อหุ้มและไรโบโซมหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 38
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q38"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

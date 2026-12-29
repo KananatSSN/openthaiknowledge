@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาทและอวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.animals_with_head_ganglia.procedure",
+      "kind": "procedure",
+      "title": "ระบบประสาทของสัตว์ไม่มีกระดูกสันหลัง",
+      "statement": "ไฮดรามีร่างแหประสาท ดาวทะเลมีวงแหวนประสาท สัตว์ที่มีสมมาตรด้านข้าง เช่น พลานาเรีย ไส้เดือน และแมลง มีปมประสาทที่หัว",
+      "steps": [
+        "ดูสมมาตรของร่างกาย",
+        "หาปมประสาทที่หัว",
+        "ดูแนวเส้นประสาท"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 33
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q33"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

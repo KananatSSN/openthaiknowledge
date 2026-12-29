@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาทและอวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.which_papillae_hold_taste_buds.procedure",
+      "kind": "procedure",
+      "title": "ปุ่มลิ้นและตุ่มรับรส",
+      "statement": "ปุ่มลิ้นรูปเส้นด้ายไม่มีตุ่มรับรส ตุ่มรับรสมีเซลล์รับรส เซลล์ค้ำจุน และเซลล์ฐาน กระแสประสาทไปตามเส้นประสาทสมองคู่ที่ 7 และ 9 เป็นหลัก",
+      "steps": [
+        "หาตุ่มรับรส",
+        "ดูตำแหน่งของตุ่ม",
+        "ดูรูปร่างปุ่มลิ้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 36
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q36"
+      ],
+      "note": "Nerve X also carries a little taste from the throat; ง names the two main nerves."
+    }
+  ]
+}

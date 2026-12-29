@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาทและอวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_sets_off_a_receptor.procedure",
+      "kind": "procedure",
+      "title": "ชนิดของหน่วยรับความรู้สึก",
+      "statement": "เซลล์ขนในคอเคลียถูกกระตุ้นเมื่อขนเอน จึงเป็นหน่วยรับแรงกล เซลล์รับรสเป็นหน่วยรับสารเคมี เซลล์รูปแท่งเป็นหน่วยรับแสง",
+      "steps": [
+        "หาสิ่งกระตุ้นในภาพ",
+        "จับคู่กับชนิดของหน่วยรับ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 37
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q37"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

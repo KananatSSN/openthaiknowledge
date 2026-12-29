@@ -10,6 +10,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import microbe_diagrams as microbe
+from otk.sets._support import relay_diagrams as relay
 from otk.sets._support import origin_diagrams as origin
 from otk.sets._support import tropic_diagrams as tropic
 from otk.sets._support import heirs_diagrams as heirs
@@ -18,7 +20,7 @@ from otk.sets._support import carbon_diagrams as carbon
 from otk.sets._support import onset_diagrams as onset
 from otk.sets.biology.olympiad import posn2567 as sets
 
-NUMBERS = tuple(range(1, 31))
+NUMBERS = tuple(range(1, 41))
 FAMILIES = (carbon.ROAD_PLATES, carbon.ACID_PANELS, carbon.LEDGER_PANELS,
             carbon.CHANGE_PLATES, carbon.POLYMER_PANELS, onset.DIVIDING_PANELS,
             onset.ORGANELLE_PANELS, onset.CHROMOSOME_PANELS, onset.BOND_PANELS,
@@ -30,7 +32,11 @@ FAMILIES = (carbon.ROAD_PLATES, carbon.ACID_PANELS, carbon.LEDGER_PANELS,
             origin.FLOWER_PANELS, origin.GRAIN_PLATES, origin.FRUIT_PANELS,
             origin.GENERATION_PANELS, origin.BRAIN_PLATES, tropic.UPTAKE_PANELS,
             tropic.TRAP_PANELS, tropic.CUTTING_PANELS, tropic.DAY_PANELS,
-            tropic.TEAM_PANELS)
+            tropic.TEAM_PANELS,
+            microbe.PAPILLA_PANELS, microbe.TRIGGER_PANELS, microbe.AGENT_PANELS,
+            microbe.PROTIST_PANELS, microbe.FUNGUS_PANELS, relay.SYNAPSE_PANELS,
+            relay.SOURCE_PLATES, relay.PLAN_PANELS, relay.MESSENGER_PANELS,
+            relay.CONE_PLATES)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.DIVIDING_STEMS, 2: sets.ORGANELLE_STEMS, 3: sets.ROAD_STEMS,
@@ -44,7 +50,11 @@ PANEL_STEMS = {1: sets.DIVIDING_STEMS, 2: sets.ORGANELLE_STEMS, 3: sets.ROAD_STE
                21: sets.UPTAKE_STEMS, 22: sets.TRAP_STEMS, 23: sets.CUTTING_STEMS,
                24: sets.DAY_STEMS, 25: sets.TEAM_STEMS, 26: sets.FLOWER_STEMS,
                27: sets.GRAIN_STEMS, 28: sets.FRUIT_STEMS, 29: sets.GENERATION_STEMS,
-               30: sets.BRAIN_STEMS}
+               30: sets.BRAIN_STEMS,
+               31: sets.SYNAPSE_STEMS, 32: sets.SOURCE_STEMS, 33: sets.PLAN_STEMS,
+               34: sets.MESSENGER_STEMS, 35: sets.CONE_STEMS, 36: sets.PAPILLA_STEMS,
+               37: sets.TRIGGER_STEMS, 38: sets.AGENT_STEMS, 39: sets.PROTIST_STEMS,
+               40: sets.FUNGUS_STEMS}
 
 
 def solver(n):
@@ -147,6 +157,17 @@ def test_the_onset_and_carbon_plates_draw_what_the_solvers_say():
     assert shown(28) == "mango"  # ก
     assert shown(29) == "moss"  # ก
     assert shown(30) == "thalamus"  # ข
+    assert shown(31) == "botulinum"  # ง
+    assert shown(32) == "substantia_nigra"  # ข
+    assert shown(33) == "planaria"  # ค
+    assert shown(34) == "transmitter"  # ค
+    assert shown(35) == "rod"  # ง
+    assert shown(36) == "filiform"  # ง
+    assert shown(37) == "hair_cell"  # ก
+    assert shown(38) == "bacterium"  # ก
+    assert shown(39) == "giardia"  # ข
+    assert shown(40) == "chytrid"  # ข
+    assert solver(39).paper() == ["ข"]
     for number, parts in ((1, onset.DIVIDING), (2, onset.ORGANELLES), (3, carbon.ROAD), (6, carbon.CHANGES), (8, onset.BONDS), (9, carbon.POLYMERS)):
         assert tuple(solver(number).FACTS) == parts
 
@@ -186,3 +207,16 @@ def test_the_origin_and_tropic_plates_draw_what_the_solvers_say():
     assert tuple(solver(30).FACTS) == origin.BRAIN
     for kind, hours, flowering in tropic.DAYS.values():        # tobacco wants short days, henbane long
         assert flowering == ((hours < tropic.CRITICAL_HOURS) == (kind == "tobacco"))
+
+
+def test_the_microbe_and_relay_plates_draw_what_the_solvers_say():
+    assert solver(31).FACTS == relay.SYNAPSES
+    assert solver(33).FACTS == relay.PLANS
+    assert solver(34).FACTS == relay.MESSENGERS
+    assert solver(35).FACTS == relay.CONES
+    assert solver(36).FACTS == microbe.PAPILLAE
+    assert solver(37).FACTS == microbe.TRIGGERS
+    assert solver(38).FACTS == microbe.AGENTS
+    assert solver(39).FACTS == microbe.PROTISTS
+    assert solver(40).FACTS == microbe.FUNGI
+    assert tuple(solver(32).FACTS) == relay.SOURCES

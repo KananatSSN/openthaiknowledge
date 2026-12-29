@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import microbe_diagrams as microbe
+from otk.sets._support import relay_diagrams as relay
 from otk.sets._support import origin_diagrams as origin
 from otk.sets._support import tropic_diagrams as tropic
 from otk.sets._support import heirs_diagrams as heirs
@@ -673,6 +675,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (tropic.CUTTING_PANELS, "tropic_pictures:make_cutting_roots"),
     (tropic.DAY_PANELS, "tropic_pictures:make_day_length_plants"),
     (tropic.TEAM_PANELS, "tropic_pictures:make_hormone_teams"),
+    # papillae, kinds of receptor, the smallest agents, protists and fungi: microbe_pictures.py
+    (microbe.PAPILLA_PANELS, "microbe_pictures:make_taste_papillae"),
+    (microbe.TRIGGER_PANELS, "microbe_pictures:make_receptor_triggers"),
+    (microbe.AGENT_PANELS, "microbe_pictures:make_tiny_agents"),
+    (microbe.PROTIST_PANELS, "microbe_pictures:make_protist_cells"),
+    (microbe.FUNGUS_PANELS, "microbe_pictures:make_fungus_forms"),
+    # blocked synapses, brain chemicals, nervous systems, messengers and cone cells: relay_pictures.py
+    (relay.SYNAPSE_PANELS, "relay_pictures:make_synapse_blocks"),
+    (relay.SOURCE_PLATES, "relay_pictures:make_transmitter_sources"),
+    (relay.PLAN_PANELS, "relay_pictures:make_nerve_plans"),
+    (relay.MESSENGER_PANELS, "relay_pictures:make_messenger_routes"),
+    (relay.CONE_PLATES, "relay_pictures:make_cone_spectra"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาทและอวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.light_that_rods_and_cones_absorb.procedure",
+      "kind": "procedure",
+      "title": "เซลล์รูปแท่งและเซลล์รูปกรวย",
+      "statement": "เซลล์รูปกรวยมีสามกลุ่ม ไวต่อแสงสีแดง เขียว และน้ำเงิน เซลล์รูปแท่งมีโรดอพซินและไวแสงมากกว่า",
+      "steps": [
+        "แยกเส้นประออกก่อน",
+        "อ่านยอดของแต่ละเส้น",
+        "เทียบกับสีของแสง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 35
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q35"
+      ],
+      "note": "Recast on an original graph; the curves are smooth shapes set at published peak wavelengths."
+    }
+  ]
+}
