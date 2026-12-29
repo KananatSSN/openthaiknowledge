@@ -4314,3 +4314,12 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
 - **Repaired**: the transcript parser takes every `(1)` at the start of a line as an option, so numbered statements in a stem were lost from the record (answers were not affected). In `15370`–`15372`, `15385` and `15386` (17 items) and in these two papers they are now written `ข้อความ 1: …`. Use that form when a stem numbers its statements.
 - Next in `secondary-6/`: `15389`–`15406` (Entrance, พ.ศ. 2520–2537).
+
+### 2026-12-30 — Entrance คณิตศาสตร์ กข., พ.ศ. 2536 and 2537
+
+- Two papers are green, 94 of 94 items, level `ม.6`: `entrance15389_math` (พ.ศ. 2537) and `entrance15390_math` (พ.ศ. 2536), 47 items each: 1–41 with options, then fill-in printed 1–6, counted on as 42–47. Both are the retyped PhetCH edition.
+- **Key**: both print one on the last page. It agrees with the solvers on 45 of 47 items in each paper.
+- The four others, each explained on its record: 2537/27 and 2536/18 have two right options as printed (1 and 3; 1 and 2); 2537/33 asks for the greatest value of a function that has none, and the key's option is recorded; 2536/45 has the key 0.125 where the product is 0.25.
+- Every parsed stem and option was compared with the typed transcript; both papers match exactly.
+- Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
+- Next in `secondary-6/`: `15391`–`15406` (Entrance, พ.ศ. 2520–2535).
