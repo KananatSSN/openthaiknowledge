@@ -4425,3 +4425,9 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - **Key**: the solvers differ from it on 2547/6, 33, 37, 45, 57, on 2548/10, 21, 25, 35, 40, 48, 55 (20 is blank), on 2549/24, 27, 32, 41, 45, 59 and on 2550/22; the reason is in each item's `note`. 2547/14 is misprinted (no limit as printed) and 2547/45 contradicts itself; the intended reading is used. So are 2548/45 (its domain excludes the answer) and 2549/48 (an exponent misprinted).
 - Knowledge: `sheet_digestion_phetyod_m6.py` (claims) and `sheet_digestion_phetyod_m6_sheets.py` (`sheet.json`); no new units or sets.
 - Next in `secondary-6/`: the scholarship papers `30662` and `29093`.
+
+### Government scholarship ม.ปลาย, พ.ศ. 2568–2569 (`30662`, `29093`; 30 questions, all green)
+
+- Written papers of five questions with three parts each; the parts are numbered 1–15. A part with sub-parts is one question whose answer lists them.
+- **No key**: every answer rests on `solve` and an independent `check`. 2568/3 (part 1.3) is not determined as printed; the answer reads "พหุนามกำลังสอง" as a perfect square, and the item's `note` says so.
+- Knowledge: `sheet_digestion_scholarship_m6.py` (claims) and `sheet_digestion_scholarship_m6_sheets.py` (`sheet.json`); no new units or sets.
