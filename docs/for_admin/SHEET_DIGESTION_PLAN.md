@@ -4361,3 +4361,14 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Every parsed stem and option was compared with the typed transcript; both papers match exactly.
 - Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
 - Next in `secondary-6/`: `15399`–`15406` (Entrance, พ.ศ. 2520–2527).
+
+### 2026-12-30 — Entrance คณิตศาสตร์ กข., พ.ศ. 2526 and 2527
+
+- Two papers are green, 100 of 100 items, level `ม.6`: `entrance15399_math` (พ.ศ. 2527) and `entrance15400_math` (พ.ศ. 2526), 50 items each, all with options. Both are the retyped PhetCH edition.
+- **Key**: both print one on the last page. It agrees with the solvers on 49 of 50 items in each paper; the reasons are on the records.
+- 2527/37: the term without x is the tenth (key: ninth). 2526/30: the root 0.50175… is 0.502 to three places (key: 0.501).
+- Misprints in 2527 that do not change an answer: 8 (the point is not on the printed circle), 17 (the angles add to more than π/2), 42 (the median is 3799.50, printed 3799). 2527/31: the right option also leaves out x = 2/3.
+- Every parsed stem and option was compared with the typed transcript; both papers match exactly.
+- `sheetpipe convert` rewrites `otk/sheets/bank.json`: run it for one paper at a time. Two at once lost an item count in the 2528–2529 wave (found and repaired before the commit).
+- Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
+- Next in `secondary-6/`: `15401`–`15406` (Entrance, พ.ศ. 2520–2525).
