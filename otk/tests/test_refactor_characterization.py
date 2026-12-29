@@ -139,6 +139,8 @@ def test_sheet_publication_manifest_is_frozen():
     "asmopss3568_math": (25, 25, 0, 0),
     "phetyod9960_math": (60, 60, 0, 0),
     "phetyod9592_math": (40, 40, 0, 0),
+    "phetyod10175_math": (60, 60, 0, 0),
+    "phetyod10180_math": (70, 70, 0, 0),
         "posn2560_biology": (130, 130, 130, 0),
         "anet_2549_math": (35, 35, 0, 0),
         "anet_2550_math": (35, 35, 0, 0),

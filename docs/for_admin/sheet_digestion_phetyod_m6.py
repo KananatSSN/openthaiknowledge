@@ -1,6 +1,7 @@
 """Knowledge claims for the เพชรยอดมงกุฎ ม.ปลาย mathematics contest papers (re-runnable, idempotent).
 
-``mathematics/level/secondary-6/``: ``9960-6-2547.pdf`` (60 questions), ``9592-6-2550.pdf`` (40).
+``mathematics/level/secondary-6/``: ``9960-6-2547.pdf`` (60 questions), ``10175-6-2548.pdf`` (60),
+``10180-6-2549.pdf`` (70), ``9592-6-2550.pdf`` (40).
 Every question is claimed by its exam tag, ``เพชรยอดมงกุฎ คณิตศาสตร์ ม.ปลาย (พ.ศ. 25yy/n)``; no new units.
 
 Usage: ``PYTHONPATH=. python docs/for_admin/sheet_digestion_phetyod_m6.py``
@@ -34,6 +35,56 @@ OWN = {
         'calculus.basic-antiderivative-forms+derivative.rules', 'counting.addition-cases+counting.permutation',
         'stats.spread+stats.central',
     ),
+    'พ.ศ. 2548': (
+        'function.relation-pairs', 'circle.basics+line.point-distance', 'calculus.tangent-conditions',
+        'calculus.definite-integral-properties', 'line.linear-programming', 'log.equation-advanced',
+        'log.equation-advanced', 'quad.roots-coefficients+sequence.arithmetic', 'matrix.arithmetic', 'vector.points',
+        'function.composition-inverse+log.basics', 'complex.modulus-rules', 'vector.cross-product',
+        'sequence.arithmetic', 'calculus.limits-continuity+derivative.rules',
+        'trig.equation-substitution+trig.right-triangle-ratios', 'entrance.quadratic-profit-max', 'derivative.rules',
+        'function.composition-inverse', 'stats.position', 'entrance.number-triple-conditions',
+        'counting.permutation+counting.combination', 'entrance.integer-fraction-pairs',
+        'calculus.limits-continuity+trig.identity-reduce',
+        'parabola.from-features+calculus.definite-integral-properties', 'log.basics',
+        'log.mixed-bases+entrance.telescoping-product', 'log.equation-advanced', 'matrix.det-properties',
+        'sequence.arithmetic+entrance.pythagoras-figures', 'vector.cross-product', 'poly.unknown-coefficients',
+        'calculus.parabola-area+calculus.extrema-basics', 'function.composition-inverse',
+        'entrance.parabola-parameters', 'real.equations', 'complex.polar-roots', 'vector.points+vector.dot-angle',
+        'calculus.area-between', 'complex.polar-roots', 'entrance.cubic-vieta-squared-roots',
+        'poly.remainder-theorem+poly.division-algorithm', 'entrance.integer-part-division',
+        'conic.standard-forms+entrance.coordinate-region-area', 'function.composition-inverse', 'matrix.arithmetic',
+        'radical.equations+log.basics', 'log.inequality', 'trig.sum-double-formulas',
+        'trig.sine-rule+trig.cosine-rule', 'complex.modulus-rules',
+        'counting.binomial-theorem+olympiad.cube-root-unity-divisibility', 'series.telescoping',
+        'counting.binomial-theorem+sequence.geometric', 'derivative.rules+series.sigma', 'calculus.extrema-basics',
+        'calculus.area-between', 'stats.spread+sequence.arithmetic', 'stats.standard-score+stats.central',
+        'set.three-set-formula+probability.classical',
+    ),
+    'พ.ศ. 2549': (
+        'counting.permutation+function.is-function', 'log.mixed-bases', 'radical.equations',
+        'olympiad.reciprocal-functional-equation', 'trig.product-sum', 'series.sigma', 'trig.sum-double-formulas',
+        'stats.data-from-conditions', 'calculus.optimization', 'matrix.det-properties', 'series.infinite-geometric',
+        'entrance.units-digit-power', 'series.infinite-geometric', 'set.operations',
+        'sequence.terms+series.infinite-geometric', 'calculus.optimization', 'vector.points', 'counting.stars-bars',
+        'set.two-set-word', 'entrance.defined-operation', 'entrance.coordinate-region-area+line.point-distance',
+        'trig.product-sum+complex.polar-roots', 'entrance.digit-pattern-sequence',
+        'entrance.coordinate-region-area+line.slope-equation', 'series.infinite-geometric',
+        'trig.sum-double-formulas', 'counting.binomial-theorem', 'poly.remainder-theorem', 'poly.remainder-theorem',
+        'trig.sum-double-formulas', 'complex.modulus-rules', 'vector.points', 'derivative.rules',
+        'calculus.area-between', 'counting.addition-cases+counting.permutation',
+        'function.composition-inverse+calculus.definite-integral-properties', 'vector.cross-product',
+        'abs.definition', 'counting.binomial-theorem', 'log.equation-advanced', 'sequence.terms+series.telescoping',
+        'entrance.congruence-arithmetic', 'set.divisibility-counting', 'sequence.geometric', 'series.sequence-limit',
+        'calculus.limits-continuity', 'counting.binomial-theorem', 'log.equation-advanced+expeq.advanced',
+        'line.slope-equation+line.point-distance', 'calculus.optimization', 'stats.spread+sequence.arithmetic',
+        'derivative.rules', 'trig.cosine-rule+trig.area-sine', 'trig.right-triangle-ratios+circle.tangency',
+        'stats.spread+stats.central', 'derivative.rules', 'series.sigma+trig.reduction', 'derivative.composite',
+        'calculus.optimization', 'log.basics+line.slope-equation', 'series.sequence-limit+stats.central',
+        'real.order-properties+trig.unit-circle-values', 'calculus.definite-integral-properties+radical.simplify',
+        'function.piecewise+preolympiad.number-classes', 'counting.complement+function.is-function',
+        'function.composition-inverse', 'calculus.tangent-conditions+derivative.composite', 'matrix.det-properties',
+        'line.linear-programming', 'complex.polar-roots',
+    ),
     'พ.ศ. 2550': (
         'radical.simplify+series.telescoping', 'series.telescoping', 'entrance.continued-fraction',
         'entrance.divisor-count-formula', 'entrance.cube-root-sum-cubic', 'radical.denest',
@@ -54,6 +105,6 @@ OWN = {
 }
 
 if __name__ == '__main__':
-    assert [len(v) for v in OWN.values()] == [60, 40]
+    assert [len(v) for v in OWN.values()] == [60, 60, 70, 40]
     apply([('math.' + uid, f'เพชรยอดมงกุฎ คณิตศาสตร์ ม.ปลาย ({year}/{n})') for year, units in OWN.items()
            for n, joined in enumerate(units, 1) for uid in joined.split('+')], {}, {}, {})

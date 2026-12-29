@@ -4419,9 +4419,9 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Knowledge: the existing O-NET scripts. The worksheet claims of มี.ค. 2562/26 (a mean) and /28 (a standard deviation) stood in each other's units and were swapped back.
 - Also identified in `secondary-6/`: `9960`, `10175`, `10180` and `9592` are the เพชรยอดมงกุฎ ม.ปลาย contests of 2547–2550 (next), and `30662` and `29093` are the government scholarship papers of 2568 and 2569.
 
-### เพชรยอดมงกุฎ ม.ปลาย, พ.ศ. 2547 and 2550 (`9960`, `9592`; 100 questions, all green)
+### เพชรยอดมงกุฎ ม.ปลาย, พ.ศ. 2547–2550 (`9960`, `10175`, `10180`, `9592`; 230 questions, all green)
 
-- 2547 (ครั้งที่ 2) has 60 answers to fill in, 2550 (ครั้งที่ 5) 40 four-option questions. Both are scans with a printed key.
-- **Key**: the solvers differ from it on 2547/6, 33, 37, 45, 57 and 2550/22; the reason is in each item's `note`. 2547/14 is misprinted (no limit as printed) and 2547/45 contradicts itself; the intended reading is used.
+- 2547 (ครั้งที่ 2) and 2548 have 60 answers to fill in, 2549 (ครั้งที่ 4; year from the file name) 20 four-option questions and 50 to fill in, 2550 (ครั้งที่ 5) 40 four-option questions. All are scans with a printed key.
+- **Key**: the solvers differ from it on 2547/6, 33, 37, 45, 57, on 2548/10, 21, 25, 35, 40, 48, 55 (20 is blank), on 2549/24, 27, 32, 41, 45, 59 and on 2550/22; the reason is in each item's `note`. 2547/14 is misprinted (no limit as printed) and 2547/45 contradicts itself; the intended reading is used. So are 2548/45 (its domain excludes the answer) and 2549/48 (an exponent misprinted).
 - Knowledge: `sheet_digestion_phetyod_m6.py` (claims) and `sheet_digestion_phetyod_m6_sheets.py` (`sheet.json`); no new units or sets.
-- Next: `10175` (2548) and `10180` (ครั้งที่ 4) of the same contest.
+- Next in `secondary-6/`: the scholarship papers `30662` and `29093`.
