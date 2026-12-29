@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแบ่งเซลล์แบบไมโอซิส",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.body_cells_do_not_cross_over.procedure",
+      "kind": "procedure",
+      "title": "เซลล์ที่เกิดครอสซิงโอเวอร์",
+      "statement": "ครอสซิงโอเวอร์เกิดในโพรเฟส I ของไมโอซิสเท่านั้น เซลล์ร่างกายที่เจริญเต็มที่จึงไม่เกิด ไม่ว่าจะมีนิวเคลียสหรือไม่",
+      "steps": [
+        "หานิวเคลียส",
+        "ดูว่าโครโมโซมเข้าคู่หรือไม่",
+        "ดูการสลับสี"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 52
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q52"
+      ],
+      "note": "Rare exchanges in body cells are left out."
+    }
+  ]
+}

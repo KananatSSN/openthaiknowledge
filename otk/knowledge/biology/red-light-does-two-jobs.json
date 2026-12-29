@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ฮอร์โมนพืชและการตอบสนอง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.red_light_does_two_jobs.procedure",
+      "kind": "procedure",
+      "title": "สีของแสงกับการตอบสนองของพืช",
+      "statement": "แสงสีแดงถูกดูดกลืนทั้งโดยไฟโทโครม Pr ซึ่งควบคุมการออกดอก และโดยคลอโรฟิลล์ ซึ่งทำให้เกิดโฟโทลิซิส แต่เป็นตัวรับแสงคนละชนิด",
+      "steps": [
+        "อ่านความยาวคลื่น",
+        "ดูเส้นคลอโรฟิลล์",
+        "ดูเส้นไฟโทโครม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 58
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q58"
+      ],
+      "note": "Curves are model shapes with peaks near published values."
+    }
+  ]
+}

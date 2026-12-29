@@ -35,12 +35,19 @@ from otk.sets._support.menagerie_diagrams import (
 from otk.sets._support.recipe_diagrams import (
     COPYING_PLATES, DUCT_PANELS, SKIN_PANELS, SODIUM_PLATES, STRAND_PLATES, TOOL_PANELS,
 )
+from otk.sets._support.amplify_diagrams import (
+    BALANCE_PANELS, CATCH_PANELS, CELL_PANELS, COLOUR_PLATES, ELECTRON_PLATES, STAGE_PLATES,
+)
+from otk.sets._support.strata_diagrams import (
+    PIPE_PANELS, ROOT_PLATES, SLICE_PLATES, STEM_PLATES,
+)
 from otk.sheets.posn2565_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
     q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
     q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
     q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
+    q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1033,3 +1040,193 @@ class DnaTools(_Base):
             50, TOOL_STEMS[case], spec, q50.solve(case=case, parts=spec.parts),
             "ตัด เชื่อม สร้าง และแยก เป็นหน้าที่ของเอนไซม์คนละชนิด",
             "เทคโนโลยีทางดีเอ็นเอ", "ภาพการทำงานของเอนไซม์สี่ชนิด A ถึง D")
+
+
+STAGE_STEMS = {
+    "apart": "กราฟแสดงอุณหภูมิของหลอดทดลอง ขณะตรวจเชื้อโควิด-19 ด้วยเทคนิค PCR หมายเลขใดคือขั้นที่ใช้ความร้อน แยกดีเอ็นเอสายคู่แทนเอนไซม์ helicase",
+    "bind": "กราฟแสดงอุณหภูมิของหลอดทดลอง ขณะตรวจเชื้อโควิด-19 ด้วยเทคนิค PCR หมายเลขใดคือขั้นที่ไพรเมอร์จับกับสายแม่แบบ",
+    "build": "กราฟแสดงอุณหภูมิของหลอดทดลอง ขณะตรวจเชื้อโควิด-19 ด้วยเทคนิค PCR หมายเลขใดคือขั้นที่ DNA polymerase ต่อสายดีเอ็นเอ",
+    "virus": "กราฟแสดงอุณหภูมิของหลอดทดลอง ขณะตรวจเชื้อโควิด-19 ด้วยเทคนิค PCR หมายเลขใดคือขั้นที่เปลี่ยนอาร์เอ็นเอของไวรัสเป็นดีเอ็นเอ ซึ่งทำครั้งเดียว",
+}
+
+
+@question_type("biology.posn2565_q51", display_name={"th": "อุณหภูมิกับขั้นตอนของ PCR"},
+               level=LEVEL, subject=SUBJECT, topic="เทคโนโลยีทางดีเอ็นเอ")
+class PcrTemperatures(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(STAGE_PLATES), rng.choice(tuple(STAGE_STEMS))
+        return _numbered(
+            51, STAGE_STEMS[case], spec, q51.solve(case=case, parts=spec.parts),
+            "ร้อนที่สุดเพื่อแยกสาย เย็นลงให้ไพรเมอร์จับ แล้วอุ่นขึ้นให้เอนไซม์ทำงาน",
+            "เทคโนโลยีทางดีเอ็นเอ", "กราฟอุณหภูมิของ PCR มีหมายเลข 1 ถึง 4")
+
+
+CELL_STEMS = {
+    "swap": "ภาพแสดงเซลล์สี่ภาพ ภาพใดเกิดครอสซิงโอเวอร์ (crossing over)",
+    "body": "ภาพแสดงเซลล์สี่ภาพ ภาพใดคือเซลล์ที่กำลังแบ่งแบบไมโทซิส",
+    "no_nucleus": "ภาพแสดงเซลล์สี่ภาพ ภาพใดคือเซลล์ท่อลำเลียงที่มีชีวิต แต่ไม่มีนิวเคลียสเมื่อเจริญเต็มที่",
+    "dead": "ภาพแสดงเซลล์สี่ภาพ ภาพใดคือเซลล์ท่อลำเลียงที่ตายแล้วเมื่อเจริญเต็มที่",
+}
+
+
+@question_type("biology.posn2565_q52", display_name={"th": "เซลล์ที่เกิดครอสซิงโอเวอร์"},
+               level=LEVEL, subject=SUBJECT, topic="การแบ่งเซลล์แบบไมโอซิส")
+class CrossingWhere(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CELL_PANELS), rng.choice(tuple(CELL_STEMS))
+        return _panel(
+            52, CELL_STEMS[case], spec, q52.solve(case=case, parts=spec.parts),
+            "ครอสซิงโอเวอร์เกิดระหว่างโครโมโซมคู่เหมือนในไมโอซิส",
+            "การแบ่งเซลล์แบบไมโอซิส", "ภาพเซลล์สี่ภาพ A ถึง D")
+
+
+ROOT_STEMS = {
+    "outside": "ภาพแสดงภาคตัดขวางของรากพืชใบเลี้ยงคู่ หมายเลขใดคือเอนโดเดอร์มิส ซึ่งไม่นับเป็นส่วนของสตีล",
+    "branch": "ภาพแสดงภาคตัดขวางของรากพืชใบเลี้ยงคู่ หมายเลขใดคือเพริไซเคิล ซึ่งเป็นชั้นนอกสุดของสตีล",
+    "water": "ภาพแสดงภาคตัดขวางของรากพืชใบเลี้ยงคู่ หมายเลขใดคือไซเล็มปฐมภูมิ",
+    "food": "ภาพแสดงภาคตัดขวางของรากพืชใบเลี้ยงคู่ หมายเลขใดคือโฟลเอ็มปฐมภูมิ ซึ่งอยู่ระหว่างแฉกของไซเล็ม",
+}
+
+
+@question_type("biology.posn2565_q53", display_name={"th": "สตีลของราก"},
+               level=LEVEL, subject=SUBJECT, topic="เนื้อเยื่อพืช")
+class RootCore(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ROOT_PLATES), rng.choice(tuple(ROOT_STEMS))
+        return _numbered(
+            53, ROOT_STEMS[case], spec, q53.solve(case=case, parts=spec.parts),
+            "แถบสีแดงบนผนังเซลล์คือแถบแคสพาเรียนของเอนโดเดอร์มิส",
+            "เนื้อเยื่อพืช", "ภาพภาคตัดขวางของราก มีหมายเลข 1 ถึง 4")
+
+
+STEM_STEMS = {
+    "companion": "ภาพแสดงเนื้อเยื่อของลำต้นไม้ยืนต้น เรียงจากใจกลางออกไปด้านนอก หมายเลขใดมีเซลล์คอมพาเนียน ซึ่งพบในเปลือกไม้แต่ไม่พบในเนื้อไม้",
+    "middle": "ภาพแสดงเนื้อเยื่อของลำต้นไม้ยืนต้น เรียงจากใจกลางออกไปด้านนอก หมายเลขใดคือพิธ",
+    "divide": "ภาพแสดงเนื้อเยื่อของลำต้นไม้ยืนต้น เรียงจากใจกลางออกไปด้านนอก หมายเลขใดแบ่งเซลล์ให้เนื้อไม้ด้านในและโฟลเอ็มด้านนอก",
+    "cover": "ภาพแสดงเนื้อเยื่อของลำต้นไม้ยืนต้น เรียงจากใจกลางออกไปด้านนอก หมายเลขใดทำหน้าที่แทนเอพิเดอร์มิสที่หลุดไป",
+}
+
+
+@question_type("biology.posn2565_q54", display_name={"th": "เนื้อเยื่อของลำต้นไม้ยืนต้น"},
+               level=LEVEL, subject=SUBJECT, topic="เนื้อเยื่อพืช")
+class StemStrip(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(STEM_PLATES), rng.choice(tuple(STEM_STEMS))
+        return _numbered(
+            54, STEM_STEMS[case], spec, q54.solve(case=case, parts=spec.parts),
+            "แคมเบียมคือแนวแบ่งระหว่างเนื้อไม้กับเปลือกไม้",
+            "เนื้อเยื่อพืช", "ภาพเนื้อเยื่อของลำต้น มีหมายเลข 1 ถึง 4")
+
+
+SLICE_STEMS = {
+    "pair": "ภาพแสดงภาคตัดขวางของใบ หมายเลขใดคือเซลล์คุม ซึ่งเป็นเซลล์ในชั้นเอพิเดอร์มิสที่มีคลอโรพลาสต์",
+    "tall": "ภาพแสดงภาคตัดขวางของใบ หมายเลขใดคือพาลิเซดมีโซฟิลล์",
+    "loose": "ภาพแสดงภาคตัดขวางของใบ หมายเลขใดคือสปองจีมีโซฟิลล์",
+    "red": "ภาพแสดงภาคตัดขวางของใบ หมายเลขใดติดสีแดงเมื่อย้อมด้วย safranin O",
+}
+
+
+@question_type("biology.posn2565_q55", display_name={"th": "โครงสร้างภายในของใบ"},
+               level=LEVEL, subject=SUBJECT, topic="เนื้อเยื่อพืช")
+class LeafSlice(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SLICE_PLATES), rng.choice(tuple(SLICE_STEMS))
+        return _numbered(
+            55, SLICE_STEMS[case], spec, q55.solve(case=case, parts=spec.parts),
+            "safranin O ย้อมผนังเซลล์ที่มีลิกนินเป็นสีแดง",
+            "เนื้อเยื่อพืช", "ภาพภาคตัดขวางของใบ มีหมายเลข 1 ถึง 4")
+
+
+ELECTRON_STEMS = {
+    "last": "ภาพแสดงทางเดินของอิเล็กตรอนในปฏิกิริยาแสง หมายเลขใดคือ NADP⁺ ซึ่งเป็นตัวรับอิเล็กตรอนตัวสุดท้าย",
+    "giver": "ภาพแสดงทางเดินของอิเล็กตรอนในปฏิกิริยาแสง หมายเลขใดเป็นตัวให้อิเล็กตรอน",
+    "two": "ภาพแสดงทางเดินของอิเล็กตรอนในปฏิกิริยาแสง หมายเลขใดคือระบบแสง II",
+    "one": "ภาพแสดงทางเดินของอิเล็กตรอนในปฏิกิริยาแสง หมายเลขใดคือระบบแสง I",
+}
+
+
+@question_type("biology.posn2565_q56", display_name={"th": "ตัวรับอิเล็กตรอนในการสังเคราะห์ด้วยแสง"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class ElectronPath(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ELECTRON_PLATES), rng.choice(tuple(ELECTRON_STEMS))
+        return _numbered(
+            56, ELECTRON_STEMS[case], spec, q56.solve(case=case, parts=spec.parts),
+            "ไล่ตามลูกศรสีแดงจากต้นทางไปปลายทาง",
+            "การสังเคราะห์ด้วยแสง", "ภาพทางเดินอิเล็กตรอนในปฏิกิริยาแสง มีหมายเลข 1 ถึง 4")
+
+
+BALANCE_STEMS = {
+    "same": "ภาพแสดงอัตราการสังเคราะห์ด้วยแสงกับอัตราการหายใจ และต้นพืชก่อนกับหลัง 1 สัปดาห์ ภาพใดคือพืชที่ไม่เติบโต เพราะสร้างอาหารเท่ากับที่ใช้",
+    "more": "ภาพแสดงอัตราการสังเคราะห์ด้วยแสงกับอัตราการหายใจ และต้นพืชก่อนกับหลัง 1 สัปดาห์ ภาพใดคือพืชที่มีอาหารเหลือสำหรับการเติบโต",
+    "less": "ภาพแสดงอัตราการสังเคราะห์ด้วยแสงกับอัตราการหายใจ และต้นพืชก่อนกับหลัง 1 สัปดาห์ ภาพใดคือพืชที่ได้รับแสงน้อย จนสร้างอาหารน้อยกว่าที่ใช้",
+    "none": "ภาพแสดงอัตราการสังเคราะห์ด้วยแสงกับอัตราการหายใจ และต้นพืชก่อนกับหลัง 1 สัปดาห์ ภาพใดคือพืชที่อยู่ในที่มืดตลอดเวลา",
+}
+
+
+@question_type("biology.posn2565_q57", display_name={"th": "การเติบโตที่จุดชดเชยแสง"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class LightBalance(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BALANCE_PANELS), rng.choice(tuple(BALANCE_STEMS))
+        return _panel(
+            57, BALANCE_STEMS[case], spec, q57.solve(case=case, parts=spec.parts),
+            "เทียบความสูงของแท่งสีเขียวกับสีส้ม",
+            "การสังเคราะห์ด้วยแสง", "ภาพสมดุลอาหารของพืชสี่ต้น A ถึง D")
+
+
+COLOUR_STEMS = {
+    "both": "กราฟแสดงการดูดกลืนแสง ของคลอโรฟิลล์เอและไฟโทโครม หมายเลขใดคือแสงที่ทั้งไฟโทโครมแบบ Pr และคลอโรฟิลล์เอดูดกลืนได้ดี",
+    "undo": "กราฟแสดงการดูดกลืนแสง ของคลอโรฟิลล์เอและไฟโทโครม หมายเลขใดคือแสงฟาร์เรด ซึ่งเปลี่ยนไฟโทโครมแบบ Pfr กลับเป็น Pr",
+    "green": "กราฟแสดงการดูดกลืนแสง ของคลอโรฟิลล์เอและไฟโทโครม หมายเลขใดคือแสงสีเขียว ซึ่งรงควัตถุทั้งสองแทบไม่ดูดกลืน",
+    "blue": "กราฟแสดงการดูดกลืนแสง ของคลอโรฟิลล์เอและไฟโทโครม หมายเลขใดคือแสงสีน้ำเงิน ซึ่งพลังงานต่อโฟตอนสูงที่สุดในสี่หมายเลข",
+}
+
+
+@question_type("biology.posn2565_q58", display_name={"th": "สีของแสงกับการตอบสนองของพืช"},
+               level=LEVEL, subject=SUBJECT, topic="ฮอร์โมนพืชและการตอบสนอง")
+class LightSpectrum(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(COLOUR_PLATES), rng.choice(tuple(COLOUR_STEMS))
+        return _numbered(
+            58, COLOUR_STEMS[case], spec, q58.solve(case=case, parts=spec.parts),
+            "อ่านความยาวคลื่นจากแกนนอน แล้วดูเส้นกราฟที่ตรงกัน",
+            "ฮอร์โมนพืชและการตอบสนอง", "กราฟการดูดกลืนแสง มีหมายเลข 1 ถึง 4")
+
+
+CATCH_STEMS = {
+    "pair": "ภาพแสดงการตรึงคาร์บอนไดออกไซด์สี่แบบ ลูกศรวงกลมสีเขียวคือวัฏจักรคัลวิน ภาพใดคือข้าวโพด ซึ่งเป็นพืช C4",
+    "single": "ภาพแสดงการตรึงคาร์บอนไดออกไซด์สี่แบบ ลูกศรวงกลมสีเขียวคือวัฏจักรคัลวิน ภาพใดคือข้าวหรือถั่วเหลือง ซึ่งเป็นพืช C3",
+    "night": "ภาพแสดงการตรึงคาร์บอนไดออกไซด์สี่แบบ ลูกศรวงกลมสีเขียวคือวัฏจักรคัลวิน ภาพใดคือสับปะรด ซึ่งเป็นพืช CAM",
+    "loss": "ภาพแสดงการตรึงคาร์บอนไดออกไซด์สี่แบบ ลูกศรวงกลมสีเขียวคือวัฏจักรคัลวิน ภาพใดคือโฟโทเรสไพเรชัน ซึ่งใช้ออกซิเจนและเสียคาร์บอนไดออกไซด์",
+}
+
+
+@question_type("biology.posn2565_q59", display_name={"th": "การตรึงคาร์บอนของพืช C3 C4 และ CAM"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class CarbonCatchers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CATCH_PANELS), rng.choice(tuple(CATCH_STEMS))
+        return _panel(
+            59, CATCH_STEMS[case], spec, q59.solve(case=case, parts=spec.parts),
+            "นับเซลล์ที่ช่วยกันทำงาน และดูว่ารับแก๊สตอนกลางคืนหรือไม่",
+            "การสังเคราะห์ด้วยแสง", "ภาพการตรึงคาร์บอนสี่แบบ A ถึง D")
+
+
+PIPE_STEMS = {
+    "gas": "ภาพแสดงท่อลำเลียงของพืชสี่ภาวะ ภาพใดมีฟองอากาศขวางจนน้ำไหลต่อไม่ได้",
+    "round": "ภาพแสดงท่อลำเลียงของพืชสี่ภาวะ ภาพใดน้ำอ้อมฟองอากาศผ่านรูที่ผนังด้านข้าง",
+    "sugar": "ภาพแสดงท่อลำเลียงของพืชสี่ภาวะ ภาพใดคือท่อลำเลียงอาหารที่ทำงานปกติ",
+    "seal": "ภาพแสดงท่อลำเลียงของพืชสี่ภาวะ ภาพใดคือท่อลำเลียงอาหารที่อุดตัวเองหลังเกิดแผล",
+}
+
+
+@question_type("biology.posn2565_q60", display_name={"th": "ฟองอากาศและการอุดตันของท่อลำเลียง"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงของพืช")
+class PipeTroubles(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PIPE_PANELS), rng.choice(tuple(PIPE_STEMS))
+        return _panel(
+            60, PIPE_STEMS[case], spec, q60.solve(case=case, parts=spec.parts),
+            "ท่อน้ำอยู่ภายใต้แรงดึง จึงเกิดฟองได้ ท่ออาหารมีความดันเป็นบวก",
+            "การลำเลียงของพืช", "ภาพท่อลำเลียงสี่ภาวะ A ถึง D")

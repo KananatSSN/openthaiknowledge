@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.bubbles_block_water_pipes_only.procedure",
+      "kind": "procedure",
+      "title": "ฟองอากาศและการอุดตันของท่อลำเลียง",
+      "statement": "น้ำในไซเล็มอยู่ภายใต้แรงดึงจึงเกิดฟองอากาศได้ โฟลเอ็มมีความดันเป็นบวกจึงไม่เกิด เมื่ออากาศร้อน น้ำระเหยเร็วและลำเลียงเร็วขึ้น",
+      "steps": [
+        "แยกท่อน้ำกับท่ออาหาร",
+        "หาสิ่งที่ขวาง",
+        "ตามทิศการไหล"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 60
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q60"
+      ],
+      "note": "In great heat stomata may close and slow the flow; the question compares ordinary warm and cool air."
+    }
+  ]
+}

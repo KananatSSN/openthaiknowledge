@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เนื้อเยื่อพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.from_pith_to_cork_in_a_stem.procedure",
+      "kind": "procedure",
+      "title": "เนื้อเยื่อของลำต้นไม้ยืนต้น",
+      "statement": "เปลือกไม้คือทุกชั้นนอกแคมเบียม จึงมีโฟลเอ็มและเซลล์คอมพาเนียน คอร์กแคมเบียมสร้างคอร์กแทนเอพิเดอร์มิส แก่นไม้ไม่ลำเลียงน้ำแล้ว",
+      "steps": [
+        "หาแคมเบียม",
+        "แยกด้านในกับด้านนอก",
+        "ดูลักษณะเซลล์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 54
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q54"
+      ],
+      "note": "Layer widths are not to scale."
+    }
+  ]
+}

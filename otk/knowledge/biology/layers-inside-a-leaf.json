@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เนื้อเยื่อพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.layers_inside_a_leaf.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างภายในของใบ",
+      "statement": "เซลล์คุมอยู่ในเอพิเดอร์มิสและมีคลอโรพลาสต์ ใบของพืชที่จมน้ำมักไม่มีปากใบ จึงไม่พบเซลล์คุมในพืชทุกชนิด เส้นใบติดสีแดงของ safranin O",
+      "steps": [
+        "แยกเอพิเดอร์มิสบนและล่าง",
+        "ดูรูปร่างมีโซฟิลล์",
+        "หาเส้นใบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 55
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q55"
+      ],
+      "note": "The picture shows a leaf that lives in air."
+    }
+  ]
+}

@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import amplify_diagrams as amplify
+from otk.sets._support import strata_diagrams as strata
 from otk.sets._support import menagerie_diagrams as menagerie
 from otk.sets._support import recipe_diagrams as recipe
 from otk.sets._support import fringe_diagrams as fringe
@@ -21,7 +23,7 @@ from otk.sets._support import border_diagrams as border
 from otk.sets._support import ferment_diagrams as ferment
 from otk.sets.biology.olympiad import posn2565 as sets
 
-NUMBERS = tuple(range(1, 51))
+NUMBERS = tuple(range(1, 61))
 FAMILIES = (border.DUTY_PANELS, border.MOLECULE_PLATES, border.DOOR_PANELS,
             border.SUGAR_PANELS, border.WAY_PANELS, ferment.LOOP_PLATES,
             ferment.FOUND_PANELS, ferment.FUEL_PANELS, ferment.COLCHICINE_PANELS,
@@ -41,7 +43,11 @@ FAMILIES = (border.DUTY_PANELS, border.MOLECULE_PLATES, border.DOOR_PANELS,
             menagerie.PLANT_PANELS, menagerie.GROUP_PANELS, menagerie.LAYER_PANELS,
             menagerie.WASTE_PANELS, recipe.SKIN_PANELS, recipe.DUCT_PANELS,
             recipe.SODIUM_PLATES, recipe.COPYING_PLATES, recipe.STRAND_PLATES,
-            recipe.TOOL_PANELS)
+            recipe.TOOL_PANELS,
+            amplify.STAGE_PLATES, amplify.CELL_PANELS, amplify.ELECTRON_PLATES,
+            amplify.BALANCE_PANELS, amplify.COLOUR_PLATES, amplify.CATCH_PANELS,
+            strata.ROOT_PLATES, strata.STEM_PLATES, strata.SLICE_PLATES,
+            strata.PIPE_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.DUTY_STEMS, 2: sets.MOLECULE_STEMS, 3: sets.LOOP_STEMS,
@@ -63,7 +69,11 @@ PANEL_STEMS = {1: sets.DUTY_STEMS, 2: sets.MOLECULE_STEMS, 3: sets.LOOP_STEMS,
                41: sets.PLANT_STEMS, 42: sets.GROUP_STEMS, 43: sets.LAYER_STEMS,
                44: sets.WASTE_STEMS, 45: sets.SKIN_STEMS, 46: sets.DUCT_STEMS,
                47: sets.SODIUM_STEMS, 48: sets.COPYING_STEMS, 49: sets.STRAND_STEMS,
-               50: sets.TOOL_STEMS}
+               50: sets.TOOL_STEMS,
+               51: sets.STAGE_STEMS, 52: sets.CELL_STEMS, 53: sets.ROOT_STEMS,
+               54: sets.STEM_STEMS, 55: sets.SLICE_STEMS, 56: sets.ELECTRON_STEMS,
+               57: sets.BALANCE_STEMS, 58: sets.COLOUR_STEMS, 59: sets.CATCH_STEMS,
+               60: sets.PIPE_STEMS}
 
 
 def solver(n):
@@ -259,3 +269,27 @@ def test_the_menagerie_and_recipe_plates_draw_what_the_solvers_say():
     assert solver(49).FACTS == recipe.STRANDS
     assert all(solver(49).read(s) == recipe.amino_acids(n) for n, s in recipe.STRANDS.items())
     assert solver(50).FACTS == recipe.TOOLS
+    assert shown(51) == "part"  # ก
+    assert shown(52) == "meiosis"  # ง
+    assert shown(53) == "endodermis"  # ค
+    assert shown(54) == "phloem"  # ก
+    assert shown(55) == "guard"  # ก
+    assert shown(56) == "nadp"  # ง
+    assert shown(57) == "even"  # ก
+    assert shown(58) == "red"  # ก
+    assert shown(59) == "maize"  # ค
+    assert shown(60) == "bubble"  # ค
+    assert solver(54).paper() == ["ก"]
+
+
+def test_the_amplify_and_strata_plates_draw_what_the_solvers_say():
+    assert solver(51).FACTS == amplify.STAGES
+    assert solver(52).FACTS == amplify.CELLS
+    assert solver(53).FACTS == strata.ROOT
+    assert solver(54).FACTS == strata.STEM
+    assert solver(55).FACTS == strata.LEAF
+    assert solver(56).FACTS == amplify.ELECTRONS
+    assert solver(57).FACTS == amplify.BALANCES
+    assert solver(58).FACTS == amplify.COLOURS
+    assert solver(59).FACTS == amplify.LEAVES
+    assert solver(60).FACTS == strata.PIPES

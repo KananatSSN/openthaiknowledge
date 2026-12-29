@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เทคโนโลยีทางดีเอ็นเอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.heat_does_the_work_of_helicase.procedure",
+      "kind": "procedure",
+      "title": "อุณหภูมิกับขั้นตอนของ PCR",
+      "statement": "PCR ใช้ความร้อนประมาณ 95 °C แยกดีเอ็นเอสายคู่ ลดอุณหภูมิให้ไพรเมอร์จับ แล้วให้ DNA polymerase ต่อสายที่ 72 °C ไวรัสโควิดต้องเปลี่ยนอาร์เอ็นเอเป็นดีเอ็นเอก่อน",
+      "steps": [
+        "หาขั้นที่ทำครั้งเดียว",
+        "หาจุดร้อนที่สุด",
+        "ไล่ลำดับในหนึ่งรอบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 51
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q51"
+      ],
+      "note": "Exact temperatures differ between test kits."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เนื้อเยื่อพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_belongs_to_the_root_stele.procedure",
+      "kind": "procedure",
+      "title": "สตีลของราก",
+      "statement": "สตีลของรากเริ่มจากเพริไซเคิลเข้าไป มีไซเล็มเป็นแฉกและโฟลเอ็มอยู่ระหว่างแฉก เอนโดเดอร์มิสเป็นชั้นในสุดของคอร์เทกซ์",
+      "steps": [
+        "หาแถบแคสพาเรียน",
+        "นับเข้าไปทีละชั้น",
+        "แยกไซเล็มกับโฟลเอ็ม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 53
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q53"
+      ],
+      "note": "Cell sizes are not to scale."
+    }
+  ]
+}

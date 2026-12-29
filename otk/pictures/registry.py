@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import amplify_diagrams as amplify
+from otk.sets._support import strata_diagrams as strata
 from otk.sets._support import menagerie_diagrams as menagerie
 from otk.sets._support import recipe_diagrams as recipe
 from otk.sets._support import fringe_diagrams as fringe
@@ -841,6 +843,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (recipe.COPYING_PLATES, "recipe_pictures:make_copying_dna"),
     (recipe.STRAND_PLATES, "recipe_pictures:make_coding_strands"),
     (recipe.TOOL_PANELS, "recipe_pictures:make_dna_tools"),
+    # PCR, crossing over, electrons, light for plants and carbon fixing: amplify_pictures.py
+    (amplify.STAGE_PLATES, "amplify_pictures:make_pcr_temperatures"),
+    (amplify.CELL_PANELS, "amplify_pictures:make_crossing_where"),
+    (amplify.ELECTRON_PLATES, "amplify_pictures:make_electron_path"),
+    (amplify.BALANCE_PANELS, "amplify_pictures:make_light_balance"),
+    (amplify.COLOUR_PLATES, "amplify_pictures:make_light_spectrum"),
+    (amplify.CATCH_PANELS, "amplify_pictures:make_carbon_catchers"),
+    # root, stem and leaf sections, and pipes in trouble: strata_pictures.py
+    (strata.ROOT_PLATES, "strata_pictures:make_root_core"),
+    (strata.STEM_PLATES, "strata_pictures:make_stem_strip"),
+    (strata.SLICE_PLATES, "strata_pictures:make_leaf_slice"),
+    (strata.PIPE_PANELS, "strata_pictures:make_pipe_troubles"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์ด้วยแสง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.no_growth_when_made_equals_burnt.procedure",
+      "kind": "procedure",
+      "title": "การเติบโตที่จุดชดเชยแสง",
+      "statement": "เมื่ออัตราการสังเคราะห์ด้วยแสงเท่ากับอัตราการหายใจ พืชไม่มีอาหารเหลือสะสม จึงไม่เติบโตแต่ยังไม่ตาย",
+      "steps": [
+        "อ่านแท่งทั้งสอง",
+        "หาผลต่าง",
+        "ดูต้นพืช"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 57
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q57"
+      ],
+      "note": "Bars show whole-week totals in model units."
+    }
+  ]
+}
