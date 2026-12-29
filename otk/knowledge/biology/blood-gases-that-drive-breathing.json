@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแลกเปลี่ยนแก๊ส",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.blood_gases_that_drive_breathing.procedure",
+      "kind": "procedure",
+      "title": "แก๊สในเลือดกับการหายใจ",
+      "statement": "คาร์บอนไดออกไซด์ที่เพิ่มขึ้นทำให้เลือดเป็นกรดมากขึ้น และกระตุ้นศูนย์ควบคุมการหายใจ ออกซิเจนมีผลมากเมื่อต่ำกว่าราว 60 mmHg",
+      "steps": [
+        "อ่านคาร์บอนไดออกไซด์",
+        "อ่านออกซิเจน",
+        "เทียบกับช่วงปกติ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 18
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q18"
+      ],
+      "note": "In healthy runners the average arterial carbon dioxide barely rises; the paper, like school texts, gives carbon dioxide as the trigger."
+    }
+  ]
+}

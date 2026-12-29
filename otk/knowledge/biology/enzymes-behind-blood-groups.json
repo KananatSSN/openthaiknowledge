@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหมุนเวียนเลือด",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.enzymes_behind_blood_groups.procedure",
+      "kind": "procedure",
+      "title": "เอนไซม์กับแอนติเจนหมู่เลือด",
+      "statement": "แอลลีล A สร้าง GTA แอลลีล B สร้าง GTB คนหมู่ AB มีทั้งสองเอนไซม์ คนหมู่ O ไม่มีเอนไซม์ที่ทำงานได้",
+      "steps": [
+        "ดูน้ำตาลปลายสาย",
+        "จับคู่น้ำตาลกับเอนไซม์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 19
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q19"
+      ],
+      "note": "Recast on four original cells."
+    }
+  ]
+}

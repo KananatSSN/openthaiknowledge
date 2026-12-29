@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import heirs_diagrams as heirs
+from otk.sets._support import intake_diagrams as intake
 from otk.sets._support import carbon_diagrams as carbon
 from otk.sets._support import onset_diagrams as onset
 from otk.sets._support import tally_diagrams as tally
@@ -645,6 +647,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (onset.CHROMOSOME_PANELS, "onset_pictures:make_paired_chromosomes"),
     (onset.BOND_PANELS, "onset_pictures:make_fold_bonds"),
     (onset.ROUTE_PANELS, "onset_pictures:make_membrane_routes"),
+    # shades of wheat, colour vision, gout, family trees and blood-group sugars: heirs_pictures.py
+    (heirs.WHEAT_PANELS, "heirs_pictures:make_wheat_shades"),
+    (heirs.SIGHT_PANELS, "heirs_pictures:make_sight_parents"),
+    (heirs.GOUT_PANELS, "heirs_pictures:make_gout_crosses"),
+    (heirs.FAMILY_PANELS, "heirs_pictures:make_family_trees_four"),
+    (heirs.ANTIGEN_PANELS, "heirs_pictures:make_antigen_sugars"),
+    # stomach walls, an insect's gut, enzyme organs, blood gases and oxygen in a lung: intake_pictures.py
+    (intake.WALL_PANELS, "intake_pictures:make_stomach_walls"),
+    (intake.INSECT_GUT_PLATES, "intake_pictures:make_insect_gut"),
+    (intake.ORGAN_PLATES, "intake_pictures:make_enzyme_organs"),
+    (intake.GAS_PANELS, "intake_pictures:make_blood_gas_dials"),
+    (intake.LUNG_PLATES, "intake_pictures:make_lung_oxygen"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบย่อยอาหาร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.organs_that_make_digestive_enzymes.procedure",
+      "kind": "procedure",
+      "title": "อวัยวะที่สร้างเอนไซม์ย่อยอาหาร",
+      "statement": "ต่อมน้ำลาย กระเพาะอาหาร ตับอ่อน และลำไส้เล็กสร้างเอนไซม์ย่อยอาหาร ตับสร้างน้ำดีซึ่งไม่ใช่เอนไซม์",
+      "steps": [
+        "แยกสารอาหารในมื้อนั้น",
+        "จับคู่สารอาหารกับอวัยวะที่สร้างเอนไซม์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 17
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q17"
+      ],
+      "note": "Recast on one original drawing."
+    }
+  ]
+}

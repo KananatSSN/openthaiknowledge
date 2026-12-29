@@ -2,6 +2,7 @@
 
 from collections import Counter
 from importlib import import_module
+from itertools import product
 from random import Random
 
 import pytest
@@ -9,21 +10,31 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import heirs_diagrams as heirs
+from otk.sets._support import intake_diagrams as intake
 from otk.sets._support import carbon_diagrams as carbon
 from otk.sets._support import onset_diagrams as onset
 from otk.sets.biology.olympiad import posn2567 as sets
 
-NUMBERS = tuple(range(1, 11))
+NUMBERS = tuple(range(1, 21))
 FAMILIES = (carbon.ROAD_PLATES, carbon.ACID_PANELS, carbon.LEDGER_PANELS,
             carbon.CHANGE_PLATES, carbon.POLYMER_PANELS, onset.DIVIDING_PANELS,
             onset.ORGANELLE_PANELS, onset.CHROMOSOME_PANELS, onset.BOND_PANELS,
-            onset.ROUTE_PANELS)
+            onset.ROUTE_PANELS,
+            heirs.WHEAT_PANELS, heirs.SIGHT_PANELS, heirs.GOUT_PANELS,
+            heirs.FAMILY_PANELS, heirs.ANTIGEN_PANELS, intake.WALL_PANELS,
+            intake.INSECT_GUT_PLATES, intake.ORGAN_PLATES, intake.GAS_PANELS,
+            intake.LUNG_PLATES)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.DIVIDING_STEMS, 2: sets.ORGANELLE_STEMS, 3: sets.ROAD_STEMS,
                4: sets.ACID_STEMS, 5: sets.LEDGER_STEMS, 6: sets.AMINO_CHANGE_STEMS,
                7: sets.PAIRED_STEMS, 8: sets.BOND_STEMS, 9: sets.POLYMER_STEMS,
-               10: sets.ROUTE_STEMS}
+               10: sets.ROUTE_STEMS,
+               11: sets.WHEAT_STEMS, 12: sets.SIGHT_STEMS, 13: sets.GOUT_STEMS,
+               14: sets.FAMILY_STEMS, 15: sets.WALL_STEMS, 16: sets.INSECT_GUT_STEMS,
+               17: sets.ORGAN_STEMS, 18: sets.GAS_STEMS, 19: sets.ANTIGEN_STEMS,
+               20: sets.LUNG_STEMS}
 
 
 def solver(n):
@@ -101,5 +112,42 @@ def test_the_onset_and_carbon_plates_draw_what_the_solvers_say():
     assert solver(5).FACTS == carbon.LEDGERS
     assert solver(7).FACTS == onset.CHROMOSOMES
     assert solver(10).FACTS == onset.ROUTES
+    assert shown(11) == "three_pairs"  # ก
+    assert shown(12) == "pure_mother"  # ง
+    assert shown(13) == "both_mixed"  # ง
+    assert shown(14) == "male_only"  # ก
+    assert shown(15) == "painkiller"  # ก
+    assert shown(16) == "proventriculus"  # ก
+    assert shown(17) == "liver"  # ง
+    assert shown(18) == "running"  # ข
+    assert shown(19) == "ab"  # ค
+    assert shown(20) == "arriving"  # ข
+    assert solver(11).paper() == ["ก"]
+    assert solver(13).paper() == ["ง"]
+    assert solver(14).paper() == ["ก"]
+    assert solver(17).paper() == ["ง"]
+    assert solver(20).paper() == ["ข"]
     for number, parts in ((1, onset.DIVIDING), (2, onset.ORGANELLES), (3, carbon.ROAD), (6, carbon.CHANGES), (8, onset.BONDS), (9, carbon.POLYMERS)):
+        assert tuple(solver(number).FACTS) == parts
+
+
+def test_the_heirs_and_intake_plates_draw_what_the_solvers_say():
+    pairs = lambda genes: [genes[i:i + 2] for i in range(0, 6, 2)]  # noqa: E731
+    for name, (one, two) in heirs.WHEAT_CROSSES.items():
+        found = Counter(sum(allele.isupper() for allele in egg + pollen) for egg in product(*pairs(one)) for pollen in product(*pairs(two)))
+        shares = [found[red] / found.total() for red in range(7)]
+        assert shares == [count / sum(heirs.WHEAT[name]) for count in heirs.WHEAT[name]]
+        assert solver(11).FACTS[name] == heirs.WHEAT[name]
+    for name, (mother, father) in heirs.SIGHT.items():
+        found = (mother.count("b") / 2, mother.count("b") / 2 * (father == "b"),
+                 sum(sorted(egg + father) == ["B", "b"] for egg in mother) / 2)
+        assert solver(12).FACTS[name] == found
+    for name, (mother, father) in heirs.GOUT.items():
+        children = [a + b for a in mother for b in father]
+        assert solver(13).FACTS[name] == (sum("G" in child for child in children), children.count("GG"))
+    assert all(solver(14).FACTS[name] == heirs.family_traits(name) for name in heirs.FAMILIES)
+    assert solver(15).FACTS == intake.WALLS
+    assert solver(18).FACTS == intake.GASES
+    assert solver(19).FACTS == heirs.ANTIGENS
+    for number, parts in ((14, tuple(heirs.FAMILIES)), (16, intake.INSECT_GUT), (17, intake.ORGANS), (20, intake.LUNG)):
         assert tuple(solver(number).FACTS) == parts

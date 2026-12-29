@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะบนโครโมโซมเพศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.traits_limited_to_one_sex.procedure",
+      "kind": "procedure",
+      "title": "แบบแผนการถ่ายทอดจากพันธุประวัติ",
+      "statement": "ถ้าพ่อถ่ายทอดลักษณะให้ลูกชายได้ ยีนไม่อยู่บนโครโมโซม X ถ้าพบในเพศเดียวแต่หญิงส่งต่อได้ แสดงว่าลักษณะจำกัดตามเพศ",
+      "steps": [
+        "หาคู่พ่อกับลูกชายที่มีลักษณะ",
+        "ดูเพศของผู้ที่มีลักษณะ",
+        "ดูว่าแม่ที่ไม่มีลักษณะส่งต่อได้หรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 14
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q14"
+      ],
+      "note": "Recast on four original pedigrees."
+    }
+  ]
+}

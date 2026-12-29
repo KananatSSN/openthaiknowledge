@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.colour_blindness_from_parents.procedure",
+      "kind": "procedure",
+      "title": "การถ่ายทอดตาบอดสี",
+      "statement": "ตาบอดสีเป็นลักษณะด้อยบนโครโมโซม X ลูกชายเป็นตามแม่ ลูกสาวของพ่อตาบอดสีได้แอลลีลด้อยอย่างน้อยหนึ่งตัวทุกคน",
+      "steps": [
+        "เขียนโครโมโซมเพศของพ่อแม่",
+        "แยกคิดลูกชายกับลูกสาว"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 12
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q12"
+      ],
+      "note": "Option ง says half of the daughters carry; in fact all do. It is the only option with every child seeing normally."
+    }
+  ]
+}

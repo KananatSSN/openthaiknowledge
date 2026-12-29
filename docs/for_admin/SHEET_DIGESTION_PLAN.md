@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2567 bank — in progress, 10/100 (2026-12-30)
+### Biology POSN 2567 bank — in progress, 20/100 (2026-12-30)
 
 - Branch: `digest/posn2567-biology`, here and in the bank repository, started from `digest/posn2568-biology`.
-- Questions 1–10 are done; next is wave 2, questions 11–20.
+- Questions 1–20 are done; next is wave 3, questions 21–30.
 - `docs/for_admin/sheet_digestion_biology2567.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - The text layer swaps some Thai vowels and tone marks for symbols, so read wording from the rendered pages where it matters.
 - Plates come in 8 balanced orders, as for 2568.
@@ -4384,4 +4384,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - New paper: 100 questions, no answer key found. The text layer is readable but damages some Thai vowels; figures are read from rendered pages.
 - Ten solvers, generators and knowledge units on dividing cells, seedling organelles, glycolysis, Krebs acids, net ATP, amino acids as fuel, bivalents, protein bonds, polysaccharides and membrane transport.
 - Ten new plate families: `otk/pictures/onset_pictures.py` and `otk/pictures/carbon_pictures.py`.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-30 — POSN 2567 biology, wave 2 (questions 11–20)
+
+- Ten solvers, generators and knowledge units on polygenic grain colour, colour blindness, a sex-influenced trait, family trees, painkillers and the stomach, an insect's gut, enzyme organs, blood gases, blood-group enzymes and oxygen in the lung.
+- Ten new plate families: `otk/pictures/heirs_pictures.py` and `otk/pictures/intake_pictures.py`. The crosses are computed in the tests, not typed in.
+- Paper issue: Q12's best option (ง) says half of the daughters are carriers; in fact all are.
 - Targeted batch run; the full suite was not, as no shared code changed.

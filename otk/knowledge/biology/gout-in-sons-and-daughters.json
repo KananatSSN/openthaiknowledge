@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.gout_in_sons_and_daughters.procedure",
+      "kind": "procedure",
+      "title": "ลักษณะที่ขึ้นกับอิทธิพลของเพศ",
+      "statement": "ลักษณะที่ขึ้นกับอิทธิพลของเพศแสดงออกต่างกันในชายและหญิงที่มีจีโนไทป์เดียวกัน ต้องคูณโอกาสได้เพศนั้นด้วย",
+      "steps": [
+        "หาจีโนไทป์ของลูก",
+        "ตัดสินการแสดงออกแยกตามเพศ",
+        "คูณโอกาสได้ลูกชาย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 13
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q13"
+      ],
+      "note": "Recast on four Punnett tables."
+    }
+  ]
+}

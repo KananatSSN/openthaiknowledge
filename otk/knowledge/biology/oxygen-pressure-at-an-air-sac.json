@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแลกเปลี่ยนแก๊ส",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.oxygen_pressure_at_an_air_sac.procedure",
+      "kind": "procedure",
+      "title": "ความดันย่อยของออกซิเจนที่ถุงลม",
+      "statement": "เลือดที่มาถึงปอดมีออกซิเจนราว 40 mmHg ถุงลมราว 104 mmHg เลือดที่ออกจากปอดจึงใกล้เคียง 104 mmHg",
+      "steps": [
+        "หาทิศทางการไหลของเลือด",
+        "เทียบความดันย่อยกับถุงลม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 20
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q20"
+      ],
+      "note": "Recast on one original drawing."
+    }
+  ]
+}

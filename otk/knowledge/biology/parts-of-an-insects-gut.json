@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบย่อยอาหาร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.parts_of_an_insects_gut.procedure",
+      "kind": "procedure",
+      "title": "ทางเดินอาหารของแมลง",
+      "statement": "อาหารของแมลงผ่านกระเพาะพักอาหาร proventriculus ที่บดอาหาร แล้วไปย่อยและดูดซึมที่ทางเดินอาหารส่วนกลาง",
+      "steps": [
+        "ไล่ตามทิศทางของอาหาร",
+        "จับคู่รูปร่างกับหน้าที่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 16
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q16"
+      ],
+      "note": "Recast on one original drawing."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบย่อยอาหาร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.painkillers_and_the_stomach.procedure",
+      "kind": "procedure",
+      "title": "ยาแก้อักเสบกับผนังกระเพาะอาหาร",
+      "statement": "ยาแก้อักเสบที่ไม่ใช่สเตอรอยด์ยับยั้งการสร้าง prostaglandin เมือกและไบคาร์บอเนตจึงลดลง กรดทำลายเยื่อบุกระเพาะได้",
+      "steps": [
+        "ดูชั้นเมือก",
+        "ดูเยื่อบุและปริมาณกรด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 15
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q15"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

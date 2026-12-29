@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พอลิยีน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.shades_of_a_wheat_grain.procedure",
+      "kind": "procedure",
+      "title": "สีเมล็ดข้าวสาลีที่ควบคุมด้วยยีนหลายคู่",
+      "statement": "ลักษณะที่ควบคุมด้วยยีนหลายคู่แปรผันต่อเนื่อง โอกาสได้ลูกที่ไม่มีแอลลีลเด่นเลยคือผลคูณของโอกาสจากแต่ละคู่",
+      "steps": [
+        "หาโอกาสได้แอลลีลด้อยสองตัวในแต่ละคู่",
+        "คูณโอกาสของทุกคู่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 11
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q11"
+      ],
+      "note": "Recast on four computed charts."
+    }
+  ]
+}
