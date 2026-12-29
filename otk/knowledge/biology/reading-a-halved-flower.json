@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.reading_a_halved_flower.procedure",
+      "kind": "procedure",
+      "title": "ชนิดของดอกไม้",
+      "statement": "ดอกสมบูรณ์มีครบสี่วง ดอกไม่สมบูรณ์ขาดบางวง ตำแหน่งรังไข่และจำนวนเกสรเพศเมียใช้จำแนกดอกได้",
+      "steps": [
+        "หารังไข่",
+        "ดูตำแหน่งเทียบกับวงกลีบ",
+        "นับเกสรเพศเมียและดูเกสรเพศผู้"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 26
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q26"
+      ],
+      "note": "Recast on four original drawings; pistil counts are illustrative."
+    }
+  ]
+}

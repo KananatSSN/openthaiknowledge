@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ฮอร์โมนพืชและการตอบสนอง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.when_a_flytrap_closes.procedure",
+      "kind": "procedure",
+      "title": "การหุบของกาบหอยแครง",
+      "statement": "กาบหอยแครงหุบเมื่อขนถูกแตะอย่างน้อยสองครั้งในเวลาใกล้กัน เป็น thigmonasty และช่วยลดการเสียพลังงานโดยเปล่าประโยชน์",
+      "steps": [
+        "นับจำนวนการกระตุ้น",
+        "ดูว่าฝาหุบแค่ไหน",
+        "ดูว่ามีเอนไซม์หรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 22
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q22"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

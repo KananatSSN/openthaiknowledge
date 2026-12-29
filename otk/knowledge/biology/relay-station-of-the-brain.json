@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาทและอวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.relay_station_of_the_brain.procedure",
+      "kind": "procedure",
+      "title": "ศูนย์รวมกระแสประสาทในสมอง",
+      "statement": "ทาลามัสรวมและแยกส่งกระแสประสาท ไฮโพทาลามัสรักษาดุลยภาพและควบคุมต่อมใต้สมอง เซรีเบลลัมควบคุมการทรงตัว",
+      "steps": [
+        "หาต่อมใต้สมองเป็นจุดอ้างอิง",
+        "ไล่ขึ้นไปหาไฮโพทาลามัสและทาลามัส"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 30
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q30"
+      ],
+      "note": "Recast on one original drawing."
+    }
+  ]
+}

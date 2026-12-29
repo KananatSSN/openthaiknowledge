@@ -17,9 +17,16 @@ from otk.sets._support.heirs_diagrams import (
 from otk.sets._support.intake_diagrams import (
     GAS_PANELS, INSECT_GUT_PLATES, LUNG_PLATES, ORGAN_PLATES, WALL_PANELS,
 )
+from otk.sets._support.origin_diagrams import (
+    BRAIN_PLATES, FLOWER_PANELS, FRUIT_PANELS, GENERATION_PANELS, GRAIN_PLATES,
+)
+from otk.sets._support.tropic_diagrams import (
+    CUTTING_PANELS, DAY_PANELS, TEAM_PANELS, TRAP_PANELS, UPTAKE_PANELS,
+)
 from otk.sheets.posn2567_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
+    q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -442,3 +449,193 @@ class LungOxygen(_Base):
             20, LUNG_STEMS[case], spec, q20.solve(case=case, parts=spec.parts),
             "ออกซิเจนแพร่จากที่ความดันย่อยสูงไปต่ำ จนเลือดกับถุงลมใกล้เคียงกัน",
             "การแลกเปลี่ยนแก๊ส", "ภาพถุงลมและหลอดเลือดฝอย มีหมายเลข 1 ถึง 4")
+
+
+UPTAKE_STEMS = {
+    "packed": "ภาพแสดงการดูดซึมสารจากโพรงลำไส้เล็ก ผ่านเซลล์บุผิวสี่แบบ ภาพใดคือการดูดซึมวิตามิน A E และ K",
+    "carried": "ภาพแสดงการดูดซึมสารจากโพรงลำไส้เล็ก ผ่านเซลล์บุผิวสี่แบบ ภาพใดคือวิตามินที่ละลายน้ำ ซึ่งผ่านโปรตีนตัวพาโดยไม่อาศัย chylomicron",
+    "escorted": "ภาพแสดงการดูดซึมสารจากโพรงลำไส้เล็ก ผ่านเซลล์บุผิวสี่แบบ ภาพใดคือวิตามิน B12 ซึ่งต้องจับกับ intrinsic factor ก่อน",
+    "short": "ภาพแสดงการดูดซึมสารจากโพรงลำไส้เล็ก ผ่านเซลล์บุผิวสี่แบบ ภาพใดคือกรดไขมันสายสั้น ซึ่งผ่านเยื่อหุ้มแล้วเข้าหลอดเลือดฝอยได้เลย",
+}
+
+
+@question_type("biology.posn2567_q21", display_name={"th": "การดูดซึมวิตามินที่ลำไส้เล็ก"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบย่อยอาหาร")
+class VitaminRoutes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(UPTAKE_PANELS), rng.choice(tuple(UPTAKE_STEMS))
+        return _panel(
+            21, UPTAKE_STEMS[case], spec, q21.solve(case=case, parts=spec.parts),
+            "ดูว่าสารถูกห่อเป็นก้อนหรือไม่ แล้วดูว่าออกไปทางหลอดเลือดหรือหลอดน้ำเหลือง",
+            "ระบบย่อยอาหาร", "ภาพเซลล์บุผิวลำไส้เล็กดูดซึมสารสี่แบบ A ถึง D")
+
+
+TRAP_STEMS = {
+    "waits": "ภาพแสดงใบของกาบหอยแครงสี่ภาพ ตัวเลขคือจำนวนครั้งที่ขนสัมผัสถูกแตะ ภาพใดแสดงว่าการแตะขนเพียงครั้งเดียว ยังไม่ทำให้ฝาหุบ",
+    "cage": "ภาพแสดงใบของกาบหอยแครงสี่ภาพ ตัวเลขคือจำนวนครั้งที่ขนสัมผัสถูกแตะ ภาพใดฝาเพิ่งหุบ แมลงตัวเล็กยังลอดออกได้",
+    "digests": "ภาพแสดงใบของกาบหอยแครงสี่ภาพ ตัวเลขคือจำนวนครั้งที่ขนสัมผัสถูกแตะ ภาพใดฝาปิดสนิทและหลั่งเอนไซม์ย่อยแมลง",
+    "ready": "ภาพแสดงใบของกาบหอยแครงสี่ภาพ ตัวเลขคือจำนวนครั้งที่ขนสัมผัสถูกแตะ ภาพใดยังไม่มีการกระตุ้น",
+}
+
+
+@question_type("biology.posn2567_q22", display_name={"th": "การหุบของกาบหอยแครง"},
+               level=LEVEL, subject=SUBJECT, topic="ฮอร์โมนพืชและการตอบสนอง")
+class FlytrapStates(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TRAP_PANELS), rng.choice(tuple(TRAP_STEMS))
+        return _panel(
+            22, TRAP_STEMS[case], spec, q22.solve(case=case, parts=spec.parts),
+            "ดูจำนวนครั้งที่แตะขน แล้วดูว่าขอบใบกางอยู่ ประสานกันหลวม ๆ หรือปิดสนิท",
+            "ฮอร์โมนพืชและการตอบสนอง", "ภาพด้านข้างของใบกาบหอยแครงสี่สภาพ A ถึง D")
+
+
+CUTTING_STEMS = {
+    "rooted": "ภาพแสดงกิ่งปักชำในน้ำ ที่มีสารควบคุมการเจริญเติบโตต่างกัน ภาพใดได้รับสารที่เหมาะเป็นน้ำยาเร่งราก",
+    "blocked": "ภาพแสดงกิ่งปักชำในน้ำ ที่มีสารควบคุมการเจริญเติบโตต่างกัน ภาพใดแสดงว่า auxin ที่เข้มข้นเกินไปยับยั้งการเจริญเติบโต",
+    "shoots": "ภาพแสดงกิ่งปักชำในน้ำ ที่มีสารควบคุมการเจริญเติบโตต่างกัน ภาพใดได้รับ cytokinin ซึ่งชักนำให้เกิดยอด เหมือนผลของน้ำมะพร้าว",
+    "control": "ภาพแสดงกิ่งปักชำในน้ำ ที่มีสารควบคุมการเจริญเติบโตต่างกัน ภาพใดเป็นชุดควบคุม",
+}
+
+
+@question_type("biology.posn2567_q23", display_name={"th": "สารเร่งรากของกิ่งปักชำ"},
+               level=LEVEL, subject=SUBJECT, topic="ฮอร์โมนพืชและการตอบสนอง")
+class CuttingRoots(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CUTTING_PANELS), rng.choice(tuple(CUTTING_STEMS))
+        return _panel(
+            23, CUTTING_STEMS[case], spec, q23.solve(case=case, parts=spec.parts),
+            "ดูสีและจำนวนจุดในน้ำ แล้วนับรากและยอดใหม่",
+            "ฮอร์โมนพืชและการตอบสนอง", "ภาพกิ่งปักชำในน้ำสี่ภาชนะ A ถึง D")
+
+
+DAY_STEMS = {
+    "short_day": "ภาพแสดงพืชสองชนิดที่ได้รับแสงต่างกันใน 24 ชั่วโมง เส้นประคือช่วงวันวิกฤต ภาพใดคือพืชวันสั้นที่กำลังออกดอก",
+    "long_day": "ภาพแสดงพืชสองชนิดที่ได้รับแสงต่างกันใน 24 ชั่วโมง เส้นประคือช่วงวันวิกฤต ภาพใดคือพืชวันยาวที่กำลังออกดอก",
+    "summer": "ภาพแสดงพืชสองชนิดที่ได้รับแสงต่างกันใน 24 ชั่วโมง เส้นประคือช่วงวันวิกฤต ภาพใดคือพืชวันสั้นที่ไม่ออกดอก เพราะกลางวันยาวเกินช่วงวันวิกฤต",
+    "winter": "ภาพแสดงพืชสองชนิดที่ได้รับแสงต่างกันใน 24 ชั่วโมง เส้นประคือช่วงวันวิกฤต ภาพใดคือพืชวันยาวที่ไม่ออกดอก เพราะกลางวันสั้นกว่าช่วงวันวิกฤต",
+}
+
+
+@question_type("biology.posn2567_q24", display_name={"th": "ช่วงวันกับการออกดอก"},
+               level=LEVEL, subject=SUBJECT, topic="ฮอร์โมนพืชและการตอบสนอง")
+class DayLengthPlants(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(DAY_PANELS), rng.choice(tuple(DAY_STEMS))
+        return _panel(
+            24, DAY_STEMS[case], spec, q24.solve(case=case, parts=spec.parts),
+            "เทียบปลายแถบสีเหลืองกับเส้นประ แล้วดูว่ามีดอกหรือไม่",
+            "ฮอร์โมนพืชและการตอบสนอง", "ภาพพืชสองชนิดภายใต้ช่วงแสงสองแบบ รวมสี่ภาพ A ถึง D")
+
+
+TEAM_STEMS = {
+    "tall": "ภาพแสดงผลของฮอร์โมนพืชสองชนิด ต่อกระบวนการสี่แบบ ภาพใดอธิบายการทำงานของ auxin กับ gibberellin ต่อความสูงของลำต้น",
+    "bushy": "ภาพแสดงผลของฮอร์โมนพืชสองชนิด ต่อกระบวนการสี่แบบ ภาพใดอธิบายการทำงานของ auxin ที่ต้านกับ cytokinin",
+    "grain": "ภาพแสดงผลของฮอร์โมนพืชสองชนิด ต่อกระบวนการสี่แบบ ภาพใดอธิบายการทำงานของ gibberellin ที่ต้านกับ abscisic acid",
+    "autumn": "ภาพแสดงผลของฮอร์โมนพืชสองชนิด ต่อกระบวนการสี่แบบ ภาพใดอธิบายผลของ ethylene กับ abscisic acid ต่ออวัยวะที่แก่",
+}
+
+
+@question_type("biology.posn2567_q25", display_name={"th": "ฮอร์โมนพืชที่เสริมหรือต้านกัน"},
+               level=LEVEL, subject=SUBJECT, topic="ฮอร์โมนพืชและการตอบสนอง")
+class HormoneTeams(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TEAM_PANELS), rng.choice(tuple(TEAM_STEMS))
+        return _panel(
+            25, TEAM_STEMS[case], spec, q25.solve(case=case, parts=spec.parts),
+            "ดูก่อนว่าเป็นกระบวนการใด แล้วดูว่าสัญลักษณ์เป็นลูกศรหรือเส้นขวาง",
+            "ฮอร์โมนพืชและการตอบสนอง", "ภาพกระบวนการของพืชสี่แบบ A ถึง D มีฮอร์โมน 1 และ 2 กำกับ")
+
+
+FLOWER_STEMS = {
+    "one_sex": "ภาพแสดงดอกผ่าครึ่งสี่แบบ ภาพใดเป็นดอกไม่สมบูรณ์ เพราะขาดเกสรเพศเมีย",
+    "beneath": "ภาพแสดงดอกผ่าครึ่งสี่แบบ ภาพใดมีรังไข่อยู่ใต้วงกลีบ เช่น ดอกพลับพลึง",
+    "axis": "ภาพแสดงดอกผ่าครึ่งสี่แบบ ภาพใดมีเกสรเพศเมียหลายอันเรียงบนแกนยาว เช่น ดอกจำปี",
+    "sunk": "ภาพแสดงดอกผ่าครึ่งสี่แบบ ภาพใดมีเกสรเพศเมียหลายอันฝังอยู่ในฐานรองดอก เช่น ดอกบัวหลวง",
+}
+
+
+@question_type("biology.posn2567_q26", display_name={"th": "ชนิดของดอกไม้"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืชดอก")
+class FlowerHalves(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FLOWER_PANELS), rng.choice(tuple(FLOWER_STEMS))
+        return _panel(
+            26, FLOWER_STEMS[case], spec, q26.solve(case=case, parts=spec.parts),
+            "หารังไข่สีเขียวก่อน ดูว่ามีหรือไม่ มีกี่อัน และอยู่เหนือหรือใต้กลีบ",
+            "การสืบพันธุ์ของพืชดอก", "ภาพดอกไม้ผ่าครึ่งสี่แบบ A ถึง D")
+
+
+GRAIN_STEMS = {
+    "food": "ภาพแสดงเมล็ดธัญพืชผ่าครึ่งขณะงอก หมายเลขใดเป็นแหล่งอาหาร ที่เอ็มบริโอใช้ในการเจริญเติบโต",
+    "signal": "ภาพแสดงเมล็ดธัญพืชผ่าครึ่งขณะงอก หมายเลขใดหลั่ง gibberellin หลังเมล็ดดูดน้ำ",
+    "enzyme": "ภาพแสดงเมล็ดธัญพืชผ่าครึ่งขณะงอก หมายเลขใดตอบสนองต่อ gibberellin โดยหลั่ง α-amylase",
+    "uptake": "ภาพแสดงเมล็ดธัญพืชผ่าครึ่งขณะงอก หมายเลขใดคือใบเลี้ยงที่ดูดซึมน้ำตาลส่งให้เอ็มบริโอ",
+}
+
+
+@question_type("biology.posn2567_q27", display_name={"th": "การงอกของเมล็ดธัญพืช"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืชดอก")
+class GrainSignals(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GRAIN_PLATES), rng.choice(tuple(GRAIN_STEMS))
+        return _numbered(
+            27, GRAIN_STEMS[case], spec, q27.solve(case=case, parts=spec.parts),
+            "ไล่ตามลูกศร GA ไปยังชั้นที่หลั่งเอนไซม์ แล้วดูทิศทางของน้ำตาล",
+            "การสืบพันธุ์ของพืชดอก", "ภาพเมล็ดธัญพืชผ่าครึ่ง มีลูกศรและหมายเลข 1 ถึง 4")
+
+
+FRUIT_STEMS = {
+    "wall": "ภาพแสดงผลไม้ผ่าครึ่งสี่ชนิด ลูกศรชี้ส่วนที่รับประทาน ภาพใดส่วนนั้นเจริญมาจากผนังรังไข่",
+    "aril": "ภาพแสดงผลไม้ผ่าครึ่งสี่ชนิด ลูกศรชี้ส่วนที่รับประทาน ภาพใดส่วนนั้นคือเยื่อหุ้มเมล็ด (aril) ซึ่งเจริญจากก้านออวุล",
+    "base": "ภาพแสดงผลไม้ผ่าครึ่งสี่ชนิด ลูกศรชี้ส่วนที่รับประทาน ภาพใดส่วนนั้นเจริญมาจากฐานรองดอก",
+    "store": "ภาพแสดงผลไม้ผ่าครึ่งสี่ชนิด ลูกศรชี้ส่วนที่รับประทาน ภาพใดส่วนนั้นคือเอนโดสเปิร์ม",
+}
+
+
+@question_type("biology.posn2567_q28", display_name={"th": "ส่วนที่รับประทานของผลไม้"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืชดอก")
+class EdibleOrigins(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FRUIT_PANELS), rng.choice(tuple(FRUIT_STEMS))
+        return _panel(
+            28, FRUIT_STEMS[case], spec, q28.solve(case=case, parts=spec.parts),
+            "หาตำแหน่งเมล็ดก่อน แล้วดูว่าลูกศรชี้ส่วนที่อยู่นอกหรือในเมล็ด",
+            "การสืบพันธุ์ของพืชดอก", "ภาพผลไม้ผ่าครึ่งสี่ชนิด A ถึง D พร้อมลูกศร")
+
+
+GENERATION_STEMS = {
+    "haploid": "ภาพแสดงระยะ 2n และระยะ n ของพืชสี่กลุ่ม ภาพใดมีระยะที่มีโครโมโซมชุดเดียวเด่นและอยู่นานที่สุด",
+    "both_free": "ภาพแสดงระยะ 2n และระยะ n ของพืชสี่กลุ่ม ภาพใดมีระยะ 2n เด่น แต่ระยะ n ยังอยู่เป็นอิสระได้",
+    "double": "ภาพแสดงระยะ 2n และระยะ n ของพืชสี่กลุ่ม ภาพใดมีการปฏิสนธิซ้อน",
+    "bare": "ภาพแสดงระยะ 2n และระยะ n ของพืชสี่กลุ่ม ภาพใดสร้างเมล็ดได้ แต่ไม่มีการปฏิสนธิซ้อน",
+}
+
+
+@question_type("biology.posn2567_q29", display_name={"th": "วัฏจักรชีวิตแบบสลับของพืช"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class GenerationPairs(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GENERATION_PANELS), rng.choice(tuple(GENERATION_STEMS))
+        return _panel(
+            29, GENERATION_STEMS[case], spec, q29.solve(case=case, parts=spec.parts),
+            "ดูว่าระยะ n เป็นต้นที่อยู่ได้เอง หรือซ่อนอยู่ในออวุล",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพระยะ 2n และ n ของพืชสี่กลุ่ม A ถึง D")
+
+
+BRAIN_STEMS = {
+    "relay": "ภาพแสดงสมองของคนผ่าตามแนวกลาง หมายเลขใดเป็นศูนย์รวมกระแสประสาท แล้วแยกส่งไปยังสมองส่วนที่เกี่ยวข้อง",
+    "steady": "ภาพแสดงสมองของคนผ่าตามแนวกลาง หมายเลขใดควบคุมการทรงตัวและประสานการเคลื่อนไหว",
+    "eyes": "ภาพแสดงสมองของคนผ่าตามแนวกลาง หมายเลขใดเกี่ยวข้องกับการเคลื่อนไหวของลูกตา และการปรับรูม่านตา",
+    "thermostat": "ภาพแสดงสมองของคนผ่าตามแนวกลาง หมายเลขใดควบคุมอุณหภูมิร่างกาย ความหิว และการหลั่งฮอร์โมนจากต่อมใต้สมอง",
+}
+
+
+@question_type("biology.posn2567_q30", display_name={"th": "ศูนย์รวมกระแสประสาทในสมอง"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาทและอวัยวะรับความรู้สึก")
+class BrainHubs(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BRAIN_PLATES), rng.choice(tuple(BRAIN_STEMS))
+        return _numbered(
+            30, BRAIN_STEMS[case], spec, q30.solve(case=case, parts=spec.parts),
+            "ศูนย์รวมกระแสประสาทเป็นก้อนกลางสมอง อยู่เหนือส่วนที่ติดกับต่อมใต้สมอง",
+            "ระบบประสาทและอวัยวะรับความรู้สึก", "ภาพสมองผ่าตามแนวกลาง มีหมายเลข 1 ถึง 4")

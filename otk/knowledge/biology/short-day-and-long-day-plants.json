@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ฮอร์โมนพืชและการตอบสนอง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.short_day_and_long_day_plants.procedure",
+      "kind": "procedure",
+      "title": "ช่วงวันกับการออกดอก",
+      "statement": "พืชวันสั้นออกดอกเมื่อกลางวันสั้นกว่าช่วงวันวิกฤต พืชวันยาวออกดอกเมื่อกลางวันยาวกว่าช่วงวันวิกฤต",
+      "steps": [
+        "เทียบช่วงแสงกับช่วงวันวิกฤต",
+        "ดูว่าออกดอกหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 24
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q24"
+      ],
+      "note": "Recast on four original drawings, with the paper's 14-hour line for both plants."
+    }
+  ]
+}

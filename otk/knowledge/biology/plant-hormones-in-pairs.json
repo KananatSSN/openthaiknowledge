@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ฮอร์โมนพืชและการตอบสนอง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.plant_hormones_in_pairs.procedure",
+      "kind": "procedure",
+      "title": "ฮอร์โมนพืชที่เสริมหรือต้านกัน",
+      "statement": "auxin กับ gibberellin เสริมกันในการยืดของลำต้น auxin ต้าน cytokinin ในการแตกกิ่ง gibberellin ต้าน abscisic acid ในการงอก",
+      "steps": [
+        "ระบุกระบวนการ",
+        "ดูผลของฮอร์โมนแต่ละชนิด",
+        "ตัดสินว่าเสริมหรือต้านกัน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 25
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q25"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ฮอร์โมนพืชและการตอบสนอง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_makes_a_cutting_root.procedure",
+      "kind": "procedure",
+      "title": "สารเร่งรากของกิ่งปักชำ",
+      "statement": "auxin ความเข้มข้นพอเหมาะกระตุ้นการเกิดราก ถ้าสูงเกินไปจะยับยั้ง cytokinin ชักนำให้เกิดยอด",
+      "steps": [
+        "ดูชนิดและปริมาณสาร",
+        "นับรากและยอด",
+        "เทียบกับชุดควบคุม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 23
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q23"
+      ],
+      "note": "Recast on four original drawings; the counts are illustrative."
+    }
+  ]
+}

@@ -10,13 +10,15 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import origin_diagrams as origin
+from otk.sets._support import tropic_diagrams as tropic
 from otk.sets._support import heirs_diagrams as heirs
 from otk.sets._support import intake_diagrams as intake
 from otk.sets._support import carbon_diagrams as carbon
 from otk.sets._support import onset_diagrams as onset
 from otk.sets.biology.olympiad import posn2567 as sets
 
-NUMBERS = tuple(range(1, 21))
+NUMBERS = tuple(range(1, 31))
 FAMILIES = (carbon.ROAD_PLATES, carbon.ACID_PANELS, carbon.LEDGER_PANELS,
             carbon.CHANGE_PLATES, carbon.POLYMER_PANELS, onset.DIVIDING_PANELS,
             onset.ORGANELLE_PANELS, onset.CHROMOSOME_PANELS, onset.BOND_PANELS,
@@ -24,7 +26,11 @@ FAMILIES = (carbon.ROAD_PLATES, carbon.ACID_PANELS, carbon.LEDGER_PANELS,
             heirs.WHEAT_PANELS, heirs.SIGHT_PANELS, heirs.GOUT_PANELS,
             heirs.FAMILY_PANELS, heirs.ANTIGEN_PANELS, intake.WALL_PANELS,
             intake.INSECT_GUT_PLATES, intake.ORGAN_PLATES, intake.GAS_PANELS,
-            intake.LUNG_PLATES)
+            intake.LUNG_PLATES,
+            origin.FLOWER_PANELS, origin.GRAIN_PLATES, origin.FRUIT_PANELS,
+            origin.GENERATION_PANELS, origin.BRAIN_PLATES, tropic.UPTAKE_PANELS,
+            tropic.TRAP_PANELS, tropic.CUTTING_PANELS, tropic.DAY_PANELS,
+            tropic.TEAM_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.DIVIDING_STEMS, 2: sets.ORGANELLE_STEMS, 3: sets.ROAD_STEMS,
@@ -34,7 +40,11 @@ PANEL_STEMS = {1: sets.DIVIDING_STEMS, 2: sets.ORGANELLE_STEMS, 3: sets.ROAD_STE
                11: sets.WHEAT_STEMS, 12: sets.SIGHT_STEMS, 13: sets.GOUT_STEMS,
                14: sets.FAMILY_STEMS, 15: sets.WALL_STEMS, 16: sets.INSECT_GUT_STEMS,
                17: sets.ORGAN_STEMS, 18: sets.GAS_STEMS, 19: sets.ANTIGEN_STEMS,
-               20: sets.LUNG_STEMS}
+               20: sets.LUNG_STEMS,
+               21: sets.UPTAKE_STEMS, 22: sets.TRAP_STEMS, 23: sets.CUTTING_STEMS,
+               24: sets.DAY_STEMS, 25: sets.TEAM_STEMS, 26: sets.FLOWER_STEMS,
+               27: sets.GRAIN_STEMS, 28: sets.FRUIT_STEMS, 29: sets.GENERATION_STEMS,
+               30: sets.BRAIN_STEMS}
 
 
 def solver(n):
@@ -127,6 +137,16 @@ def test_the_onset_and_carbon_plates_draw_what_the_solvers_say():
     assert solver(14).paper() == ["ก"]
     assert solver(17).paper() == ["ง"]
     assert solver(20).paper() == ["ข"]
+    assert shown(21) == "fat_vitamin"  # ข
+    assert shown(22) == "one_touch"  # ค
+    assert shown(23) == "rooting"  # ข
+    assert shown(24) == "tobacco_short"  # ข
+    assert shown(25) == "stretching"  # ข
+    assert shown(26) == "jatropha_male"  # ข
+    assert shown(27) == "endosperm"  # ข
+    assert shown(28) == "mango"  # ก
+    assert shown(29) == "moss"  # ก
+    assert shown(30) == "thalamus"  # ข
     for number, parts in ((1, onset.DIVIDING), (2, onset.ORGANELLES), (3, carbon.ROAD), (6, carbon.CHANGES), (8, onset.BONDS), (9, carbon.POLYMERS)):
         assert tuple(solver(number).FACTS) == parts
 
@@ -151,3 +171,18 @@ def test_the_heirs_and_intake_plates_draw_what_the_solvers_say():
     assert solver(19).FACTS == heirs.ANTIGENS
     for number, parts in ((14, tuple(heirs.FAMILIES)), (16, intake.INSECT_GUT), (17, intake.ORGANS), (20, intake.LUNG)):
         assert tuple(solver(number).FACTS) == parts
+
+
+def test_the_origin_and_tropic_plates_draw_what_the_solvers_say():
+    assert solver(21).FACTS == tropic.UPTAKE
+    assert solver(22).FACTS == tropic.TRAPS
+    assert solver(23).FACTS == tropic.CUTTINGS
+    assert solver(24).FACTS == tropic.DAYS
+    assert solver(25).FACTS == tropic.TEAMS
+    assert solver(26).FACTS == origin.FLOWERS
+    assert solver(28).FACTS == origin.FRUITS
+    assert solver(29).FACTS == origin.GENERATIONS
+    assert tuple(solver(27).FACTS) == origin.GRAIN
+    assert tuple(solver(30).FACTS) == origin.BRAIN
+    for kind, hours, flowering in tropic.DAYS.values():        # tobacco wants short days, henbane long
+        assert flowering == ((hours < tropic.CRITICAL_HOURS) == (kind == "tobacco"))

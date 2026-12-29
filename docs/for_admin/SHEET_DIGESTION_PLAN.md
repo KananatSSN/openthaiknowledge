@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2567 bank — in progress, 20/100 (2026-12-30)
+### Biology POSN 2567 bank — in progress, 30/100 (2026-12-30)
 
 - Branch: `digest/posn2567-biology`, here and in the bank repository, started from `digest/posn2568-biology`.
-- Questions 1–20 are done; next is wave 3, questions 21–30.
+- Questions 1–30 are done; next is wave 4, questions 31–40.
 - `docs/for_admin/sheet_digestion_biology2567.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - The text layer swaps some Thai vowels and tone marks for symbols, so read wording from the rendered pages where it matters.
 - Plates come in 8 balanced orders, as for 2568.
@@ -4391,4 +4391,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten solvers, generators and knowledge units on polygenic grain colour, colour blindness, a sex-influenced trait, family trees, painkillers and the stomach, an insect's gut, enzyme organs, blood gases, blood-group enzymes and oxygen in the lung.
 - Ten new plate families: `otk/pictures/heirs_pictures.py` and `otk/pictures/intake_pictures.py`. The crosses are computed in the tests, not typed in.
 - Paper issue: Q12's best option (ง) says half of the daughters are carriers; in fact all are.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-30 — POSN 2567 biology, wave 3 (questions 21–30)
+
+- Ten solvers, generators and knowledge units on vitamin uptake, flytraps, rooting cuttings, day length, hormone pairs, flower types, grain germination, what fruits grow from, plant generations and the thalamus.
+- Ten new plate families: `otk/pictures/tropic_pictures.py` and `otk/pictures/origin_pictures.py`.
+- Paper issues: Q21 has vitamin B travel in the lymph, though it mostly enters the blood; Q28 option ง (longan flesh from the ovule) is arguable beside ก.
 - Targeted batch run; the full suite was not, as no shared code changed.

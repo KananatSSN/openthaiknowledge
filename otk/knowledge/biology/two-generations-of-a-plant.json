@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.two_generations_of_a_plant.procedure",
+      "kind": "procedure",
+      "title": "วัฏจักรชีวิตแบบสลับของพืช",
+      "statement": "มอสมี gametophyte เด่น เฟิร์น สน และพืชดอกมี sporophyte เด่น การปฏิสนธิซ้อนพบเฉพาะในพืชดอก",
+      "steps": [
+        "เทียบขนาดระยะ n กับ 2n",
+        "ดูว่าระยะ n อยู่อิสระหรือไม่",
+        "ดูการสร้างเมล็ด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 29
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q29"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

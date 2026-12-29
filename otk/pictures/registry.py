@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import origin_diagrams as origin
+from otk.sets._support import tropic_diagrams as tropic
 from otk.sets._support import heirs_diagrams as heirs
 from otk.sets._support import intake_diagrams as intake
 from otk.sets._support import carbon_diagrams as carbon
@@ -659,6 +661,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (intake.ORGAN_PLATES, "intake_pictures:make_enzyme_organs"),
     (intake.GAS_PANELS, "intake_pictures:make_blood_gas_dials"),
     (intake.LUNG_PLATES, "intake_pictures:make_lung_oxygen"),
+    # halved flowers, a grain, fruits, plant generations and a brain: origin_pictures.py
+    (origin.FLOWER_PANELS, "origin_pictures:make_flower_halves"),
+    (origin.GRAIN_PLATES, "origin_pictures:make_grain_signals"),
+    (origin.FRUIT_PANELS, "origin_pictures:make_edible_origins"),
+    (origin.GENERATION_PANELS, "origin_pictures:make_generation_pairs"),
+    (origin.BRAIN_PLATES, "origin_pictures:make_brain_hubs"),
+    # vitamins crossing the gut, flytraps, cuttings, day length and hormone pairs: tropic_pictures.py
+    (tropic.UPTAKE_PANELS, "tropic_pictures:make_vitamin_routes"),
+    (tropic.TRAP_PANELS, "tropic_pictures:make_flytrap_states"),
+    (tropic.CUTTING_PANELS, "tropic_pictures:make_cutting_roots"),
+    (tropic.DAY_PANELS, "tropic_pictures:make_day_length_plants"),
+    (tropic.TEAM_PANELS, "tropic_pictures:make_hormone_teams"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

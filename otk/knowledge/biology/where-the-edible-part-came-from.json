@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.where_the_edible_part_came_from.procedure",
+      "kind": "procedure",
+      "title": "ส่วนที่รับประทานของผลไม้",
+      "statement": "ผนังรังไข่เจริญเป็นผนังผล ออวุลเจริญเป็นเมล็ด เนื้อลำไยเป็น aril เนื้อสตรอเบอรีเป็นฐานรองดอก เนื้อมะพร้าวเป็นเอนโดสเปิร์ม",
+      "steps": [
+        "หาเมล็ด",
+        "ดูว่าส่วนนั้นอยู่ชั้นใด",
+        "โยงกลับไปหาส่วนของดอก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 28
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q28"
+      ],
+      "note": "Option ง (longan flesh from the ovule) is close, as the aril grows from the ovule's stalk; ก is right without argument."
+    }
+  ]
+}

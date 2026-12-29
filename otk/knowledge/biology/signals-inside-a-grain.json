@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.signals_inside_a_grain.procedure",
+      "kind": "procedure",
+      "title": "การงอกของเมล็ดธัญพืช",
+      "statement": "เมล็ดดูดน้ำก่อน (imbibition) เอ็มบริโอจึงหลั่ง gibberellin ชั้น aleurone สร้าง α-amylase ย่อยแป้งในเอนโดสเปิร์มเป็นน้ำตาล",
+      "steps": [
+        "หาจุดเริ่มของ GA",
+        "หาชั้นที่หลั่งเอนไซม์",
+        "ตามน้ำตาลกลับไปที่เอ็มบริโอ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 27
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q27"
+      ],
+      "note": "Recast on one original drawing."
+    }
+  ]
+}

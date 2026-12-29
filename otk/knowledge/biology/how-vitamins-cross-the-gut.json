@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบย่อยอาหาร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.how_vitamins_cross_the_gut.procedure",
+      "kind": "procedure",
+      "title": "การดูดซึมวิตามินที่ลำไส้เล็ก",
+      "statement": "วิตามิน A D E K ละลายในไขมัน จึงไปกับ chylomicron ทางหลอดน้ำเหลือง วิตามิน B และ C ละลายน้ำ จึงเข้าหลอดเลือดฝอย",
+      "steps": [
+        "แยกวิตามินตามการละลาย",
+        "ดูการห่อเป็น chylomicron",
+        "ดูหลอดที่สารออกไป"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 21
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q21"
+      ],
+      "note": "The paper says vitamin B travels in the lymph; it mostly enters the blood. ข is still the only vitamin that needs no chylomicron."
+    }
+  ]
+}
