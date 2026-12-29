@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหายใจ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.bird_air_sacs_and_lungs.procedure",
+      "kind": "procedure",
+      "title": "ทางเดินอากาศของนก",
+      "statement": "อากาศเข้าถุงลมส่วนหลังก่อน แล้วไหลผ่านปอดทางเดียวไปถุงลมส่วนหน้า นกจึงแลกเปลี่ยนแก๊สได้ต่อเนื่อง",
+      "steps": [
+        "หาส่วนที่แลกเปลี่ยนแก๊ส",
+        "ตามอากาศก่อนและหลังผ่านปอด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 58
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q58"
+      ],
+      "note": "Recast on an original side view of a bird."
+    }
+  ]
+}

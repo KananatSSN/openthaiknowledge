@@ -35,12 +35,19 @@ from otk.sets._support.sprout_diagrams import (
 from otk.sets._support.sap_diagrams import (
     DAY_PANELS, DISH_PANELS, FLOW_PLATES, MOVEMENT_PANELS, ROUTE_PLATES,
 )
+from otk.sets._support.fuel_diagrams import (
+    CHLOROPLAST_PLATES, GLAND_PLATES, GUT_PANELS, LEAF_PANELS, SURFACE_PANELS,
+)
+from otk.sets._support.airway_diagrams import (
+    AIR_SAC_PANELS, BIRD_PLATES, BREATHER_PANELS, FISH_PLATES, SWALLOW_PLATES,
+)
 from otk.sheets.posn2568_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
     q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
     q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
     q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
+    q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1033,3 +1040,193 @@ class StimulusMovements(_Base):
             50, MOVEMENT_STEMS[case], spec, q50.solve(case=case, parts=spec.parts),
             "หาสิ่งเร้าก่อน แล้วดูว่าพืชเคลื่อนไปตามทิศของสิ่งเร้าหรือไม่",
             "ฮอร์โมนพืชและการตอบสนอง", "ภาพการเคลื่อนไหวของพืชสี่แบบ A ถึง D")
+
+
+SURFACE_STEMS = {
+    "best": "ภาพแสดงผิวใบของพืชสี่ต้นที่ได้รับแสงเท่ากัน ภาพใด CO₂ แพร่เข้าสู่ใบได้เร็วที่สุด",
+    "drought": "ภาพแสดงผิวใบของพืชสี่ต้นที่ได้รับแสงเท่ากัน ภาพใดมีปากใบหนาแน่น แต่ตรึง CO₂ ได้น้อยเพราะขาดน้ำ",
+    "sparse": "ภาพแสดงผิวใบของพืชสี่ต้นที่ได้รับแสงเท่ากัน ภาพใดมีปากใบน้อย แต่ได้รับน้ำเพียงพอ",
+    "save": "ภาพแสดงผิวใบของพืชสี่ต้นที่ได้รับแสงเท่ากัน ภาพใดเสียน้ำทางปากใบน้อยที่สุด เมื่ออยู่ในภาวะแล้ง",
+}
+
+
+@question_type("biology.posn2568_q51", display_name={"th": "ปากใบกับการสังเคราะห์ด้วยแสง"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class StomataStates(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SURFACE_PANELS), rng.choice(tuple(SURFACE_STEMS))
+        return _panel(
+            51, SURFACE_STEMS[case], spec, q51.solve(case=case, parts=spec.parts),
+            "CO₂ เข้าและไอน้ำออกได้เฉพาะเมื่อปากใบเปิด ให้ดูทั้งจำนวนและการเปิดปิด",
+            "การสังเคราะห์ด้วยแสง", "ภาพผิวใบสี่แบบ A ถึง D มีจำนวนปากใบและการเปิดปิดต่างกัน")
+
+
+LEAF_KIND_STEMS = {
+    "bright": "ภาพแสดงใบไม้สี่แบบตัดตามขวาง ภาพใดเป็นใบที่เจริญในที่แสงจ้า ซึ่งหนากว่าใบในร่มของพืชชนิดเดียวกัน",
+    "dim": "ภาพแสดงใบไม้สี่แบบตัดตามขวาง ภาพใดเป็นใบที่เจริญในร่ม ซึ่งบางและมีแผ่นใบกว้าง",
+    "ring": "ภาพแสดงใบไม้สี่แบบตัดตามขวาง ภาพใดเป็นใบพืช C₄ ซึ่งเกิด photorespiration น้อย",
+    "float": "ภาพแสดงใบไม้สี่แบบตัดตามขวาง ภาพใดเป็นใบพืชน้ำที่ลอยอยู่บนผิวน้ำ",
+}
+
+
+@question_type("biology.posn2568_q52", display_name={"th": "โครงสร้างใบกับแสงและที่อยู่"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class LeafKinds(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LEAF_PANELS), rng.choice(tuple(LEAF_KIND_STEMS))
+        return _panel(
+            52, LEAF_KIND_STEMS[case], spec, q52.solve(case=case, parts=spec.parts),
+            "ดูความหนา จำนวนชั้นของเซลล์ยาวด้านบน และการเรียงตัวของเซลล์รอบท่อลำเลียง",
+            "การสังเคราะห์ด้วยแสง", "ภาพตัดขวางใบสี่แบบ A ถึง D")
+
+
+CHLOROPLAST_STEMS = {
+    "fix": "ภาพแสดงปฏิกิริยาแสงและวัฏจักร Calvin ในคลอโรพลาสต์ หมายเลขใดคือ Rubisco ซึ่งเติม CO₂ ให้ RuBP",
+    "atp": "ภาพแสดงปฏิกิริยาแสงและวัฏจักร Calvin ในคลอโรพลาสต์ หมายเลขใดให้โปรตอนไหลจาก lumen ไปยัง stroma เพื่อสร้าง ATP",
+    "nadph": "ภาพแสดงปฏิกิริยาแสงและวัฏจักร Calvin ในคลอโรพลาสต์ หมายเลขใดสร้าง NADPH ที่ใช้ในวัฏจักร Calvin",
+    "oxygen": "ภาพแสดงปฏิกิริยาแสงและวัฏจักร Calvin ในคลอโรพลาสต์ หมายเลขใดเป็นจุดที่เกิดแก๊สออกซิเจน",
+}
+
+
+@question_type("biology.posn2568_q53", display_name={"th": "ปฏิกิริยาแสงและวัฏจักร Calvin"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class LightAndCalvin(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CHLOROPLAST_PLATES), rng.choice(tuple(CHLOROPLAST_STEMS))
+        return _numbered(
+            53, CHLOROPLAST_STEMS[case], spec, q53.solve(case=case, parts=spec.parts),
+            "ปฏิกิริยาแสงเกิดที่เยื่อไทลาคอยด์ ส่วนการตรึงคาร์บอนเกิดในสโตรมา",
+            "การสังเคราะห์ด้วยแสง", "แผนภาพเยื่อไทลาคอยด์และวัฏจักร Calvin มีหมายเลข 1 ถึง 4")
+
+
+GUT_STEMS = {
+    "grind": "ภาพแสดงทางเดินอาหารของคน กระต่าย ไก่ และวัว โดยไม่เรียงตามลำดับ ภาพใดมีกึ๋นสำหรับบดเมล็ดพืช",
+    "hind": "ภาพแสดงทางเดินอาหารของคน กระต่าย ไก่ และวัว โดยไม่เรียงตามลำดับ ภาพใดหมักเซลลูโลสในซีกัมขนาดใหญ่ และไม่มีกึ๋น",
+    "fore": "ภาพแสดงทางเดินอาหารของคน กระต่าย ไก่ และวัว โดยไม่เรียงตามลำดับ ภาพใดหมักเซลลูโลสในกระเพาะก่อนถึงลำไส้เล็ก",
+    "none": "ภาพแสดงทางเดินอาหารของคน กระต่าย ไก่ และวัว โดยไม่เรียงตามลำดับ ภาพใดหมักเซลลูโลสได้น้อยที่สุด เพราะมีซีกัมขนาดเล็ก",
+}
+
+
+@question_type("biology.posn2568_q54", display_name={"th": "ทางเดินอาหารของสัตว์"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบย่อยอาหาร")
+class GutPlans(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GUT_PANELS), rng.choice(tuple(GUT_STEMS))
+        return _panel(
+            54, GUT_STEMS[case], spec, q54.solve(case=case, parts=spec.parts),
+            "ดูจำนวนห้องของกระเพาะ ขนาดของซีกัม และส่วนที่มีก้อนกรวด",
+            "ระบบย่อยอาหาร", "ภาพทางเดินอาหารสี่แบบ A ถึง D สีเขียวคือซีกัมขนาดใหญ่หรือซีกัมคู่")
+
+
+GLAND_STEMS = {
+    "sugar": "ภาพแสดงอวัยวะที่เกี่ยวข้องกับการย่อยอาหารในลำไส้เล็ก ภาพขยายคือผิวด้านในของลำไส้เล็ก หมายเลขใดมีเอนไซม์ย่อยน้ำตาลโมเลกุลคู่",
+    "make": "ภาพแสดงอวัยวะที่เกี่ยวข้องกับการย่อยอาหารในลำไส้เล็ก ภาพขยายคือผิวด้านในของลำไส้เล็ก หมายเลขใดสร้างน้ำดี",
+    "store": "ภาพแสดงอวัยวะที่เกี่ยวข้องกับการย่อยอาหารในลำไส้เล็ก ภาพขยายคือผิวด้านในของลำไส้เล็ก หมายเลขใดเก็บน้ำดี แต่ไม่ได้สร้างเอง",
+    "juice": "ภาพแสดงอวัยวะที่เกี่ยวข้องกับการย่อยอาหารในลำไส้เล็ก ภาพขยายคือผิวด้านในของลำไส้เล็ก หมายเลขใดหลั่ง lipase และ chymotrypsinogen ที่ยังไม่ทำงาน",
+}
+
+
+@question_type("biology.posn2568_q55", display_name={"th": "น้ำย่อยและน้ำดีในลำไส้เล็ก"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบย่อยอาหาร")
+class BileAndJuice(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GLAND_PLATES), rng.choice(tuple(GLAND_STEMS))
+        return _numbered(
+            55, GLAND_STEMS[case], spec, q55.solve(case=case, parts=spec.parts),
+            "น้ำดีไม่ใช่เอนไซม์และมาจากตับ ส่วนเอนไซม์มาจากตับอ่อนและผิวลำไส้เล็ก",
+            "ระบบย่อยอาหาร", "ภาพตับ ถุงน้ำดี ตับอ่อน และลำไส้เล็ก มีหมายเลข 1 ถึง 4")
+
+
+BREATHER_STEMS = {
+    "adult": "ภาพแสดงสัตว์สี่ชนิดและอวัยวะแลกเปลี่ยนแก๊ส ภาพใดแลกเปลี่ยนแก๊สด้วยปอดร่วมกับผิวหนัง",
+    "young": "ภาพแสดงสัตว์สี่ชนิดและอวัยวะแลกเปลี่ยนแก๊ส ภาพใดคือตัวอ่อนของสัตว์สะเทินน้ำสะเทินบก ซึ่งหายใจด้วยเหงือก",
+    "tubes": "ภาพแสดงสัตว์สี่ชนิดและอวัยวะแลกเปลี่ยนแก๊ส ภาพใดส่ง O₂ ถึงเซลล์โดยไม่ต้องอาศัยเลือด",
+    "skin": "ภาพแสดงสัตว์สี่ชนิดและอวัยวะแลกเปลี่ยนแก๊ส ภาพใดแลกเปลี่ยนแก๊สผ่านผิวหนังที่ชื้นเพียงอย่างเดียว",
+}
+
+
+@question_type("biology.posn2568_q56", display_name={"th": "อวัยวะแลกเปลี่ยนแก๊สของสัตว์"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบหายใจ")
+class BreathingAnimals(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BREATHER_PANELS), rng.choice(tuple(BREATHER_STEMS))
+        return _panel(
+            56, BREATHER_STEMS[case], spec, q56.solve(case=case, parts=spec.parts),
+            "ดูว่าอวัยวะที่วาดไว้อยู่ภายในหรือภายนอกตัว และต่อกับเลือดหรือไม่",
+            "ระบบหายใจ", "ภาพกบ ลูกอ๊อด ตั๊กแตน และไส้เดือน A ถึง D พร้อมอวัยวะแลกเปลี่ยนแก๊ส")
+
+
+SWALLOW_STEMS = {
+    "nerve": "ภาพแสดงการกลืนอาหาร หมายเลขใดหลั่งน้ำลายมากขึ้น เมื่อถูกกระตุ้นด้วยประสาท parasympathetic",
+    "wave": "ภาพแสดงการกลืนอาหาร หมายเลขใดเกิด peristalsis เพื่อดันก้อนอาหารลงไป",
+    "ring": "ภาพแสดงการกลืนอาหาร หมายเลขใดคือกล้ามเนื้อหูรูด ที่กันไม่ให้อาหารไหลย้อนกลับ",
+    "acid": "ภาพแสดงการกลืนอาหาร หมายเลขใดคลุกเคล้าอาหารกับกรดและเพปซิน",
+}
+
+
+@question_type("biology.posn2568_q57", display_name={"th": "การกลืนและทางเดินอาหารส่วนต้น"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบย่อยอาหาร")
+class SwallowingPath(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SWALLOW_PLATES), rng.choice(tuple(SWALLOW_STEMS))
+        return _numbered(
+            57, SWALLOW_STEMS[case], spec, q57.solve(case=case, parts=spec.parts),
+            "ตามก้อนอาหารจากปากลงไปทีละส่วน",
+            "ระบบย่อยอาหาร", "ภาพศีรษะและลำตัวด้านข้าง แสดงทางเดินอาหารส่วนต้น มีหมายเลข 1 ถึง 4")
+
+
+BIRD_STEMS = {
+    "swap": "ภาพแสดงทางเดินอากาศในตัวนก หมายเลขใดเป็นที่แลกเปลี่ยนแก๊ส โดยอากาศไหลผ่านทางเดียว",
+    "fresh": "ภาพแสดงทางเดินอากาศในตัวนก หมายเลขใดคือถุงลมที่รับอากาศใหม่ก่อนส่งเข้าปอด",
+    "used": "ภาพแสดงทางเดินอากาศในตัวนก หมายเลขใดคือถุงลมที่รับอากาศซึ่งผ่านปอดแล้ว",
+    "pipe": "ภาพแสดงทางเดินอากาศในตัวนก หมายเลขใดมีทั้งอากาศเข้าและอากาศออก",
+}
+
+
+@question_type("biology.posn2568_q58", display_name={"th": "ทางเดินอากาศของนก"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบหายใจ")
+class BirdAirPath(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BIRD_PLATES), rng.choice(tuple(BIRD_STEMS))
+        return _numbered(
+            58, BIRD_STEMS[case], spec, q58.solve(case=case, parts=spec.parts),
+            "ตามลูกศรตั้งแต่ปากจนกลับออกมา ถุงลมไม่แลกเปลี่ยนแก๊ส",
+            "ระบบหายใจ", "ภาพนกด้านข้างแสดงท่อลม ปอด และถุงลม มีหมายเลข 1 ถึง 4")
+
+
+AIR_SAC_STEMS = {
+    "pressure": "ภาพแสดงถุงลมและหลอดเลือดฝอยในปอดสี่แบบ จุดสีฟ้าคือ O₂ ภาพใดคือปอดของคนที่อยู่บนภูเขาสูง ซึ่งความดันย่อยของ O₂ ต่ำ",
+    "distance": "ภาพแสดงถุงลมและหลอดเลือดฝอยในปอดสี่แบบ จุดสีฟ้าคือ O₂ ภาพใด O₂ แพร่ได้ช้า เพราะมีระยะทางไกลขึ้น",
+    "area": "ภาพแสดงถุงลมและหลอดเลือดฝอยในปอดสี่แบบ จุดสีฟ้าคือ O₂ ภาพใด O₂ แพร่ได้น้อย เพราะพื้นที่ผิวลดลง",
+    "good": "ภาพแสดงถุงลมและหลอดเลือดฝอยในปอดสี่แบบ จุดสีฟ้าคือ O₂ ภาพใด O₂ แพร่เข้าสู่เลือดได้เร็วที่สุด",
+}
+
+
+@question_type("biology.posn2568_q59", display_name={"th": "ปัจจัยที่มีผลต่อการแลกเปลี่ยนแก๊ส"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบหายใจ")
+class AirSacStates(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(AIR_SAC_PANELS), rng.choice(tuple(AIR_SAC_STEMS))
+        return _panel(
+            59, AIR_SAC_STEMS[case], spec, q59.solve(case=case, parts=spec.parts),
+            "การแพร่เร็วเมื่อความดันย่อยต่างกันมาก พื้นที่ผิวมาก และผนังบาง",
+            "ระบบหายใจ", "ภาพถุงลมกับหลอดเลือดฝอยสี่แบบ A ถึง D มีจำนวน O₂ ความหนาผนัง และรอยพับต่างกัน")
+
+
+FISH_STEMS = {
+    "after": "ภาพแสดงการไหลเวียนเลือดของปลา สีแดงคือเลือดที่มี O₂ มาก สีน้ำเงินคือเลือดที่มี O₂ น้อย หมายเลขใดคือเลือดที่ผ่านเหงือกแล้ว ซึ่งมี O₂ เพิ่มขึ้นแต่ความดันลดลง",
+    "before": "ภาพแสดงการไหลเวียนเลือดของปลา สีแดงคือเลือดที่มี O₂ มาก สีน้ำเงินคือเลือดที่มี O₂ น้อย หมายเลขใดคือหลอดเลือดที่มีความดันสูงที่สุด ก่อนถึงเหงือก",
+    "back": "ภาพแสดงการไหลเวียนเลือดของปลา สีแดงคือเลือดที่มี O₂ มาก สีน้ำเงินคือเลือดที่มี O₂ น้อย หมายเลขใดคือหลอดเลือดที่มีความดันต่ำที่สุด",
+    "pump": "ภาพแสดงการไหลเวียนเลือดของปลา สีแดงคือเลือดที่มี O₂ มาก สีน้ำเงินคือเลือดที่มี O₂ น้อย หมายเลขใดสูบเฉพาะเลือดที่มี O₂ น้อย",
+}
+
+
+@question_type("biology.posn2568_q60", display_name={"th": "การไหลเวียนเลือดผ่านเหงือกปลา"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบหมุนเวียนเลือด")
+class FishBloodPath(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FISH_PLATES), rng.choice(tuple(FISH_STEMS))
+        return _numbered(
+            60, FISH_STEMS[case], spec, q60.solve(case=case, parts=spec.parts),
+            "เลือดผ่านหัวใจครั้งเดียวต่อหนึ่งรอบ ความดันลดลงทุกครั้งที่ผ่านหลอดเลือดฝอย",
+            "ระบบหมุนเวียนเลือด", "แผนภาพหัวใจ เหงือก และหลอดเลือดของปลา มีหมายเลข 1 ถึง 4")

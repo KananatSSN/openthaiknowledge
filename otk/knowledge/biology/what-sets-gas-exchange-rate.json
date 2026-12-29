@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหายใจ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_sets_gas_exchange_rate.procedure",
+      "kind": "procedure",
+      "title": "ปัจจัยที่มีผลต่อการแลกเปลี่ยนแก๊ส",
+      "statement": "อัตราการแพร่ของแก๊สขึ้นกับความต่างของความดันย่อย พื้นที่ผิว และความหนาของผนังถุงลม",
+      "steps": [
+        "เทียบจำนวน O₂ ในอากาศ",
+        "เทียบความหนาผนังและพื้นที่ผิว"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 59
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q59"
+      ],
+      "note": "Recast on four drawn air sacs."
+    }
+  ]
+}

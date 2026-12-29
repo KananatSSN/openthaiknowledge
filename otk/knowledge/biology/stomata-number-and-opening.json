@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์ด้วยแสง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.stomata_number_and_opening.procedure",
+      "kind": "procedure",
+      "title": "ปากใบกับการสังเคราะห์ด้วยแสง",
+      "statement": "อัตราการตรึง CO₂ ขึ้นกับทั้งความหนาแน่นและการเปิดของปากใบ ในภาวะแล้งปากใบปิด จำนวนที่มากจึงไม่ช่วยให้สังเคราะห์ด้วยแสงเร็วขึ้น",
+      "steps": [
+        "ดูว่าปากใบเปิดหรือปิด",
+        "ถ้าเปิด จำนวนมากกว่าจึงได้ CO₂ มากกว่า"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 51
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q51"
+      ],
+      "note": "Recast on four drawn leaf surfaces."
+    }
+  ]
+}

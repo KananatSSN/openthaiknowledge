@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import fuel_diagrams as fuel
+from otk.sets._support import airway_diagrams as airway
 from otk.sets._support import sprout_diagrams as sprout
 from otk.sets._support import sap_diagrams as sap
 from otk.sets._support import evolve_diagrams as evolve
@@ -561,6 +563,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (sap.DISH_PANELS, "sap_pictures:make_germination_dishes"),
     (sap.DAY_PANELS, "sap_pictures:make_day_lengths"),
     (sap.MOVEMENT_PANELS, "sap_pictures:make_stimulus_movements"),
+    # stomata, leaf sections, a chloroplast at work, guts and digestive glands: fuel_pictures.py
+    (fuel.SURFACE_PANELS, "fuel_pictures:make_stomata_states"),
+    (fuel.LEAF_PANELS, "fuel_pictures:make_leaf_kinds"),
+    (fuel.CHLOROPLAST_PLATES, "fuel_pictures:make_light_and_calvin"),
+    (fuel.GUT_PANELS, "fuel_pictures:make_gut_plans"),
+    (fuel.GLAND_PLATES, "fuel_pictures:make_bile_and_juice"),
+    # breathing animals, swallowing, a bird's air path, air sacs and fish blood: airway_pictures.py
+    (airway.BREATHER_PANELS, "airway_pictures:make_breathing_animals"),
+    (airway.SWALLOW_PLATES, "airway_pictures:make_swallowing_path"),
+    (airway.BIRD_PLATES, "airway_pictures:make_bird_air_path"),
+    (airway.AIR_SAC_PANELS, "airway_pictures:make_air_sac_states"),
+    (airway.FISH_PLATES, "airway_pictures:make_fish_blood_path"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

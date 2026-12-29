@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหายใจ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.gas_exchange_organs.procedure",
+      "kind": "procedure",
+      "title": "อวัยวะแลกเปลี่ยนแก๊สของสัตว์",
+      "statement": "ลูกอ๊อดหายใจด้วยเหงือก กบโตเต็มวัยใช้ปอดและผิวหนัง แมลงใช้ท่อลมที่ส่งแก๊สถึงเซลล์โดยตรง ไส้เดือนใช้ผิวหนังที่ชื้น",
+      "steps": [
+        "หาอวัยวะแลกเปลี่ยนแก๊ส",
+        "ดูว่าใช้เลือดลำเลียงแก๊สหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 56
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q56"
+      ],
+      "note": "Recast on four drawn animals."
+    }
+  ]
+}

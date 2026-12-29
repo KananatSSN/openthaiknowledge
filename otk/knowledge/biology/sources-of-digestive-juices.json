@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบย่อยอาหาร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.sources_of_digestive_juices.procedure",
+      "kind": "procedure",
+      "title": "น้ำย่อยและน้ำดีในลำไส้เล็ก",
+      "statement": "ตับสร้างน้ำดี ถุงน้ำดีเก็บน้ำดี ตับอ่อนหลั่งเอนไซม์รวมทั้งแบบที่ยังไม่ทำงาน ไมโครวิลไลของลำไส้เล็กมีเอนไซม์ย่อยน้ำตาลโมเลกุลคู่",
+      "steps": [
+        "แยกน้ำดีออกจากเอนไซม์",
+        "จับคู่สารกับอวัยวะที่สร้าง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 55
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q55"
+      ],
+      "note": "Strictly the enzymes sit in the microvilli membrane rather than being secreted; the other options are plainly wrong."
+    }
+  ]
+}

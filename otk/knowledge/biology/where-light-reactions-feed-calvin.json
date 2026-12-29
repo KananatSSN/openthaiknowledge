@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์ด้วยแสง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.where_light_reactions_feed_calvin.procedure",
+      "kind": "procedure",
+      "title": "ปฏิกิริยาแสงและวัฏจักร Calvin",
+      "statement": "ปฏิกิริยาแสงที่ไทลาคอยด์สร้าง ATP, NADPH และ O₂ โปรตอนไหลจากลูเมนสู่สโตรมาผ่าน ATP synthase ส่วน Rubisco ตรึง CO₂ ในสโตรมา",
+      "steps": [
+        "แยกสิ่งที่เกิดที่เยื่อไทลาคอยด์กับในสโตรมา",
+        "ตามโปรตอนและอิเล็กตรอน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 53
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q53"
+      ],
+      "note": "Recast on an original diagram."
+    }
+  ]
+}

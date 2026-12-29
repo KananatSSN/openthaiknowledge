@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบย่อยอาหาร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.from_mouth_to_stomach.procedure",
+      "kind": "procedure",
+      "title": "การกลืนและทางเดินอาหารส่วนต้น",
+      "statement": "ประสาท parasympathetic กระตุ้นการหลั่งน้ำลาย หลอดอาหารดันอาหารด้วย peristalsis ผ่านกล้ามเนื้อหูรูดเข้าสู่กระเพาะ ส่วนการรับรู้อาหารใช้ประสาทรับความรู้สึก",
+      "steps": [
+        "แยกเส้นประสาทรับความรู้สึกกับเส้นประสาทสั่งการ",
+        "ตามลำดับอวัยวะจากปากถึงกระเพาะ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 57
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q57"
+      ],
+      "note": "Recast on an original side view."
+    }
+  ]
+}

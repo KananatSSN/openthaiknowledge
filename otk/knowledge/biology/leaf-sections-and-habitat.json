@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์ด้วยแสง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.leaf_sections_and_habitat.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างใบกับแสงและที่อยู่",
+      "statement": "ใบที่ได้แสงจ้าหนาและมีแพลิเซดหลายชั้น ใบในร่มบางและกว้าง พืช C₄ มีบันเดิลชีทที่มีคลอโรพลาสต์มากจึงลด photorespiration",
+      "steps": [
+        "เทียบความหนาและชั้นแพลิเซด",
+        "ดูวงเซลล์รอบท่อลำเลียงและช่องอากาศ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 52
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q52"
+      ],
+      "note": "Recast on four original leaf sections."
+    }
+  ]
+}

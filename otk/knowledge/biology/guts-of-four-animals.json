@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบย่อยอาหาร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.guts_of_four_animals.procedure",
+      "kind": "procedure",
+      "title": "ทางเดินอาหารของสัตว์",
+      "statement": "สัตว์กินพืชมีลำไส้ยาวและมีที่หมักเซลลูโลส กระต่ายหมักในซีกัม วัวหมักในกระเพาะ ส่วนไก่มีกึ๋นบดอาหาร",
+      "steps": [
+        "หาส่วนที่ขยายใหญ่เพื่อหมัก",
+        "ดูโครงสร้างที่ใช้บดอาหาร"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 54
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q54"
+      ],
+      "note": "Recast on four original drawings, with a cow added."
+    }
+  ]
+}

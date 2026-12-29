@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหมุนเวียนเลือด",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.blood_through_fish_gills.procedure",
+      "kind": "procedure",
+      "title": "การไหลเวียนเลือดผ่านเหงือกปลา",
+      "statement": "เลือดปลาไหลจากหัวใจผ่านเหงือกแล้วไปทั่วตัวในวงจรเดียว เมื่อผ่านเหงือก O₂ เพิ่มขึ้นและความดันลดลง",
+      "steps": [
+        "ตามเลือดจากหัวใจไปเหงือกแล้วไปร่างกาย",
+        "ความดันลดทุกครั้งที่ผ่านหลอดเลือดฝอย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 60
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q60"
+      ],
+      "note": "Recast on an original diagram of a fish."
+    }
+  ]
+}
