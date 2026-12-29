@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.brain_part_behind_a_lost_balance.procedure",
+      "kind": "procedure",
+      "title": "สมองส่วนต่าง ๆ กับอาการ",
+      "statement": "เซรีเบลลัมควบคุมการทรงตัวและการประสานงานของกล้ามเนื้อ เซรีบรัมควบคุมความคิด ก้านสมองควบคุมการหายใจและหัวใจ ไฮโพทาลามัสควบคุมอุณหภูมิ",
+      "steps": [
+        "อ่านอาการ",
+        "นึกถึงหน้าที่",
+        "หาตำแหน่งในภาพ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 32
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q32"
+      ],
+      "note": "For learning only, not for diagnosis."
+    }
+  ]
+}

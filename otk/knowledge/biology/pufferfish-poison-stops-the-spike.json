@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.pufferfish_poison_stops_the_spike.procedure",
+      "kind": "procedure",
+      "title": "ผลของสารพิษต่อศักยะงาน",
+      "statement": "เทโทรโดท็อกซินปิดกั้นช่องโซเดียม โซเดียมไหลเข้าเซลล์ไม่ได้ จึงไม่เกิด depolarization และไม่เกิดศักยะงาน",
+      "steps": [
+        "หาลูกศร",
+        "ดูว่ากราฟขึ้นหรือไม่",
+        "ดูความเร็วขณะลง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 31
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q31"
+      ],
+      "note": "Traces are model curves."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "อาณาจักรมอเนอรา",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.four_prokaryotes_and_their_marks.procedure",
+      "kind": "procedure",
+      "title": "ความหลากหลายของโพรแคริโอต",
+      "statement": "Clostridium เป็นแบคทีเรียรูปแท่งที่สร้างเอนโดสปอร์ โรคฉี่หนูเกิดจาก Leptospira ไมโคพลาสมาเป็นแบคทีเรียที่ไม่มีผนังเซลล์ อาร์เคียไม่มี peptidoglycan",
+      "steps": [
+        "ดูรูปร่าง",
+        "หาสปอร์หรือผนังเซลล์",
+        "ดูแหล่งที่อยู่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 38
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q38"
+      ],
+      "note": "The paper prints the genus as Clostidium."
+    }
+  ]
+}

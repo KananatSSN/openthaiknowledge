@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.who_runs_the_knee_jerk.procedure",
+      "kind": "procedure",
+      "title": "ศูนย์ควบคุมรีเฟล็กซ์",
+      "statement": "การกระตุกเข่าเป็นรีเฟล็กซ์ที่ไขสันหลังควบคุม เซลล์รับความรู้สึกส่งต่อให้เซลล์สั่งการโดยตรง การชักมือมีเซลล์ประสานงานคั่น",
+      "steps": [
+        "ตามเส้นสีน้ำเงิน",
+        "หาจุดเชื่อมต่อ",
+        "ตามเส้นสีแดง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 33
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q33"
+      ],
+      "note": "The brain still learns of the tap afterwards; that path is left out."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "อวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.first_loss_after_a_torn_eardrum.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างของหูกับการได้ยิน",
+      "statement": "เสียงทำให้เยื่อแก้วหูสั่น แล้วส่งต่อไปยังกระดูกหู คอเคลีย และเส้นประสาทคู่ที่ 8 ตามลำดับ ถ้าเยื่อแก้วหูฉีกขาด กระดูกหูจะสั่นน้อยลงก่อน",
+      "steps": [
+        "หารูหู",
+        "เรียงลำดับเส้นทางเสียง",
+        "หาขั้นถัดจากเยื่อแก้วหู"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 36
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q36"
+      ],
+      "note": "Schematic; the middle ear is drawn larger than life."
+    }
+  ]
+}

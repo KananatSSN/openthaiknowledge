@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "อวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.cones_rods_and_the_blind_spot.procedure",
+      "kind": "procedure",
+      "title": "เซลล์รูปกรวยและเซลล์รูปแท่งในเรตินา",
+      "statement": "โฟเวียมีเฉพาะเซลล์รูปกรวย จุดบอดไม่มีเซลล์รับแสงเพราะเป็นทางออกของเส้นประสาทตา ขอบเรตินามีเซลล์รูปแท่งมาก จึงรับแสงสลัวได้ดี",
+      "steps": [
+        "แยกรูปร่างเซลล์",
+        "นับเซลล์แต่ละชนิด",
+        "จับคู่กับตำแหน่ง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 37
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q37"
+      ],
+      "note": "Counts are model values; the connecting layers are left out."
+    }
+  ]
+}

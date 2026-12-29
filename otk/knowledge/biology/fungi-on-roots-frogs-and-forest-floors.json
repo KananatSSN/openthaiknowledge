@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "อาณาจักรฟังไจ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.fungi_on_roots_frogs_and_forest_floors.procedure",
+      "kind": "procedure",
+      "title": "การดำรงชีวิตของฟังไจ",
+      "statement": "ไมคอร์ไรซาคือฟังไจที่อยู่ร่วมกับรากพืช เห็ดสร้างเบสิดิโอสปอร์จากการสืบพันธุ์แบบอาศัยเพศ แอสโคสปอร์อยู่ในถุงแอสคัส",
+      "steps": [
+        "ดูที่อยู่",
+        "หาสปอร์",
+        "ดูว่าสปอร์อยู่บนกระบองหรือในถุง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 40
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q40"
+      ],
+      "note": "Option ข is close to true: chytrids do sicken frogs, but the farmed frogs it names mostly carry the disease without dying of it."
+    }
+  ]
+}

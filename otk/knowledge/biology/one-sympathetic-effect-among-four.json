@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.one_sympathetic_effect_among_four.procedure",
+      "kind": "procedure",
+      "title": "ผลของระบบประสาทอัตโนวัติ",
+      "statement": "ซิมพาเทติกกระตุ้นต่อมหมวกไตส่วนในให้หลั่งเอพิเนฟรินและนอร์เอพิเนฟริน ส่วนพาราซิมพาเทติกทำให้รูม่านตาหด หัวใจเต้นช้าลง และถุงน้ำดีบีบตัว",
+      "steps": [
+        "ระบุอวัยวะ",
+        "ดูการเปลี่ยนแปลง",
+        "ถามว่าเป็นภาวะตื่นตัวหรือพัก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 34
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q34"
+      ],
+      "note": "A hormone from the gut, CCK, also squeezes the gall bladder after a fatty meal."
+    }
+  ]
+}

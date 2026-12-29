@@ -23,10 +23,17 @@ from otk.sets._support.corolla_diagrams import (
 from otk.sets._support.ripen_diagrams import (
     GUARD_PANELS, LEAF_PANELS, NIGHT_PANELS, PEAK_PANELS, TURN_PANELS,
 )
+from otk.sets._support.fringe_diagrams import (
+    FUNGUS_PANELS, MOULD_PANELS, PROKARYOTE_PANELS,
+)
+from otk.sets._support.wiring_diagrams import (
+    ANSWER_PANELS, BRAIN_PLATES, EAR_PLATES, EFFECT_PANELS, RETINA_PANELS, SPIKE_PANELS, TASTE_PLATES,
+)
 from otk.sheets.posn2565_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
     q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
+    q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -639,3 +646,193 @@ class CordPlaces(_Base):
             30, CORD_STEMS[case], spec, q30.solve(case=case, parts=spec.parts),
             "ดูว่าเส้นสีเหลืองอยู่เหนือหรือใต้ทางเดินอาหาร",
             "ระบบประสาท", "ภาพระบบประสาทของสัตว์สี่ชนิด A ถึง D")
+
+
+SPIKE_STEMS = {
+    "puffer": "กราฟแสดงความต่างศักย์ที่เยื่อหุ้มเซลล์ประสาทสี่กรณี (มิลลิโวลต์) ลูกศรคือจุดเริ่มกระตุ้น ภาพใดเกิดเมื่อช่องโซเดียมถูกปิดกั้นด้วยเทโทรโดท็อกซิน",
+    "plain": "กราฟแสดงความต่างศักย์ที่เยื่อหุ้มเซลล์ประสาทสี่กรณี (มิลลิโวลต์) ลูกศรคือจุดเริ่มกระตุ้น ภาพใดคือศักยะงานปกติ 1 ครั้ง",
+    "potassium": "กราฟแสดงความต่างศักย์ที่เยื่อหุ้มเซลล์ประสาทสี่กรณี (มิลลิโวลต์) ลูกศรคือจุดเริ่มกระตุ้น ภาพใดเกิดเมื่อช่องโพแทสเซียมถูกปิดกั้น จน repolarization ช้าลง",
+    "strong": "กราฟแสดงความต่างศักย์ที่เยื่อหุ้มเซลล์ประสาทสี่กรณี (มิลลิโวลต์) ลูกศรคือจุดเริ่มกระตุ้น ภาพใดเกิดเมื่อกระตุ้นแรงและต่อเนื่อง จนเกิดศักยะงานหลายครั้ง",
+}
+
+
+@question_type("biology.posn2565_q31", display_name={"th": "ผลของสารพิษต่อศักยะงาน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class SpikeTraces(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SPIKE_PANELS), rng.choice(tuple(SPIKE_STEMS))
+        return _panel(
+            31, SPIKE_STEMS[case], spec, q31.solve(case=case, parts=spec.parts),
+            "โซเดียมไหลเข้าทำให้กราฟขึ้น โพแทสเซียมไหลออกทำให้กราฟลง",
+            "ระบบประสาท", "กราฟความต่างศักย์ของเซลล์ประสาทสี่กรณี A ถึง D")
+
+
+BRAIN_STEMS = {
+    "stagger": "ภาพแสดงสมองผ่าครึ่งตามแนวกลาง หันหน้าไปทางซ้าย ถ้าผู้ป่วยเดินเซและทรงตัวไม่ได้ สมองหมายเลขใดน่าจะบาดเจ็บ",
+    "breath": "ภาพแสดงสมองผ่าครึ่งตามแนวกลาง หันหน้าไปทางซ้าย ถ้าการหายใจและการเต้นของหัวใจผิดปกติ สมองหมายเลขใดน่าจะบาดเจ็บ",
+    "words": "ภาพแสดงสมองผ่าครึ่งตามแนวกลาง หันหน้าไปทางซ้าย ถ้าผู้ป่วยจำไม่ได้และคิดคำพูดไม่ออก สมองหมายเลขใดน่าจะบาดเจ็บ",
+    "heat": "ภาพแสดงสมองผ่าครึ่งตามแนวกลาง หันหน้าไปทางซ้าย ถ้าร่างกายควบคุมอุณหภูมิไม่ได้ สมองหมายเลขใดน่าจะบาดเจ็บ",
+}
+
+
+@question_type("biology.posn2565_q32", display_name={"th": "สมองส่วนต่าง ๆ กับอาการ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class BrainInjuries(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BRAIN_PLATES), rng.choice(tuple(BRAIN_STEMS))
+        return _numbered(
+            32, BRAIN_STEMS[case], spec, q32.solve(case=case, parts=spec.parts),
+            "สมองน้อย (cerebellum) อยู่ด้านหลัง ใต้สมองส่วนใหญ่",
+            "ระบบประสาท", "ภาพสมองผ่าครึ่ง มีหมายเลข 1 ถึง 4")
+
+
+ANSWER_STEMS = {
+    "direct": "ภาพแสดงเส้นทางประสาทของการตอบสนองสี่แบบ จุดสีเหลืองคือตำแหน่งของเซลล์ประสาทที่ส่งต่อคำสั่ง ภาพใดคือรีเฟล็กซ์ที่ไขสันหลังควบคุม โดยไม่มีเซลล์ประสาทประสานงานคั่น",
+    "relay": "ภาพแสดงเส้นทางประสาทของการตอบสนองสี่แบบ จุดสีเหลืองคือตำแหน่งของเซลล์ประสาทที่ส่งต่อคำสั่ง ภาพใดคือรีเฟล็กซ์ที่มีเซลล์ประสาทประสานงาน (สีเขียว) ในไขสันหลัง",
+    "willed": "ภาพแสดงเส้นทางประสาทของการตอบสนองสี่แบบ จุดสีเหลืองคือตำแหน่งของเซลล์ประสาทที่ส่งต่อคำสั่ง ภาพใดไม่ใช่รีเฟล็กซ์ แต่สั่งการจากเซรีบรัม",
+    "light": "ภาพแสดงเส้นทางประสาทของการตอบสนองสี่แบบ จุดสีเหลืองคือตำแหน่งของเซลล์ประสาทที่ส่งต่อคำสั่ง ภาพใดคือรีเฟล็กซ์ที่ก้านสมองควบคุม",
+}
+
+
+@question_type("biology.posn2565_q33", display_name={"th": "ศูนย์ควบคุมรีเฟล็กซ์"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class QuickAnswers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ANSWER_PANELS), rng.choice(tuple(ANSWER_STEMS))
+        return _panel(
+            33, ANSWER_STEMS[case], spec, q33.solve(case=case, parts=spec.parts),
+            "ดูว่าจุดสีเหลืองอยู่ที่ไขสันหลังหรือสมอง",
+            "ระบบประสาท", "ภาพเส้นทางประสาทของการตอบสนองสี่แบบ A ถึง D")
+
+
+EFFECT_STEMS = {
+    "alarm": "ภาพแสดงผลของระบบประสาทอัตโนวัติต่ออวัยวะสี่แห่ง ภาพใดเป็นผลของระบบประสาทซิมพาเทติก",
+    "eye": "ภาพแสดงผลของระบบประสาทอัตโนวัติต่ออวัยวะสี่แห่ง ภาพใดเป็นผลของพาราซิมพาเทติกเมื่ออยู่ในที่สว่าง",
+    "slow": "ภาพแสดงผลของระบบประสาทอัตโนวัติต่ออวัยวะสี่แห่ง ภาพใดเป็นผลของพาราซิมพาเทติก ต่ออัตราการเต้นของหัวใจ",
+    "meal": "ภาพแสดงผลของระบบประสาทอัตโนวัติต่ออวัยวะสี่แห่ง ภาพใดเป็นผลของพาราซิมพาเทติกหลังกินอาหารไขมันสูง",
+}
+
+
+@question_type("biology.posn2565_q34", display_name={"th": "ผลของระบบประสาทอัตโนวัติ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class NerveEffects(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(EFFECT_PANELS), rng.choice(tuple(EFFECT_STEMS))
+        return _panel(
+            34, EFFECT_STEMS[case], spec, q34.solve(case=case, parts=spec.parts),
+            "ซิมพาเทติกเตรียมร่างกายให้สู้หรือหนี พาราซิมพาเทติกทำงานเมื่อพักและย่อยอาหาร",
+            "ระบบประสาท", "ภาพผลของระบบประสาทอัตโนวัติสี่ภาพ A ถึง D")
+
+
+TASTE_STEMS = {
+    "seven": "ภาพแสดงเส้นทางการรับรสจากลิ้นไปยังสมอง หมายเลขใดคือเส้นประสาทสมองคู่ที่ 7 ซึ่งรับรสจากส่วนหน้าของลิ้น",
+    "nine": "ภาพแสดงเส้นทางการรับรสจากลิ้นไปยังสมอง หมายเลขใดคือเส้นประสาทสมองคู่ที่ 9 ซึ่งรับรสจากโคนลิ้น",
+    "bud": "ภาพแสดงเส้นทางการรับรสจากลิ้นไปยังสมอง หมายเลขใดคือตุ่มรับรส ซึ่งมีเซลล์รับรสหลายชนิดอยู่รวมกัน",
+    "centre": "ภาพแสดงเส้นทางการรับรสจากลิ้นไปยังสมอง หมายเลขใดคือศูนย์รับรสในเซรีบรัม",
+}
+
+
+@question_type("biology.posn2565_q35", display_name={"th": "เส้นทางการรับรส"},
+               level=LEVEL, subject=SUBJECT, topic="อวัยวะรับความรู้สึก")
+class TasteRoute(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TASTE_PLATES), rng.choice(tuple(TASTE_STEMS))
+        return _numbered(
+            35, TASTE_STEMS[case], spec, q35.solve(case=case, parts=spec.parts),
+            "ดูว่าเส้นประสาทเริ่มจากส่วนหน้าหรือโคนของลิ้น",
+            "อวัยวะรับความรู้สึก", "ภาพลิ้น ตุ่มรับรส และสมอง มีหมายเลข 1 ถึง 4")
+
+
+EAR_STEMS = {
+    "next": "ภาพแสดงโครงสร้างของหู เมื่อเยื่อแก้วหูฉีกขาด หมายเลขใดได้รับแรงสั่นสะเทือนลดลงเป็นอันดับแรก",
+    "torn": "ภาพแสดงโครงสร้างของหู หมายเลขใดคือเยื่อแก้วหู",
+    "hair": "ภาพแสดงโครงสร้างของหู หมายเลขใดมีเซลล์ขนที่เปลี่ยนการสั่นเป็นกระแสประสาท",
+    "turn": "ภาพแสดงโครงสร้างของหู หมายเลขใดเกี่ยวข้องกับการทรงตัว ไม่ใช่การได้ยิน",
+}
+
+
+@question_type("biology.posn2565_q36", display_name={"th": "โครงสร้างของหูกับการได้ยิน"},
+               level=LEVEL, subject=SUBJECT, topic="อวัยวะรับความรู้สึก")
+class EarFaults(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(EAR_PLATES), rng.choice(tuple(EAR_STEMS))
+        return _numbered(
+            36, EAR_STEMS[case], spec, q36.solve(case=case, parts=spec.parts),
+            "เสียงผ่านรูหู เยื่อแก้วหู กระดูกหู แล้วจึงถึงคอเคลีย",
+            "อวัยวะรับความรู้สึก", "ภาพโครงสร้างของหู มีหมายเลข 1 ถึง 4")
+
+
+RETINA_STEMS = {
+    "sharp": "ภาพแสดงบริเวณต่าง ๆ ของเรตินา ภาพใดคือโฟเวีย",
+    "blind": "ภาพแสดงบริเวณต่าง ๆ ของเรตินา ภาพใดคือจุดบอด ซึ่งเป็นทางออกของเส้นประสาทสมองคู่ที่ 2",
+    "dim": "ภาพแสดงบริเวณต่าง ๆ ของเรตินา ภาพใดรับแสงสลัวได้ดีที่สุด",
+    "mixed": "ภาพแสดงบริเวณต่าง ๆ ของเรตินา ภาพใดมีเซลล์รูปกรวยและเซลล์รูปแท่งจำนวนใกล้เคียงกัน",
+}
+
+
+@question_type("biology.posn2565_q37", display_name={"th": "เซลล์รูปกรวยและเซลล์รูปแท่งในเรตินา"},
+               level=LEVEL, subject=SUBJECT, topic="อวัยวะรับความรู้สึก")
+class RetinaPatches(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(RETINA_PANELS), rng.choice(tuple(RETINA_STEMS))
+        return _panel(
+            37, RETINA_STEMS[case], spec, q37.solve(case=case, parts=spec.parts),
+            "เซลล์รูปกรวยเห็นสีและรายละเอียด เซลล์รูปแท่งไวต่อแสงสลัว",
+            "อวัยวะรับความรู้สึก", "ภาพบริเวณของเรตินาสี่ภาพ A ถึง D")
+
+
+PROKARYOTE_STEMS = {
+    "tetanus": "ภาพแสดงโพรแคริโอตสี่กลุ่ม ภาพใดคือสกุล Clostridium ซึ่งสร้างเอนโดสปอร์และทำให้เกิดโรคบาดทะยัก",
+    "bare": "ภาพแสดงโพรแคริโอตสี่กลุ่ม ภาพใดคือไมโคพลาสมา ซึ่งเป็นแบคทีเรียที่ไม่มีผนังเซลล์",
+    "coil": "ภาพแสดงโพรแคริโอตสี่กลุ่ม ภาพใดคือแบคทีเรียที่ทำให้เกิดโรคฉี่หนู",
+    "hot": "ภาพแสดงโพรแคริโอตสี่กลุ่ม ภาพใดคืออาร์เคีย ซึ่งไม่มี peptidoglycan ในผนังเซลล์",
+}
+
+
+@question_type("biology.posn2565_q38", display_name={"th": "ความหลากหลายของโพรแคริโอต"},
+               level=LEVEL, subject=SUBJECT, topic="อาณาจักรมอเนอรา")
+class MicrobePortraits(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PROKARYOTE_PANELS), rng.choice(tuple(PROKARYOTE_STEMS))
+        return _panel(
+            38, PROKARYOTE_STEMS[case], spec, q38.solve(case=case, parts=spec.parts),
+            "ดูรูปร่างของเซลล์ และแหล่งที่อยู่",
+            "อาณาจักรมอเนอรา", "ภาพโพรแคริโอตสี่กลุ่ม A ถึง D")
+
+
+MOULD_STEMS = {
+    "eat": "ภาพแสดงโพรทิสต์ที่คล้ายราสี่ภาพ ภาพใดแสดงราเมือกกินแบคทีเรียโดยเอนโดไซโทซิส",
+    "sheet": "ภาพแสดงโพรทิสต์ที่คล้ายราสี่ภาพ ภาพใดคือระยะพลาสโมเดียมของราเมือก",
+    "spores": "ภาพแสดงโพรทิสต์ที่คล้ายราสี่ภาพ ภาพใดคือระยะที่ราเมือกสร้างสปอร์",
+    "water": "ภาพแสดงโพรทิสต์ที่คล้ายราสี่ภาพ ภาพใดคือราน้ำ",
+}
+
+
+@question_type("biology.posn2565_q39", display_name={"th": "ราเมือกและราน้ำ"},
+               level=LEVEL, subject=SUBJECT, topic="อาณาจักรโพรทิสตา")
+class MouldLookalikes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MOULD_PANELS), rng.choice(tuple(MOULD_STEMS))
+        return _panel(
+            39, MOULD_STEMS[case], spec, q39.solve(case=case, parts=spec.parts),
+            "ราเมือกกินเหยื่อทั้งตัว ราน้ำเป็นเส้นใยที่ปล่อยเอนไซม์แล้วดูดซึม",
+            "อาณาจักรโพรทิสตา", "ภาพโพรทิสต์ที่คล้ายราสี่ภาพ A ถึง D")
+
+
+FUNGUS_STEMS = {
+    "root": "ภาพแสดงการดำรงชีวิตและการสืบพันธุ์ของฟังไจสี่กลุ่ม ภาพใดคือไมคอร์ไรซา",
+    "frog": "ภาพแสดงการดำรงชีวิตและการสืบพันธุ์ของฟังไจสี่กลุ่ม ภาพใดคือเชื้อกลุ่มไคทริด ที่ทำให้สัตว์สะเทินน้ำสะเทินบกเป็นโรค",
+    "club": "ภาพแสดงการดำรงชีวิตและการสืบพันธุ์ของฟังไจสี่กลุ่ม ภาพใดแสดงการสร้างเบสิดิโอสปอร์ เช่น เห็ดฟาง",
+    "sac": "ภาพแสดงการดำรงชีวิตและการสืบพันธุ์ของฟังไจสี่กลุ่ม ภาพใดแสดงการสร้างแอสโคสปอร์",
+}
+
+
+@question_type("biology.posn2565_q40", display_name={"th": "การดำรงชีวิตของฟังไจ"},
+               level=LEVEL, subject=SUBJECT, topic="อาณาจักรฟังไจ")
+class FungusLives(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FUNGUS_PANELS), rng.choice(tuple(FUNGUS_STEMS))
+        return _panel(
+            40, FUNGUS_STEMS[case], spec, q40.solve(case=case, parts=spec.parts),
+            "เบสิดิโอสปอร์อยู่บนปลายเซลล์รูปกระบอง แอสโคสปอร์อยู่ในถุง",
+            "อาณาจักรฟังไจ", "ภาพฟังไจสี่กลุ่ม A ถึง D")

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "อาณาจักรโพรทิสตา",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.slime_moulds_eat_water_moulds_absorb.procedure",
+      "kind": "procedure",
+      "title": "ราเมือกและราน้ำ",
+      "statement": "ราเมือกกินแบคทีเรียโดยเอนโดไซโทซิส มีระยะเซลล์เดียวและระยะพลาสโมเดียม ราน้ำเป็นเส้นใย ย่อยสารภายนอกเซลล์แล้วดูดซึม",
+      "steps": [
+        "ดูว่าเป็นเซลล์เดียวหรือเส้นใย",
+        "ดูวิธีกินอาหาร",
+        "ดูระยะในวัฏจักรชีวิต"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 39
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q39"
+      ],
+      "note": "Option ข, water moulds digesting dead animals and absorbing the food, is also true of many water moulds; ง is recorded as the marked answer because it is the defining difference."
+    }
+  ]
+}

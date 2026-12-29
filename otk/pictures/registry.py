@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import fringe_diagrams as fringe
+from otk.sets._support import wiring_diagrams as wiring
 from otk.sets._support import corolla_diagrams as corolla
 from otk.sets._support import ripen_diagrams as ripen
 from otk.sets._support import pairing_diagrams as pairing
@@ -813,6 +815,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (ripen.TURN_PANELS, "ripen_pictures:make_growing_toward"),
     (ripen.LEAF_PANELS, "ripen_pictures:make_cytokinin_leaves"),
     (ripen.PEAK_PANELS, "ripen_pictures:make_ripening_curves"),
+    # prokaryotes, protists that look like moulds, and fungi: fringe_pictures.py
+    (fringe.PROKARYOTE_PANELS, "fringe_pictures:make_microbe_portraits"),
+    (fringe.MOULD_PANELS, "fringe_pictures:make_mould_lookalikes"),
+    (fringe.FUNGUS_PANELS, "fringe_pictures:make_fungus_lives"),
+    # nerve signals, the brain, reflexes, nerve effects, taste, the ear and the retina: wiring_pictures.py
+    (wiring.SPIKE_PANELS, "wiring_pictures:make_spike_traces"),
+    (wiring.BRAIN_PLATES, "wiring_pictures:make_brain_injuries"),
+    (wiring.ANSWER_PANELS, "wiring_pictures:make_quick_answers"),
+    (wiring.EFFECT_PANELS, "wiring_pictures:make_nerve_effects"),
+    (wiring.TASTE_PLATES, "wiring_pictures:make_taste_route"),
+    (wiring.EAR_PLATES, "wiring_pictures:make_ear_faults"),
+    (wiring.RETINA_PANELS, "wiring_pictures:make_retina_patches"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each
