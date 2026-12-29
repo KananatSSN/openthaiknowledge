@@ -10,6 +10,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import kinship_diagrams as kinship
+from otk.sets._support import progeny_diagrams as progeny
 from otk.sets._support import meadow_diagrams as meadow
 from otk.sets._support import seedbed_diagrams as seedbed
 from otk.sets._support import cradle_diagrams as cradle
@@ -28,7 +30,7 @@ from otk.sets._support import carbon_diagrams as carbon
 from otk.sets._support import onset_diagrams as onset
 from otk.sets.biology.olympiad import posn2567 as sets
 
-NUMBERS = tuple(range(1, 81))
+NUMBERS = tuple(range(1, 91))
 FAMILIES = (carbon.ROAD_PLATES, carbon.ACID_PANELS, carbon.LEDGER_PANELS,
             carbon.CHANGE_PLATES, carbon.POLYMER_PANELS, onset.DIVIDING_PANELS,
             onset.ORGANELLE_PANELS, onset.CHROMOSOME_PANELS, onset.BOND_PANELS,
@@ -60,7 +62,11 @@ FAMILIES = (carbon.ROAD_PLATES, carbon.ACID_PANELS, carbon.LEDGER_PANELS,
             meadow.GROWTH_POINT_PLATES, meadow.BUDGET_PANELS, meadow.COHORT_PANELS,
             meadow.DESERT_PANELS, meadow.BURROW_PANELS, seedbed.LAYER_PANELS,
             seedbed.NITROGEN_PLATES, seedbed.CLIMATE_PLATES, seedbed.WHY_PANELS,
-            seedbed.CROSS_PANELS)
+            seedbed.CROSS_PANELS,
+            kinship.GENE_PANELS, kinship.PARENT_PANELS, kinship.BLOOD_PANELS,
+            kinship.ISLAND_PANELS, kinship.POOL_PANELS, progeny.IDEA_PANELS,
+            progeny.GAMETE_PANELS, progeny.LOBE_PANELS, progeny.FLOWER_CROSS_PANELS,
+            progeny.RABBIT_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.DIVIDING_STEMS, 2: sets.ORGANELLE_STEMS, 3: sets.ROAD_STEMS,
@@ -94,7 +100,11 @@ PANEL_STEMS = {1: sets.DIVIDING_STEMS, 2: sets.ORGANELLE_STEMS, 3: sets.ROAD_STE
                71: sets.LAYER_STEMS, 72: sets.GROWTH_POINT_STEMS, 73: sets.BUDGET_STEMS,
                74: sets.COHORT_STEMS, 75: sets.DESERT_STEMS, 76: sets.NITROGEN_STEMS,
                77: sets.CLIMATE_STEMS, 78: sets.BURROW_STEMS, 79: sets.WHY_STEMS,
-               80: sets.CROSS_STEMS}
+               80: sets.CROSS_STEMS,
+               81: sets.IDEA_STEMS, 82: sets.GAMETE_STEMS, 83: sets.LOBE_STEMS,
+               84: sets.GENE_STEMS, 85: sets.PARENT_STEMS, 86: sets.FLOWER_CROSS_STEMS,
+               87: sets.RABBIT_STEMS, 88: sets.BLOOD_STEMS, 89: sets.ISLAND_STEMS,
+               90: sets.POOL_STEMS}
 
 
 def solver(n):
@@ -369,3 +379,42 @@ def test_the_meadow_and_seedbed_plates_draw_what_the_solvers_say():
     assert [meadow.rabbits(name) for name in meadow.BURROWS] == [0.25, 0.5, 0.75, 1.0]
     assert solver(79).FACTS == seedbed.WHY
     assert solver(80).FACTS == seedbed.CROSS
+    assert shown(81) == "versions"  # ค
+    assert shown(82) == "two"  # ค
+    assert shown(83) == "all_wavy"  # ค
+    assert shown(84) == "sex_linked"  # ก
+    assert shown(85) == "crossed"  # ง
+    assert shown(86) == "four"  # ก
+    assert shown(87) == "all_brown"  # ข
+    assert shown(88) == "eight"  # ข
+    assert shown(89) == "no_young"  # ง
+    assert shown(90) == "skin"  # ข
+    assert solver(82).paper() == ["ค"]
+    assert solver(83).paper() == ["ค"]
+    assert solver(84).paper() == ["ก"]
+    assert solver(85).paper() == ["ง"]
+    assert solver(86).paper() == ["ก"]
+    assert solver(87).paper() == ["ข"]
+    assert solver(88).paper() == ["ข"]
+
+
+def test_the_kinship_and_progeny_plates_draw_what_the_solvers_say():
+    assert solver(81).FACTS == progeny.IDEAS
+    assert solver(82).FACTS == progeny.PAIRS
+    assert solver(83).FACTS == progeny.FAMILIES
+    assert solver(86).FACTS == progeny.FLOWERS
+    for number, families in ((83, progeny.FAMILIES), (86, progeny.FLOWERS)):
+        module = solver(number)
+        ours = module.looks if number == 83 else module.shows
+        for parents in families.values():                      # two separate ways to list the children
+            assert ours(parents) == {progeny.looks(child) for child in progeny.offspring(*parents)}
+    assert solver(87).FACTS == progeny.RABBITS
+    for pair in progeny.RABBITS.values():
+        assert sorted(solver(87).coats(pair)) == sorted(progeny.coat(child[0]) for child in progeny.offspring(*pair))
+    assert solver(84).FACTS == kinship.GENES
+    assert solver(85).FACTS == kinship.PARENTS
+    assert all(solver(85).like_parent(pair) == kinship.like_a_parent(name) for name, pair in kinship.PARENTS.items())
+    assert solver(88).FACTS == kinship.BLOOD
+    assert all(solver(88).kinds(pair) == kinship.blood_kinds(name) for name, pair in kinship.BLOOD.items())
+    assert solver(89).FACTS == kinship.ISLANDS
+    assert solver(90).FACTS == kinship.POOLS

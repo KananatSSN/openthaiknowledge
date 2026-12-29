@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import kinship_diagrams as kinship
+from otk.sets._support import progeny_diagrams as progeny
 from otk.sets._support import meadow_diagrams as meadow
 from otk.sets._support import seedbed_diagrams as seedbed
 from otk.sets._support import cradle_diagrams as cradle
@@ -743,6 +745,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (seedbed.CLIMATE_PLATES, "seedbed_pictures:make_climate_regions"),
     (seedbed.WHY_PANELS, "seedbed_pictures:make_why_birds_care"),
     (seedbed.CROSS_PANELS, "seedbed_pictures:make_pea_cross_steps"),
+    # genes on fly chromosomes, fly parents, blood groups, birds of two islands and gene pools: kinship_pictures.py
+    (kinship.GENE_PANELS, "kinship_pictures:make_fly_gene_pairs"),
+    (kinship.PARENT_PANELS, "kinship_pictures:make_fly_parent_pairs"),
+    (kinship.BLOOD_PANELS, "kinship_pictures:make_blood_group_parents"),
+    (kinship.ISLAND_PANELS, "kinship_pictures:make_island_birds"),
+    (kinship.POOL_PANELS, "kinship_pictures:make_gene_pool_changes"),
+    # Mendel's ideas, gametes, hair and ear lobes, four-o'clock flowers and rabbit coats: progeny_pictures.py
+    (progeny.IDEA_PANELS, "progeny_pictures:make_pea_allele_ideas"),
+    (progeny.GAMETE_PANELS, "progeny_pictures:make_gamete_counts"),
+    (progeny.LOBE_PANELS, "progeny_pictures:make_hair_and_lobes"),
+    (progeny.FLOWER_CROSS_PANELS, "progeny_pictures:make_four_oclock_crosses"),
+    (progeny.RABBIT_PANELS, "progeny_pictures:make_rabbit_coat_crosses"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.f2_flies_that_look_like_their_grandparents.procedure",
+      "kind": "procedure",
+      "title": "ลูกรุ่น F2 ที่เหมือนรุ่น P",
+      "statement": "เมื่อพ่อแม่มีลักษณะเด่นข้างละหนึ่ง ลูก F2 เหมือนรุ่น P 3/16 + 3/16 แต่ถ้าลักษณะเด่นอยู่ข้างเดียวกัน ได้ 9/16 + 1/16",
+      "steps": [
+        "เขียนรุ่น F1",
+        "แบ่ง F2 เป็น 9 : 3 : 3 : 1",
+        "รวมช่องที่เหมือนรุ่น P"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 85
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q85"
+      ],
+      "note": "The paper says genotype, but only 2 of 16 share a P genotype; 6 of 16 share a P phenotype. Option ค also gives 6 of 16 when the vermilion parent is the male."
+    }
+  ]
+}

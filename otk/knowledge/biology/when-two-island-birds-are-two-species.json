@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "วิวัฒนาการของประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.when_two_island_birds_are_two_species.procedure",
+      "kind": "procedure",
+      "title": "หลักฐานว่าเป็นคนละสปีชีส์",
+      "statement": "ตามแนวคิดสปีชีส์ทางชีววิทยา สิ่งมีชีวิตคนละสปีชีส์ผสมกันแล้วไม่มีลูก หรือมีลูกที่เป็นหมัน การอยู่คนละเกาะหรือสีต่างกันยังไม่พอ",
+      "steps": [
+        "ดูว่ามีลูกหรือไม่",
+        "ดูว่าลูกมีลูกต่อได้หรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 89
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q89"
+      ],
+      "note": "Birds and islands in the pictures are invented."
+    }
+  ]
+}

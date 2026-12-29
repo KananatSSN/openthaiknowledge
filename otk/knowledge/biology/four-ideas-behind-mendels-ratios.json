@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.four_ideas_behind_mendels_ratios.procedure",
+      "kind": "procedure",
+      "title": "แนวคิดเรื่องแอลลีลของเมนเดล",
+      "statement": "ยีนหนึ่งยีนมีได้หลายแอลลีล เซลล์ร่างกายมีแอลลีลเป็นคู่ เซลล์สืบพันธุ์มีเพียงหนึ่ง และแอลลีลเด่นข่มแอลลีลด้อย",
+      "steps": [
+        "นับแอลลีลในเซลล์",
+        "ดูสีของดอก",
+        "จับคู่กับแนวคิด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 81
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q81"
+      ],
+      "note": "Chromosomes are drawn to show the ideas; Mendel did not know of them."
+    }
+  ]
+}

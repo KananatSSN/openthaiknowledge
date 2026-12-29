@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่นอกเหนือกฎของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.counting_kinds_of_four_oclock.procedure",
+      "kind": "procedure",
+      "title": "สีดอกและความสูงของบานเย็น",
+      "statement": "จำนวนแบบของลูกเท่ากับผลคูณของจำนวนแบบในแต่ละยีน ยีนที่ข่มกันไม่สมบูรณ์มีลักษณะได้ 3 แบบ ยีนที่ข่มสมบูรณ์มีได้ 2 แบบ",
+      "steps": [
+        "ผสมยีนสีดอก",
+        "ผสมยีนความสูง",
+        "คูณจำนวนแบบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 86
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q86"
+      ],
+      "note": "Every count is checked by listing the whole cross."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.kinds_of_gamete_from_many_genes.procedure",
+      "kind": "procedure",
+      "title": "จำนวนแบบของเซลล์สืบพันธุ์",
+      "statement": "สิ่งมีชีวิตที่เป็น heterozygous n คู่ยีน และแต่ละคู่อยู่คนละโครโมโซม สร้างเซลล์สืบพันธุ์ได้ 2 ยกกำลัง n แบบ",
+      "steps": [
+        "นับคู่ยีน",
+        "คูณ 2 ตามจำนวนคู่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 82
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q82"
+      ],
+      "note": "Assumes unlinked genes, as the question does."
+    }
+  ]
+}

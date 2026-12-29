@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่นอกเหนือกฎของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.gene_places_and_f2_ratios.procedure",
+      "kind": "procedure",
+      "title": "ตำแหน่งยีนกับอัตราส่วนรุ่น F2",
+      "statement": "ยีนบนออโตโซมคนละคู่ให้ 9 : 3 : 3 : 1 ยีนที่อยู่ใกล้กันถ่ายทอดไปด้วยกัน ส่วนยีนบน X ให้ผลต่างกันในลูกเพศผู้และเพศเมีย",
+      "steps": [
+        "หาโครโมโซมของแต่ละยีน",
+        "ดูว่ามี X หรือไม่",
+        "ดูระยะห่าง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 84
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q84"
+      ],
+      "note": "The chromosomes are redrawn; only a few well-known map places are used."
+    }
+  ]
+}

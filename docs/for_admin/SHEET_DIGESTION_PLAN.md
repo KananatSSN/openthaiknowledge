@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2567 bank — in progress, 80/100 (2026-12-30)
+### Biology POSN 2567 bank — in progress, 90/100 (2026-12-30)
 
 - Branch: `digest/posn2567-biology`, here and in the bank repository, started from `digest/posn2568-biology`.
-- Questions 1–80 are done; next is wave 9, questions 81–90.
+- Questions 1–90 are done; next is wave 10, questions 91–100.
 - `docs/for_admin/sheet_digestion_biology2567.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - The text layer swaps some Thai vowels and tone marks for symbols, so read wording from the rendered pages where it matters.
 - Plates come in 8 balanced orders, as for 2568.
@@ -4432,4 +4432,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten solvers, generators and knowledge units on germ layers, population growth, trophic efficiency, survivorship, desert plants, nitrogen bacteria, biome climates, quadrat counts, causes of behaviour and Mendel's method.
 - Ten new plate families: `otk/pictures/meadow_pictures.py` and `otk/pictures/seedbed_pictures.py`.
 - Paper issue: Q72 option ง says population growth rate, but only the rate per head is equal at the three points.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-30 — POSN 2567 biology, wave 9 (questions 81–90)
+
+- Ten solvers, generators and knowledge units on Mendel's ideas, gamete counts, incomplete dominance, gene linkage, F2 ratios, four-o'clock flowers, rabbit coats, blood groups, species and allele frequencies. Every cross is listed in full by the solver and again by the plate.
+- Ten new plate families: `otk/pictures/progeny_pictures.py` and `otk/pictures/kinship_pictures.py`.
+- Paper issue: Q85 asks for an F2 share by genotype, but 6 of 16 is a share by phenotype; option ค can also give 6 of 16 when the vermilion parent is the male.
 - Targeted batch run; the full suite was not, as no shared code changed.

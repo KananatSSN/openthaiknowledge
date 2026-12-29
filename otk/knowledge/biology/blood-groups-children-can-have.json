@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่นอกเหนือกฎของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.blood_groups_children_can_have.procedure",
+      "kind": "procedure",
+      "title": "หมู่เลือด ABO และ Rh ของลูก",
+      "statement": "หมู่ ABO มีสามแอลลีลและหมู่ Rh มีสองแอลลีล จำนวนหมู่เลือดของลูกเท่ากับผลคูณของแบบ ABO กับแบบ Rh",
+      "steps": [
+        "หาแอลลีลแฝง",
+        "นับแบบ ABO",
+        "คูณแบบ Rh"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 88
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q88"
+      ],
+      "note": "Counts are checked by listing every child."
+    }
+  ]
+}

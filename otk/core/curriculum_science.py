@@ -4561,6 +4561,16 @@ SCIENCE_POSN_BIOLOGY_KEYS = frozenset({
     "biology.posn2567_q78",
     "biology.posn2567_q79",
     "biology.posn2567_q80",
+    "biology.posn2567_q81",
+    "biology.posn2567_q82",
+    "biology.posn2567_q83",
+    "biology.posn2567_q84",
+    "biology.posn2567_q85",
+    "biology.posn2567_q86",
+    "biology.posn2567_q87",
+    "biology.posn2567_q88",
+    "biology.posn2567_q89",
+    "biology.posn2567_q90",
 })
 SCIENCE_PLACEMENTS.update({
     "biology.posn2560_q01": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "โครงสร้างของเซลล์", "outside_scope"),
@@ -4993,6 +5003,16 @@ SCIENCE_PLACEMENTS.update({
     "biology.posn2567_q78": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ประชากร", "outside_scope"),
     "biology.posn2567_q79": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พฤติกรรมสัตว์", "outside_scope"),
     "biology.posn2567_q80": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พันธุศาสตร์ของเมนเดล", "outside_scope"),
+    "biology.posn2567_q81": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พันธุศาสตร์ของเมนเดล", "outside_scope"),
+    "biology.posn2567_q82": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พันธุศาสตร์ของเมนเดล", "outside_scope"),
+    "biology.posn2567_q83": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ลักษณะที่นอกเหนือกฎของเมนเดล", "outside_scope"),
+    "biology.posn2567_q84": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ลักษณะที่นอกเหนือกฎของเมนเดล", "outside_scope"),
+    "biology.posn2567_q85": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "พันธุศาสตร์ของเมนเดล", "outside_scope"),
+    "biology.posn2567_q86": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ลักษณะที่นอกเหนือกฎของเมนเดล", "outside_scope"),
+    "biology.posn2567_q87": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ลักษณะที่นอกเหนือกฎของเมนเดล", "outside_scope"),
+    "biology.posn2567_q88": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ลักษณะที่นอกเหนือกฎของเมนเดล", "outside_scope"),
+    "biology.posn2567_q89": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "วิวัฒนาการของประชากร", "outside_scope"),
+    "biology.posn2567_q90": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "วิวัฒนาการของประชากร", "outside_scope"),
 })
 
 # Reviewed waves of the POSN 2560–2562 chemistry papers; school indicators

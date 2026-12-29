@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่นอกเหนือกฎของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.rabbit_coats_from_four_alleles.procedure",
+      "kind": "procedure",
+      "title": "สีขนกระต่ายแบบมัลติเพิลแอลลีล",
+      "statement": "ยีนหนึ่งยีนมีได้หลายแอลลีลในประชากร แต่กระต่ายแต่ละตัวมีเพียงสองแอลลีล และแสดงสีของแอลลีลที่เด่นกว่า",
+      "steps": [
+        "เขียนแอลลีลของลูก 4 แบบ",
+        "เรียงลำดับความเด่น",
+        "นับสีขน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 87
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q87"
+      ],
+      "note": "Every cross is listed in full."
+    }
+  ]
+}

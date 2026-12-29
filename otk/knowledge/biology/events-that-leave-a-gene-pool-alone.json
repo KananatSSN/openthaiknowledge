@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "วิวัฒนาการของประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.events_that_leave_a_gene_pool_alone.procedure",
+      "kind": "procedure",
+      "title": "การเปลี่ยนความถี่แอลลีล",
+      "statement": "การย้ายถิ่น การตายโดยบังเอิญ และการเลือกคู่เปลี่ยนความถี่แอลลีล ส่วนการกลายในเซลล์ร่างกายไม่ส่งต่อไปยังลูก",
+      "steps": [
+        "ดูว่าใครออกหรือตาย",
+        "ดูว่าใครได้ผสมพันธุ์",
+        "ดูว่าเซลล์ที่กลายเป็นเซลล์สืบพันธุ์หรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 90
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q90"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

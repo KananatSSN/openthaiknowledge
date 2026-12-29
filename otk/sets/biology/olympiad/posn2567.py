@@ -53,6 +53,12 @@ from otk.sets._support.meadow_diagrams import (
 from otk.sets._support.seedbed_diagrams import (
     CLIMATE_PLATES, CROSS_PANELS, LAYER_PANELS, NITROGEN_PLATES, WHY_PANELS,
 )
+from otk.sets._support.kinship_diagrams import (
+    BLOOD_PANELS, GENE_PANELS, ISLAND_PANELS, PARENT_PANELS, POOL_PANELS,
+)
+from otk.sets._support.progeny_diagrams import (
+    FLOWER_CROSS_PANELS, GAMETE_PANELS, IDEA_PANELS, LOBE_PANELS, RABBIT_PANELS,
+)
 from otk.sheets.posn2567_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -62,6 +68,7 @@ from otk.sheets.posn2567_biology import (
     q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
     q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
     q71, q72, q73, q74, q75, q76, q77, q78, q79, q80,
+    q81, q82, q83, q84, q85, q86, q87, q88, q89, q90,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1624,3 +1631,193 @@ class PeaCrossSteps(_Base):
             80, CROSS_STEMS[case], spec, q80.solve(case=case, parts=spec.parts),
             "รุ่น P ผสมข้าม รุ่น F₁ ผสมตัวเอง และรุ่น F₂ ได้อัตราส่วนราว 3 : 1",
             "พันธุศาสตร์ของเมนเดล", "ภาพขั้นตอนการผสมถั่วสี่ภาพ A ถึง D")
+
+
+IDEA_STEMS = {
+    "forms": "ภาพแสดงแนวคิดของเมนเดลสี่ข้อ แถบสีบนแท่งคือแอลลีลของยีนสีดอก ภาพใดแสดงว่ายีนหนึ่งยีนมีได้มากกว่าหนึ่งแบบ",
+    "split": "ภาพแสดงแนวคิดของเมนเดลสี่ข้อ แถบสีบนแท่งคือแอลลีลของยีนสีดอก ภาพใดแสดงว่าเซลล์สืบพันธุ์แต่ละเซลล์ มีแอลลีลเดียวของยีนนี้",
+    "both": "ภาพแสดงแนวคิดของเมนเดลสี่ข้อ แถบสีบนแท่งคือแอลลีลของยีนสีดอก ภาพใดแสดงว่าเซลล์ร่างกาย ได้แอลลีลจากพ่อและแม่ข้างละหนึ่ง",
+    "hide": "ภาพแสดงแนวคิดของเมนเดลสี่ข้อ แถบสีบนแท่งคือแอลลีลของยีนสีดอก ภาพใดแสดงว่าแอลลีลเด่นข่มแอลลีลด้อย",
+}
+
+
+@question_type("biology.posn2567_q81", display_name={"th": "แนวคิดเรื่องแอลลีลของเมนเดล"},
+               level=LEVEL, subject=SUBJECT, topic="พันธุศาสตร์ของเมนเดล")
+class PeaAlleleIdeas(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(IDEA_PANELS), rng.choice(tuple(IDEA_STEMS))
+        return _panel(
+            81, IDEA_STEMS[case], spec, q81.solve(case=case, parts=spec.parts),
+            "นับจำนวนแท่งในแต่ละเซลล์ แล้วดูว่าได้ดอกสีอะไร",
+            "พันธุศาสตร์ของเมนเดล", "ภาพแนวคิดของเมนเดลสี่ภาพ A ถึง D")
+
+
+GAMETE_STEMS = {
+    "small": "ภาพแสดงเซลล์ของต้น F₁ สี่ต้น ที่แต่ละคู่ยีนอยู่คนละคู่โครโมโซม ภาพใดสร้างเซลล์สืบพันธุ์ได้ 4 แบบ",
+    "eight": "ภาพแสดงเซลล์ของต้น F₁ สี่ต้น ที่แต่ละคู่ยีนอยู่คนละคู่โครโมโซม ภาพใดสร้างเซลล์สืบพันธุ์ได้ 8 แบบ",
+    "sixteen": "ภาพแสดงเซลล์ของต้น F₁ สี่ต้น ที่แต่ละคู่ยีนอยู่คนละคู่โครโมโซม ภาพใดสร้างเซลล์สืบพันธุ์ได้ 16 แบบ",
+    "most": "ภาพแสดงเซลล์ของต้น F₁ สี่ต้น ที่แต่ละคู่ยีนอยู่คนละคู่โครโมโซม ภาพใดสร้างเซลล์สืบพันธุ์ได้ 32 แบบ",
+}
+
+
+@question_type("biology.posn2567_q82", display_name={"th": "จำนวนแบบของเซลล์สืบพันธุ์"},
+               level=LEVEL, subject=SUBJECT, topic="พันธุศาสตร์ของเมนเดล")
+class GameteCounts(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GAMETE_PANELS), rng.choice(tuple(GAMETE_STEMS))
+        return _panel(
+            82, GAMETE_STEMS[case], spec, q82.solve(case=case, parts=spec.parts),
+            "แต่ละคู่ยีนให้ได้ 2 แบบ จึงคูณ 2 ตามจำนวนคู่",
+            "พันธุศาสตร์ของเมนเดล", "ภาพเซลล์ของต้น F1 ที่มีคู่ยีนต่างกันสี่ภาพ A ถึง D")
+
+
+LOBE_STEMS = {
+    "every": "ผมหยิก (C) กับผมเหยียดตรง (S) ข่มกันไม่สมบูรณ์ และการมีติ่งหู (E) เป็นลักษณะเด่น ลูกของคู่ใดมีผมหยักศกและมีติ่งหูทุกคน",
+    "straight": "ผมหยิก (C) กับผมเหยียดตรง (S) ข่มกันไม่สมบูรณ์ และการมีติ่งหู (E) เป็นลักษณะเด่น ลูกของคู่ใดมีผมเหยียดตรงทุกคน",
+    "curls": "ผมหยิก (C) กับผมเหยียดตรง (S) ข่มกันไม่สมบูรณ์ และการมีติ่งหู (E) เป็นลักษณะเด่น ลูกของคู่ใดอาจมีผมหยิกและไม่มีติ่งหู",
+    "mixed": "ผมหยิก (C) กับผมเหยียดตรง (S) ข่มกันไม่สมบูรณ์ และการมีติ่งหู (E) เป็นลักษณะเด่น ลูกของคู่ใดอาจมีผมหยักศกหรือผมเหยียดตรงก็ได้",
+}
+
+
+@question_type("biology.posn2567_q83", display_name={"th": "ลักษณะเส้นผมและติ่งหู"},
+               level=LEVEL, subject=SUBJECT, topic="ลักษณะที่นอกเหนือกฎของเมนเดล")
+class HairAndLobes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LOBE_PANELS), rng.choice(tuple(LOBE_STEMS))
+        return _panel(
+            83, LOBE_STEMS[case], spec, q83.solve(case=case, parts=spec.parts),
+            "ผสมทีละยีน ลูกที่ได้ C และ S อย่างละหนึ่งมีผมหยักศก",
+            "ลักษณะที่นอกเหนือกฎของเมนเดล", "ภาพเส้นผมและหูของพ่อแม่สี่คู่ A ถึง D")
+
+
+GENE_STEMS = {
+    "sex": "ภาพแสดงตำแหน่งของยีนสองยีน (แถบสีแดงและสีน้ำเงิน) บนโครโมโซมของแมลงหวี่ ภาพใดมียีนที่ถ่ายทอดให้ลูกเพศผู้และเพศเมียต่างกัน",
+    "free": "ภาพแสดงตำแหน่งของยีนสองยีน (แถบสีแดงและสีน้ำเงิน) บนโครโมโซมของแมลงหวี่ ภาพใดให้ลูกรุ่น F₂ ในอัตราส่วน 9 : 3 : 3 : 1 เพราะอยู่บนออโตโซมคนละคู่",
+    "tight": "ภาพแสดงตำแหน่งของยีนสองยีน (แถบสีแดงและสีน้ำเงิน) บนโครโมโซมของแมลงหวี่ ภาพใดสองยีนมักถ่ายทอดไปด้วยกัน เพราะอยู่ใกล้กันมาก",
+    "ends": "ภาพแสดงตำแหน่งของยีนสองยีน (แถบสีแดงและสีน้ำเงิน) บนโครโมโซมของแมลงหวี่ ภาพใดสองยีนอยู่บนโครโมโซมเดียวกัน แต่เกิดครอสซิงโอเวอร์ระหว่างกันบ่อย",
+}
+
+
+@question_type("biology.posn2567_q84", display_name={"th": "ตำแหน่งยีนกับอัตราส่วนรุ่น F2"},
+               level=LEVEL, subject=SUBJECT, topic="ลักษณะที่นอกเหนือกฎของเมนเดล")
+class FlyGenePairs(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GENE_PANELS), rng.choice(tuple(GENE_STEMS))
+        return _panel(
+            84, GENE_STEMS[case], spec, q84.solve(case=case, parts=spec.parts),
+            "ดูว่าสองแถบอยู่บนโครโมโซมเดียวกันหรือไม่ และมีแถบใดอยู่บน X หรือไม่",
+            "ลักษณะที่นอกเหนือกฎของเมนเดล", "ภาพตำแหน่งยีนบนโครโมโซมแมลงหวี่สี่ภาพ A ถึง D")
+
+
+PARENT_STEMS = {
+    "six": "ภาพแสดงคู่ผสมรุ่น P ของแมลงหวี่ ยีนสีตัวและยีนสีตาอยู่บนออโตโซมคนละคู่ ลูก F₂ ของคู่ใดมีลักษณะเหมือนรุ่น P รวมกัน 6/16",
+    "ten": "ภาพแสดงคู่ผสมรุ่น P ของแมลงหวี่ ยีนสีตัวและยีนสีตาอยู่บนออโตโซมคนละคู่ ลูก F₂ ของคู่ใดมีลักษณะเหมือนรุ่น P รวมกัน 10/16",
+    "bodies": "ภาพแสดงคู่ผสมรุ่น P ของแมลงหวี่ ยีนสีตัวและยีนสีตาอยู่บนออโตโซมคนละคู่ ลูก F₂ ของคู่ใดต่างกันเฉพาะสีตัว",
+    "eyes": "ภาพแสดงคู่ผสมรุ่น P ของแมลงหวี่ ยีนสีตัวและยีนสีตาอยู่บนออโตโซมคนละคู่ ลูก F₂ ของคู่ใดต่างกันเฉพาะสีตา",
+}
+
+
+@question_type("biology.posn2567_q85", display_name={"th": "ลูกรุ่น F2 ที่เหมือนรุ่น P"},
+               level=LEVEL, subject=SUBJECT, topic="พันธุศาสตร์ของเมนเดล")
+class FlyParentPairs(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PARENT_PANELS), rng.choice(tuple(PARENT_STEMS))
+        return _panel(
+            85, PARENT_STEMS[case], spec, q85.solve(case=case, parts=spec.parts),
+            "F₂ แบ่งเป็น 9 : 3 : 3 : 1 แล้วดูว่าช่องใดเหมือนรุ่น P",
+            "พันธุศาสตร์ของเมนเดล", "ภาพคู่ผสมแมลงหวี่สี่คู่ A ถึง D")
+
+
+FLOWER_CROSS_STEMS = {
+    "kinds4": "สีดอกบานเย็นข่มกันไม่สมบูรณ์ และต้นสูง (T) เป็นลักษณะเด่น ลูกของคู่ผสมใดมีลักษณะต่างกันได้ 4 แบบ",
+    "kinds6": "สีดอกบานเย็นข่มกันไม่สมบูรณ์ และต้นสูง (T) เป็นลักษณะเด่น ลูกของคู่ผสมใดมีลักษณะต่างกันได้ 6 แบบ",
+    "kinds2": "สีดอกบานเย็นข่มกันไม่สมบูรณ์ และต้นสูง (T) เป็นลักษณะเด่น ลูกของคู่ผสมใดมีลักษณะต่างกันได้ 2 แบบ",
+    "kinds1": "สีดอกบานเย็นข่มกันไม่สมบูรณ์ และต้นสูง (T) เป็นลักษณะเด่น ลูกของคู่ผสมใดมีลักษณะเหมือนกันทุกต้น",
+}
+
+
+@question_type("biology.posn2567_q86", display_name={"th": "สีดอกและความสูงของบานเย็น"},
+               level=LEVEL, subject=SUBJECT, topic="ลักษณะที่นอกเหนือกฎของเมนเดล")
+class FourOclockCrosses(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FLOWER_CROSS_PANELS), rng.choice(tuple(FLOWER_CROSS_STEMS))
+        return _panel(
+            86, FLOWER_CROSS_STEMS[case], spec, q86.solve(case=case, parts=spec.parts),
+            "นับแบบของสีดอก แล้วคูณด้วยแบบของความสูง",
+            "ลักษณะที่นอกเหนือกฎของเมนเดล", "ภาพคู่ผสมบานเย็นสี่คู่ A ถึง D")
+
+
+RABBIT_STEMS = {
+    "brown": "ภาพแสดงคู่ผสมกระต่ายสี่คู่ ลูกของคู่ใดมีขนสีน้ำตาลทุกตัว",
+    "himalayan": "ภาพแสดงคู่ผสมกระต่ายสี่คู่ ลูกของคู่ใดมีขนสี Himalayan 1/4",
+    "white": "ภาพแสดงคู่ผสมกระต่ายสี่คู่ ลูกของคู่ใดมีขนสีขาว 1/4",
+    "half": "ภาพแสดงคู่ผสมกระต่ายสี่คู่ ลูกของคู่ใดมีขนสี Himalayan 1/2",
+}
+
+
+@question_type("biology.posn2567_q87", display_name={"th": "สีขนกระต่ายแบบมัลติเพิลแอลลีล"},
+               level=LEVEL, subject=SUBJECT, topic="ลักษณะที่นอกเหนือกฎของเมนเดล")
+class RabbitCoatCrosses(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(RABBIT_PANELS), rng.choice(tuple(RABBIT_STEMS))
+        return _panel(
+            87, RABBIT_STEMS[case], spec, q87.solve(case=case, parts=spec.parts),
+            "เขียนลูก 4 แบบ แล้วเลือกสีของแอลลีลที่เด่นกว่าในแต่ละตัว",
+            "ลักษณะที่นอกเหนือกฎของเมนเดล", "ภาพคู่ผสมกระต่ายสี่คู่ A ถึง D")
+
+
+BLOOD_STEMS = {
+    "kinds8": "ภาพแสดงเม็ดเลือดแดงของพ่อแม่สี่คู่ ลูกของคู่ใดมีหมู่เลือดได้มากที่สุด 8 แบบ",
+    "kinds3": "ภาพแสดงเม็ดเลือดแดงของพ่อแม่สี่คู่ ลูกของคู่ใดมีหมู่เลือดได้มากที่สุด 3 แบบ",
+    "kinds4": "ภาพแสดงเม็ดเลือดแดงของพ่อแม่สี่คู่ ลูกของคู่ใดมีหมู่เลือดได้มากที่สุด 4 แบบ",
+    "kinds1": "ภาพแสดงเม็ดเลือดแดงของพ่อแม่สี่คู่ ลูกของคู่ใดมีหมู่เลือดได้มากที่สุด เพียงแบบเดียว",
+}
+
+
+@question_type("biology.posn2567_q88", display_name={"th": "หมู่เลือด ABO และ Rh ของลูก"},
+               level=LEVEL, subject=SUBJECT, topic="ลักษณะที่นอกเหนือกฎของเมนเดล")
+class BloodGroupParents(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BLOOD_PANELS), rng.choice(tuple(BLOOD_STEMS))
+        return _panel(
+            88, BLOOD_STEMS[case], spec, q88.solve(case=case, parts=spec.parts),
+            "นับแบบของหมู่ ABO แล้วคูณด้วยแบบของหมู่ Rh",
+            "ลักษณะที่นอกเหนือกฎของเมนเดล", "ภาพเม็ดเลือดแดงของพ่อแม่สี่คู่ A ถึง D")
+
+
+ISLAND_STEMS = {
+    "eggs": "ภาพแสดงผลของการนำนกจากสองเกาะมาอยู่ด้วยกัน ภาพใดเป็นคนละสปีชีส์ เพราะตัวอ่อนไม่รอดตั้งแต่อยู่ในไข่",
+    "hybrid": "ภาพแสดงผลของการนำนกจากสองเกาะมาอยู่ด้วยกัน ภาพใดเป็นคนละสปีชีส์ แม้จะมีลูกผสมที่โตได้",
+    "grand": "ภาพแสดงผลของการนำนกจากสองเกาะมาอยู่ด้วยกัน ภาพใดเป็นสปีชีส์เดียวกัน เพราะลูกผสมมีลูกต่อได้",
+    "shade": "ภาพแสดงผลของการนำนกจากสองเกาะมาอยู่ด้วยกัน ภาพใดนกมีสีต่างกันเพียงเล็กน้อย และยังทำรังวางไข่ด้วยกัน",
+}
+
+
+@question_type("biology.posn2567_q89", display_name={"th": "หลักฐานว่าเป็นคนละสปีชีส์"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการของประชากร")
+class IslandBirds(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ISLAND_PANELS), rng.choice(tuple(ISLAND_STEMS))
+        return _panel(
+            89, ISLAND_STEMS[case], spec, q89.solve(case=case, parts=spec.parts),
+            "ดูว่ามีลูกหรือไม่ และลูกสืบพันธุ์ต่อได้หรือไม่",
+            "วิวัฒนาการของประชากร", "ภาพการผสมของนกจากสองเกาะสี่ภาพ A ถึง D")
+
+
+POOL_STEMS = {
+    "none": "ภาพแสดงเหตุการณ์ในประชากรด้วงสี่แบบ สีเขียวและสีแดงมาจากแอลลีลต่างกัน ภาพใดไม่ทำให้ความถี่ของแอลลีลเปลี่ยนแปลง",
+    "flow": "ภาพแสดงเหตุการณ์ในประชากรด้วงสี่แบบ สีเขียวและสีแดงมาจากแอลลีลต่างกัน ภาพใดความถี่ของแอลลีลเปลี่ยนเพราะการย้ายถิ่น",
+    "drift": "ภาพแสดงเหตุการณ์ในประชากรด้วงสี่แบบ สีเขียวและสีแดงมาจากแอลลีลต่างกัน ภาพใดความถี่ของแอลลีลเปลี่ยนโดยบังเอิญ",
+    "mates": "ภาพแสดงเหตุการณ์ในประชากรด้วงสี่แบบ สีเขียวและสีแดงมาจากแอลลีลต่างกัน ภาพใดความถี่ของแอลลีลเปลี่ยนเพราะการเลือกคู่",
+}
+
+
+@question_type("biology.posn2567_q90", display_name={"th": "การเปลี่ยนความถี่แอลลีล"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการของประชากร")
+class GenePoolChanges(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(POOL_PANELS), rng.choice(tuple(POOL_STEMS))
+        return _panel(
+            90, POOL_STEMS[case], spec, q90.solve(case=case, parts=spec.parts),
+            "ดูว่าการเปลี่ยนแปลงส่งต่อไปถึงลูกได้หรือไม่",
+            "วิวัฒนาการของประชากร", "ภาพเหตุการณ์ในประชากรด้วงสี่ภาพ A ถึง D")

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่นอกเหนือกฎของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.hair_that_blends_and_lobes_that_hide.procedure",
+      "kind": "procedure",
+      "title": "ลักษณะเส้นผมและติ่งหู",
+      "statement": "ลักษณะที่ข่มกันไม่สมบูรณ์ให้ลูก heterozygous ที่มีลักษณะอยู่ตรงกลาง ส่วนลักษณะที่ข่มสมบูรณ์แสดงลักษณะเด่น ผสมทีละยีนแล้วรวมกัน",
+      "steps": [
+        "ผสมยีนเส้นผม",
+        "ผสมยีนติ่งหู",
+        "รวมสองลักษณะ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 83
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q83"
+      ],
+      "note": "A single-gene model, as the question states; real hair and ear lobes depend on many genes."
+    }
+  ]
+}
