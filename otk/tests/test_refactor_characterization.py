@@ -68,6 +68,10 @@ def test_pdf_output_contract_is_frozen():
 
 def test_sheet_publication_manifest_is_frozen():
     expected = {
+        "alevel19982_math": (30, 30, 0, 0),
+        "alevel19983_math": (30, 30, 0, 0),
+        "alevel19984_math": (30, 30, 0, 0),
+        "alevel19985_math": (30, 30, 0, 0),
         "posn2560_biology": (130, 130, 130, 0),
         "anet_2549_math": (35, 35, 0, 0),
         "anet_2550_math": (35, 35, 0, 0),

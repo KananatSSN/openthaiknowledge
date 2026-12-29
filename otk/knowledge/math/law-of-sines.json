@@ -1,0 +1,35 @@
+{
+ "subject": "คณิตศาสตร์",
+ "topic": "กฎของไซน์",
+ "level": "ม.5",
+ "units": [
+  {
+   "id": "math.trig.sine-rule",
+   "kind": "formula",
+   "title": "กฎของไซน์",
+   "statement": "a/sin A = b/sin B = c/sin C = 2R เมื่อ R เป็นรัศมีของวงกลมล้อมรอบรูปสามเหลี่ยม ดังนั้นอัตราส่วนของด้าน a : b : c เท่ากับ sin A : sin B : sin C; ใช้หาด้านหรือมุมเมื่อรู้ด้านหนึ่งกับมุมตรงข้าม และเมื่อหามุมจากค่า sin ต้องตรวจทั้งมุมแหลมและมุมป้าน",
+   "variables": [
+    {
+     "name": "a, b, c",
+     "meaning": "ความยาวด้านตรงข้ามมุม A, B, C"
+    },
+    {
+     "name": "R",
+     "meaning": "รัศมีของวงกลมล้อมรอบ"
+    }
+   ],
+   "sources": [
+    {
+     "tag": "A-Level คณิตศาสตร์ประยุกต์ 1 (มี.ค. 2569/10)"
+    }
+   ],
+   "covered_by": [
+    "math.sine_rule_side_m5",
+    "math.sine_rule_angle_m5",
+    "math.sine_rule_circumradius_m5",
+    "math.sine_rule_area_from_angles_m5",
+    "math.sine_rule_ambiguous_case_m5"
+   ]
+  }
+ ]
+}

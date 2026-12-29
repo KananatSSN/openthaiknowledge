@@ -4189,3 +4189,12 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - New sets: `math.factorial_prime_power_m1` (2567/22), `math.incircle_right_triangle_m3` (2566/77, 2568/74; it also covers the older unit `math.entrance.incircle-right-triangle`) and `math.tangent_secant_length_m3` (2566/78). Checks: `test_math_bank_preolympiad.py`.
 - Defective questions, noted on the item: 2565/44, 2566/55 and 2568/20 have no fitting option; 2566/27 and 2568/42 have two; 2567/19 is not determined; 2568/19 has three wrong conclusions where one is asked for.
 - Readings chosen, also on the item: 2565/16, 2565/20, 2565/50, 2566/46, 2566/52, 2566/57, 2567/11, 2567/88, 2567/89, 2568/40, 2568/51.
+
+### 2026-12-29 — A-Level คณิตศาสตร์ประยุกต์ 1, OneClickMath edition, มี.ค. 2566–2569
+
+- Four papers are green, 120 of 120 items, level `ม.6`: `alevel19982_math` (2566), `alevel19983_math` (2567), `alevel19984_math` (2568) and `alevel19985_math` (2569). Items 1–25 have five options; 26–30 are fill-in.
+- These files print no answer key, but every item has one elsewhere in the bank and all agree with the solvers. 59 of the 60 questions of 2566 and 2567 are keyed in the Rathcenter chapter worksheets (`A-level 1 (มี.ค. 256x/n)`; the text layer lost the option number of 2567/23, whose worked solution says 2). Other copies also print keys: `12-A-Level-1-2566-PDF.pdf` and `7-A-Level-1-2567-PDF.pdf` (another order, matched by hand), `23521-…2568-30.pdf` with `4-A-Level-1-2568.pdf`, and `1-A-Level-1-2569.pdf` (same order). `sheet_digestion_alevel_math1_sheets.py` compares the same-order copies and the worksheets when it builds the records.
+- Knowledge: `sheet_digestion_alevel_math1.py`. Two new units for skills that had sets but no unit: `math.trig.sine-rule` and `math.logic.argument-validity`. No new generators.
+- Paper problem: 2567/10 prints "x = −4, 1" where x ≠ −4, 1 is meant (the other copy is right).
+- Readings, also on the item: 2566/18 counts guests as different people; 2566/23 and 24 are unlabelled graphs read by proportion; 2567/5 is the population variance; 2568/25 uses the dashed tangent, although the drawn curve has a corner there; 2568/30 allows one subject to a half-day.
+- The other copies of these four sittings in `secondary-6/` (also `23533`, `23564`, `30669`, `30677`, `409600`, `409626`) are still "new"; the last six were not compared.
