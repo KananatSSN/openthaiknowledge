@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พฤติกรรมของสัตว์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.two_kinds_of_why_in_behaviour.procedure",
+      "kind": "procedure",
+      "title": "สาเหตุใกล้และสาเหตุไกลของพฤติกรรม",
+      "statement": "การศึกษาสิ่งเร้า สมอง และการเรียนรู้เป็น proximate cause การศึกษาประโยชน์และวิวัฒนาการเป็น ultimate cause",
+      "steps": [
+        "ดูสิ่งที่งานวิจัยวัด",
+        "แยกว่าเป็นกลไกหรือคุณค่าทางวิวัฒนาการ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 82
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q82"
+      ],
+      "note": "Recast on four drawn studies of one song."
+    }
+  ]
+}

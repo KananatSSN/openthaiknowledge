@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พฤติกรรมของสัตว์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.behaviour_that_can_change.procedure",
+      "kind": "procedure",
+      "title": "พฤติกรรมที่เปลี่ยนได้ด้วยประสบการณ์",
+      "statement": "การเลือกอาหารของลูกลิง การฝังใจ และความเคยชินเกิดจากการเรียนรู้ ส่วนการชักใยของแมงมุมมีมาแต่กำเนิด",
+      "steps": [
+        "หาว่ามีประสบการณ์เกี่ยวข้องหรือไม่",
+        "แยกชนิดของการเรียนรู้"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 85
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q85"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import instinct_diagrams as instinct
+from otk.sets._support import kindred_diagrams as kindred
 from otk.sets._support import impulse_diagrams as impulse
 from otk.sets._support import gland_diagrams as gland
 from otk.sets._support import guard_diagrams as guard
@@ -603,6 +605,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (gland.INSULIN_PANELS, "gland_pictures:make_insulin_states"),
     (gland.TESTIS_PLATES, "gland_pictures:make_testis_layers"),
     (gland.MONTH_PLATES, "gland_pictures:make_uterus_month"),
+    # cleaving eggs, four ways to ask why, innate behaviour, courtship signals and learning: instinct_pictures.py
+    (instinct.CLEAVAGE_PANELS, "instinct_pictures:make_cleavage_patterns"),
+    (instinct.WHY_PANELS, "instinct_pictures:make_four_whys"),
+    (instinct.INNATE_PANELS, "instinct_pictures:make_innate_kinds"),
+    (instinct.SIGNAL_PANELS, "instinct_pictures:make_courtship_signals"),
+    (instinct.CHANGE_PANELS, "instinct_pictures:make_behaviour_changes"),
+    # spore bearers, ovules, sporophylls, first openings of embryos and blood pigments: kindred_pictures.py
+    (kindred.BEARER_PANELS, "kindred_pictures:make_sporangia_bearers"),
+    (kindred.OVULE_PANELS, "kindred_pictures:make_ovules_and_spores"),
+    (kindred.SPOROPHYLL_PANELS, "kindred_pictures:make_sporophyll_parts"),
+    (kindred.OPENING_PANELS, "kindred_pictures:make_blastopore_fates"),
+    (kindred.BLOOD_PANELS, "kindred_pictures:make_blood_pigments"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2568 bank — in progress, 80/100 (2026-12-29)
+### Biology POSN 2568 bank — in progress, 90/100 (2026-12-29)
 
 - Branch: `digest/posn2568-biology`, here and in the bank repository, started from `digest/posn2569-biology`.
-- Questions 1–80 are done; next is wave 9, questions 81–90.
+- Questions 1–90 are done; next is wave 10, questions 91–100.
 - `docs/for_admin/sheet_digestion_biology2568.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - Plates come in 8 balanced orders, as for 2569.
 
@@ -4355,4 +4355,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten solvers, generators and knowledge units on synapse poisons, nervous systems, moving cells and animals, an insect's leg, the pituitary, glands, diabetes, a testis section and the uterine cycle.
 - Ten new plate families: `otk/pictures/impulse_pictures.py` and `otk/pictures/gland_pictures.py`.
 - Q74: ก is arguable, as a jellyfish bell has circular muscle fibres; ข is recorded.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-30 — POSN 2568 biology, wave 9 (questions 81–90)
+
+- Ten solvers, generators and knowledge units on cleavage, why animals behave as they do, innate behaviour, courtship signals, learning, spore plants, seed plants, the blastopore and oxygen carriers.
+- Ten new plate families: `otk/pictures/instinct_pictures.py` and `otk/pictures/kindred_pictures.py`.
+- Q83: ข is arguable, as Paramecium leaving warm water is often called a taxis; ค is recorded. Q89: ค is true of protostomes too, so the set asks for the opening's fate.
 - Targeted batch run; the full suite was not, as no shared code changed.

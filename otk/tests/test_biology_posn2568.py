@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import instinct_diagrams as instinct
+from otk.sets._support import kindred_diagrams as kindred
 from otk.sets._support import impulse_diagrams as impulse
 from otk.sets._support import gland_diagrams as gland
 from otk.sets._support import guard_diagrams as guard
@@ -27,7 +29,7 @@ from otk.sets._support import compound_diagrams as compound
 from otk.sets._support import inquiry_diagrams as inquiry
 from otk.sets.biology.olympiad import posn2568 as sets
 
-NUMBERS = tuple(range(1, 81))
+NUMBERS = tuple(range(1, 91))
 FAMILIES = (compound.LIPID_PANELS, compound.SUGAR_PANELS, compound.SIDE_CHAIN_PANELS,
             compound.WATER_PLATES, compound.ENERGY_GRAPHS, inquiry.REPORT_PANELS,
             inquiry.WELL_PANELS, inquiry.DESIGN_PANELS, inquiry.ELEMENT_PANELS,
@@ -59,7 +61,11 @@ FAMILIES = (compound.LIPID_PANELS, compound.SUGAR_PANELS, compound.SIDE_CHAIN_PA
             impulse.SYNAPSE_PANELS, impulse.LAYOUT_PANELS, impulse.SINGLE_CELL_PANELS,
             impulse.MOVER_PANELS, impulse.LEG_PANELS, gland.PITUITARY_PLATES,
             gland.CLOSE_UP_PANELS, gland.INSULIN_PANELS, gland.TESTIS_PLATES,
-            gland.MONTH_PLATES)
+            gland.MONTH_PLATES,
+            instinct.CLEAVAGE_PANELS, instinct.WHY_PANELS, instinct.INNATE_PANELS,
+            instinct.SIGNAL_PANELS, instinct.CHANGE_PANELS, kindred.BEARER_PANELS,
+            kindred.OVULE_PANELS, kindred.SPOROPHYLL_PANELS, kindred.OPENING_PANELS,
+            kindred.BLOOD_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.REPORT_STEMS, 2: sets.WELL_STEMS, 3: sets.DESIGN_STEMS,
@@ -93,7 +99,11 @@ PANEL_STEMS = {1: sets.REPORT_STEMS, 2: sets.WELL_STEMS, 3: sets.DESIGN_STEMS,
                71: sets.SYNAPSE_STEMS, 72: sets.LAYOUT_STEMS, 73: sets.PROTIST_MOTION_STEMS,
                74: sets.MOVER_STEMS, 75: sets.LEG_STEMS, 76: sets.PITUITARY_STEMS,
                77: sets.GLAND_CLOSE_UP_STEMS, 78: sets.INSULIN_STEMS, 79: sets.TESTIS_STEMS,
-               80: sets.MONTH_STEMS}
+               80: sets.MONTH_STEMS,
+               81: sets.CLEAVAGE_STEMS, 82: sets.WHY_STEMS, 83: sets.INNATE_STEMS,
+               84: sets.SIGNAL_STEMS, 85: sets.CHANGE_STEMS, 86: sets.BEARER_STEMS,
+               87: sets.OVULE_STEMS, 88: sets.SPOROPHYLL_STEMS, 89: sets.OPENING_STEMS,
+               90: sets.BLOOD_PIGMENT_STEMS}
 
 
 def solver(n):
@@ -198,6 +208,17 @@ def test_the_papers_own_answers():
     assert shown(78) == "type_2"  # ง
     assert shown(79) == "leydig"  # ง
     assert shown(80) == "ovulation"  # ง
+    assert shown(81) == "bird"  # ค
+    assert shown(82) == "offspring"  # ข
+    assert shown(83) == "egg_rolling"  # ค
+    assert shown(84) == "firefly"  # ข
+    assert shown(85) == "monkey"  # ง
+    assert shown(86) == "psilotum"  # ค
+    assert shown(87) == "spike_moss"  # ก
+    assert shown(88) == "ovule_scale"  # ง
+    assert shown(89) == "deuterostome"  # ค
+    assert shown(90) == "bee"  # ก
+    assert solver(87).paper() == ["ก"]
     assert solver(76).paper() == ["ง"]
     assert solver(41).paper() == ["ง"]
     assert solver(23).paper() == ["ข"]
@@ -346,4 +367,11 @@ def test_the_impulse_and_gland_plates_draw_what_the_solvers_say():
     assert solver(78).FACTS == gland.INSULIN
     for number, parts in ((72, impulse.LAYOUTS), (73, impulse.SINGLE_CELLS), (74, impulse.MOVERS), (76, gland.PITUITARY),
                           (77, gland.CLOSE_UPS), (79, gland.TESTIS), (80, gland.MONTH)):
+        assert tuple(solver(number).FACTS) == parts
+
+
+def test_the_instinct_and_kindred_plates_draw_what_the_solvers_say():
+    assert solver(89).FACTS == kindred.OPENINGS
+    for number, parts in ((81, instinct.CLEAVAGES), (82, instinct.WHYS), (83, instinct.INNATE), (84, instinct.SIGNALS), (85, instinct.CHANGES),
+                          (86, kindred.BEARERS), (87, kindred.OVULES), (88, kindred.SPOROPHYLLS), (90, kindred.BLOODS)):
         assert tuple(solver(number).FACTS) == parts

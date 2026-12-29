@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหมุนเวียนเลือด",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_carries_oxygen_in_animals.procedure",
+      "kind": "procedure",
+      "title": "การลำเลียงออกซิเจนในสัตว์",
+      "statement": "แมลงใช้ท่อลมส่งออกซิเจนถึงเซลล์ หอยทากใช้ haemocyanin ไส้เดือนดินมี haemoglobin ในพลาสมา ปลามีในเซลล์เม็ดเลือดแดง",
+      "steps": [
+        "ดูว่ามีท่อลมหรือไม่",
+        "ดูชนิดและตำแหน่งของสารที่จับออกซิเจน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 90
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q90"
+      ],
+      "note": "The leech of option ง is replaced by a fish, so that each panel differs."
+    }
+  ]
+}

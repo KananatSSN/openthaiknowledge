@@ -53,6 +53,12 @@ from otk.sets._support.impulse_diagrams import (
 from otk.sets._support.gland_diagrams import (
     CLOSE_UP_PANELS, INSULIN_PANELS, MONTH_PLATES, PITUITARY_PLATES, TESTIS_PLATES,
 )
+from otk.sets._support.instinct_diagrams import (
+    CHANGE_PANELS, CLEAVAGE_PANELS, INNATE_PANELS, SIGNAL_PANELS, WHY_PANELS,
+)
+from otk.sets._support.kindred_diagrams import (
+    BEARER_PANELS, BLOOD_PANELS, OPENING_PANELS, OVULE_PANELS, SPOROPHYLL_PANELS,
+)
 from otk.sheets.posn2568_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -62,6 +68,7 @@ from otk.sheets.posn2568_biology import (
     q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
     q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
     q71, q72, q73, q74, q75, q76, q77, q78, q79, q80,
+    q81, q82, q83, q84, q85, q86, q87, q88, q89, q90,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1624,3 +1631,193 @@ class UterusMonth(_Base):
             80, MONTH_STEMS[case], spec, q80.solve(case=case, parts=spec.parts),
             "LH สูงสุดก่อนไข่ตก ส่วน progesterone มาจากคอร์ปัสลูเทียม",
             "ระบบสืบพันธุ์", "ภาพรังไข่และผนังมดลูกตั้งแต่วันที่ 0 ถึง 28 มีหมายเลข 1 ถึง 4")
+
+
+CLEAVAGE_STEMS = {
+    "disc": "ภาพแสดงคลีเวจของไข่สัตว์สี่ชนิด สีเหลืองคือไข่แดง ภาพใดคือไข่ของสัตว์ปีก ซึ่งแบ่งเซลล์เฉพาะแผ่นเล็กด้านบน",
+    "even": "ภาพแสดงคลีเวจของไข่สัตว์สี่ชนิด สีเหลืองคือไข่แดง ภาพใดแบ่งตลอดทั้งไข่ และได้เซลล์ขนาดใกล้เคียงกัน",
+    "uneven": "ภาพแสดงคลีเวจของไข่สัตว์สี่ชนิด สีเหลืองคือไข่แดง ภาพใดแบ่งตลอดทั้งไข่ แต่เซลล์ด้านล่างใหญ่กว่าด้านบน",
+    "edge": "ภาพแสดงคลีเวจของไข่สัตว์สี่ชนิด สีเหลืองคือไข่แดง ภาพใดมีนิวเคลียสเรียงรอบขอบ โดยไข่แดงอยู่ตรงกลาง",
+}
+
+
+@question_type("biology.posn2568_q81", display_name={"th": "คลีเวจของไข่แบบต่าง ๆ"},
+               level=LEVEL, subject=SUBJECT, topic="การเจริญของเอ็มบริโอ")
+class CleavagePatterns(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CLEAVAGE_PANELS), rng.choice(tuple(CLEAVAGE_STEMS))
+        return _panel(
+            81, CLEAVAGE_STEMS[case], spec, q81.solve(case=case, parts=spec.parts),
+            "ปริมาณและตำแหน่งของไข่แดงเป็นตัวกำหนดว่าส่วนใดของไข่แบ่งได้",
+            "การเจริญของเอ็มบริโอ", "ภาพคลีเวจของไข่สี่แบบ A ถึง D")
+
+
+WHY_STEMS = {
+    "benefit": "ภาพแสดงงานวิจัยสี่แนวที่ถามว่า ทำไมนกจึงร้องเพลง ภาพใดศึกษา ultimate cause ด้านประโยชน์ต่อความสำเร็จในการสืบพันธุ์",
+    "history": "ภาพแสดงงานวิจัยสี่แนวที่ถามว่า ทำไมนกจึงร้องเพลง ภาพใดศึกษา ultimate cause ด้านประวัติวิวัฒนาการ",
+    "engine": "ภาพแสดงงานวิจัยสี่แนวที่ถามว่า ทำไมนกจึงร้องเพลง ภาพใดศึกษา proximate cause ด้านการทำงานของสมองและฮอร์โมน",
+    "growing": "ภาพแสดงงานวิจัยสี่แนวที่ถามว่า ทำไมนกจึงร้องเพลง ภาพใดศึกษา proximate cause ด้านการเรียนรู้ขณะเติบโต",
+}
+
+
+@question_type("biology.posn2568_q82", display_name={"th": "สาเหตุใกล้และสาเหตุไกลของพฤติกรรม"},
+               level=LEVEL, subject=SUBJECT, topic="พฤติกรรมของสัตว์")
+class FourWhys(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WHY_PANELS), rng.choice(tuple(WHY_STEMS))
+        return _panel(
+            82, WHY_STEMS[case], spec, q82.solve(case=case, parts=spec.parts),
+            "proximate cause ถามว่าเกิดขึ้นอย่างไร ultimate cause ถามว่ามีประโยชน์หรือวิวัฒนาการมาอย่างไร",
+            "พฤติกรรมของสัตว์", "ภาพงานวิจัยเสียงร้องของนกสี่แนว A ถึง D")
+
+
+INNATE_STEMS = {
+    "pattern": "ภาพแสดงพฤติกรรมที่มีมาแต่กำเนิดสี่แบบ ภาพใดคือ fixed action pattern ซึ่งทำต่อจนจบแม้สิ่งเร้าหายไป",
+    "reflex": "ภาพแสดงพฤติกรรมที่มีมาแต่กำเนิดสี่แบบ ภาพใดคือ reflex ซึ่งอวัยวะส่วนหนึ่งตอบสนองทันที",
+    "wander": "ภาพแสดงพฤติกรรมที่มีมาแต่กำเนิดสี่แบบ ภาพใดคือ kinesis ซึ่งเคลื่อนที่โดยไม่มีทิศทางแน่นอน",
+    "toward": "ภาพแสดงพฤติกรรมที่มีมาแต่กำเนิดสี่แบบ ภาพใดคือ taxis ซึ่งเคลื่อนที่อย่างมีทิศทางเข้าหาสิ่งเร้า",
+}
+
+
+@question_type("biology.posn2568_q83", display_name={"th": "พฤติกรรมที่มีมาแต่กำเนิด"},
+               level=LEVEL, subject=SUBJECT, topic="พฤติกรรมของสัตว์")
+class InnateKinds(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(INNATE_PANELS), rng.choice(tuple(INNATE_STEMS))
+        return _panel(
+            83, INNATE_STEMS[case], spec, q83.solve(case=case, parts=spec.parts),
+            "ดูว่าเคลื่อนไหวทั้งตัวหรือบางส่วน และทิศทางสัมพันธ์กับสิ่งเร้าหรือไม่",
+            "พฤติกรรมของสัตว์", "ภาพห่านกลิ้งไข่ การเคาะเข่า ตัวกะปิ และผีเสื้อกลางคืน A ถึง D")
+
+
+SIGNAL_STEMS = {
+    "light": "ภาพแสดงการสื่อสารเพื่อหาคู่ของสัตว์สี่ชนิด ภาพใดใช้ visual communication",
+    "sound": "ภาพแสดงการสื่อสารเพื่อหาคู่ของสัตว์สี่ชนิด ภาพใดใช้ auditory communication",
+    "scent": "ภาพแสดงการสื่อสารเพื่อหาคู่ของสัตว์สี่ชนิด ภาพใดใช้ chemical communication",
+    "touch": "ภาพแสดงการสื่อสารเพื่อหาคู่ของสัตว์สี่ชนิด ภาพใดใช้ tactile communication",
+}
+
+
+@question_type("biology.posn2568_q84", display_name={"th": "การสื่อสารเพื่อหาคู่"},
+               level=LEVEL, subject=SUBJECT, topic="พฤติกรรมของสัตว์")
+class CourtshipSignals(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SIGNAL_PANELS), rng.choice(tuple(SIGNAL_STEMS))
+        return _panel(
+            84, SIGNAL_STEMS[case], spec, q84.solve(case=case, parts=spec.parts),
+            "ถามว่าสัตว์อีกตัวรับสัญญาณด้วยตา หู การรับกลิ่น หรือการสัมผัส",
+            "พฤติกรรมของสัตว์", "ภาพหิ่งห้อย จักจั่น ผีเสื้อหนอนไหม และหอยทาก A ถึง D")
+
+
+CHANGE_STEMS = {
+    "copy": "ภาพแสดงพฤติกรรมของสัตว์สี่แบบ ภาพใดลูกสัตว์เรียนรู้ชนิดอาหารจากการสังเกตตัวอื่น",
+    "inborn": "ภาพแสดงพฤติกรรมของสัตว์สี่แบบ ภาพใดเป็นพฤติกรรมที่มีมาแต่กำเนิด ไม่ต้องอาศัยการเรียนรู้",
+    "early": "ภาพแสดงพฤติกรรมของสัตว์สี่แบบ ภาพใดคือการฝังใจ ซึ่งเกิดในระยะวิกฤติหลังฟักจากไข่",
+    "used": "ภาพแสดงพฤติกรรมของสัตว์สี่แบบ ภาพใดคือความเคยชิน ซึ่งเลิกตอบสนองต่อสิ่งเร้าที่ไม่มีอันตราย",
+}
+
+
+@question_type("biology.posn2568_q85", display_name={"th": "พฤติกรรมที่เปลี่ยนได้ด้วยประสบการณ์"},
+               level=LEVEL, subject=SUBJECT, topic="พฤติกรรมของสัตว์")
+class BehaviourChanges(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CHANGE_PANELS), rng.choice(tuple(CHANGE_STEMS))
+        return _panel(
+            85, CHANGE_STEMS[case], spec, q85.solve(case=case, parts=spec.parts),
+            "ถามว่าสัตว์ที่ไม่เคยมีประสบการณ์จะทำแบบเดียวกันได้หรือไม่",
+            "พฤติกรรมของสัตว์", "ภาพลิง ลูกห่านเดินตามคน นกกับหุ่นไล่กา และแมงมุมชักใย A ถึง D")
+
+
+BEARER_STEMS = {
+    "fused": "ภาพแสดงพืชไม่มีเมล็ดสี่สกุลและโครงสร้างที่มีอับสปอร์ ภาพใดมี synangium ซึ่งเป็นอับสปอร์ที่เชื่อมติดกัน",
+    "shield": "ภาพแสดงพืชไม่มีเมล็ดสี่สกุลและโครงสร้างที่มีอับสปอร์ ภาพใดมี sporangiophore เป็นก้านรูปโล่ที่มีอับสปอร์อยู่ด้านใน",
+    "two": "ภาพแสดงพืชไม่มีเมล็ดสี่สกุลและโครงสร้างที่มีอับสปอร์ ภาพใดสร้างสปอร์สองขนาด",
+    "one": "ภาพแสดงพืชไม่มีเมล็ดสี่สกุลและโครงสร้างที่มีอับสปอร์ ภาพใดมีอับสปอร์ที่โคนใบ และสร้างสปอร์ขนาดเดียว",
+}
+
+
+@question_type("biology.posn2568_q86", display_name={"th": "โครงสร้างที่มีอับสปอร์ของพืชไม่มีเมล็ด"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class SporangiaBearers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BEARER_PANELS), rng.choice(tuple(BEARER_STEMS))
+        return _panel(
+            86, BEARER_STEMS[case], spec, q86.solve(case=case, parts=spec.parts),
+            "ดูในวงขยายว่าอับสปอร์เชื่อมกัน ติดกับก้านรูปโล่ หรืออยู่ที่โคนใบ",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพพืชไม่มีเมล็ดสี่สกุล A ถึง D พร้อมภาพขยายอับสปอร์")
+
+
+OVULE_STEMS = {
+    "unsown": "ภาพแสดงสปอร์หรือออวุลของพืชสี่กลุ่ม ภาพใดเป็น heterosporous แต่ไม่สร้างเมล็ด",
+    "naked": "ภาพแสดงสปอร์หรือออวุลของพืชสี่กลุ่ม ภาพใดสร้างเมล็ดแต่ไม่มีรังไข่ เช่น Pinus และ Gnetum",
+    "closed": "ภาพแสดงสปอร์หรือออวุลของพืชสี่กลุ่ม ภาพใดมีออวุลอยู่ภายในรังไข่",
+    "same": "ภาพแสดงสปอร์หรือออวุลของพืชสี่กลุ่ม ภาพใดเป็น homosporous",
+}
+
+
+@question_type("biology.posn2568_q87", display_name={"th": "สปอร์ ออวุล และรังไข่ของพืช"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class OvulesAndSpores(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(OVULE_PANELS), rng.choice(tuple(OVULE_STEMS))
+        return _panel(
+            87, OVULE_STEMS[case], spec, q87.solve(case=case, parts=spec.parts),
+            "นับขนาดของสปอร์ก่อน แล้วดูว่าออวุลเปิดอยู่หรือมีรังไข่หุ้ม",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพสปอร์และออวุลของพืชสี่กลุ่ม A ถึง D")
+
+
+SPOROPHYLL_STEMS = {
+    "woody": "ภาพแสดงโครงสร้างสืบพันธุ์ของพืชมีเมล็ดสี่แบบ ภาพใดคือ ovuliferous scale ของพืชเมล็ดเปลือย",
+    "anther": "ภาพแสดงโครงสร้างสืบพันธุ์ของพืชมีเมล็ดสี่แบบ ภาพใดคือโครงสร้างของพืชดอกที่เทียบได้กับ microsporophyll",
+    "fruit": "ภาพแสดงโครงสร้างสืบพันธุ์ของพืชมีเมล็ดสี่แบบ ภาพใดเป็นโครงสร้างที่เจริญไปเป็นผล",
+    "sacs": "ภาพแสดงโครงสร้างสืบพันธุ์ของพืชมีเมล็ดสี่แบบ ภาพใดคือ microsporophyll ในโคนเพศผู้ของสน",
+}
+
+
+@question_type("biology.posn2568_q88", display_name={"th": "โครงสร้างสืบพันธุ์ของพืชมีเมล็ด"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class SporophyllParts(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SPOROPHYLL_PANELS), rng.choice(tuple(SPOROPHYLL_STEMS))
+        return _panel(
+            88, SPOROPHYLL_STEMS[case], spec, q88.solve(case=case, parts=spec.parts),
+            "ดูว่าสร้างละอองเรณูหรือออวุล แล้วแยกพืชดอกกับพืชเมล็ดเปลือย",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพโครงสร้างสืบพันธุ์ของพืชมีเมล็ดสี่แบบ A ถึง D")
+
+
+OPENING_STEMS = {
+    "anus_first": "ภาพแสดงเอ็มบริโอของสัตว์สี่แบบ ลูกศรชี้ blastopore ภาพใดคือ deuterostome",
+    "mouth_first": "ภาพแสดงเอ็มบริโอของสัตว์สี่แบบ ลูกศรชี้ blastopore ภาพใดคือ protostome",
+    "pair": "ภาพแสดงเอ็มบริโอของสัตว์สี่แบบ ลูกศรชี้ blastopore ภาพใดมีเนื้อเยื่อเพียง 2 ชั้น เช่น ไฮดรา",
+    "ball": "ภาพแสดงเอ็มบริโอของสัตว์สี่แบบ ลูกศรชี้ blastopore ภาพใดยังไม่เกิด gastrulation และไม่มี blastopore",
+}
+
+
+@question_type("biology.posn2568_q89", display_name={"th": "blastopore และชั้นเนื้อเยื่อ"},
+               level=LEVEL, subject=SUBJECT, topic="การเจริญของเอ็มบริโอ")
+class BlastoporeFates(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(OPENING_PANELS), rng.choice(tuple(OPENING_STEMS))
+        return _panel(
+            89, OPENING_STEMS[case], spec, q89.solve(case=case, parts=spec.parts),
+            "นับสีของชั้นเนื้อเยื่อ แล้วอ่านว่า blastopore กลายเป็นปากหรือทวารหนัก",
+            "การเจริญของเอ็มบริโอ", "ภาพเอ็มบริโอสี่แบบ A ถึง D แสดงชั้นเนื้อเยื่อและช่องเปิด")
+
+
+BLOOD_PIGMENT_STEMS = {
+    "tubes": "ภาพแสดงของเหลวในร่างกายของสัตว์สี่ชนิดเมื่อขยาย ภาพใดไม่ได้ใช้ระบบหมุนเวียนเลือดลำเลียงออกซิเจน",
+    "copper": "ภาพแสดงของเหลวในร่างกายของสัตว์สี่ชนิดเมื่อขยาย ภาพใดใช้ haemocyanin ซึ่งมีทองแดงเป็นองค์ประกอบ",
+    "loose": "ภาพแสดงของเหลวในร่างกายของสัตว์สี่ชนิดเมื่อขยาย ภาพใดมี haemoglobin ละลายอยู่ในพลาสมา",
+    "packed": "ภาพแสดงของเหลวในร่างกายของสัตว์สี่ชนิดเมื่อขยาย ภาพใดมี haemoglobin อยู่ภายในเซลล์เม็ดเลือดแดง",
+}
+
+
+@question_type("biology.posn2568_q90", display_name={"th": "การลำเลียงออกซิเจนในสัตว์"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบหมุนเวียนเลือด")
+class BloodPigments(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BLOOD_PANELS), rng.choice(tuple(BLOOD_PIGMENT_STEMS))
+        return _panel(
+            90, BLOOD_PIGMENT_STEMS[case], spec, q90.solve(case=case, parts=spec.parts),
+            "ดูสีของของเหลว และดูว่าสารที่จับออกซิเจนอยู่ในเซลล์หรืออยู่นอกเซลล์",
+            "ระบบหมุนเวียนเลือด", "ภาพผึ้ง หอยทาก ไส้เดือนดิน และปลา A ถึง D พร้อมภาพขยายของเหลวในร่างกาย")

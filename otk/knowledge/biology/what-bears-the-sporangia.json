@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_bears_the_sporangia.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างที่มีอับสปอร์ของพืชไม่มีเมล็ด",
+      "statement": "Psilotum มี synangium Equisetum มี sporangiophore ส่วน Lycopodium และ Selaginella มีอับสปอร์บน sporophyll",
+      "steps": [
+        "ดูตำแหน่งของอับสปอร์",
+        "ดูว่าเชื่อมกันหรือไม่ และสปอร์มีกี่ขนาด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 86
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q86"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

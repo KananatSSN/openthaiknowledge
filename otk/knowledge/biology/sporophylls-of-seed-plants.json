@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.sporophylls_of_seed_plants.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างสืบพันธุ์ของพืชมีเมล็ด",
+      "statement": "พืชเมล็ดเปลือยและพืชดอกทุกชนิดเป็นพืชมีเมล็ด สนมีออวุลบน ovuliferous scale พืชดอกมี stamen และ carpel",
+      "steps": [
+        "หาสิ่งที่สร้างขึ้น คือออวุลหรือละอองเรณู",
+        "แยกกลุ่มพืช"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 88
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q88"
+      ],
+      "note": "Option ง fails on the word some: all gymnosperms are seed plants."
+    }
+  ]
+}

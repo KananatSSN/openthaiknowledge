@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.spores_seeds_and_ovaries.procedure",
+      "kind": "procedure",
+      "title": "สปอร์ ออวุล และรังไข่ของพืช",
+      "statement": "Selaginella และพืชมีเมล็ดสร้างสปอร์สองขนาด พืชเมล็ดเปลือยมีเมล็ดแต่ไม่มีรังไข่ พืชดอกมีรังไข่",
+      "steps": [
+        "ตรวจจำนวนขนาดของสปอร์",
+        "ตรวจเมล็ดและรังไข่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 87
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q87"
+      ],
+      "note": "D is not shared, because spike moss sheds its spores."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเจริญของเอ็มบริโอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.yolk_and_cleavage.procedure",
+      "kind": "procedure",
+      "title": "คลีเวจของไข่แบบต่าง ๆ",
+      "statement": "ไข่ที่มีไข่แดงมาก เช่น ไข่สัตว์ปีก แบ่งเฉพาะแผ่นด้านบน ไข่ที่มีไข่แดงน้อยแบ่งได้ตลอดทั้งเซลล์",
+      "steps": [
+        "ดูปริมาณและตำแหน่งไข่แดง",
+        "ดูว่ารอยแบ่งผ่านทั้งไข่หรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 81
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q81"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

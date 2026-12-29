@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พฤติกรรมของสัตว์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.signals_for_finding_a_mate.procedure",
+      "kind": "procedure",
+      "title": "การสื่อสารเพื่อหาคู่",
+      "statement": "หิ่งห้อยใช้แสง จักจั่นใช้เสียง ผีเสื้อหนอนไหมใช้ฟีโรโมน และหอยทากใช้การสัมผัส",
+      "steps": [
+        "หาสิ่งที่ส่งออกไป",
+        "จับคู่กับประสาทสัมผัสของผู้รับ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 84
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q84"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

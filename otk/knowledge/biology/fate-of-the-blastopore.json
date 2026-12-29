@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเจริญของเอ็มบริโอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.fate_of_the_blastopore.procedure",
+      "kind": "procedure",
+      "title": "blastopore และชั้นเนื้อเยื่อ",
+      "statement": "protostome และ deuterostome มีเนื้อเยื่อ 3 ชั้น ต่างกันที่ blastopore ของ deuterostome กลายเป็นทวารหนัก",
+      "steps": [
+        "นับชั้นเนื้อเยื่อ",
+        "ดูปลายทางของ blastopore"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 89
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q89"
+      ],
+      "note": "The keyed trait is shared with protostomes too; the set asks for the opening's fate instead."
+    }
+  ]
+}

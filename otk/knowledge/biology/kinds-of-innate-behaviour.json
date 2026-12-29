@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พฤติกรรมของสัตว์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.kinds_of_innate_behaviour.procedure",
+      "kind": "procedure",
+      "title": "พฤติกรรมที่มีมาแต่กำเนิด",
+      "statement": "fixed action pattern ทำต่อจนจบ reflex เป็นการตอบสนองของอวัยวะบางส่วน kinesis ไม่มีทิศทาง taxis มีทิศทาง",
+      "steps": [
+        "ดูรูปแบบการเคลื่อนไหว",
+        "ดูทิศทางเทียบกับสิ่งเร้า"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 83
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q83"
+      ],
+      "note": "ข is arguable, as Paramecium leaving warm water is often called a taxis; ค is the plain right statement."
+    }
+  ]
+}
