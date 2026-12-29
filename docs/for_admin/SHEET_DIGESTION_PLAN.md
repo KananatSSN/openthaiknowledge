@@ -4208,3 +4208,12 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Paper problems: the dividing lines of the figure in 2567/10 do not meet as printed, and are read as meeting; 2567/27 does not say clearly who tosses for whom (both readings give 1/2).
 - Readings, also on the item: 2566/24 percentile place k(n + 1)/100; 2566/30, 2567/26 and 2568/30 population variance; 2567/14 the two parts of the deposit compound apart; 2567/20 every student answers all five questions; 2568/12 deposits at the start of the month; 2568/14 skew judged from mean, median and mode; 2568/25 and 2569/28 quartile place r(n + 1)/4; 2569/2 ⊂ allows equality; 2569/14 10,000 baht replaces 6,000 from year 21.
 - The other copies of these sittings in `secondary-6/` (`20066`, `20068`, `20077`, `23562`, `4242565`, `4242575` and the key sources above) are still "new"; apart from the keys they were not compared item by item.
+
+### 2026-12-29 — O-NET คณิตศาสตร์ ม.6, school years 2559, 2560 and 2563
+
+- Three papers are green, 112 of 112 items, level `ม.6`: `onet103114_math` (sat ก.พ. 2560, 40 items), `onet103096_math` (มี.ค. 2561, 40) and `onet20012_math` (มี.ค. 2564, 32). File names give the school year. Fill-in items: 33–40, 29–40 and 25–32; the rest have five options.
+- `20012-O-NET-.6-2563-32-The-Progress.pdf` has a wrong cover ("9 วิชาสามัญ 64 คณิตศาสตร์ 2"); inside is the O-NET paper.
+- Keys: the first two files end with a filled-in answer sheet, and all 80 answers agree with it. The third prints no key; 30 of its items are keyed in the Rathcenter chapter worksheets (`O-NET (<sitting>/n)`) and agree, and items 5 and 6 rest on the solver and its check. `sheet_digestion_onet_m6_sheets.py` compares both when it builds the records.
+- Knowledge: `sheet_digestion_onet_m6.py`; 12 items had no worksheet twin and are mapped by hand. No new units or generators.
+- Readings, also on the item: 2564/23 compares spread by the coefficient of variation, as the worksheet key does (s alone gives the reverse order), and prints x₅ where set 1 has 8 values; percentile and quartile places are k(n + 1)/100 and r(n + 1)/4.
+- The scanned O-NET papers in `secondary-6/` (`103073`, `27098`, `27103`, `7783`, `103128`, `103143`, `103154`) are still "new".

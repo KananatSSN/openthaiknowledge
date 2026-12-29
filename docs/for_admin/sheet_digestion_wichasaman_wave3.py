@@ -19,6 +19,8 @@ PAPERS = [  # (subject number, sitting) — 30 questions each
     ('1', 'ม.ค. 2556'), ('1', 'ม.ค. 2555'),
 ]
 
+COUNT = {}  # (subject number, sitting) -> questions, for papers that do not have 30
+
 
 def tag(k, sitting, n):
     return f'วิชาสามัญ คณิตศาสตร์ {k} ({sitting}/{n})'
@@ -200,7 +202,7 @@ def main():
 
     plan = []  # (unit id, tag)
     for k, sitting in PAPERS:
-        for n in range(1, 31):
+        for n in range(1, COUNT.get((k, sitting), 30) + 1):
             units = claimed_by.get(twin(k, sitting, n)) or [OWN[(k, sitting, n)]]
             plan += [(uid, tag(k, sitting, n)) for uid in units]
     stray = [key for key in OWN if claimed_by.get(twin(*key))]
