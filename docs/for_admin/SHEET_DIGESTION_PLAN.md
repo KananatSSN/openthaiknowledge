@@ -4297,3 +4297,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Reading, also on the item: Math 1 มี.ค. 2542/27 follows the key's 144, which tells the two mixed rooms apart; with rooms that are all alike it would be 72, also an option.
 - Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
 - Next in `secondary-6/`: `15385`–`15406` (Entrance, พ.ศ. 2520–2541).
+
+### 2026-12-30 — Entrance คณิตศาสตร์ กข., พ.ศ. 2540 and 2541
+
+- Two papers are green, 112 of 112 items, level `ม.6`: `entrance15385_math` (พ.ศ. 2541, 50 items, all with options) and `entrance15386_math` (พ.ศ. 2540, 62 items: 1–56 with options, then fill-in printed 1–6, counted on as 57–62). Both are the retyped PhetCH edition. Before ต.ค. 2541 there was one mathematics paper a year, คณิตศาสตร์ กข.
+- **Key**: both print one on the last page (from mathcenter.net). It agrees with the solvers on all 50 items of 2541 and on 59 of 62 of 2540.
+- The three others, each explained on its record: 2540/8 prints "west" where only "east" gives an option (option 2, as in the key); 2540/40 asks for an ellipse that is not among the options, and the key's option 1 has its axes the other way round; 2540/58 (part 3 no. 2) has the key 8, but the relation has 12 members, and 12 is recorded.
+- Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
+- Next in `secondary-6/`: `15387`–`15406` (Entrance, พ.ศ. 2520–2539).
