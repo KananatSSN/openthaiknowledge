@@ -118,6 +118,8 @@ def test_sheet_publication_manifest_is_frozen():
     "entrance15390_math": (47, 47, 0, 0),
     "entrance15391_math": (47, 47, 0, 0),
     "entrance15392_math": (47, 47, 0, 0),
+    "entrance15393_math": (47, 47, 0, 0),
+    "entrance15394_math": (47, 47, 0, 0),
         "posn2560_biology": (130, 130, 130, 0),
         "anet_2549_math": (35, 35, 0, 0),
         "anet_2550_math": (35, 35, 0, 0),
