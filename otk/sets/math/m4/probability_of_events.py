@@ -15,7 +15,7 @@ from random import Random
 from otk.core.provenance import Provenance
 from otk.core.registry import question_type
 from otk.kit import story as _story
-from otk.kit.math_problems import MathDraw, WordProblem
+from otk.kit.math_problems import ChoiceType, MathDraw, WordProblem
 from otk.sets._support.math_p4 import as_mixed
 
 PROVENANCE = Provenance("original")
@@ -58,6 +58,37 @@ class SampleSpaceM4(WordProblem):
             size = n * 2 ** coins
         return MathDraw("", str(size), prompt=f"{what} ปริภูมิตัวอย่างมีสมาชิกกี่ตัว",
                         distractors=_story.keep(size // 2, size + 2, size - 1, 2 * size, answer=size, lo=1)[:3])
+
+
+@question_type("math.random_experiment_m4", display_name={"th": "การทดลองสุ่มและผลลัพธ์ที่เป็นไปได้"},
+               level={"th": "ม.4"}, topic=_PROB_TOPIC)
+class RandomExperimentM4(ChoiceType):
+    """Which one is a random experiment, and which set is the sample space of a count."""
+
+    RANDOM = (
+        "ทอดลูกเต๋าหนึ่งลูกแล้วดูแต้มที่ได้", "โยนเหรียญสองเหรียญแล้วดูหน้าที่ขึ้น",
+        "หยิบลูกบอลหนึ่งลูกจากถุงที่มีหลายสีโดยไม่มอง", "จับสลากหนึ่งใบจากสลากหมายเลข 1 ถึง 20",
+        "หมุนวงล้อที่มีหลายสีแล้วดูสีที่หยุดตรงลูกศร", "สับไพ่หนึ่งสำรับแล้วเปิดไพ่ใบบนสุด",
+    )
+    CERTAIN = (
+        "นับจำนวนวันในหนึ่งสัปดาห์แล้วจดผลไว้", "หาผลบวกของมุมภายในของรูปสามเหลี่ยม",
+        "หยิบลูกบอลหนึ่งลูกจากถุงที่มีแต่ลูกบอลสีแดง", "คำนวณพื้นที่ของรูปสี่เหลี่ยมที่รู้ความยาวด้าน",
+        "ปล่อยก้อนหินจากมือแล้วดูว่าตกลงหรือลอยขึ้น", "หาเศษจากการหารจำนวนคู่จำนวนหนึ่งด้วย 2",
+        "นับจำนวนด้านของรูปหกเหลี่ยมที่วาดไว้แล้ว",
+    )
+
+    def compose(self, rng: Random):
+        if rng.random() < 0.5:
+            return "ข้อใดเป็นการทดลองสุ่ม", rng.choice(self.RANDOM), rng.sample(self.CERTAIN, 3)
+        n = rng.randint(2, 6)
+        what = rng.choice((f"โยนเหรียญ {n} เหรียญพร้อมกันหนึ่งครั้ง แล้วนับจำนวนเหรียญที่ขึ้นหัว",
+                           f"ทอดลูกเต๋า {n} ลูกพร้อมกันหนึ่งครั้ง แล้วนับจำนวนลูกที่ขึ้นแต้มคู่",
+                           f"สุ่มทำข้อสอบถูกผิด {n} ข้อ แล้วนับจำนวนข้อที่ทำถูก"))
+
+        def span(a, b):
+            return "{" + ", ".join(map(str, range(a, b + 1))) + "}"
+        # No hit at all is left out; the full count is left out; one more than there are.
+        return f"{what} เซตใดเป็นปริภูมิตัวอย่างของจำนวนที่นับได้", span(0, n), [span(1, n), span(0, n - 1), span(0, n + 1)]
 
 
 @question_type("math.event_probability_m4", display_name={"th": "ความน่าจะเป็นของเหตุการณ์จากการนับ"},

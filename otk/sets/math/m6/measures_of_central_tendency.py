@@ -133,6 +133,34 @@ class ChooseAverageM6(QuestionType):
 ChooseAverageM6.PROVENANCE = Provenance("original")
 
 
+@question_type("math.skew_from_averages_m6", display_name={"th": "ลักษณะการกระจายจากค่ากลางทั้งสาม"},
+               level={"th": "ม.6"}, topic="ค่ากลางของข้อมูล")
+class SkewFromAveragesM6(QuestionType):
+    """Mean, median and mode in order tell the side of the tail, and the other way round."""
+
+    LEFT, RIGHT, EVEN = "เบ้ทางซ้าย", "เบ้ทางขวา", "สมมาตร"
+    ORDERS = {
+        LEFT: "ค่าเฉลี่ยเลขคณิต < มัธยฐาน < ฐานนิยม",
+        RIGHT: "ฐานนิยม < มัธยฐาน < ค่าเฉลี่ยเลขคณิต",
+        EVEN: "ค่าเฉลี่ยเลขคณิต = มัธยฐาน = ฐานนิยม",
+    }
+
+    def build(self, rng: Random) -> GeneratedQuestion:
+        shape = rng.choice((self.LEFT, self.RIGHT, self.EVEN))
+        if rng.random() < 0.5:
+            # The mirrored order, the other shape, and the order with the median out of the middle.
+            wrong = [o for s, o in self.ORDERS.items() if s != shape] + ["มัธยฐาน < ค่าเฉลี่ยเลขคณิต < ฐานนิยม"]
+            return _text_q([text(f"เส้นโค้งความถี่ของข้อมูลชุดหนึ่งมียอดเดียวและมีลักษณะ{shape} "
+                                 "ค่ากลางของข้อมูลชุดนี้เรียงกันอย่างไร")], self.ORDERS[shape], wrong, self.topic)
+        middle, near, far = rng.randint(30, 70), rng.randint(2, 6), rng.randint(2, 6)
+        side = {self.LEFT: -1, self.RIGHT: 1, self.EVEN: 0}[shape]
+        mean_, mode_ = middle + side * near, middle - side * far
+        return _text_q([text(f"ข้อมูลชุดหนึ่งมีเส้นโค้งความถี่ยอดเดียว มีค่าเฉลี่ยเลขคณิต {mean_} มัธยฐาน {middle} "
+                             f"และฐานนิยม {mode_} การกระจายของข้อมูลมีลักษณะอย่างไร")], shape,
+                       [s for s in self.ORDERS if s != shape] + ["กระจายเท่ากันทุกค่า"], self.topic)
+SkewFromAveragesM6.PROVENANCE = Provenance("original")
+
+
 @question_type("math.mean_frequency_table_m6",
                display_name={"th": "ค่าเฉลี่ยเลขคณิตจากตารางแจกแจงความถี่"},
                level=M6, topic=_CENTRE_TOPIC)

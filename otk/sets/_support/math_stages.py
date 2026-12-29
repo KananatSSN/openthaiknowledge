@@ -845,7 +845,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
          "adjacent_colour_rows_m4", "digit_condition_numbers_m4", "integer_triples_count_m4"),
     ),
     (B, "ม.4", "ความน่าจะเป็นของเหตุการณ์"): (
-        ("sample_space_m4", "card_from_deck_m4", "at_least_one_head_m4"),
+        ("sample_space_m4", "card_from_deck_m4", "at_least_one_head_m4", "random_experiment_m4"),
         ("event_probability_m4", "exactly_k_heads_m4", "dice_total_above_m4", "together_probability_m4",
          "divisible_by_both_m4"),
         ("probability_by_choosing_m4", "one_of_each_m4"),
@@ -881,7 +881,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
     ),
     (B, "ม.6", "ค่ากลางของข้อมูล"): (
         ("choose_average_m6", "mean_frequency_table_m6", "mean_of_list_m6", "mode_of_list_m6"),
-        ("weighted_mean_m6", "median_even_list_m6"),
+        ("weighted_mean_m6", "median_even_list_m6", "skew_from_averages_m6"),
         ("median_mode_frequency_m6", "mean_word_m6", "stats_data_conditions_m6", "combined_mean_m6"),
     ),
     (B, "ม.6", "การวัดตำแหน่งข้อมูล"): (
@@ -909,7 +909,7 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
     ),
     (B, "ม.6", "สถิติประยุกต์"): (
         ("data_type_classify", "population_or_sample_m6", "primary_secondary_data_m6",
-         "discrete_or_continuous_m6", "descriptive_or_inferential_m6"),
+         "discrete_or_continuous_m6", "descriptive_or_inferential_m6", "statistics_steps_m6"),
         ("classify_data_type", "sampling_method_m6", "biased_survey_m6", "systematic_sampling_m6"),
         ("measurement_scale", "stratified_share_m6"),
     ),

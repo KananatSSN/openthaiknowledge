@@ -2,7 +2,7 @@
 
 # คณิตศาสตร์ (`math`)
 
-2,774 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
+2,777 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
 
 ## p1 — ป.1
 
@@ -179,7 +179,7 @@
 | [`logarithms`](m4/logarithms.py) | ลอการิทึม | ค เพิ่มเติม จำนวนและพีชคณิต 2 ม.4/3, ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.4/4 | 10 |
 | [`logic`](m4/logic.py) | ตรรกศาสตร์ | ค 1.1 ม.4/1, ค เพิ่มเติม จำนวนและพีชคณิต 1 ม.4/2 | 13 |
 | [`polynomial_division`](m4/polynomial_division.py) | การหารพหุนาม | ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.4/1 | 11 |
-| [`probability_of_events`](m4/probability_of_events.py) | ความน่าจะเป็นของเหตุการณ์ | ค 3.2 ม.4/2 | 10 |
+| [`probability_of_events`](m4/probability_of_events.py) | ความน่าจะเป็นของเหตุการณ์ | ค 3.2 ม.4/2 | 11 |
 | [`quadratic`](m4/quadratic.py) | เรนจ์ของฟังก์ชันกำลังสอง | ค เพิ่มเติม จำนวนและพีชคณิต 2 ม.4/2 | 10 |
 | [`quadratic_inequalities`](m4/quadratic_inequalities.py) | อสมการกำลังสอง | ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.4/1 | 10 |
 | [`rational_equations_and_inequalities`](m4/rational_equations_and_inequalities.py) | สมการและอสมการเศษส่วน | ค เพิ่มเติม จำนวนและพีชคณิต 3 ม.4/2 | 10 |
@@ -216,7 +216,7 @@
 
 | File | Unit | Indicators | Sets |
 |---|---|---|---:|
-| [`applied_statistics`](m6/applied_statistics.py) | สถิติประยุกต์ | ค 3.1 ม.6/1 | 11 |
+| [`applied_statistics`](m6/applied_statistics.py) | สถิติประยุกต์ | ค 3.1 ม.6/1 | 12 |
 | [`area_between_curves`](m6/area_between_curves.py) | พื้นที่ระหว่างเส้นโค้ง | ค เพิ่มเติม แคลคูลัส 1 ม.6/3 | 10 |
 | [`area_under_curves`](m6/area_under_curves.py) | พื้นที่ | ค เพิ่มเติม แคลคูลัส 1 ม.6/3 | 10 |
 | [`arithmetic_sequences`](m6/arithmetic_sequences.py) | ลำดับเลขคณิต | ค เพิ่มเติม จำนวนและพีชคณิต 2 ม.6/2, ค เพิ่มเติม จำนวนและพีชคณิต 2 ม.6/4 | 10 |
@@ -226,7 +226,7 @@
 | [`integration_by_parts`](m6/integration_by_parts.py) | อินทิเกรตทีละส่วน | ค เพิ่มเติม แคลคูลัส 1 ม.6/3 | 10 |
 | [`integration_by_substitution`](m6/integration_by_substitution.py) | อินทิเกรตโดยการแทนค่า | ค เพิ่มเติม แคลคูลัส 1 ม.6/3 | 10 |
 | [`limits`](m6/limits.py) | ลิมิต | ค เพิ่มเติม แคลคูลัส 1 ม.6/1, ค เพิ่มเติม จำนวนและพีชคณิต 2 ม.6/1 | 10 |
-| [`measures_of_central_tendency`](m6/measures_of_central_tendency.py) | ค่ากลางของข้อมูล | ค 3.1 ม.6/* | 10 |
+| [`measures_of_central_tendency`](m6/measures_of_central_tendency.py) | ค่ากลางของข้อมูล | ค 3.1 ม.6/* | 11 |
 | [`measures_of_dispersion`](m6/measures_of_dispersion.py) | การวัดการกระจาย | ค 3.1 ม.6/1 | 10 |
 | [`measures_of_position`](m6/measures_of_position.py) | การวัดตำแหน่งข้อมูล | ค 3.1 ม.6/1 | 10 |
 | [`probability_distributions`](m6/probability_distributions.py) | การแจกแจงความน่าจะเป็น | ค เพิ่มเติม สถิติและความน่าจะเป็น 1 ม.6/1 | 10 |

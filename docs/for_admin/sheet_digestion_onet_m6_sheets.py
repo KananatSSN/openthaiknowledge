@@ -6,7 +6,8 @@ digest, the solver's docstring (title) and the unit that claims the item's tag (
 
 ``PAPERS`` holds the filled-in answer sheets, read from their pages: at the end of the file itself, or for
 ``20012`` (a retyped copy without a key) at the end of the scan of the same paper, ``27098-O-NET-.6-2563-04-64.pdf``.
-The build stops if one of them, or one of the Rathcenter worksheets, disagrees with a solver.
+The three oldest papers have no key (``None``).
+The build stops if one of the answer sheets, or one of the Rathcenter worksheets, disagrees with a solver.
 
 Usage: ``python docs/for_admin/sheet_digestion_onet_m6_sheets.py``
 """
@@ -30,6 +31,10 @@ PAPERS = {
     27103: ('ก.พ. 2565', 2564, 'ท้ายเอกสาร (PDF หน้า 23–24)', '21543421414352332551', ['6', '16', '12', '0.1', '0.3']),
     7783: ('ปีการศึกษา 2568', 2568, 'ท้ายเอกสาร (PDF หน้า 21)', '-5153155515442544325',
            ['45', '3.5', '816', '100', '75']),
+    # no key in the bank: every answer rests on the solver and its separate check
+    103154: ('ก.พ. 2552', 2551, None, '', []),
+    103143: ('ก.พ. 2553', 2552, None, '', []),
+    103128: ('ก.พ. 2554', 2553, None, '', []),
 }
 EXTRA = {
     (103114, 12): 'ตัวเลือกเป็นรูป จึงบันทึกเป็นคำบรรยาย',
@@ -50,6 +55,18 @@ EXTRA = {
     (7783, 12): 'ใช้ตำแหน่ง k(n + 1)/100',
     (7783, 14): 'ใช้ตำแหน่งควอร์ไทล์ r(n + 1)/4',
     (7783, 17): 'ใช้ตำแหน่งควอร์ไทล์ r(n + 1)/4',
+    (103154, 6): 'โจทย์ถามข้อที่เป็นเท็จ คำตอบบันทึกเป็นหมายเลขตัวเลือก',
+    (103154, 22): 'ตัวเลือกเป็นรูปกราฟ คำตอบบันทึกเป็นหมายเลขตัวเลือก',
+    (103154, 31): 'ใช้ตำแหน่งเปอร์เซ็นไทล์ k(n + 1)/100 ได้ 15.6 ซึ่งใกล้ 15.7 ที่สุด',
+    (103154, 32): 'คำตอบมาจากการเทียบว่ารูปแบบใดจัดกลุ่มข้อมูลให้เห็นการกระจาย',
+    (103154, 34): 'คำตอบมาจากนิยาม: ความเชื่อไม่ใช่ข้อมูลที่ตรวจสอบได้',
+    (103143, 25): 'ขึ้นกับนิยาม: ตัวแก้ใช้ปริภูมิตัวอย่าง = เซตของผลลัพธ์ที่เป็นไปได้พอดี จึงได้ S เท่านั้น (ตัวเลือก 2) '
+                  'ถ้ายอมให้เซตที่มีผลลัพธ์ครบแต่มีตัวเกินเป็นปริภูมิตัวอย่างด้วย จะได้ S และ T (ตัวเลือก 1); ควรเทียบกับเฉลยของ สทศ. ถ้าพบ',
+    (103143, 36): 'คำตอบมาจากลำดับขั้นตอนของการใช้สถิติเพื่อตัดสินใจ',
+    (103128, 2): 'ตัวเลือกเป็นแผนภาพเวนน์ คำตอบบันทึกเป็นหมายเลขตัวเลือก',
+    (103128, 22): 'ตีความว่านักเรียนทั้ง 200 คนชอบอย่างน้อยหนึ่งอย่าง โจทย์ไม่ได้บอกไว้ และถ้าไม่ตีความเช่นนี้จะหาคำตอบไม่ได้',
+    (103128, 37): 'ส่วนเบี่ยงเบนมาตรฐานหารด้วย n (ถ้าหารด้วย n − 1 จะไม่มี x และ y ที่เป็นไปได้)',
+    (103128, 40): 'ใช้ตำแหน่งเปอร์เซ็นไทล์ k(n + 1)/100',
 }
 
 
@@ -76,6 +93,10 @@ def note(number, it, keys):
         good = it['answer'] == choices[key] if choices else (it['answer'] == key or float(it['answer']) == float(key))
         assert good, (it['tag'], it['answer'], key)
         return f'ตัวเลือก ({key}) {choices[key]}' if choices else key
+    extra = f'; {EXTRA[number, n]}' if (number, n) in EXTRA else ''
+    if pages is None:
+        assert n not in keys, (it['tag'], keys[n])
+        return 'ไม่มีเฉลยพิมพ์ในคลัง คำตอบมาจากตัวแก้และการตรวจแยก' + extra
     key = options[n - 1] if n <= len(options) else fill_in[n - len(options) - 1]
     if key == '-':                      # 2568/1 is three yes/no statements
         key = 'ไม่ใช่, ใช่, ใช่'
@@ -83,18 +104,18 @@ def note(number, it, keys):
     if n in keys:
         parts.append(f'ใบงาน Rathcenter "{keys[n][1]}" เฉลยว่า {same(keys[n][0])}')
     out = '; '.join([*parts, 'ตัวแก้ให้คำตอบเดียวกัน'])
-    return out + (f'; {EXTRA[number, n]}' if (number, n) in EXTRA else '')
+    return out + extra
 
 
 def build(number):
-    sitting, year, _, options, fill_in = PAPERS[number]
+    sitting, year, pages, options, fill_in = PAPERS[number]
     sheet_id = f'onet{number}_math'
     pdf, = (base.BANK / FOLDER).glob(f'{number}-*.pdf')
     rel = pdf.relative_to(base.BANK).as_posix()
     digest = json.loads((base.BANK / '_digest' / rel).with_suffix('.json').read_text())
     pkg = base.ROOT / 'otk' / 'sheets' / sheet_id
     topics, keys = base.topics_by_tag(), worksheet_keys(sitting)
-    assert len(options) + len(fill_in) == len(digest['items'])
+    assert pages is None or len(options) + len(fill_in) == len(digest['items'])
     items = []
     for it in digest['items']:
         n = it['number']
@@ -118,7 +139,7 @@ def build(number):
         'source_pdf': f'openthaiknowledge-bank/{rel}',
         'subject': 'คณิตศาสตร์',
         'level': 'ม.6',
-        'note': base.NOTE_FILL_IN,
+        'note': base.NOTE if all(it.get('choices') for it in digest['items']) else base.NOTE_FILL_IN,
         'items': items,
     }
     (pkg / 'sheet.json').write_text(json.dumps(sheet, ensure_ascii=False, indent=2) + '\n')

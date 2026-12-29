@@ -278,3 +278,31 @@ class DescriptiveOrInferentialM6(ChoiceType):
         rng.shuffle(kinds)
         (name, asked), (_, other) = kinds
         return f"ข้อใดเป็นการใช้{name}", rng.choice(asked), rng.sample(other, 3)
+
+
+@question_type("math.statistics_steps_m6", display_name={"th": "ขั้นตอนของการใช้สถิติเพื่อตัดสินใจ"}, level=LEVEL,
+               topic="สถิติประยุกต์")
+class StatisticsStepsM6(ChoiceType):
+    """Put the steps of a statistical decision in order: which comes first, which comes next."""
+    STEPS = (
+        "กำหนดปัญหาและข้อมูลที่จำเป็นต้องใช้",
+        "เลือกวิธีเก็บรวบรวมข้อมูลให้เหมาะสม",
+        "ลงมือเก็บรวบรวมข้อมูลจากแหล่งข้อมูล",
+        "วิเคราะห์ข้อมูลที่เก็บรวบรวมมาได้",
+        "นำผลการวิเคราะห์มาใช้ตัดสินใจ",
+    )
+    PLANS = (
+        "ร้านอาหารต้องการตัดสินใจว่าจะเพิ่มรายการอาหารใด",
+        "โรงเรียนต้องการวางแผนจัดรถรับส่งนักเรียน",
+        "เทศบาลต้องการตัดสินใจว่าจะสร้างสวนสาธารณะที่ใด",
+        "ห้องสมุดต้องการวางแผนเวลาเปิดและปิดให้เหมาะกับผู้ใช้",
+        "โรงพยาบาลต้องการวางแผนจำนวนเตียงผู้ป่วยในปีหน้า",
+    )
+
+    def compose(self, rng: Random):
+        at = rng.randrange(len(self.STEPS))
+        plan = f"{rng.choice(self.PLANS)} โดยใช้ข้อมูลทางสถิติซึ่งยังไม่มีอยู่"
+        ask = "ควรทำขั้นตอนใดก่อน" if at == 0 else f"เมื่อทำขั้นตอน “{self.STEPS[at - 1]}” เสร็จแล้ว ควรทำขั้นตอนใดต่อไป"
+        # Steps taken too early or done already.
+        wrong = [s for i, s in enumerate(self.STEPS) if i not in (at, at - 1)]
+        return f"{plan} {ask}", self.STEPS[at], rng.sample(wrong, 3)

@@ -4225,4 +4225,12 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - `27098-O-NET-.6-2563-04-64.pdf` is the original scan of the paper digested from `20012` (มี.ค. 2564). It is marked ignored, but its answer sheet confirms all 32 answers of `onet20012_math`, including items 5 and 6, which had no key before.
 - Knowledge: the same two scripts as above, `sheet_digestion_onet_m6.py` and `sheet_digestion_onet_m6_sheets.py`; 32 of the 90 items had no worksheet twin and are mapped by hand. One new unit, `math.logic.simple-proposition` (2568/3), with one new set, `math.simple_proposition_m4`.
 - Readings, also on the item: ก.พ. 2563/28 is the sample deviation (n − 1), which is the only one among the options; ก.พ. 2565/15 is the population deviation, as the answer sheet has it; 2568/1 lets A ⊂ B include A = B; the bars of ก.พ. 2565/25 are read off the scale.
-- Still "new" in `secondary-6/`: the O-NET papers `103154` (2551), `103143` (2552) and `103128` (2553), which have four options and no worksheet twins.
+- The O-NET papers `103154` (2551), `103143` (2552) and `103128` (2553) followed in the next entry.
+
+### 2026-12-29 — O-NET คณิตศาสตร์ ม.6, school years 2551–2553
+
+- Three papers are green, 120 of 120 items, level `ม.6`: `onet103154_math` (sat 21 ก.พ. 2552), `onet103143_math` (20 ก.พ. 2553) and `onet103128_math` (19 ก.พ. 2554, a scan), 40 items each. The options are four, not five. Fill-in items: none, 37–40 and 21–40.
+- **No key**: the files print none and the Rathcenter worksheets do not hold these sittings. Every answer rests on its solver and separate check; the record of each item says so.
+- One answer to compare if an official key turns up: ก.พ. 2553/25 asks which set is a sample space of the measured heights. Taken strictly (exactly the possible results) it is S only, option 2, as recorded; if a larger set also counts, it is S and T, option 1. A web search summary gave option 2 from one unofficial solution; that page could not be opened to confirm it.
+- Knowledge: the same two scripts as above; all 120 items are mapped by hand. Three new units, each with a new set: `math.stats.skew` (`math.skew_from_averages_m6`), `math.probability.random-experiment` (`math.random_experiment_m4`) and `math.stats.decision-process` (`math.statistics_steps_m6`).
+- Readings, also on the item: percentile place k(n + 1)/100; ก.พ. 2554/22 takes every student to like at least one of the three hobbies, which the paper does not say; ก.พ. 2554/37 is the population deviation, the only one with a solution; ก.พ. 2552/32 and 34 and ก.พ. 2553/36 are judged from definitions, not computed.
