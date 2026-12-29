@@ -73,6 +73,10 @@ def test_sheet_publication_manifest_is_frozen():
         "anet_2550_math": (35, 35, 0, 0),
         "anet_2551_math": (35, 35, 0, 0),
         "anet_2552_math": (35, 35, 0, 0),
+        "preolympiad30886_math": (100, 100, 0, 0),
+        "preolympiad30890_math": (80, 80, 0, 0),
+        "preolympiad30891_math": (80, 80, 0, 0),
+        "preolympiad30894_math": (80, 80, 0, 0),
         "samakhom_m6_2554_math": (35, 35, 0, 0),
         "samakhom_m6_2555_math": (35, 35, 0, 0),
         "samakhom_m6_2556_math": (35, 35, 0, 0),
@@ -584,4 +588,4 @@ def test_sheet_publication_manifest_is_frozen():
     # wave 2 one (colour rows), wave 3 two (digit conditions, squares adding to 0),
     # wave 4 two (roots of different index, sin x cos x), wave 5 two (integer triples,
     # remainder conditions), wave 6 one (powers equal to 1).
-    assert len(REGISTRY) == 6307
+    assert len(REGISTRY) == 6310
