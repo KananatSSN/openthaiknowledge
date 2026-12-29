@@ -4446,4 +4446,4 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten solvers, generators and knowledge units on DNA rows, Hardy-Weinberg balance, hormone receptors, gland triggers, thyroid tests, liver glycogen, erythropoietin, calcium in muscle, hydrostatic skeletons and joints.
 - Ten new plate families: `otk/pictures/summons_pictures.py` and `otk/pictures/mover_pictures.py`.
 - The paper is complete: 100 solvers, 100 generators, 100 knowledge units.
-- Targeted batch run for the wave; the full suite follows on this commit.
+- Full suite: 123,197 passed, 317 skipped, 1 failed (`tu3848_math` q29, the known local-only failure in an untouched maths sheet). Ruff clean.
