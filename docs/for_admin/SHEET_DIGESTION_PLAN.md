@@ -4305,3 +4305,12 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - The three others, each explained on its record: 2540/8 prints "west" where only "east" gives an option (option 2, as in the key); 2540/40 asks for an ellipse that is not among the options, and the key's option 1 has its axes the other way round; 2540/58 (part 3 no. 2) has the key 8, but the relation has 12 members, and 12 is recorded.
 - Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
 - Next in `secondary-6/`: `15387`–`15406` (Entrance, พ.ศ. 2520–2539).
+
+### 2026-12-30 — Entrance คณิตศาสตร์ กข., พ.ศ. 2538 and 2539
+
+- Two papers are green, 124 of 124 items, level `ม.6`: `entrance15387_math` (พ.ศ. 2539) and `entrance15388_math` (พ.ศ. 2538), 62 items each: 1–56 with options, then fill-in printed 1–6, counted on as 57–62. Both are the retyped PhetCH edition.
+- **Key**: both print one on PDF page 31. It agrees with the solvers on 61 of 62 items of 2539 and on 60 of 62 of 2538.
+- The three others, each explained on its record: 2539/29 has the key 25/16 where the ratio is 5/4; 2538/23 has the key 1 where the limit is 2; 2538/45 prints an integral from 0 that has no value, and the key's 2/3 is recorded.
+- Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
+- **Repaired**: the transcript parser takes every `(1)` at the start of a line as an option, so numbered statements in a stem were lost from the record (answers were not affected). In `15370`–`15372`, `15385` and `15386` (17 items) and in these two papers they are now written `ข้อความ 1: …`. Use that form when a stem numbers its statements.
+- Next in `secondary-6/`: `15389`–`15406` (Entrance, พ.ศ. 2520–2537).
