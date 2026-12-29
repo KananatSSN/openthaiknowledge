@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาทและอวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.poisons_at_a_synapse.procedure",
+      "kind": "procedure",
+      "title": "สารที่มีผลต่อไซแนปส์",
+      "statement": "cholinesterase สลาย acetylcholine ถ้าถูกยับยั้ง สารจะสะสมที่ไซแนปส์และกระตุ้นต่อเนื่อง ทำให้หัวใจเต้นช้าและน้ำลายมาก",
+      "steps": [
+        "หาว่าส่วนใดของไซแนปส์ถูกยับยั้ง",
+        "คิดว่าปริมาณสารสื่อประสาทเพิ่มหรือลด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 71
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q71"
+      ],
+      "note": "Recast on four drawn synapses."
+    }
+  ]
+}

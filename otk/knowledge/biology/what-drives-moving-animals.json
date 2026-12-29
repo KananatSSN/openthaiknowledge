@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเคลื่อนที่ของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_drives_moving_animals.procedure",
+      "kind": "procedure",
+      "title": "กลไกการเคลื่อนที่ของสัตว์",
+      "statement": "ไส้เดือนดินใช้กล้ามเนื้อวงสลับกับกล้ามเนื้อตามยาว ดาวทะเลใช้ระบบท่อน้ำ แมงกะพรุนหดขอบร่มพ่นน้ำ แมลงปอใช้กล้ามเนื้อที่ยึดกับปีก",
+      "steps": [
+        "หาส่วนที่หดตัวหรือเปลี่ยนรูป",
+        "ดูว่าแรงส่งไปยังน้ำ พื้น หรือปีก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 74
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q74"
+      ],
+      "note": "Option ก is arguable, as a jellyfish bell does have circular muscle fibres; ข is the textbook answer."
+    }
+  ]
+}

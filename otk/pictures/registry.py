@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import impulse_diagrams as impulse
+from otk.sets._support import gland_diagrams as gland
 from otk.sets._support import guard_diagrams as guard
 from otk.sets._support import filter_diagrams as filter_plates
 from otk.sets._support import fuel_diagrams as fuel
@@ -589,6 +591,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (filter_plates.WATER_PANELS, "filter_pictures:make_water_and_adh"),
     (filter_plates.EYE_PLATES, "filter_pictures:make_eye_parts"),
     (filter_plates.RECEPTOR_PANELS, "filter_pictures:make_receptor_cells"),
+    # synapses, nerve layouts, moving single cells, moving bodies and an insect's leg: impulse_pictures.py
+    (impulse.SYNAPSE_PANELS, "impulse_pictures:make_synapse_states"),
+    (impulse.LAYOUT_PANELS, "impulse_pictures:make_nerve_layouts"),
+    (impulse.SINGLE_CELL_PANELS, "impulse_pictures:make_protist_motion"),
+    (impulse.MOVER_PANELS, "impulse_pictures:make_moving_bodies"),
+    (impulse.LEG_PANELS, "impulse_pictures:make_leg_muscles"),
+    # the pituitary, glands close up, insulin at work, a testis and the uterus through a month: gland_pictures.py
+    (gland.PITUITARY_PLATES, "gland_pictures:make_pituitary_lobes"),
+    (gland.CLOSE_UP_PANELS, "gland_pictures:make_gland_close_ups"),
+    (gland.INSULIN_PANELS, "gland_pictures:make_insulin_states"),
+    (gland.TESTIS_PLATES, "gland_pictures:make_testis_layers"),
+    (gland.MONTH_PLATES, "gland_pictures:make_uterus_month"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

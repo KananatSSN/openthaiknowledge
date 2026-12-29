@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาทและอวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.nerve_plans_of_invertebrates.procedure",
+      "kind": "procedure",
+      "title": "ระบบประสาทของสัตว์ไม่มีกระดูกสันหลัง",
+      "statement": "ไฮดรามีร่างแหประสาท พลานาเรียมีเส้นประสาทแบบขั้นบันได กุ้งและไส้เดือนดินมีเส้นประสาทด้านท้อง หมึกมีสมองใหญ่",
+      "steps": [
+        "หาศูนย์กลางของระบบประสาท",
+        "ดูตำแหน่งและจำนวนเส้นประสาทหลัก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 72
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q72"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

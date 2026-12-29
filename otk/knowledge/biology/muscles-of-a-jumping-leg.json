@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเคลื่อนที่ของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.muscles_of_a_jumping_leg.procedure",
+      "kind": "procedure",
+      "title": "กล้ามเนื้อขาหลังของตั๊กแตน",
+      "statement": "เมื่อ extensor หดตัวและ flexor คลายตัว ขาเหยียดออก เมื่อสลับกันขางอเข้า",
+      "steps": [
+        "หากล้ามเนื้อที่หดตัว",
+        "ดูว่าดึงปลายขาออกหรือเข้า"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 75
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q75"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

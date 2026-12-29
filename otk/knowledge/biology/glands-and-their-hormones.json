@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.glands_and_their_hormones.procedure",
+      "kind": "procedure",
+      "title": "ต่อมไร้ท่อและหน้าที่ของฮอร์โมน",
+      "statement": "calcitonin จากไทรอยด์ลด Ca²⁺ ในเลือด ส่วน PTH จากพาราไทรอยด์เพิ่ม melatonin หลั่งในที่มืด epinephrine เร่งการสลายไกลโคเจน",
+      "steps": [
+        "ระบุต่อมจากตำแหน่ง",
+        "จับคู่ฮอร์โมนกับผล"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 77
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q77"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

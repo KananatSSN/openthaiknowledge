@@ -47,6 +47,12 @@ from otk.sets._support.guard_diagrams import (
 from otk.sets._support.filter_diagrams import (
     EXCRETORY_PANELS, EYE_PLATES, NEPHRON_PLATES, RECEPTOR_PANELS, WATER_PANELS,
 )
+from otk.sets._support.impulse_diagrams import (
+    LAYOUT_PANELS, LEG_PANELS, MOVER_PANELS, SINGLE_CELL_PANELS, SYNAPSE_PANELS,
+)
+from otk.sets._support.gland_diagrams import (
+    CLOSE_UP_PANELS, INSULIN_PANELS, MONTH_PLATES, PITUITARY_PLATES, TESTIS_PLATES,
+)
 from otk.sheets.posn2568_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -55,6 +61,7 @@ from otk.sheets.posn2568_biology import (
     q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
     q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
     q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
+    q71, q72, q73, q74, q75, q76, q77, q78, q79, q80,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1427,3 +1434,193 @@ class ReceptorCells(_Base):
             70, RECEPTOR_CELL_STEMS[case], spec, q70.solve(case=case, parts=spec.parts),
             "ดูสิ่งเร้าที่มาถึงเซลล์ เช่น แรง สารเคมี แสง หรือความร้อน",
             "ระบบประสาทและอวัยวะรับความรู้สึก", "ภาพเซลล์รับความรู้สึกสี่แบบ A ถึง D พร้อมสิ่งเร้า")
+
+
+SYNAPSE_STEMS = {
+    "poison": "ภาพแสดงไซแนปส์สี่แบบหลังกระแสประสาทมาถึง ภาพใดเกิดจากสาร organophosphate ซึ่งยับยั้ง cholinesterase",
+    "held": "ภาพแสดงไซแนปส์สี่แบบหลังกระแสประสาทมาถึง ภาพใดเกิดจากสารพิษที่ยับยั้งการหลั่งสารสื่อประสาท",
+    "plug": "ภาพแสดงไซแนปส์สี่แบบหลังกระแสประสาทมาถึง ภาพใดเกิดจากสารที่จับกับตัวรับแทนสารสื่อประสาท",
+    "well": "ภาพแสดงไซแนปส์สี่แบบหลังกระแสประสาทมาถึง ภาพใดคือไซแนปส์ที่ทำงานตามปกติ",
+}
+
+
+@question_type("biology.posn2568_q71", display_name={"th": "สารที่มีผลต่อไซแนปส์"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาทและอวัยวะรับความรู้สึก")
+class SynapseStates(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SYNAPSE_PANELS), rng.choice(tuple(SYNAPSE_STEMS))
+        return _panel(
+            71, SYNAPSE_STEMS[case], spec, q71.solve(case=case, parts=spec.parts),
+            "นับ ACh ในช่องไซแนปส์ แล้วดูว่าเอนไซม์และตัวรับทำงานหรือไม่",
+            "ระบบประสาทและอวัยวะรับความรู้สึก", "ภาพไซแนปส์สี่แบบ A ถึง D แสดง ACh ตัวรับ และ cholinesterase")
+
+
+LAYOUT_STEMS = {
+    "ladder": "ภาพแสดงระบบประสาทของสัตว์สี่ชนิด สีเหลืองคือเนื้อเยื่อประสาท ภาพใดมีเส้นประสาทขวางคล้ายขั้นบันได",
+    "net": "ภาพแสดงระบบประสาทของสัตว์สี่ชนิด สีเหลืองคือเนื้อเยื่อประสาท ภาพใดมีร่างแหประสาท และไม่มีสมอง",
+    "chain": "ภาพแสดงระบบประสาทของสัตว์สี่ชนิด สีเหลืองคือเนื้อเยื่อประสาท ภาพใดมีเส้นประสาทด้านท้องที่มีปมประสาทเรียงกัน",
+    "brain": "ภาพแสดงระบบประสาทของสัตว์สี่ชนิด สีเหลืองคือเนื้อเยื่อประสาท ภาพใดมีสมองขนาดใหญ่ และเส้นประสาทไปยังแมนเทิล",
+}
+
+
+@question_type("biology.posn2568_q72", display_name={"th": "ระบบประสาทของสัตว์ไม่มีกระดูกสันหลัง"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาทและอวัยวะรับความรู้สึก")
+class NerveLayouts(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LAYOUT_PANELS), rng.choice(tuple(LAYOUT_STEMS))
+        return _panel(
+            72, LAYOUT_STEMS[case], spec, q72.solve(case=case, parts=spec.parts),
+            "ดูการเรียงตัวของเนื้อเยื่อสีเหลือง ไม่ใช่รูปร่างของสัตว์",
+            "ระบบประสาทและอวัยวะรับความรู้สึก", "ภาพไฮดรา พลานาเรีย กุ้ง และหมึก A ถึง D พร้อมระบบประสาท")
+
+
+PROTIST_MOTION_STEMS = {
+    "none": "ภาพแสดงสิ่งมีชีวิตเซลล์เดียวสี่ชนิด ภาพใดไม่มีทั้งซิเลีย แฟลเจลลัม และซูโดโพเดียม",
+    "flow": "ภาพแสดงสิ่งมีชีวิตเซลล์เดียวสี่ชนิด ภาพใดเคลื่อนที่ด้วยการไหลของไซโทพลาซึม",
+    "whip": "ภาพแสดงสิ่งมีชีวิตเซลล์เดียวสี่ชนิด ภาพใดเคลื่อนที่ด้วยแฟลเจลลัม",
+    "hairs": "ภาพแสดงสิ่งมีชีวิตเซลล์เดียวสี่ชนิด ภาพใดเคลื่อนที่ด้วยซิเลีย",
+}
+
+
+@question_type("biology.posn2568_q73", display_name={"th": "โครงสร้างที่ใช้เคลื่อนที่ของเซลล์เดียว"},
+               level=LEVEL, subject=SUBJECT, topic="การเคลื่อนที่ของสิ่งมีชีวิต")
+class ProtistMotion(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SINGLE_CELL_PANELS), rng.choice(tuple(PROTIST_MOTION_STEMS))
+        return _panel(
+            73, PROTIST_MOTION_STEMS[case], spec, q73.solve(case=case, parts=spec.parts),
+            "ดูส่วนที่ยื่นออกจากผิวเซลล์ว่าเป็นเส้นสั้น เส้นยาว หรือก้อนไซโทพลาซึม",
+            "การเคลื่อนที่ของสิ่งมีชีวิต", "ภาพอะมีบา ยูกลีนา พารามีเซียม และไดอะตอม A ถึง D")
+
+
+MOVER_STEMS = {
+    "worm": "ภาพแสดงโครงสร้างที่สัตว์สี่ชนิดใช้ในการเคลื่อนที่ ภาพใดใช้กล้ามเนื้อวงและกล้ามเนื้อตามยาวหดตัวสลับกัน",
+    "feet": "ภาพแสดงโครงสร้างที่สัตว์สี่ชนิดใช้ในการเคลื่อนที่ ภาพใดใช้ระบบท่อน้ำและทิวบ์ฟีท",
+    "jet": "ภาพแสดงโครงสร้างที่สัตว์สี่ชนิดใช้ในการเคลื่อนที่ ภาพใดหดขอบร่มเพื่อพ่นน้ำออก",
+    "wing": "ภาพแสดงโครงสร้างที่สัตว์สี่ชนิดใช้ในการเคลื่อนที่ ภาพใดมีกล้ามเนื้อที่ยึดกับโคนปีกโดยตรง",
+}
+
+
+@question_type("biology.posn2568_q74", display_name={"th": "กลไกการเคลื่อนที่ของสัตว์"},
+               level=LEVEL, subject=SUBJECT, topic="การเคลื่อนที่ของสิ่งมีชีวิต")
+class MovingBodies(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MOVER_PANELS), rng.choice(tuple(MOVER_STEMS))
+        return _panel(
+            74, MOVER_STEMS[case], spec, q74.solve(case=case, parts=spec.parts),
+            "ดูลูกศรและส่วนที่เปลี่ยนรูปร่างขณะเคลื่อนที่",
+            "การเคลื่อนที่ของสิ่งมีชีวิต", "ภาพแมงกะพรุน ไส้เดือนดิน ดาวทะเล และส่วนอกของแมลงปอ A ถึง D")
+
+
+LEG_STEMS = {
+    "kick": "ภาพแสดงขาหลังของตั๊กแตนสี่แบบ กล้ามเนื้อ extensor อยู่ด้านบน และ flexor อยู่ด้านล่าง ภาพใดคือขาขณะเหยียดออกเพื่อกระโดด",
+    "fold": "ภาพแสดงขาหลังของตั๊กแตนสี่แบบ กล้ามเนื้อ extensor อยู่ด้านบน และ flexor อยู่ด้านล่าง ภาพใด flexor หดตัว แต่ extensor คลายตัว",
+    "load": "ภาพแสดงขาหลังของตั๊กแตนสี่แบบ กล้ามเนื้อ extensor อยู่ด้านบน และ flexor อยู่ด้านล่าง ภาพใดกล้ามเนื้อทั้งสองหดตัวพร้อมกัน เพื่อสะสมแรงก่อนกระโดด",
+    "loose": "ภาพแสดงขาหลังของตั๊กแตนสี่แบบ กล้ามเนื้อ extensor อยู่ด้านบน และ flexor อยู่ด้านล่าง ภาพใดกล้ามเนื้อทั้งสองคลายตัว",
+}
+
+
+@question_type("biology.posn2568_q75", display_name={"th": "กล้ามเนื้อขาหลังของตั๊กแตน"},
+               level=LEVEL, subject=SUBJECT, topic="การเคลื่อนที่ของสิ่งมีชีวิต")
+class LegMuscles(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LEG_PANELS), rng.choice(tuple(LEG_STEMS))
+        return _panel(
+            75, LEG_STEMS[case], spec, q75.solve(case=case, parts=spec.parts),
+            "กล้ามเนื้อสองมัดนี้ทำงานตรงข้ามกัน มัดที่หดตัวจะสั้นและหนา",
+            "การเคลื่อนที่ของสิ่งมีชีวิต", "ภาพขาหลังตั๊กแตนสี่แบบ A ถึง D สีแดงเข้มคือกล้ามเนื้อที่หดตัว")
+
+
+PITUITARY_STEMS = {
+    "front": "ภาพแสดงไฮโพทาลามัสและต่อมใต้สมอง หมายเลขใดหลั่ง FSH และ LH",
+    "back": "ภาพแสดงไฮโพทาลามัสและต่อมใต้สมอง หมายเลขใดปล่อย ADH และ oxytocin เข้าสู่เลือด",
+    "source": "ภาพแสดงไฮโพทาลามัสและต่อมใต้สมอง หมายเลขใดคือเซลล์ที่สร้าง ADH และ oxytocin",
+    "carry": "ภาพแสดงไฮโพทาลามัสและต่อมใต้สมอง หมายเลขใดนำฮอร์โมนประสาท ไปควบคุมต่อมใต้สมองส่วนหน้า",
+}
+
+
+@question_type("biology.posn2568_q76", display_name={"th": "ต่อมใต้สมองและไฮโพทาลามัส"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class PituitaryLobes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PITUITARY_PLATES), rng.choice(tuple(PITUITARY_STEMS))
+        return _numbered(
+            76, PITUITARY_STEMS[case], spec, q76.solve(case=case, parts=spec.parts),
+            "ส่วนหน้ารับคำสั่งทางหลอดเลือด ส่วนหลังเป็นปลายของเซลล์ประสาท",
+            "ระบบต่อมไร้ท่อ", "ภาพไฮโพทาลามัสและต่อมใต้สมองสองส่วน มีหมายเลข 1 ถึง 4")
+
+
+GLAND_CLOSE_UP_STEMS = {
+    "down": "ภาพแสดงต่อมไร้ท่อของคนสี่บริเวณ ภาพใดแสดงต่อมที่หลั่ง calcitonin ซึ่งลดระดับ Ca²⁺ ในเลือด",
+    "up": "ภาพแสดงต่อมไร้ท่อของคนสี่บริเวณ ภาพใดแสดงต่อมสีเหลืองที่เพิ่มระดับ Ca²⁺ ในเลือด",
+    "night": "ภาพแสดงต่อมไร้ท่อของคนสี่บริเวณ ภาพใดแสดงต่อมสีเหลืองที่หลั่ง melatonin มากในที่มืด",
+    "stress": "ภาพแสดงต่อมไร้ท่อของคนสี่บริเวณ ภาพใดแสดงต่อมสีเหลืองที่หลั่ง epinephrine ซึ่งเร่งการสลาย glycogen",
+}
+
+
+@question_type("biology.posn2568_q77", display_name={"th": "ต่อมไร้ท่อและหน้าที่ของฮอร์โมน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class GlandCloseUps(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CLOSE_UP_PANELS), rng.choice(tuple(GLAND_CLOSE_UP_STEMS))
+        return _panel(
+            77, GLAND_CLOSE_UP_STEMS[case], spec, q77.solve(case=case, parts=spec.parts),
+            "ใช้ตำแหน่งบอกชนิดของต่อม เช่น อยู่หน้าหลอดลม หลังไทรอยด์ ในสมอง หรือบนไต",
+            "ระบบต่อมไร้ท่อ", "ภาพต่อมไร้ท่อสี่แห่ง A ถึง D พร้อมอวัยวะข้างเคียง")
+
+
+INSULIN_STEMS = {
+    "resist": "ภาพแสดงเลือดกับเซลล์กล้ามเนื้อในสี่ภาวะ ภาพใดคือโรคเบาหวานแบบที่ 2 ซึ่งเซลล์ไม่ตอบสนองต่ออินซูลิน",
+    "lack": "ภาพแสดงเลือดกับเซลล์กล้ามเนื้อในสี่ภาวะ ภาพใดคือโรคเบาหวานแบบที่ 1 ซึ่งเกิดจากเบตาเซลล์ถูกทำลาย",
+    "meal": "ภาพแสดงเลือดกับเซลล์กล้ามเนื้อในสี่ภาวะ ภาพใดคือคนปกติหลังรับประทานอาหาร",
+    "hungry": "ภาพแสดงเลือดกับเซลล์กล้ามเนื้อในสี่ภาวะ ภาพใดคือคนปกติขณะอดอาหาร",
+}
+
+
+@question_type("biology.posn2568_q78", display_name={"th": "อินซูลินกับโรคเบาหวาน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class InsulinStates(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(INSULIN_PANELS), rng.choice(tuple(INSULIN_STEMS))
+        return _panel(
+            78, INSULIN_STEMS[case], spec, q78.solve(case=case, parts=spec.parts),
+            "ดูกลูโคสในเลือดก่อน ถ้าสูงให้ดูว่ามีอินซูลินหรือไม่",
+            "ระบบต่อมไร้ท่อ", "ภาพเลือดและเซลล์กล้ามเนื้อสี่ภาวะ A ถึง D แสดงอินซูลิน กลูโคส และตัวรับ")
+
+
+TESTIS_STEMS = {
+    "lh": "ภาพแสดงอัณฑะตัดตามขวาง หมายเลขใดคือเซลล์ที่มีตัวรับของ LH และสร้าง testosterone",
+    "nurse": "ภาพแสดงอัณฑะตัดตามขวาง หมายเลขใดคือเซลล์ที่ค้ำจุนเซลล์สืบพันธุ์ และตอบสนองต่อ FSH",
+    "halve": "ภาพแสดงอัณฑะตัดตามขวาง หมายเลขใดคือเซลล์ที่แบ่งแบบไมโอซิส",
+    "tail": "ภาพแสดงอัณฑะตัดตามขวาง หมายเลขใดคือเซลล์ที่มีแฟลเจลลัม",
+}
+
+
+@question_type("biology.posn2568_q79", display_name={"th": "เซลล์ในอัณฑะ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบสืบพันธุ์")
+class TestisLayers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TESTIS_PLATES), rng.choice(tuple(TESTIS_STEMS))
+        return _numbered(
+            79, TESTIS_STEMS[case], spec, q79.solve(case=case, parts=spec.parts),
+            "ไล่จากผนังหลอดสร้างอสุจิเข้าสู่กลางหลอด แล้วดูเซลล์ที่อยู่นอกหลอด",
+            "ระบบสืบพันธุ์", "ภาพตัดขวางหลอดสร้างอสุจิและเซลล์ระหว่างหลอด มีหมายเลข 1 ถึง 4")
+
+
+MONTH_STEMS = {
+    "surge": "ภาพแสดงรังไข่และผนังมดลูกในรอบเดือน 28 วัน หมายเลขใดเป็นช่วงที่ LH สูงที่สุด",
+    "yellow": "ภาพแสดงรังไข่และผนังมดลูกในรอบเดือน 28 วัน หมายเลขใดเป็นช่วงที่ progesterone สูงที่สุด",
+    "low": "ภาพแสดงรังไข่และผนังมดลูกในรอบเดือน 28 วัน หมายเลขใดเป็นช่วงที่ estrogen และ progesterone ต่ำ จนผนังมดลูกหลุดลอก",
+    "grow": "ภาพแสดงรังไข่และผนังมดลูกในรอบเดือน 28 วัน หมายเลขใดเป็นช่วงที่ estrogen จากฟอลลิเคิลทำให้ผนังมดลูกหนาขึ้น",
+}
+
+
+@question_type("biology.posn2568_q80", display_name={"th": "ฮอร์โมนกับผนังมดลูกในรอบเดือน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบสืบพันธุ์")
+class UterusMonth(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MONTH_PLATES), rng.choice(tuple(MONTH_STEMS))
+        return _numbered(
+            80, MONTH_STEMS[case], spec, q80.solve(case=case, parts=spec.parts),
+            "LH สูงสุดก่อนไข่ตก ส่วน progesterone มาจากคอร์ปัสลูเทียม",
+            "ระบบสืบพันธุ์", "ภาพรังไข่และผนังมดลูกตั้งแต่วันที่ 0 ถึง 28 มีหมายเลข 1 ถึง 4")

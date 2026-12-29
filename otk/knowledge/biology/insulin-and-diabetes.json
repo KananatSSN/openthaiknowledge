@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.insulin_and_diabetes.procedure",
+      "kind": "procedure",
+      "title": "อินซูลินกับโรคเบาหวาน",
+      "statement": "เบาหวานแบบที่ 1 ขาดอินซูลินเพราะเบตาเซลล์ถูกทำลาย แบบที่ 2 มีอินซูลินแต่เซลล์ไม่ตอบสนอง และพบมากกว่า",
+      "steps": [
+        "ดูระดับกลูโคสในเลือด",
+        "ดูปริมาณอินซูลินและการตอบสนองของเซลล์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 78
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q78"
+      ],
+      "note": "Recast on four drawn states."
+    }
+  ]
+}

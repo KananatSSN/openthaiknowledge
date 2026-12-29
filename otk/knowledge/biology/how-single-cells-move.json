@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเคลื่อนที่ของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.how_single_cells_move.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างที่ใช้เคลื่อนที่ของเซลล์เดียว",
+      "statement": "อะมีบาใช้ซูโดโพเดียม ยูกลีนาใช้แฟลเจลลัม พารามีเซียมใช้ซิเลีย ไดอะตอมไม่มีโครงสร้างเหล่านี้และมีผนังซิลิกา",
+      "steps": [
+        "ดูขอบเซลล์",
+        "จับคู่ส่วนที่ยื่นออกมากับวิธีเคลื่อนที่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 73
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q73"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

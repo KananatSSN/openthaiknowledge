@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบสืบพันธุ์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.hormones_and_the_uterus_lining.procedure",
+      "kind": "procedure",
+      "title": "ฮอร์โมนกับผนังมดลูกในรอบเดือน",
+      "statement": "LH สูงที่สุดก่อนไข่ตกราววันที่ 14 progesterone สูงที่สุดเมื่อคอร์ปัสลูเทียมเจริญเต็มที่ราววันที่ 21 ถ้าฮอร์โมนลดลงผนังมดลูกจะหลุดลอก",
+      "steps": [
+        "ดูระยะของรังไข่ในแต่ละวัน",
+        "จับคู่ฮอร์โมนกับโครงสร้างที่สร้าง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 80
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q80"
+      ],
+      "note": "Recast on an original chart with the ovary drawn above."
+    }
+  ]
+}

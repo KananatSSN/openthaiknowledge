@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบสืบพันธุ์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.cells_in_a_testis_section.procedure",
+      "kind": "procedure",
+      "title": "เซลล์ในอัณฑะ",
+      "statement": "เซลล์ระหว่างหลอดมีตัวรับ LH และสร้าง testosterone ผนังหลอดมีสเปอร์มาโทไซต์และเซลล์เซอร์โทลี กลางหลอดมีอสุจิ",
+      "steps": [
+        "แยกในหลอดกับนอกหลอด",
+        "จับคู่เซลล์กับฮอร์โมน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 79
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q79"
+      ],
+      "note": "Recast on an original section."
+    }
+  ]
+}

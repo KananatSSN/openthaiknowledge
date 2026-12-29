@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.two_lobes_of_the_pituitary.procedure",
+      "kind": "procedure",
+      "title": "ต่อมใต้สมองและไฮโพทาลามัส",
+      "statement": "ต่อมใต้สมองส่วนหน้าสร้างและหลั่ง FSH และ LH ส่วนหลังปล่อย ADH และ oxytocin ที่สร้างจากไฮโพทาลามัส",
+      "steps": [
+        "แยกส่วนหน้าและส่วนหลัง",
+        "ดูว่าส่วนใดสร้างเองและส่วนใดเพียงปล่อย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 76
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q76"
+      ],
+      "note": "Recast on an original diagram."
+    }
+  ]
+}
