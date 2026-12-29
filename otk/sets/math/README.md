@@ -2,7 +2,7 @@
 
 # คณิตศาสตร์ (`math`)
 
-2,769 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
+2,772 sets in 499 unit files, one folder per level and one file per curriculum unit. The keys of each file's sets are in [`../INDEX.md`](../INDEX.md).
 
 ## p1 — ป.1
 
@@ -119,7 +119,7 @@
 | [`integers`](m1/integers.py) | จำนวนเต็ม | ค 1.1 ม.1/* | 18 |
 | [`linear_equations`](m1/linear_equations.py) | สมการเชิงเส้น | ค 1.3 ม.1/* | 19 |
 | [`linear_graphs`](m1/linear_graphs.py) | กราฟความสัมพันธ์เชิงเส้น | ค 1.3 ม.1/2, ค 1.3 ม.1/3 | 19 |
-| [`prime_factorisation`](m1/prime_factorisation.py) | แยกตัวประกอบเฉพาะ | — | 6 |
+| [`prime_factorisation`](m1/prime_factorisation.py) | แยกตัวประกอบเฉพาะ | — | 7 |
 | [`ratio_and_proportion`](m1/ratio_and_proportion.py) | อัตราส่วนและสัดส่วน | ค 1.1 ม.1/3 | 16 |
 | [`rational_numbers`](m1/rational_numbers.py) | จำนวนตรรกยะ | ค 1.1 ม.1/* | 16 |
 | [`spatial_relationships`](m1/spatial_relationships.py) | มิติสัมพันธ์ของรูปเรขาคณิต | ค 2.2 ม.1/* | 15 |
@@ -148,7 +148,7 @@
 | [`basic_probability`](m3/basic_probability.py) | ความน่าจะเป็นเบื้องต้น | ค 3.2 ม.3/1 | 10 |
 | [`binomial_expansion`](m3/binomial_expansion.py) | กระจายทวินาม | ค 1.2 ม.3/* | 11 |
 | [`box_plots`](m3/box_plots.py) | สถิติ (แผนภาพกล่อง) | ค 3.1 ม.3/1 | 10 |
-| [`circles`](m3/circles.py) | วงกลม | ค 2.2 ม.3/3 | 12 |
+| [`circles`](m3/circles.py) | วงกลม | ค 2.2 ม.3/3 | 14 |
 | [`completing_the_square`](m3/completing_the_square.py) | กำลังสองสมบูรณ์ | ค 1.2 ม.3/* | 10 |
 | [`factorising`](m3/factorising.py) | แยกตัวประกอบ | ค 1.2 ม.3/* | 12 |
 | [`inequality`](m3/inequality.py) | อสมการเชิงเส้น | ค 1.3 ม.3/1 | 13 |

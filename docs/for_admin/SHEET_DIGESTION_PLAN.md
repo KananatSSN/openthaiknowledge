@@ -4272,3 +4272,20 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten new plate families: `otk/pictures/census_pictures.py` (skeletons, survival curves, yeast growth, an orchard's food chain, close partners) and `otk/pictures/habitat_pictures.py` (maps of spacing, a wetland's food ladder, forest fires, forest plots, biomes).
 - Q119 compares numbers of species only; the drawn questions also use evenness and say so.
 - Full suite: 117,307 passed, 310 skipped, 1 failed: `tu3848_math` q29 (singular matrix in its cross-check), an older failure in files this branch does not touch.
+
+### 2026-12-29 — วิชาสามัญ คณิตศาสตร์ 1/2, OneClickMath edition, wave 4: เม.ย. 2564 and มี.ค. 2565
+
+- The last three วิชาสามัญ papers in the bank's upper-secondary folder are green, 90 of 90 items, level `ม.6`: `wichasaman19980_math` (Math 1, เม.ย. 2564), `wichasaman19981_math` (Math 1, มี.ค. 2565) and `wichasaman19991_math` (Math 2, มี.ค. 2565). Items 1–25 have five options; 26–30 are fill-in.
+- These files print no answer key. 86 questions also stand in the Rathcenter chapter worksheets (`กสพท คณิต1/2 (…)`), and 85 have a usable key there; every one agrees. `sheet_digestion_wichasaman_sheets.py` compares them at build time and records the source in each item's note. The other five rest on the solver and its check alone: Math 1 เม.ย. 2564 item 6; Math 1 มี.ค. 2565 items 2 and 13; Math 2 มี.ค. 2565 items 13 and 14.
+- Knowledge: `sheet_digestion_wichasaman_wave4.py`. One new unit, `math.stats.data-types` (primary or secondary, quantitative or qualitative data), covered by existing sets. No new generators.
+- Readings named in docstrings: 2564/1 item 4 and 2565/1 item 20 use the printed normal table (`check` uses the exact distribution, with a wider `TOL`); 2564/1 item 29 is the population variance; 2564/1 item 30 asks for the smallest solution though only one exists; 2565/2 items 18 and 20 use quartile positions r(n + 1)/4.
+- The other วิชาสามัญ files still "new" (`19975`–`19979`, `19986`–`19990` and the `103…` scans) look like other editions of sittings already green; `4242564-2564.pdf` holds the เม.ย. 2564 Math 1 questions again.
+
+### 2026-12-29 — พรีโอลิมปิก คณิตศาสตร์, southern border provinces, 2565–2568
+
+- The four camp selection papers in the bank's upper-secondary folder are green, 340 of 340 items: `preolympiad30891_math` (2565, 80), `preolympiad30890_math` (2566, 80), `preolympiad30886_math` (2567, 100) and `preolympiad30894_math` (2568, 80). All items have four options (ก ข ค ง, written (1)–(4)). The content is ม.1–ม.3 with some ม.4–ม.5, so the sheets are filed as level `ม.3`.
+- No paper prints an answer key and no other sheet holds these questions: every answer rests on its solver, a separate check, and a second read of the transcript against the page.
+- Knowledge: `sheet_digestion_preolympiad.py` (one unit per question) and `sheet_digestion_preolympiad_sheets.py` (sheet records). Eleven new units in seven `preolympiad-*` files, mostly skills whose problem sets existed but had no unit.
+- New sets: `math.factorial_prime_power_m1` (2567/22), `math.incircle_right_triangle_m3` (2566/77, 2568/74; it also covers the older unit `math.entrance.incircle-right-triangle`) and `math.tangent_secant_length_m3` (2566/78). Checks: `test_math_bank_preolympiad.py`.
+- Defective questions, noted on the item: 2565/44, 2566/55 and 2568/20 have no fitting option; 2566/27 and 2568/42 have two; 2567/19 is not determined; 2568/19 has three wrong conclusions where one is asked for.
+- Readings chosen, also on the item: 2565/16, 2565/20, 2565/50, 2566/46, 2566/52, 2566/57, 2567/11, 2567/88, 2567/89, 2568/40, 2568/51.

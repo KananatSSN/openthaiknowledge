@@ -279,3 +279,27 @@ class RemainderConditionsM1(QuestionType):
             # The shortage left out or added; the three numbers multiplied.
             wrong = (m, m + r, a * b * c - r)
         return maths([text(stem)], str(ans), _nums(ans, *wrong, lo=1), self.topic)
+
+
+@question_type("math.factorial_prime_power_m1", display_name={"th": "กำลังของจำนวนเฉพาะในผลคูณ 1 × 2 × … × n"},
+               level={"th": "ม.1"}, topic="แยกตัวประกอบเฉพาะ")
+class FactorialPrimePowerM1(QuestionType):
+    """The greatest k with pᵏ dividing 1 × 2 × … × n is ⌊n/p⌋ + ⌊n/p²⌋ + ⌊n/p³⌋ + …"""
+    PROVENANCE = Provenance("adapted", sources=(
+        "openthaiknowledge-bank/mathematics/level/upper-secondary/30886-2567-6.pdf, ข้อ 22",))
+
+    def build(self, rng: Random) -> GeneratedQuestion:
+        while True:
+            p = rng.choice((2, 3, 5, 7))
+            n = rng.randint(3 * p * p // 2, 160)
+            counts = [n // p ** i for i in range(1, 8) if p ** i <= n]
+            answer = sum(counts)
+            # Only the multiples of p counted; the multiples of p² taken off instead of added; the multiples
+            # of p² counted twice more; the multiples of p² alone.
+            wrong = [counts[0], counts[0] - counts[1], counts[0] + 2 * counts[1], counts[1]]
+            wrong = [w for w in dict.fromkeys(wrong) if w != answer]
+            if len(wrong) >= 3:
+                break
+        stem = (f"กำหนดให้ N = 1 × 2 × 3 × … × {n} จำนวนเต็ม k ที่มากที่สุดที่ทำให้ {p} ยกกำลัง k หาร N ลงตัว "
+                "เท่ากับเท่าใด")
+        return maths([text(stem)], str(answer), _nums(answer, *rng.sample(wrong, 3), lo=1), self.topic)

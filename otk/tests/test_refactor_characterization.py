@@ -74,6 +74,10 @@ def test_sheet_publication_manifest_is_frozen():
         "anet_2550_math": (35, 35, 0, 0),
         "anet_2551_math": (35, 35, 0, 0),
         "anet_2552_math": (35, 35, 0, 0),
+        "preolympiad30886_math": (100, 100, 0, 0),
+        "preolympiad30890_math": (80, 80, 0, 0),
+        "preolympiad30891_math": (80, 80, 0, 0),
+        "preolympiad30894_math": (80, 80, 0, 0),
         "samakhom_m6_2554_math": (35, 35, 0, 0),
         "samakhom_m6_2555_math": (35, 35, 0, 0),
         "samakhom_m6_2556_math": (35, 35, 0, 0),
@@ -411,6 +415,9 @@ def test_sheet_publication_manifest_is_frozen():
         "sut73110_math": (34, 34, 0, 0),
         "sut73112_math": (22, 22, 0, 0),
         "sut73114_math": (37, 37, 0, 0),
+        "wichasaman19980_math": (30, 30, 0, 0),
+        "wichasaman19981_math": (30, 30, 0, 0),
+        "wichasaman19991_math": (30, 30, 0, 0),
         "wichasaman19995_math": (30, 30, 0, 0),
         "wichasaman19996_math": (30, 30, 0, 0),
         "wichasaman19997_math": (30, 30, 0, 0),
@@ -583,4 +590,4 @@ def test_sheet_publication_manifest_is_frozen():
     # wave 4 two (roots of different index, sin x cos x), wave 5 two (integer triples,
     # remainder conditions), wave 6 one (powers equal to 1).
     # POSN 2569 biology waves 1 to 12 add ten each.
-    assert len(REGISTRY) == 6427
+    assert len(REGISTRY) == 6430

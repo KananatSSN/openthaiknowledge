@@ -534,7 +534,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
     (B, "ม.1", "แยกตัวประกอบเฉพาะ"): (
         ("factor_tree_m1", "prime_factorization"),
         ("count_divisors",),
-        ("largest_prime_factor", "prime_factor_word_m1", "remainder_conditions_m1"),
+        ("largest_prime_factor", "prime_factor_word_m1", "remainder_conditions_m1",
+         "factorial_prime_power_m1"),
     ),
     (B, "ม.1", "จำนวนตรรกยะ"): (
         ("fraction_number_line_m1", "largest_rational",
@@ -796,7 +797,8 @@ MATH_STAGE_PATHS: dict[tuple[str, str, str], Path] = {
         ("central_inscribed_angle", "inscribed_angle_semicircle", "inscribed_from_central_m3",
          "angles_same_arc_m3"),
         ("cyclic_quadrilateral", "circle_angle_picture_m3", "two_tangents_m3"),
-        ("tangent_picture_m3", "tangent_length_m3", "chord_from_distance_m3", "tangent_chord_angle_m3", "square_circle_radius_m3"),
+        ("tangent_picture_m3", "tangent_length_m3", "chord_from_distance_m3", "tangent_chord_angle_m3", "square_circle_radius_m3",
+         "incircle_right_triangle_m3", "tangent_secant_length_m3"),
     ),
     (B, "ม.3", "พื้นที่ผิวและปริมาตร"): (
         ("pyramid_volume_m3", "cone_volume", "square_pyramid_volume_m3"),
