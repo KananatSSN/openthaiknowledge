@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.first_to_live_on_bare_rock.procedure",
+      "kind": "procedure",
+      "title": "การเปลี่ยนแปลงแทนที่แบบปฐมภูมิ",
+      "statement": "สิ่งมีชีวิตกลุ่มแรก เช่น ไลเคน อยู่บนหินที่ไม่มีดินได้ ช่วยให้หินผุกร่อนและเกิดดิน จนพืชอื่นเข้ามาแทนที่",
+      "steps": [
+        "ดูชั้นดิน",
+        "ดูความสูงของพืช",
+        "เรียงลำดับ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 78
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q78"
+      ],
+      "note": "Real successions take hundreds of years and need not end the same way."
+    }
+  ]
+}

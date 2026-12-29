@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.percent_growth_of_a_deer_herd.procedure",
+      "kind": "procedure",
+      "title": "อัตราการเติบโตของประชากร",
+      "statement": "อัตราการเติบโตเท่ากับจำนวนเกิดลบจำนวนตาย หารด้วยจำนวนเริ่มต้น คูณ 100 ถ้าเกิด 10 ตาย 5 จาก 500 ตัว จะได้ร้อยละ 1",
+      "steps": [
+        "หาจำนวนเกิดลบตาย",
+        "หารด้วยจำนวนเริ่มต้น",
+        "คูณ 100"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 73
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q73"
+      ],
+      "note": "No deer move on or off the island."
+    }
+  ]
+}

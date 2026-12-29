@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import glade_diagrams as glade
+from otk.sets._support import ledger_diagrams as ledger
 from otk.sets._support import hatch_diagrams as hatch
 from otk.sets._support import parch_diagrams as parch
 from otk.sets._support import amplify_diagrams as amplify
@@ -869,6 +871,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (parch.PORE_PANELS, "parch_pictures:make_guard_cell_states"),
     (parch.WALL_PLATES, "parch_pictures:make_root_water_walls"),
     (parch.APHID_PLATES, "parch_pictures:make_aphid_meal"),
+    # animals that meet, ways to make food, food lines, roles, look-alikes, bare rock and lessons: glade_pictures.py
+    (glade.MEETING_PANELS, "glade_pictures:make_who_meets_whom"),
+    (glade.FEEDER_PANELS, "glade_pictures:make_self_feeders"),
+    (glade.CHAIN_PANELS, "glade_pictures:make_food_lines"),
+    (glade.ROLE_PANELS, "glade_pictures:make_four_roles"),
+    (glade.LOOK_PANELS, "glade_pictures:make_look_alikes"),
+    (glade.ROCK_PANELS, "glade_pictures:make_bare_rock_years"),
+    (glade.LESSON_PANELS, "glade_pictures:make_bird_lessons"),
+    # the ovary, herds on islands and pea seeds: ledger_pictures.py
+    (ledger.OVARY_PLATES, "ledger_pictures:make_ovary_tour"),
+    (ledger.HERD_PANELS, "ledger_pictures:make_island_deer"),
+    (ledger.PEA_PANELS, "ledger_pictures:make_two_trait_peas"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

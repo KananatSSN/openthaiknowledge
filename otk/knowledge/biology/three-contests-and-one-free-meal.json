@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.three_contests_and_one_free_meal.procedure",
+      "kind": "procedure",
+      "title": "ความสัมพันธ์ระหว่างสิ่งมีชีวิต",
+      "statement": "การแก่งแย่งเกิดเมื่อสิ่งมีชีวิตต้องการทรัพยากรเดียวกันที่มีจำกัด ทั้งในสปีชีส์เดียวกันและต่างสปีชีส์ การกินซากที่เหลือเป็นภาวะอิงอาศัย",
+      "steps": [
+        "ดูว่าเป็นสปีชีส์เดียวกันหรือไม่",
+        "หาสิ่งที่ต้องการ",
+        "ดูว่าใครเสียประโยชน์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 72
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q72"
+      ],
+      "note": "A vulture stands in for the paper's wild dogs."
+    }
+  ]
+}

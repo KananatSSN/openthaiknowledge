@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import glade_diagrams as glade
+from otk.sets._support import ledger_diagrams as ledger
 from otk.sets._support import hatch_diagrams as hatch
 from otk.sets._support import parch_diagrams as parch
 from otk.sets._support import amplify_diagrams as amplify
@@ -25,7 +27,7 @@ from otk.sets._support import border_diagrams as border
 from otk.sets._support import ferment_diagrams as ferment
 from otk.sets.biology.olympiad import posn2565 as sets
 
-NUMBERS = tuple(range(1, 71))
+NUMBERS = tuple(range(1, 81))
 FAMILIES = (border.DUTY_PANELS, border.MOLECULE_PLATES, border.DOOR_PANELS,
             border.SUGAR_PANELS, border.WAY_PANELS, ferment.LOOP_PLATES,
             ferment.FOUND_PANELS, ferment.FUEL_PANELS, ferment.COLCHICINE_PANELS,
@@ -53,7 +55,11 @@ FAMILIES = (border.DUTY_PANELS, border.MOLECULE_PLATES, border.DOOR_PANELS,
             hatch.EGG_PANELS, hatch.SPERM_PLATES, hatch.FROG_PANELS,
             hatch.HELP_PANELS, hatch.EMBRYO_PANELS, hatch.GERM_PLATES,
             hatch.COUNT_PANELS, parch.PORE_PANELS, parch.WALL_PLATES,
-            parch.APHID_PLATES)
+            parch.APHID_PLATES,
+            glade.MEETING_PANELS, glade.FEEDER_PANELS, glade.CHAIN_PANELS,
+            glade.ROLE_PANELS, glade.LOOK_PANELS, glade.ROCK_PANELS,
+            glade.LESSON_PANELS, ledger.OVARY_PLATES, ledger.HERD_PANELS,
+            ledger.PEA_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.DUTY_STEMS, 2: sets.MOLECULE_STEMS, 3: sets.LOOP_STEMS,
@@ -83,7 +89,11 @@ PANEL_STEMS = {1: sets.DUTY_STEMS, 2: sets.MOLECULE_STEMS, 3: sets.LOOP_STEMS,
                61: sets.PORE_STEMS, 62: sets.WALL_STEMS, 63: sets.APHID_STEMS,
                64: sets.EGG_STEMS, 65: sets.SPERM_STEMS, 66: sets.FROG_STEMS,
                67: sets.HELP_STEMS, 68: sets.EMBRYO_STEMS, 69: sets.GERM_STEMS,
-               70: sets.COUNT_STEMS}
+               70: sets.COUNT_STEMS,
+               71: sets.OVARY_STEMS, 72: sets.MEETING_STEMS, 73: sets.HERD_STEMS,
+               74: sets.FEEDER_STEMS, 75: sets.CHAIN_STEMS, 76: sets.ROLE_STEMS,
+               77: sets.LOOK_STEMS, 78: sets.ROCK_STEMS, 79: sets.LESSON_STEMS,
+               80: sets.PEA_STEMS}
 
 
 def solver(n):
@@ -327,3 +337,29 @@ def test_the_hatch_and_parch_plates_draw_what_the_solvers_say():
     assert solver(68).FACTS == hatch.EMBRYOS
     assert solver(69).FACTS == hatch.LAYERS
     assert solver(70).FACTS == hatch.COUNTS
+    assert shown(71) == "yellow"  # ง
+    assert shown(72) == "leftovers"  # ข
+    assert shown(73) == "slow"  # ค
+    assert shown(74) == "leaf"  # ก
+    assert shown(75) == "litter"  # ง
+    assert shown(76) == "mosquito"  # ก
+    assert shown(77) == "many_bad"  # ข
+    assert shown(78) == "lichen"  # ง
+    assert shown(79) == "sticks"  # ง
+    assert shown(80) == "like_neither"  # ง
+    assert solver(73).paper() == ["ค"]
+    assert solver(80).paper() == ["ง"]
+
+
+def test_the_glade_and_ledger_plates_draw_what_the_solvers_say():
+    assert solver(71).FACTS == ledger.OVARY
+    assert solver(72).FACTS == glade.MEETINGS
+    assert solver(73).FACTS == ledger.HERDS
+    assert all(solver(73).rate(h) == ledger.growth(n) for n, h in ledger.HERDS.items())
+    assert solver(74).FACTS == glade.FEEDERS
+    assert solver(75).FACTS == glade.CHAINS
+    assert solver(76).FACTS == glade.ROLES
+    assert solver(77).FACTS == glade.LOOKS
+    assert solver(78).FACTS == glade.ROCK
+    assert solver(79).FACTS == glade.LESSONS
+    assert solver(80).FACTS == ledger.PEAS

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.young_that_look_like_neither_parent.procedure",
+      "kind": "procedure",
+      "title": "ลูกรุ่นแรกจากพ่อแม่พันธุ์แท้",
+      "statement": "พ่อแม่พันธุ์แท้ให้ลูกแบบเดียวกันทั้งหมดเสมอ เมื่อพิจารณาลักษณะเดียว ลูกเหมือนพ่อหรือแม่ แต่เมื่อพิจารณาสองลักษณะ ลูกอาจไม่เหมือนต้นใดเลย",
+      "steps": [
+        "ดูลักษณะของพ่อแม่",
+        "ดูลักษณะของลูก",
+        "เทียบทั้งสีและผิว"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 80
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q80"
+      ],
+      "note": "Six seeds stand for many."
+    }
+  ]
+}

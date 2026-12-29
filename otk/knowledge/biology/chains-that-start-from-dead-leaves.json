@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.chains_that_start_from_dead_leaves.procedure",
+      "kind": "procedure",
+      "title": "โซ่อาหารแบบดีไทรทัส",
+      "statement": "โซ่อาหารแบบดีไทรทัสเริ่มจากซากหรือเศษอินทรีย์ แล้วส่งต่อไปยังสัตว์กินซาก เช่น ไส้เดือนหรือแมลงหางดีด",
+      "steps": [
+        "หาจุดเริ่มต้น",
+        "ดูว่าเป็นซากหรือไม่",
+        "ไล่ตามลูกศร"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 75
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q75"
+      ],
+      "note": "An earthworm stands in for the paper's springtail."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พฤติกรรมของสัตว์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.a_copy_is_safest_when_it_is_rare.procedure",
+      "kind": "procedure",
+      "title": "การเลียนแบบแบบเบตส์",
+      "statement": "การเลียนแบบแบบเบตส์ได้ผลดีเมื่อตัวต้นแบบที่มีรสแย่มีจำนวนมากกว่าตัวเลียนแบบ เพราะนกจะเจอรสแย่บ่อยจนเลี่ยงลวดลายนั้น",
+      "steps": [
+        "นับจุดสีแดง",
+        "นับจุดสีเขียว",
+        "เทียบจำนวน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 77
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q77"
+      ],
+      "note": "Dots mark taste for the reader; birds cannot see it."
+    }
+  ]
+}

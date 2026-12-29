@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.one_insect_with_three_roles.procedure",
+      "kind": "procedure",
+      "title": "โฮสต์ ปรสิต และพาหะ",
+      "statement": "ยุงก้นปล่องเป็นปรสิตเพราะดูดเลือด เป็นโฮสต์ของเชื้อมาลาเรีย และเป็นพาหะนำเชื้อไปสู่คน",
+      "steps": [
+        "ถามว่ากินใคร",
+        "ถามว่ามีใครอยู่ในตัว",
+        "ถามว่านำเชื้อไปหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 76
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q76"
+      ],
+      "note": "Malaria cells and fluke cysts are drawn far larger than life."
+    }
+  ]
+}

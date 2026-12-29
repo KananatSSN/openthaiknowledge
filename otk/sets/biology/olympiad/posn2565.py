@@ -47,6 +47,12 @@ from otk.sets._support.hatch_diagrams import (
 from otk.sets._support.parch_diagrams import (
     APHID_PLATES, PORE_PANELS, WALL_PLATES,
 )
+from otk.sets._support.glade_diagrams import (
+    CHAIN_PANELS, FEEDER_PANELS, LESSON_PANELS, LOOK_PANELS, MEETING_PANELS, ROCK_PANELS, ROLE_PANELS,
+)
+from otk.sets._support.ledger_diagrams import (
+    HERD_PANELS, OVARY_PLATES, PEA_PANELS,
+)
 from otk.sheets.posn2565_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -55,6 +61,7 @@ from otk.sheets.posn2565_biology import (
     q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
     q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
     q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
+    q71, q72, q73, q74, q75, q76, q77, q78, q79, q80,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1427,3 +1434,193 @@ class DnaHistograms(_Base):
             70, COUNT_STEMS[case], spec, q70.solve(case=case, parts=spec.parts),
             "สเปอร์มาทิดและสเปิร์มมีดีเอ็นเอ C เซลล์ร่างกายมี 2C สเปอร์มาโทไซต์ระยะแรกมี 4C",
             "การสืบพันธุ์และฮอร์โมน", "กราฟปริมาณดีเอ็นเอสี่กราฟ A ถึง D")
+
+
+OVARY_STEMS = {
+    "body": "ภาพแสดงโครงสร้างภายในรังไข่ หมายเลขใดสร้างโพรเจสเทอโรน และคงอยู่ได้นานขึ้นเมื่อมีฮอร์โมน hCG",
+    "scar": "ภาพแสดงโครงสร้างภายในรังไข่ หมายเลขใดคือคอร์ปัสแอลบิแคนส์ ซึ่งเหลืออยู่เมื่อไม่มีการตั้งครรภ์",
+    "ripe": "ภาพแสดงโครงสร้างภายในรังไข่ หมายเลขใดคือฟอลลิเคิลที่พร้อมตกไข่",
+    "small": "ภาพแสดงโครงสร้างภายในรังไข่ หมายเลขใดคือฟอลลิเคิลระยะแรก",
+}
+
+
+@question_type("biology.posn2565_q71", display_name={"th": "โครงสร้างในรังไข่กับฮอร์โมน"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์และฮอร์โมน")
+class OvaryTour(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(OVARY_PLATES), rng.choice(tuple(OVARY_STEMS))
+        return _numbered(
+            71, OVARY_STEMS[case], spec, q71.solve(case=case, parts=spec.parts),
+            "ฟอลลิเคิลโตขึ้น ตกไข่ กลายเป็นคอร์ปัสลูเทียม แล้วเหลือเป็นแผลสีขาว",
+            "การสืบพันธุ์และฮอร์โมน", "ภาพโครงสร้างภายในรังไข่ มีหมายเลข 1 ถึง 4")
+
+
+MEETING_STEMS = {
+    "free": "ภาพแสดงความสัมพันธ์ระหว่างสัตว์สี่ภาพ ภาพใดไม่ใช่การแก่งแย่ง แต่ฝ่ายหนึ่งได้ประโยชน์โดยอีกฝ่ายไม่เสียประโยชน์",
+    "mates": "ภาพแสดงความสัมพันธ์ระหว่างสัตว์สี่ภาพ ภาพใดคือการแก่งแย่งคู่ผสมพันธุ์ภายในสปีชีส์เดียวกัน",
+    "food": "ภาพแสดงความสัมพันธ์ระหว่างสัตว์สี่ภาพ ภาพใดคือการแก่งแย่งอาหารระหว่างสัตว์ต่างสปีชีส์",
+    "nest": "ภาพแสดงความสัมพันธ์ระหว่างสัตว์สี่ภาพ ภาพใดคือการแก่งแย่งที่ทำรังภายในสปีชีส์เดียวกัน",
+}
+
+
+@question_type("biology.posn2565_q72", display_name={"th": "ความสัมพันธ์ระหว่างสิ่งมีชีวิต"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class WhoMeetsWhom(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MEETING_PANELS), rng.choice(tuple(MEETING_STEMS))
+        return _panel(
+            72, MEETING_STEMS[case], spec, q72.solve(case=case, parts=spec.parts),
+            "ถามว่าทั้งสองฝ่ายต้องการสิ่งเดียวกันหรือไม่",
+            "ระบบนิเวศ", "ภาพความสัมพันธ์ระหว่างสัตว์สี่ภาพ A ถึง D")
+
+
+HERD_STEMS = {
+    "one": "ภาพแสดงประชากรกวางบนเกาะสี่แห่งในเวลา 1 ปี ภาพใดมีอัตราการเติบโตของประชากรร้อยละ 1 ต่อปี",
+    "three": "ภาพแสดงประชากรกวางบนเกาะสี่แห่งในเวลา 1 ปี ภาพใดมีอัตราการเติบโตของประชากรร้อยละ 3 ต่อปี",
+    "zero": "ภาพแสดงประชากรกวางบนเกาะสี่แห่งในเวลา 1 ปี ภาพใดมีจำนวนประชากรคงที่",
+    "minus": "ภาพแสดงประชากรกวางบนเกาะสี่แห่งในเวลา 1 ปี ภาพใดมีจำนวนประชากรลดลง",
+}
+
+
+@question_type("biology.posn2565_q73", display_name={"th": "อัตราการเติบโตของประชากร"},
+               level=LEVEL, subject=SUBJECT, topic="ประชากร")
+class IslandDeer(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(HERD_PANELS), rng.choice(tuple(HERD_STEMS))
+        return _panel(
+            73, HERD_STEMS[case], spec, q73.solve(case=case, parts=spec.parts),
+            "(เกิด − ตาย) ÷ จำนวนเริ่มต้น × 100",
+            "ประชากร", "ภาพประชากรกวางสี่เกาะ A ถึง D")
+
+
+FEEDER_STEMS = {
+    "oxygen": "ภาพแสดงการได้อาหารของสิ่งมีชีวิตสี่ชนิด ภาพใดคือผู้ผลิตที่ปล่อยแก๊สออกซิเจน",
+    "no_oxygen": "ภาพแสดงการได้อาหารของสิ่งมีชีวิตสี่ชนิด ภาพใดคือผู้ผลิตที่ใช้แสง แต่ไม่ปล่อยแก๊สออกซิเจน",
+    "chemo": "ภาพแสดงการได้อาหารของสิ่งมีชีวิตสี่ชนิด ภาพใดได้พลังงานจากการออกซิไดซ์สารอนินทรีย์ โดยไม่ใช้แสง",
+    "eater": "ภาพแสดงการได้อาหารของสิ่งมีชีวิตสี่ชนิด ภาพใดไม่ใช่ผู้ผลิต เพราะต้องย่อยสารอินทรีย์จากสิ่งมีชีวิตอื่น",
+}
+
+
+@question_type("biology.posn2565_q74", display_name={"th": "ผู้ผลิตและออโตโทรฟ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class SelfFeeders(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FEEDER_PANELS), rng.choice(tuple(FEEDER_STEMS))
+        return _panel(
+            74, FEEDER_STEMS[case], spec, q74.solve(case=case, parts=spec.parts),
+            "ถามว่าพลังงานมาจากแสง สารอนินทรีย์ หรือสารอินทรีย์",
+            "ระบบนิเวศ", "ภาพการได้อาหารของสิ่งมีชีวิตสี่ชนิด A ถึง D")
+
+
+CHAIN_STEMS = {
+    "detritus": "ภาพแสดงโซ่อาหารสี่สาย ภาพใดคือโซ่อาหารแบบดีไทรทัส",
+    "grazing": "ภาพแสดงโซ่อาหารสี่สาย ภาพใดเริ่มจากแมลงกินใบหญ้าสด",
+    "water": "ภาพแสดงโซ่อาหารสี่สาย ภาพใดเริ่มจากแพลงก์ตอนพืชในน้ำ",
+    "seed": "ภาพแสดงโซ่อาหารสี่สาย ภาพใดเริ่มจากสัตว์ที่กินเมล็ดพืช",
+}
+
+
+@question_type("biology.posn2565_q75", display_name={"th": "โซ่อาหารแบบดีไทรทัส"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class FoodLines(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CHAIN_PANELS), rng.choice(tuple(CHAIN_STEMS))
+        return _panel(
+            75, CHAIN_STEMS[case], spec, q75.solve(case=case, parts=spec.parts),
+            "ดูว่าจุดเริ่มต้นมีชีวิตอยู่หรือตายแล้ว",
+            "ระบบนิเวศ", "ภาพโซ่อาหารสี่สาย A ถึง D")
+
+
+ROLE_STEMS = {
+    "all": "ภาพแสดงสิ่งมีชีวิตสี่ชนิด ภาพใดเป็นได้ทั้งโฮสต์ ปรสิต และพาหะ",
+    "inside": "ภาพแสดงสิ่งมีชีวิตสี่ชนิด ภาพใดเป็นปรสิตภายในที่ไม่ได้เป็นพาหะนำเชื้อ",
+    "carrier": "ภาพแสดงสิ่งมีชีวิตสี่ชนิด ภาพใดเป็นโฮสต์กึ่งกลางของพยาธิใบไม้ตับ แต่ไม่ได้เป็นปรสิต",
+    "nest": "ภาพแสดงสิ่งมีชีวิตสี่ชนิด ภาพใดคือปรสิตที่ให้นกชนิดอื่นเลี้ยงลูกแทน",
+}
+
+
+@question_type("biology.posn2565_q76", display_name={"th": "โฮสต์ ปรสิต และพาหะ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class FourRoles(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ROLE_PANELS), rng.choice(tuple(ROLE_STEMS))
+        return _panel(
+            76, ROLE_STEMS[case], spec, q76.solve(case=case, parts=spec.parts),
+            "ยุงดูดเลือดคน มีเชื้อมาลาเรียอยู่ในตัว และนำเชื้อไปสู่คนอื่น",
+            "ระบบนิเวศ", "ภาพสิ่งมีชีวิตสี่ชนิด A ถึง D")
+
+
+LOOK_STEMS = {
+    "best": "ภาพแสดงผีเสื้อที่ลวดลายเหมือนกันในสี่พื้นที่ ภาพใดที่ผีเสื้อรสดีปลอดภัยจากนกมากที่สุด",
+    "none": "ภาพแสดงผีเสื้อที่ลวดลายเหมือนกันในสี่พื้นที่ ภาพใดที่นกไม่มีโอกาสเรียนรู้ว่าลวดลายนี้มีรสแย่",
+    "half": "ภาพแสดงผีเสื้อที่ลวดลายเหมือนกันในสี่พื้นที่ ภาพใดมีผีเสื้อรสดีและรสแย่จำนวนเท่ากัน",
+    "weak": "ภาพแสดงผีเสื้อที่ลวดลายเหมือนกันในสี่พื้นที่ ภาพใดยังมีผีเสื้อรสแย่อยู่ แต่น้อยกว่าผีเสื้อรสดี",
+}
+
+
+@question_type("biology.posn2565_q77", display_name={"th": "การเลียนแบบแบบเบตส์"},
+               level=LEVEL, subject=SUBJECT, topic="พฤติกรรมของสัตว์")
+class LookAlikes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LOOK_PANELS), rng.choice(tuple(LOOK_STEMS))
+        return _panel(
+            77, LOOK_STEMS[case], spec, q77.solve(case=case, parts=spec.parts),
+            "ยิ่งนกเจอตัวรสแย่บ่อย ยิ่งจำลวดลายได้ดี",
+            "พฤติกรรมของสัตว์", "ภาพผีเสื้อในสี่พื้นที่ A ถึง D")
+
+
+ROCK_STEMS = {
+    "first": "ภาพแสดงการเปลี่ยนแปลงแทนที่บนลานหินสี่ระยะ ภาพใดคือสิ่งมีชีวิตกลุ่มแรก ซึ่งอยู่ได้โดยไม่มีดิน",
+    "last": "ภาพแสดงการเปลี่ยนแปลงแทนที่บนลานหินสี่ระยะ ภาพใดคือสังคมขั้นสุดท้าย",
+    "second": "ภาพแสดงการเปลี่ยนแปลงแทนที่บนลานหินสี่ระยะ ภาพใดคือระยะที่มีดินบาง ๆ และมอสขึ้นปกคลุม",
+    "third": "ภาพแสดงการเปลี่ยนแปลงแทนที่บนลานหินสี่ระยะ ภาพใดคือระยะที่มีหญ้าและไม้พุ่มเป็นกลุ่มเด่น",
+}
+
+
+@question_type("biology.posn2565_q78", display_name={"th": "การเปลี่ยนแปลงแทนที่แบบปฐมภูมิ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class BareRockYears(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ROCK_PANELS), rng.choice(tuple(ROCK_STEMS))
+        return _panel(
+            78, ROCK_STEMS[case], spec, q78.solve(case=case, parts=spec.parts),
+            "ดูความหนาของชั้นดินเหนือหิน",
+            "ระบบนิเวศ", "ภาพการเปลี่ยนแปลงแทนที่สี่ระยะ A ถึง D")
+
+
+LESSON_STEMS = {
+    "ignore": "ภาพแสดงพฤติกรรมของนกสี่แบบ ภาพใดคือแฮบิทูเอชัน ทำให้นกมองข้ามแมลงที่พรางตัวเหมือนกิ่งไม้",
+    "imprint": "ภาพแสดงพฤติกรรมของนกสี่แบบ ภาพใดคือการฝังใจ (imprinting)",
+    "link": "ภาพแสดงพฤติกรรมของนกสี่แบบ ภาพใดคือการเรียนรู้แบบมีเงื่อนไขจากประสบการณ์ที่ไม่ดี",
+    "inborn": "ภาพแสดงพฤติกรรมของนกสี่แบบ ภาพใดคือพฤติกรรมที่มีมาแต่กำเนิด",
+}
+
+
+@question_type("biology.posn2565_q79", display_name={"th": "พฤติกรรมแบบแฮบิทูเอชัน"},
+               level=LEVEL, subject=SUBJECT, topic="พฤติกรรมของสัตว์")
+class BirdLessons(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LESSON_PANELS), rng.choice(tuple(LESSON_STEMS))
+        return _panel(
+            79, LESSON_STEMS[case], spec, q79.solve(case=case, parts=spec.parts),
+            "แฮบิทูเอชันคือการเลิกตอบสนองต่อสิ่งที่พบซ้ำ ๆ และไม่มีผลใด ๆ",
+            "พฤติกรรมของสัตว์", "ภาพพฤติกรรมของนกสี่แบบ A ถึง D")
+
+
+PEA_STEMS = {
+    "new": "ภาพแสดงการผสมถั่วโดยพิจารณาสีและผิวของเมล็ด ต้นพ่อแม่อยู่แถวบน ภาพใดลูกมีลักษณะไม่เหมือนต้นพ่อหรือต้นแม่เลย",
+    "one": "ภาพแสดงการผสมถั่วโดยพิจารณาสีและผิวของเมล็ด ต้นพ่อแม่อยู่แถวบน ภาพใดลูกทุกเมล็ดเหมือนพ่อแม่เพียงต้นเดียว",
+    "split": "ภาพแสดงการผสมถั่วโดยพิจารณาสีและผิวของเมล็ด ต้นพ่อแม่อยู่แถวบน ภาพใดแสดงว่าพ่อแม่เป็นเฮเทอโรไซกัสทั้งสองลักษณะ",
+    "pure": "ภาพแสดงการผสมถั่วโดยพิจารณาสีและผิวของเมล็ด ต้นพ่อแม่อยู่แถวบน ภาพใดพ่อแม่และลูกมีลักษณะด้อยทั้งหมด",
+}
+
+
+@question_type("biology.posn2565_q80", display_name={"th": "ลูกรุ่นแรกจากพ่อแม่พันธุ์แท้"},
+               level=LEVEL, subject=SUBJECT, topic="พันธุศาสตร์ของเมนเดล")
+class TwoTraitPeas(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PEA_PANELS), rng.choice(tuple(PEA_STEMS))
+        return _panel(
+            80, PEA_STEMS[case], spec, q80.solve(case=case, parts=spec.parts),
+            "ลักษณะเด่นคือสีเหลืองและผิวเรียบ",
+            "พันธุศาสตร์ของเมนเดล", "ภาพการผสมถั่วสี่คู่ A ถึง D")

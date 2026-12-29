@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์และฮอร์โมน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.a_tour_inside_the_ovary.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างในรังไข่กับฮอร์โมน",
+      "statement": "FSH จากต่อมใต้สมองกระตุ้นฟอลลิเคิล หลังตกไข่ฟอลลิเคิลกลายเป็นคอร์ปัสลูเทียมซึ่งสร้างโพรเจสเทอโรน ถ้าไม่ตั้งครรภ์จะฝ่อเป็นคอร์ปัสแอลบิแคนส์",
+      "steps": [
+        "หาฟอลลิเคิลเล็กและใหญ่",
+        "หาก้อนสีเหลือง",
+        "หาแผลสีขาว"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 71
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q71"
+      ],
+      "note": "All stages are drawn at once; in life they follow one another."
+    }
+  ]
+}

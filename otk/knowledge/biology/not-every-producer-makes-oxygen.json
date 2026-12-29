@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.not_every_producer_makes_oxygen.procedure",
+      "kind": "procedure",
+      "title": "ผู้ผลิตและออโตโทรฟ",
+      "statement": "ออโตโทรฟทุกชนิดเป็นผู้ผลิต แต่ไม่ใช่ทุกชนิดปล่อยออกซิเจน คีโมออโตโทรฟใช้พลังงานจากการออกซิไดซ์สารอนินทรีย์",
+      "steps": [
+        "หาแหล่งพลังงาน",
+        "ดูแก๊สที่ปล่อย",
+        "ตัดสินว่าเป็นผู้ผลิตหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 74
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q74"
+      ],
+      "note": "Zoomed scan checked: option ค reads organic compounds."
+    }
+  ]
+}
