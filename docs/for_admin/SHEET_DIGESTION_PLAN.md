@@ -63,6 +63,7 @@ Phases in build order. Check an item only when its tests pass.
 
 - Branch: `digest/posn2565-biology`, here and in the bank repository, started from `digest/posn2567-biology`.
 - **100/100 complete:** every question has an independent solver, a generator and a knowledge unit.
+- Full suite: 124,834 passed, 317 skipped, 1 failed (`tu3848_math` q29, "Singular matrix", the known failure on the maintainer's Mac that this paper does not touch). Ruff clean.
 - Paper faults to know about: question 84 has two false options (ค and ง), and question 87 has none, so no answer is recorded for it.
 - `docs/for_admin/sheet_digestion_biology2565.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - The PDF is a scan of 20 pages with no text layer and no answer key; every question is read from rendered pages.
