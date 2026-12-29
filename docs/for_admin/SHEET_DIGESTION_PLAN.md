@@ -4372,3 +4372,13 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - `sheetpipe convert` rewrites `otk/sheets/bank.json`: run it for one paper at a time. Two at once lost an item count in the 2528–2529 wave (found and repaired before the commit).
 - Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
 - Next in `secondary-6/`: `15401`–`15406` (Entrance, พ.ศ. 2520–2525).
+
+### 2026-12-30 — Entrance คณิตศาสตร์ กข., พ.ศ. 2524 and 2525
+
+- Two papers are green, 98 of 98 items, level `ม.6`: `entrance15401_math` (พ.ศ. 2525, 48 items) and `entrance15402_math` (พ.ศ. 2524, 50 items). Both are the retyped PhetCH edition, now with five options (2525/6 prints four graphs).
+- **Key**: both print one on the last page. It agrees with the solvers on all 48 items of 2525 and on 47 of 50 of 2524; the reasons are on the records.
+- 2524/15: option 1 is the inverse of f ∘ g (key: none). 2524/40: ln x/x = ln 2/2 also holds at x = 4, so the key's option 5 fails; option 3 is recorded. 2524/42: option 1 is the only one with P(A ∪ B) = 1 (key: none; the stem's "ก็ต่อเมื่อ" can be read that way).
+- 2524/43: the printed numbers contradict each other; the key's 1/15 is recorded. 2525/44: no data fit the printed means and deviations, so "none" is right. 2525/46: the variance 2.694 is 2.7 only when rounded.
+- Every parsed stem and option was compared with the typed transcript; both papers match exactly.
+- Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
+- Next in `secondary-6/`: `15403`–`15406` (Entrance, พ.ศ. 2520–2523).
