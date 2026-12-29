@@ -4351,3 +4351,13 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Every parsed stem and option was compared with the typed transcript; both papers match exactly.
 - Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
 - Next in `secondary-6/`: `15397`–`15406` (Entrance, พ.ศ. 2520–2529).
+
+### 2026-12-30 — Entrance คณิตศาสตร์ กข., พ.ศ. 2528 and 2529
+
+- Two papers are green, 100 of 100 items, level `ม.6`: `entrance15397_math` (พ.ศ. 2529) and `entrance15398_math` (พ.ศ. 2528), 50 items each, all with options. Both are the retyped PhetCH edition.
+- **Key**: both print one on the last page. It agrees with the solvers on all 50 items of 2528 and on 46 of 50 in 2529; the reasons are on the records.
+- 2529/31, 34 and 36: two options fit, and the key names one of them. 2529/45: the key has 1,200, the count is 3,600 (option 4).
+- 2528/50: the printed X = 2 is a misprint for 3, the value that gives the printed line. The answer uses the printed line and is not affected.
+- Every parsed stem and option was compared with the typed transcript; both papers match exactly.
+- Knowledge: the same two scripts as above, all items mapped by hand; no new units or sets.
+- Next in `secondary-6/`: `15399`–`15406` (Entrance, พ.ศ. 2520–2527).
