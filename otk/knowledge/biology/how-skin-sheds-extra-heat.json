@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.how_skin_sheds_extra_heat.procedure",
+      "kind": "procedure",
+      "title": "ผิวหนังกับการควบคุมอุณหภูมิ",
+      "statement": "เมื่อร่างกายร้อน หลอดเลือดที่ผิวหนังขยายตัว และไฮโพทาลามัสกระตุ้นประสาทซิมพาเทติกให้ต่อมเหงื่อหลั่งเหงื่อ เมื่อหนาว หลอดเลือดหดตัว",
+      "steps": [
+        "ดูความกว้างของหลอดเลือด",
+        "ดูเหงื่อ",
+        "ระบุภาวะ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 45
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q45"
+      ],
+      "note": "Statement 1, a lower metabolic rate, is a slow answer to lasting heat; the paper's options leave 2 and 3 as the pair."
+    }
+  ]
+}

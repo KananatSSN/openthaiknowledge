@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบขับถ่าย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.where_the_kidney_takes_sodium_back.procedure",
+      "kind": "procedure",
+      "title": "การดูดกลับโซเดียมในหน่วยไต",
+      "statement": "ไตดูดกลับโซเดียมประมาณร้อยละ 99 มากที่สุดที่หลอดไตส่วนต้น รองลงมาคือห่วงเฮนเล ท่อรวมดูดกลับน้อยแต่ปรับได้ตามแอลโดสเตอโรน",
+      "steps": [
+        "ไล่ตามท่อจากโกลเมอรูลัส",
+        "เทียบความหนาของลูกศร",
+        "ระบุชื่อส่วน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 47
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q47"
+      ],
+      "note": "Shares are rounded textbook values."
+    }
+  ]
+}

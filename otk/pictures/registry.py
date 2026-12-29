@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import menagerie_diagrams as menagerie
+from otk.sets._support import recipe_diagrams as recipe
 from otk.sets._support import fringe_diagrams as fringe
 from otk.sets._support import wiring_diagrams as wiring
 from otk.sets._support import corolla_diagrams as corolla
@@ -827,6 +829,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (wiring.TASTE_PLATES, "wiring_pictures:make_taste_route"),
     (wiring.EAR_PLATES, "wiring_pictures:make_ear_faults"),
     (wiring.RETINA_PANELS, "wiring_pictures:make_retina_patches"),
+    # plant lines, animal groups, eggs and nitrogen waste: menagerie_pictures.py
+    (menagerie.PLANT_PANELS, "menagerie_pictures:make_four_plant_lines"),
+    (menagerie.GROUP_PANELS, "menagerie_pictures:make_phylum_marks"),
+    (menagerie.LAYER_PANELS, "menagerie_pictures:make_who_lays_where"),
+    (menagerie.WASTE_PANELS, "menagerie_pictures:make_waste_and_water"),
+    # skin and heat, collecting ducts, sodium, copying DNA, codons and DNA tools: recipe_pictures.py
+    (recipe.SKIN_PANELS, "recipe_pictures:make_heat_and_skin"),
+    (recipe.DUCT_PANELS, "recipe_pictures:make_duct_gradients"),
+    (recipe.SODIUM_PLATES, "recipe_pictures:make_sodium_shares"),
+    (recipe.COPYING_PLATES, "recipe_pictures:make_copying_dna"),
+    (recipe.STRAND_PLATES, "recipe_pictures:make_coding_strands"),
+    (recipe.TOOL_PANELS, "recipe_pictures:make_dna_tools"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

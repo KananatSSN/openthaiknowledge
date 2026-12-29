@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์โปรตีน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.read_three_letters_until_a_stop.procedure",
+      "kind": "procedure",
+      "title": "จำนวนกรดอะมิโนจากลำดับเบส",
+      "statement": "อ่านรหัสทีละ 3 เบสจาก 5′ ไป 3′ เริ่มที่ ATG และหยุดที่ TAA TAG หรือ TGA โดยรหัสหยุดไม่ให้กรดอะมิโน แอนติโคดอนของ AUG คือ 5′ CAU 3′",
+      "steps": [
+        "แบ่งทีละ 3 เบส",
+        "หารหัสหยุด",
+        "นับรหัสก่อนหยุด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 49
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q49"
+      ],
+      "note": "The paper writes the anticodon with T; tRNA has U."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์โปรตีน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.which_way_copying_runs.procedure",
+      "kind": "procedure",
+      "title": "การถอดรหัสในเซลล์ยีสต์",
+      "statement": "RNA polymerase สร้างอาร์เอ็นเอจาก 5′ ไป 3′ ปลาย 5′ ที่ห้อยออกมาจึงเป็นส่วนที่สร้างก่อน เกิดในนิวเคลียส ใช้แมกนีเซียมแต่ไม่ใช้ไพรเมอร์",
+      "steps": [
+        "หาปลาย 5′",
+        "หาสายที่จับคู่กับอาร์เอ็นเอ",
+        "ระบุทิศการเคลื่อนที่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 48
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q48"
+      ],
+      "note": "Our own drawing; the paper's figure is not copied."
+    }
+  ]
+}

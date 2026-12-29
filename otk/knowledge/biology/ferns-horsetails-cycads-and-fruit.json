@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.ferns_horsetails_cycads_and_fruit.procedure",
+      "kind": "procedure",
+      "title": "กลุ่มของพืชมีท่อลำเลียง",
+      "statement": "เฟินและหญ้าถอดปล้องเป็นมอนิโลไฟต์ ปรงเป็นพืชเมล็ดเปลือยที่แยกเพศต่างต้น พืชดอกมีเมล็ดในผล พืชมีเมล็ดทุกชนิดสร้างสปอร์สองแบบ",
+      "steps": [
+        "หาอับสปอร์",
+        "หาโคน",
+        "หาผล"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 41
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q41"
+      ],
+      "note": "The plants are drawn to different scales."
+    }
+  ]
+}

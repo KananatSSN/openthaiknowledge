@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.a_haired_animal_that_lays_eggs.procedure",
+      "kind": "procedure",
+      "title": "การวางไข่ของสัตว์มีกระดูกสันหลัง",
+      "statement": "สัตว์เลี้ยงลูกด้วยนมส่วนใหญ่ออกลูกเป็นตัว แต่ตุ่นปากเป็ดวางไข่ นกและสัตว์เลื้อยคลานวางไข่บนบก สัตว์สะเทินน้ำสะเทินบกวางไข่ในน้ำ",
+      "steps": [
+        "ดูผิวหนัง",
+        "ระบุกลุ่ม",
+        "ดูที่วางไข่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 43
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q43"
+      ],
+      "note": "The paper's table gives group B, with scales and lungs, external fertilisation; reptiles fertilise inside the body."
+    }
+  ]
+}

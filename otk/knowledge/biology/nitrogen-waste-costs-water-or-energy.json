@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบขับถ่าย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.nitrogen_waste_costs_water_or_energy.procedure",
+      "kind": "procedure",
+      "title": "ของเสียไนโตรเจนกับการเสียน้ำ",
+      "statement": "ปลากระดูกแข็งขับแอมโมเนีย ใช้พลังงานน้อยแต่ใช้น้ำมาก ยูเรียใช้พลังงานมากกว่า กรดยูริกใช้พลังงานมากที่สุดแต่เสียน้ำน้อยที่สุด",
+      "steps": [
+        "อ่านชื่อของเสีย",
+        "นับหยดน้ำ",
+        "เทียบพลังงานที่ใช้"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 44
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q44"
+      ],
+      "note": "Drops are model values."
+    }
+  ]
+}

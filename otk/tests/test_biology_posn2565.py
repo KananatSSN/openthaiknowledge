@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import menagerie_diagrams as menagerie
+from otk.sets._support import recipe_diagrams as recipe
 from otk.sets._support import fringe_diagrams as fringe
 from otk.sets._support import wiring_diagrams as wiring
 from otk.sets._support import corolla_diagrams as corolla
@@ -19,7 +21,7 @@ from otk.sets._support import border_diagrams as border
 from otk.sets._support import ferment_diagrams as ferment
 from otk.sets.biology.olympiad import posn2565 as sets
 
-NUMBERS = tuple(range(1, 41))
+NUMBERS = tuple(range(1, 51))
 FAMILIES = (border.DUTY_PANELS, border.MOLECULE_PLATES, border.DOOR_PANELS,
             border.SUGAR_PANELS, border.WAY_PANELS, ferment.LOOP_PLATES,
             ferment.FOUND_PANELS, ferment.FUEL_PANELS, ferment.COLCHICINE_PANELS,
@@ -35,7 +37,11 @@ FAMILIES = (border.DUTY_PANELS, border.MOLECULE_PLATES, border.DOOR_PANELS,
             fringe.PROKARYOTE_PANELS, fringe.MOULD_PANELS, fringe.FUNGUS_PANELS,
             wiring.SPIKE_PANELS, wiring.BRAIN_PLATES, wiring.ANSWER_PANELS,
             wiring.EFFECT_PANELS, wiring.TASTE_PLATES, wiring.EAR_PLATES,
-            wiring.RETINA_PANELS)
+            wiring.RETINA_PANELS,
+            menagerie.PLANT_PANELS, menagerie.GROUP_PANELS, menagerie.LAYER_PANELS,
+            menagerie.WASTE_PANELS, recipe.SKIN_PANELS, recipe.DUCT_PANELS,
+            recipe.SODIUM_PLATES, recipe.COPYING_PLATES, recipe.STRAND_PLATES,
+            recipe.TOOL_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.DUTY_STEMS, 2: sets.MOLECULE_STEMS, 3: sets.LOOP_STEMS,
@@ -53,7 +59,11 @@ PANEL_STEMS = {1: sets.DUTY_STEMS, 2: sets.MOLECULE_STEMS, 3: sets.LOOP_STEMS,
                31: sets.SPIKE_STEMS, 32: sets.BRAIN_STEMS, 33: sets.ANSWER_STEMS,
                34: sets.EFFECT_STEMS, 35: sets.TASTE_STEMS, 36: sets.EAR_STEMS,
                37: sets.RETINA_STEMS, 38: sets.PROKARYOTE_STEMS, 39: sets.MOULD_STEMS,
-               40: sets.FUNGUS_STEMS}
+               40: sets.FUNGUS_STEMS,
+               41: sets.PLANT_STEMS, 42: sets.GROUP_STEMS, 43: sets.LAYER_STEMS,
+               44: sets.WASTE_STEMS, 45: sets.SKIN_STEMS, 46: sets.DUCT_STEMS,
+               47: sets.SODIUM_STEMS, 48: sets.COPYING_STEMS, 49: sets.STRAND_STEMS,
+               50: sets.TOOL_STEMS}
 
 
 def solver(n):
@@ -223,3 +233,29 @@ def test_the_fringe_and_wiring_plates_draw_what_the_solvers_say():
     assert solver(38).FACTS == fringe.PROKARYOTES
     assert solver(39).FACTS == fringe.MOULDS
     assert solver(40).FACTS == fringe.FUNGI
+    assert shown(41) == "fern"  # ก
+    assert shown(42) == "mollusc"  # ค
+    assert shown(43) == "platypus"  # ค
+    assert shown(44) == "fish"  # ง
+    assert shown(45) == "hot"  # ข
+    assert shown(46) == "both"  # ง
+    assert shown(47) == "proximal"  # ง
+    assert shown(48) == "polymerase"  # ข
+    assert shown(49) == "two"  # ง
+    assert shown(50) == "cutter"  # ก
+    assert solver(47).paper() == ["ง"]
+    assert solver(49).paper() == ["ง"]
+
+
+def test_the_menagerie_and_recipe_plates_draw_what_the_solvers_say():
+    assert solver(41).FACTS == menagerie.PLANTS
+    assert solver(42).FACTS == menagerie.GROUPS
+    assert solver(43).FACTS == menagerie.LAYERS
+    assert solver(44).FACTS == menagerie.WASTES
+    assert solver(45).FACTS == recipe.SKINS
+    assert solver(46).FACTS == recipe.DUCTS
+    assert solver(47).FACTS == recipe.SODIUM
+    assert solver(48).FACTS == recipe.COPYING
+    assert solver(49).FACTS == recipe.STRANDS
+    assert all(solver(49).read(s) == recipe.amino_acids(n) for n, s in recipe.STRANDS.items())
+    assert solver(50).FACTS == recipe.TOOLS

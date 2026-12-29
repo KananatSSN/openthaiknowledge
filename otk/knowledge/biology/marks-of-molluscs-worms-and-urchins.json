@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.marks_of_molluscs_worms_and_urchins.procedure",
+      "kind": "procedure",
+      "title": "ลักษณะสำคัญของไฟลัมสัตว์",
+      "statement": "มอลลัสก์มีเท้าและแมนเทิล หนอนตัวกลมไม่เป็นปล้อง ไนดาเรียนมีเข็มพิษแต่ไม่มีเฟลมเซลล์ เอไคโนเดิร์มมีโครงร่างแข็งภายใน",
+      "steps": [
+        "ดูรูปร่างลำตัว",
+        "หาอวัยวะเด่น",
+        "เทียบกับไฟลัม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 42
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q42"
+      ],
+      "note": "The animals are drawn to different scales."
+    }
+  ]
+}

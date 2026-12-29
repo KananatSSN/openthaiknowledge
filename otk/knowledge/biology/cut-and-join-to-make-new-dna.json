@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เทคโนโลยีทางดีเอ็นเอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.cut_and_join_to_make_new_dna.procedure",
+      "kind": "procedure",
+      "title": "เอนไซม์ในพันธุวิศวกรรม",
+      "statement": "ดีเอ็นเอสายผสมสร้างโดยใช้เอนไซม์ตัดจำเพาะตัดดีเอ็นเอสองแหล่งให้มีปลายเข้าคู่กัน แล้วใช้ DNA ligase เชื่อม",
+      "steps": [
+        "ดูว่าสายขาดหรือต่อ",
+        "หาไพรเมอร์",
+        "ดูว่าสองสายแยกหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 50
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q50"
+      ],
+      "note": "Enzymes are drawn as plain shapes."
+    }
+  ]
+}

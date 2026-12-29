@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบขับถ่าย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.salt_and_adh_make_strong_urine.procedure",
+      "kind": "procedure",
+      "title": "การทำปัสสาวะให้เข้มข้น",
+      "statement": "น้ำถูกดูดกลับที่ท่อรวมเมื่อ ADH เปิดช่องน้ำและเนื้อไตชั้นในเค็มกว่า แอลโดสเตอโรนเพิ่มการดูดกลับโซเดียม ซึ่งมีผลต่อน้ำและความเข้มข้นของปัสสาวะ",
+      "steps": [
+        "หาช่องน้ำ",
+        "ดูจุดเกลือตามความลึก",
+        "ตัดสินว่าน้ำออกได้หรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 46
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q46"
+      ],
+      "note": "Aldosterone acts mainly on the amount of salt and water kept; a stricter reading of the question would leave it out (ก)."
+    }
+  ]
+}

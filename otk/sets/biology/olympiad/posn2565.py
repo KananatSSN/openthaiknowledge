@@ -29,11 +29,18 @@ from otk.sets._support.fringe_diagrams import (
 from otk.sets._support.wiring_diagrams import (
     ANSWER_PANELS, BRAIN_PLATES, EAR_PLATES, EFFECT_PANELS, RETINA_PANELS, SPIKE_PANELS, TASTE_PLATES,
 )
+from otk.sets._support.menagerie_diagrams import (
+    GROUP_PANELS, LAYER_PANELS, PLANT_PANELS, WASTE_PANELS,
+)
+from otk.sets._support.recipe_diagrams import (
+    COPYING_PLATES, DUCT_PANELS, SKIN_PANELS, SODIUM_PLATES, STRAND_PLATES, TOOL_PANELS,
+)
 from otk.sheets.posn2565_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
     q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
     q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
+    q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -836,3 +843,193 @@ class FungusLives(_Base):
             40, FUNGUS_STEMS[case], spec, q40.solve(case=case, parts=spec.parts),
             "เบสิดิโอสปอร์อยู่บนปลายเซลล์รูปกระบอง แอสโคสปอร์อยู่ในถุง",
             "อาณาจักรฟังไจ", "ภาพฟังไจสี่กลุ่ม A ถึง D")
+
+
+PLANT_STEMS = {
+    "fern": "ภาพแสดงพืชมีท่อลำเลียงสี่กลุ่ม ภาพใดคือเฟิน ซึ่งมีอับสปอร์อยู่ใต้ใบ",
+    "horsetail": "ภาพแสดงพืชมีท่อลำเลียงสี่กลุ่ม ภาพใดคือหญ้าถอดปล้อง ซึ่งเป็นมอนิโลไฟต์ที่สร้างสโตรบิลัส",
+    "cycad": "ภาพแสดงพืชมีท่อลำเลียงสี่กลุ่ม ภาพใดคือปรง ซึ่งสร้างโคนเพศผู้และโคนเพศเมียแยกต้นกัน",
+    "flower": "ภาพแสดงพืชมีท่อลำเลียงสี่กลุ่ม ภาพใดคือพืชดอก ซึ่งมีเมล็ดอยู่ภายในผล",
+}
+
+
+@question_type("biology.posn2565_q41", display_name={"th": "กลุ่มของพืชมีท่อลำเลียง"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class FourPlantLines(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PLANT_PANELS), rng.choice(tuple(PLANT_STEMS))
+        return _panel(
+            41, PLANT_STEMS[case], spec, q41.solve(case=case, parts=spec.parts),
+            "ดูว่าสร้างสปอร์ โคน หรือผล",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพพืชมีท่อลำเลียงสี่กลุ่ม A ถึง D")
+
+
+GROUP_STEMS = {
+    "foot": "ภาพแสดงสัตว์สี่ไฟลัม ภาพใดมีเท้า แมนเทิล และตัวอ่อนแบบโทรโคฟอร์",
+    "smooth": "ภาพแสดงสัตว์สี่ไฟลัม ภาพใดคือหนอนตัวกลม ซึ่งลำตัวไม่เป็นปล้อง",
+    "sting": "ภาพแสดงสัตว์สี่ไฟลัม ภาพใดมีเซลล์ที่มีเข็มพิษ (nematocyst)",
+    "tube": "ภาพแสดงสัตว์สี่ไฟลัม ภาพใดมีโครงร่างแข็งภายใน และเคลื่อนที่ด้วยทิวบ์ฟีต",
+}
+
+
+@question_type("biology.posn2565_q42", display_name={"th": "ลักษณะสำคัญของไฟลัมสัตว์"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class PhylumMarks(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GROUP_PANELS), rng.choice(tuple(GROUP_STEMS))
+        return _panel(
+            42, GROUP_STEMS[case], spec, q42.solve(case=case, parts=spec.parts),
+            "หาเท้า ปล้อง หนวด หรือทิวบ์ฟีตในภาพ",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพสัตว์สี่ไฟลัม A ถึง D")
+
+
+LAYER_STEMS = {
+    "hair": "ภาพแสดงสัตว์มีกระดูกสันหลังสี่กลุ่มกับไข่ของมัน ภาพใดแสดงว่าสัตว์ที่มีขนไม่ได้ออกลูกเป็นตัวทุกชนิด",
+    "feather": "ภาพแสดงสัตว์มีกระดูกสันหลังสี่กลุ่มกับไข่ของมัน ภาพใดคือสัตว์เลือดอุ่นที่มีกระดูกบางเป็นโพรง",
+    "sand": "ภาพแสดงสัตว์มีกระดูกสันหลังสี่กลุ่มกับไข่ของมัน ภาพใดคือสัตว์เลือดเย็นที่มีเกล็ดและวางไข่บนบก",
+    "water": "ภาพแสดงสัตว์มีกระดูกสันหลังสี่กลุ่มกับไข่ของมัน ภาพใดคือสัตว์ที่หายใจทางผิวหนังได้ และตัวอ่อนอยู่ในน้ำ",
+}
+
+
+@question_type("biology.posn2565_q43", display_name={"th": "การวางไข่ของสัตว์มีกระดูกสันหลัง"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class WhoLaysWhere(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LAYER_PANELS), rng.choice(tuple(LAYER_STEMS))
+        return _panel(
+            43, LAYER_STEMS[case], spec, q43.solve(case=case, parts=spec.parts),
+            "ดูสิ่งที่ปกคลุมร่างกายและที่วางไข่",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพสัตว์มีกระดูกสันหลังสี่กลุ่มกับไข่ A ถึง D")
+
+
+WASTE_STEMS = {
+    "cheap": "ภาพแสดงของเสียไนโตรเจนของสัตว์สี่ชนิด จำนวนหยดน้ำสีเข้มคือน้ำที่เสียไปเมื่อขับไนโตรเจนเท่ากัน ภาพใดขับของเสียในรูปที่ใช้พลังงานสร้างน้อยที่สุด",
+    "dry": "ภาพแสดงของเสียไนโตรเจนของสัตว์สี่ชนิด จำนวนหยดน้ำสีเข้มคือน้ำที่เสียไปเมื่อขับไนโตรเจนเท่ากัน ภาพใดเสียน้ำน้อยที่สุด",
+    "desert": "ภาพแสดงของเสียไนโตรเจนของสัตว์สี่ชนิด จำนวนหยดน้ำสีเข้มคือน้ำที่เสียไปเมื่อขับไนโตรเจนเท่ากัน ภาพใดขับยูเรีย โดยมีห่วงเฮนเลยาวมากช่วยสงวนน้ำ",
+    "middle": "ภาพแสดงของเสียไนโตรเจนของสัตว์สี่ชนิด จำนวนหยดน้ำสีเข้มคือน้ำที่เสียไปเมื่อขับไนโตรเจนเท่ากัน ภาพใดขับยูเรีย และเสียน้ำมากกว่าหนูทะเลทราย",
+}
+
+
+@question_type("biology.posn2565_q44", display_name={"th": "ของเสียไนโตรเจนกับการเสียน้ำ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบขับถ่าย")
+class WasteAndWater(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WASTE_PANELS), rng.choice(tuple(WASTE_STEMS))
+        return _panel(
+            44, WASTE_STEMS[case], spec, q44.solve(case=case, parts=spec.parts),
+            "แอมโมเนียต้องใช้น้ำมาก กรดยูริกแทบไม่ใช้น้ำ",
+            "ระบบขับถ่าย", "ภาพสัตว์สี่ชนิดกับของเสียไนโตรเจน A ถึง D")
+
+
+SKIN_STEMS = {
+    "hot": "ภาพแสดงผิวหนังสี่ภาวะ (หลอดเลือดสีแดง ต่อมเหงื่อสีฟ้า) ภาพใดคือการตอบสนองปกติเมื่ออุณหภูมิร่างกายเพิ่มขึ้น",
+    "cold": "ภาพแสดงผิวหนังสี่ภาวะ (หลอดเลือดสีแดง ต่อมเหงื่อสีฟ้า) ภาพใดคือการตอบสนองปกติเมื่ออากาศหนาว",
+    "blocked": "ภาพแสดงผิวหนังสี่ภาวะ (หลอดเลือดสีแดง ต่อมเหงื่อสีฟ้า) ภาพใดหลอดเลือดขยายตัว แต่ต่อมเหงื่อไม่ทำงาน",
+    "fright": "ภาพแสดงผิวหนังสี่ภาวะ (หลอดเลือดสีแดง ต่อมเหงื่อสีฟ้า) ภาพใดคือคนตกใจมาก ผิวซีดแต่มีเหงื่อออก",
+}
+
+
+@question_type("biology.posn2565_q45", display_name={"th": "ผิวหนังกับการควบคุมอุณหภูมิ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class HeatAndSkin(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SKIN_PANELS), rng.choice(tuple(SKIN_STEMS))
+        return _panel(
+            45, SKIN_STEMS[case], spec, q45.solve(case=case, parts=spec.parts),
+            "หลอดเลือดกว้างพาความร้อนมาที่ผิว เหงื่อระเหยพาความร้อนออกไป",
+            "ระบบประสาท", "ภาพผิวหนังสี่ภาวะ A ถึง D")
+
+
+DUCT_STEMS = {
+    "strong": "ภาพแสดงท่อรวมของไตสี่กรณี จุดสีม่วงคือเกลือในเนื้อไต ภาพใดทำให้ปัสสาวะเข้มข้นที่สุด",
+    "no_hormone": "ภาพแสดงท่อรวมของไตสี่กรณี จุดสีม่วงคือเกลือในเนื้อไต ภาพใดเนื้อไตชั้นในเค็ม แต่ร่างกายขาดฮอร์โมน ADH",
+    "washed": "ภาพแสดงท่อรวมของไตสี่กรณี จุดสีม่วงคือเกลือในเนื้อไต ภาพใดมีฮอร์โมน ADH แต่เนื้อไตไม่มีความเข้มข้นต่างกันตามความลึก",
+    "none": "ภาพแสดงท่อรวมของไตสี่กรณี จุดสีม่วงคือเกลือในเนื้อไต ภาพใดไม่มีทั้งฮอร์โมน ADH และความเข้มข้นต่างกันตามความลึก",
+}
+
+
+@question_type("biology.posn2565_q46", display_name={"th": "การทำปัสสาวะให้เข้มข้น"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบขับถ่าย")
+class DuctGradients(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(DUCT_PANELS), rng.choice(tuple(DUCT_STEMS))
+        return _panel(
+            46, DUCT_STEMS[case], spec, q46.solve(case=case, parts=spec.parts),
+            "น้ำออกจากท่อรวมได้เมื่อช่องน้ำเปิด และเนื้อไตรอบ ๆ เค็มกว่า",
+            "ระบบขับถ่าย", "ภาพท่อรวมของไตสี่กรณี A ถึง D")
+
+
+SODIUM_STEMS = {
+    "most": "ภาพแสดงหน่วยไต ความหนาของลูกศรคือปริมาณโซเดียมที่ดูดกลับ หมายเลขใดดูดกลับโซเดียมมากที่สุด",
+    "least": "ภาพแสดงหน่วยไต ความหนาของลูกศรคือปริมาณโซเดียมที่ดูดกลับ หมายเลขใดดูดกลับโซเดียมน้อยที่สุด แต่ปรับได้ตามฮอร์โมน",
+    "second": "ภาพแสดงหน่วยไต ความหนาของลูกศรคือปริมาณโซเดียมที่ดูดกลับ หมายเลขใดคือห่วงเฮนเล (หลอดไตรูปตัวยู)",
+    "third": "ภาพแสดงหน่วยไต ความหนาของลูกศรคือปริมาณโซเดียมที่ดูดกลับ หมายเลขใดคือหลอดไตส่วนปลาย",
+}
+
+
+@question_type("biology.posn2565_q47", display_name={"th": "การดูดกลับโซเดียมในหน่วยไต"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบขับถ่าย")
+class SodiumShares(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SODIUM_PLATES), rng.choice(tuple(SODIUM_STEMS))
+        return _numbered(
+            47, SODIUM_STEMS[case], spec, q47.solve(case=case, parts=spec.parts),
+            "เทียบความหนาของลูกศรสีม่วงที่ออกจากแต่ละส่วน",
+            "ระบบขับถ่าย", "ภาพหน่วยไต มีหมายเลข 1 ถึง 4")
+
+
+COPYING_STEMS = {
+    "enzyme": "ภาพแสดงการถอดรหัสในนิวเคลียสของเซลล์ยีสต์ หมายเลขใดคือ RNA polymerase ซึ่งเริ่มงานได้โดยไม่ต้องใช้ไพรเมอร์",
+    "new": "ภาพแสดงการถอดรหัสในนิวเคลียสของเซลล์ยีสต์ หมายเลขใดคืออาร์เอ็นเอที่กำลังสร้าง",
+    "read": "ภาพแสดงการถอดรหัสในนิวเคลียสของเซลล์ยีสต์ หมายเลขใดคือดีเอ็นเอสายแม่แบบ",
+    "same": "ภาพแสดงการถอดรหัสในนิวเคลียสของเซลล์ยีสต์ หมายเลขใดคือดีเอ็นเอสายที่มีลำดับเบสเหมือนอาร์เอ็นเอ ยกเว้น T กับ U",
+}
+
+
+@question_type("biology.posn2565_q48", display_name={"th": "การถอดรหัสในเซลล์ยีสต์"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์โปรตีน")
+class CopyingDna(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(COPYING_PLATES), rng.choice(tuple(COPYING_STEMS))
+        return _numbered(
+            48, COPYING_STEMS[case], spec, q48.solve(case=case, parts=spec.parts),
+            "สายแม่แบบคือสายที่จับคู่เบสกับอาร์เอ็นเอ",
+            "การสังเคราะห์โปรตีน", "ภาพการถอดรหัส มีหมายเลข 1 ถึง 4")
+
+
+STRAND_STEMS = {
+    "two": "ภาพแสดงดีเอ็นเอสายเซนส์สี่สาย เริ่มแปลรหัสจากเบสตัวแรก และหยุดที่ TAA TAG หรือ TGA สายหมายเลขใดแปลรหัสได้กรดอะมิโน 2 ตัว",
+    "three": "ภาพแสดงดีเอ็นเอสายเซนส์สี่สาย เริ่มแปลรหัสจากเบสตัวแรก และหยุดที่ TAA TAG หรือ TGA สายหมายเลขใดแปลรหัสได้กรดอะมิโน 3 ตัว",
+    "four": "ภาพแสดงดีเอ็นเอสายเซนส์สี่สาย เริ่มแปลรหัสจากเบสตัวแรก และหยุดที่ TAA TAG หรือ TGA สายหมายเลขใดแปลรหัสได้กรดอะมิโน 4 ตัว",
+    "five": "ภาพแสดงดีเอ็นเอสายเซนส์สี่สาย เริ่มแปลรหัสจากเบสตัวแรก และหยุดที่ TAA TAG หรือ TGA สายหมายเลขใดไม่มีรหัสหยุด จึงได้กรดอะมิโน 5 ตัว",
+}
+
+
+@question_type("biology.posn2565_q49", display_name={"th": "จำนวนกรดอะมิโนจากลำดับเบส"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์โปรตีน")
+class CodingStrands(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(STRAND_PLATES), rng.choice(tuple(STRAND_STEMS))
+        return _numbered(
+            49, STRAND_STEMS[case], spec, q49.solve(case=case, parts=spec.parts),
+            "แบ่งเบสทีละ 3 ตัวจากซ้าย แล้วหารหัสหยุดตัวแรก",
+            "การสังเคราะห์โปรตีน", "ดีเอ็นเอสี่สาย หมายเลข 1 ถึง 4")
+
+
+TOOL_STEMS = {
+    "cut": "ภาพแสดงการทำงานของเอนไซม์สี่ชนิดกับดีเอ็นเอ ภาพใดคือเอนไซม์ตัดจำเพาะ (restriction enzyme)",
+    "join": "ภาพแสดงการทำงานของเอนไซม์สี่ชนิดกับดีเอ็นเอ ภาพใดคือ DNA ligase ซึ่งเชื่อมชิ้นดีเอ็นเอเข้าด้วยกัน",
+    "copy": "ภาพแสดงการทำงานของเอนไซม์สี่ชนิดกับดีเอ็นเอ ภาพใดคือ DNA polymerase ซึ่งต่อสายใหม่จากไพรเมอร์ (สีแดง)",
+    "open": "ภาพแสดงการทำงานของเอนไซม์สี่ชนิดกับดีเอ็นเอ ภาพใดคือ helicase ซึ่งแยกดีเอ็นเอสายคู่",
+}
+
+
+@question_type("biology.posn2565_q50", display_name={"th": "เอนไซม์ในพันธุวิศวกรรม"},
+               level=LEVEL, subject=SUBJECT, topic="เทคโนโลยีทางดีเอ็นเอ")
+class DnaTools(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TOOL_PANELS), rng.choice(tuple(TOOL_STEMS))
+        return _panel(
+            50, TOOL_STEMS[case], spec, q50.solve(case=case, parts=spec.parts),
+            "ตัด เชื่อม สร้าง และแยก เป็นหน้าที่ของเอนไซม์คนละชนิด",
+            "เทคโนโลยีทางดีเอ็นเอ", "ภาพการทำงานของเอนไซม์สี่ชนิด A ถึง D")
