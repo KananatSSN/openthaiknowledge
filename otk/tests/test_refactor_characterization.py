@@ -85,6 +85,8 @@ def test_sheet_publication_manifest_is_frozen():
         "onet103154_math": (40, 40, 0, 0),
         "onet103143_math": (40, 40, 0, 0),
         "onet103128_math": (40, 40, 0, 0),
+        "onet939934_math": (40, 40, 0, 0),
+        "onet2944650_math": (40, 40, 0, 0),
         "entrance15359_math": (35, 35, 0, 0),
         "entrance15360_math": (35, 35, 0, 0),
         "entrance15374_math": (35, 35, 0, 0),

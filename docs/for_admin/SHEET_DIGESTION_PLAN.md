@@ -4410,3 +4410,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - 2568/3: the functional equation contradicts itself; 753 follows from y = 1, the intended way.
 - Knowledge: `sheet_digestion_asmopss_m6.py` (claims) and `sheet_digestion_asmopss_m6_sheets.py` (`sheet.json`); no new units or sets.
 - Next in `secondary-6/`: the O-NET ม.6 scans and collections and the Entrance scans of 2547–2550 and 2558. The A-Level and วิชาสามัญ files still "new" there look like other editions of sittings already green; compare before digesting any. Otherwise go on to `upper-secondary/` and the lower levels.
+
+### O-NET ม.6, ปีการศึกษา 2558 and 2561 (`939934`, `2944650`; 80 questions, both green)
+
+- Two scans whose names hid the sitting: `939934-6-2558.pdf` was sat on 6 ก.พ. 2559 and `2944650-…-2562.pdf` on 2 มี.ค. 2562. `27093` is a second scan of the 2562 paper (`103073`) and is `ignored`.
+- **Key**: the answer sheet at the end of the 2561 paper and the worksheets agree with all 40 solvers. 2558 prints none; the worksheets key items 6 and 29, which agree.
+- 2558/19: with x, y ≥ 0 options 2 and 5 allow the same bags; option 2 states the two needs. 2558/39 takes the sample standard deviation.
+- Knowledge: the existing O-NET scripts. The worksheet claims of มี.ค. 2562/26 (a mean) and /28 (a standard deviation) stood in each other's units and were swapped back.
+- Also identified in `secondary-6/`: `9960`, `10175`, `10180` and `9592` are the เพชรยอดมงกุฎ ม.ปลาย contests of 2547–2550 (next), and `30662` and `29093` are the government scholarship papers of 2568 and 2569.

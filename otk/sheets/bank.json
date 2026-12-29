@@ -35731,7 +35731,8 @@
    "pages": 34,
    "layout": "no-text",
    "scan_pages": 34,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Second scan of the O-NET ม.6 paper of school year 2562 (sat 29 ก.พ. 2563), which is digested from 103073 as onet103073_math"
   },
   {
    "path": "mathematics/level/secondary-6/27098-O-NET-.6-2563-04-64.pdf",
@@ -35776,6 +35777,9 @@
    "pages": 34,
    "layout": "no-text",
    "scan_pages": 34,
+   "items": 40,
+   "sheet_id": "onet2944650_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -36188,6 +36192,9 @@
    "text_chars": 12651,
    "layout": "numbered",
    "scan_pages": 1,
+   "items": 40,
+   "sheet_id": "onet939934_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {

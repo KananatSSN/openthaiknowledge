@@ -1,9 +1,10 @@
-"""Knowledge claims for the ม.6 O-NET mathematics papers of school years 2551–2553, 2559, 2560, 2562–2564 and 2568 (re-runnable, idempotent).
+"""Knowledge claims for the ม.6 O-NET mathematics papers of school years 2551–2553, 2558–2564 and 2568 (re-runnable, idempotent).
 
 ``mathematics/level/secondary-6/103114-O-NET-.6-2559.pdf``, ``103096-O-NET-.6-2560.pdf``,
 ``103073-O-NET-.6-2562.pdf``, ``20012-O-NET-.6-2563-32-The-Progress.pdf``, ``27103-O-NET-.6-2564-04.pdf`` and
 ``7783-O-NET-.6-2568-.6-MathM6-68.pdf``, and the older ``103154-O-NET-.6-2551.pdf``, ``103143-O-NET-.6-2552.pdf`` and
-``103128-O-NET-.6-2553.pdf`` (the file names give the school year; the last one prints no date). Every question is claimed by its exam tag, ``O-NET คณิตศาสตร์ ม.6 (<sitting>/n)``.
+``103128-O-NET-.6-2553.pdf``, and the scans ``939934-6-2558.pdf`` and
+``2944650-O-NET-.6-100-2-.-.-2562.pdf`` (school year 2561) (the file names give the school year; the last one prints no date). Every question is claimed by its exam tag, ``O-NET คณิตศาสตร์ ม.6 (<sitting>/n)``.
 
 Most questions up to ก.พ. 2565 also stand in the Rathcenter chapter worksheets (``O-NET (<sitting>/n)``) and go to the units that claim those; ``OWN`` maps the others. The machinery is that of the วิชาสามัญ wave 3.
 """
@@ -11,7 +12,8 @@ import sheet_digestion_wichasaman_wave3 as base
 
 SITTINGS = {'ก.พ. 2560': 40, 'มี.ค. 2561': 40, 'มี.ค. 2564': 32,
             'ก.พ. 2563': 40, 'ก.พ. 2565': 25, 'ปีการศึกษา 2568': 25,
-            'ก.พ. 2552': 40, 'ก.พ. 2553': 40, 'ก.พ. 2554': 40}  # sitting -> questions
+            'ก.พ. 2552': 40, 'ก.พ. 2553': 40, 'ก.พ. 2554': 40,
+            'ก.พ. 2559': 40, 'มี.ค. 2562': 40}  # sitting -> questions
 
 
 def tag(k, sitting, n):
@@ -114,6 +116,22 @@ base.OWN = {
         'entrance.similar-triangles-ratio', 'sequence.arithmetic', 'sequence.geometric',
         'counting.permutation', 'counting.permutation', 'probability.table', 'stats.central',
         'stats.data-from-conditions', 'stats.central', 'stats.presentation', 'stats.position'), 1)},
+    **{('onet', 'ก.พ. 2559', n): f'math.{u}' for n, u in enumerate((
+        'set.venn-read', 'real.order-properties', 'radical.denest', 'power.laws', 'series.sigma', 'power.laws',
+        'abs.inequality', 'logic.argument-validity', 'abs.definition', 'function.transformations',
+        'quadratic.max-min', 'abs.definition', 'trig.right-triangle-ratios', 'trig.figure-chasing',
+        'trig.figure-chasing', 'real.intervals-inequalities', 'quadratic.max-min', 'entrance.chase-catch-up-time',
+        'linear.word-inequality', 'sequence.patterns', 'sequence.arithmetic', 'sequence.geometric',
+        'function.exponential-models', 'sequence.patterns', 'sequence.geometric', 'sequence.arithmetic-word',
+        'stats.central', 'stats.position', 'stats.central', 'stats.transform-sums', 'probability.classical',
+        'probability.random-experiment', 'set.two-set-word', 'real.field-properties', 'expeq.same-base',
+        'trig.right-triangle-ratios', 'sequence.terms', 'stats.data-from-conditions', 'stats.spread',
+        'probability.classical'), 1)},
+    ('onet', 'มี.ค. 2562', 6): 'math.trig.right-triangle-ratios',
+    ('onet', 'มี.ค. 2562', 7): 'math.trig.right-triangle-ratios',
+    ('onet', 'มี.ค. 2562', 11): 'math.logic.argument-validity',
+    ('onet', 'มี.ค. 2562', 12): 'math.logic.argument-validity',
+    ('onet', 'มี.ค. 2562', 34): 'math.trig.figure-chasing',
 }
 
 if __name__ == '__main__':
