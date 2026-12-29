@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เนื้อเยื่อและโครงสร้างของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_shoot_meristems_become.procedure",
+      "kind": "procedure",
+      "title": "เนื้อเยื่อเจริญที่ปลายยอด",
+      "statement": "โพรโทเดิร์มเจริญเป็นเอพิเดอร์มิส โพรแคมเบียมเป็นไซเล็มและโฟลเอ็มปฐมภูมิ เนื้อเยื่อเจริญพื้นเป็นคอร์เทกซ์ พิธ และคอลเลงคิมา ส่วนแคมเบียมท่อลำเลียงให้เนื้อเยื่อทุติยภูมิ",
+      "steps": [
+        "แยกเนื้อเยื่อปฐมภูมิจากทุติยภูมิ",
+        "จับคู่ตามตำแหน่งในปลายยอด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 42
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q42"
+      ],
+      "note": "The table is recast on an original section of a shoot tip."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เนื้อเยื่อและโครงสร้างของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.underground_stems_and_roots.procedure",
+      "kind": "procedure",
+      "title": "ลำต้นใต้ดินและรากสะสมอาหาร",
+      "statement": "มันฝรั่ง ขิง ข่า และเผือกเป็นลำต้นใต้ดินเพราะมีตาหรือข้อปล้อง ส่วนมันเทศ มันสำปะหลัง และมันแกวเป็นราก",
+      "steps": [
+        "มองหาตา ข้อ และปล้อง",
+        "ถ้าไม่มีและมีรากแขนงแตกออก เป็นราก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 41
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q41"
+      ],
+      "note": "Recast on four drawn plants."
+    }
+  ]
+}

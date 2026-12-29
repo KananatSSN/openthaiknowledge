@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_changes_transpiration.procedure",
+      "kind": "procedure",
+      "title": "ปัจจัยที่มีผลต่อการคายน้ำ",
+      "statement": "พืชคายน้ำทางใบ ลำต้น ดอก และผล ลมทำให้คายน้ำเร็วขึ้น ความชื้นสูงทำให้ช้าลง และแรงดึงจากการคายน้ำพาน้ำขึ้นยอด",
+      "steps": [
+        "หาว่าส่วนใดของพืชคายน้ำได้",
+        "ดูลมและความชื้นรอบใบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 44
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q44"
+      ],
+      "note": "Recast on four original potometers."
+    }
+  ]
+}

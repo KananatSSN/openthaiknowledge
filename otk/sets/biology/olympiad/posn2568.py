@@ -29,11 +29,18 @@ from otk.sets._support.evolve_diagrams import (
 from otk.sets._support.bloom_diagrams import (
     DIVISION_PLATES, FLOWER_PLATES, RT_PANELS, SEED_STORE_PANELS, SUNFLOWER_PLATES,
 )
+from otk.sets._support.sprout_diagrams import (
+    POTOMETER_PANELS, SEEDLING_PANELS, STORE_PANELS, TIP_PLATES, WALL_PANELS,
+)
+from otk.sets._support.sap_diagrams import (
+    DAY_PANELS, DISH_PANELS, FLOW_PLATES, MOVEMENT_PANELS, ROUTE_PLATES,
+)
 from otk.sheets.posn2568_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
     q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
     q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
+    q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -836,3 +843,193 @@ class SeedStores(_Base):
             40, SEED_STORE_STEMS[case], spec, q40.solve(case=case, parts=spec.parts),
             "ดูสีของส่วนที่กินพื้นที่มากที่สุด แล้วนับใบเลี้ยง",
             "การสืบพันธุ์ของพืชดอก", "ภาพเมล็ดและผลผ่าตามยาวสี่ชนิด A ถึง D สีเขียวคือเอ็มบริโอ สีเหลืองคือเอนโดสเปิร์ม")
+
+
+STORE_STEMS = {
+    "not_stem": "ภาพแสดงส่วนใต้ดินที่สะสมอาหารของพืชสี่ชนิด ภาพใดไม่ใช่ลำต้น",
+    "eyes": "ภาพแสดงส่วนใต้ดินที่สะสมอาหารของพืชสี่ชนิด ภาพใดคือลำต้นแบบ tuber ซึ่งมีตาบุ๋มอยู่ทั่วหัว",
+    "flat": "ภาพแสดงส่วนใต้ดินที่สะสมอาหารของพืชสี่ชนิด ภาพใดคือลำต้นแบบ rhizome ซึ่งทอดขนานกับผิวดิน",
+    "upright": "ภาพแสดงส่วนใต้ดินที่สะสมอาหารของพืชสี่ชนิด ภาพใดคือลำต้นแบบ corm ซึ่งตั้งตรงและมีข้อปล้องสั้น",
+}
+
+
+@question_type("biology.posn2568_q41", display_name={"th": "ลำต้นใต้ดินและรากสะสมอาหาร"},
+               level=LEVEL, subject=SUBJECT, topic="เนื้อเยื่อและโครงสร้างของพืช")
+class UndergroundStores(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(STORE_PANELS), rng.choice(tuple(STORE_STEMS))
+        return _panel(
+            41, STORE_STEMS[case], spec, q41.solve(case=case, parts=spec.parts),
+            "ลำต้นมีข้อ ปล้อง หรือตา ส่วนรากไม่มี",
+            "เนื้อเยื่อและโครงสร้างของพืช", "ภาพส่วนใต้ดินของพืชสี่ชนิด A ถึง D")
+
+
+TIP_STEMS = {
+    "skin": "ภาพแสดงปลายยอดของพืชใบเลี้ยงคู่ตัดตามยาว หมายเลขใดเจริญเป็นเนื้อเยื่อชั้นผิว",
+    "wood": "ภาพแสดงปลายยอดของพืชใบเลี้ยงคู่ตัดตามยาว หมายเลขใดเจริญเป็นไซเล็มปฐมภูมิและโฟลเอ็มปฐมภูมิ",
+    "corner": "ภาพแสดงปลายยอดของพืชใบเลี้ยงคู่ตัดตามยาว หมายเลขใดเจริญเป็นคอลเลงคิมาและพิธ",
+    "source": "ภาพแสดงปลายยอดของพืชใบเลี้ยงคู่ตัดตามยาว หมายเลขใดคือกลุ่มเซลล์ที่แบ่งตัว แล้วให้เนื้อเยื่อเจริญอีกสามชนิด",
+}
+
+
+@question_type("biology.posn2568_q42", display_name={"th": "เนื้อเยื่อเจริญที่ปลายยอด"},
+               level=LEVEL, subject=SUBJECT, topic="เนื้อเยื่อและโครงสร้างของพืช")
+class ShootTipParts(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TIP_PLATES), rng.choice(tuple(TIP_STEMS))
+        return _numbered(
+            42, TIP_STEMS[case], spec, q42.solve(case=case, parts=spec.parts),
+            "ดูตำแหน่ง ชั้นนอกสุดเป็นผิว แถบยาวเป็นท่อลำเลียง ส่วนที่เหลือเป็นเนื้อเยื่อพื้น",
+            "เนื้อเยื่อและโครงสร้างของพืช", "ภาพปลายยอดพืชตัดตามยาว มีหมายเลข 1 ถึง 4")
+
+
+WALL_KIND_STEMS = {
+    "sugar": "ภาพแสดงเซลล์พืชสี่ชนิด สีเขียวคือผนังปฐมภูมิ สีน้ำตาลแดงคือผนังทุติยภูมิ ภาพใดลำเลียงอาหาร และมีเฉพาะผนังปฐมภูมิ",
+    "water": "ภาพแสดงเซลล์พืชสี่ชนิด สีเขียวคือผนังปฐมภูมิ สีน้ำตาลแดงคือผนังทุติยภูมิ ภาพใดลำเลียงน้ำ และมีผนังทุติยภูมิ",
+    "young": "ภาพแสดงเซลล์พืชสี่ชนิด สีเขียวคือผนังปฐมภูมิ สีน้ำตาลแดงคือผนังทุติยภูมิ ภาพใดให้ความแข็งแรงแก่ส่วนที่ยังอ่อน โดยมีเฉพาะผนังปฐมภูมิ",
+    "stone": "ภาพแสดงเซลล์พืชสี่ชนิด สีเขียวคือผนังปฐมภูมิ สีน้ำตาลแดงคือผนังทุติยภูมิ ภาพใดให้ความแข็งแก่เปลือกเมล็ด โดยไม่ลำเลียงสาร",
+}
+
+
+@question_type("biology.posn2568_q43", display_name={"th": "ผนังปฐมภูมิและทุติยภูมิ"},
+               level=LEVEL, subject=SUBJECT, topic="เนื้อเยื่อและโครงสร้างของพืช")
+class CellWallKinds(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WALL_PANELS), rng.choice(tuple(WALL_KIND_STEMS))
+        return _panel(
+            43, WALL_KIND_STEMS[case], spec, q43.solve(case=case, parts=spec.parts),
+            "ดูก่อนว่ามีผนังสีน้ำตาลแดงหรือไม่ แล้วดูว่าเป็นท่อหรือไม่",
+            "เนื้อเยื่อและโครงสร้างของพืช", "ภาพเซลล์พืชสี่ชนิด A ถึง D แสดงผนังเซลล์สองแบบ")
+
+
+POTOMETER_STEMS = {
+    "fast": "ภาพแสดงกิ่งไม้ขนาดเท่ากันในโพโทมิเตอร์สี่ชุด อุณหภูมิและแสงเท่ากัน ภาพใดฟองอากาศเคลื่อนที่เร็วที่สุด",
+    "slow": "ภาพแสดงกิ่งไม้ขนาดเท่ากันในโพโทมิเตอร์สี่ชุด อุณหภูมิและแสงเท่ากัน ภาพใดคายน้ำได้เฉพาะทางลำต้น",
+    "damp": "ภาพแสดงกิ่งไม้ขนาดเท่ากันในโพโทมิเตอร์สี่ชุด อุณหภูมิและแสงเท่ากัน ภาพใดคายน้ำช้าลง เพราะอากาศรอบใบมีความชื้นสูง",
+    "control": "ภาพแสดงกิ่งไม้ขนาดเท่ากันในโพโทมิเตอร์สี่ชุด อุณหภูมิและแสงเท่ากัน ภาพใดคือชุดควบคุมที่ลมสงบและไม่ได้คลุมใบ",
+}
+
+
+@question_type("biology.posn2568_q44", display_name={"th": "ปัจจัยที่มีผลต่อการคายน้ำ"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงของพืช")
+class Potometers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(POTOMETER_PANELS), rng.choice(tuple(POTOMETER_STEMS))
+        return _panel(
+            44, POTOMETER_STEMS[case], spec, q44.solve(case=case, parts=spec.parts),
+            "น้ำระเหยเร็วเมื่ออากาศรอบใบแห้งและมีลมพัดไอน้ำออกไป",
+            "การลำเลียงของพืช", "ภาพโพโทมิเตอร์สี่ชุด A ถึง D แต่ละชุดมีกิ่งไม้หนึ่งกิ่ง")
+
+
+ROUTE_STEMS = {
+    "energy": "ภาพแสดงการลำเลียง K⁺ จากดินเข้าสู่ไซเล็มของราก หมายเลขใดใช้พลังงานจาก ATP โดยตรง",
+    "cell_to_cell": "ภาพแสดงการลำเลียง K⁺ จากดินเข้าสู่ไซเล็มของราก หมายเลขใดอยู่ในเส้นทาง symplast",
+    "walls": "ภาพแสดงการลำเลียง K⁺ จากดินเข้าสู่ไซเล็มของราก หมายเลขใดคือเส้นทาง apoplast",
+    "strip": "ภาพแสดงการลำเลียง K⁺ จากดินเข้าสู่ไซเล็มของราก หมายเลขใดกั้นไม่ให้ไอออนผ่านผนังเซลล์เข้าสู่ไซเล็ม",
+}
+
+
+@question_type("biology.posn2568_q45", display_name={"th": "การลำเลียงไอออนผ่านราก"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงของพืช")
+class RootRoute(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ROUTE_PLATES), rng.choice(tuple(ROUTE_STEMS))
+        return _numbered(
+            45, ROUTE_STEMS[case], spec, q45.solve(case=case, parts=spec.parts),
+            "symplast ผ่านไซโทพลาซึม ส่วน apoplast ผ่านผนังเซลล์",
+            "การลำเลียงของพืช", "ภาพตัดขวางรากตั้งแต่ขนรากถึงไซเล็ม มีหมายเลข 1 ถึง 4")
+
+
+FLOW_STEMS = {
+    "high": "ภาพแสดงการลำเลียงน้ำและน้ำตาลในพืช หมายเลขใดมีความดันในหลอดตะแกรงสูงที่สุด",
+    "low": "ภาพแสดงการลำเลียงน้ำและน้ำตาลในพืช หมายเลขใดคือหลอดตะแกรงที่มีความดันต่ำ เพราะน้ำตาลถูกนำออก",
+    "atp": "ภาพแสดงการลำเลียงน้ำและน้ำตาลในพืช หมายเลขใดคือการนำน้ำตาลเข้าโฟลเอ็มที่ต้องใช้พลังงาน",
+    "supply": "ภาพแสดงการลำเลียงน้ำและน้ำตาลในพืช หมายเลขใดคือท่อที่ให้น้ำแก่หลอดตะแกรงใกล้แหล่งสร้าง",
+}
+
+
+@question_type("biology.posn2568_q46", display_name={"th": "การลำเลียงอาหารในโฟลเอ็ม"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงของพืช")
+class PhloemFlow(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FLOW_PLATES), rng.choice(tuple(FLOW_STEMS))
+        return _numbered(
+            46, FLOW_STEMS[case], spec, q46.solve(case=case, parts=spec.parts),
+            "น้ำออสโมซิสเข้าไปยังบริเวณที่มีน้ำตาลมาก ความดันจึงสูงขึ้น",
+            "การลำเลียงของพืช", "แผนภาพไซเล็ม โฟลเอ็ม เซลล์ใบ และเซลล์ราก มีหมายเลข 1 ถึง 4")
+
+
+SEEDLING_STEMS = {
+    "bend": "ภาพแสดงต้นอ่อนสี่ต้นหลังได้รับแสงในทิศตามลูกศร จุดสีแดงคือ auxin ภาพใด auxin สะสมในด้านที่ได้รับแสงน้อย เซลล์ด้านนั้นจึงยืดมากกว่า",
+    "no_source": "ภาพแสดงต้นอ่อนสี่ต้นหลังได้รับแสงในทิศตามลูกศร จุดสีแดงคือ auxin ภาพใดไม่โค้ง เพราะขาดแหล่งสร้าง auxin",
+    "no_signal": "ภาพแสดงต้นอ่อนสี่ต้นหลังได้รับแสงในทิศตามลูกศร จุดสีแดงคือ auxin ภาพใดไม่โค้ง เพราะปลายยอดไม่ได้รับแสง",
+    "even": "ภาพแสดงต้นอ่อนสี่ต้นหลังได้รับแสงในทิศตามลูกศร จุดสีแดงคือ auxin ภาพใดไม่โค้ง เพราะแสงส่องถึงทุกด้านเท่ากัน",
+}
+
+
+@question_type("biology.posn2568_q47", display_name={"th": "ออกซินกับการโค้งเข้าหาแสง"},
+               level=LEVEL, subject=SUBJECT, topic="ฮอร์โมนพืชและการตอบสนอง")
+class SeedlingLight(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SEEDLING_PANELS), rng.choice(tuple(SEEDLING_STEMS))
+        return _panel(
+            47, SEEDLING_STEMS[case], spec, q47.solve(case=case, parts=spec.parts),
+            "ปลายยอดเป็นทั้งแหล่งสร้าง auxin และส่วนที่รับแสง",
+            "ฮอร์โมนพืชและการตอบสนอง", "ภาพต้นอ่อนสี่ต้น A ถึง D ได้รับแสงต่างกัน ลูกศรสีเหลืองคือทิศของแสง")
+
+
+DISH_STEMS = {
+    "stop": "แบ่งเมล็ดถั่วเขียวเป็นสี่จาน จานละ 20 เมล็ด เติมน้ำกลั่น ABA, GA₃ หรือ ABA กับ GA₃ จานละแบบ ภาพแสดงผลหลัง 72 ชั่วโมง ภาพใดเติม ABA อย่างเดียว",
+    "go": "แบ่งเมล็ดถั่วเขียวเป็นสี่จาน จานละ 20 เมล็ด เติมน้ำกลั่น ABA, GA₃ หรือ ABA กับ GA₃ จานละแบบ ภาพแสดงผลหลัง 72 ชั่วโมง ภาพใดเติม GA₃ อย่างเดียว",
+    "mixed": "แบ่งเมล็ดถั่วเขียวเป็นสี่จาน จานละ 20 เมล็ด เติมน้ำกลั่น ABA, GA₃ หรือ ABA กับ GA₃ จานละแบบ ภาพแสดงผลหลัง 72 ชั่วโมง ภาพใดเติมทั้ง ABA และ GA₃",
+    "control": "แบ่งเมล็ดถั่วเขียวเป็นสี่จาน จานละ 20 เมล็ด เติมน้ำกลั่น ABA, GA₃ หรือ ABA กับ GA₃ จานละแบบ ภาพแสดงผลหลัง 72 ชั่วโมง ภาพใดเติมน้ำกลั่น และเป็นชุดควบคุม",
+}
+
+
+@question_type("biology.posn2568_q48", display_name={"th": "ABA และ GA กับการงอกของเมล็ด"},
+               level=LEVEL, subject=SUBJECT, topic="ฮอร์โมนพืชและการตอบสนอง")
+class GerminationDishes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(DISH_PANELS), rng.choice(tuple(DISH_STEMS))
+        return _panel(
+            48, DISH_STEMS[case], spec, q48.solve(case=case, parts=spec.parts),
+            "ABA ยับยั้งการงอก ส่วน GA₃ กระตุ้นการงอก ให้นับเมล็ดที่งอกแล้วเรียงลำดับ",
+            "ฮอร์โมนพืชและการตอบสนอง", "ภาพจานเพาะเมล็ดสี่จาน A ถึง D มีจำนวนเมล็ดที่งอกต่างกัน")
+
+
+DAY_STEMS = {
+    "flower": "ภาพแสดงช่วงสว่างและช่วงมืดในหนึ่งวัน เบญจมาศออกดอกเมื่อมืดต่อเนื่องเกิน 10.5 ชั่วโมง ภาพใดทำให้เบญจมาศออกดอก",
+    "break": "ภาพแสดงช่วงสว่างและช่วงมืดในหนึ่งวัน เบญจมาศออกดอกเมื่อมืดต่อเนื่องเกิน 10.5 ชั่วโมง ภาพใดไม่ออกดอก เพราะมีแสงสั้น ๆ คั่นกลางช่วงมืด",
+    "farmer": "ภาพแสดงช่วงสว่างและช่วงมืดในหนึ่งวัน เบญจมาศออกดอกเมื่อมืดต่อเนื่องเกิน 10.5 ชั่วโมง ภาพใดเป็นวิธีที่เกษตรกรเปิดไฟต่อจากเวลาเย็น เพื่อให้ต้นโตก่อนออกดอก",
+    "summer": "ภาพแสดงช่วงสว่างและช่วงมืดในหนึ่งวัน เบญจมาศออกดอกเมื่อมืดต่อเนื่องเกิน 10.5 ชั่วโมง ภาพใดไม่ออกดอก แม้ไม่ได้เปิดไฟ",
+}
+
+
+@question_type("biology.posn2568_q49", display_name={"th": "ความยาวช่วงมืดกับการออกดอก"},
+               level=LEVEL, subject=SUBJECT, topic="ฮอร์โมนพืชและการตอบสนอง")
+class DayLengths(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(DAY_PANELS), rng.choice(tuple(DAY_STEMS))
+        return _panel(
+            49, DAY_STEMS[case], spec, q49.solve(case=case, parts=spec.parts),
+            "หาช่วงมืดที่ยาวที่สุดโดยไม่มีแสงคั่น แล้วเทียบกับ 10.5 ชั่วโมง",
+            "ฮอร์โมนพืชและการตอบสนอง", "ภาพแถบเวลา 24 ชั่วโมงสี่แบบ A ถึง D สีเหลืองคือช่วงสว่าง สีส้มคือช่วงเปิดไฟ")
+
+
+MOVEMENT_STEMS = {
+    "nastic": "ภาพแสดงการเคลื่อนไหวของพืชสี่แบบ ภาพใดไม่ใช่ tropism เพราะทิศของสิ่งเร้าไม่มีผลต่อทิศการเคลื่อนไหว",
+    "coil": "ภาพแสดงการเคลื่อนไหวของพืชสี่แบบ ภาพใดคือ thigmotropism",
+    "down": "ภาพแสดงการเคลื่อนไหวของพืชสี่แบบ ภาพใดคือ gravitropism",
+    "sun": "ภาพแสดงการเคลื่อนไหวของพืชสี่แบบ ภาพใดคือ phototropism",
+}
+
+
+@question_type("biology.posn2568_q50", display_name={"th": "การเคลื่อนไหวของพืช"},
+               level=LEVEL, subject=SUBJECT, topic="ฮอร์โมนพืชและการตอบสนอง")
+class StimulusMovements(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MOVEMENT_PANELS), rng.choice(tuple(MOVEMENT_STEMS))
+        return _panel(
+            50, MOVEMENT_STEMS[case], spec, q50.solve(case=case, parts=spec.parts),
+            "หาสิ่งเร้าก่อน แล้วดูว่าพืชเคลื่อนไปตามทิศของสิ่งเร้าหรือไม่",
+            "ฮอร์โมนพืชและการตอบสนอง", "ภาพการเคลื่อนไหวของพืชสี่แบบ A ถึง D")

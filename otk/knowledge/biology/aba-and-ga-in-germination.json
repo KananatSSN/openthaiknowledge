@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ฮอร์โมนพืชและการตอบสนอง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.aba_and_ga_in_germination.procedure",
+      "kind": "procedure",
+      "title": "ABA และ GA กับการงอกของเมล็ด",
+      "statement": "ABA ยับยั้งการงอก GA กระตุ้นการงอกและลดผลของ ABA ชุดน้ำกลั่นใช้เป็นตัวเทียบ",
+      "steps": [
+        "เทียบแต่ละชุดกับชุดควบคุม",
+        "ชุดที่เติมสองสารอยู่ระหว่างชุด ABA กับชุดควบคุม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 48
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q48"
+      ],
+      "note": "The paper's percentages are drawn as dishes of 20 seeds."
+    }
+  ]
+}

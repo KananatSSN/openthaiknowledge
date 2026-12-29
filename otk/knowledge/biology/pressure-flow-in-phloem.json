@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.pressure_flow_in_phloem.procedure",
+      "kind": "procedure",
+      "title": "การลำเลียงอาหารในโฟลเอ็ม",
+      "statement": "พืชลำเลียงซูโครสในโฟลเอ็มด้วยความต่างของความดันระหว่างแหล่งสร้างกับแหล่งรับ การนำน้ำตาลเข้าโฟลเอ็มต้องใช้พลังงาน",
+      "steps": [
+        "หาจุดที่น้ำตาลเข้าและออก",
+        "น้ำตามน้ำตาลเข้าไป ความดันสูงที่แหล่งสร้าง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 46
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q46"
+      ],
+      "note": "Recast on an original diagram."
+    }
+  ]
+}

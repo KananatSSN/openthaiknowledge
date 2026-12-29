@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import sprout_diagrams as sprout
+from otk.sets._support import sap_diagrams as sap
 from otk.sets._support import evolve_diagrams as evolve
 from otk.sets._support import bloom_diagrams as bloom
 from otk.sets._support import heredity_diagrams as heredity
@@ -19,7 +21,7 @@ from otk.sets._support import compound_diagrams as compound
 from otk.sets._support import inquiry_diagrams as inquiry
 from otk.sets.biology.olympiad import posn2568 as sets
 
-NUMBERS = tuple(range(1, 41))
+NUMBERS = tuple(range(1, 51))
 FAMILIES = (compound.LIPID_PANELS, compound.SUGAR_PANELS, compound.SIDE_CHAIN_PANELS,
             compound.WATER_PLATES, compound.ENERGY_GRAPHS, inquiry.REPORT_PANELS,
             inquiry.WELL_PANELS, inquiry.DESIGN_PANELS, inquiry.ELEMENT_PANELS,
@@ -35,7 +37,11 @@ FAMILIES = (compound.LIPID_PANELS, compound.SUGAR_PANELS, compound.SIDE_CHAIN_PA
             evolve.PRODUCT_PANELS, evolve.CHANGED_PANELS, evolve.BEETLE_PANELS,
             evolve.POLLEN_BARRIER_PANELS, evolve.HYBRID_PANELS, bloom.RT_PANELS,
             bloom.DIVISION_PLATES, bloom.FLOWER_PLATES, bloom.SUNFLOWER_PLATES,
-            bloom.SEED_STORE_PANELS)
+            bloom.SEED_STORE_PANELS,
+            sprout.STORE_PANELS, sprout.TIP_PLATES, sprout.WALL_PANELS,
+            sprout.POTOMETER_PANELS, sprout.SEEDLING_PANELS, sap.ROUTE_PLATES,
+            sap.FLOW_PLATES, sap.DISH_PANELS, sap.DAY_PANELS,
+            sap.MOVEMENT_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.REPORT_STEMS, 2: sets.WELL_STEMS, 3: sets.DESIGN_STEMS,
@@ -53,7 +59,11 @@ PANEL_STEMS = {1: sets.REPORT_STEMS, 2: sets.WELL_STEMS, 3: sets.DESIGN_STEMS,
                31: sets.PRODUCT_STEMS, 32: sets.RT_STEMS, 33: sets.CHANGED_STEMS,
                34: sets.BEETLE_STEMS, 35: sets.POLLEN_BARRIER_STEMS, 36: sets.HYBRID_STEMS,
                37: sets.DIVISION_STEMS, 38: sets.FLOWER_GENERATION_STEMS, 39: sets.SUNFLOWER_STEMS,
-               40: sets.SEED_STORE_STEMS}
+               40: sets.SEED_STORE_STEMS,
+               41: sets.STORE_STEMS, 42: sets.TIP_STEMS, 43: sets.WALL_KIND_STEMS,
+               44: sets.POTOMETER_STEMS, 45: sets.ROUTE_STEMS, 46: sets.FLOW_STEMS,
+               47: sets.SEEDLING_STEMS, 48: sets.DISH_STEMS, 49: sets.DAY_STEMS,
+               50: sets.MOVEMENT_STEMS}
 
 
 def solver(n):
@@ -118,6 +128,17 @@ def test_the_papers_own_answers():
     assert shown(40) == "bean"  # ค
     assert solver(32).paper() == ["ค"]
     assert solver(40).paper() == ["ค"]
+    assert shown(41) == "sweet_potato"  # ง
+    assert shown(42) == "protoderm"  # ค
+    assert shown(43) == "sieve_tube"  # ข
+    assert shown(44) == "fan"  # ค
+    assert shown(45) == "pump"  # ก
+    assert shown(46) == "high_end"  # ง
+    assert shown(47) == "side_light"  # ข
+    assert shown(48) == "aba"  # ง
+    assert shown(49) == "short"  # ข
+    assert shown(50) == "trap"  # ข
+    assert solver(41).paper() == ["ง"]
     assert solver(23).paper() == ["ข"]
     assert solver(25).paper() == ["ข"]
     assert solver(19).paper() == ["ค"]
@@ -229,3 +250,13 @@ def test_the_evolve_and_bloom_plates_draw_what_the_solvers_say():
     assert tuple(solver(38).FACTS) == bloom.FLOWER_PARTS
     assert tuple(solver(39).FACTS) == bloom.SUNFLOWER_PARTS
     assert tuple(solver(40).FACTS) == bloom.SEEDS
+
+
+def test_the_sprout_and_sap_plates_draw_what_the_solvers_say():
+    for number, parts in ((41, sprout.STORES), (42, sprout.TIP_PARTS), (43, sprout.WALLS), (44, sprout.POTOMETERS),
+                          (47, sprout.SEEDLINGS), (45, sap.ROOT_ROUTE), (46, sap.PHLOEM_FLOW), (50, sap.MOVEMENTS)):
+        assert tuple(solver(number).FACTS) == parts
+    assert solver(48).FACTS == {kind: 100 * up // sap.SEEDS_PER_DISH for kind, up in sap.DISHES.items()}
+    for kind, (night, lamp) in solver(49).FACTS.items():
+        assert round(sap.longest_night(kind), 1) == night
+        assert lamp == (len(sap.DAYS[kind]) > 1)

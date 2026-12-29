@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ฮอร์โมนพืชและการตอบสนอง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.auxin_and_bending_to_light.procedure",
+      "kind": "procedure",
+      "title": "ออกซินกับการโค้งเข้าหาแสง",
+      "statement": "เมื่อแสงมาจากด้านเดียว auxin เคลื่อนไปด้านมืดและทำให้เซลล์ด้านนั้นยืดมากกว่า ยอดจึงโค้งเข้าหาแสง ต้องมีปลายยอดที่รับแสงได้",
+      "steps": [
+        "ดูว่ามีปลายยอดหรือไม่ และรับแสงหรือไม่",
+        "ดูว่าแสงมาด้านเดียวหรือเท่ากันทุกด้าน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 47
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q47"
+      ],
+      "note": "Recast on four original seedlings."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เนื้อเยื่อและโครงสร้างของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.which_cells_have_secondary_walls.procedure",
+      "kind": "procedure",
+      "title": "ผนังปฐมภูมิและทุติยภูมิ",
+      "statement": "เซลล์ที่มีชีวิตเมื่อโตเต็มที่ เช่น หลอดตะแกรงและคอลเลงคิมา มีเฉพาะผนังปฐมภูมิ ส่วนเวสเซลและสเกลอรีดมีผนังทุติยภูมิที่มีลิกนิน",
+      "steps": [
+        "ดูว่าเซลล์มีชีวิตเมื่อทำหน้าที่หรือไม่",
+        "ผนังทุติยภูมิพบในเซลล์ที่แข็งและมักตายแล้ว"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 43
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q43"
+      ],
+      "note": "Recast on four drawn cells."
+    }
+  ]
+}

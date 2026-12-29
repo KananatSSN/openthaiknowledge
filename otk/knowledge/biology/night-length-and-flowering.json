@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ฮอร์โมนพืชและการตอบสนอง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.night_length_and_flowering.procedure",
+      "kind": "procedure",
+      "title": "ความยาวช่วงมืดกับการออกดอก",
+      "statement": "พืชวันสั้นออกดอกเมื่อช่วงมืดต่อเนื่องยาวกว่าช่วงวิกฤต แสงที่คั่นหรือต่อช่วงสว่างทำให้ไม่ออกดอก",
+      "steps": [
+        "หาช่วงมืดต่อเนื่องที่ยาวที่สุด",
+        "เทียบกับช่วงมืดวิกฤต"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 49
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q49"
+      ],
+      "note": "Recast on four original schedules with a stated critical night."
+    }
+  ]
+}

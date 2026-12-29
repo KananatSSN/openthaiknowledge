@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import sprout_diagrams as sprout
+from otk.sets._support import sap_diagrams as sap
 from otk.sets._support import evolve_diagrams as evolve
 from otk.sets._support import bloom_diagrams as bloom
 from otk.sets._support import heredity_diagrams as heredity
@@ -547,6 +549,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (bloom.FLOWER_PLATES, "bloom_pictures:make_flower_generations"),
     (bloom.SUNFLOWER_PLATES, "bloom_pictures:make_sunflower_head"),
     (bloom.SEED_STORE_PANELS, "bloom_pictures:make_seed_stores"),
+    # underground stores, a shoot tip, cell walls, potometers and seedlings: sprout_pictures.py
+    (sprout.STORE_PANELS, "sprout_pictures:make_underground_stores"),
+    (sprout.TIP_PLATES, "sprout_pictures:make_shoot_tip_parts"),
+    (sprout.WALL_PANELS, "sprout_pictures:make_four_cell_walls"),
+    (sprout.POTOMETER_PANELS, "sprout_pictures:make_potometers"),
+    (sprout.SEEDLING_PANELS, "sprout_pictures:make_seedling_light"),
+    # ways across a root, phloem flow, germination, day length and plant movements: sap_pictures.py
+    (sap.ROUTE_PLATES, "sap_pictures:make_root_route"),
+    (sap.FLOW_PLATES, "sap_pictures:make_phloem_flow"),
+    (sap.DISH_PANELS, "sap_pictures:make_germination_dishes"),
+    (sap.DAY_PANELS, "sap_pictures:make_day_lengths"),
+    (sap.MOVEMENT_PANELS, "sap_pictures:make_stimulus_movements"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

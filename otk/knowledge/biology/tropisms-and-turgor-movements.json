@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ฮอร์โมนพืชและการตอบสนอง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.tropisms_and_turgor_movements.procedure",
+      "kind": "procedure",
+      "title": "การเคลื่อนไหวของพืช",
+      "statement": "tropism มีทิศสัมพันธ์กับทิศของสิ่งเร้า ส่วนการหุบของกาบหอยแครงเกิดจากความดันเต่งที่เปลี่ยน ไม่ขึ้นกับทิศของสิ่งเร้า",
+      "steps": [
+        "ระบุสิ่งเร้า",
+        "ดูว่าทิศการเคลื่อนไหวขึ้นกับทิศสิ่งเร้าหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 50
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q50"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.ways_ions_cross_a_root.procedure",
+      "kind": "procedure",
+      "title": "การลำเลียงไอออนผ่านราก",
+      "statement": "รากดูดไอออนโดยใช้พลังงานจาก ATP ไอออนไปได้ทั้ง symplast และ apoplast แต่ต้องเข้าเซลล์ที่เอนโดเดอร์มิสเพราะแถบแคสพาเรียนกั้นผนังเซลล์",
+      "steps": [
+        "ดูว่าไอออนผ่านเยื่อหุ้มเซลล์ที่ใด",
+        "ตามเส้นทางไปถึงเอนโดเดอร์มิส"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 45
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q45"
+      ],
+      "note": "Potassium channels can also let the ion in passively when the soil is rich in it; the paper wants the usual active uptake."
+    }
+  ]
+}
