@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "วิวัฒนาการของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.tree_of_vertebrates.procedure",
+      "kind": "procedure",
+      "title": "สายวิวัฒนาการของสัตว์มีกระดูกสันหลัง",
+      "statement": "จระเข้และนกมีบรรพบุรุษร่วมกันใกล้ที่สุด ปลากระดูกอ่อนแยกสายก่อนเกิดโครงกระดูกแข็ง",
+      "steps": [
+        "ไล่ลักษณะตามกิ่ง",
+        "เทียบกับสัตว์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 83
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q83"
+      ],
+      "note": "Traits drawn on the tree in place of brains, which the 2560 set already compares."
+    }
+  ]
+}

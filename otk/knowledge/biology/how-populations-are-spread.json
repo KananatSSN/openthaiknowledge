@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.how_populations_are_spread.procedure",
+      "kind": "procedure",
+      "title": "การกระจายตัวของประชากร",
+      "statement": "สัตว์ที่ปกป้องอาณาเขตกระจายตัวสม่ำเสมอ สัตว์สังคมอยู่เป็นกลุ่ม พืชที่เมล็ดปลิวกระจายแบบสุ่ม",
+      "steps": [
+        "ดูระยะห่าง",
+        "หาสาเหตุ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 112
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q112"
+      ],
+      "note": "Recast on four maps."
+    }
+  ]
+}

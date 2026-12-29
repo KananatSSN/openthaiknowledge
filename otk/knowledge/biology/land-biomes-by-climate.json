@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.land_biomes_by_climate.procedure",
+      "kind": "procedure",
+      "title": "ไบโอมบนบก",
+      "statement": "ป่าดิบชื้นร้อนและฝนมากกว่า 2,000 มม. ต่อปี สะวันนาร้อนแต่มีฤดูแล้งยาว ป่าผลัดใบและทุ่งหญ้าเขตอบอุ่นเย็นกว่า",
+      "steps": [
+        "ดูอุณหภูมิ",
+        "ดูน้ำฝน",
+        "ดูพืช"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 120
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q120"
+      ],
+      "note": "Views of the land; the 2560 plate compares climate graphs."
+    }
+  ]
+}

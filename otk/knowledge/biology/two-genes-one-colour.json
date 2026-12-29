@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.two_genes_one_colour.procedure",
+      "kind": "procedure",
+      "title": "ยีนสองคู่ควบคุมสีดอก",
+      "statement": "AaBb × AaBb ให้ 15 : 1 เมื่อแอลลีลเด่นของยีนใดก็พอ และให้อัตราส่วนอื่นเมื่อยีนทำงานร่วมกันแบบอื่น",
+      "steps": [
+        "เขียน 9 : 3 : 3 : 1",
+        "รวมกลุ่มที่มีลักษณะเดียวกัน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 28
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q28"
+      ],
+      "note": "Three other ways for the genes to act together added."
+    }
+  ]
+}

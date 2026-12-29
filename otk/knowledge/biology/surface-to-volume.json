@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงสารผ่านเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.surface_to_volume.procedure",
+      "kind": "procedure",
+      "title": "พื้นที่ผิวต่อปริมาตรกับการแพร่",
+      "statement": "พื้นที่ผิวต่อปริมาตรมากขึ้น ทำให้การแพร่ส่งสารให้เซลล์ได้เร็วขึ้น",
+      "steps": [
+        "หาพื้นที่ผิวที่สัมผัสภายนอก",
+        "หารด้วยปริมาตร"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 13
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q13"
+      ],
+      "note": "Recast on eight unit cubes; the check counts open faces."
+    }
+  ]
+}

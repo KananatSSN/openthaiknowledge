@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเคลื่อนที่ของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.how_cells_move.procedure",
+      "kind": "procedure",
+      "title": "การเคลื่อนที่ของเซลล์",
+      "statement": "แฟลเจลลัมของยูแคริโอตมีไมโครทิวบูลแบบ 9 + 2 อยู่ภายในเยื่อหุ้มเซลล์ ส่วนของแบคทีเรียหมุนด้วยมอเตอร์ที่ผนังเซลล์",
+      "steps": [
+        "ดูโครงสร้างที่ใช้เคลื่อนที่",
+        "ดูว่าเป็นยูแคริโอตหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 86
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q86"
+      ],
+      "note": "ง can be argued for some animals, whose sperm tails do beat in one plane; ก holds for all."
+    }
+  ]
+}

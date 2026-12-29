@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.kinds_of_animal_skeleton.procedure",
+      "kind": "procedure",
+      "title": "โครงร่างของสัตว์",
+      "statement": "เอไคโนเดิร์มมีโครงร่างแข็งภายในใต้ผิวหนัง อาร์โทรพอดมีโครงร่างแข็งภายนอก ไส้เดือนดินใช้ของเหลวเป็นโครงร่าง",
+      "steps": [
+        "ดูตำแหน่งของส่วนแข็ง",
+        "ดูว่าทำจากอะไร"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 111
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q111"
+      ],
+      "note": "Recast on the skeletons of four animals."
+    }
+  ]
+}

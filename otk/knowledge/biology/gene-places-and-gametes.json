@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลิงเกจและการรวมกลุ่มอย่างอิสระ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.gene_places_and_gametes.procedure",
+      "kind": "procedure",
+      "title": "ตำแหน่งยีนกับชนิดของแกมีต",
+      "statement": "ยีนบนโครโมโซมต่างคู่รวมกลุ่มอย่างอิสระ ยีนที่อยู่ใกล้กันบนแท่งเดียวกันมักถ่ายทอดไปด้วยกัน",
+      "steps": [
+        "ดูว่าอยู่โครโมโซมคู่เดียวกันหรือไม่",
+        "ดูระยะระหว่างยีน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 22
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q22"
+      ],
+      "note": "Linked arrangements added."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหมุนเวียนเลือด",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.turbulent_blood_flow.procedure",
+      "kind": "procedure",
+      "title": "การไหลของเลือดในหลอดเลือด",
+      "statement": "การไหลแบบปั่นป่วนเกิดง่ายเมื่อเลือดไหลเร็วหรือผ่านจุดแคบ หลอดเลือดฝอยมีความเร็วต่ำที่สุดจึงเกิดน้อยที่สุด",
+      "steps": [
+        "เทียบความเร็วของเลือด",
+        "หาจุดที่ทางไหลแคบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 71
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q71"
+      ],
+      "note": "Redrawn, not copied."
+    }
+  ]
+}

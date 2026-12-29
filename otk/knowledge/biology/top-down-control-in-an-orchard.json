@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.top_down_control_in_an_orchard.procedure",
+      "kind": "procedure",
+      "title": "การควบคุมจากผู้ล่าในห่วงโซ่อาหาร",
+      "statement": "เมื่อผู้ล่าสูงสุดเพิ่ม ผลจะส่งต่อลงมาทีละขั้น สลับกันระหว่างลดและเพิ่ม เรียกว่าการควบคุมจากบนลงล่าง",
+      "steps": [
+        "เริ่มจากเหยี่ยว",
+        "สลับทิศทีละขั้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 116
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q116"
+      ],
+      "note": "Curves are schematic."
+    }
+  ]
+}

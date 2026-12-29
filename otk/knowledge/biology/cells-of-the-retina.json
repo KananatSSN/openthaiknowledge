@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "อวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.cells_of_the_retina.procedure",
+      "kind": "procedure",
+      "title": "เซลล์ในจอประสาทตา",
+      "statement": "เซลล์รูปแท่งรับแสงสลัว เซลล์รูปกรวยรับสี แล้วส่งสัญญาณผ่านเซลล์สองขั้วไปยังเซลล์ปมประสาท",
+      "steps": [
+        "หาชั้นเซลล์รับแสง",
+        "แยกรูปแท่งกับรูปกรวย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 82
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q82"
+      ],
+      "note": "Recast on a drawing of the layers."
+    }
+  ]
+}

@@ -37,6 +37,7 @@ ITEMS = [(sid, item, mod)
 #: listed with nothing registered under it yet — the entry is what will catch a
 #: half-wired sheet the moment its first generator lands.
 KEY_PREFIX = {"posn2560_biology": "biology.posn2560_",
+              "posn2569_biology": "biology.posn2569_",
               "posn2560_chemistry": "chem.posn2560_",
               "tpho2569_physics": "phys.tpho2569_",
               "posn2561_chemistry": "chem.posn2561_",

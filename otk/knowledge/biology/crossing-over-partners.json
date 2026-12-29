@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแบ่งเซลล์แบบไมโอซิส",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.crossing_over_partners.procedure",
+      "kind": "procedure",
+      "title": "การแลกเปลี่ยนชิ้นส่วนของโครโมโซม",
+      "statement": "crossing over เกิดระหว่าง non-sister chromatid ของ homologous chromosome จึงเกิดการรวมกันใหม่ของแอลลีล",
+      "steps": [
+        "ดูว่าเป็นโครโมโซมคู่เดียวกันหรือไม่",
+        "ดูว่าเป็นโครมาทิดของแท่งเดียวกันหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 19
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q19"
+      ],
+      "note": "Recast on four original pairs; translocation added."
+    }
+  ]
+}

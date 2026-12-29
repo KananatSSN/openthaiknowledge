@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การตอบสนองของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.auxin_and_cytokinin_cultures.procedure",
+      "kind": "procedure",
+      "title": "ออกซินและไซโทไคนินในการเพาะเลี้ยงเนื้อเยื่อ",
+      "statement": "อัตราส่วนออกซินต่อไซโทไคนินกำหนดว่าเนื้อเยื่อจะเกิดราก ยอด หรือแคลลัส",
+      "steps": [
+        "เทียบปริมาณฮอร์โมนสองชนิด",
+        "ดูอวัยวะที่เกิด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 58
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q58"
+      ],
+      "note": "Gibberellin is used on grapes more often, but auxin also sets fruit without fertilisation, so ง stands."
+    }
+  ]
+}

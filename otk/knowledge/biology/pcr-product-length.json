@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เทคโนโลยีทางดีเอ็นเอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.pcr_product_length.procedure",
+      "kind": "procedure",
+      "title": "ความยาวของผลิตภัณฑ์ PCR",
+      "statement": "ผลิตภัณฑ์ PCR นับจากปลาย 5′ ของ forward primer ถึงปลาย 5′ ของ reverse primer ซึ่งจับด้วยเบสคู่สม",
+      "steps": [
+        "หาตำแหน่งของ forward primer",
+        "หาตำแหน่งที่คู่สมกับ reverse primer"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 32
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q32"
+      ],
+      "note": "Reverse primer written 3' to 5': it pairs at bases 221-230. Its own letters also occur at 251-260, which gives the wrong choice 200."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.ways_of_bearing_young.procedure",
+      "kind": "procedure",
+      "title": "รูปแบบการออกลูกของสัตว์",
+      "statement": "สัตว์เลี้ยงลูกด้วยน้ำนมส่วนใหญ่ออกลูกเป็นตัวโดยมีรก ปลาหางนกยูงออกลูกเป็นตัวโดยใช้ไข่แดง เต่าและกบออกลูกเป็นไข่",
+      "steps": [
+        "ดูว่าออกเป็นไข่หรือเป็นตัว",
+        "ดูว่ามีรกหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 109
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q109"
+      ],
+      "note": "Recast on four animals."
+    }
+  ]
+}

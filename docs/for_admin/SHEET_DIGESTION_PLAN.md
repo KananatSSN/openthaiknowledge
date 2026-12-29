@@ -59,6 +59,14 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
+### Biology POSN 2569 bank — complete, 2026-12-29
+
+- Branch: `digest/posn2569-biology`, here and in the bank repository.
+- **120/120 complete:** every question has a solver, a generator with an original plate, named mistakes and a knowledge unit. The bank entry is `generated`.
+- `docs/for_admin/sheet_digestion_biology2569.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
+- Run `otk/tests/test_mistakes.py` and `otk/tests/test_sheetpipe_bank.py` in every wave, besides the targeted batch.
+- Plates come in 8 balanced orders (`balanced` in `molecule_diagrams.py`), not 24: the explorer build has a 20-minute limit in CI.
+
 ### Biology POSN 2560 bank — complete, 2026-12-25
 
 - Branch: `digest/posn2560-biology`, here and in the bank repository.
@@ -4172,6 +4180,98 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Paper problem: q128's ค (earthworm) can be argued, as dynein also works inside most animal cells; ข (paramecium) is recorded.
 - Full suite on the finished paper: 105,161 passed, 272 skipped, 3 failed. Two were fixed and their test files rerun: the finished paper's bank note still said PARTIAL, and q51's mistake keys had capital letters (now lower case; its golden hash was re-recorded, its stems and choices are unchanged). The third, `tu3848_math` q29 (singular matrix), predates this paper and is still open.
 - `test_mistakes.py` is not in the per-wave batch, so q51's keys went unnoticed from wave 6; run it whenever a wave adds named mistakes.
+
+### 2026-12-29 — POSN 2569 biology, wave 1 (questions 1–10)
+
+- New paper: 120 questions, no answer key found. The text layer is readable; tables and figures were read from rendered pages.
+- Ten solvers, generators and knowledge units on organic molecules, membranes, microscopes, the cytoskeleton and egg cells.
+- Ten new plate families: `otk/pictures/molecule_pictures.py` (glucose stores, membrane tails, ribonuclease, straw polysaccharides, protein changes) and `otk/pictures/microscope_pictures.py` (fields of view, micrometer scales, microscope images, cytoskeleton, egg cells).
+- Paper problem: q7 numbers its stage scale 0 to 100 but draws 20 small divisions; only the 20 give a printed option (ค, 75 µm).
+- Cue audit: q7's answer was usually the second-smallest number; its wrong choices now fall on both sides. All ten are clear.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-29 — POSN 2569 biology, wave 2 (questions 11–20)
+
+- Ten solvers, generators and knowledge units on the route of new proteins, membrane transport, surface to volume, tissue mass in sucrose, respiration, fermentation, division, crossing over and sex-chromosome nondisjunction.
+- Ten new plate families: `otk/pictures/pathway_pictures.py` (protein route, membrane crossings, Krebs-cycle acids, tracers, fermentation) and `otk/pictures/division_pictures.py` (block cells, mass graphs, division stages, crossing over, gametes).
+- q14's generator draws its own mass graphs; the paper's own graph is read in the solver.
+- q15: isocitric acid also loses CO₂ while oxidised, but the paper does not offer it; the plate leaves it out.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-29 — POSN 2569 biology, wave 3 (questions 21–30)
+
+- Ten solvers, generators and knowledge units on nondisjunction, linkage, the centromere, mutations, DNA per cell, replication, and ratios from one-gene and two-gene crosses.
+- Ten new plate families: `otk/pictures/chromosome_pictures.py` (meiosis faults, gene places, anaphase faults, gene map, DNA per cell, forks missing an enzyme) and `otk/pictures/cross_pictures.py` (tomatoes, two-gene flowers, flower ratios, curly-winged flies).
+- The cross solvers are checked by building the offspring from the gametes; the drawn counts are compared with that.
+- The 2560 plates on replication, dominance and spermatocytes were looked at first; the new ones ask different things.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-29 — POSN 2569 biology, wave 4 (questions 31–40)
+
+- Ten solvers, generators and knowledge units on baldness, PCR, GMO gels, plasmids, restriction maps, Lamarck and Darwin, limbs, Hardy-Weinberg balance and barriers between species.
+- Ten new plate families: `otk/pictures/cloning_pictures.py` (PCR template, gel, plasmid, restriction maps) and `otk/pictures/population_pictures.py` (couples, PET bacteria, limb pairs, sheep, barriers, genotype bars).
+- q32: the reverse primer is written 3′ to 5′ and pairs at bases 221–230 (170 bp, ค). The strand also reads the primer's own letters at 251–260, which gives the printed wrong choice 200.
+- Paper problem: q36's table allows more than one order of sites (ก, ข and ค). Only ข draws the two EcoRI sites on the shortest arc, so ข is recorded; its other arcs are not exactly to scale.
+- q33 is read as the share of GMO against gene A (S6, ง); S3 has the thickest GMO band but also the most DNA.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-29 — POSN 2569 biology, wave 5 (questions 41–50)
+
+- Ten solvers, generators and knowledge units on the embryo sac, kinds of fruit, pollen, meristems, side roots, secondary growth, leaf cells, stems, year rings and conducting cells.
+- Ten new plate families: `otk/pictures/botany_pictures.py` (embryo sac stages, flowers to fruits, pollen steps, meristem places, side root) and `otk/pictures/wood_pictures.py` (secondary tissues, leaf cells, stem kinds, year rings, conducting cells).
+- The 2560 plant plates were looked at first; the new ones show stages, places and cells that those do not. Two stem drawings are shared.
+- q43 asks about pollen in general: two cells when shed (some plants shed three-celled pollen).
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-29 — POSN 2569 biology, wave 6 (questions 51–60)
+
+- Ten solvers, generators and knowledge units on root transport, phloem, photosynthesis, C3 and C4 leaves, plant hormones and drought.
+- Ten new plate families: `otk/pictures/chloroplast_pictures.py` (NADPH curves, C3 and C4 leaf, thylakoid membrane, mutants, Calvin cycle) and `otk/pictures/growth_pictures.py` (root paths, pressure-flow model, tissue cultures, hormone tests, drought).
+- q52: ค is the clear error; ง is loosely worded, as pressure drives phloem flow, not water potential.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-29 — POSN 2569 biology, wave 7 (questions 61–70)
+
+- Ten solvers, generators and knowledge units on digestion, gas exchange and blood systems.
+- Ten new plate families: `otk/pictures/digestion_pictures.py` (animal guts, intestine, gastrin, pancreatic juice, protein enzymes) and `otk/pictures/breath_pictures.py` (gill oxygen, blood pH, breathing patterns, a bird's airway, blood systems).
+- q70: a planarian also lacks capillaries, but it has no blood system at all; the prawn (ก) is the answer meant.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-29 — POSN 2569 biology, wave 8 (questions 71–80)
+
+- Ten solvers, generators and knowledge units on blood flow, cardiac output, vertebrate circuits, lymph, immunity and the kidney.
+- Ten new plate families: `otk/pictures/circuit_pictures.py` (blood flows, heart volumes, vertebrate circuits, lymph route), `otk/pictures/defence_pictures.py` (inflamed skin, immune cells, antibody levels) and `otk/pictures/kidney_pictures.py` (nephron handling, collecting duct, fluid levels).
+- Stems in this paper now keep unbroken Thai runs to 43 characters: the PDF wrapper splits longer ones inside a word. The wrapper itself (shared code) is unchanged.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-29 — POSN 2569 biology, wave 9 (questions 81–90)
+
+- Ten solvers, generators and knowledge units on nerves, senses, vertebrate relationships, movement, muscle and thyroid hormones.
+- Ten new plate families: `otk/pictures/sense_pictures.py` (an insect's nerves, the retina, a vertebrate tree, a reflex, hearing cells) and `otk/pictures/action_pictures.py` (cell movement, gut movements, cross-bridges, thyroid tissue, the thyroid hormone axis).
+- Q86: ง (sperm tails beat in one plane) can be argued for some animals; ก holds for all.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-29 — POSN 2569 biology, wave 10 (questions 91–100)
+
+- Ten solvers, generators and knowledge units on hormone receptors, calcium, egg-cell division, the monthly cycle, fertilisation, behaviour, gastrulas, the testis, fruit-fly chromosomes and foraging.
+- Ten new plate families: `otk/pictures/endocrine_pictures.py` (receptors, calcium balance, egg-cell line, monthly cycle, testis cases) and `otk/pictures/brood_pictures.py` (places of fertilisation, cuckoo tests, gastrulas, fruit-fly cells, clam energy).
+- Q99: the caption says oocyte, but the cell shows a Y chromosome, so it is a male's; the answer (ข) does not depend on it.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-29 — POSN 2569 biology, wave 11 (questions 101–110)
+
+- Ten solvers, generators and knowledge units on bacteria, protists, fungi, algae, plant life cycles, seeds, vertebrates, birth and body cavities.
+- Ten new plate families: `otk/pictures/thallus_pictures.py` (bacteria with plants, protists, rotten wood, algal pigments, a liverwort) and `otk/pictures/lineage_pictures.py` (a cycad seed, seeds and fruit, four vertebrates, ways of birth, body cavities).
+- Q105: spores and pollen are both haploid; ก is wrong because pollen is a small gametophyte, not a spore.
+- Eight more long stems spaced (Q23, 30, 34, 57, 69, 85, 86, 105): line length is now measured in Tahoma's own widths, not letters.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-29 — POSN 2569 biology, wave 12 (questions 111–120)
+
+- Ten solvers, generators and knowledge units on skeletons, population spacing, survival, yeast growth, poisons in food webs, top-down control, fire and succession, partnerships, species diversity and biomes.
+- Ten new plate families: `otk/pictures/census_pictures.py` (skeletons, survival curves, yeast growth, an orchard's food chain, close partners) and `otk/pictures/habitat_pictures.py` (maps of spacing, a wetland's food ladder, forest fires, forest plots, biomes).
+- Q119 compares numbers of species only; the drawn questions also use evenness and say so.
+- Full suite: 117,307 passed, 310 skipped, 1 failed: `tu3848_math` q29 (singular matrix in its cross-check), an older failure in files this branch does not touch.
 
 ### 2026-12-29 — วิชาสามัญ คณิตศาสตร์ 1/2, OneClickMath edition, wave 4: เม.ย. 2564 and มี.ค. 2565
 

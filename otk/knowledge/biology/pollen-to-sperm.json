@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.pollen_to_sperm.procedure",
+      "kind": "procedure",
+      "title": "การเกิดเรณูและสเปิร์มของพืชดอก",
+      "statement": "ไมโครสปอร์แบ่งแบบไมโทซิสได้ tube cell และ generative cell ซึ่งต่อมาแบ่งได้สเปิร์ม 2 เซลล์",
+      "steps": [
+        "ดูชนิดของการแบ่งเซลล์",
+        "นับนิวเคลียส"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 43
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q43"
+      ],
+      "note": "Some plants shed three-celled pollen; the question says in general, so two cells."
+    }
+  ]
+}

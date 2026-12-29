@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.yeast_population_growth.procedure",
+      "kind": "procedure",
+      "title": "การเติบโตของประชากรยีสต์",
+      "statement": "ประชากรแบบโลจิสติกเพิ่มช้าเมื่อมีจำนวนน้อย เพิ่มเร็วที่สุดเมื่อถึงครึ่งหนึ่งของขีดจำกัด และ dN/dt เข้าใกล้ศูนย์เมื่อถึงขีดจำกัด",
+      "steps": [
+        "ดูความชัน",
+        "เทียบกับขีดจำกัด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 114
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q114"
+      ],
+      "note": "Curve computed from the logistic equation."
+    }
+  ]
+}

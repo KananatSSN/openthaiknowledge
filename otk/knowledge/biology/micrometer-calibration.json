@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "กล้องจุลทรรศน์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.micrometer_calibration.procedure",
+      "kind": "procedure",
+      "title": "การวัดขนาดเซลล์ด้วยไมโครมิเตอร์",
+      "statement": "ความยาวจริงของ 1 ช่อง ocular = (จำนวนช่อง stage × ค่าต่อช่อง) ÷ จำนวนช่อง ocular ที่ตรงกัน",
+      "steps": [
+        "หาค่าของ 1 ช่อง ocular จากช่วงที่ตรงกัน",
+        "คูณด้วยจำนวนช่องที่วัดได้"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 7
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q07"
+      ],
+      "note": "The paper numbers the stage scale 0-100 but draws 20 small divisions; the generator numbers the divisions."
+    }
+  ]
+}

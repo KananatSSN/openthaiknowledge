@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.tracing_respiration_atoms.procedure",
+      "kind": "procedure",
+      "title": "การติดตามอะตอมในการหายใจ",
+      "statement": "O₂ รับอิเล็กตรอนที่ complex IV แล้วกลายเป็นน้ำ คาร์บอนของอาหารออกมาเป็น CO₂",
+      "steps": [
+        "หาปฏิกิริยาที่สารติดฉลากเข้าร่วม",
+        "ดูผลิตภัณฑ์ของปฏิกิริยานั้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 16
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q16"
+      ],
+      "note": "Three more tracers added."
+    }
+  ]
+}

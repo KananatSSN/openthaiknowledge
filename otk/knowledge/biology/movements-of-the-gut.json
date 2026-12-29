@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเคลื่อนที่ของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.movements_of_the_gut.procedure",
+      "kind": "procedure",
+      "title": "การเคลื่อนไหวของลำไส้เล็ก",
+      "statement": "ลำไส้เล็กใช้กล้ามเนื้อวงและกล้ามเนื้อตามยาวทำงานสลับกันเหมือนไส้เดือนดิน เกิดคลื่นเพริสทัลซิสดันอาหารไปข้างหน้า",
+      "steps": [
+        "ดูว่ากล้ามเนื้อใดหดตัว",
+        "ดูว่าอาหารเคลื่อนไปทางเดียวหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 87
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q87"
+      ],
+      "note": "Recast on four movements of the gut."
+    }
+  ]
+}

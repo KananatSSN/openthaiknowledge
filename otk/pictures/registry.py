@@ -48,6 +48,31 @@ from otk.sets._support import hormone_diagrams as hormone
 from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
+from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import census_diagrams as census
+from otk.sets._support import habitat_diagrams as habitat
+from otk.sets._support import lineage_diagrams as lineage
+from otk.sets._support import thallus_diagrams as thallus
+from otk.sets._support import brood_diagrams as brood
+from otk.sets._support import endocrine_diagrams as endocrine
+from otk.sets._support import action_diagrams as action
+from otk.sets._support import sense_diagrams as sense
+from otk.sets._support import circuit_diagrams as circuit
+from otk.sets._support import defence_diagrams as defence
+from otk.sets._support import kidney_diagrams as kidney
+from otk.sets._support import breath_diagrams as breath
+from otk.sets._support import digestion_diagrams as digestion
+from otk.sets._support import chloroplast_diagrams as chloroplast
+from otk.sets._support import growth_diagrams as growth
+from otk.sets._support import botany_diagrams as botany
+from otk.sets._support import wood_diagrams as wood
+from otk.sets._support import cloning_diagrams as cloning
+from otk.sets._support import population_diagrams as populations
+from otk.sets._support import chromosome_diagrams as chromosomes
+from otk.sets._support import cross_diagrams as crosses
+from otk.sets._support import pathway_diagrams as pathways
+from otk.sets._support import division_diagrams as division
+from otk.sets._support import molecule_diagrams as molecules
 from otk.sets._support import gene_diagrams as genes
 from otk.sets._support import homeostasis_diagrams as homeostasis
 from otk.sets._support import nerve_diagrams as nerves
@@ -321,6 +346,151 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (movement.CILIUM_PLATES, "movement_pictures:make_cilium_section"),
     (movement.MOVER_PANELS, "movement_pictures:make_animal_movement"),
     (movement.SCENT_PANELS, "movement_pictures:make_scent_signals"),
+    # Glucose stores, membranes, proteins and polysaccharides: molecule_pictures.py
+    (molecules.STORE_PANELS, "molecule_pictures:make_glucose_stores"),
+    (molecules.TAIL_PANELS, "molecule_pictures:make_membrane_tails"),
+    (molecules.RNASE_PANELS, "molecule_pictures:make_rnase_states"),
+    (molecules.GLUCAN_PANELS, "molecule_pictures:make_straw_polymers"),
+    (molecules.CHANGE_PANELS, "molecule_pictures:make_protein_changes"),
+    # Views, scales, microscope images, the cytoskeleton and egg cells: microscope_pictures.py
+    (microscope.VIEW_PANELS, "microscope_pictures:make_field_views"),
+    (microscope.MICROMETERS, "microscope_pictures:make_micrometer"),
+    (microscope.SCOPE_PANELS, "microscope_pictures:make_microscope_images"),
+    (microscope.SKELETON_PANELS, "microscope_pictures:make_cytoskeleton_jobs"),
+    (microscope.EGG_PANELS, "microscope_pictures:make_egg_cell_stages"),
+    # New proteins, membranes, the Krebs cycle, tracers and fermentation: pathway_pictures.py
+    (pathways.ROUTE_PLATES, "pathway_pictures:make_protein_route"),
+    (pathways.CROSSING_PLATES, "pathway_pictures:make_water_crossing"),
+    (pathways.KREBS_PLATES, "pathway_pictures:make_krebs_acids"),
+    (pathways.TRACER_PLATES, "pathway_pictures:make_tracer_ends"),
+    (pathways.FERMENT_PLATES, "pathway_pictures:make_fermentation_map"),
+    # Block cells, tissue mass, division, crossing over and gametes: division_pictures.py
+    (division.BLOCK_PANELS, "division_pictures:make_block_cells"),
+    (division.MASS_GRAPHS, "division_pictures:make_tissue_mass"),
+    (division.STAGE_PANELS, "division_pictures:make_division_counts"),
+    (division.EXCHANGE_PANELS, "division_pictures:make_crossing_over"),
+    (division.GAMETE_PANELS, "division_pictures:make_sex_gametes"),
+    # Meiosis and anaphase faults, gene places, a gene map, DNA per cell and forks: chromosome_pictures.py
+    (chromosomes.MEIOSIS_PANELS, "chromosome_pictures:make_meiosis_faults"),
+    (chromosomes.PLACE_PANELS, "chromosome_pictures:make_linked_genes"),
+    (chromosomes.ANAPHASE_PANELS, "chromosome_pictures:make_anaphase_faults"),
+    (chromosomes.GENE_PLATES, "chromosome_pictures:make_gene_map"),
+    (chromosomes.DNA_PLATES, "chromosome_pictures:make_dna_amounts"),
+    (chromosomes.FORK_PANELS, "chromosome_pictures:make_fork_faults"),
+    # Offspring to count - fruits, flowers and flies: cross_pictures.py
+    (crosses.FRUIT_PANELS, "cross_pictures:make_fruit_test_cross"),
+    (crosses.GRID_PANELS, "cross_pictures:make_two_gene_flowers"),
+    (crosses.RATIO_PANELS, "cross_pictures:make_flower_ratios"),
+    (crosses.FLY_PANELS, "cross_pictures:make_curly_flies"),
+    # PCR template, GMO gel, plasmid and restriction maps: cloning_pictures.py
+    (cloning.PCR_CARDS, "cloning_pictures:make_pcr_template"),
+    (cloning.GEL_PLATES, "cloning_pictures:make_gmo_gel"),
+    (cloning.PLASMID_PLATES, "cloning_pictures:make_plasmid_sites"),
+    (cloning.MAP_PANELS, "cloning_pictures:make_restriction_maps"),
+    # Couples, plastic-eating bacteria, limbs, sheep, barriers and genotypes: population_pictures.py
+    (populations.COUPLE_PANELS, "population_pictures:make_bald_couples"),
+    (populations.PET_PANELS, "population_pictures:make_pet_bacteria"),
+    (populations.LIMB_PANELS, "population_pictures:make_limb_pairs"),
+    (populations.FLOCKS, "population_pictures:make_sheep_flock"),
+    (populations.BARRIER_PANELS, "population_pictures:make_species_barriers"),
+    (populations.GENOTYPE_PANELS, "population_pictures:make_genotype_bars"),
+    # Embryo sac stages, flowers to fruits, pollen, meristems and a side root: botany_pictures.py
+    (botany.SAC_PANELS, "botany_pictures:make_sac_stages"),
+    (botany.ORIGIN_PANELS, "botany_pictures:make_fruit_origins"),
+    (botany.POLLEN_PLATES, "botany_pictures:make_pollen_steps"),
+    (botany.MERISTEM_PLATES, "botany_pictures:make_meristem_places"),
+    (botany.SIDE_ROOT_PLATES, "botany_pictures:make_side_root"),
+    # Secondary tissues, leaf cells, stems, year rings and conducting cells: wood_pictures.py
+    (wood.SECONDARY_PLATES, "wood_pictures:make_secondary_tissues"),
+    (wood.LEAF_CELL_PLATES, "wood_pictures:make_leaf_cells"),
+    (wood.STEM_PANELS, "wood_pictures:make_stem_kinds"),
+    (wood.RING_PLATES, "wood_pictures:make_year_rings"),
+    (wood.CELL_PANELS, "wood_pictures:make_conducting_cells"),
+    # NADPH over time, C3 and C4 leaves, the thylakoid, mutants and the Calvin cycle: chloroplast_pictures.py
+    (chloroplast.NADPH_GRAPHS, "chloroplast_pictures:make_nadph_curves"),
+    (chloroplast.LEAF_PLATES, "chloroplast_pictures:make_c3_and_c4_leaf"),
+    (chloroplast.MEMBRANE_PLATES, "chloroplast_pictures:make_thylakoid_membrane"),
+    (chloroplast.MUTANT_PANELS, "chloroplast_pictures:make_chloroplast_mutants"),
+    (chloroplast.CALVIN_PLATES, "chloroplast_pictures:make_calvin_steps"),
+    # Root paths, the pressure-flow model, cultures, hormone tests and drought: growth_pictures.py
+    (growth.ROOT_PATH_PLATES, "growth_pictures:make_root_paths"),
+    (growth.FLOW_MODEL_PLATES, "growth_pictures:make_flow_model"),
+    (growth.CULTURE_PANELS, "growth_pictures:make_tissue_cultures"),
+    (growth.HORMONE_TEST_PANELS, "growth_pictures:make_hormone_tests"),
+    (growth.DROUGHT_GRAPHS, "growth_pictures:make_drought_aba"),
+    # Oxygen along a gill, blood pH, breathing patterns, a bird's airway and blood systems: breath_pictures.py
+    (breath.GILL_PANELS, "breath_pictures:make_gill_oxygen"),
+    (breath.PH_GRAPHS, "breath_pictures:make_blood_ph"),
+    (breath.BREATHING_PANELS, "breath_pictures:make_breathing_patterns"),
+    (breath.BIRD_PLATES, "breath_pictures:make_bird_airway"),
+    (breath.SYSTEM_PANELS, "breath_pictures:make_blood_systems"),
+    # Animal guts, the intestine, gastrin, pancreatic juice and protein enzymes: digestion_pictures.py
+    (digestion.GUT_PANELS, "digestion_pictures:make_animal_guts"),
+    (digestion.INTESTINE_PLATES, "digestion_pictures:make_intestine_places"),
+    (digestion.GASTRIN_PANELS, "digestion_pictures:make_gastrin_cases"),
+    (digestion.JUICE_PANELS, "digestion_pictures:make_pancreatic_juice"),
+    (digestion.PROTEASE_PLATES, "digestion_pictures:make_protease_cascade"),
+    # Blood flow, heart volumes, vertebrate circuits and lymph: circuit_pictures.py
+    (circuit.FLOW_PANELS, "circuit_pictures:make_blood_flows"),
+    (circuit.VOLUME_PANELS, "circuit_pictures:make_heart_volumes"),
+    (circuit.CIRCUIT_PANELS, "circuit_pictures:make_vertebrate_circuits"),
+    (circuit.LYMPH_PLATES, "circuit_pictures:make_lymph_route"),
+    # Inflamed skin, immune cells and antibody levels: defence_pictures.py
+    (defence.SKIN_PLATES, "defence_pictures:make_inflamed_skin"),
+    (defence.IMMUNE_PANELS, "defence_pictures:make_immune_cells"),
+    (defence.ANTIBODY_GRAPHS, "defence_pictures:make_antibody_levels"),
+    # Nephron handling, the collecting duct, and plasma, filtrate and urine: kidney_pictures.py
+    (kidney.HANDLING_PANELS, "kidney_pictures:make_nephron_handling"),
+    (kidney.DUCT_PLATES, "kidney_pictures:make_collecting_duct"),
+    (kidney.FLUID_PANELS, "kidney_pictures:make_fluid_levels"),
+    # Cells that move, gut movements, cross-bridges, thyroid tissue and a hormone axis: action_pictures.py
+    (action.SWIMMER_PANELS, "action_pictures:make_cell_swimmers"),
+    (action.GUT_MOVE_PANELS, "action_pictures:make_gut_movements"),
+    (action.BRIDGE_PANELS, "action_pictures:make_cross_bridges"),
+    (action.THYROID_PLATES, "action_pictures:make_thyroid_tissue"),
+    (action.AXIS_PANELS, "action_pictures:make_hormone_axis"),
+    # An insect's nerves, the retina, a vertebrate tree, a reflex and hearing cells: sense_pictures.py
+    (sense.INSECT_PLATES, "sense_pictures:make_insect_nerves"),
+    (sense.RETINA_PLATES, "sense_pictures:make_retina_cells"),
+    (sense.TREE_PLATES, "sense_pictures:make_animal_branches"),
+    (sense.REFLEX_PLATES, "sense_pictures:make_reflex_arc"),
+    (sense.HEARING_PLATES, "sense_pictures:make_hearing_cells"),
+    # Fertilisation, a cuckoo chick, gastrulas, fruit-fly chromosomes and a sea otter's food: brood_pictures.py
+    (brood.FERTILISING_PANELS, "brood_pictures:make_fertilising_places"),
+    (brood.CUCKOO_PANELS, "brood_pictures:make_cuckoo_tests"),
+    (brood.GASTRULA_PANELS, "brood_pictures:make_gastrula_kinds"),
+    (brood.FLY_CELL_PANELS, "brood_pictures:make_fly_cells"),
+    (brood.CLAM_CHARTS, "brood_pictures:make_clam_energy"),
+    # Hormone receptors, calcium balance, the egg-cell line, the monthly cycle and the testis: endocrine_pictures.py
+    (endocrine.RECEPTOR_PANELS, "endocrine_pictures:make_receptor_kinds"),
+    (endocrine.CALCIUM_PLATES, "endocrine_pictures:make_calcium_balance"),
+    (endocrine.EGG_LINE_PANELS, "endocrine_pictures:make_egg_line"),
+    (endocrine.CYCLE_GRAPHS, "endocrine_pictures:make_cycle_hormones"),
+    (endocrine.TESTIS_PANELS, "endocrine_pictures:make_testis_cases"),
+    # A cycad seed, seeds and fruit, four vertebrates, ways of birth and body cavities: lineage_pictures.py
+    (lineage.CYCAD_PLATES, "lineage_pictures:make_cycad_seed"),
+    (lineage.SEED_PANELS, "lineage_pictures:make_seed_covers"),
+    (lineage.VERTEBRATE_PANELS, "lineage_pictures:make_four_vertebrates"),
+    (lineage.BIRTH_PANELS, "lineage_pictures:make_birth_ways"),
+    (lineage.BODY_PANELS, "lineage_pictures:make_body_cavities"),
+    # Bacteria with plants, protists, rotten wood, algal pigments and a liverwort: thallus_pictures.py
+    (thallus.PARTNER_PANELS, "thallus_pictures:make_nitrogen_partners"),
+    (thallus.PROTIST_LIGHT_PANELS, "thallus_pictures:make_light_protists"),
+    (thallus.ROT_PANELS, "thallus_pictures:make_rotting_wood"),
+    (thallus.ALGA_PANELS, "thallus_pictures:make_algal_pigments"),
+    (thallus.LIVERWORT_PLATES, "thallus_pictures:make_liverwort_life"),
+    # Skeletons, survival curves, growing yeast, an orchard's food chain and close partners: census_pictures.py
+    (census.FRAME_PANELS, "census_pictures:make_skeleton_kinds"),
+    (census.SURVIVAL_GRAPHS, "census_pictures:make_survival_curves"),
+    (census.YEAST_GRAPHS, "census_pictures:make_yeast_growth"),
+    (census.ORCHARD_GRAPHS, "census_pictures:make_orchard_cascade"),
+    (census.PARTNERSHIP_PANELS, "census_pictures:make_close_partners"),
+    # Maps of spacing, a wetland's food ladder, forest fires, forest plots and biomes: habitat_pictures.py
+    (habitat.SPACING_PANELS, "habitat_pictures:make_spread_maps"),
+    (habitat.WETLAND_PLATES, "habitat_pictures:make_food_ladder"),
+    (habitat.FIRE_PANELS, "habitat_pictures:make_forest_fires"),
+    (habitat.FOREST_PANELS, "habitat_pictures:make_forest_plots"),
+    (habitat.BIOME_PANELS, "habitat_pictures:make_biome_views"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

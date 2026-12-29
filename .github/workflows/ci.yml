@@ -64,7 +64,7 @@ jobs:
   # The explorer site builds from the current sets: data, type-check, build.
   explorer:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30  # draws every picture from scratch: 17-20 min for 4,549
     steps:
       - uses: actions/checkout@v5
 

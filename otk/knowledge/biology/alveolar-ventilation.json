@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแลกเปลี่ยนแก๊ส",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.alveolar_ventilation.procedure",
+      "kind": "procedure",
+      "title": "อากาศที่แลกเปลี่ยนแก๊สได้จริง",
+      "statement": "อากาศใหม่ที่ถึงถุงลมต่อนาที = (ปริมาตรต่อครั้ง − dead space) × จำนวนครั้งต่อนาที",
+      "steps": [
+        "ลบ dead space",
+        "คูณอัตราการหายใจ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 68
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q68"
+      ],
+      "note": "All four patterns move 6,000 mL a minute."
+    }
+  ]
+}

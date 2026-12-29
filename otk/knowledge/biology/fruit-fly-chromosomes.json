@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.fruit_fly_chromosomes.procedure",
+      "kind": "procedure",
+      "title": "โครโมโซมของแมลงหวี่",
+      "statement": "แมลงหวี่มีออโตโซม 3 คู่และโครโมโซมเพศ 1 คู่ (2n = 8) เพศผู้ XY สร้างอสุจิแบบ 3 + X และ 3 + Y",
+      "steps": [
+        "นับโครโมโซม",
+        "ดูโครโมโซมเพศ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 99
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q99"
+      ],
+      "note": "The caption says oocyte, yet the cell has a Y; the answer does not depend on it."
+    }
+  ]
+}

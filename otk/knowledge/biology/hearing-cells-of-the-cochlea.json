@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "อวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.hearing_cells_of_the_cochlea.procedure",
+      "kind": "procedure",
+      "title": "เซลล์รับเสียงในคอเคลีย",
+      "statement": "คอเคลียในหูส่วนในมีเซลล์ขนบนเยื่อฐาน เมื่อเยื่อฐานสั่น ขนจะเอนและเกิดสัญญาณประสาท",
+      "steps": [
+        "หาสิ่งที่สั่น",
+        "หาเซลล์ที่รับการสั่น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 85
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q85"
+      ],
+      "note": "The 2560 plate shows the whole ear; this one shows the cells inside the cochlea."
+    }
+  ]
+}

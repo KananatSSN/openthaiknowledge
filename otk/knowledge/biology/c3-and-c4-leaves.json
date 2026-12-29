@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์ด้วยแสง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.c3_and_c4_leaves.procedure",
+      "kind": "procedure",
+      "title": "ใบพืช C₃ และ C₄",
+      "statement": "พืช C₄ ตรึง CO₂ ด้วย PEP carboxylase ในมีโซฟิลล์ แล้วเกิดวัฏจักรคัลวินใน bundle sheath ส่วนพืช C₃ ได้ PGA เป็นสารเสถียรชนิดแรก",
+      "steps": [
+        "ดูว่าใบมีวงเซลล์สองชั้นหรือไม่",
+        "หาเอนไซม์ของแต่ละเซลล์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 54
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q54"
+      ],
+      "note": "Redrawn, not copied."
+    }
+  ]
+}

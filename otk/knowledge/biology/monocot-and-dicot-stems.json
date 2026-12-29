@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เนื้อเยื่อและโครงสร้างของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.monocot_and_dicot_stems.procedure",
+      "kind": "procedure",
+      "title": "ลำต้นพืชใบเลี้ยงเดี่ยวและใบเลี้ยงคู่",
+      "statement": "ลำต้นพืชใบเลี้ยงเดี่ยวมีมัดท่อลำเลียงกระจาย ลำต้นพืชใบเลี้ยงคู่มีมัดท่อลำเลียงเรียงเป็นวงและอาจมีเนื้อไม้",
+      "steps": [
+        "ดูการเรียงของมัดท่อลำเลียง",
+        "ดูการเติบโตทุติยภูมิ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 48
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q48"
+      ],
+      "note": "A woody and a hollow stem added."
+    }
+  ]
+}

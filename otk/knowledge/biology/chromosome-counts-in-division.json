@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแบ่งเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.chromosome_counts_in_division.procedure",
+      "kind": "procedure",
+      "title": "จำนวนโครโมโซมในระยะแบ่งเซลล์",
+      "statement": "จำนวนโครโมโซมเท่ากับจำนวนเซนโทรเมียร์ แอนาเฟสของไมโทซิสจึงมี 92 ส่วนเมทาเฟส แอนาเฟส I และแอนาเฟส II มี 46",
+      "steps": [
+        "นับเซนโทรเมียร์",
+        "ดูว่าซิสเตอร์โครมาทิดแยกกันหรือยัง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 18
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q18"
+      ],
+      "note": "Counts are for one cell; drawn for 2n = 4."
+    }
+  ]
+}

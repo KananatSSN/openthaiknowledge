@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารอินทรีย์ในสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.straw_cellulose.procedure",
+      "kind": "procedure",
+      "title": "พอลิแซ็กคาไรด์กับเอนไซม์ที่ย่อย",
+      "statement": "ฟางข้าวมีเซลลูโลสเป็นส่วนใหญ่ เซลลูโลสเป็นสายตรงของกลูโคสที่ต่อกันด้วยพันธะ β-1,4 และไม่ละลายน้ำ",
+      "steps": [
+        "หาชนิดของน้ำตาลและพันธะในสายหลัก",
+        "ดูว่ามีกิ่งหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 4
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q04"
+      ],
+      "note": "Generated with original chains, bonds labelled."
+    }
+  ]
+}

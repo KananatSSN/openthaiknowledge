@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.bacteria_that_feed_plants_nitrogen.procedure",
+      "kind": "procedure",
+      "title": "แบคทีเรียที่อยู่ร่วมกับพืช",
+      "statement": "ไรโซเบียมในปมรากถั่วและแอนาบีนาในใบแหนแดงตรึงไนโตรเจนให้พืช",
+      "steps": [
+        "ดูรูปร่างเซลล์",
+        "ดูที่อยู่ในพืช"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 101
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q101"
+      ],
+      "note": "Recast on four drawings."
+    }
+  ]
+}

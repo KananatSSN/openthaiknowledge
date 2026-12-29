@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.bald_daughters_parents.procedure",
+      "kind": "procedure",
+      "title": "ศีรษะล้านกับจีโนไทป์ของพ่อแม่",
+      "statement": "ลูกสาวศีรษะล้านเป็น B′B′ พ่อจึงต้องมี B′ และศีรษะล้าน ส่วนแม่ต้องมี B′ อย่างน้อยหนึ่งแอลลีล",
+      "steps": [
+        "เขียนจีโนไทป์ของลูก",
+        "ไล่ว่าได้แอลลีลจากใคร"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 31
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q31"
+      ],
+      "note": "Recast on four couples; the prime on B' is lost in the text layer and read from the page."
+    }
+  ]
+}

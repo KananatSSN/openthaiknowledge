@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เยื่อหุ้มเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.membrane_fluidity.procedure",
+      "kind": "procedure",
+      "title": "กรดไขมันกับความเหลวของเยื่อหุ้มเซลล์",
+      "statement": "พันธะคู่ทำให้สายกรดไขมันงอ เรียงชิดกันไม่ได้ จุดหลอมเหลวจึงต่ำ สิ่งมีชีวิตในที่เย็นมีกรดไขมันไม่อิ่มตัวมากกว่า",
+      "steps": [
+        "นับพันธะคู่ในหางกรดไขมัน",
+        "ที่ร้อนใช้จุดหลอมเหลวสูง ที่เย็นใช้จุดหลอมเหลวต่ำ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 2
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q02"
+      ],
+      "note": "Recast on four drawn membranes; melting points are the paper's."
+    }
+  ]
+}

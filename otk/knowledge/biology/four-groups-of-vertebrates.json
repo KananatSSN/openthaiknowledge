@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.four_groups_of_vertebrates.procedure",
+      "kind": "procedure",
+      "title": "ลักษณะของสัตว์มีกระดูกสันหลังสี่กลุ่ม",
+      "statement": "ปลาไม่มีขากรรไกรไม่มีครีบคู่ ปลากระดูกแข็งมีแผ่นปิดเหงือก สัตว์สะเทินน้ำสะเทินบกมีหัวใจ 3 ห้อง",
+      "steps": [
+        "ระบุสัตว์จากลักษณะ",
+        "เทียบกับคำถาม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 108
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q108"
+      ],
+      "note": "Table recast as drawings."
+    }
+  ]
+}

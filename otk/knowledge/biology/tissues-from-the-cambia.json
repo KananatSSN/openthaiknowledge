@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เนื้อเยื่อและโครงสร้างของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.tissues_from_the_cambia.procedure",
+      "kind": "procedure",
+      "title": "เนื้อเยื่อจากการเติบโตทุติยภูมิ",
+      "statement": "cork cambium สร้างคอร์กออกด้านนอกและพาเรงคิมาเข้าด้านใน vascular cambium สร้างโฟลเอ็มออกด้านนอกและไซเล็มเข้าด้านใน",
+      "steps": [
+        "หาแคมเบียมที่สร้าง",
+        "ดูด้านที่สร้าง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 46
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q46"
+      ],
+      "note": "Recast on a section through bark and wood."
+    }
+  ]
+}

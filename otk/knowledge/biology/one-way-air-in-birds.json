@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแลกเปลี่ยนแก๊ส",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.one_way_air_in_birds.procedure",
+      "kind": "procedure",
+      "title": "อากาศไหลทางเดียวในปอดนก",
+      "statement": "ในปอดนกอากาศไหลทางเดียวจากถุงลมส่วนหลังผ่านปอดไปยังถุงลมส่วนหน้า จึงไม่ปนกับอากาศที่ใช้แล้ว",
+      "steps": [
+        "ไล่ลำดับทางเดินอากาศ",
+        "หาบริเวณแลกเปลี่ยนแก๊ส"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 69
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q69"
+      ],
+      "note": "Recast on an original bird."
+    }
+  ]
+}

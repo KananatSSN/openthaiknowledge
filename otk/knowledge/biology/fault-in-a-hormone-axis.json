@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.fault_in_a_hormone_axis.procedure",
+      "kind": "procedure",
+      "title": "ความผิดปกติของแกนฮอร์โมนไทรอยด์",
+      "statement": "เมื่อไฮโพทาลามัสผิดปกติ ฮอร์โมนถัดไปทุกตัวจะลดลง แต่ถ้าต่อมปลายทางผิดปกติ ฮอร์โมนจากสมองจะสูงขึ้นเพราะขาดการยับยั้งย้อนกลับ",
+      "steps": [
+        "ดูฮอร์โมนตัวแรกที่ต่ำ",
+        "ดูผลย้อนกลับ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 90
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q90"
+      ],
+      "note": "Recast on the thyroid axis; levels are schematic."
+    }
+  ]
+}

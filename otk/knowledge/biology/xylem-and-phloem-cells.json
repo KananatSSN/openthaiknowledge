@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เนื้อเยื่อและโครงสร้างของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.xylem_and_phloem_cells.procedure",
+      "kind": "procedure",
+      "title": "เซลล์ในเนื้อเยื่อลำเลียง",
+      "statement": "เวสเซลเมมเบอร์และเทรคีดลำเลียงน้ำและตายเมื่อเจริญเต็มที่ ต่างกันที่ปลายเซลล์",
+      "steps": [
+        "ดูว่าเซลล์มีชีวิตหรือไม่",
+        "ดูผนังด้านปลาย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 50
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q50"
+      ],
+      "note": "Tracheid added; the stem says open end walls so that only the vessel member fits."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์โปรตีน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.route_of_a_new_protein.procedure",
+      "kind": "procedure",
+      "title": "เส้นทางของโปรตีนที่สร้างใหม่",
+      "statement": "โปรตีนที่ส่งออกและโปรตีนบนเยื่อหุ้มสร้างที่ ER แบบขรุขระแล้วผ่านกอลจิ ส่วนโปรตีนไมโทคอนเดรียส่วนใหญ่สร้างที่ไรโบโซมอิสระ",
+      "steps": [
+        "หาปลายทางของโปรตีน",
+        "ดูว่าต้องเข้าสู่ ER หรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 11
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q11"
+      ],
+      "note": "Recast on an original cell plate; sugar is first added in the ER and trimmed or added to in the Golgi."
+    }
+  ]
+}

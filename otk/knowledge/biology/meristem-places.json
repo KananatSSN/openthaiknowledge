@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เนื้อเยื่อและโครงสร้างของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.meristem_places.procedure",
+      "kind": "procedure",
+      "title": "ตำแหน่งของเนื้อเยื่อเจริญ",
+      "statement": "พืชใบเลี้ยงเดี่ยวอย่างหญ้ามีเนื้อเยื่อเจริญเหนือข้อ ส่วนไม้ต้นใบเลี้ยงคู่มี vascular cambium",
+      "steps": [
+        "หาพืชที่มีเนื้อเยื่อเจริญแต่ละชนิด",
+        "ดูว่าซ้อนกันหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 44
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q44"
+      ],
+      "note": "Recast on a grass and a tree."
+    }
+  ]
+}

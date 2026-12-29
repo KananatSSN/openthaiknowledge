@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.hardy_weinberg_counts.procedure",
+      "kind": "procedure",
+      "title": "จำนวนแกะตามสมดุลฮาร์ดี-ไวน์เบิร์ก",
+      "statement": "สัดส่วนของลักษณะด้อยเท่ากับ q² จึงหา q และ p แล้วหา p² และ 2pq ได้",
+      "steps": [
+        "หา q จาก q²",
+        "หา p = 1 − q"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 38
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q38"
+      ],
+      "note": "The generator gives the ratio as a picture of 100 sheep."
+    }
+  ]
+}

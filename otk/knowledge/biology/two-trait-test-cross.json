@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.two_trait_test_cross.procedure",
+      "kind": "procedure",
+      "title": "การผสมทดสอบสองลักษณะ",
+      "statement": "ลูกของการผสมทดสอบมีสัดส่วนตามแกมีตของต้นที่ทดสอบ AaBB ให้ผลกลมแดงและผลยาวแดง 1 : 1",
+      "steps": [
+        "หาแกมีตของต้นที่ทดสอบ",
+        "รวมกับแกมีต ab"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 27
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q27"
+      ],
+      "note": "Recast with tomato fruits."
+    }
+  ]
+}

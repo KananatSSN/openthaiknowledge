@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ทรัพยากรและสิ่งแวดล้อม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.build_up_of_a_lasting_poison.procedure",
+      "kind": "procedure",
+      "title": "การสะสมสารพิษในสายใยอาหาร",
+      "statement": "สารที่สลายตัวยากและละลายในไขมันสะสมเพิ่มขึ้นทุกลำดับขั้นการกิน ผู้ล่าลำดับสูงสุดจึงมีความเข้มข้นมากที่สุด",
+      "steps": [
+        "ไล่ลูกศร",
+        "หาลำดับขั้นสูงสุด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 115
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q115"
+      ],
+      "note": "Amounts are made up for the exercise; the plate shows them as dots."
+    }
+  ]
+}

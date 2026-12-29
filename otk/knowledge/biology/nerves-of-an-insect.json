@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.nerves_of_an_insect.procedure",
+      "kind": "procedure",
+      "title": "ระบบประสาทของแมลง",
+      "statement": "แมลงมีสมอง เส้นประสาทใหญ่ด้านท้อง และปมประสาทประจำปล้อง ส่วนเอไคโนเดิร์มมีวงแหวนประสาทและเส้นประสาทแนวรัศมี",
+      "steps": [
+        "หาหัวและด้านท้อง",
+        "ดูว่าเส้นประสาทต่อกันอย่างไร"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 81
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q81"
+      ],
+      "note": "Recast on one insect, drawn afresh."
+    }
+  ]
+}

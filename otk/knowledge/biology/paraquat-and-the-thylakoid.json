@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์ด้วยแสง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.paraquat_and_the_thylakoid.procedure",
+      "kind": "procedure",
+      "title": "การถ่ายทอดอิเล็กตรอนบนเยื่อไทลาคอยด์",
+      "statement": "พาราควอตรับอิเล็กตรอนจาก photosystem I แทน ferredoxin จึงสร้าง NADPH ได้น้อยลง และวัฏจักรคัลวินช้าลง",
+      "steps": [
+        "ไล่ทางเดินอิเล็กตรอน",
+        "หาจุดที่สารแย่งอิเล็กตรอน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 55
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q55"
+      ],
+      "note": "Recast on the whole membrane."
+    }
+  ]
+}

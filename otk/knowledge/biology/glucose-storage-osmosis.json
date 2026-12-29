@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารอินทรีย์ในสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.glucose_storage_osmosis.procedure",
+      "kind": "procedure",
+      "title": "การสะสมกลูโคสกับสมดุลน้ำ",
+      "statement": "แรงดันออสโมติกขึ้นกับจำนวนอนุภาคของตัวละลาย การรวมกลูโคสเป็นพอลิแซ็กคาไรด์จึงรบกวนสมดุลน้ำน้อยกว่า",
+      "steps": [
+        "นับจำนวนโมเลกุลที่ละลาย ไม่ใช่จำนวนหน่วยกลูโคส",
+        "เซลล์ที่มีอนุภาคมากกว่าดึงน้ำเข้ามากกว่า"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 1
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q01"
+      ],
+      "note": "Recast on four cells holding the same 48 glucose units."
+    }
+  ]
+}

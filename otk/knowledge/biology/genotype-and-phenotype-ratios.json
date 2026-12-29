@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.genotype_and_phenotype_ratios.procedure",
+      "kind": "procedure",
+      "title": "อัตราส่วนจีโนไทป์และฟีโนไทป์",
+      "statement": "ถ้า Aa มีลักษณะต่างจาก AA และ aa อัตราส่วนฟีโนไทป์จะเท่ากับจีโนไทป์คือ 1 : 2 : 1",
+      "steps": [
+        "เขียนจีโนไทป์ของลูก",
+        "ดูลักษณะของ Aa"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 29
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q29"
+      ],
+      "note": "Two other crosses added."
+    }
+  ]
+}

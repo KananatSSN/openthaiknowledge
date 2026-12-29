@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.path_of_a_reflex.procedure",
+      "kind": "procedure",
+      "title": "เส้นทางของรีเฟล็กซ์",
+      "statement": "รีเฟล็กซ์ผ่านเซลล์ประสาทรับความรู้สึก ไขสันหลัง และเซลล์ประสาทสั่งการ จึงใช้ทั้งระบบประสาทส่วนกลางและรอบนอก",
+      "steps": [
+        "เริ่มจากตัวรับความรู้สึก",
+        "ตามเส้นทางไปจนถึงกล้ามเนื้อ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 84
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q84"
+      ],
+      "note": "Recast on the withdrawal reflex."
+    }
+  ]
+}

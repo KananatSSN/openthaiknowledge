@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "วิวัฒนาการ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.origin_and_job_of_limbs.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างกำเนิดและหน้าที่ของรยางค์",
+      "statement": "แขนมนุษย์กับปีกค้างคาวมีกำเนิดเดียวกัน ส่วนปีกผีเสื้อไม่ได้มาจากรยางค์ที่มีกระดูก",
+      "steps": [
+        "เทียบโครงสร้างภายใน",
+        "เทียบหน้าที่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 37
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q37"
+      ],
+      "note": "Recast on four pairs of limbs."
+    }
+  ]
+}

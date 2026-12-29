@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.three_generations_in_a_cycad_seed.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างเมล็ดปรง",
+      "statement": "เอ็มบริโอของปรงเจริญบนแกมีโทไฟต์เพศเมียที่สะสมอาหาร โดยมีเนื้อเยื่อสปอโรไฟต์รุ่นแม่หุ้มอยู่ภายนอก",
+      "steps": [
+        "หาเอ็มบริโอ",
+        "หาเนื้อเยื่อที่เลี้ยง",
+        "หาเปลือก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 106
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q106"
+      ],
+      "note": "Recast on one cycad seed."
+    }
+  ]
+}

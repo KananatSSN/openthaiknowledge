@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พฤติกรรมของสัตว์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.sign_stimulus_of_a_cuckoo_chick.procedure",
+      "kind": "procedure",
+      "title": "สิ่งเร้าของลูกนกคัคคู",
+      "statement": "สิ่งเร้าที่เป็นเครื่องหมายของการดันไข่คือวัตถุกลมที่สัมผัสหลังลูกนก ไม่ใช่ภาพ เสียง หรือความหิว",
+      "steps": [
+        "ตัดสิ่งเร้าที่ลูกนกรับไม่ได้",
+        "ดูว่าสิ่งใดแตะหลัง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 96
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q96"
+      ],
+      "note": "Recast as four tests, one for each printed choice."
+    }
+  ]
+}

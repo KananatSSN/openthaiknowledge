@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบภูมิคุ้มกัน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.inflammation_in_skin.procedure",
+      "kind": "procedure",
+      "title": "ภูมิคุ้มกันแบบไม่จำเพาะ",
+      "statement": "การอักเสบเป็นภูมิคุ้มกันแบบไม่จำเพาะ แมสต์เซลล์หลั่งฮิสตามีน นิวโทรฟิลออกจากเลือด และแมโครฟาจกลืนกินเชื้อ",
+      "steps": [
+        "หาตำแหน่งของเซลล์",
+        "ดูสิ่งที่เซลล์ทำ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 75
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q75"
+      ],
+      "note": "Recast on a wound in the skin."
+    }
+  ]
+}

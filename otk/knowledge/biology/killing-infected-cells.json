@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบภูมิคุ้มกัน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.killing_infected_cells.procedure",
+      "kind": "procedure",
+      "title": "เซลล์ในระบบภูมิคุ้มกัน",
+      "statement": "cytotoxic T cell จับแอนติเจนบนเซลล์ติดไวรัสแล้วทำลายเซลล์นั้น ส่วนแอนติบอดีจับไวรัสที่อยู่นอกเซลล์",
+      "steps": [
+        "ดูว่าเชื้ออยู่ในหรือนอกเซลล์",
+        "หาเซลล์ที่ทำหน้าที่นั้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-69-biology.pdf",
+          "item": 76
+        }
+      ],
+      "covered_by": [
+        "biology.posn2569_q76"
+      ],
+      "note": "Recast on four cells at work."
+    }
+  ]
+}
