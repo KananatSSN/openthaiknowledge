@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import tally_diagrams as tally
+from otk.sets._support import reef_diagrams as reef
 from otk.sets._support import instinct_diagrams as instinct
 from otk.sets._support import kindred_diagrams as kindred
 from otk.sets._support import impulse_diagrams as impulse
@@ -29,7 +31,7 @@ from otk.sets._support import compound_diagrams as compound
 from otk.sets._support import inquiry_diagrams as inquiry
 from otk.sets.biology.olympiad import posn2568 as sets
 
-NUMBERS = tuple(range(1, 91))
+NUMBERS = tuple(range(1, 101))
 FAMILIES = (compound.LIPID_PANELS, compound.SUGAR_PANELS, compound.SIDE_CHAIN_PANELS,
             compound.WATER_PLATES, compound.ENERGY_GRAPHS, inquiry.REPORT_PANELS,
             inquiry.WELL_PANELS, inquiry.DESIGN_PANELS, inquiry.ELEMENT_PANELS,
@@ -65,7 +67,11 @@ FAMILIES = (compound.LIPID_PANELS, compound.SUGAR_PANELS, compound.SIDE_CHAIN_PA
             instinct.CLEAVAGE_PANELS, instinct.WHY_PANELS, instinct.INNATE_PANELS,
             instinct.SIGNAL_PANELS, instinct.CHANGE_PANELS, kindred.BEARER_PANELS,
             kindred.OVULE_PANELS, kindred.SPOROPHYLL_PANELS, kindred.OPENING_PANELS,
-            kindred.BLOOD_PANELS)
+            kindred.BLOOD_PANELS,
+            tally.PROKARYOTE_PANELS, tally.FUNGUS_PANELS, tally.LIMIT_PANELS,
+            tally.RECAPTURE_PANELS, tally.HABITAT_PANELS, reef.AGE_TABLE_PANELS,
+            reef.NEIGHBOUR_PANELS, reef.CHAIN_PLATES, reef.WATER_STEP_PANELS,
+            reef.WOLF_PLATES)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.REPORT_STEMS, 2: sets.WELL_STEMS, 3: sets.DESIGN_STEMS,
@@ -103,7 +109,11 @@ PANEL_STEMS = {1: sets.REPORT_STEMS, 2: sets.WELL_STEMS, 3: sets.DESIGN_STEMS,
                81: sets.CLEAVAGE_STEMS, 82: sets.WHY_STEMS, 83: sets.INNATE_STEMS,
                84: sets.SIGNAL_STEMS, 85: sets.CHANGE_STEMS, 86: sets.BEARER_STEMS,
                87: sets.OVULE_STEMS, 88: sets.SPOROPHYLL_STEMS, 89: sets.OPENING_STEMS,
-               90: sets.BLOOD_PIGMENT_STEMS}
+               90: sets.BLOOD_PIGMENT_STEMS,
+               91: sets.PROKARYOTE_STEMS, 92: sets.FUNGUS_STEMS, 93: sets.LIMIT_STEMS,
+               94: sets.RECAPTURE_STEMS, 95: sets.HABITAT_STEMS, 96: sets.AGE_TABLE_STEMS,
+               97: sets.NEIGHBOUR_STEMS, 98: sets.CHAIN_STEMS, 99: sets.WATER_STEP_STEMS,
+               100: sets.WOLF_STEMS}
 
 
 def solver(n):
@@ -218,6 +228,17 @@ def test_the_papers_own_answers():
     assert shown(88) == "ovule_scale"  # ง
     assert shown(89) == "deuterostome"  # ค
     assert shown(90) == "bee"  # ก
+    assert shown(91) == "mycoplasma"  # ง
+    assert shown(92) == "truffle"  # ข
+    assert shown(93) == "deer_food"  # ค
+    assert shown(94) == "paper"  # ข
+    assert shown(95) == "empty"  # ค
+    assert shown(96) == "paper"  # ข
+    assert shown(97) == "seaweed"  # ค
+    assert shown(98) == "bird"  # ข
+    assert shown(99) == "bloom"  # ข
+    assert shown(100) == "crash"  # ง
+    assert solver(94).paper() == ["ข"]
     assert solver(87).paper() == ["ก"]
     assert solver(76).paper() == ["ง"]
     assert solver(41).paper() == ["ง"]
@@ -374,4 +395,13 @@ def test_the_instinct_and_kindred_plates_draw_what_the_solvers_say():
     assert solver(89).FACTS == kindred.OPENINGS
     for number, parts in ((81, instinct.CLEAVAGES), (82, instinct.WHYS), (83, instinct.INNATE), (84, instinct.SIGNALS), (85, instinct.CHANGES),
                           (86, kindred.BEARERS), (87, kindred.OVULES), (88, kindred.SPOROPHYLLS), (90, kindred.BLOODS)):
+        assert tuple(solver(number).FACTS) == parts
+
+
+def test_the_tally_and_reef_plates_draw_what_the_solvers_say():
+    assert solver(94).FACTS == tally.RECAPTURES
+    assert solver(95).FACTS == tally.HABITATS
+    assert solver(96).FACTS == reef.AGE_TABLES
+    assert solver(100).FACTS == reef.WOLF_YEARS
+    for number, parts in ((91, tally.PROKARYOTES), (92, tally.FUNGI), (93, tally.LIMITS), (97, reef.NEIGHBOURS), (98, reef.CHAIN), (99, reef.WATER_STEPS)):
         assert tuple(solver(number).FACTS) == parts

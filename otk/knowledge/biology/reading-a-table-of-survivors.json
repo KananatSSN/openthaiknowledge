@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.reading_a_table_of_survivors.procedure",
+      "kind": "procedure",
+      "title": "แบบการรอดชีวิตจากตารางอายุ",
+      "statement": "Type I ตายมากเมื่ออายุมาก Type III ตายมากตั้งแต่อายุน้อย Type II มีอัตราการตายคงที่ทุกช่วงอายุ",
+      "steps": [
+        "หาจำนวนที่ตายในแต่ละปี",
+        "ดูว่าตายมากในช่วงใด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 96
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q96"
+      ],
+      "note": "Strictly, Type II means a constant death rate (like halving), while the paper's table has constant deaths; the set never calls the paper's table Type II."
+    }
+  ]
+}

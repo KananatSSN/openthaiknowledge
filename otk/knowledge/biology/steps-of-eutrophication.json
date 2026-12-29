@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ทรัพยากรและสิ่งแวดล้อม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.steps_of_eutrophication.procedure",
+      "kind": "procedure",
+      "title": "ผลของธาตุอาหารส่วนเกินในแหล่งน้ำ",
+      "statement": "ธาตุอาหารส่วนเกินทำให้สาหร่ายเพิ่มเร็ว เมื่อสาหร่ายตาย แบคทีเรียใช้ออกซิเจนมาก DO ลดลงและปลาตาย",
+      "steps": [
+        "ดูปริมาณสาหร่าย",
+        "ดูแบคทีเรียและออกซิเจน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 99
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q99"
+      ],
+      "note": "Recast on four drawn stages."
+    }
+  ]
+}

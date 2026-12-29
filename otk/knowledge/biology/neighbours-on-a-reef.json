@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.neighbours_on_a_reef.procedure",
+      "kind": "procedure",
+      "title": "ความสัมพันธ์ของสิ่งมีชีวิตในแนวปะการัง",
+      "statement": "สาหร่ายกับปะการังแก่งแย่งแสงและพื้นที่ ปลาการ์ตูนกับดอกไม้ทะเลได้ประโยชน์ร่วมกัน เหาฉลามอิงอาศัยฉลาม ดาวมงกุฎหนามกินปะการัง",
+      "steps": [
+        "ดูว่าแต่ละฝ่ายได้หรือเสีย",
+        "จับคู่เครื่องหมายกับชื่อความสัมพันธ์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 97
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q97"
+      ],
+      "note": "Recast on four original reef scenes."
+    }
+  ]
+}

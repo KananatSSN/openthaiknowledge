@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.covers_of_prokaryote_cells.procedure",
+      "kind": "procedure",
+      "title": "ผนังเซลล์ของโพรแคริโอต",
+      "statement": "mycoplasma ไม่มีผนังเซลล์ แกรมบวกมี peptidoglycan หนา แกรมลบมีชั้นบางและเยื่อชั้นนอก อาร์เคียไม่มี peptidoglycan",
+      "steps": [
+        "นับเยื่อหุ้ม",
+        "ดูชนิดและความหนาของผนัง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 91
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q91"
+      ],
+      "note": "Recast on four drawn cell surfaces."
+    }
+  ]
+}

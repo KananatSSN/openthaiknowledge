@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2568 bank — in progress, 90/100 (2026-12-29)
+### Biology POSN 2568 bank — complete, 2026-12-30
 
 - Branch: `digest/posn2568-biology`, here and in the bank repository, started from `digest/posn2569-biology`.
-- Questions 1–90 are done; next is wave 10, questions 91–100.
+- **100/100 complete:** every question has a solver, a generator with an original plate, named mistakes and a knowledge unit. The bank entry is `generated`.
 - `docs/for_admin/sheet_digestion_biology2568.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - Plates come in 8 balanced orders, as for 2569.
 
@@ -4363,3 +4363,10 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten new plate families: `otk/pictures/instinct_pictures.py` and `otk/pictures/kindred_pictures.py`.
 - Q83: ข is arguable, as Paramecium leaving warm water is often called a taxis; ค is recorded. Q89: ค is true of protostomes too, so the set asks for the opening's fate.
 - Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-30 — POSN 2568 biology, wave 10 (questions 91–100)
+
+- Ten solvers, generators and knowledge units on prokaryote walls, fungus spores, limits on populations, mark and recapture, carrying capacity, survivorship, reef neighbours, biomagnification, eutrophication and lost wolves.
+- Ten new plate families: `otk/pictures/tally_pictures.py` and `otk/pictures/reef_pictures.py`.
+- Q96: the paper's table has equal deaths each year, not an equal death rate, so it is only loosely Type II; ข is recorded and the set does not name the type for that table.
+- Full suite at 100/100: 121,560 passed, 317 skipped, 1 failed (`tu3848_math` q29, an old failure seen only on this machine).

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.crowding_and_other_limits.procedure",
+      "kind": "procedure",
+      "title": "ปัจจัยที่จำกัดจำนวนประชากร",
+      "statement": "การแย่งอาหารรุนแรงขึ้นเมื่อประชากรหนาแน่น ส่วนน้ำท่วม พายุ และสารพิษมีผลโดยไม่ขึ้นกับความหนาแน่น",
+      "steps": [
+        "หาสาเหตุที่ลดจำนวนประชากร",
+        "ดูว่าผลเปลี่ยนตามความหนาแน่นหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 93
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q93"
+      ],
+      "note": "Recast on four original scenes."
+    }
+  ]
+}

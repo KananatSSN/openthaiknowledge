@@ -59,6 +59,12 @@ from otk.sets._support.instinct_diagrams import (
 from otk.sets._support.kindred_diagrams import (
     BEARER_PANELS, BLOOD_PANELS, OPENING_PANELS, OVULE_PANELS, SPOROPHYLL_PANELS,
 )
+from otk.sets._support.tally_diagrams import (
+    FUNGUS_PANELS, HABITAT_PANELS, LIMIT_PANELS, PROKARYOTE_PANELS, RECAPTURE_PANELS,
+)
+from otk.sets._support.reef_diagrams import (
+    AGE_TABLE_PANELS, CHAIN_PLATES, NEIGHBOUR_PANELS, WATER_STEP_PANELS, WOLF_PLATES,
+)
 from otk.sheets.posn2568_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -69,6 +75,7 @@ from otk.sheets.posn2568_biology import (
     q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
     q71, q72, q73, q74, q75, q76, q77, q78, q79, q80,
     q81, q82, q83, q84, q85, q86, q87, q88, q89, q90,
+    q91, q92, q93, q94, q95, q96, q97, q98, q99, q100,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1821,3 +1828,193 @@ class BloodPigments(_Base):
             90, BLOOD_PIGMENT_STEMS[case], spec, q90.solve(case=case, parts=spec.parts),
             "ดูสีของของเหลว และดูว่าสารที่จับออกซิเจนอยู่ในเซลล์หรืออยู่นอกเซลล์",
             "ระบบหมุนเวียนเลือด", "ภาพผึ้ง หอยทาก ไส้เดือนดิน และปลา A ถึง D พร้อมภาพขยายของเหลวในร่างกาย")
+
+
+PROKARYOTE_STEMS = {
+    "bare": "ภาพแสดงผิวเซลล์ของโพรแคริโอตสี่แบบ ด้านล่างของแต่ละภาพคือไซโทพลาซึม ภาพใดคือ mycoplasma ซึ่งไม่มีผนังเซลล์",
+    "thick": "ภาพแสดงผิวเซลล์ของโพรแคริโอตสี่แบบ ด้านล่างของแต่ละภาพคือไซโทพลาซึม ภาพใดคือแบคทีเรียแกรมบวก",
+    "double": "ภาพแสดงผิวเซลล์ของโพรแคริโอตสี่แบบ ด้านล่างของแต่ละภาพคือไซโทพลาซึม ภาพใดคือแบคทีเรียแกรมลบ",
+    "coat": "ภาพแสดงผิวเซลล์ของโพรแคริโอตสี่แบบ ด้านล่างของแต่ละภาพคือไซโทพลาซึม ภาพใดมีผนังเป็นโปรตีน ไม่มี peptidoglycan เช่น อาร์เคียบางชนิด",
+}
+
+
+@question_type("biology.posn2568_q91", display_name={"th": "ผนังเซลล์ของโพรแคริโอต"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class ProkaryoteCovers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PROKARYOTE_PANELS), rng.choice(tuple(PROKARYOTE_STEMS))
+        return _panel(
+            91, PROKARYOTE_STEMS[case], spec, q91.solve(case=case, parts=spec.parts),
+            "นับชั้นเยื่อหุ้ม แล้วดูว่ามี peptidoglycan หนา บาง หรือไม่มี",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพผิวเซลล์ของโพรแคริโอตสี่แบบ A ถึง D")
+
+
+FUNGUS_STEMS = {
+    "sac": "ภาพแสดงฟังไจสี่กลุ่มและการสร้างสปอร์ ภาพใดสร้าง ascospore ในถุง",
+    "club": "ภาพแสดงฟังไจสี่กลุ่มและการสร้างสปอร์ ภาพใดสร้าง basidiospore ที่งอกจากโครงสร้างรูปแท่ง",
+    "swim": "ภาพแสดงฟังไจสี่กลุ่มและการสร้างสปอร์ ภาพใดสร้างสปอร์ที่มีแฟลเจลลัม",
+    "black": "ภาพแสดงฟังไจสี่กลุ่มและการสร้างสปอร์ ภาพใดสร้างสปอร์จำนวนมากใน sporangium บนก้านชู",
+}
+
+
+@question_type("biology.posn2568_q92", display_name={"th": "สปอร์ของฟังไจกลุ่มต่าง ๆ"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class FungusSpores(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FUNGUS_PANELS), rng.choice(tuple(FUNGUS_STEMS))
+        return _panel(
+            92, FUNGUS_STEMS[case], spec, q92.solve(case=case, parts=spec.parts),
+            "ดูในวงขยายว่าสปอร์อยู่ในถุง อยู่บนแท่ง หรือมีหาง",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพทรัฟเฟิล ราเขม่าดำบนข้าวโพด ราดำ และไคทริด A ถึง D พร้อมสปอร์")
+
+
+LIMIT_STEMS = {
+    "crowd": "ภาพแสดงเหตุการณ์สี่แบบที่ลดจำนวนประชากร ภาพใดเป็นปัจจัยที่ขึ้นกับความหนาแน่นของประชากร",
+    "drown": "ภาพแสดงเหตุการณ์สี่แบบที่ลดจำนวนประชากร ภาพใดคือน้ำท่วมฉับพลัน ซึ่งไม่ขึ้นกับความหนาแน่นของประชากร",
+    "wind": "ภาพแสดงเหตุการณ์สี่แบบที่ลดจำนวนประชากร ภาพใดคือพายุ ซึ่งไม่ขึ้นกับความหนาแน่นของประชากร",
+    "poison": "ภาพแสดงเหตุการณ์สี่แบบที่ลดจำนวนประชากร ภาพใดเกิดจากกิจกรรมของมนุษย์ และไม่ขึ้นกับความหนาแน่นของประชากร",
+}
+
+
+@question_type("biology.posn2568_q93", display_name={"th": "ปัจจัยที่จำกัดจำนวนประชากร"},
+               level=LEVEL, subject=SUBJECT, topic="ประชากร")
+class PopulationLimits(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LIMIT_PANELS), rng.choice(tuple(LIMIT_STEMS))
+        return _panel(
+            93, LIMIT_STEMS[case], spec, q93.solve(case=case, parts=spec.parts),
+            "ถามว่าผลกระทบต่อแต่ละตัวรุนแรงขึ้นเมื่อมีประชากรมากขึ้นหรือไม่",
+            "ประชากร", "ภาพกวางแย่งอาหาร น้ำท่วม พายุ และสารเคมีไหลลงน้ำ A ถึง D")
+
+
+RECAPTURE_STEMS = {
+    "hundred": "ภาพแสดงกบที่จับได้ครั้งที่สองในสี่พื้นที่ โดย M คือจำนวนที่ทำเครื่องหมายไว้ครั้งแรก พื้นที่ใดมีกบประมาณ 100 ตัว",
+    "sixty": "ภาพแสดงกบที่จับได้ครั้งที่สองในสี่พื้นที่ โดย M คือจำนวนที่ทำเครื่องหมายไว้ครั้งแรก พื้นที่ใดมีกบประมาณ 60 ตัว",
+    "most": "ภาพแสดงกบที่จับได้ครั้งที่สองในสี่พื้นที่ โดย M คือจำนวนที่ทำเครื่องหมายไว้ครั้งแรก พื้นที่ใดมีกบประมาณ 240 ตัว",
+    "eighty": "ภาพแสดงกบที่จับได้ครั้งที่สองในสี่พื้นที่ โดย M คือจำนวนที่ทำเครื่องหมายไว้ครั้งแรก พื้นที่ใดมีกบประมาณ 80 ตัว",
+}
+
+
+@question_type("biology.posn2568_q94", display_name={"th": "การจับแล้วปล่อยจับซ้ำ"},
+               level=LEVEL, subject=SUBJECT, topic="ประชากร")
+class MarkedFrogs(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(RECAPTURE_PANELS), rng.choice(tuple(RECAPTURE_STEMS))
+        return _panel(
+            94, RECAPTURE_STEMS[case], spec, q94.solve(case=case, parts=spec.parts),
+            "ประชากรเท่ากับ M คูณจำนวนที่จับครั้งที่สอง หารด้วยจำนวนที่มีเครื่องหมาย",
+            "ประชากร", "ภาพกบที่จับได้ครั้งที่สองสี่พื้นที่ A ถึง D จุดแดงคือกบที่มีเครื่องหมาย")
+
+
+HABITAT_STEMS = {
+    "zero": "ภาพแสดงจำนวนประชากร N เทียบกับ carrying capacity K ในสี่พื้นที่ ภาพใดมี carrying capacity เท่ากับศูนย์",
+    "changed": "ภาพแสดงจำนวนประชากร N เทียบกับ carrying capacity K ในสี่พื้นที่ ภาพใดแสดงว่า carrying capacity ของพื้นที่เปลี่ยนได้",
+    "over": "ภาพแสดงจำนวนประชากร N เทียบกับ carrying capacity K ในสี่พื้นที่ ภาพใดประชากรเริ่มต้นเกิน K แล้วลดลงมาสู่ระดับ K",
+    "under": "ภาพแสดงจำนวนประชากร N เทียบกับ carrying capacity K ในสี่พื้นที่ ภาพใดประชากรเพิ่มขึ้นจนคงที่ใกล้ระดับ K",
+}
+
+
+@question_type("biology.posn2568_q95", display_name={"th": "carrying capacity ของพื้นที่"},
+               level=LEVEL, subject=SUBJECT, topic="ประชากร")
+class HabitatLimits(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(HABITAT_PANELS), rng.choice(tuple(HABITAT_STEMS))
+        return _panel(
+            95, HABITAT_STEMS[case], spec, q95.solve(case=case, parts=spec.parts),
+            "ดูเส้นประ K ก่อน แล้วดูว่าเส้น N เข้าหาเส้นประจากด้านใด",
+            "ประชากร", "กราฟประชากรสี่กราฟ A ถึง D เส้นประสีแดงคือ carrying capacity")
+
+
+AGE_TABLE_STEMS = {
+    "steady": "ภาพแสดงจำนวนสัตว์ที่ยังรอดชีวิตจาก 100 ตัวในแต่ละอายุ ภาพใดมีจำนวนที่ตายเท่ากันทุกปี",
+    "old": "ภาพแสดงจำนวนสัตว์ที่ยังรอดชีวิตจาก 100 ตัวในแต่ละอายุ ภาพใดเป็นแบบ Type I ซึ่งส่วนใหญ่ตายเมื่ออายุมาก",
+    "young": "ภาพแสดงจำนวนสัตว์ที่ยังรอดชีวิตจาก 100 ตัวในแต่ละอายุ ภาพใดเป็นแบบ Type III ซึ่งส่วนใหญ่ตายตั้งแต่อายุน้อย",
+    "half": "ภาพแสดงจำนวนสัตว์ที่ยังรอดชีวิตจาก 100 ตัวในแต่ละอายุ ภาพใดมีอัตราการตายราวครึ่งหนึ่งของที่เหลือทุกปี",
+}
+
+
+@question_type("biology.posn2568_q96", display_name={"th": "แบบการรอดชีวิตจากตารางอายุ"},
+               level=LEVEL, subject=SUBJECT, topic="ประชากร")
+class AgeTables(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(AGE_TABLE_PANELS), rng.choice(tuple(AGE_TABLE_STEMS))
+        return _panel(
+            96, AGE_TABLE_STEMS[case], spec, q96.solve(case=case, parts=spec.parts),
+            "หาผลต่างของจำนวนที่รอดระหว่างปี แล้วเทียบกับจำนวนที่เหลือต้นปี",
+            "ประชากร", "แผนภูมิแท่งจำนวนสัตว์ที่รอดชีวิตอายุ 0 ถึง 5 ปี สี่ภาพ A ถึง D")
+
+
+NEIGHBOUR_STEMS = {
+    "rivals": "ภาพแสดงความสัมพันธ์ของสิ่งมีชีวิตในทะเลสี่คู่ ภาพใดเป็นการแก่งแย่งแสงและพื้นที่",
+    "both": "ภาพแสดงความสัมพันธ์ของสิ่งมีชีวิตในทะเลสี่คู่ ภาพใดได้ประโยชน์ทั้งสองฝ่าย",
+    "rider": "ภาพแสดงความสัมพันธ์ของสิ่งมีชีวิตในทะเลสี่คู่ ภาพใดเป็นภาวะอิงอาศัย ฝ่ายหนึ่งได้ประโยชน์ อีกฝ่ายไม่เสียประโยชน์",
+    "eaten": "ภาพแสดงความสัมพันธ์ของสิ่งมีชีวิตในทะเลสี่คู่ ภาพใดฝ่ายหนึ่งกินอีกฝ่ายเป็นอาหาร",
+}
+
+
+@question_type("biology.posn2568_q97", display_name={"th": "ความสัมพันธ์ของสิ่งมีชีวิตในแนวปะการัง"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class ReefNeighbours(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(NEIGHBOUR_PANELS), rng.choice(tuple(NEIGHBOUR_STEMS))
+        return _panel(
+            97, NEIGHBOUR_STEMS[case], spec, q97.solve(case=case, parts=spec.parts),
+            "ให้เครื่องหมาย + − หรือ 0 แก่แต่ละฝ่าย",
+            "ระบบนิเวศ", "ภาพสาหร่ายกับปะการัง ปลาการ์ตูนกับดอกไม้ทะเล เหาฉลามกับฉลาม และดาวมงกุฎหนามกับปะการัง A ถึง D")
+
+
+CHAIN_STEMS = {
+    "top": "ภาพแสดงโซ่อาหารในแหล่งน้ำที่มีสารกำจัดศัตรูพืช หมายเลขใดมีสารพิษเข้มข้นที่สุดจาก biomagnification",
+    "base": "ภาพแสดงโซ่อาหารในแหล่งน้ำที่มีสารกำจัดศัตรูพืช หมายเลขใดมีสารพิษเข้มข้นน้อยที่สุด",
+    "second": "ภาพแสดงโซ่อาหารในแหล่งน้ำที่มีสารกำจัดศัตรูพืช หมายเลขใดคือผู้บริโภคลำดับที่สอง",
+    "first": "ภาพแสดงโซ่อาหารในแหล่งน้ำที่มีสารกำจัดศัตรูพืช หมายเลขใดคือผู้บริโภคลำดับที่หนึ่ง",
+}
+
+
+@question_type("biology.posn2568_q98", display_name={"th": "การเพิ่มความเข้มข้นของสารพิษในโซ่อาหาร"},
+               level=LEVEL, subject=SUBJECT, topic="ทรัพยากรและสิ่งแวดล้อม")
+class ChainPoison(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CHAIN_PLATES), rng.choice(tuple(CHAIN_STEMS))
+        return _numbered(
+            98, CHAIN_STEMS[case], spec, q98.solve(case=case, parts=spec.parts),
+            "ไล่ตามลูกศรจากผู้ผลิต แล้วเทียบจุดสารพิษในแต่ละตัว",
+            "ทรัพยากรและสิ่งแวดล้อม", "ภาพแพลงก์ตอนพืช ปลาเล็ก ปลาใหญ่ และนกในโซ่อาหาร มีหมายเลข 1 ถึง 4")
+
+
+WATER_STEP_STEMS = {
+    "green": "ภาพแสดงแหล่งน้ำที่ได้รับน้ำเสียในสี่ระยะ ภาพใดสาหร่ายเติบโตอย่างรวดเร็วจนคลุมผิวน้ำ",
+    "rot": "ภาพแสดงแหล่งน้ำที่ได้รับน้ำเสียในสี่ระยะ ภาพใดแบคทีเรียย่อยสาหร่ายที่ตาย ทำให้ค่า BOD สูง",
+    "start": "ภาพแสดงแหล่งน้ำที่ได้รับน้ำเสียในสี่ระยะ ภาพใดคือระยะแรกที่ธาตุอาหารเข้าสู่แหล่งน้ำ",
+    "end": "ภาพแสดงแหล่งน้ำที่ได้รับน้ำเสียในสี่ระยะ ภาพใดค่า DO ต่ำที่สุดจนปลาตาย",
+}
+
+
+@question_type("biology.posn2568_q99", display_name={"th": "ผลของธาตุอาหารส่วนเกินในแหล่งน้ำ"},
+               level=LEVEL, subject=SUBJECT, topic="ทรัพยากรและสิ่งแวดล้อม")
+class EnrichedWater(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WATER_STEP_PANELS), rng.choice(tuple(WATER_STEP_STEMS))
+        return _panel(
+            99, WATER_STEP_STEMS[case], spec, q99.solve(case=case, parts=spec.parts),
+            "เรียงลำดับเหตุการณ์จากธาตุอาหาร สาหร่าย แบคทีเรีย ไปถึงออกซิเจน",
+            "ทรัพยากรและสิ่งแวดล้อม", "ภาพแหล่งน้ำสี่ระยะ A ถึง D แสดงธาตุอาหาร สาหร่าย แบคทีเรีย และออกซิเจน")
+
+
+WOLF_STEMS = {
+    "starve": "กราฟแสดงจำนวนกวางและปริมาณพืช เส้นประแนวตั้งคือเวลาที่หมาป่าถูกกำจัด หมายเลขใดเป็นช่วงที่กวางลดลงเพราะพืชไม่พอกิน",
+    "most": "กราฟแสดงจำนวนกวางและปริมาณพืช เส้นประแนวตั้งคือเวลาที่หมาป่าถูกกำจัด หมายเลขใดเป็นช่วงที่มีกวางมากที่สุด",
+    "wolves": "กราฟแสดงจำนวนกวางและปริมาณพืช เส้นประแนวตั้งคือเวลาที่หมาป่าถูกกำจัด หมายเลขใดเป็นช่วงที่หมาป่ายังควบคุมจำนวนกวาง",
+    "free": "กราฟแสดงจำนวนกวางและปริมาณพืช เส้นประแนวตั้งคือเวลาที่หมาป่าถูกกำจัด หมายเลขใดเป็นช่วงที่กวางเพิ่มขึ้นหลังไม่มีผู้ล่า และพืชยังพอกิน",
+}
+
+
+@question_type("biology.posn2568_q100", display_name={"th": "ผลของการกำจัดผู้ล่าลำดับสูงสุด"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class WolvesRemoved(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WOLF_PLATES), rng.choice(tuple(WOLF_STEMS))
+        return _numbered(
+            100, WOLF_STEMS[case], spec, q100.solve(case=case, parts=spec.parts),
+            "ดูเส้นพืชคู่กับเส้นกวาง พืชจะลดลงก่อนที่กวางจะเริ่มลดลง",
+            "ระบบนิเวศ", "กราฟจำนวนกวางและปริมาณพืชก่อนและหลังกำจัดหมาป่า มีหมายเลข 1 ถึง 4")

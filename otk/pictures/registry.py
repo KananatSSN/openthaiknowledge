@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import tally_diagrams as tally
+from otk.sets._support import reef_diagrams as reef
 from otk.sets._support import instinct_diagrams as instinct
 from otk.sets._support import kindred_diagrams as kindred
 from otk.sets._support import impulse_diagrams as impulse
@@ -617,6 +619,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (kindred.SPOROPHYLL_PANELS, "kindred_pictures:make_sporophyll_parts"),
     (kindred.OPENING_PANELS, "kindred_pictures:make_blastopore_fates"),
     (kindred.BLOOD_PANELS, "kindred_pictures:make_blood_pigments"),
+    # covers of prokaryotes, spores of fungi, limits on numbers, marked frogs and habitat size: tally_pictures.py
+    (tally.PROKARYOTE_PANELS, "tally_pictures:make_prokaryote_covers"),
+    (tally.FUNGUS_PANELS, "tally_pictures:make_fungus_spores"),
+    (tally.LIMIT_PANELS, "tally_pictures:make_population_limits"),
+    (tally.RECAPTURE_PANELS, "tally_pictures:make_marked_frogs"),
+    (tally.HABITAT_PANELS, "tally_pictures:make_habitat_limits"),
+    # life tables, reef neighbours, poison in a food chain, enriched water and lost wolves: reef_pictures.py
+    (reef.AGE_TABLE_PANELS, "reef_pictures:make_age_tables"),
+    (reef.NEIGHBOUR_PANELS, "reef_pictures:make_reef_neighbours"),
+    (reef.CHAIN_PLATES, "reef_pictures:make_chain_poison"),
+    (reef.WATER_STEP_PANELS, "reef_pictures:make_enriched_water"),
+    (reef.WOLF_PLATES, "reef_pictures:make_wolves_removed"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ทรัพยากรและสิ่งแวดล้อม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.poison_up_a_food_chain.procedure",
+      "kind": "procedure",
+      "title": "การเพิ่มความเข้มข้นของสารพิษในโซ่อาหาร",
+      "statement": "สารพิษที่สลายยากสะสมเข้มข้นขึ้นตามลำดับขั้นการกิน ผู้บริโภคลำดับสุดท้ายจึงมีมากที่สุด",
+      "steps": [
+        "เรียงลำดับการกิน",
+        "เทียบความเข้มข้นของสารพิษในแต่ละขั้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 98
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q98"
+      ],
+      "note": "Recast on one original scene."
+    }
+  ]
+}

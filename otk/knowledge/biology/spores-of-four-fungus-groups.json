@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.spores_of_four_fungus_groups.procedure",
+      "kind": "procedure",
+      "title": "สปอร์ของฟังไจกลุ่มต่าง ๆ",
+      "statement": "ทรัฟเฟิลสร้าง ascospore ราเขม่าดำสร้าง basidiospore ราดำสร้าง sporangiospore และไคทริดสร้าง zoospore",
+      "steps": [
+        "ดูตำแหน่งที่สร้างสปอร์",
+        "จับคู่กับกลุ่มของฟังไจ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 92
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q92"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

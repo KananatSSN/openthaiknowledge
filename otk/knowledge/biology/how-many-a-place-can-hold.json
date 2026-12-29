@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.how_many_a_place_can_hold.procedure",
+      "kind": "procedure",
+      "title": "carrying capacity ของพื้นที่",
+      "statement": "carrying capacity ขึ้นกับทรัพยากรของพื้นที่ จึงต่างกันในแต่ละพื้นที่ เปลี่ยนได้ และเป็นศูนย์ได้",
+      "steps": [
+        "อ่านระดับ K",
+        "เทียบ N กับ K ตามเวลา"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 95
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q95"
+      ],
+      "note": "Recast on four computed growth curves."
+    }
+  ]
+}

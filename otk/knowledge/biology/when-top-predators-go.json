@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.when_top_predators_go.procedure",
+      "kind": "procedure",
+      "title": "ผลของการกำจัดผู้ล่าลำดับสูงสุด",
+      "statement": "เมื่อไม่มีผู้ล่าลำดับสูงสุด กวางเพิ่มเกินความสามารถของป่า กินพืชจนฟื้นตัวไม่ทัน แล้วจำนวนกวางจึงลดลง",
+      "steps": [
+        "หาเวลาที่หมาป่าหายไป",
+        "เทียบจำนวนกวางกับปริมาณพืชหลังจากนั้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 100
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q100"
+      ],
+      "note": "Recast on an original graph."
+    }
+  ]
+}

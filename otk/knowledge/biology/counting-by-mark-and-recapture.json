@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.counting_by_mark_and_recapture.procedure",
+      "kind": "procedure",
+      "title": "การจับแล้วปล่อยจับซ้ำ",
+      "statement": "จำนวนประชากรประมาณได้จาก N = M × n ÷ m เมื่อ n คือจำนวนที่จับครั้งที่สอง และ m คือจำนวนที่มีเครื่องหมาย",
+      "steps": [
+        "นับกบทั้งหมดที่จับครั้งที่สอง",
+        "นับกบที่มีเครื่องหมาย",
+        "แทนค่าใน N = M × n ÷ m"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 94
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q94"
+      ],
+      "note": "The sex of the frogs is extra information; the set drops it."
+    }
+  ]
+}
