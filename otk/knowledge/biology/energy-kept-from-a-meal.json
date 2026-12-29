@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.energy_kept_from_a_meal.procedure",
+      "kind": "procedure",
+      "title": "ประสิทธิภาพการถ่ายทอดพลังงาน",
+      "statement": "พลังงานในอาหารแบ่งเป็นกากอาหาร การหายใจ และมวลชีวภาพใหม่ ประสิทธิภาพเท่ากับมวลชีวภาพใหม่หารด้วยพลังงานที่กินทั้งหมด",
+      "steps": [
+        "หักกากอาหาร",
+        "หักการหายใจ",
+        "หารด้วยพลังงานที่กิน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 73
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q73"
+      ],
+      "note": "Only the snake's numbers come from the paper; the other animals' are typical."
+    }
+  ]
+}

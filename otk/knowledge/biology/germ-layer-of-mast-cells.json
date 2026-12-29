@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเจริญของเอ็มบริโอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.germ_layer_of_mast_cells.procedure",
+      "kind": "procedure",
+      "title": "เนื้อเยื่อกับชั้นเนื้อเยื่อเอ็มบริโอ",
+      "statement": "แมสต์เซลล์ เซลล์ interstitial และโกลเมอรูลัสมาจาก mesoderm เลนส์ตาและ oligodendrocyte มาจาก ectoderm เยื่อบุถุงลมมาจาก endoderm",
+      "steps": [
+        "ระบุเนื้อเยื่อ",
+        "ดูหน้าที่",
+        "จับคู่กับชั้นเนื้อเยื่อ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 71
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q71"
+      ],
+      "note": "Recast on four original drawings."
+    }
+  ]
+}

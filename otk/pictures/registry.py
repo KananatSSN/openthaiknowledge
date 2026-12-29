@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import meadow_diagrams as meadow
+from otk.sets._support import seedbed_diagrams as seedbed
 from otk.sets._support import cradle_diagrams as cradle
 from otk.sets._support import vapour_diagrams as vapour
 from otk.sets._support import harvest_diagrams as harvest
@@ -729,6 +731,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (vapour.WEATHER_PANELS, "vapour_pictures:make_weather_leaves"),
     (vapour.CYCLE_PLATES, "vapour_pictures:make_cycle_curves"),
     (vapour.PROFILE_PANELS, "vapour_pictures:make_hormone_profiles"),
+    # growing populations, energy budgets, cohorts, desert plants and rabbit burrows: meadow_pictures.py
+    (meadow.GROWTH_POINT_PLATES, "meadow_pictures:make_growth_points"),
+    (meadow.BUDGET_PANELS, "meadow_pictures:make_energy_budgets"),
+    (meadow.COHORT_PANELS, "meadow_pictures:make_cohort_bars"),
+    (meadow.DESERT_PANELS, "meadow_pictures:make_desert_answers"),
+    (meadow.BURROW_PANELS, "meadow_pictures:make_burrow_quadrats"),
+    # germ layers, nitrogen in the soil, climates of biomes, bird parents and Mendel's crosses: seedbed_pictures.py
+    (seedbed.LAYER_PANELS, "seedbed_pictures:make_germ_origins"),
+    (seedbed.NITROGEN_PLATES, "seedbed_pictures:make_nodule_and_soil"),
+    (seedbed.CLIMATE_PLATES, "seedbed_pictures:make_climate_regions"),
+    (seedbed.WHY_PANELS, "seedbed_pictures:make_why_birds_care"),
+    (seedbed.CROSS_PANELS, "seedbed_pictures:make_pea_cross_steps"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

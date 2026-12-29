@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.rabbits_from_burrow_counts.procedure",
+      "kind": "procedure",
+      "title": "ความหนาแน่นจากกรอบนับประชากร",
+      "statement": "ความหนาแน่นเท่ากับจำนวนที่นับได้หารด้วยพื้นที่รวมของกรอบ แล้วแปลงจำนวนรูเป็นจำนวนตัว",
+      "steps": [
+        "รวมจำนวนรู",
+        "หารด้วยพื้นที่",
+        "แปลงรูเป็นตัว"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 78
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q78"
+      ],
+      "note": "Counts in the pictures are ours, with four squares a meadow."
+    }
+  ]
+}

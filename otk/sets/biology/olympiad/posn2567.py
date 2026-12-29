@@ -47,6 +47,12 @@ from otk.sets._support.cradle_diagrams import (
 from otk.sets._support.vapour_diagrams import (
     CYCLE_PLATES, PORE_PANELS, PRESSURE_PANELS, PROFILE_PANELS, WEATHER_PANELS,
 )
+from otk.sets._support.meadow_diagrams import (
+    BUDGET_PANELS, BURROW_PANELS, COHORT_PANELS, DESERT_PANELS, GROWTH_POINT_PLATES,
+)
+from otk.sets._support.seedbed_diagrams import (
+    CLIMATE_PLATES, CROSS_PANELS, LAYER_PANELS, NITROGEN_PLATES, WHY_PANELS,
+)
 from otk.sheets.posn2567_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -55,6 +61,7 @@ from otk.sheets.posn2567_biology import (
     q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
     q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
     q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
+    q71, q72, q73, q74, q75, q76, q77, q78, q79, q80,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1427,3 +1434,193 @@ class EarlySteps(_Base):
             70, EARLY_STEMS[case], spec, q70.solve(case=case, parts=spec.parts),
             "ดูลูกศรและจำนวนชั้นของเนื้อเยื่อ",
             "การเจริญของเอ็มบริโอ", "ภาพเอ็มบริโอสี่ระยะ A ถึง D")
+
+
+LAYER_STEMS = {
+    "histamine": "ภาพแสดงเนื้อเยื่อหรือเซลล์สี่แบบ ภาพใดมาจาก mesoderm เช่นเดียวกับโกลเมอรูลัส",
+    "gut": "ภาพแสดงเนื้อเยื่อหรือเซลล์สี่แบบ ภาพใดคือเยื่อบุที่มาจาก endoderm เช่นเดียวกับเยื่อบุทางเดินอาหาร",
+    "nerve": "ภาพแสดงเนื้อเยื่อหรือเซลล์สี่แบบ ภาพใดมาจาก ectoderm ส่วนที่สร้างหลอดประสาท",
+    "skin": "ภาพแสดงเนื้อเยื่อหรือเซลล์สี่แบบ ภาพใดมีเลนส์สีเหลือง ซึ่งมาจาก ectoderm ชั้นผิว",
+}
+
+
+@question_type("biology.posn2567_q71", display_name={"th": "เนื้อเยื่อกับชั้นเนื้อเยื่อเอ็มบริโอ"},
+               level=LEVEL, subject=SUBJECT, topic="การเจริญของเอ็มบริโอ")
+class GermOrigins(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LAYER_PANELS), rng.choice(tuple(LAYER_STEMS))
+        return _panel(
+            71, LAYER_STEMS[case], spec, q71.solve(case=case, parts=spec.parts),
+            "ระบุชนิดของเนื้อเยื่อก่อน แล้วนึกว่ามาจากชั้นใดของแกสทรูลา",
+            "การเจริญของเอ็มบริโอ", "ภาพเนื้อเยื่อหรือเซลล์สี่แบบ A ถึง D")
+
+
+GROWTH_POINT_STEMS = {
+    "steep": "กราฟแสดงการเติบโตของประชากร แบบเอ็กโพเนนเชียลและแบบลอจิสติก หมายเลขใดมีสมาชิกเพิ่มขึ้นต่อหน่วยเวลามากที่สุด",
+    "same": "กราฟแสดงการเติบโตของประชากร แบบเอ็กโพเนนเชียลและแบบลอจิสติก หมายเลขใดประชากรยังมีขนาดเล็ก ทั้งสองเส้นจึงเกือบซ้อนกัน",
+    "half": "กราฟแสดงการเติบโตของประชากร แบบเอ็กโพเนนเชียลและแบบลอจิสติก หมายเลขใดอยู่ที่ครึ่งหนึ่งของความจุ ซึ่งแบบลอจิสติกเพิ่มเร็วที่สุด",
+    "limit": "กราฟแสดงการเติบโตของประชากร แบบเอ็กโพเนนเชียลและแบบลอจิสติก หมายเลขใดตัวต้านทานในสิ่งแวดล้อมมีผลมากที่สุด",
+}
+
+
+@question_type("biology.posn2567_q72", display_name={"th": "การเติบโตของประชากรสองแบบ"},
+               level=LEVEL, subject=SUBJECT, topic="ประชากร")
+class GrowthPoints(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GROWTH_POINT_PLATES), rng.choice(tuple(GROWTH_POINT_STEMS))
+        return _numbered(
+            72, GROWTH_POINT_STEMS[case], spec, q72.solve(case=case, parts=spec.parts),
+            "ดูความชันของเส้น และระยะห่างจากเส้นประ",
+            "ประชากร", "กราฟการเติบโตของประชากรสองแบบ มีจุดหมายเลข 1 ถึง 4")
+
+
+BUDGET_STEMS = {
+    "frog": "ภาพแสดงการใช้พลังงานจากอาหาร 200 J ของสัตว์สี่ชนิด ภาพใดมีประสิทธิภาพการถ่ายทอดพลังงาน 17.5%",
+    "best": "ภาพแสดงการใช้พลังงานจากอาหาร 200 J ของสัตว์สี่ชนิด ภาพใดมีประสิทธิภาพการถ่ายทอดพลังงานสูงที่สุด",
+    "warm": "ภาพแสดงการใช้พลังงานจากอาหาร 200 J ของสัตว์สี่ชนิด ภาพใดคือสัตว์เลือดอุ่น ซึ่งใช้พลังงานส่วนใหญ่ในการหายใจ",
+    "waste": "ภาพแสดงการใช้พลังงานจากอาหาร 200 J ของสัตว์สี่ชนิด ภาพใดย่อยอาหารได้น้อยที่สุด",
+}
+
+
+@question_type("biology.posn2567_q73", display_name={"th": "ประสิทธิภาพการถ่ายทอดพลังงาน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class EnergyBudgets(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BUDGET_PANELS), rng.choice(tuple(BUDGET_STEMS))
+        return _panel(
+            73, BUDGET_STEMS[case], spec, q73.solve(case=case, parts=spec.parts),
+            "ประสิทธิภาพเท่ากับพลังงานในการเติบโต หารด้วยพลังงานในอาหารทั้งหมด",
+            "ระบบนิเวศ", "แผนภาพการใช้พลังงานของสัตว์สี่ชนิด A ถึง D")
+
+
+COHORT_STEMS = {
+    "care": "กราฟแสดงจำนวนผู้รอดชีวิตจาก 1000 ตัว ของสัตว์สี่ชนิด ภาพใดมีลูกครั้งละไม่กี่ตัวและเลี้ยงดูลูกนาน",
+    "steady": "กราฟแสดงจำนวนผู้รอดชีวิตจาก 1000 ตัว ของสัตว์สี่ชนิด ภาพใดมีโอกาสตายเกือบเท่ากันทุกช่วงอายุ",
+    "many": "กราฟแสดงจำนวนผู้รอดชีวิตจาก 1000 ตัว ของสัตว์สี่ชนิด ภาพใดออกไข่จำนวนมาก แต่ลูกส่วนใหญ่ตายตั้งแต่เล็ก",
+    "steps": "กราฟแสดงจำนวนผู้รอดชีวิตจาก 1000 ตัว ของสัตว์สี่ชนิด ภาพใดตายมากเป็นช่วง ๆ เช่น ตอนลอกคราบ",
+}
+
+
+@question_type("biology.posn2567_q74", display_name={"th": "กราฟการรอดชีวิต"},
+               level=LEVEL, subject=SUBJECT, topic="ประชากร")
+class CohortBars(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(COHORT_PANELS), rng.choice(tuple(COHORT_STEMS))
+        return _panel(
+            74, COHORT_STEMS[case], spec, q74.solve(case=case, parts=spec.parts),
+            "แกนตั้งเพิ่มทีละสิบเท่า ดูว่าแท่งลดลงมากที่ช่วงใด",
+            "ประชากร", "กราฟแท่งการรอดชีวิตสี่ภาพ A ถึง D")
+
+
+DESERT_STEMS = {
+    "cam": "ภาพแสดงพืชสี่ชนิดในถิ่นที่อยู่ของมัน ภาพใดมี crassulacean acid metabolism",
+    "root": "ภาพแสดงพืชสี่ชนิดในถิ่นที่อยู่ของมัน ภาพใดอยู่รอดด้วยรากที่ยาวถึงน้ำใต้ดิน",
+    "wait": "ภาพแสดงพืชสี่ชนิดในถิ่นที่อยู่ของมัน ภาพใดหลบความแห้งแล้งโดยพักตัวเป็นเมล็ด แล้วเติบโตเร็วเมื่อฝนตก",
+    "wide": "ภาพแสดงพืชสี่ชนิดในถิ่นที่อยู่ของมัน ภาพใดไม่ได้ปรับตัวให้เข้ากับที่แห้งแล้ง",
+}
+
+
+@question_type("biology.posn2567_q75", display_name={"th": "การปรับตัวของพืชทะเลทราย"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class DesertAnswers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(DESERT_PANELS), rng.choice(tuple(DESERT_STEMS))
+        return _panel(
+            75, DESERT_STEMS[case], spec, q75.solve(case=case, parts=spec.parts),
+            "พืช CAM รับคาร์บอนไดออกไซด์ในเวลากลางคืน",
+            "ระบบนิเวศ", "ภาพพืชสี่ชนิดในถิ่นที่อยู่ A ถึง D")
+
+
+NITROGEN_STEMS = {
+    "nodule": "แผนภาพแสดงการหมุนเวียนไนโตรเจน หมายเลขใดเกิดโดย Rhizobium ในปมราก",
+    "nitrate": "แผนภาพแสดงการหมุนเวียนไนโตรเจน หมายเลขใดคือไนทริฟิเคชัน",
+    "gas": "แผนภาพแสดงการหมุนเวียนไนโตรเจน หมายเลขใดคือดีไนทริฟิเคชัน ซึ่งเกิดมากในดินที่ขาดออกซิเจน",
+    "decay": "แผนภาพแสดงการหมุนเวียนไนโตรเจน หมายเลขใดคือการย่อยสลายสารอินทรีย์",
+}
+
+
+@question_type("biology.posn2567_q76", display_name={"th": "แบคทีเรียในวัฏจักรไนโตรเจน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class NoduleAndSoil(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(NITROGEN_PLATES), rng.choice(tuple(NITROGEN_STEMS))
+        return _numbered(
+            76, NITROGEN_STEMS[case], spec, q76.solve(case=case, parts=spec.parts),
+            "ดูสารที่ต้นและปลายลูกศร",
+            "ระบบนิเวศ", "แผนภาพวัฏจักรไนโตรเจนกับต้นถั่ว มีหมายเลข 1 ถึง 4")
+
+
+CLIMATE_STEMS = {
+    "cold": "กราฟแสดงอุณหภูมิและปริมาณฝนของไบโอมต่าง ๆ หมายเลขใดคือทุนดรา",
+    "dry": "กราฟแสดงอุณหภูมิและปริมาณฝนของไบโอมต่าง ๆ หมายเลขใดคือทะเลทราย",
+    "mild": "กราฟแสดงอุณหภูมิและปริมาณฝนของไบโอมต่าง ๆ หมายเลขใดคือป่าผลัดใบเขตอบอุ่น",
+    "wet": "กราฟแสดงอุณหภูมิและปริมาณฝนของไบโอมต่าง ๆ หมายเลขใดคือป่าฝนเขตร้อน",
+}
+
+
+@question_type("biology.posn2567_q77", display_name={"th": "ภูมิอากาศของไบโอม"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class ClimateRegions(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CLIMATE_PLATES), rng.choice(tuple(CLIMATE_STEMS))
+        return _numbered(
+            77, CLIMATE_STEMS[case], spec, q77.solve(case=case, parts=spec.parts),
+            "อ่านแกนนอนเป็นปริมาณฝน และแกนตั้งเป็นอุณหภูมิ",
+            "ระบบนิเวศ", "กราฟอุณหภูมิกับปริมาณฝนของไบโอม มีหมายเลข 1 ถึง 4")
+
+
+BURROW_STEMS = {
+    "quarter": "ภาพแสดงรูกระต่ายในกรอบขนาด 2 × 2 เมตร ทุ่งละสี่กรอบ กระต่าย 1 คู่ขุด 4 รู ภาพใดมีกระต่ายเฉลี่ย 0.25 ตัวต่อตารางเมตร",
+    "half": "ภาพแสดงรูกระต่ายในกรอบขนาด 2 × 2 เมตร ทุ่งละสี่กรอบ กระต่าย 1 คู่ขุด 4 รู ภาพใดมีกระต่ายเฉลี่ย 0.5 ตัวต่อตารางเมตร",
+    "three": "ภาพแสดงรูกระต่ายในกรอบขนาด 2 × 2 เมตร ทุ่งละสี่กรอบ กระต่าย 1 คู่ขุด 4 รู ภาพใดมีกระต่ายเฉลี่ย 0.75 ตัวต่อตารางเมตร",
+    "one": "ภาพแสดงรูกระต่ายในกรอบขนาด 2 × 2 เมตร ทุ่งละสี่กรอบ กระต่าย 1 คู่ขุด 4 รู ภาพใดมีกระต่ายเฉลี่ย 1 ตัวต่อตารางเมตร",
+}
+
+
+@question_type("biology.posn2567_q78", display_name={"th": "ความหนาแน่นจากกรอบนับประชากร"},
+               level=LEVEL, subject=SUBJECT, topic="ประชากร")
+class BurrowQuadrats(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BURROW_PANELS), rng.choice(tuple(BURROW_STEMS))
+        return _panel(
+            78, BURROW_STEMS[case], spec, q78.solve(case=case, parts=spec.parts),
+            "สี่กรอบมีพื้นที่รวม 16 ตารางเมตร และกระต่าย 1 ตัวเท่ากับ 2 รู",
+            "ประชากร", "ภาพรูกระต่ายในกรอบนับประชากรสี่ทุ่ง A ถึง D")
+
+
+WHY_STEMS = {
+    "ultimate": "ภาพแสดงคำอธิบายสี่แบบ ว่าทำไมพ่อแม่นกจึงช่วยกันเลี้ยงลูก ภาพใดอธิบายด้วยจำนวนลูกที่รอดชีวิต ซึ่งเป็นอัลทิเมตคอส",
+    "body": "ภาพแสดงคำอธิบายสี่แบบ ว่าทำไมพ่อแม่นกจึงช่วยกันเลี้ยงลูก ภาพใดอธิบายด้วยกลไกในร่างกาย ซึ่งเป็นพรอกซิเมตคอส",
+    "practice": "ภาพแสดงคำอธิบายสี่แบบ ว่าทำไมพ่อแม่นกจึงช่วยกันเลี้ยงลูก ภาพใดอธิบายด้วยประสบการณ์ของนกแต่ละตัว",
+    "family": "ภาพแสดงคำอธิบายสี่แบบ ว่าทำไมพ่อแม่นกจึงช่วยกันเลี้ยงลูก ภาพใดอธิบายว่าพฤติกรรมนี้สืบทอดมาจากบรรพบุรุษร่วมกัน",
+}
+
+
+@question_type("biology.posn2567_q79", display_name={"th": "คำอธิบายพฤติกรรมสัตว์"},
+               level=LEVEL, subject=SUBJECT, topic="พฤติกรรมสัตว์")
+class WhyBirdsCare(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WHY_PANELS), rng.choice(tuple(WHY_STEMS))
+        return _panel(
+            79, WHY_STEMS[case], spec, q79.solve(case=case, parts=spec.parts),
+            "ดูว่าภาพเทียบจำนวนลูก เทียบอายุ ดูในเลือด หรือดูสายวิวัฒนาการ",
+            "พฤติกรรมสัตว์", "ภาพคำอธิบายพฤติกรรมการเลี้ยงลูกของนกสี่แบบ A ถึง D")
+
+
+CROSS_STEMS = {
+    "anthers": "ภาพแสดงขั้นตอนการทดลองผสมถั่วของเมนเดล ภาพใดคือการตัดอับเรณูของต้นรุ่น P เพื่อป้องกันการผสมในดอกเดียวกัน",
+    "cross": "ภาพแสดงขั้นตอนการทดลองผสมถั่วของเมนเดล ภาพใดคือการผสมข้ามระหว่างต้นรุ่น P",
+    "own": "ภาพแสดงขั้นตอนการทดลองผสมถั่วของเมนเดล ภาพใดคือการปล่อยให้ต้นที่เป็น heterozygous ผสมตัวเอง",
+    "ratio": "ภาพแสดงขั้นตอนการทดลองผสมถั่วของเมนเดล ภาพใดคือรุ่นที่ลักษณะด้อยกลับมาปรากฏอีก",
+}
+
+
+@question_type("biology.posn2567_q80", display_name={"th": "ขั้นตอนการทดลองของเมนเดล"},
+               level=LEVEL, subject=SUBJECT, topic="พันธุศาสตร์ของเมนเดล")
+class PeaCrossSteps(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CROSS_PANELS), rng.choice(tuple(CROSS_STEMS))
+        return _panel(
+            80, CROSS_STEMS[case], spec, q80.solve(case=case, parts=spec.parts),
+            "รุ่น P ผสมข้าม รุ่น F₁ ผสมตัวเอง และรุ่น F₂ ได้อัตราส่วนราว 3 : 1",
+            "พันธุศาสตร์ของเมนเดล", "ภาพขั้นตอนการผสมถั่วสี่ภาพ A ถึง D")

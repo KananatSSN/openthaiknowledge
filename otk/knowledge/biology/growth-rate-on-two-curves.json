@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.growth_rate_on_two_curves.procedure",
+      "kind": "procedure",
+      "title": "การเติบโตของประชากรสองแบบ",
+      "statement": "การเติบโตแบบเอ็กโพเนนเชียลมีอัตราต่อหัวคงที่ แต่จำนวนที่เพิ่มต่อหน่วยเวลามากขึ้นเรื่อย ๆ แบบลอจิสติกเพิ่มเร็วสุดที่ครึ่งหนึ่งของความจุ",
+      "steps": [
+        "แยกเส้นสองแบบ",
+        "ดูความชัน",
+        "เทียบกับความจุ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 72
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q72"
+      ],
+      "note": "The paper says population growth rate; only the rate per head is equal at all three points."
+    }
+  ]
+}

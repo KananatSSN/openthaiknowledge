@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.steps_of_mendels_pea_cross.procedure",
+      "kind": "procedure",
+      "title": "ขั้นตอนการทดลองของเมนเดล",
+      "statement": "เมนเดลตัดอับเรณูของต้นรุ่น P แล้วผสมข้าม ได้รุ่น F1 ที่เป็น heterozygous เมื่อปล่อยให้ผสมตัวเองจึงได้รุ่น F2",
+      "steps": [
+        "ดูว่าดอกมีอับเรณูหรือไม่",
+        "ดูทิศของละอองเรณู",
+        "ดูลักษณะของลูก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 80
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q80"
+      ],
+      "note": "The count 705 : 224 is Mendel's own for flower colour."
+    }
+  ]
+}

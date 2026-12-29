@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พฤติกรรมสัตว์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.how_and_why_parents_care.procedure",
+      "kind": "procedure",
+      "title": "คำอธิบายพฤติกรรมสัตว์",
+      "statement": "พรอกซิเมตคอสอธิบายว่าพฤติกรรมเกิดได้อย่างไร เช่น ฮอร์โมนและการเรียนรู้ อัลทิเมตคอสอธิบายว่าทำไมจึงมี เช่น การอยู่รอดและบรรพบุรุษ",
+      "steps": [
+        "ดูสิ่งที่ภาพเปรียบเทียบ",
+        "แยกว่าอธิบายอย่างไรหรือทำไม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 79
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q79"
+      ],
+      "note": "Recast on four original drawings; broods and birds are invented."
+    }
+  ]
+}

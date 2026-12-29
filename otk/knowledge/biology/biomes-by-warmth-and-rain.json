@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.biomes_by_warmth_and_rain.procedure",
+      "kind": "procedure",
+      "title": "ภูมิอากาศของไบโอม",
+      "statement": "ทุนดราหนาวและฝนน้อย ทะเลทรายแห้งมาก ป่าผลัดใบเขตอบอุ่นมีอุณหภูมิและฝนปานกลาง ป่าฝนเขตร้อนร้อนและฝนมาก",
+      "steps": [
+        "อ่านปริมาณฝน",
+        "อ่านอุณหภูมิ",
+        "จับคู่กับไบโอม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 77
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q77"
+      ],
+      "note": "Regions are redrawn as rough climate ranges."
+    }
+  ]
+}

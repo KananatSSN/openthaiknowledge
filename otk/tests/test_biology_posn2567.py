@@ -10,6 +10,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import meadow_diagrams as meadow
+from otk.sets._support import seedbed_diagrams as seedbed
 from otk.sets._support import cradle_diagrams as cradle
 from otk.sets._support import vapour_diagrams as vapour
 from otk.sets._support import harvest_diagrams as harvest
@@ -26,7 +28,7 @@ from otk.sets._support import carbon_diagrams as carbon
 from otk.sets._support import onset_diagrams as onset
 from otk.sets.biology.olympiad import posn2567 as sets
 
-NUMBERS = tuple(range(1, 71))
+NUMBERS = tuple(range(1, 81))
 FAMILIES = (carbon.ROAD_PLATES, carbon.ACID_PANELS, carbon.LEDGER_PANELS,
             carbon.CHANGE_PLATES, carbon.POLYMER_PANELS, onset.DIVIDING_PANELS,
             onset.ORGANELLE_PANELS, onset.CHROMOSOME_PANELS, onset.BOND_PANELS,
@@ -54,7 +56,11 @@ FAMILIES = (carbon.ROAD_PLATES, carbon.ACID_PANELS, carbon.LEDGER_PANELS,
             cradle.SET_PANELS, cradle.WEEK_PANELS, cradle.EGG_PLATES,
             cradle.WOMB_PLATES, cradle.EARLY_PANELS, vapour.PRESSURE_PANELS,
             vapour.PORE_PANELS, vapour.WEATHER_PANELS, vapour.CYCLE_PLATES,
-            vapour.PROFILE_PANELS)
+            vapour.PROFILE_PANELS,
+            meadow.GROWTH_POINT_PLATES, meadow.BUDGET_PANELS, meadow.COHORT_PANELS,
+            meadow.DESERT_PANELS, meadow.BURROW_PANELS, seedbed.LAYER_PANELS,
+            seedbed.NITROGEN_PLATES, seedbed.CLIMATE_PLATES, seedbed.WHY_PANELS,
+            seedbed.CROSS_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.DIVIDING_STEMS, 2: sets.ORGANELLE_STEMS, 3: sets.ROAD_STEMS,
@@ -84,7 +90,11 @@ PANEL_STEMS = {1: sets.DIVIDING_STEMS, 2: sets.ORGANELLE_STEMS, 3: sets.ROAD_STE
                61: sets.PRESSURE_STEMS, 62: sets.PORE_STEMS, 63: sets.WEATHER_STEMS,
                64: sets.SET_STEMS, 65: sets.CYCLE_STEMS, 66: sets.PROFILE_STEMS,
                67: sets.WEEK_STEMS, 68: sets.EGG_STEMS, 69: sets.WOMB_STEMS,
-               70: sets.EARLY_STEMS}
+               70: sets.EARLY_STEMS,
+               71: sets.LAYER_STEMS, 72: sets.GROWTH_POINT_STEMS, 73: sets.BUDGET_STEMS,
+               74: sets.COHORT_STEMS, 75: sets.DESERT_STEMS, 76: sets.NITROGEN_STEMS,
+               77: sets.CLIMATE_STEMS, 78: sets.BURROW_STEMS, 79: sets.WHY_STEMS,
+               80: sets.CROSS_STEMS}
 
 
 def solver(n):
@@ -326,5 +336,36 @@ def test_the_cradle_and_vapour_plates_draw_what_the_solvers_say():
     assert solver(66).FACTS == vapour.PROFILES
     assert solver(67).FACTS == cradle.WEEK
     assert solver(70).FACTS == cradle.STEPS
+    assert shown(71) == "mast_cell"  # ง
+    assert shown(72) == "late"  # ง
+    assert shown(73) == "snake"  # ก
+    assert shown(74) == "elephant"  # ก
+    assert shown(75) == "cactus"  # ค
+    assert shown(76) == "fixing"  # ค
+    assert shown(77) == "tundra"  # ข
+    assert shown(78) == "sparse"  # ก
+    assert shown(79) == "survival"  # ข
+    assert shown(80) == "cutting"  # ข
+    assert solver(73).paper() == ["ก"]
+    assert solver(78).paper() == ["ก"]
     for number, parts in ((65, vapour.CYCLE), (68, cradle.EGG), (69, cradle.WOMB)):
         assert set(solver(number).FACTS) == set(parts)
+
+
+def test_the_meadow_and_seedbed_plates_draw_what_the_solvers_say():
+    assert solver(71).FACTS == seedbed.ORIGINS
+    assert solver(72).FACTS == meadow.POINTS
+    speed = {name: meadow.size(curve, t + 0.01) - meadow.size(curve, t) for name, (curve, t) in meadow.POINTS.items()}
+    assert max(speed, key=speed.get) == "late" and min(speed, key=speed.get) == "full"
+    assert abs(meadow.size("limited", 7.08) - meadow.LIMIT / 2) < 0.5
+    assert solver(73).FACTS == meadow.BUDGETS and all(sum(parts) == 200 for parts in meadow.BUDGETS.values())
+    for name, alive in meadow.COHORTS.items():
+        assert solver(74).FACTS[name] == (alive[1], alive[5], alive[9])
+        assert list(alive) == sorted(alive, reverse=True)
+    assert tuple(solver(75).FACTS) == meadow.DESERT
+    assert solver(76).FACTS == seedbed.NITROGEN
+    assert solver(77).FACTS == seedbed.CLIMATES
+    assert solver(78).FACTS == meadow.BURROWS
+    assert [meadow.rabbits(name) for name in meadow.BURROWS] == [0.25, 0.5, 0.75, 1.0]
+    assert solver(79).FACTS == seedbed.WHY
+    assert solver(80).FACTS == seedbed.CROSS

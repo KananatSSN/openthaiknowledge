@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.cohorts_that_die_early_or_late.procedure",
+      "kind": "procedure",
+      "title": "กราฟการรอดชีวิต",
+      "statement": "กราฟแบบที่ 1 ลูกรอดมากเพราะพ่อแม่เลี้ยงดู แบบที่ 2 อัตราตายคงที่ แบบที่ 3 ลูกตายมากตั้งแต่เล็ก บางชนิดตายเป็นช่วงตอนลอกคราบ",
+      "steps": [
+        "อ่านสเกลแกนตั้ง",
+        "หาช่วงที่ลดมาก",
+        "จับคู่กับการเลี้ยงลูก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 74
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q74"
+      ],
+      "note": "Numbers are model cohorts, not field counts."
+    }
+  ]
+}

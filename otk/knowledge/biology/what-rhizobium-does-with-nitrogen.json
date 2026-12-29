@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_rhizobium_does_with_nitrogen.procedure",
+      "kind": "procedure",
+      "title": "แบคทีเรียในวัฏจักรไนโตรเจน",
+      "statement": "Rhizobium เปลี่ยนแก๊สไนโตรเจนเป็นแอมโมเนีย แบคทีเรียกลุ่มอื่นทำให้เกิดไนเตรต คืนแก๊สไนโตรเจน หรือย่อยสลายซากเป็นแอมโมเนียม",
+      "steps": [
+        "ดูสารตั้งต้น",
+        "ดูสารที่ได้",
+        "จับคู่กับชื่อกระบวนการ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-67-biology.pdf",
+          "item": 76
+        }
+      ],
+      "covered_by": [
+        "biology.posn2567_q76"
+      ],
+      "note": "Recast on one original drawing."
+    }
+  ]
+}
