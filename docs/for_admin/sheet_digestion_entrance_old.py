@@ -16,7 +16,8 @@ questions, and ``15386-Entrance-2540.pdf``, ``15387-Entrance-2539.pdf`` and
 ``15395-Entrance-2531.pdf`` and ``15396-Entrance-2530.pdf``, 47 each;
 ``15397-Entrance-2529.pdf`` and ``15398-Entrance-2528.pdf``, 50 each;
 ``15399-Entrance-2527.pdf`` and ``15400-Entrance-2526.pdf``, 50 each;
-``15401-Entrance-2525.pdf``, 48, and ``15402-Entrance-2524.pdf``, 50. Every question is claimed by its exam tag, ``Entrance คณิตศาสตร์ 1 (<sitting>/n)``. The second
+``15401-Entrance-2525.pdf``, 48, and ``15402-Entrance-2524.pdf``, 50;
+``15403-Entrance-2523.pdf``, 50, and ``15404-Entrance-2522.pdf``, 48. Every question is claimed by its exam tag, ``Entrance คณิตศาสตร์ 1 (<sitting>/n)``. The second
 part is numbered from 1 again in print; the transcripts and the tags count on, 11–35 or 9–36.
 
 Three new units: the standard score (its sets were in the registry already), and the median of a grouped table and the
@@ -760,9 +761,46 @@ OWN = {
         'stats.population-inference+stats.data-types', 'stats.standard-score', 'stats.regression-line',
         'stats.transform-sums', 'stats.position', 'stats.spread+stats.central',
     ),
+    ('กข.', 'พ.ศ. 2523'): (
+        'set.operations+set.basics', 'set.operations', 'real.intervals-inequalities',
+        'real.field-properties+real.order-properties', 'function.is-function', 'function.composition-inverse',
+        'function.is-function+function.composition-inverse', 'logic.argument-validity', 'logic.equivalence',
+        'circle.basics+line.point-distance', 'conic.focal-definition', 'conic.general-form', 'conic.general-form',
+        'conic.general-form', 'parabola.from-features', 'calculus.accumulation',
+        'calculus.tangent-conditions+line.slope-equation', 'trig.unit-circle-values+trig.inverse-compose',
+        'trig.right-triangle-ratios', 'trig.sum-double-formulas', 'trig.equation-count', 'trig.sine-rule',
+        'vector.basics', 'vector.basics+vector.dot-angle', 'vector.dot-angle', 'calculus.limits-continuity',
+        'log.basics+sequence.arithmetic', 'complex.polar-roots+series.sigma', 'complex.polar-roots',
+        'log.basics+series.telescoping', 'log.basics', 'expeq.advanced+log.basics', 'series.sequence-limit',
+        'counting.combination', 'counting.combination+counting.addition-cases',
+        'counting.permutation+counting.combination', 'probability.complement+probability.draw-together',
+        'probability.classical', 'probability.classical+counting.combination', 'matrix.arithmetic+matrix.adjugate',
+        'matrix.arithmetic+matrix.det-properties', 'stats.spread', 'stats.transform-sums',
+        'entrance.mean-correction+stats.spread', 'stats.transform-sums', 'stats.position',
+        'stats.spread+stats.standard-score', 'stats.standard-score',
+        'stats.coefficient-of-range+stats.standard-score', 'stats.regression-line',
+    ),
+    ('กข.', 'พ.ศ. 2522'): (
+        'log.equation-advanced', 'log.mixed-bases+series.infinite-geometric', 'series.infinite-geometric',
+        'trig.sum-double-formulas', 'trig.identity-reduce', 'trig.equation-substitution+trig.sum-double-formulas',
+        'trig.inverse-compose', 'trig.equation-count', 'trig.cosine-rule+trig.area-sine', 'stats.central',
+        'stats.grouped-median', 'stats.spread', 'stats.central', 'stats.data-from-conditions',
+        'stats.quartile-deviation', 'stats.spread', 'stats.transform-sums', 'stats.standard-score',
+        'stats.spread+stats.coefficient-of-range', 'logic.equivalence', 'function.is-function',
+        'real.field-properties', 'complex.polynomial-solve', 'function.relation-pairs+abs.definition',
+        'set.basics+real.field-properties', 'set.identities', 'function.composition-inverse', 'complex.modulus-rules',
+        'function.relation-pairs+line.point-distance', 'line.slope-equation', 'conic.focal-definition',
+        'conic.standard-forms', 'vector.identities', 'vector.points+vector.dot-angle',
+        'calculus.extrema-basics+calculus.derivative-definition', 'calculus.tangent-conditions',
+        'calculus.optimization', 'calculus.cubic-critical-points', 'series.sequence-limit',
+        'real.rational-expressions', 'matrix.arithmetic+matrix.det-properties',
+        'matrix.arithmetic+matrix.det-properties', 'counting.multiplication',
+        'counting.combination+counting.complement', 'probability.union', 'probability.classical',
+        'probability.classical', 'stats.regression-line',
+    ),
 }
 
 if __name__ == '__main__':
-    assert [len(v) for v in OWN.values()] == [35] * 4 + [36] * 16 + [34, 35, 34, 34, 34, 50, 62, 62, 62, 47, 47, 47, 47, 47, 47, 47, 47, 50, 50, 50, 50, 48, 50]
+    assert [len(v) for v in OWN.values()] == [35] * 4 + [36] * 16 + [34, 35, 34, 34, 34, 50, 62, 62, 62, 47, 47, 47, 47, 47, 47, 47, 47, 50, 50, 50, 50, 48, 50, 50, 48]
     apply([('math.' + uid, f'Entrance คณิตศาสตร์ {paper} ({sitting}/{n})') for (paper, sitting), units in OWN.items()
            for n, joined in enumerate(units, 1) for uid in joined.split('+')], {}, NEW_UNITS, {})
