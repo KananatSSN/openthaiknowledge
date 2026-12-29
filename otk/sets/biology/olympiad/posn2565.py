@@ -53,6 +53,12 @@ from otk.sets._support.glade_diagrams import (
 from otk.sets._support.ledger_diagrams import (
     HERD_PANELS, OVARY_PLATES, PEA_PANELS,
 )
+from otk.sets._support.burrow_diagrams import (
+    DARWIN_PANELS, FAMILY_PANELS, LITTER_PANELS, POOL_PANELS, RULE_PANELS,
+)
+from otk.sets._support.offspring_diagrams import (
+    GRID_PANELS, PRIME_PANELS, RATIO_PANELS, SHARE_PANELS, TILE_PANELS,
+)
 from otk.sheets.posn2565_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -62,6 +68,7 @@ from otk.sheets.posn2565_biology import (
     q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
     q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
     q71, q72, q73, q74, q75, q76, q77, q78, q79, q80,
+    q81, q82, q83, q84, q85, q86, q87, q88, q89, q90,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1624,3 +1631,193 @@ class TwoTraitPeas(_Base):
             80, PEA_STEMS[case], spec, q80.solve(case=case, parts=spec.parts),
             "ลักษณะเด่นคือสีเหลืองและผิวเรียบ",
             "พันธุศาสตร์ของเมนเดล", "ภาพการผสมถั่วสี่คู่ A ถึง D")
+
+
+SHARE_STEMS = {
+    "four": "ภาพแสดงลูก 256 ต้น จากพ่อแม่ที่เป็นเฮเทอโรไซกัสในทุกลักษณะที่พิจารณา ภาพใดคือการผสมที่พิจารณา 4 ลักษณะ",
+    "three": "ภาพแสดงลูก 256 ต้น จากพ่อแม่ที่เป็นเฮเทอโรไซกัสในทุกลักษณะที่พิจารณา ภาพใดคือการผสมที่พิจารณา 3 ลักษณะ",
+    "two": "ภาพแสดงลูก 256 ต้น จากพ่อแม่ที่เป็นเฮเทอโรไซกัสในทุกลักษณะที่พิจารณา ภาพใดคือการผสมที่พิจารณา 2 ลักษณะ",
+    "one": "ภาพแสดงลูก 256 ต้น จากพ่อแม่ที่เป็นเฮเทอโรไซกัสในทุกลักษณะที่พิจารณา ภาพใดคือการผสมที่พิจารณาเพียงลักษณะเดียว",
+}
+
+
+@question_type("biology.posn2565_q81", display_name={"th": "โอกาสได้ลักษณะเด่นทุกลักษณะ"},
+               level=LEVEL, subject=SUBJECT, topic="พันธุศาสตร์ของเมนเดล")
+class DominantInAll(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SHARE_PANELS), rng.choice(tuple(SHARE_STEMS))
+        return _panel(
+            81, SHARE_STEMS[case], spec, q81.solve(case=case, parts=spec.parts),
+            "แต่ละลักษณะมีโอกาสได้ลักษณะเด่น 3/4 คูณกันตามจำนวนลักษณะ",
+            "พันธุศาสตร์ของเมนเดล", "ภาพสัดส่วนของลูก 256 ต้น สี่ภาพ A ถึง D")
+
+
+TILE_STEMS = {
+    "eight": "ภาพแสดงจีโนไทป์ของพืชสี่ต้น แต่ละช่องคือยีนหนึ่งคู่ ภาพใดสร้างเซลล์สืบพันธุ์ได้ 8 แบบ",
+    "four": "ภาพแสดงจีโนไทป์ของพืชสี่ต้น แต่ละช่องคือยีนหนึ่งคู่ ภาพใดสร้างเซลล์สืบพันธุ์ได้ 4 แบบ",
+    "two": "ภาพแสดงจีโนไทป์ของพืชสี่ต้น แต่ละช่องคือยีนหนึ่งคู่ ภาพใดสร้างเซลล์สืบพันธุ์ได้ 2 แบบ",
+    "one": "ภาพแสดงจีโนไทป์ของพืชสี่ต้น แต่ละช่องคือยีนหนึ่งคู่ ภาพใดสร้างเซลล์สืบพันธุ์ได้แบบเดียว",
+}
+
+
+@question_type("biology.posn2565_q82", display_name={"th": "จำนวนแบบของเซลล์สืบพันธุ์"},
+               level=LEVEL, subject=SUBJECT, topic="พันธุศาสตร์ของเมนเดล")
+class AlleleTiles(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TILE_PANELS), rng.choice(tuple(TILE_STEMS))
+        return _panel(
+            82, TILE_STEMS[case], spec, q82.solve(case=case, parts=spec.parts),
+            "นับคู่ยีนที่อัลลีลต่างกัน แล้วใช้ 2 ยกกำลังจำนวนนั้น",
+            "พันธุศาสตร์ของเมนเดล", "ภาพจีโนไทป์ของพืชสี่ต้น A ถึง D")
+
+
+RATIO_STEMS = {
+    "three": "กราฟแสดงอัตราส่วนของลูกจากการผสมสี่แบบ ภาพใดได้จากพ่อแม่ที่เป็นเฮเทอโรไซกัส 3 ลักษณะ",
+    "two": "กราฟแสดงอัตราส่วนของลูกจากการผสมสี่แบบ ภาพใดได้จากพ่อแม่ที่เป็นเฮเทอโรไซกัส 2 ลักษณะ",
+    "test": "กราฟแสดงอัตราส่วนของลูกจากการผสมสี่แบบ ภาพใดได้จาก AaBb ผสมกับ aabb",
+    "one": "กราฟแสดงอัตราส่วนของลูกจากการผสมสี่แบบ ภาพใดคืออัตราส่วนจีโนไทป์ของการผสม Aa กับ Aa",
+}
+
+
+@question_type("biology.posn2565_q83", display_name={"th": "อัตราส่วนของลูกกับชนิดของการผสม"},
+               level=LEVEL, subject=SUBJECT, topic="พันธุศาสตร์ของเมนเดล")
+class RatioBars(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(RATIO_PANELS), rng.choice(tuple(RATIO_STEMS))
+        return _panel(
+            83, RATIO_STEMS[case], spec, q83.solve(case=case, parts=spec.parts),
+            "รวมตัวเลขทุกแท่ง แล้วเทียบกับ 4 ยกกำลังจำนวนลักษณะ",
+            "พันธุศาสตร์ของเมนเดล", "กราฟอัตราส่วนของลูกสี่กราฟ A ถึง D")
+
+
+GRID_STEMS = {
+    "nine": "ภาพแสดงลูกรุ่น F₂ 16 ต้นของดอกไม้สี่ชุด พิจารณาสีและความกว้างของกลีบ ภาพใดเป็นลักษณะเด่นไม่สมบูรณ์ทั้งสองลักษณะ",
+    "four": "ภาพแสดงลูกรุ่น F₂ 16 ต้นของดอกไม้สี่ชุด พิจารณาสีและความกว้างของกลีบ ภาพใดเป็นลักษณะเด่นสมบูรณ์ทั้งสองลักษณะ",
+    "six": "ภาพแสดงลูกรุ่น F₂ 16 ต้นของดอกไม้สี่ชุด พิจารณาสีและความกว้างของกลีบ ภาพใดเป็นลักษณะเด่นไม่สมบูรณ์เฉพาะสี",
+    "same": "ภาพแสดงลูกรุ่น F₂ 16 ต้นของดอกไม้สี่ชุด พิจารณาสีและความกว้างของกลีบ ภาพใดแสดงว่าต้นรุ่นพ่อแม่เป็นพันธุ์แท้ลักษณะเดียวกัน",
+}
+
+
+@question_type("biology.posn2565_q84", display_name={"th": "จำนวนฟีโนไทป์เมื่อเด่นไม่สมบูรณ์"},
+               level=LEVEL, subject=SUBJECT, topic="ลักษณะที่นอกเหนือกฎของเมนเดล")
+class FlowerGrids(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GRID_PANELS), rng.choice(tuple(GRID_STEMS))
+        return _panel(
+            84, GRID_STEMS[case], spec, q84.solve(case=case, parts=spec.parts),
+            "นับจำนวนสีและจำนวนความกว้างของกลีบ แล้วคูณกัน",
+            "ลักษณะที่นอกเหนือกฎของเมนเดล", "ภาพดอกไม้รุ่น F₂ สี่ชุด A ถึง D")
+
+
+PRIME_STEMS = {
+    "six": "ภาพแสดงโครโมโซมของพ่อและแม่สี่คู่ พิจารณายีน A B และ C ภาพใดได้ลูกที่มีจีโนไทป์ต่างกัน 6 แบบ",
+    "nine": "ภาพแสดงโครโมโซมของพ่อและแม่สี่คู่ พิจารณายีน A B และ C ภาพใดได้ลูกที่มีจีโนไทป์ต่างกัน 9 แบบ",
+    "four": "ภาพแสดงโครโมโซมของพ่อและแม่สี่คู่ พิจารณายีน A B และ C ภาพใดได้ลูกที่มีจีโนไทป์ต่างกัน 4 แบบ",
+    "two": "ภาพแสดงโครโมโซมของพ่อและแม่สี่คู่ พิจารณายีน A B และ C ภาพใดได้ลูกที่มีจีโนไทป์ต่างกัน 2 แบบ",
+}
+
+
+@question_type("biology.posn2565_q85", display_name={"th": "จำนวนจีโนไทป์ของลูก"},
+               level=LEVEL, subject=SUBJECT, topic="ลักษณะที่นอกเหนือกฎของเมนเดล")
+class PrimePairs(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PRIME_PANELS), rng.choice(tuple(PRIME_STEMS))
+        return _panel(
+            85, PRIME_STEMS[case], spec, q85.solve(case=case, parts=spec.parts),
+            "คิดทีละยีน: ต่างกันทั้งพ่อและแม่ได้ 3 แบบ ต่างกันต้นเดียวได้ 2 แบบ แล้วคูณกัน",
+            "ลักษณะที่นอกเหนือกฎของเมนเดล", "ภาพโครโมโซมของพ่อแม่สี่คู่ A ถึง D")
+
+
+KIN_STEMS = {
+    "hidden": "ภาพแสดงพงศาวลีหมู่เลือด ABO ของสี่ครอบครัว ภาพใดที่ปู่ ย่า ตา ยาย มีหมู่เลือด A ทุกคน แต่มีหลานหมู่เลือด O",
+    "all": "ภาพแสดงพงศาวลีหมู่เลือด ABO ของสี่ครอบครัว ภาพใดแสดงว่าพ่อมีจีโนไทป์ Iᴬ i และแม่มีจีโนไทป์ Iᴮ i",
+    "double": "ภาพแสดงพงศาวลีหมู่เลือด ABO ของสี่ครอบครัว ภาพใดที่ลูกไม่มีโอกาสมีหมู่เลือด O เพราะพ่อและแม่มีหมู่เลือด AB",
+    "unlike": "ภาพแสดงพงศาวลีหมู่เลือด ABO ของสี่ครอบครัว ภาพใดที่ลูกทุกคนมีหมู่เลือดต่างจากทั้งพ่อและแม่",
+}
+
+
+@question_type("biology.posn2565_q86", display_name={"th": "หมู่เลือด ABO ในครอบครัว"},
+               level=LEVEL, subject=SUBJECT, topic="ลักษณะที่นอกเหนือกฎของเมนเดล")
+class BloodFamilyTrees(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FAMILY_PANELS), rng.choice(tuple(KIN_STEMS))
+        return _panel(
+            86, KIN_STEMS[case], spec, q86.solve(case=case, parts=spec.parts),
+            "สี่เหลี่ยมคือชาย วงกลมคือหญิง อัลลีล i ซ่อนอยู่ในคนหมู่ A หรือ B ได้",
+            "ลักษณะที่นอกเหนือกฎของเมนเดล", "ภาพพงศาวลีหมู่เลือดสี่ครอบครัว A ถึง D")
+
+
+LITTER_STEMS = {
+    "grey": "ภาพแสดงลูกของกระต่ายสีเต็มกับกระต่ายหิมาลายัน (ลำดับความเด่น: สีเต็ม > ชินชิลลา > หิมาลายัน > เผือก) ภาพใดแสดงว่าพ่อหรือแม่สีเต็มมีอัลลีลชินชิลลาแฝงอยู่",
+    "white": "ภาพแสดงลูกของกระต่ายสีเต็มกับกระต่ายหิมาลายัน (ลำดับความเด่น: สีเต็ม > ชินชิลลา > หิมาลายัน > เผือก) ภาพใดแสดงว่าพ่อและแม่มีอัลลีลเผือกแฝงอยู่ทั้งคู่",
+    "pure": "ภาพแสดงลูกของกระต่ายสีเต็มกับกระต่ายหิมาลายัน (ลำดับความเด่น: สีเต็ม > ชินชิลลา > หิมาลายัน > เผือก) ภาพใดได้จากกระต่ายสีเต็มพันธุ์แท้",
+    "tips": "ภาพแสดงลูกของกระต่ายสีเต็มกับกระต่ายหิมาลายัน (ลำดับความเด่น: สีเต็ม > ชินชิลลา > หิมาลายัน > เผือก) ภาพใดมีลูกเฉพาะสีเต็มกับหิมาลายัน",
+}
+
+
+@question_type("biology.posn2565_q87", display_name={"th": "สีขนกระต่ายแบบมัลติเพิลแอลลีล"},
+               level=LEVEL, subject=SUBJECT, topic="ลักษณะที่นอกเหนือกฎของเมนเดล")
+class LitterColours(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LITTER_PANELS), rng.choice(tuple(LITTER_STEMS))
+        return _panel(
+            87, LITTER_STEMS[case], spec, q87.solve(case=case, parts=spec.parts),
+            "หิมาลายันมีหู จมูก และเท้าสีเข้ม เผือกขาวทั้งตัว ชินชิลลาสีเทา",
+            "ลักษณะที่นอกเหนือกฎของเมนเดล", "ภาพลูกกระต่ายสี่ครอก A ถึง D")
+
+
+RULE_STEMS = {
+    "blend": "ภาพแสดงการถ่ายทอดสีดอกสี่แบบ ภาพใดคือการเด่นไม่สมบูรณ์ (incomplete dominance)",
+    "full": "ภาพแสดงการถ่ายทอดสีดอกสี่แบบ ภาพใดคือการเด่นสมบูรณ์ (complete dominance)",
+    "side": "ภาพแสดงการถ่ายทอดสีดอกสี่แบบ ภาพใดคือการเด่นร่วม (codominance)",
+    "many": "ภาพแสดงการถ่ายทอดสีดอกสี่แบบ ภาพใดคือมัลติเพิลแอลลีล (multiple alleles)",
+}
+
+
+@question_type("biology.posn2565_q88", display_name={"th": "รูปแบบการข่มของแอลลีล"},
+               level=LEVEL, subject=SUBJECT, topic="ลักษณะที่นอกเหนือกฎของเมนเดล")
+class ThreeRules(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(RULE_PANELS), rng.choice(tuple(RULE_STEMS))
+        return _panel(
+            88, RULE_STEMS[case], spec, q88.solve(case=case, parts=spec.parts),
+            "ดูดอกของลูกผสมว่าเหมือนต้นใด อยู่ตรงกลาง หรือมีทั้งสองสี",
+            "ลักษณะที่นอกเหนือกฎของเมนเดล", "ภาพการถ่ายทอดสีดอกสี่แบบ A ถึง D")
+
+
+DARWIN_STEMS = {
+    "tails": "ภาพแสดงข้อสังเกตเกี่ยวกับสิ่งมีชีวิตสี่ข้อ ภาพใดแสดงว่าความแตกต่างที่เกิดภายหลัง ไม่ถ่ายทอดไปยังลูก",
+    "many": "ภาพแสดงข้อสังเกตเกี่ยวกับสิ่งมีชีวิตสี่ข้อ ภาพใดแสดงว่าสิ่งมีชีวิตมีลูกมากเกินกว่าที่จะรอดได้ทั้งหมด",
+    "food": "ภาพแสดงข้อสังเกตเกี่ยวกับสิ่งมีชีวิตสี่ข้อ ภาพใดแสดงว่าปัจจัยในการดำรงชีวิตมีจำกัด",
+    "vary": "ภาพแสดงข้อสังเกตเกี่ยวกับสิ่งมีชีวิตสี่ข้อ ภาพใดแสดงว่าสมาชิกในประชากรมีลักษณะแปรผัน",
+}
+
+
+@question_type("biology.posn2565_q89", display_name={"th": "ข้อสังเกตของการคัดเลือกโดยธรรมชาติ"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการของประชากร")
+class DarwinPoints(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(DARWIN_PANELS), rng.choice(tuple(DARWIN_STEMS))
+        return _panel(
+            89, DARWIN_STEMS[case], spec, q89.solve(case=case, parts=spec.parts),
+            "ดูว่าภาพเน้นจำนวน อาหาร ความแตกต่าง หรือการถ่ายทอด",
+            "วิวัฒนาการของประชากร", "ภาพข้อสังเกตสี่ข้อ A ถึง D")
+
+
+POOL_STEMS = {
+    "seventy": "ภาพแสดงยีนพูลของประชากรสี่กลุ่ม ภาพใดมีความถี่ของแอลลีล A เท่ากับ 0.7",
+    "equal": "ภาพแสดงยีนพูลของประชากรสี่กลุ่ม ภาพใดมีความถี่ของแอลลีล A เท่ากับ 0.5",
+    "ninety": "ภาพแสดงยีนพูลของประชากรสี่กลุ่ม ภาพใดมีความถี่ของแอลลีล a เท่ากับ 0.1",
+    "fixed": "ภาพแสดงยีนพูลของประชากรสี่กลุ่ม ภาพใดที่แอลลีล a หายไปจากประชากรแล้ว",
+}
+
+
+@question_type("biology.posn2565_q90", display_name={"th": "ยีนพูลและความถี่ของแอลลีล"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการของประชากร")
+class PoolOfAlleles(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(POOL_PANELS), rng.choice(tuple(POOL_STEMS))
+        return _panel(
+            90, POOL_STEMS[case], spec, q90.solve(case=case, parts=spec.parts),
+            "นับแอลลีล A แล้วหารด้วยจำนวนแอลลีลทั้งหมด 20",
+            "วิวัฒนาการของประชากร", "ภาพยีนพูลของประชากรสี่กลุ่ม A ถึง D")

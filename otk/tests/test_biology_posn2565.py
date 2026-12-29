@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import burrow_diagrams as burrow
+from otk.sets._support import offspring_diagrams as offspring
 from otk.sets._support import glade_diagrams as glade
 from otk.sets._support import ledger_diagrams as ledger
 from otk.sets._support import hatch_diagrams as hatch
@@ -27,7 +29,7 @@ from otk.sets._support import border_diagrams as border
 from otk.sets._support import ferment_diagrams as ferment
 from otk.sets.biology.olympiad import posn2565 as sets
 
-NUMBERS = tuple(range(1, 81))
+NUMBERS = tuple(range(1, 91))
 FAMILIES = (border.DUTY_PANELS, border.MOLECULE_PLATES, border.DOOR_PANELS,
             border.SUGAR_PANELS, border.WAY_PANELS, ferment.LOOP_PLATES,
             ferment.FOUND_PANELS, ferment.FUEL_PANELS, ferment.COLCHICINE_PANELS,
@@ -59,7 +61,11 @@ FAMILIES = (border.DUTY_PANELS, border.MOLECULE_PLATES, border.DOOR_PANELS,
             glade.MEETING_PANELS, glade.FEEDER_PANELS, glade.CHAIN_PANELS,
             glade.ROLE_PANELS, glade.LOOK_PANELS, glade.ROCK_PANELS,
             glade.LESSON_PANELS, ledger.OVARY_PLATES, ledger.HERD_PANELS,
-            ledger.PEA_PANELS)
+            ledger.PEA_PANELS,
+            burrow.FAMILY_PANELS, burrow.LITTER_PANELS, burrow.RULE_PANELS,
+            burrow.DARWIN_PANELS, burrow.POOL_PANELS, offspring.SHARE_PANELS,
+            offspring.TILE_PANELS, offspring.RATIO_PANELS, offspring.GRID_PANELS,
+            offspring.PRIME_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.DUTY_STEMS, 2: sets.MOLECULE_STEMS, 3: sets.LOOP_STEMS,
@@ -93,7 +99,11 @@ PANEL_STEMS = {1: sets.DUTY_STEMS, 2: sets.MOLECULE_STEMS, 3: sets.LOOP_STEMS,
                71: sets.OVARY_STEMS, 72: sets.MEETING_STEMS, 73: sets.HERD_STEMS,
                74: sets.FEEDER_STEMS, 75: sets.CHAIN_STEMS, 76: sets.ROLE_STEMS,
                77: sets.LOOK_STEMS, 78: sets.ROCK_STEMS, 79: sets.LESSON_STEMS,
-               80: sets.PEA_STEMS}
+               80: sets.PEA_STEMS,
+               81: sets.SHARE_STEMS, 82: sets.TILE_STEMS, 83: sets.RATIO_STEMS,
+               84: sets.GRID_STEMS, 85: sets.PRIME_STEMS, 86: sets.KIN_STEMS,
+               87: sets.LITTER_STEMS, 88: sets.RULE_STEMS, 89: sets.DARWIN_STEMS,
+               90: sets.POOL_STEMS}
 
 
 def solver(n):
@@ -363,3 +373,36 @@ def test_the_glade_and_ledger_plates_draw_what_the_solvers_say():
     assert solver(78).FACTS == glade.ROCK
     assert solver(79).FACTS == glade.LESSONS
     assert solver(80).FACTS == ledger.PEAS
+    assert shown(81) == "four"  # ค
+    assert shown(82) == "triple"  # ง
+    assert shown(83) == "tri"  # ข
+    assert shown(84) == "both"  # ค, ง
+    assert shown(85) == "six"  # ง
+    assert shown(86) == "hidden"  # ง
+    assert shown(87) == "chinchilla"  # -
+    assert shown(88) == "blend"  # ง
+    assert shown(89) == "trained"  # ง
+    assert shown(90) == "most"  # ก
+    assert solver(81).paper() == ["ค"]
+    assert solver(82).paper() == ["ง"]
+    assert solver(83).paper() == ["ข"]
+    assert solver(84).paper() == ["ค", "ง"]
+    assert solver(85).paper() == ["ง"]
+    assert solver(86).paper() == ["ง"]
+    assert solver(87).paper() == []
+    assert solver(88).paper() == ["ง"]
+
+
+def test_the_offspring_and_burrow_plates_draw_what_the_solvers_say():
+    assert solver(81).FACTS == offspring.SHARES
+    assert solver(82).FACTS == offspring.TILES
+    assert solver(83).FACTS == offspring.RATIOS
+    assert solver(84).FACTS == offspring.GRIDS
+    assert all(solver(84).looks(g) == len(set(offspring.grid_looks(n))) for n, g in offspring.GRIDS.items())
+    assert solver(85).FACTS == offspring.PRIMES
+    assert all(solver(85).count(p) == offspring.prime_kinds(n) for n, p in offspring.PRIMES.items())
+    assert solver(86).FACTS == burrow.FAMILIES
+    assert solver(87).FACTS == burrow.LITTERS
+    assert solver(88).FACTS == burrow.RULES
+    assert solver(89).FACTS == burrow.DARWIN
+    assert solver(90).FACTS == burrow.POOLS

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_cross_gives_this_ratio.procedure",
+      "kind": "procedure",
+      "title": "อัตราส่วนของลูกกับชนิดของการผสม",
+      "statement": "อัตราส่วน 27:9:9:9:3:3:3:1 คืออัตราส่วนฟีโนไทป์ของการผสม 3 ลักษณะ พ่อแม่เป็นเฮเทอโรไซกัสทุกลักษณะ อัตราส่วนจีโนไทป์มี 27 แบบ",
+      "steps": [
+        "นับแท่ง",
+        "รวมตัวเลข",
+        "หาจำนวนลักษณะ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 83
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q83"
+      ],
+      "note": "Bars in each graph are scaled to the tallest."
+    }
+  ]
+}

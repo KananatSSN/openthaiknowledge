@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import burrow_diagrams as burrow
+from otk.sets._support import offspring_diagrams as offspring
 from otk.sets._support import glade_diagrams as glade
 from otk.sets._support import ledger_diagrams as ledger
 from otk.sets._support import hatch_diagrams as hatch
@@ -883,6 +885,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (ledger.OVARY_PLATES, "ledger_pictures:make_ovary_tour"),
     (ledger.HERD_PANELS, "ledger_pictures:make_island_deer"),
     (ledger.PEA_PANELS, "ledger_pictures:make_two_trait_peas"),
+    # blood families, rabbit litters, dominance rules, Darwin's points and gene pools: burrow_pictures.py
+    (burrow.FAMILY_PANELS, "burrow_pictures:make_blood_family_trees"),
+    (burrow.LITTER_PANELS, "burrow_pictures:make_litter_colours"),
+    (burrow.RULE_PANELS, "burrow_pictures:make_three_rules"),
+    (burrow.DARWIN_PANELS, "burrow_pictures:make_darwin_points"),
+    (burrow.POOL_PANELS, "burrow_pictures:make_pool_of_alleles"),
+    # shares, allele tiles, ratios, flower grids and chromosome pairs: offspring_pictures.py
+    (offspring.SHARE_PANELS, "offspring_pictures:make_dominant_in_all"),
+    (offspring.TILE_PANELS, "offspring_pictures:make_allele_tiles"),
+    (offspring.RATIO_PANELS, "offspring_pictures:make_ratio_bars"),
+    (offspring.GRID_PANELS, "offspring_pictures:make_flower_grids"),
+    (offspring.PRIME_PANELS, "offspring_pictures:make_prime_pairs"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

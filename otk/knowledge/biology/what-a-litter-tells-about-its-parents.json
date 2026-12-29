@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่นอกเหนือกฎของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_a_litter_tells_about_its_parents.procedure",
+      "kind": "procedure",
+      "title": "สีขนกระต่ายแบบมัลติเพิลแอลลีล",
+      "statement": "กระต่ายสีเต็มอาจมีอัลลีลชินชิลลา หิมาลายัน หรือเผือกแฝงอยู่ หิมาลายันอาจมีอัลลีลเผือกแฝงอยู่ สีของลูกจึงบอกจีโนไทป์ของพ่อแม่ได้",
+      "steps": [
+        "หาสีด้อยที่สุดในครอก",
+        "หาว่าอัลลีลนั้นมาจากใคร",
+        "ตรวจกับลำดับความเด่น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 87
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q87"
+      ],
+      "note": "The question has no false option: all four coats can occur. No answer is recorded."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่นอกเหนือกฎของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.how_type_o_hides_for_generations.procedure",
+      "kind": "procedure",
+      "title": "หมู่เลือด ABO ในครอบครัว",
+      "statement": "คนหมู่ A อาจมีจีโนไทป์ IᴬIᴬ หรือ Iᴬi อัลลีล i จึงซ่อนได้หลายรุ่น พ่อ Iᴬi กับแม่ Iᴮi มีลูกได้ 4 จีโนไทป์",
+      "steps": [
+        "ดูหมู่เลือดของลูก",
+        "ย้อนหาอัลลีลของพ่อแม่",
+        "ตรวจกับรุ่นปู่ย่าตายาย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 86
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q86"
+      ],
+      "note": "Rare types that hide A and B, such as Bombay, are left out."
+    }
+  ]
+}

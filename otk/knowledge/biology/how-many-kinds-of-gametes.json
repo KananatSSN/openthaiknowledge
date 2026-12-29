@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.how_many_kinds_of_gametes.procedure",
+      "kind": "procedure",
+      "title": "จำนวนแบบของเซลล์สืบพันธุ์",
+      "statement": "จำนวนแบบของเซลล์สืบพันธุ์เท่ากับ 2 ยกกำลังจำนวนคู่ยีนที่เป็นเฮเทอโรไซกัส เมื่อยีนอยู่คนละโครโมโซม",
+      "steps": [
+        "หาคู่ที่ตัวอักษรต่างกัน",
+        "นับจำนวนคู่",
+        "ยกกำลังของ 2"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 82
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q82"
+      ],
+      "note": "All genes are taken as unlinked."
+    }
+  ]
+}

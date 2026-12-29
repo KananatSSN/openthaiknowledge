@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.three_quarters_multiplied_four_times.procedure",
+      "kind": "procedure",
+      "title": "โอกาสได้ลักษณะเด่นทุกลักษณะ",
+      "statement": "ถ้าพ่อแม่เป็นเฮเทอโรไซกัส n ลักษณะ โอกาสที่ลูกมีลักษณะเด่นทุกลักษณะคือ (3/4) ยกกำลัง n จีโนไทป์มี 3 ยกกำลัง n แบบ และโอกาสด้อยทุกลักษณะคือ (1/4) ยกกำลัง n",
+      "steps": [
+        "คิดทีละลักษณะ",
+        "คูณกัน",
+        "เทียบกับ 256"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 81
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q81"
+      ],
+      "note": "Option ง of the paper prints 14 terms; a four-trait cross has 16."
+    }
+  ]
+}

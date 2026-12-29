@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่นอกเหนือกฎของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_a_hybrid_flower_tells.procedure",
+      "kind": "procedure",
+      "title": "รูปแบบการข่มของแอลลีล",
+      "statement": "ลูกผสมเหมือนต้นหนึ่งคือเด่นสมบูรณ์ อยู่ตรงกลางคือเด่นไม่สมบูรณ์ แสดงทั้งสองแบบคือเด่นร่วม ถ้ายีนมีมากกว่าสองแอลลีลคือมัลติเพิลแอลลีล",
+      "steps": [
+        "ดูดอกของพ่อแม่",
+        "ดูดอกของลูกผสม",
+        "ระบุแบบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 88
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q88"
+      ],
+      "note": "C1 and C2 are read as equally dominant over c, which gives the paper's 24 looks. If 'like the parents' means either parent, the share is 3/16."
+    }
+  ]
+}

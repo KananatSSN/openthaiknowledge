@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่นอกเหนือกฎของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.count_genotypes_gene_by_gene.procedure",
+      "kind": "procedure",
+      "title": "จำนวนจีโนไทป์ของลูก",
+      "statement": "นับจีโนไทป์ของลูกทีละยีนแล้วคูณกัน เฮเทอโรไซกัสผสมเฮเทอโรไซกัสได้ 3 แบบ เฮเทอโรไซกัสผสมโฮโมไซกัสได้ 2 แบบ",
+      "steps": [
+        "ดูยีน A",
+        "ดูยีน B และ C",
+        "คูณกัน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-65-biology.pdf",
+          "item": 85
+        }
+      ],
+      "covered_by": [
+        "biology.posn2565_q85"
+      ],
+      "note": "Genes lie on different chromosomes."
+    }
+  ]
+}
