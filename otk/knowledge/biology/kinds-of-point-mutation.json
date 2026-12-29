@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "มิวเทชัน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.kinds_of_point_mutation.procedure",
+      "kind": "procedure",
+      "title": "ชนิดของมิวเทชันเฉพาะที่",
+      "statement": "มิวเทชันคือการเปลี่ยนลำดับเบสที่เกิดขึ้นเองหรือถูกชักนำ และถ่ายทอดได้ ผลต่อโปรตีนขึ้นกับว่าโคดอนเปลี่ยนไปอย่างไร",
+      "steps": [
+        "หาเบสที่เปลี่ยนหรือเพิ่ม",
+        "อ่านโคดอนใหม่ แล้วเทียบกรดอะมิโน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 33
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q33"
+      ],
+      "note": "Recast on four changes to one short sequence."
+    }
+  ]
+}

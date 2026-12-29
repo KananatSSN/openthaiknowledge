@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.parts_of_a_sunflower_head.procedure",
+      "kind": "procedure",
+      "title": "ส่วนประกอบของช่อดอกทานตะวัน",
+      "statement": "ทานตะวันเป็นช่อดอก ดอกย่อยวงนอกไม่สมบูรณ์เพศ ดอกย่อยวงในสมบูรณ์เพศและเจริญเป็นผล แผ่นสีเขียวด้านนอกคือใบประดับ",
+      "steps": [
+        "แยกดอกย่อยวงนอกและวงใน",
+        "ส่วนที่รองรับทั้งช่อคือฐานดอกร่วมและใบประดับ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 39
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q39"
+      ],
+      "note": "Recast on an original cut head."
+    }
+  ]
+}

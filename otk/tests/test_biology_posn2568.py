@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import evolve_diagrams as evolve
+from otk.sets._support import bloom_diagrams as bloom
 from otk.sets._support import heredity_diagrams as heredity
 from otk.sets._support import toolkit_diagrams as toolkit
 from otk.sets._support import organelle_diagrams as organelle
@@ -17,7 +19,7 @@ from otk.sets._support import compound_diagrams as compound
 from otk.sets._support import inquiry_diagrams as inquiry
 from otk.sets.biology.olympiad import posn2568 as sets
 
-NUMBERS = tuple(range(1, 31))
+NUMBERS = tuple(range(1, 41))
 FAMILIES = (compound.LIPID_PANELS, compound.SUGAR_PANELS, compound.SIDE_CHAIN_PANELS,
             compound.WATER_PLATES, compound.ENERGY_GRAPHS, inquiry.REPORT_PANELS,
             inquiry.WELL_PANELS, inquiry.DESIGN_PANELS, inquiry.ELEMENT_PANELS,
@@ -29,7 +31,11 @@ FAMILIES = (compound.LIPID_PANELS, compound.SUGAR_PANELS, compound.SIDE_CHAIN_PA
             heredity.CHILD_PANELS, heredity.TRISOMY_PANELS, heredity.RABBIT_PANELS,
             heredity.CARRIER_TREES, heredity.PEA_PANELS, toolkit.SQUASH_PANELS,
             toolkit.ANTICODON_PANELS, toolkit.CUT_PANELS, toolkit.PROFILE_PANELS,
-            toolkit.GENE_CARRIER_PANELS)
+            toolkit.GENE_CARRIER_PANELS,
+            evolve.PRODUCT_PANELS, evolve.CHANGED_PANELS, evolve.BEETLE_PANELS,
+            evolve.POLLEN_BARRIER_PANELS, evolve.HYBRID_PANELS, bloom.RT_PANELS,
+            bloom.DIVISION_PLATES, bloom.FLOWER_PLATES, bloom.SUNFLOWER_PLATES,
+            bloom.SEED_STORE_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.REPORT_STEMS, 2: sets.WELL_STEMS, 3: sets.DESIGN_STEMS,
@@ -43,7 +49,11 @@ PANEL_STEMS = {1: sets.REPORT_STEMS, 2: sets.WELL_STEMS, 3: sets.DESIGN_STEMS,
                21: sets.SQUASH_STEMS, 22: sets.ANTICODON_STEMS, 23: sets.CHILD_STEMS,
                24: sets.TRISOMY_STEMS, 25: sets.RABBIT_STEMS, 26: sets.CARRIER_STEMS,
                27: sets.PEA_STEMS, 28: sets.CUT_STEMS, 29: sets.PROFILE_STEMS,
-               30: sets.GENE_CARRIER_STEMS}
+               30: sets.GENE_CARRIER_STEMS,
+               31: sets.PRODUCT_STEMS, 32: sets.RT_STEMS, 33: sets.CHANGED_STEMS,
+               34: sets.BEETLE_STEMS, 35: sets.POLLEN_BARRIER_STEMS, 36: sets.HYBRID_STEMS,
+               37: sets.DIVISION_STEMS, 38: sets.FLOWER_GENERATION_STEMS, 39: sets.SUNFLOWER_STEMS,
+               40: sets.SEED_STORE_STEMS}
 
 
 def solver(n):
@@ -96,6 +106,18 @@ def test_the_papers_own_answers():
     assert shown(28) == "five_end"  # ข
     assert shown(29) == "mixed"  # ง
     assert shown(30) == "virus"  # ข
+    assert shown(31) == "tangled"  # ข
+    assert shown(32) == "extract"  # ค
+    assert shown(33) == "silent"  # ข
+    assert shown(34) == "selection"  # ค
+    assert shown(35) == "no_tube"  # ค
+    assert shown(36) == "weak_grandchildren"  # ข
+    assert shown(37) == "four_spores"  # ข
+    assert shown(38) == "pollen_tube"  # ค
+    assert shown(39) == "bract"  # ง
+    assert shown(40) == "bean"  # ค
+    assert solver(32).paper() == ["ค"]
+    assert solver(40).paper() == ["ค"]
     assert solver(23).paper() == ["ข"]
     assert solver(25).paper() == ["ข"]
     assert solver(19).paper() == ["ค"]
@@ -190,3 +212,20 @@ def test_the_heredity_and_toolkit_plates_draw_what_the_solvers_say():
     for kind, (one, two) in toolkit.PROFILES.items():
         first, second = ({band for place in sample for band in place} for sample in (one, two))
         assert solver(29).FACTS[kind] == (len(first & second), len(second))
+
+
+def test_the_evolve_and_bloom_plates_draw_what_the_solvers_say():
+    before = evolve.protein(evolve.ORIGINAL)
+    assert before == ("Met", "Glu", "Trp", "Leu")
+    for kind, dna in evolve.CHANGED.items():
+        after = evolve.protein(dna)
+        added = int(dna == evolve.ORIGINAL[:3] + "G" + evolve.ORIGINAL[3:-1])
+        assert solver(33).FACTS[kind] == (len(after), sum(a != b for a, b in zip(before, after)), added)
+    for kind, (was, now) in evolve.BEETLES.items():
+        assert (sum(now) > sum(was)) == (solver(34).FACTS[kind][0] == "arrival")
+    assert solver(36).FACTS == evolve.HYBRIDS
+    assert tuple(solver(32).FACTS) == bloom.RT_STEPS
+    assert tuple(solver(37).FACTS) == bloom.DIVISIONS
+    assert tuple(solver(38).FACTS) == bloom.FLOWER_PARTS
+    assert tuple(solver(39).FACTS) == bloom.SUNFLOWER_PARTS
+    assert tuple(solver(40).FACTS) == bloom.SEEDS

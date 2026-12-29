@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "วิวัฒนาการ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.drift_selection_and_gene_flow.procedure",
+      "kind": "procedure",
+      "title": "สาเหตุที่ความถี่แอลลีลเปลี่ยน",
+      "statement": "genetic drift เปลี่ยนความถี่แอลลีลโดยบังเอิญ เช่น คอขวดและผู้ก่อตั้ง ส่วนการคัดเลือกโดยธรรมชาติขึ้นกับความเหมาะสมของลักษณะ",
+      "steps": [
+        "ดูว่าประชากรเปลี่ยนเพราะตาย ย้ายออก หรือย้ายเข้า",
+        "ถ้าตาย ให้ดูว่าลักษณะมีผลต่อการรอดหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 34
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q34"
+      ],
+      "note": "Recast on four drawn beetle populations."
+    }
+  ]
+}

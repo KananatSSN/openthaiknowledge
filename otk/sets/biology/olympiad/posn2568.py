@@ -23,10 +23,17 @@ from otk.sets._support.heredity_diagrams import (
 from otk.sets._support.toolkit_diagrams import (
     ANTICODON_PANELS, CUT_PANELS, GENE_CARRIER_PANELS, PROFILE_PANELS, SQUASH_PANELS,
 )
+from otk.sets._support.evolve_diagrams import (
+    BEETLE_PANELS, CHANGED_PANELS, HYBRID_PANELS, POLLEN_BARRIER_PANELS, PRODUCT_PANELS,
+)
+from otk.sets._support.bloom_diagrams import (
+    DIVISION_PLATES, FLOWER_PLATES, RT_PANELS, SEED_STORE_PANELS, SUNFLOWER_PLATES,
+)
 from otk.sheets.posn2568_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
     q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
+    q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -639,3 +646,193 @@ class GeneCarriers(_Base):
             30, GENE_CARRIER_STEMS[case], spec, q30.solve(case=case, parts=spec.parts),
             "ดูว่าส่วนที่ห่อหุ้มยีนเป็นโปรตีน เซลล์แบคทีเรีย หรือลิพิด",
             "เทคโนโลยีทางดีเอ็นเอ", "ภาพพาหะของยีนสี่แบบ A ถึง D สีแดงคือยีนที่ต้องการนำเข้า")
+
+
+PRODUCT_STEMS = {
+    "misfold": "ภาพแสดงโปรตีนมนุษย์ที่ผลิตในแบคทีเรีย เม็ดสีเดียวกันคือกรดอะมิโนชนิดเดียวกัน ภาพใดมีโครงสร้างปฐมภูมิถูกต้อง แต่ทำงานไม่ได้",
+    "works": "ภาพแสดงโปรตีนมนุษย์ที่ผลิตในแบคทีเรีย เม็ดสีเดียวกันคือกรดอะมิโนชนิดเดียวกัน ภาพใดจับกับสารตั้งต้นได้ตามปกติ",
+    "gene": "ภาพแสดงโปรตีนมนุษย์ที่ผลิตในแบคทีเรีย เม็ดสีเดียวกันคือกรดอะมิโนชนิดเดียวกัน ภาพใดเกิดจากการนำยีนที่ยังมีอินทรอนใส่ในแบคทีเรีย ซึ่งตัดอินทรอนไม่ได้",
+    "early": "ภาพแสดงโปรตีนมนุษย์ที่ผลิตในแบคทีเรีย เม็ดสีเดียวกันคือกรดอะมิโนชนิดเดียวกัน ภาพใดเกิดจากการแปลรหัสที่หยุดก่อนกำหนด",
+}
+
+
+@question_type("biology.posn2568_q31", display_name={"th": "โปรตีนมนุษย์จากแบคทีเรีย"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์โปรตีน")
+class BacterialProducts(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PRODUCT_PANELS), rng.choice(tuple(PRODUCT_STEMS))
+        return _panel(
+            31, PRODUCT_STEMS[case], spec, q31.solve(case=case, parts=spec.parts),
+            "ดูลำดับและจำนวนกรดอะมิโนก่อน แล้วจึงดูรูปร่างของโปรตีน",
+            "การสังเคราะห์โปรตีน", "ภาพสายกรดอะมิโนสี่แบบ A ถึง D มีรูปร่างและความยาวต่างกัน")
+
+
+RT_STEMS = {
+    "first": "ภาพแสดงขั้นตอนการวัดระดับ mRNA ของยีนหนึ่ง ภาพใดเป็นขั้นตอนแรก",
+    "second": "ภาพแสดงขั้นตอนการวัดระดับ mRNA ของยีนหนึ่ง ภาพใดคือ reverse transcription ซึ่งต้องทำก่อน PCR",
+    "third": "ภาพแสดงขั้นตอนการวัดระดับ mRNA ของยีนหนึ่ง ภาพใดคือขั้นตอนที่ใช้ DNA polymerase เพิ่มจำนวน DNA",
+    "last": "ภาพแสดงขั้นตอนการวัดระดับ mRNA ของยีนหนึ่ง ภาพใดเป็นขั้นตอนสุดท้าย ซึ่งใช้เทียบปริมาณ DNA ที่ได้",
+}
+
+
+@question_type("biology.posn2568_q32", display_name={"th": "ขั้นตอนการวัดการแสดงออกของยีน"},
+               level=LEVEL, subject=SUBJECT, topic="เทคโนโลยีทางดีเอ็นเอ")
+class RtPcrSteps(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(RT_PANELS), rng.choice(tuple(RT_STEMS))
+        return _panel(
+            32, RT_STEMS[case], spec, q32.solve(case=case, parts=spec.parts),
+            "PCR เพิ่มจำนวน DNA จึงต้องเปลี่ยน mRNA เป็น DNA ก่อน",
+            "เทคโนโลยีทางดีเอ็นเอ", "ภาพสี่ขั้นตอนในห้องปฏิบัติการ A ถึง D สีแดงคือ RNA สีน้ำเงินคือ DNA")
+
+
+CHANGED_STEMS = {
+    "same": "ภาพแสดงลำดับเบสของสาย DNA ที่ไม่ใช่แม่แบบ ก่อนและหลังเกิดมิวเทชัน พร้อมกรดอะมิโนที่ได้ ภาพใดลำดับเบสเปลี่ยน แต่ลำดับกรดอะมิโนไม่เปลี่ยน",
+    "swap": "ภาพแสดงลำดับเบสของสาย DNA ที่ไม่ใช่แม่แบบ ก่อนและหลังเกิดมิวเทชัน พร้อมกรดอะมิโนที่ได้ ภาพใดทำให้กรดอะมิโนเปลี่ยนไปเพียงหนึ่งหน่วย",
+    "stop": "ภาพแสดงลำดับเบสของสาย DNA ที่ไม่ใช่แม่แบบ ก่อนและหลังเกิดมิวเทชัน พร้อมกรดอะมิโนที่ได้ ภาพใดทำให้การแปลรหัสหยุดก่อนกำหนด",
+    "shift": "ภาพแสดงลำดับเบสของสาย DNA ที่ไม่ใช่แม่แบบ ก่อนและหลังเกิดมิวเทชัน พร้อมกรดอะมิโนที่ได้ ภาพใดมีเบสเพิ่มเข้ามา ทำให้กรอบการอ่านรหัสเลื่อน",
+}
+
+
+@question_type("biology.posn2568_q33", display_name={"th": "ชนิดของมิวเทชันเฉพาะที่"},
+               level=LEVEL, subject=SUBJECT, topic="มิวเทชัน")
+class PointChanges(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CHANGED_PANELS), rng.choice(tuple(CHANGED_STEMS))
+        return _panel(
+            33, CHANGED_STEMS[case], spec, q33.solve(case=case, parts=spec.parts),
+            "เทียบกรดอะมิโนทีละตัวระหว่างแถวก่อนและแถวหลัง",
+            "มิวเทชัน", "ภาพลำดับเบสก่อนและหลังมิวเทชันสี่แบบ A ถึง D กรอบสีแดงคือเบสที่เปลี่ยน")
+
+
+BEETLE_STEMS = {
+    "fit": "ภาพแสดงประชากรด้วงก่อนและหลังเหตุการณ์สี่แบบ ภาพใดเป็นการคัดเลือกโดยธรรมชาติ ไม่ใช่ genetic drift",
+    "storm": "ภาพแสดงประชากรด้วงก่อนและหลังเหตุการณ์สี่แบบ ภาพใดคือปรากฏการณ์คอขวด (bottleneck effect)",
+    "island": "ภาพแสดงประชากรด้วงก่อนและหลังเหตุการณ์สี่แบบ ภาพใดคือปรากฏการณ์ผู้ก่อตั้ง (founder effect)",
+    "join": "ภาพแสดงประชากรด้วงก่อนและหลังเหตุการณ์สี่แบบ ภาพใดแสดงการถ่ายเทยีน (gene flow) ระหว่างประชากร",
+}
+
+
+@question_type("biology.posn2568_q34", display_name={"th": "สาเหตุที่ความถี่แอลลีลเปลี่ยน"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการ")
+class BeetleChanges(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BEETLE_PANELS), rng.choice(tuple(BEETLE_STEMS))
+        return _panel(
+            34, BEETLE_STEMS[case], spec, q34.solve(case=case, parts=spec.parts),
+            "ดูว่าด้วงที่เหลืออยู่รอดโดยบังเอิญ หรือเพราะสีของมัน",
+            "วิวัฒนาการ", "ภาพประชากรด้วงสีเขียวและสีน้ำตาลก่อนและหลังเหตุการณ์สี่แบบ A ถึง D")
+
+
+POLLEN_BARRIER_STEMS = {
+    "tube": "ภาพแสดงกลไกที่ทำให้พืชดอกสองสปีชีส์ผสมกันไม่ได้ สีม่วงและสีชมพูคือคนละสปีชีส์ ภาพใดคือ gametic isolation",
+    "time": "ภาพแสดงกลไกที่ทำให้พืชดอกสองสปีชีส์ผสมกันไม่ได้ สีม่วงและสีชมพูคือคนละสปีชีส์ ภาพใดคือ temporal isolation",
+    "shape": "ภาพแสดงกลไกที่ทำให้พืชดอกสองสปีชีส์ผสมกันไม่ได้ สีม่วงและสีชมพูคือคนละสปีชีส์ ภาพใดคือ mechanical isolation",
+    "choice": "ภาพแสดงกลไกที่ทำให้พืชดอกสองสปีชีส์ผสมกันไม่ได้ สีม่วงและสีชมพูคือคนละสปีชีส์ ภาพใดคือ behavioral isolation ซึ่งเกิดจากพฤติกรรมของสัตว์ที่ผสมเกสร",
+}
+
+
+@question_type("biology.posn2568_q35", display_name={"th": "กลไกแยกการสืบพันธุ์ของพืชดอก"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการ")
+class PollenBarriers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(POLLEN_BARRIER_PANELS), rng.choice(tuple(POLLEN_BARRIER_STEMS))
+        return _panel(
+            35, POLLEN_BARRIER_STEMS[case], spec, q35.solve(case=case, parts=spec.parts),
+            "ดูว่าเรณูไปถึงยอดเกสรตัวเมียหรือไม่ ถ้าไม่ถึง อะไรเป็นตัวกั้น",
+            "วิวัฒนาการ", "ภาพกลไกแยกการสืบพันธุ์สี่แบบ A ถึง D ในดอกไม้สองสปีชีส์")
+
+
+HYBRID_STEMS = {
+    "breakdown": "ภาพแสดงการผสมพืชสองสปีชีส์ และลูกในรุ่น F₁ และ F₂ ภาพใดคือ hybrid breakdown",
+    "sterile": "ภาพแสดงการผสมพืชสองสปีชีส์ และลูกในรุ่น F₁ และ F₂ ภาพใดคือ hybrid sterility",
+    "dies": "ภาพแสดงการผสมพืชสองสปีชีส์ และลูกในรุ่น F₁ และ F₂ ภาพใดคือ hybrid inviability ซึ่งลูกผสมตายก่อนโตเต็มวัย",
+    "none": "ภาพแสดงการผสมพืชสองสปีชีส์ และลูกในรุ่น F₁ และ F₂ ภาพใดไม่พบกลไกแยก หลังเกิดไซโกตในทั้งสองรุ่น",
+}
+
+
+@question_type("biology.posn2568_q36", display_name={"th": "ชะตากรรมของลูกผสมข้ามสปีชีส์"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการ")
+class HybridLines(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(HYBRID_PANELS), rng.choice(tuple(HYBRID_STEMS))
+        return _panel(
+            36, HYBRID_STEMS[case], spec, q36.solve(case=case, parts=spec.parts),
+            "ดูทีละรุ่นว่าลูกผสมอยู่รอด แข็งแรง และมีลูกต่อหรือไม่",
+            "วิวัฒนาการ", "ภาพการผสมพืชสองสปีชีส์สี่แบบ A ถึง D แสดงลูกสองรุ่น")
+
+
+DIVISION_STEMS = {
+    "halve": "ภาพแสดงการสร้างเซลล์สืบพันธุ์ของพืชดอก หมายเลขกำกับลูกศรคือการแบ่งเซลล์หรือแบ่งนิวเคลียส หมายเลขใดเป็นการแบ่งแบบไมโอซิส",
+    "grain": "ภาพแสดงการสร้างเซลล์สืบพันธุ์ของพืชดอก หมายเลขกำกับลูกศรคือการแบ่งเซลล์หรือแบ่งนิวเคลียส หมายเลขใดคือไมโทซิสของไมโครสปอร์ ซึ่งทำให้ได้เรณู",
+    "sperm": "ภาพแสดงการสร้างเซลล์สืบพันธุ์ของพืชดอก หมายเลขกำกับลูกศรคือการแบ่งเซลล์หรือแบ่งนิวเคลียส หมายเลขใดคือการแบ่งของ generative cell ซึ่งได้สเปิร์มสองเซลล์",
+    "sac": "ภาพแสดงการสร้างเซลล์สืบพันธุ์ของพืชดอก หมายเลขกำกับลูกศรคือการแบ่งเซลล์หรือแบ่งนิวเคลียส หมายเลขใดคือไมโทซิสสามครั้งของเมกะสปอร์ ซึ่งทำให้ได้ถุงเอ็มบริโอ",
+}
+
+
+@question_type("biology.posn2568_q37", display_name={"th": "การแบ่งเซลล์ในดอก"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืชดอก")
+class FlowerDivisions(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(DIVISION_PLATES), rng.choice(tuple(DIVISION_STEMS))
+        return _numbered(
+            37, DIVISION_STEMS[case], spec, q37.solve(case=case, parts=spec.parts),
+            "เทียบจำนวนชุดโครโมโซมก่อนและหลังลูกศร แล้วนับนิวเคลียส",
+            "การสืบพันธุ์ของพืชดอก", "แผนภาพการสร้างเรณูในอับเรณูและถุงเอ็มบริโอในออวุล มีหมายเลข 1 ถึง 4")
+
+
+FLOWER_GENERATION_STEMS = {
+    "male_game": "ภาพแสดงดอกไม้ผ่าตามยาวหลังการถ่ายเรณู หมายเลขใดเป็นแกมีโทไฟต์เพศผู้",
+    "female_game": "ภาพแสดงดอกไม้ผ่าตามยาวหลังการถ่ายเรณู หมายเลขใดเป็นแกมีโทไฟต์เพศเมีย",
+    "male_spore": "ภาพแสดงดอกไม้ผ่าตามยาวหลังการถ่ายเรณู หมายเลขใดเป็นส่วนของสปอโรไฟต์ที่สร้างไมโครสปอร์",
+    "fruit": "ภาพแสดงดอกไม้ผ่าตามยาวหลังการถ่ายเรณู หมายเลขใดเป็นส่วนของสปอโรไฟต์ที่เจริญเป็นผนังผล",
+}
+
+
+@question_type("biology.posn2568_q38", display_name={"th": "สปอโรไฟต์และแกมีโทไฟต์ในดอก"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืชดอก")
+class FlowerGenerations(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FLOWER_PLATES), rng.choice(tuple(FLOWER_GENERATION_STEMS))
+        return _numbered(
+            38, FLOWER_GENERATION_STEMS[case], spec, q38.solve(case=case, parts=spec.parts),
+            "ส่วนของดอกเป็น 2n ส่วนที่เจริญจากสปอร์เป็น n",
+            "การสืบพันธุ์ของพืชดอก", "ภาพดอกไม้ผ่าตามยาว มีหมายเลข 1 ถึง 4 ชี้ส่วนต่าง ๆ")
+
+
+SUNFLOWER_STEMS = {
+    "green": "ภาพแสดงช่อดอกทานตะวันผ่าตามยาว หมายเลขใดคือใบประดับ ซึ่งมักเข้าใจผิดว่าเป็นกลีบเลี้ยง",
+    "seed": "ภาพแสดงช่อดอกทานตะวันผ่าตามยาว หมายเลขใดคือดอกย่อยสมบูรณ์เพศ ที่เจริญเป็นผลและเมล็ดได้",
+    "show": "ภาพแสดงช่อดอกทานตะวันผ่าตามยาว หมายเลขใดคือดอกย่อยที่ไม่สมบูรณ์เพศ",
+    "base": "ภาพแสดงช่อดอกทานตะวันผ่าตามยาว หมายเลขใดคือฐานดอกร่วม",
+}
+
+
+@question_type("biology.posn2568_q39", display_name={"th": "ส่วนประกอบของช่อดอกทานตะวัน"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืชดอก")
+class SunflowerHead(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SUNFLOWER_PLATES), rng.choice(tuple(SUNFLOWER_STEMS))
+        return _numbered(
+            39, SUNFLOWER_STEMS[case], spec, q39.solve(case=case, parts=spec.parts),
+            "ทั้งช่อประกอบด้วยดอกย่อยจำนวนมาก ให้ดูว่าส่วนใดเป็นดอกและส่วนใดรองรับดอก",
+            "การสืบพันธุ์ของพืชดอก", "ภาพช่อดอกทานตะวันผ่าตามยาว มีหมายเลข 1 ถึง 4")
+
+
+SEED_STORE_STEMS = {
+    "pod": "ภาพแสดงถั่ว ละหุ่ง ข้าวโพด และทานตะวัน ผ่าตามยาว โดยไม่เรียงตามลำดับ ภาพใดไม่มีเอนโดสเปิร์ม และเป็นเมล็ดที่อยู่ในผลแบบฝัก",
+    "hull": "ภาพแสดงถั่ว ละหุ่ง ข้าวโพด และทานตะวัน ผ่าตามยาว โดยไม่เรียงตามลำดับ ภาพใดไม่มีเอนโดสเปิร์ม และมีผนังผลแห้งแข็งหุ้มอยู่",
+    "oil": "ภาพแสดงถั่ว ละหุ่ง ข้าวโพด และทานตะวัน ผ่าตามยาว โดยไม่เรียงตามลำดับ ภาพใดเป็นพืชใบเลี้ยงคู่ ที่ยังมีเอนโดสเปิร์มสะสมอาหาร",
+    "grain": "ภาพแสดงถั่ว ละหุ่ง ข้าวโพด และทานตะวัน ผ่าตามยาว โดยไม่เรียงตามลำดับ ภาพใดเป็นพืชใบเลี้ยงเดี่ยว ที่มีเอนโดสเปิร์มสะสมอาหาร",
+}
+
+
+@question_type("biology.posn2568_q40", display_name={"th": "แหล่งสะสมอาหารในเมล็ด"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืชดอก")
+class SeedStores(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SEED_STORE_PANELS), rng.choice(tuple(SEED_STORE_STEMS))
+        return _panel(
+            40, SEED_STORE_STEMS[case], spec, q40.solve(case=case, parts=spec.parts),
+            "ดูสีของส่วนที่กินพื้นที่มากที่สุด แล้วนับใบเลี้ยง",
+            "การสืบพันธุ์ของพืชดอก", "ภาพเมล็ดและผลผ่าตามยาวสี่ชนิด A ถึง D สีเขียวคือเอ็มบริโอ สีเหลืองคือเอนโดสเปิร์ม")

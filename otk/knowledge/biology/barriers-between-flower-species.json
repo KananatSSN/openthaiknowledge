@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "วิวัฒนาการ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.barriers_between_flower_species.procedure",
+      "kind": "procedure",
+      "title": "กลไกแยกการสืบพันธุ์ของพืชดอก",
+      "statement": "ถ้าเรณูไปถึงยอดเกสรตัวเมียของอีกสปีชีส์แต่หลอดเรณูไม่งอก เป็น gametic isolation ส่วนเวลา โครงสร้าง และพฤติกรรมกั้นก่อนถึงขั้นนี้",
+      "steps": [
+        "ดูว่าเรณูไปถึงยอดเกสรตัวเมียหรือไม่",
+        "ถ้าไม่ถึง หาว่าเวลา รูปร่าง หรือผู้ผสมเกสรเป็นตัวกั้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 35
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q35"
+      ],
+      "note": "Recast on four drawn pairs of flowers."
+    }
+  ]
+}

@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2568 bank — in progress, 30/100 (2026-12-29)
+### Biology POSN 2568 bank — in progress, 40/100 (2026-12-29)
 
 - Branch: `digest/posn2568-biology`, here and in the bank repository, started from `digest/posn2569-biology`.
-- Questions 1–30 are done; next is wave 4, questions 31–40.
+- Questions 1–40 are done; next is wave 5, questions 41–50.
 - `docs/for_admin/sheet_digestion_biology2568.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - Plates come in 8 balanced orders, as for 2569.
 
@@ -4320,4 +4320,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten new plate families: `otk/pictures/heredity_pictures.py` (children, chromosomes 21, rabbits, a family tree, peas) and `otk/pictures/toolkit_pictures.py` (plant cells dividing, tRNA, cut DNA, DNA profiles, gene carriers).
 - Q22: ค is doubtful too (5'-ATG-3' is the coding strand, not the template); ก is the plain error and is recorded.
 - Q25 and Q23 are also worked out by listing every offspring.
+- Targeted batch run; the full suite was not, as no shared code changed.
+
+### 2026-12-29 — POSN 2568 biology, wave 4 (questions 31–40)
+
+- Ten solvers, generators and knowledge units on proteins made in bacteria, RT-PCR, mutation, genetic drift, barriers between species, hybrids, divisions and generations in a flower, the sunflower head and food in seeds.
+- Ten new plate families: `otk/pictures/evolve_pictures.py` and `otk/pictures/bloom_pictures.py`.
+- Q32 and Q40 are also worked out option by option in the solver.
 - Targeted batch run; the full suite was not, as no shared code changed.

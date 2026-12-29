@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import evolve_diagrams as evolve
+from otk.sets._support import bloom_diagrams as bloom
 from otk.sets._support import heredity_diagrams as heredity
 from otk.sets._support import toolkit_diagrams as toolkit
 from otk.sets._support import organelle_diagrams as organelle
@@ -533,6 +535,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (toolkit.CUT_PANELS, "toolkit_pictures:make_cut_ends"),
     (toolkit.PROFILE_PANELS, "toolkit_pictures:make_profile_gels"),
     (toolkit.GENE_CARRIER_PANELS, "toolkit_pictures:make_gene_carriers"),
+    # proteins from bacteria, mutations, beetles, barriers between flowers and hybrids: evolve_pictures.py
+    (evolve.PRODUCT_PANELS, "evolve_pictures:make_bacterial_products"),
+    (evolve.CHANGED_PANELS, "evolve_pictures:make_point_changes"),
+    (evolve.BEETLE_PANELS, "evolve_pictures:make_beetle_changes"),
+    (evolve.POLLEN_BARRIER_PANELS, "evolve_pictures:make_pollen_barriers"),
+    (evolve.HYBRID_PANELS, "evolve_pictures:make_hybrid_lines"),
+    # RT-PCR, divisions and generations in a flower, a sunflower head and seeds: bloom_pictures.py
+    (bloom.RT_PANELS, "bloom_pictures:make_rt_pcr_steps"),
+    (bloom.DIVISION_PLATES, "bloom_pictures:make_flower_divisions"),
+    (bloom.FLOWER_PLATES, "bloom_pictures:make_flower_generations"),
+    (bloom.SUNFLOWER_PLATES, "bloom_pictures:make_sunflower_head"),
+    (bloom.SEED_STORE_PANELS, "bloom_pictures:make_seed_stores"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

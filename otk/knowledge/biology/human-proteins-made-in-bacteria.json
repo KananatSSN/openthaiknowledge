@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์โปรตีน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.human_proteins_made_in_bacteria.procedure",
+      "kind": "procedure",
+      "title": "โปรตีนมนุษย์จากแบคทีเรีย",
+      "statement": "โปรตีนที่มีลำดับกรดอะมิโนถูกต้องจะทำงานได้ต่อเมื่อพับม้วนถูกต้อง แบคทีเรียอาจพับโปรตีนมนุษย์ผิด และตัดอินทรอนไม่ได้",
+      "steps": [
+        "ตรวจลำดับและความยาวของสายกรดอะมิโน",
+        "ถ้าถูกต้องแล้ว ให้ดูการพับม้วน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 31
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q31"
+      ],
+      "note": "Recast on four drawn products."
+    }
+  ]
+}

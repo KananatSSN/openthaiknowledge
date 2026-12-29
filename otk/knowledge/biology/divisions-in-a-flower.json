@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.divisions_in_a_flower.procedure",
+      "kind": "procedure",
+      "title": "การแบ่งเซลล์ในดอก",
+      "statement": "มาเธอร์เซลล์ 2n แบ่งไมโอซิสได้สปอร์ n สี่เซลล์ จากนั้นเรณู สเปิร์ม และถุงเอ็มบริโอเกิดจากไมโทซิสทั้งหมด",
+      "steps": [
+        "หาจุดที่จำนวนโครโมโซมลดจาก 2n เป็น n",
+        "การแบ่งหลังจากนั้นเป็นไมโทซิส"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 37
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q37"
+      ],
+      "note": "Recast on an original diagram of both lines."
+    }
+  ]
+}

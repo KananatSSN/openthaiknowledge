@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เทคโนโลยีทางดีเอ็นเอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.steps_of_rt_pcr.procedure",
+      "kind": "procedure",
+      "title": "ขั้นตอนการวัดการแสดงออกของยีน",
+      "statement": "การวัด mRNA เริ่มจากสกัด RNA เปลี่ยนเป็นดีเอ็นเอด้วย reverse transcription เพิ่มจำนวนด้วย PCR แล้วแยกด้วย electrophoresis",
+      "steps": [
+        "หาสารที่แต่ละขั้นตอนใช้และสารที่ได้",
+        "เรียงให้สารที่ได้เป็นสารที่ขั้นต่อไปใช้"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 32
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q32"
+      ],
+      "note": "Recast on four drawn steps."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.where_seeds_keep_food.procedure",
+      "kind": "procedure",
+      "title": "แหล่งสะสมอาหารในเมล็ด",
+      "statement": "เมล็ดถั่ว มะขาม บัว และทานตะวันสะสมอาหารในใบเลี้ยง ส่วนละหุ่ง ข้าว และข้าวโพดยังมีเอนโดสเปิร์มเมื่อเมล็ดแก่",
+      "steps": [
+        "ดูว่าส่วนใหญ่ของเมล็ดเป็นใบเลี้ยงหรือเอนโดสเปิร์ม",
+        "ดูจำนวนใบเลี้ยงและเปลือกที่หุ้ม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 40
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q40"
+      ],
+      "note": "Recast on four cut seeds and fruits."
+    }
+  ]
+}

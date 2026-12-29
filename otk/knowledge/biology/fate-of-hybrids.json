@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "วิวัฒนาการ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.fate_of_hybrids.procedure",
+      "kind": "procedure",
+      "title": "ชะตากรรมของลูกผสมข้ามสปีชีส์",
+      "statement": "ลูกผสมตายก่อนโตเป็น hybrid inviability โตแต่เป็นหมันเป็น hybrid sterility ถ้ารุ่นแรกมีลูกได้แต่รุ่นที่สองอ่อนแอเป็น hybrid breakdown",
+      "steps": [
+        "ดูว่ารุ่น F₁ โตและมีลูกได้หรือไม่",
+        "ถ้ามีลูก ให้ดูความแข็งแรงของรุ่น F₂"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 36
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q36"
+      ],
+      "note": "Recast on four drawn lines."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.two_generations_in_a_flower.procedure",
+      "kind": "procedure",
+      "title": "สปอโรไฟต์และแกมีโทไฟต์ในดอก",
+      "statement": "กลีบ เกสร และรังไข่เป็นส่วนของสปอโรไฟต์ (2n) ส่วนเรณูที่งอกหลอดและถุงเอ็มบริโอเป็นแกมีโทไฟต์ (n)",
+      "steps": [
+        "ดูว่าส่วนนั้นเจริญจากสปอร์หรือไม่",
+        "ถ้าใช่เป็นแกมีโทไฟต์ ถ้าไม่ใช่เป็นสปอโรไฟต์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-68-biology.pdf",
+          "item": 38
+        }
+      ],
+      "covered_by": [
+        "biology.posn2568_q38"
+      ],
+      "note": "Recast on an original cut flower. An ovule is a sporophyte part that holds the gametophyte, so ก and ข fail."
+    }
+  ]
+}
