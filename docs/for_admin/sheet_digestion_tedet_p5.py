@@ -140,6 +140,27 @@ OWN = {
         entrance.remainder-conditions entrance.best-buy-unit-price entrance.pictograph-reading
         entrance.small-integer-system entrance.mirrored-clock-time entrance.wire-shapes-perimeter
         entrance.digit-position-sequence''',
+    '2566': '''
+        entrance.arithmetic-pattern-term entrance.polygon-diagonals-angle-sum entrance.shortest-route-network
+        entrance.block-fraction-sum entrance.fraction-of-whole-equation entrance.angle-sum-straight-line
+        entrance.block-fraction-sum entrance.wire-shapes-perimeter entrance.scale-reading entrance.scale-reading
+        entrance.chart-two-series entrance.rate-over-time entrance.block-fraction-sum
+        entrance.fraction-order-of-operations entrance.unit-length-counting entrance.percent-change-count
+        entrance.large-add-sub entrance.square-rectangle-area entrance.digit-position-sequence
+        entrance.unit-fraction-sum entrance.best-buy-unit-price entrance.fraction-order-of-operations
+        entrance.sign-grid-count entrance.flip-figures entrance.row-pattern-position entrance.fraction-of-remainder
+        entrance.arithmetic-pattern-term entrance.small-integer-system entrance.coin-change-count
+        entrance.clock-hands''',
+    '2567': '''
+        entrance.compare-large-numbers entrance.arithmetic-sum entrance.scale-reading entrance.overlap-outline
+        entrance.block-fraction-sum entrance.rate-over-time entrance.clock-hands entrance.composite-squares-area
+        entrance.ceiling-division-units entrance.chart-two-series entrance.wire-shapes-perimeter
+        entrance.chart-two-series entrance.small-integer-system entrance.gcd-spacing entrance.wire-shapes-perimeter
+        entrance.triangle-angle-sum entrance.clock-hands entrance.small-integer-system
+        entrance.wire-shapes-perimeter entrance.count-squares-figure entrance.square-rectangle-area
+        entrance.paper-folding entrance.powers-evaluate entrance.units-digit-power entrance.rate-over-time
+        entrance.calendar-weekday entrance.solve-linear-equation entrance.square-rectangle-area
+        entrance.composite-squares-area entrance.shortest-route-network''',
 }
 
 if __name__ == '__main__':

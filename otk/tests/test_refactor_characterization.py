@@ -291,6 +291,8 @@ def test_sheet_publication_manifest_is_frozen():
     "tedet10983_math": (30, 30, 0, 0),
     "tedet11166_math": (30, 30, 0, 0),
     "tedet9976_math": (30, 30, 0, 0),
+    "tedet10770_math": (30, 30, 0, 0),
+    "tedet9494_math": (30, 30, 0, 0),
     "tedet22087_math": (29, 29, 0, 0),
     "tedet22088_math": (30, 30, 0, 0),
     "tedet22089_math": (30, 30, 0, 0),
