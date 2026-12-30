@@ -145,6 +145,7 @@ def test_sheet_publication_manifest_is_frozen():
     "scholar29093_math": (15, 15, 0, 0),
     "alevel23548_math": (30, 30, 0, 0),
     "samakhom10089_math": (166, 166, 0, 0),
+    "samakhom9475_math": (129, 129, 0, 0),
         "posn2560_biology": (130, 130, 130, 0),
         "anet_2549_math": (35, 35, 0, 0),
         "anet_2550_math": (35, 35, 0, 0),

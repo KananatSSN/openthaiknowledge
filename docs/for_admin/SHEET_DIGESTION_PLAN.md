@@ -4440,11 +4440,12 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - `11448` is a contest for kindergarten to ป.6, filed under ม.6 by mistake; take it with the primary papers. Left in `secondary-6/` besides it: the OCR AS/A-Level papers with their mark schemes, and the 1,398-page collection `23519`.
 - Knowledge: `sheet_digestion_alevel_gtr.py` (claims) and `sheet_digestion_alevel_gtr_sheets.py` (`sheet.json`); no new units or sets.
 
-### Mathematical Association contests in books, `upper-secondary/` (`10089`; 166 questions, green)
+### Mathematical Association contests in books, `upper-secondary/` (`10089`, `9475`; 295 questions, green)
 
 - `10089` is a scanned book of the association's upper-secondary contests of 2541–2545, each with worked solutions. All five years are one sheet, `samakhom10089_math`, newest year first: 2545 = 1–30, 2544 = 31–60, 2543 = 61–96, 2542 = 97–131, 2541 = 132–166. The tags carry the year and the number in that year.
 - The book agrees with the solvers on all 166. Item 6 of 2541 contradicts itself (no matrix meets both conditions); its answer follows formally and is noted in the sheet.
-- `9475` is the earlier book, 2538–2542. Take only 2538–2540 from it: 2541 and 2542 are the papers above.
+- `9475` is the earlier book, 2538–2542. Only 2538–2540 are taken from it, as `samakhom9475_math`: 2538 = 1–47, 2539 = 48–94, 2540 = 95–129. Its 2541 and 2542 are the papers above.
+- The book agrees with the solvers on all 129. Item 46 of 2539 has two answers, 165 and 229, and the book gives both; item 2 of 2539 prints 23 for 2 in a bound.
 - 28 other Thai files in `upper-secondary/` are `ignored`, each with the bank number of the sitting it repeats (วิชาสามัญ 2555–2564, PAT 1 of 2559–2562, association contests of 2555, 2562 and 2566–2568).
 - `23528` and `23529` sort PAT 1 questions by topic. They may hold sittings after 2563 that are not digested; check before ignoring them.
 - Knowledge: `sheet_digestion_samakhom_books.py` (claims) and `sheet_digestion_samakhom_books_sheets.py` (`sheet.json`); no new units or sets.

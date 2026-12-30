@@ -1,7 +1,7 @@
 """Knowledge claims for the Mathematical Association's yearly contest books, upper secondary (re-runnable, idempotent).
 
-``mathematics/level/upper-secondary/10089-2541-2545.pdf.pdf`` holds the contests of 2541–2545; every item is claimed by
-its exam tag ``สมาคมคณิตฯ ม.ปลาย (พ.ศ. year/n)``; no new units.
+In ``mathematics/level/upper-secondary/``, ``10089`` holds the contests of 2541–2545 and ``9475`` those of 2538–2540 (its
+2541 and 2542 repeat ``10089``); every item is claimed by its exam tag ``สมาคมคณิตฯ ม.ปลาย (พ.ศ. year/n)``; no new units.
 
 Usage: ``PYTHONPATH=. python docs/for_admin/sheet_digestion_samakhom_books.py``
 """
@@ -67,6 +67,49 @@ OWN = {
         'stats.regression-line', 'logic.tautology', 'function.is-function', 'trig.inverse-compose',
         'set.divisibility-counting', 'counting.multiplication', 'abs.inequality', 'trig.equation-substitution',
         'real.gcd-lcm-product', 'real.gcd-lcm-pair-recovery', 'stats.data-from-conditions',
+    ),
+    2540: (
+        'set.identities', 'function.relation-pairs', 'conic.standard-forms', 'expeq.advanced', 'trig.inverse-compose',
+        'vector.dot-angle', 'complex.polar-roots', 'line.linear-programming', 'calculus.limits-continuity',
+        'calculus.limits-continuity', 'derivative.rules+calculus.basic-antiderivative-forms', 'probability.classical',
+        'counting.labelled-groups', 'stats.regression-line',
+        'stats.quartile-deviation+stats.mean-deviation+stats.coefficient-of-range', 'poly.remainder-theorem',
+        'logic.argument-validity', 'function.domain-range', 'log.basics', 'trig.equation-count', 'sequence.patterns',
+        'series.sigma', 'calculus.optimization', 'probability.random-arrangement', 'stats.simple-price-index',
+        'logic.quantifier-real', 'matrix.adjugate', 'complex.modulus-rules', 'trig.right-triangle-ratios',
+        'series.sigma', 'real.factoring', 'abs.piecewise-equation', 'conic.focal-definition',
+        'trig.equation-substitution', 'matrix.det-properties',
+    ),
+    2539: (
+        'calculus.limits-continuity', 'calculus.limits-continuity', 'calculus.limits-continuity', 'derivative.rules',
+        'calculus.definite-integral-properties', 'calculus.definite-integral-properties',
+        'calculus.definite-integral-properties', 'conic.standard-forms+calculus.tangent-conditions',
+        'calculus.tangent-conditions', 'matrix.adjugate+matrix.det-properties', 'matrix.det-properties',
+        'vector.dot-angle', 'probability.classical+stats.central', 'stats.central+series.telescoping',
+        'stats.transform-sums', 'stats.quartile-deviation', 'stats.regression-line', 'counting.combination',
+        'counting.combination', 'sequence.arithmetic', 'sequence.geometric', 'set.divisibility-counting',
+        'probability.union', 'function.domain-range', 'function.exponential-models', 'logic.connectives',
+        'abs.piecewise-equation', 'real.equations', 'function.piecewise', 'real.order-properties', 'expeq.advanced',
+        'poly.rational-roots', 'function.monotonic', 'complex.powers-of-i+complex.polar-roots',
+        'logic.quantifier-real', 'logic.deduce-values', 'trig.sum-double-formulas+trig.inverse-compose',
+        'trig.equation-count', 'trig.inverse-compose', 'trig.inverse-compose', 'trig.equation-substitution',
+        'conic.focal-definition', 'counting.permutation', 'log.basics', 'radical.equations', 'complex.conjugate-root',
+        'trig.figure-chasing',
+    ),
+    2538: (
+        'function.composition-inverse', 'function.composition-inverse', 'line.slope-equation',
+        'line.linear-programming', 'vector.dot-angle', 'vector.dot-angle', 'complex.polar-roots',
+        'trig.sine-rule+trig.cosine-rule', 'trig.inverse-compose', 'probability.draw-together',
+        'counting.combination', 'counting.multiplication', 'random.binomial', 'probability.sequential-no-replacement',
+        'probability.random-experiment', 'stats.central', 'stats.central', 'stats.central',
+        'stats.spread+stats.transform-sums', 'stats.position+random.normal-table',
+        'stats.coefficient-of-range+stats.quartile-deviation', 'stats.real-income', 'stats.simple-price-index',
+        'logic.evaluate-compound', 'logic.quantifier-finite', 'complex.polynomial-solve', 'expeq.advanced',
+        'expeq.advanced', 'series.infinite-geometric+log.basics', 'log.basics', 'series.infinite-geometric',
+        'real.remainders', 'calculus.limits-continuity', 'calculus.extrema-basics', 'derivative.composite',
+        'calculus.definite-integral-properties', 'circle.basics', 'parabola.from-features', 'conic.focal-definition',
+        'function.relation-pairs', 'set.operations', 'matrix.cramer', 'line.linear-programming',
+        'calculus.limits-continuity', 'calculus.tangent-conditions', 'poly.rational-roots', 'quad.discriminant',
     ),
 }
 
