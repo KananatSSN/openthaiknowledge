@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.ligase_undoes_the_cut.procedure",
+      "kind": "procedure",
+      "title": "เอนไซม์ที่ทำงานกับดีเอ็นเอ",
+      "statement": "เอนไซม์ตัดจำเพาะตัดดีเอ็นเอ ส่วน DNA ligase เชื่อมดีเอ็นเอ ทั้งสองใช้ร่วมกันในการสร้างดีเอ็นเอลูกผสม",
+      "steps": [
+        "ดูดีเอ็นเอก่อนและหลัง",
+        "หารอยตัดหรือรอยต่อ",
+        "บอกชื่อเอนไซม์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 87
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q87"
+      ],
+      "note": "The cut shown is that of EcoRI, at GAATTC."
+    }
+  ]
+}

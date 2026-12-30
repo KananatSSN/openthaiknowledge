@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.multiply_gene_by_gene.procedure",
+      "kind": "procedure",
+      "title": "การคิดทีละยีนในการผสมหลายยีน",
+      "statement": "การผสมหลายยีนที่แยกกันอิสระคิดทีละยีนแล้วคูณ จำนวนจีโนไทป์คือ 2×1×3×3×2×2 = 72 แบบ",
+      "steps": [
+        "ทำตารางทีละยีน",
+        "นับจีโนไทป์และฟีโนไทป์",
+        "คูณกัน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 82
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q82"
+      ],
+      "note": "Capital letters are taken as fully dominant."
+    }
+  ]
+}

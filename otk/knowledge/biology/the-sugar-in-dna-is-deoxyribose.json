@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.the_sugar_in_dna_is_deoxyribose.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างของดีเอ็นเอ",
+      "statement": "นิวคลีโอไทด์ของดีเอ็นเอมีน้ำตาลดีออกซีไรโบส หมู่ฟอสเฟต และเบสที่มีหนึ่งวงหรือสองวง",
+      "steps": [
+        "หาสายหลัก",
+        "แยกน้ำตาลกับฟอสเฟต",
+        "นับวงของเบส"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 85
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q85"
+      ],
+      "note": "The helix is drawn flat, so its right-hand twist does not show."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.many_in_the_group_two_in_each.procedure",
+      "kind": "procedure",
+      "title": "มัลติเพิลแอลลีล",
+      "statement": "มัลติเพิลแอลลีลคือยีนที่มีแอลลีลมากกว่าสองแบบในประชากร แต่สัตว์ดิพลอยด์แต่ละตัวมีได้ไม่เกินสองแบบ",
+      "steps": [
+        "นับสีทั้งกลุ่ม",
+        "นับแถบต่อตัว",
+        "เทียบสองจำนวน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 84
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q84"
+      ],
+      "note": "Rabbit coat colour really has at least four alleles at one gene. The three-copy group is made up."
+    }
+  ]
+}

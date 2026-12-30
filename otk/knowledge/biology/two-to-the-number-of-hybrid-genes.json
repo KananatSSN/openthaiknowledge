@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.two_to_the_number_of_hybrid_genes.procedure",
+      "kind": "procedure",
+      "title": "จำนวนแบบของเซลล์สืบพันธุ์",
+      "statement": "ต้นที่เป็นเฮเทอโรไซกัส n ตำแหน่งสร้างเซลล์สืบพันธุ์ได้ 2 ยกกำลัง n แบบ เมื่อยีนอยู่คนละโครโมโซม",
+      "steps": [
+        "แยกยีนทีละคู่",
+        "นับคู่ที่ต่างกัน",
+        "ยกกำลังสอง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 81
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q81"
+      ],
+      "note": "The genes are taken as unlinked."
+    }
+  ]
+}

@@ -4961,6 +4961,16 @@ SCIENCE_POSN_BIOLOGY_KEYS = frozenset({
     "biology.posn2561_q78",
     "biology.posn2561_q79",
     "biology.posn2561_q80",
+    "biology.posn2561_q81",
+    "biology.posn2561_q82",
+    "biology.posn2561_q83",
+    "biology.posn2561_q84",
+    "biology.posn2561_q85",
+    "biology.posn2561_q86",
+    "biology.posn2561_q87",
+    "biology.posn2561_q88",
+    "biology.posn2561_q89",
+    "biology.posn2561_q90",
 })
 SCIENCE_PLACEMENTS.update({
     "biology.posn2560_q01": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "โครงสร้างของเซลล์", "outside_scope"),
@@ -5793,6 +5803,16 @@ SCIENCE_PLACEMENTS.update({
     "biology.posn2561_q78": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การถ่ายทอดลักษณะทางพันธุกรรม", "outside_scope"),
     "biology.posn2561_q79": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การถ่ายทอดลักษณะทางพันธุกรรม", "outside_scope"),
     "biology.posn2561_q80": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การถ่ายทอดลักษณะทางพันธุกรรม", "outside_scope"),
+    "biology.posn2561_q81": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การถ่ายทอดลักษณะทางพันธุกรรม", "outside_scope"),
+    "biology.posn2561_q82": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การถ่ายทอดลักษณะทางพันธุกรรม", "outside_scope"),
+    "biology.posn2561_q83": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การถ่ายทอดลักษณะทางพันธุกรรม", "outside_scope"),
+    "biology.posn2561_q84": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การถ่ายทอดลักษณะทางพันธุกรรม", "outside_scope"),
+    "biology.posn2561_q85": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ", "outside_scope"),
+    "biology.posn2561_q86": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ", "outside_scope"),
+    "biology.posn2561_q87": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ", "outside_scope"),
+    "biology.posn2561_q88": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ", "outside_scope"),
+    "biology.posn2561_q89": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "วิวัฒนาการ", "outside_scope"),
+    "biology.posn2561_q90": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "วิวัฒนาการ", "outside_scope"),
 })
 
 # Reviewed waves of the POSN 2560–2562 chemistry papers; school indicators

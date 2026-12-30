@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import helix_diagrams as helix
+from otk.sets._support import snapdragon_diagrams as snapdragon
 from otk.sets._support import sulphur_diagrams as sulphur
 from otk.sets._support import peapod_diagrams as peapod
 from otk.sets._support import lignin_diagrams as lignin
@@ -27,7 +29,7 @@ from otk.sets._support import cilium_diagrams as cilium
 from otk.sets._support import refuel_diagrams as refuel
 from otk.sets.biology.olympiad import posn2561 as sets
 
-NUMBERS = tuple(range(1, 81))
+NUMBERS = tuple(range(1, 91))
 FAMILIES = (cilium.AIRWAY_PLATES, cilium.EVENT_PANELS, cilium.PILE_PANELS,
             cilium.POLLEN_PANELS, cilium.LINE_PLATES, refuel.FUEL_PLATES,
             refuel.STEP_PANELS, refuel.ROAD_PLATES, refuel.BLOCK_PANELS,
@@ -59,7 +61,11 @@ FAMILIES = (cilium.AIRWAY_PLATES, cilium.EVENT_PANELS, cilium.PILE_PANELS,
             sulphur.COUNT_PANELS, sulphur.MAP_PANELS, sulphur.TRAVEL_PANELS,
             sulphur.STORE_PLATES, sulphur.SOURCE_PANELS, peapod.SIGNAL_PANELS,
             peapod.MENDEL_PANELS, peapod.LOCUS_PANELS, peapod.PEA_PANELS,
-            peapod.CROSS_PANELS)
+            peapod.CROSS_PANELS,
+            helix.RABBIT_PANELS, helix.STRAND_PLATES, helix.CODON_PANELS,
+            helix.ENZYME_PANELS, helix.TUBE_PANELS, snapdragon.GAMETE_PANELS,
+            snapdragon.SQUARE_PANELS, snapdragon.PETAL_PANELS, snapdragon.LIMB_PANELS,
+            snapdragon.DRIFT_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.AIRWAY_STEMS, 2: sets.EVENT_STEMS, 3: sets.FUEL_STEMS,
@@ -93,7 +99,11 @@ PANEL_STEMS = {1: sets.AIRWAY_STEMS, 2: sets.EVENT_STEMS, 3: sets.FUEL_STEMS,
                71: sets.COUNT_STEMS, 72: sets.MAP_STEMS, 73: sets.TRAVEL_STEMS,
                74: sets.STORE_STEMS, 75: sets.SOURCE_STEMS, 76: sets.SIGNAL_STEMS,
                77: sets.MENDEL_STEMS, 78: sets.LOCUS_STEMS, 79: sets.PEA_STEMS,
-               80: sets.CROSS_STEMS}
+               80: sets.CROSS_STEMS,
+               81: sets.GAMETE_STEMS, 82: sets.SQUARE_STEMS, 83: sets.PETAL_STEMS,
+               84: sets.RABBIT_STEMS, 85: sets.STRAND_STEMS, 86: sets.CODON_STEMS,
+               87: sets.ENZYME_STEMS, 88: sets.TUBE_STEMS, 89: sets.LIMB_STEMS,
+               90: sets.DRIFT_STEMS}
 
 
 def solver(n):
@@ -416,3 +426,36 @@ def test_the_sulphur_and_peapod_plates_draw_what_the_solvers_say():
     assert solver(78).FACTS == peapod.LOCI
     assert solver(79).FACTS == peapod.PEAS
     assert solver(80).FACTS == peapod.CROSSES
+    assert shown(81) == "two"  # ก
+    assert shown(82) == "cc"  # ข
+    assert shown(83) == "blend"  # ง
+    assert shown(84) == "many"  # ง
+    assert shown(85) == "sugar"  # ข
+    assert shown(86) == "begin"  # ง
+    assert shown(87) == "cut"  # ค
+    assert shown(88) == "full"  # ข
+    assert shown(89) == "arm_fin"  # ง
+    assert shown(90) == "disaster"  # ก
+    assert solver(81).paper() == ["ก"]
+    assert solver(82).paper() == ["ข"]
+    assert solver(83).paper() == ["ง"]
+    assert solver(84).paper() == ["ง"]
+    assert solver(85).paper() == ["ข"]
+    assert solver(86).paper() == ["ง"]
+    assert solver(87).paper() == ["ค"]
+    assert solver(88).paper() == ["ข"]
+    assert solver(89).paper() == ["ง"]
+    assert solver(90).paper() == ["ก"]
+
+
+def test_the_helix_and_snapdragon_plates_draw_what_the_solvers_say():
+    assert solver(81).FACTS == snapdragon.GAMETES
+    assert solver(82).FACTS == snapdragon.SQUARES
+    assert solver(83).FACTS == snapdragon.FLOWERS
+    assert solver(84).FACTS == helix.RABBITS
+    assert solver(85).FACTS == helix.STRAND
+    assert solver(86).FACTS == helix.CODONS
+    assert solver(87).FACTS == helix.ENZYMES
+    assert solver(88).FACTS == helix.TUBES
+    assert solver(89).FACTS == snapdragon.LIMBS
+    assert solver(90).FACTS == snapdragon.CHANGES

@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import helix_diagrams as helix
+from otk.sets._support import snapdragon_diagrams as snapdragon
 from otk.sets._support import sulphur_diagrams as sulphur
 from otk.sets._support import peapod_diagrams as peapod
 from otk.sets._support import lignin_diagrams as lignin
@@ -1303,6 +1305,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (peapod.LOCUS_PANELS, "peapod_pictures:make_alleles_on_their_places"),
     (peapod.PEA_PANELS, "peapod_pictures:make_sixteen_peas_sorted"),
     (peapod.CROSS_PANELS, "peapod_pictures:make_sixteen_pea_plants_from_a_cross"),
+    # POSN 2561 biology Q84-Q88: helix_pictures.py
+    (helix.RABBIT_PANELS, "helix_pictures:make_rabbits_and_their_alleles"),
+    (helix.STRAND_PLATES, "helix_pictures:make_short_piece_of_dna"),
+    (helix.CODON_PANELS, "helix_pictures:make_codons_and_what_they_say"),
+    (helix.ENZYME_PANELS, "helix_pictures:make_enzymes_on_a_piece_of_dna"),
+    (helix.TUBE_PANELS, "helix_pictures:make_four_tubes_for_copying_dna"),
+    # POSN 2561 biology Q81-Q90: snapdragon_pictures.py
+    (snapdragon.GAMETE_PANELS, "snapdragon_pictures:make_kinds_of_sex_cell"),
+    (snapdragon.SQUARE_PANELS, "snapdragon_pictures:make_four_squares_of_one_gene"),
+    (snapdragon.PETAL_PANELS, "snapdragon_pictures:make_sixteen_flowers_from_a_cross"),
+    (snapdragon.LIMB_PANELS, "snapdragon_pictures:make_limbs_with_and_without_shared_bones"),
+    (snapdragon.DRIFT_PANELS, "snapdragon_pictures:make_beetles_before_and_after"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

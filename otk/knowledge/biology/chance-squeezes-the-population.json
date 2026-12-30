@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "วิวัฒนาการ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.chance_squeezes_the_population.procedure",
+      "kind": "procedure",
+      "title": "สาเหตุของการเปลี่ยนความถี่แอลลีล",
+      "statement": "ปรากฏการณ์คอขวดทำให้เหลือผู้รอดน้อยโดยบังเอิญ ความถี่แอลลีลจึงเปลี่ยนอย่างสุ่ม เรียกว่าเจเนติกดริฟต์",
+      "steps": [
+        "เทียบก่อนกับหลัง",
+        "หาสาเหตุ",
+        "ถามว่าสุ่มหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 90
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q90"
+      ],
+      "note": "Choice of mates changes genotypes first; alone it need not change allele frequencies."
+    }
+  ]
+}

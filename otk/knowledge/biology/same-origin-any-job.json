@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "วิวัฒนาการ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.same_origin_any_job.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างฮอมอโลกัส",
+      "statement": "โครงสร้างฮอมอโลกัสมีกำเนิดเดียวกัน อาจทำหน้าที่เหมือนหรือต่างกัน ส่วนแอนาโลกัสมีกำเนิดต่างกันแต่หน้าที่เหมือนกัน",
+      "steps": [
+        "เทียบกระดูก",
+        "ถามหน้าที่",
+        "เลือกชื่อ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 89
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q89"
+      ],
+      "note": "ค is how many school books put it, but it is narrower than the real meaning. Limbs are not drawn to one scale."
+    }
+  ]
+}

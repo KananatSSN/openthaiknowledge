@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.sixty_one_codons_carry_meaning.procedure",
+      "kind": "procedure",
+      "title": "โคดอน",
+      "statement": "โคดอนมี 64 แบบ แต่กำหนดกรดอะมิโน 61 แบบ อีก 3 แบบเป็นรหัสหยุด",
+      "steps": [
+        "อ่านโคดอน",
+        "ดูกรดอะมิโน",
+        "แยกรหัสหยุด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 86
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q86"
+      ],
+      "note": "AUG also stands for methionine inside a chain."
+    }
+  ]
+}

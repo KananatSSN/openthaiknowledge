@@ -53,6 +53,12 @@ from otk.sets._support.sulphur_diagrams import (
 from otk.sets._support.peapod_diagrams import (
     CROSS_PANELS, LOCUS_PANELS, MENDEL_PANELS, PEA_PANELS, SIGNAL_PANELS,
 )
+from otk.sets._support.helix_diagrams import (
+    CODON_PANELS, ENZYME_PANELS, RABBIT_PANELS, STRAND_PLATES, TUBE_PANELS,
+)
+from otk.sets._support.snapdragon_diagrams import (
+    DRIFT_PANELS, GAMETE_PANELS, LIMB_PANELS, PETAL_PANELS, SQUARE_PANELS,
+)
 from otk.sheets.posn2561_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -62,6 +68,7 @@ from otk.sheets.posn2561_biology import (
     q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
     q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
     q71, q72, q73, q74, q75, q76, q77, q78, q79, q80,
+    q81, q82, q83, q84, q85, q86, q87, q88, q89, q90,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1624,3 +1631,193 @@ class PeaPlantsFromACross(_Base):
             80, CROSS_STEMS[case], spec, q80.solve(case=case, parts=spec.parts),
             "คิดความสูงกับสีดอกทีละลักษณะ แล้วนับต้นในภาพ",
             "การถ่ายทอดลักษณะทางพันธุกรรม", "ภาพลูก 16 ต้นจากการผสมสี่คู่ A ถึง D")
+
+
+GAMETE_STEMS = {
+    "two": "ภาพแสดงเซลล์สืบพันธุ์ทุกแบบ ที่ถั่วลันเตาต้นหนึ่งสร้างได้ ภาพใดมาจากต้นที่มีจีโนไทป์ TtPPRRYY",
+    "four": "ภาพแสดงเซลล์สืบพันธุ์ทุกแบบ ที่ถั่วลันเตาต้นหนึ่งสร้างได้ ภาพใดมาจากต้นที่มีจีโนไทป์ TtPpRRYY",
+    "eight": "ภาพแสดงเซลล์สืบพันธุ์ทุกแบบ ที่ถั่วลันเตาต้นหนึ่งสร้างได้ ภาพใดมาจากต้นที่มีจีโนไทป์ TtPpRrYY",
+    "sixteen": "ภาพแสดงเซลล์สืบพันธุ์ทุกแบบ ที่ถั่วลันเตาต้นหนึ่งสร้างได้ ภาพใดมาจากต้นที่มีจีโนไทป์ TtPpRrYy",
+}
+
+
+@question_type("biology.posn2561_q81", display_name={"th": "จำนวนแบบของเซลล์สืบพันธุ์"},
+               level=LEVEL, subject=SUBJECT, topic="การถ่ายทอดลักษณะทางพันธุกรรม")
+class KindsOfSexCell(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GAMETE_PANELS), rng.choice(tuple(GAMETE_STEMS))
+        return _panel(
+            81, GAMETE_STEMS[case], spec, q81.solve(case=case, parts=spec.parts),
+            "นับยีนที่เป็นเฮเทอโรไซกัส แล้วคูณสองตามจำนวนยีนนั้น",
+            "การถ่ายทอดลักษณะทางพันธุกรรม", "ภาพเซลล์สืบพันธุ์สี่กลุ่ม A ถึง D")
+
+
+SQUARE_STEMS = {
+    "three": "ภาพแสดงตารางพันเนตต์ของยีนทีละตำแหน่ง ภาพใดได้ลูกสามจีโนไทป์",
+    "one": "ภาพแสดงตารางพันเนตต์ของยีนทีละตำแหน่ง ภาพใดได้ลูกจีโนไทป์เดียว",
+    "hidden": "ภาพแสดงตารางพันเนตต์ของยีนทีละตำแหน่ง ภาพใดได้ลูกสองจีโนไทป์ แต่ฟีโนไทป์เดียว",
+    "half": "ภาพแสดงตารางพันเนตต์ของยีนทีละตำแหน่ง ภาพใดได้ลูกสองจีโนไทป์ และสองฟีโนไทป์",
+}
+
+
+@question_type("biology.posn2561_q82", display_name={"th": "การคิดทีละยีนในการผสมหลายยีน"},
+               level=LEVEL, subject=SUBJECT, topic="การถ่ายทอดลักษณะทางพันธุกรรม")
+class FourGeneSquares(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SQUARE_PANELS), rng.choice(tuple(SQUARE_STEMS))
+        return _panel(
+            82, SQUARE_STEMS[case], spec, q82.solve(case=case, parts=spec.parts),
+            "นับตัวอักษรคู่ที่ต่างกันในตาราง แล้วดูว่าคู่ใดมีลักษณะเด่น",
+            "การถ่ายทอดลักษณะทางพันธุกรรม", "ตารางพันเนตต์สี่ตาราง A ถึง D")
+
+
+PETAL_STEMS = {
+    "blend": "ภาพแสดงดอกของลูก 16 ต้น จากการผสมพันธุ์สี่แบบ ภาพใดคือความเด่นไม่สมบูรณ์",
+    "both": "ภาพแสดงดอกของลูก 16 ต้น จากการผสมพันธุ์สี่แบบ ภาพใดคือความเด่นร่วม",
+    "helpers": "ภาพแสดงดอกของลูก 16 ต้น จากการผสมพันธุ์สี่แบบ ภาพใดต้องมีแอลลีลเด่นของยีนสองตำแหน่งร่วมกัน จึงเกิดสี",
+    "blocker": "ภาพแสดงดอกของลูก 16 ต้น จากการผสมพันธุ์สี่แบบ ภาพใดมียีนหนึ่งข่มการแสดงออกของอีกยีน",
+}
+
+
+@question_type("biology.posn2561_q83", display_name={"th": "ความเด่นไม่สมบูรณ์และแบบอื่น"},
+               level=LEVEL, subject=SUBJECT, topic="การถ่ายทอดลักษณะทางพันธุกรรม")
+class FlowersFromACross(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PETAL_PANELS), rng.choice(tuple(PETAL_STEMS))
+        return _panel(
+            83, PETAL_STEMS[case], spec, q83.solve(case=case, parts=spec.parts),
+            "นับดอกแต่ละสี แล้วดูว่ามีสีกลางหรือมีสองสีในดอกเดียว",
+            "การถ่ายทอดลักษณะทางพันธุกรรม", "ภาพดอกของลูก 16 ต้นสี่แบบ A ถึง D")
+
+
+RABBIT_STEMS = {
+    "many": "ภาพแสดงกระต่ายสี่กลุ่ม แถบสีบนอกคือแอลลีลของยีนหนึ่งตำแหน่ง ภาพใดคือมัลติเพิลแอลลีลในสัตว์ดิพลอยด์",
+    "couple": "ภาพแสดงกระต่ายสี่กลุ่ม แถบสีบนอกคือแอลลีลของยีนหนึ่งตำแหน่ง ภาพใดมีแอลลีลสองแบบในประชากร",
+    "single": "ภาพแสดงกระต่ายสี่กลุ่ม แถบสีบนอกคือแอลลีลของยีนหนึ่งตำแหน่ง ภาพใดไม่มีความหลากหลายของยีนนี้เลย",
+    "triple": "ภาพแสดงกระต่ายสี่กลุ่ม แถบสีบนอกคือแอลลีลของยีนหนึ่งตำแหน่ง ภาพใดไม่ใช่ดิพลอยด์ เพราะแต่ละตัวมีแอลลีลสามชุด",
+}
+
+
+@question_type("biology.posn2561_q84", display_name={"th": "มัลติเพิลแอลลีล"},
+               level=LEVEL, subject=SUBJECT, topic="การถ่ายทอดลักษณะทางพันธุกรรม")
+class RabbitsAndAlleles(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(RABBIT_PANELS), rng.choice(tuple(RABBIT_STEMS))
+        return _panel(
+            84, RABBIT_STEMS[case], spec, q84.solve(case=case, parts=spec.parts),
+            "นับจำนวนสีทั้งกลุ่ม แล้วนับจำนวนแถบในกระต่ายหนึ่งตัว",
+            "การถ่ายทอดลักษณะทางพันธุกรรม", "ภาพกระต่ายสี่กลุ่ม A ถึง D")
+
+
+STRAND_STEMS = {
+    "sugar": "ภาพแสดงส่วนหนึ่งของโมเลกุลดีเอ็นเอ หมายเลขใดคือน้ำตาลดีออกซีไรโบส",
+    "phosphate": "ภาพแสดงส่วนหนึ่งของโมเลกุลดีเอ็นเอ หมายเลขใดคือหมู่ฟอสเฟต",
+    "purine": "ภาพแสดงส่วนหนึ่งของโมเลกุลดีเอ็นเอ หมายเลขใดคือเบสพิวรีน",
+    "pyrimidine": "ภาพแสดงส่วนหนึ่งของโมเลกุลดีเอ็นเอ หมายเลขใดคือเบสไพริมิดีน",
+}
+
+
+@question_type("biology.posn2561_q85", display_name={"th": "โครงสร้างของดีเอ็นเอ"},
+               level=LEVEL, subject=SUBJECT, topic="สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ")
+class ShortPieceOfDna(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(STRAND_PLATES), rng.choice(tuple(STRAND_STEMS))
+        return _numbered(
+            85, STRAND_STEMS[case], spec, q85.solve(case=case, parts=spec.parts),
+            "รูปห้าเหลี่ยมที่สายหลักคือน้ำตาล วงกลมคือฟอสเฟต แล้วนับวงของเบส",
+            "สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ", "ภาพโครงสร้างดีเอ็นเอ มีหมายเลข 1 ถึง 4")
+
+
+CODON_STEMS = {
+    "begin": "ภาพแสดงโคดอนบน mRNA และสิ่งที่โคดอนกำหนด ภาพใดคือโคดอนเริ่มต้น",
+    "end": "ภาพแสดงโคดอนบน mRNA และสิ่งที่โคดอนกำหนด ภาพใดคือโคดอนที่ไม่กำหนดกรดอะมิโน",
+    "twins": "ภาพแสดงโคดอนบน mRNA และสิ่งที่โคดอนกำหนด ภาพใดแสดงว่ากรดอะมิโนหนึ่งชนิด มีได้หลายโคดอน",
+    "only": "ภาพแสดงโคดอนบน mRNA และสิ่งที่โคดอนกำหนด ภาพใดคือทริปโตเฟนซึ่งมีโคดอนเดียว",
+}
+
+
+@question_type("biology.posn2561_q86", display_name={"th": "โคดอน"},
+               level=LEVEL, subject=SUBJECT, topic="สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ")
+class CodonsAndMeanings(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CODON_PANELS), rng.choice(tuple(CODON_STEMS))
+        return _panel(
+            86, CODON_STEMS[case], spec, q86.solve(case=case, parts=spec.parts),
+            "อ่านตัวอักษรทีละสามตัว แล้วดูสิ่งที่อยู่ปลายลูกศร",
+            "สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ", "ภาพโคดอนสี่แบบ A ถึง D")
+
+
+ENZYME_STEMS = {
+    "cut": "ภาพแสดงเอนไซม์สี่ชนิดที่ทำงานกับดีเอ็นเอ ภาพใดคือเอนไซม์ตัดจำเพาะ",
+    "join": "ภาพแสดงเอนไซม์สี่ชนิดที่ทำงานกับดีเอ็นเอ ภาพใดคือ DNA ligase",
+    "unzip": "ภาพแสดงเอนไซม์สี่ชนิดที่ทำงานกับดีเอ็นเอ ภาพใดคือ helicase",
+    "copy": "ภาพแสดงเอนไซม์สี่ชนิดที่ทำงานกับดีเอ็นเอ ภาพใดคือ DNA polymerase",
+}
+
+
+@question_type("biology.posn2561_q87", display_name={"th": "เอนไซม์ที่ทำงานกับดีเอ็นเอ"},
+               level=LEVEL, subject=SUBJECT, topic="สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ")
+class EnzymesOnDna(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ENZYME_PANELS), rng.choice(tuple(ENZYME_STEMS))
+        return _panel(
+            87, ENZYME_STEMS[case], spec, q87.solve(case=case, parts=spec.parts),
+            "ดูว่าสายดีเอ็นเอถูกตัด ถูกเชื่อม ถูกคลาย หรือยาวขึ้น",
+            "สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ", "ภาพเอนไซม์สี่ชนิด A ถึง D")
+
+
+TUBE_STEMS = {
+    "works": "ภาพแสดงสิ่งที่ใส่ในหลอด PCR สี่หลอด ภาพใดเพิ่มจำนวนดีเอ็นเอได้",
+    "primer": "ภาพแสดงสิ่งที่ใส่ในหลอด PCR สี่หลอด ภาพใดไม่มีจุดเริ่มต้นให้เอนไซม์ต่อสาย",
+    "enzyme": "ภาพแสดงสิ่งที่ใส่ในหลอด PCR สี่หลอด ภาพใดไม่มีเอนไซม์ที่สร้างสายใหม่",
+    "letters": "ภาพแสดงสิ่งที่ใส่ในหลอด PCR สี่หลอด ภาพใดใส่ไรโบนิวคลีโอไทด์แทนดีออกซีไรโบนิวคลีโอไทด์",
+}
+
+
+@question_type("biology.posn2561_q88", display_name={"th": "องค์ประกอบของ PCR"},
+               level=LEVEL, subject=SUBJECT, topic="สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ")
+class TubesForCopying(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TUBE_PANELS), rng.choice(tuple(TUBE_STEMS))
+        return _panel(
+            88, TUBE_STEMS[case], spec, q88.solve(case=case, parts=spec.parts),
+            "ตรวจทีละช่องว่ามีครบหรือไม่ และดูตัวอักษร T หรือ U",
+            "สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ", "ภาพหลอด PCR สี่หลอด A ถึง D")
+
+
+LIMB_STEMS = {
+    "changed": "ภาพแสดงรยางค์ของสัตว์เป็นคู่ กระดูกสีเดียวกันคือกระดูกตำแหน่งเดียวกัน ภาพใดเป็นฮอมอโลกัสที่ทำหน้าที่ต่างกัน",
+    "analogous": "ภาพแสดงรยางค์ของสัตว์เป็นคู่ กระดูกสีเดียวกันคือกระดูกตำแหน่งเดียวกัน ภาพใดเป็นแอนาโลกัส",
+    "kept": "ภาพแสดงรยางค์ของสัตว์เป็นคู่ กระดูกสีเดียวกันคือกระดูกตำแหน่งเดียวกัน ภาพใดเป็นฮอมอโลกัสที่ทำหน้าที่เหมือนกัน",
+    "neither": "ภาพแสดงรยางค์ของสัตว์เป็นคู่ กระดูกสีเดียวกันคือกระดูกตำแหน่งเดียวกัน ภาพใดต่างกันทั้งกำเนิดและหน้าที่",
+}
+
+
+@question_type("biology.posn2561_q89", display_name={"th": "โครงสร้างฮอมอโลกัส"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการ")
+class LimbsInPairs(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LIMB_PANELS), rng.choice(tuple(LIMB_STEMS))
+        return _panel(
+            89, LIMB_STEMS[case], spec, q89.solve(case=case, parts=spec.parts),
+            "เทียบสีของกระดูกเพื่อดูกำเนิด แล้วถามว่าใช้ทำอะไร",
+            "วิวัฒนาการ", "ภาพรยางค์สัตว์เป็นคู่ A ถึง D")
+
+
+DRIFT_STEMS = {
+    "bottleneck": "ภาพแสดงประชากรด้วง ก่อนและหลังเหตุการณ์สี่แบบ ภาพใดคือปรากฏการณ์คอขวด",
+    "flow": "ภาพแสดงประชากรด้วง ก่อนและหลังเหตุการณ์สี่แบบ ภาพใดคือการถ่ายเทเคลื่อนย้ายยีน",
+    "selection": "ภาพแสดงประชากรด้วง ก่อนและหลังเหตุการณ์สี่แบบ ภาพใดคือการคัดเลือกโดยธรรมชาติ",
+    "choice": "ภาพแสดงประชากรด้วง ก่อนและหลังเหตุการณ์สี่แบบ ภาพใดคือการเลือกคู่ผสมพันธุ์",
+}
+
+
+@question_type("biology.posn2561_q90", display_name={"th": "สาเหตุของการเปลี่ยนความถี่แอลลีล"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการ")
+class BeetlesBeforeAndAfter(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(DRIFT_PANELS), rng.choice(tuple(DRIFT_STEMS))
+        return _panel(
+            90, DRIFT_STEMS[case], spec, q90.solve(case=case, parts=spec.parts),
+            "ถามว่าใครรอดหรือใครเข้ามา และสีของด้วงมีผลหรือไม่",
+            "วิวัฒนาการ", "ภาพประชากรด้วงก่อนและหลัง A ถึง D")

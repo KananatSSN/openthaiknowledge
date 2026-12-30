@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_goes_into_a_pcr_tube.procedure",
+      "kind": "procedure",
+      "title": "องค์ประกอบของ PCR",
+      "statement": "PCR ต้องมีดีเอ็นเอแม่แบบ ไพรเมอร์ ดีเอ็นเอพอลิเมอเรสทนร้อน และดีออกซีไรโบนิวคลีโอไทด์สี่ชนิด",
+      "steps": [
+        "ตรวจแม่แบบและไพรเมอร์",
+        "ตรวจเอนไซม์",
+        "ดูชนิดของนิวคลีโอไทด์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 88
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q88"
+      ],
+      "note": "The buffer with magnesium, which every real tube also needs, is left out."
+    }
+  ]
+}

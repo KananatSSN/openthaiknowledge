@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.a_colour_in_between.procedure",
+      "kind": "procedure",
+      "title": "ความเด่นไม่สมบูรณ์และแบบอื่น",
+      "statement": "ความเด่นไม่สมบูรณ์ทำให้เฮเทอโรไซโกตมีลักษณะกึ่งกลาง รุ่นลูกของเฮเทอโรไซโกตจึงได้อัตราส่วน 1:2:1",
+      "steps": [
+        "นับสี",
+        "หาสีกลาง",
+        "เทียบอัตราส่วน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 83
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q83"
+      ],
+      "note": "Panels show the expected shares of 16."
+    }
+  ]
+}
