@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่นอกเหนือกฎของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.same_changed_lost_or_added.procedure",
+      "kind": "procedure",
+      "title": "มิวเทชันในสิ่งมีชีวิตโคลน",
+      "statement": "สิ่งมีชีวิตโคลนมีดีเอ็นเอเหมือนต้นแบบ แต่มิวเทชันที่เกิดภายหลังทำให้ต่างกันได้",
+      "steps": [
+        "จัดเบสให้ตรงกัน",
+        "หาจุดที่ต่าง",
+        "บอกชนิดของการเปลี่ยน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 91
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q91"
+      ],
+      "note": "Real gamma-ray losses are often far longer than four letters."
+    }
+  ]
+}

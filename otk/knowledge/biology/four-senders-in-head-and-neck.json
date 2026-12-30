@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.four_senders_in_head_and_neck.procedure",
+      "kind": "procedure",
+      "title": "แหล่งสร้างฮอร์โมนบริเวณศีรษะและคอ",
+      "statement": "ต่อมใต้สมองส่วนหน้าหลั่งเอ็นดอร์ฟิน ส่วนหลังปล่อยออกซิโทซินที่สร้างจากไฮโพทาลามัส ไพเนียลหลั่งเมลาโทนิน ไทรอยด์หลั่งแคลซิโทนิน",
+      "steps": [
+        "หาต่อม",
+        "แยกส่วนหน้าและหลัง",
+        "จับคู่ฮอร์โมน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 93
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q93"
+      ],
+      "note": "Endorphin is also made elsewhere in the brain."
+    }
+  ]
+}

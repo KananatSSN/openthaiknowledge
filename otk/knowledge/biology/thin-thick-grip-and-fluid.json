@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเคลื่อนที่ของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.thin_thick_grip_and_fluid.procedure",
+      "kind": "procedure",
+      "title": "การเคลื่อนที่ของไส้เดือนดิน",
+      "statement": "ไส้เดือนดินเคลื่อนที่โดยกล้ามเนื้อวงและกล้ามเนื้อตามยาวทำงานสลับกัน ปล้องที่อ้วนใช้เดือยยึดดิน ของเหลวในลำตัวเป็นโครงร่าง",
+      "steps": [
+        "ดูความอ้วนของปล้อง",
+        "บอกกล้ามเนื้อที่หด",
+        "หาเดือย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 100
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q100"
+      ],
+      "note": "Muscle layers in the cut pieces are drawn far thicker than life."
+    }
+  ]
+}

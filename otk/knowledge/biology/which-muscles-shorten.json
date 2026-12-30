@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเคลื่อนที่ของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.which_muscles_shorten.procedure",
+      "kind": "procedure",
+      "title": "กล้ามเนื้อแขนทำงานตรงข้ามกัน",
+      "statement": "กล้ามเนื้อโครงร่างทำงานเป็นคู่ตรงข้าม เมื่อเหยียดแขน ไตรเซ็ปส์หดตัวและไบเซ็ปส์คลายตัว",
+      "steps": [
+        "ดูข้อศอก",
+        "ดูมือ",
+        "บอกกล้ามเนื้อที่หด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 98
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q98"
+      ],
+      "note": "Holding a pose also needs a little pull from the partner muscle."
+    }
+  ]
+}

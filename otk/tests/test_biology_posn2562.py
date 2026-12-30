@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import crawler_diagrams as crawler
+from otk.sets._support import messenger_diagrams as messenger
 from otk.sets._support import punnett_diagrams as punnett
 from otk.sets._support import hybrid_diagrams as hybrid
 from otk.sets._support import taiga_diagrams as taiga
@@ -29,7 +31,7 @@ from otk.sets._support import glycan_diagrams as glycan
 from otk.sets._support import lysosome_diagrams as lysosome
 from otk.sets.biology.olympiad import posn2562 as sets
 
-NUMBERS = tuple(range(1, 91))
+NUMBERS = tuple(range(1, 101))
 FAMILIES = (lysosome.ROUTE_PLATES, lysosome.COAT_PLATES, lysosome.STAGE_PANELS,
             lysosome.CHAIN_PLATES, lysosome.JOB_PANELS, glycan.FATE_PANELS,
             glycan.CHROMATID_PANELS, glycan.CHAIN_PANELS, glycan.BEAKER_PANELS,
@@ -65,7 +67,11 @@ FAMILIES = (lysosome.ROUTE_PLATES, lysosome.COAT_PLATES, lysosome.STAGE_PANELS,
             punnett.BAG_PANELS, punnett.SQUARE_PANELS, punnett.TRAY_PANELS,
             punnett.MARKED_PANELS, punnett.GRAIN_PANELS, hybrid.SKULL_PANELS,
             hybrid.CHILD_PANELS, hybrid.SLOT_PANELS, hybrid.SPIKE_PANELS,
-            hybrid.HYBRID_PANELS)
+            hybrid.HYBRID_PANELS,
+            crawler.YOUNG_DNA_PANELS, crawler.SET_PANELS, crawler.GULLET_PLATES,
+            crawler.POSE_PANELS, crawler.WORM_PLATES, messenger.SENDER_PLATES,
+            messenger.WAITING_PLATES, messenger.EVENING_PANELS, messenger.SUGAR_MAP_PLATES,
+            messenger.ANSWER_PLATES)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.ROUTE_STEMS, 2: sets.COAT_STEMS, 3: sets.CARRIER_STEMS,
@@ -103,7 +109,11 @@ PANEL_STEMS = {1: sets.ROUTE_STEMS, 2: sets.COAT_STEMS, 3: sets.CARRIER_STEMS,
                81: sets.BAG_STEMS, 82: sets.SKULL_STEMS, 83: sets.SQUARE_STEMS,
                84: sets.TRAY_STEMS, 85: sets.MARKED_STEMS, 86: sets.GRAIN_STEMS,
                87: sets.CHILD_STEMS, 88: sets.SLOT_STEMS, 89: sets.SPIKE_STEMS,
-               90: sets.HYBRID_STEMS}
+               90: sets.HYBRID_STEMS,
+               91: sets.YOUNG_DNA_STEMS, 92: sets.SET_STEMS, 93: sets.SENDER_STEMS,
+               94: sets.WAITING_SPOT_STEMS, 95: sets.GULLET_STEMS, 96: sets.EVENING_STEMS,
+               97: sets.SUGAR_MAP_STEMS, 98: sets.POSE_STEMS, 99: sets.ANSWER_STEMS,
+               100: sets.WORM_STEMS}
 
 
 def solver(n):
@@ -459,3 +469,37 @@ def test_the_punnett_and_hybrid_plates_draw_what_the_solvers_say():
     assert solver(88).FACTS == hybrid.SLOTS
     assert solver(89).FACTS == hybrid.SPIKES
     assert solver(90).FACTS == hybrid.FATES
+    assert shown(91) == "slip"  # ง
+    assert shown(92) == "same"  # ง
+    assert shown(93) == "front"  # ค
+    assert shown(94) == "surface"  # ง
+    assert shown(95) == "behind"  # ก
+    assert shown(96) == "usual"  # ข
+    assert shown(97) == "muscle"  # ค
+    assert shown(98) == "reach"  # ค
+    assert shown(99) == "tail"  # ข
+    assert shown(100) == "thin"  # ง
+    assert solver(91).paper() == ["ง"]
+    assert solver(92).paper() == ["ง"]
+    assert solver(93).paper() == ["ค"]
+    assert solver(94).paper() == ["ง"]
+    assert solver(95).paper() == ["ก"]
+    assert solver(96).paper() == ["ข"]
+    assert solver(97).paper() == ["ค"]
+    assert solver(98).paper() == ["ค"]
+    assert solver(99).paper() == ["ข"]
+    assert solver(100).paper() == ["ง"]
+
+
+def test_the_crawler_and_messenger_plates_draw_what_the_solvers_say():
+    assert solver(91).FACTS == crawler.YOUNG
+    assert solver(91).PARENT == crawler.PARENT
+    assert solver(92).FACTS == crawler.SETS
+    assert solver(93).FACTS == messenger.SENDERS
+    assert solver(94).FACTS == messenger.WAITING
+    assert solver(95).FACTS == crawler.GULLET
+    assert solver(96).FACTS == messenger.EVENINGS
+    assert solver(97).FACTS == messenger.SUGAR_MAP
+    assert solver(98).FACTS == crawler.POSES
+    assert solver(99).FACTS == messenger.ANSWERS
+    assert solver(100).FACTS == crawler.WORM

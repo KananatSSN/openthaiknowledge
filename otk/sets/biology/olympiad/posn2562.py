@@ -59,6 +59,12 @@ from otk.sets._support.punnett_diagrams import (
 from otk.sets._support.hybrid_diagrams import (
     CHILD_PANELS, HYBRID_PANELS, SKULL_PANELS, SLOT_PANELS, SPIKE_PANELS,
 )
+from otk.sets._support.crawler_diagrams import (
+    GULLET_PLATES, POSE_PANELS, SET_PANELS, WORM_PLATES, YOUNG_DNA_PANELS,
+)
+from otk.sets._support.messenger_diagrams import (
+    ANSWER_PLATES, EVENING_PANELS, SENDER_PLATES, SUGAR_MAP_PLATES, WAITING_PLATES,
+)
 from otk.sheets.posn2562_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -69,6 +75,7 @@ from otk.sheets.posn2562_biology import (
     q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
     q71, q72, q73, q74, q75, q76, q77, q78, q79, q80,
     q81, q82, q83, q84, q85, q86, q87, q88, q89, q90,
+    q91, q92, q93, q94, q95, q96, q97, q98, q99, q100,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1821,3 +1828,193 @@ class FateOfAHybridPlant(_Base):
             90, HYBRID_STEMS[case], spec, q90.solve(case=case, parts=spec.parts),
             "ตามจากรุ่น F1 ว่าโตหรือไม่ ให้เมล็ดหรือไม่ แล้วรุ่น F2 แข็งแรงหรือไม่",
             "วิวัฒนาการของประชากร", "ภาพลูกผสมสี่ภาพ A ถึง D")
+
+
+YOUNG_DNA_STEMS = {
+    "slip": "ภาพเทียบลำดับเบสช่วงเดียวกันของต้นแม่กับต้นลูกสี่แบบ ภาพใดคือต้นโคลนที่เกิดมิวเทชันเฉพาะที่หนึ่งเบส",
+    "clone": "ภาพเทียบลำดับเบสช่วงเดียวกันของต้นแม่กับต้นลูกสี่แบบ ภาพใดคือต้นโคลนที่เหมือนต้นแม่ทุกเบส",
+    "gamma": "ภาพเทียบลำดับเบสช่วงเดียวกันของต้นแม่กับต้นลูกสี่แบบ ภาพใดเป็นผลของรังสีแกมมา ที่ทำให้ดีเอ็นเอขาดหายไปช่วงหนึ่ง",
+    "added": "ภาพเทียบลำดับเบสช่วงเดียวกันของต้นแม่กับต้นลูกสี่แบบ ภาพใดมีเบสแทรกเพิ่มเข้ามา",
+}
+
+
+@question_type("biology.posn2562_q91", display_name={"th": "มิวเทชันในสิ่งมีชีวิตโคลน"},
+               level=LEVEL, subject=SUBJECT, topic="ลักษณะที่นอกเหนือกฎของเมนเดล")
+class ParentAndYoungStrips(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(YOUNG_DNA_PANELS), rng.choice(tuple(YOUNG_DNA_STEMS))
+        return _panel(
+            91, YOUNG_DNA_STEMS[case], spec, q91.solve(case=case, parts=spec.parts),
+            "เทียบทีละเบสจากซ้ายไปขวา ดูว่าเหมือน เปลี่ยน หาย หรือเพิ่ม",
+            "ลักษณะที่นอกเหนือกฎของเมนเดล", "ภาพลำดับเบสสี่ภาพ A ถึง D")
+
+
+SET_STEMS = {
+    "same": "ภาพแสดงชุดโครโมโซมในเซลล์ใบของพืชสี่ต้น ภาพใดคือเททระพลอยด์ที่เกิดภายในสปีชีส์เดียวกัน",
+    "joined": "ภาพแสดงชุดโครโมโซมในเซลล์ใบของพืชสี่ต้น ภาพใดคือพอลิพลอยด์ที่เกิดจากการผสมข้ามสปีชีส์",
+    "three": "ภาพแสดงชุดโครโมโซมในเซลล์ใบของพืชสี่ต้น ภาพใดคือทริพลอยด์ซึ่งมักเป็นหมัน เช่น แตงโมไร้เมล็ด",
+    "plain": "ภาพแสดงชุดโครโมโซมในเซลล์ใบของพืชสี่ต้น ภาพใดคือดิพลอยด์",
+}
+
+
+@question_type("biology.posn2562_q92", display_name={"th": "พอลิพลอยดี"},
+               level=LEVEL, subject=SUBJECT, topic="การแบ่งเซลล์")
+class ChromosomeSetsInFourPlants(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SET_PANELS), rng.choice(tuple(SET_STEMS))
+        return _panel(
+            92, SET_STEMS[case], spec, q92.solve(case=case, parts=spec.parts),
+            "นับจำนวนแท่งที่ยาวเท่ากันในหนึ่งแถว แล้วดูว่ามีกี่สี",
+            "การแบ่งเซลล์", "ภาพชุดโครโมโซมสี่ภาพ A ถึง D")
+
+
+SENDER_STEMS = {
+    "front": "ภาพแสดงต่อมไร้ท่อบริเวณศีรษะและคอ พร้อมภาพขยายต่อมใต้สมอง หมายเลขใดหลั่งเอ็นดอร์ฟิน",
+    "back": "ภาพแสดงต่อมไร้ท่อบริเวณศีรษะและคอ พร้อมภาพขยายต่อมใต้สมอง หมายเลขใดปล่อยออกซิโทซินเข้าสู่เลือด",
+    "pineal": "ภาพแสดงต่อมไร้ท่อบริเวณศีรษะและคอ พร้อมภาพขยายต่อมใต้สมอง หมายเลขใดหลั่งเมลาโทนิน",
+    "thyroid": "ภาพแสดงต่อมไร้ท่อบริเวณศีรษะและคอ พร้อมภาพขยายต่อมใต้สมอง หมายเลขใดหลั่งแคลซิโทนิน",
+}
+
+
+@question_type("biology.posn2562_q93", display_name={"th": "แหล่งสร้างฮอร์โมนบริเวณศีรษะและคอ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class FourMessengerGlands(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SENDER_PLATES), rng.choice(tuple(SENDER_STEMS))
+        return _numbered(
+            93, SENDER_STEMS[case], spec, q93.solve(case=case, parts=spec.parts),
+            "ต่อมใต้สมองส่วนหน้าหันไปทางใบหน้า ต่อมไพเนียลอยู่ลึกด้านหลังสมอง ต่อมไทรอยด์อยู่ที่คอ",
+            "ระบบต่อมไร้ท่อ", "ภาพต่อมไร้ท่อที่ศีรษะและคอ มีหมายเลข 1 ถึง 4")
+
+
+WAITING_SPOT_STEMS = {
+    "surface": "ภาพแสดงตัวรับสี่แห่งของเซลล์เป้าหมาย หมายเลขใดคือตัวรับของฮอร์โมนพอลิเปปไทด์",
+    "fluid": "ภาพแสดงตัวรับสี่แห่งของเซลล์เป้าหมาย หมายเลขใดคือตัวรับที่อยู่ในไซโทซอล",
+    "nucleus": "ภาพแสดงตัวรับสี่แห่งของเซลล์เป้าหมาย หมายเลขใดคือตัวรับที่จับอยู่กับดีเอ็นเอในนิวเคลียส",
+    "gate": "ภาพแสดงตัวรับสี่แห่งของเซลล์เป้าหมาย หมายเลขใดคือตัวรับที่เปิดช่องให้ไอออนผ่าน",
+}
+
+
+@question_type("biology.posn2562_q94", display_name={"th": "ตำแหน่งของตัวรับฮอร์โมน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class WhereTheReceptorWaits(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WAITING_PLATES), rng.choice(tuple(WAITING_SPOT_STEMS))
+        return _numbered(
+            94, WAITING_SPOT_STEMS[case], spec, q94.solve(case=case, parts=spec.parts),
+            "สารที่ละลายในไขมันผ่านเยื่อหุ้มเซลล์ได้ ส่วนพอลิเปปไทด์ผ่านไม่ได้",
+            "ระบบต่อมไร้ท่อ", "ภาพเซลล์เป้าหมาย มีหมายเลข 1 ถึง 4")
+
+
+GULLET_STEMS = {
+    "behind": "ภาพแสดงอาหารเคลื่อนลงหลอดอาหาร พร้อมภาพขยายกล้ามเนื้อเรียบที่ผนัง หมายเลขใดกล้ามเนื้อวงกำลังหดตัวเพื่อดันอาหาร",
+    "ahead": "ภาพแสดงอาหารเคลื่อนลงหลอดอาหาร พร้อมภาพขยายกล้ามเนื้อเรียบที่ผนัง หมายเลขใดกล้ามเนื้อวงคลายตัวเพื่อรับอาหาร",
+    "gate": "ภาพแสดงอาหารเคลื่อนลงหลอดอาหาร พร้อมภาพขยายกล้ามเนื้อเรียบที่ผนัง หมายเลขใดคือกล้ามเนื้อหูรูด",
+    "store": "ภาพแสดงอาหารเคลื่อนลงหลอดอาหาร พร้อมภาพขยายกล้ามเนื้อเรียบที่ผนัง หมายเลขใดคือกระเพาะอาหาร",
+}
+
+
+@question_type("biology.posn2562_q95", display_name={"th": "เพอริสทัลซิสของหลอดอาหาร"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบย่อยอาหาร")
+class FoodDownTheGullet(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GULLET_PLATES), rng.choice(tuple(GULLET_STEMS))
+        return _numbered(
+            95, GULLET_STEMS[case], spec, q95.solve(case=case, parts=spec.parts),
+            "ท่อแคบลงตรงที่กล้ามเนื้อวงหดตัว อาหารอยู่ใต้ตำแหน่งนั้น",
+            "ระบบย่อยอาหาร", "ภาพหลอดอาหารและกระเพาะอาหาร มีหมายเลข 1 ถึง 4")
+
+
+EVENING_STEMS = {
+    "usual": "ภาพแสดงระดับน้ำตาลในเลือดของคนสี่คน ตั้งแต่ 18.00 น. ถึง 06.00 น. ภาพใดคือคนปกติที่กินอาหารมื้อเดียวเวลา 18.00 น.",
+    "diabetes": "ภาพแสดงระดับน้ำตาลในเลือดของคนสี่คน ตั้งแต่ 18.00 น. ถึง 06.00 น. ภาพใดคือผู้ป่วยเบาหวาน",
+    "snack": "ภาพแสดงระดับน้ำตาลในเลือดของคนสี่คน ตั้งแต่ 18.00 น. ถึง 06.00 น. ภาพใดคือคนปกติที่กินอาหารอีกครั้งตอนเที่ยงคืน",
+    "no_supper": "ภาพแสดงระดับน้ำตาลในเลือดของคนสี่คน ตั้งแต่ 18.00 น. ถึง 06.00 น. ภาพใดคือคนที่ไม่ได้กินอาหารเย็น",
+}
+
+
+@question_type("biology.posn2562_q96", display_name={"th": "กราฟน้ำตาลในเลือด"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class SugarThroughTheNight(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(EVENING_PANELS), rng.choice(tuple(EVENING_STEMS))
+        return _panel(
+            96, EVENING_STEMS[case], spec, q96.solve(case=case, parts=spec.parts),
+            "ดูยอดกราฟ จำนวนครั้งที่ขึ้น และระดับเมื่อเช้า แถบสีเขียวคือช่วงปกติ",
+            "ระบบต่อมไร้ท่อ", "ภาพกราฟน้ำตาลในเลือดสี่ภาพ A ถึง D")
+
+
+SUGAR_MAP_STEMS = {
+    "muscle": "ภาพแสดงเส้นทางของน้ำตาลหลังมื้ออาหาร หมายเลขใดคือกล้ามเนื้อซึ่งรับน้ำตาลเข้าเซลล์ เพราะอินซูลิน",
+    "pancreas": "ภาพแสดงเส้นทางของน้ำตาลหลังมื้ออาหาร หมายเลขใดหลั่งอินซูลิน",
+    "liver": "ภาพแสดงเส้นทางของน้ำตาลหลังมื้ออาหาร หมายเลขใดคือตับซึ่งเก็บน้ำตาลเป็นไกลโคเจน",
+    "gut": "ภาพแสดงเส้นทางของน้ำตาลหลังมื้ออาหาร หมายเลขใดดูดซึมน้ำตาลจากอาหารเข้าสู่เลือด",
+}
+
+
+@question_type("biology.posn2562_q97", display_name={"th": "การทำงานของอินซูลิน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class SugarAfterAMeal(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SUGAR_MAP_PLATES), rng.choice(tuple(SUGAR_MAP_STEMS))
+        return _numbered(
+            97, SUGAR_MAP_STEMS[case], spec, q97.solve(case=case, parts=spec.parts),
+            "ดูทิศลูกศร เข้าหรือออกจากหลอดเลือด และดูว่าลูกกุญแจสีน้ำเงินมาจากที่ใด",
+            "ระบบต่อมไร้ท่อ", "ภาพลำไส้ ตับอ่อน กล้ามเนื้อ และตับ มีหมายเลข 1 ถึง 4")
+
+
+POSE_STEMS = {
+    "reach": "ภาพแสดงกล้ามเนื้อแขนในสี่ท่า (ต้นแขน: ไบเซ็ปส์อยู่บน ไตรเซ็ปส์อยู่ล่าง) ภาพใดไตรเซ็ปส์และกล้ามเนื้อเหยียดนิ้วหดตัว",
+    "curl": "ภาพแสดงกล้ามเนื้อแขนในสี่ท่า (ต้นแขน: ไบเซ็ปส์อยู่บน ไตรเซ็ปส์อยู่ล่าง) ภาพใดไบเซ็ปส์และกล้ามเนื้องอนิ้วหดตัว",
+    "stop": "ภาพแสดงกล้ามเนื้อแขนในสี่ท่า (ต้นแขน: ไบเซ็ปส์อยู่บน ไตรเซ็ปส์อยู่ล่าง) ภาพใดไบเซ็ปส์และกล้ามเนื้อเหยียดนิ้วหดตัว",
+    "punch": "ภาพแสดงกล้ามเนื้อแขนในสี่ท่า (ต้นแขน: ไบเซ็ปส์อยู่บน ไตรเซ็ปส์อยู่ล่าง) ภาพใดไตรเซ็ปส์และกล้ามเนื้องอนิ้วหดตัว",
+}
+
+
+@question_type("biology.posn2562_q98", display_name={"th": "กล้ามเนื้อแขนทำงานตรงข้ามกัน"},
+               level=LEVEL, subject=SUBJECT, topic="การเคลื่อนที่ของสิ่งมีชีวิต")
+class FourArmPoses(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(POSE_PANELS), rng.choice(tuple(POSE_STEMS))
+        return _panel(
+            98, POSE_STEMS[case], spec, q98.solve(case=case, parts=spec.parts),
+            "ข้อศอกงอเพราะไบเซ็ปส์หด เหยียดเพราะไตรเซ็ปส์หด มือกำเพราะกล้ามเนื้องอนิ้วหด",
+            "การเคลื่อนที่ของสิ่งมีชีวิต", "ภาพแขนสี่ท่า A ถึง D")
+
+
+ANSWER_STEMS = {
+    "tail": "ภาพแสดงผลของไทรอกซินต่ออวัยวะต่างๆ ในลูกอ๊อดตัวเดียวกัน หมายเลขใดเซลล์ตอบสนองด้วยการตายของเซลล์ จนอวัยวะหดหายไป",
+    "leg": "ภาพแสดงผลของไทรอกซินต่ออวัยวะต่างๆ ในลูกอ๊อดตัวเดียวกัน หมายเลขใดเซลล์แบ่งตัวและสร้างกระดูกเพื่อใช้กระโดด",
+    "gut": "ภาพแสดงผลของไทรอกซินต่ออวัยวะต่างๆ ในลูกอ๊อดตัวเดียวกัน หมายเลขใดสั้นลงเมื่อเปลี่ยนจากกินพืชเป็นกินสัตว์",
+    "lung": "ภาพแสดงผลของไทรอกซินต่ออวัยวะต่างๆ ในลูกอ๊อดตัวเดียวกัน หมายเลขใดเจริญขึ้นเพื่อหายใจในอากาศ",
+}
+
+
+@question_type("biology.posn2562_q99", display_name={"th": "ฮอร์โมนเดียวแต่ตอบสนองต่างกัน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class ThyroxineInOneTadpole(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ANSWER_PLATES), rng.choice(tuple(ANSWER_STEMS))
+        return _numbered(
+            99, ANSWER_STEMS[case], spec, q99.solve(case=case, parts=spec.parts),
+            "คิดว่ากบเต็มวัยต่างจากลูกอ๊อดอย่างไรในแต่ละอวัยวะ",
+            "ระบบต่อมไร้ท่อ", "ภาพลูกอ๊อดผ่าให้เห็นอวัยวะ มีหมายเลข 1 ถึง 4")
+
+
+WORM_STEMS = {
+    "thin": "ภาพแสดงไส้เดือนดินกำลังเคลื่อนที่ พร้อมภาพผ่าสองบริเวณ หมายเลขใดกล้ามเนื้อวงหดตัว และกล้ามเนื้อตามยาวคลายตัว",
+    "thick": "ภาพแสดงไส้เดือนดินกำลังเคลื่อนที่ พร้อมภาพผ่าสองบริเวณ หมายเลขใดกล้ามเนื้อตามยาวหดตัว และกล้ามเนื้อวงคลายตัว",
+    "bristle": "ภาพแสดงไส้เดือนดินกำลังเคลื่อนที่ พร้อมภาพผ่าสองบริเวณ หมายเลขใดคือเดือยซึ่งใช้ยึดดิน",
+    "fluid": "ภาพแสดงไส้เดือนดินกำลังเคลื่อนที่ พร้อมภาพผ่าสองบริเวณ หมายเลขใดคือของเหลวในช่องลำตัว ซึ่งทำหน้าที่เป็นโครงร่าง",
+}
+
+
+@question_type("biology.posn2562_q100", display_name={"th": "การเคลื่อนที่ของไส้เดือนดิน"},
+               level=LEVEL, subject=SUBJECT, topic="การเคลื่อนที่ของสิ่งมีชีวิต")
+class WormOnTheMove(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WORM_PLATES), rng.choice(tuple(WORM_STEMS))
+        return _numbered(
+            100, WORM_STEMS[case], spec, q100.solve(case=case, parts=spec.parts),
+            "กล้ามเนื้อวงหดทำให้ปล้องผอมและยาว กล้ามเนื้อตามยาวหดทำให้ปล้องอ้วนและสั้น",
+            "การเคลื่อนที่ของสิ่งมีชีวิต", "ภาพไส้เดือนดินกำลังเคลื่อนที่ มีหมายเลข 1 ถึง 4")

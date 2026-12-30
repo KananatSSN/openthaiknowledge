@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.follow_the_sugar_after_a_meal.procedure",
+      "kind": "procedure",
+      "title": "การทำงานของอินซูลิน",
+      "statement": "อินซูลินจากตับอ่อนทำให้กล้ามเนื้อและเนื้อเยื่อไขมันรับน้ำตาลจากเลือด และทำให้ตับเก็บน้ำตาลเป็นไกลโคเจน",
+      "steps": [
+        "หาต้นทางของอินซูลิน",
+        "ตามลูกศรน้ำตาล",
+        "บอกหน้าที่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 97
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q97"
+      ],
+      "note": "The liver takes sugar in without insulin's doors, but insulin makes it store more."
+    }
+  ]
+}

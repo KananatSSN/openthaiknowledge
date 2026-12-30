@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import crawler_diagrams as crawler
+from otk.sets._support import messenger_diagrams as messenger
 from otk.sets._support import punnett_diagrams as punnett
 from otk.sets._support import hybrid_diagrams as hybrid
 from otk.sets._support import taiga_diagrams as taiga
@@ -1177,6 +1179,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (hybrid.SLOT_PANELS, "hybrid_pictures:make_allele_slots_in_a_cell"),
     (hybrid.SPIKE_PANELS, "hybrid_pictures:make_flower_spike_families"),
     (hybrid.HYBRID_PANELS, "hybrid_pictures:make_fate_of_a_hybrid_plant"),
+    # DNA strips, chromosome sets, the gullet, arm poses and a crawling worm: crawler_pictures.py
+    (crawler.YOUNG_DNA_PANELS, "crawler_pictures:make_parent_and_young_strips"),
+    (crawler.SET_PANELS, "crawler_pictures:make_chromosome_sets_in_four_plants"),
+    (crawler.GULLET_PLATES, "crawler_pictures:make_food_down_the_gullet"),
+    (crawler.POSE_PANELS, "crawler_pictures:make_four_arm_poses"),
+    (crawler.WORM_PLATES, "crawler_pictures:make_worm_on_the_move"),
+    # glands of head and neck, waiting receptors, blood sugar, and one tadpole's answers: messenger_pictures.py
+    (messenger.SENDER_PLATES, "messenger_pictures:make_four_messenger_glands"),
+    (messenger.WAITING_PLATES, "messenger_pictures:make_where_the_receptor_waits"),
+    (messenger.EVENING_PANELS, "messenger_pictures:make_sugar_through_the_night"),
+    (messenger.SUGAR_MAP_PLATES, "messenger_pictures:make_sugar_after_a_meal"),
+    (messenger.ANSWER_PLATES, "messenger_pictures:make_thyroxine_in_one_tadpole"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2562 bank — in progress, 90/100 (2026-12-30)
+### Biology POSN 2562 bank — complete, 2026-12-30
 
 - Branch: `digest/posn2562-biology`, here and in the bank repository, started from `digest/posn2564-biology`.
-- Questions 1–90 are done; next is wave 10, questions 91–100.
+- **100/100 complete:** solvers, generators and knowledge units, each solver with an independent check. The paper has no printed key, so every answer is worked out here.
 - `docs/for_admin/sheet_digestion_biology2562.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - The PDF has 21 pages, a text layer that drops some letters, and no answer key; every question is read from rendered pages.
 - Plates come in 8 balanced orders, as for 2564.
@@ -4653,3 +4653,9 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Questions 81-90: chances of eggs and pollen, four skulls, crosses worked gene by gene, children of two flowers, allele slots, spike lengths and hybrid fates.
 - Q90: ง is arguable (sterile hybrids are common in plants too). Q88 assumes diploids.
 - Tests: 34,500 + 494 + 221 passed; Ruff clean.
+
+### 2026-12-30 — POSN 2562 biology, wave 10 (questions 91–100)
+
+- Questions 91-100: DNA of young plants, chromosome sets, glands and receptors, the gullet, blood sugar, arm muscles, thyroxine in a tadpole and a crawling worm. All 100 questions are done.
+- Answers that need a teacher: Q12 (length impossible), Q17, Q34 and Q46 (more than one choice fits), Q41 (no row fits exactly), Q90 (arguable), Q96 (unit misprint).
+- Tests: 34,583 + 544 + 231 passed; Ruff clean.

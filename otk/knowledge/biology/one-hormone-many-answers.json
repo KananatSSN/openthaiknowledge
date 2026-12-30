@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.one_hormone_many_answers.procedure",
+      "kind": "procedure",
+      "title": "ฮอร์โมนเดียวแต่ตอบสนองต่างกัน",
+      "statement": "ไทรอกซินชนิดเดียวกันทำให้หางหดหาย ขาเจริญ ลำไส้สั้นลง และปอดเจริญ เพราะเซลล์เป้าหมายมีตัวรับและกลไกตอบสนองต่างกัน",
+      "steps": [
+        "หาอวัยวะ",
+        "นึกถึงกบเต็มวัย",
+        "จับคู่การเปลี่ยนแปลง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 99
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q99"
+      ],
+      "note": "Thyroxine's receptors sit in the nucleus in all four organs; their types and partners differ."
+    }
+  ]
+}

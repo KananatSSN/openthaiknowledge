@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบย่อยอาหาร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.squeeze_behind_rest_ahead.procedure",
+      "kind": "procedure",
+      "title": "เพอริสทัลซิสของหลอดอาหาร",
+      "statement": "เพอริสทัลซิสคือการหดตัวของกล้ามเนื้อวงด้านหลังอาหารและคลายตัวด้านหน้า โดยอาศัยกล้ามเนื้อเรียบเป็นหลัก",
+      "steps": [
+        "หาก้อนอาหาร",
+        "ดูความกว้างของท่อ",
+        "บอกสภาพกล้ามเนื้อ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 95
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q95"
+      ],
+      "note": "The top third of a human gullet has striped muscle; the lower part is smooth."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแบ่งเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.count_the_sets.procedure",
+      "kind": "procedure",
+      "title": "พอลิพลอยดี",
+      "statement": "พอลิพลอยดีเกิดจากไมโอซิสผิดปกติจนได้เซลล์สืบพันธุ์ที่โครโมโซมไม่ลดจำนวน พบในพืชมากกว่าในสัตว์",
+      "steps": [
+        "นับแท่งในแถว",
+        "ดูสี",
+        "บอกชนิด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 92
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q92"
+      ],
+      "note": "Claim ข, that most arise within one species, is a school simplification."
+    }
+  ]
+}
