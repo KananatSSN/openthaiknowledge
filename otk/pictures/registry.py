@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import giraffe_diagrams as giraffe
+from otk.sets._support import plasma_diagrams as plasma
 from otk.sets._support import helix_diagrams as helix
 from otk.sets._support import snapdragon_diagrams as snapdragon
 from otk.sets._support import sulphur_diagrams as sulphur
@@ -1317,6 +1319,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (snapdragon.PETAL_PANELS, "snapdragon_pictures:make_sixteen_flowers_from_a_cross"),
     (snapdragon.LIMB_PANELS, "snapdragon_pictures:make_limbs_with_and_without_shared_bones"),
     (snapdragon.DRIFT_PANELS, "snapdragon_pictures:make_beetles_before_and_after"),
+    # POSN 2561 biology Q91-Q99: giraffe_pictures.py
+    (giraffe.IDEA_PANELS, "giraffe_pictures:make_darwins_giraffes"),
+    (giraffe.POOL_PANELS, "giraffe_pictures:make_hundred_people_and_one_gene"),
+    (giraffe.GAS_PANELS, "giraffe_pictures:make_how_four_animals_take_in_oxygen"),
+    (giraffe.LOOP_PANELS, "giraffe_pictures:make_four_ways_blood_moves"),
+    (giraffe.GUT_PANELS, "giraffe_pictures:make_four_simple_guts"),
+    # POSN 2561 biology Q94-Q100: plasma_pictures.py
+    (plasma.SAC_PLATES, "plasma_pictures:make_bird_and_human_breathing"),
+    (plasma.MAKER_PLATES, "plasma_pictures:make_unborn_child_and_its_organs"),
+    (plasma.FLUID_PANELS, "plasma_pictures:make_four_fluids_of_the_body"),
+    (plasma.RH_PANELS, "plasma_pictures:make_mother_and_unborn_child_blood"),
+    (plasma.MUCUS_PANELS, "plasma_pictures:make_stomach_lining_in_four_people"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

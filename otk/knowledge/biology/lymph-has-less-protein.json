@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบน้ำเหลือง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.lymph_has_less_protein.procedure",
+      "kind": "procedure",
+      "title": "น้ำเหลืองและพลาสมา",
+      "statement": "โปรตีนโมเลกุลใหญ่ผ่านผนังหลอดเลือดฝอยได้น้อย น้ำเหลืองจึงมีโปรตีนน้อยกว่าพลาสมา ส่วนยูเรียและแร่ธาตุใกล้เคียงกัน",
+      "steps": [
+        "มองหาเม็ดเลือดแดง",
+        "เทียบโปรตีน",
+        "บอกชื่อ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 97
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q97"
+      ],
+      "note": "Lymph protein varies by organ; that from the liver is much richer. White cells are left out."
+    }
+  ]
+}

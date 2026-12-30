@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import giraffe_diagrams as giraffe
+from otk.sets._support import plasma_diagrams as plasma
 from otk.sets._support import helix_diagrams as helix
 from otk.sets._support import snapdragon_diagrams as snapdragon
 from otk.sets._support import sulphur_diagrams as sulphur
@@ -29,7 +31,7 @@ from otk.sets._support import cilium_diagrams as cilium
 from otk.sets._support import refuel_diagrams as refuel
 from otk.sets.biology.olympiad import posn2561 as sets
 
-NUMBERS = tuple(range(1, 91))
+NUMBERS = tuple(range(1, 101))
 FAMILIES = (cilium.AIRWAY_PLATES, cilium.EVENT_PANELS, cilium.PILE_PANELS,
             cilium.POLLEN_PANELS, cilium.LINE_PLATES, refuel.FUEL_PLATES,
             refuel.STEP_PANELS, refuel.ROAD_PLATES, refuel.BLOCK_PANELS,
@@ -65,7 +67,11 @@ FAMILIES = (cilium.AIRWAY_PLATES, cilium.EVENT_PANELS, cilium.PILE_PANELS,
             helix.RABBIT_PANELS, helix.STRAND_PLATES, helix.CODON_PANELS,
             helix.ENZYME_PANELS, helix.TUBE_PANELS, snapdragon.GAMETE_PANELS,
             snapdragon.SQUARE_PANELS, snapdragon.PETAL_PANELS, snapdragon.LIMB_PANELS,
-            snapdragon.DRIFT_PANELS)
+            snapdragon.DRIFT_PANELS,
+            giraffe.IDEA_PANELS, giraffe.POOL_PANELS, giraffe.GAS_PANELS,
+            giraffe.LOOP_PANELS, giraffe.GUT_PANELS, plasma.SAC_PLATES,
+            plasma.MAKER_PLATES, plasma.FLUID_PANELS, plasma.RH_PANELS,
+            plasma.MUCUS_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.AIRWAY_STEMS, 2: sets.EVENT_STEMS, 3: sets.FUEL_STEMS,
@@ -103,7 +109,11 @@ PANEL_STEMS = {1: sets.AIRWAY_STEMS, 2: sets.EVENT_STEMS, 3: sets.FUEL_STEMS,
                81: sets.GAMETE_STEMS, 82: sets.SQUARE_STEMS, 83: sets.PETAL_STEMS,
                84: sets.RABBIT_STEMS, 85: sets.STRAND_STEMS, 86: sets.CODON_STEMS,
                87: sets.ENZYME_STEMS, 88: sets.TUBE_STEMS, 89: sets.LIMB_STEMS,
-               90: sets.DRIFT_STEMS}
+               90: sets.DRIFT_STEMS,
+               91: sets.IDEA_STEMS, 92: sets.POOL_STEMS, 93: sets.GAS_STEMS,
+               94: sets.SAC_STEMS, 95: sets.LOOP_STEMS, 96: sets.MAKER_STEMS,
+               97: sets.FLUID_STEMS, 98: sets.RH_STEMS, 99: sets.GUT_STEMS,
+               100: sets.MUCUS_STEMS}
 
 
 def solver(n):
@@ -459,3 +469,36 @@ def test_the_helix_and_snapdragon_plates_draw_what_the_solvers_say():
     assert solver(88).FACTS == helix.TUBES
     assert solver(89).FACTS == snapdragon.LIMBS
     assert solver(90).FACTS == snapdragon.CHANGES
+    assert shown(91) == "slip"  # ข
+    assert shown(92) == "half"  # ข
+    assert shown(93) == "earthworm"  # ก
+    assert shown(94) == "bird_sac"  # ง
+    assert shown(95) == "open"  # ข
+    assert shown(96) == "kidney"  # ก
+    assert shown(97) == "lymph"  # ง
+    assert shown(98) == "second"  # ค
+    assert shown(99) == "tube"  # ง
+    assert shown(100) == "steroid"  # ค
+    assert solver(91).paper() == ["ข"]
+    assert solver(92).paper() == ["ข"]
+    assert solver(93).paper() == ["ก"]
+    assert solver(94).paper() == ["ง"]
+    assert solver(95).paper() == ["ข"]
+    assert solver(96).paper() == ["ก"]
+    assert solver(97).paper() == ["ง"]
+    assert solver(98).paper() == ["ค"]
+    assert solver(99).paper() == ["ง"]
+    assert solver(100).paper() == ["ค"]
+
+
+def test_the_giraffe_and_plasma_plates_draw_what_the_solvers_say():
+    assert solver(91).FACTS == giraffe.IDEAS
+    assert solver(92).FACTS == giraffe.POOLS
+    assert solver(93).FACTS == giraffe.BREATHERS
+    assert solver(94).FACTS == plasma.AIRWAYS
+    assert solver(95).FACTS == giraffe.LOOPS
+    assert solver(96).FACTS == plasma.MAKERS
+    assert solver(97).FACTS == plasma.FLUIDS
+    assert solver(98).FACTS == plasma.RHESUS
+    assert solver(99).FACTS == giraffe.GUTS
+    assert solver(100).FACTS == plasma.LININGS

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "วิวัฒนาการ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.darwin_lacked_the_source_of_variation.procedure",
+      "kind": "procedure",
+      "title": "ทฤษฎีการคัดเลือกโดยธรรมชาติ",
+      "statement": "ดาร์วินอธิบายการคัดเลือกโดยธรรมชาติได้ แต่ไม่ทราบว่าความแปรผันทางพันธุกรรมเกิดขึ้นและถ่ายทอดอย่างไร",
+      "steps": [
+        "เรียงแนวคิด",
+        "นึกถึงความรู้ในสมัยนั้น",
+        "หาส่วนที่ขาด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 91
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q91"
+      ],
+      "note": "One letter changing neck length is a simplification; many genes shape it."
+    }
+  ]
+}

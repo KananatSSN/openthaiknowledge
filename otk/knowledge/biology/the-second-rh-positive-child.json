@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบภูมิคุ้มกัน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.the_second_rh_positive_child.procedure",
+      "kind": "procedure",
+      "title": "หมู่เลือด Rh ของแม่และลูก",
+      "statement": "แม่ Rh− ที่เคยมีลูก Rh+ สร้างแอนติบอดีซึ่งผ่านรกไปทำลายเม็ดเลือดแดงของลูก Rh+ คนต่อมา",
+      "steps": [
+        "ดู Rh ของแม่",
+        "ดู Rh ของลูก",
+        "ดูลำดับลูก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 98
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q98"
+      ],
+      "note": "The mother is taken to have had an earlier Rh-positive child and no preventive injection where child 2 is Rh-positive."
+    }
+  ]
+}

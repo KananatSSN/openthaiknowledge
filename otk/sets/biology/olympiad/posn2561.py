@@ -59,6 +59,12 @@ from otk.sets._support.helix_diagrams import (
 from otk.sets._support.snapdragon_diagrams import (
     DRIFT_PANELS, GAMETE_PANELS, LIMB_PANELS, PETAL_PANELS, SQUARE_PANELS,
 )
+from otk.sets._support.giraffe_diagrams import (
+    GAS_PANELS, GUT_PANELS, IDEA_PANELS, LOOP_PANELS, POOL_PANELS,
+)
+from otk.sets._support.plasma_diagrams import (
+    FLUID_PANELS, MAKER_PLATES, MUCUS_PANELS, RH_PANELS, SAC_PLATES,
+)
 from otk.sheets.posn2561_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -69,6 +75,7 @@ from otk.sheets.posn2561_biology import (
     q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
     q71, q72, q73, q74, q75, q76, q77, q78, q79, q80,
     q81, q82, q83, q84, q85, q86, q87, q88, q89, q90,
+    q91, q92, q93, q94, q95, q96, q97, q98, q99, q100,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1821,3 +1828,193 @@ class BeetlesBeforeAndAfter(_Base):
             90, DRIFT_STEMS[case], spec, q90.solve(case=case, parts=spec.parts),
             "ถามว่าใครรอดหรือใครเข้ามา และสีของด้วงมีผลหรือไม่",
             "วิวัฒนาการ", "ภาพประชากรด้วงก่อนและหลัง A ถึง D")
+
+
+IDEA_STEMS = {
+    "unknown": "ภาพแสดงแนวคิดเรื่องวิวัฒนาการของยีราฟ ภาพใดเป็นสิ่งที่ดาร์วินยังอธิบายไม่ได้",
+    "crowd": "ภาพแสดงแนวคิดเรื่องวิวัฒนาการของยีราฟ ภาพใดแสดงว่ามีลูกมาก แต่รอดเพียงบางส่วน",
+    "reach": "ภาพแสดงแนวคิดเรื่องวิวัฒนาการของยีราฟ ภาพใดแสดงว่าลักษณะที่เหมาะสมได้เปรียบในการหาอาหาร",
+    "kept": "ภาพแสดงแนวคิดเรื่องวิวัฒนาการของยีราฟ ภาพใดแสดงว่าลักษณะที่เหมาะสมพบมากขึ้น เมื่อเวลาผ่านไป",
+}
+
+
+@question_type("biology.posn2561_q91", display_name={"th": "ทฤษฎีการคัดเลือกโดยธรรมชาติ"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการ")
+class DarwinsGiraffes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(IDEA_PANELS), rng.choice(tuple(IDEA_STEMS))
+        return _panel(
+            91, IDEA_STEMS[case], spec, q91.solve(case=case, parts=spec.parts),
+            "คิดว่าความรู้ใดเกิดขึ้นหลังสมัยของดาร์วิน",
+            "วิวัฒนาการ", "ภาพแนวคิดเรื่องยีราฟ A ถึง D")
+
+
+POOL_STEMS = {
+    "half": "ภาพแสดงประชากรที่อยู่ในสมดุลฮาร์ดี-ไวน์เบิร์ก กลุ่มละ 100 คน ภาพใดมีความถี่ของแอลลีล a เท่ากับ 0.5",
+    "third": "ภาพแสดงประชากรที่อยู่ในสมดุลฮาร์ดี-ไวน์เบิร์ก กลุ่มละ 100 คน ภาพใดมีความถี่ของแอลลีล a เท่ากับ 0.3",
+    "fifth": "ภาพแสดงประชากรที่อยู่ในสมดุลฮาร์ดี-ไวน์เบิร์ก กลุ่มละ 100 คน ภาพใดมีความถี่ของแอลลีล a เท่ากับ 0.2",
+    "tenth": "ภาพแสดงประชากรที่อยู่ในสมดุลฮาร์ดี-ไวน์เบิร์ก กลุ่มละ 100 คน ภาพใดมีความถี่ของแอลลีล a เท่ากับ 0.1",
+}
+
+
+@question_type("biology.posn2561_q92", display_name={"th": "สมดุลฮาร์ดี-ไวน์เบิร์ก"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการ")
+class HundredPeopleOneGene(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(POOL_PANELS), rng.choice(tuple(POOL_STEMS))
+        return _panel(
+            92, POOL_STEMS[case], spec, q92.solve(case=case, parts=spec.parts),
+            "นับคนที่เป็น aa แล้วถอดรากที่สองของสัดส่วนนั้น",
+            "วิวัฒนาการ", "ภาพคน 100 คน สี่กลุ่ม A ถึง D")
+
+
+GAS_STEMS = {
+    "skin_blood": "ภาพแสดงการรับออกซิเจนของสัตว์สี่ชนิด ภาพใดรับออกซิเจนผ่านผิวหนัง แล้วใช้เลือดลำเลียง",
+    "skin_only": "ภาพแสดงการรับออกซิเจนของสัตว์สี่ชนิด ภาพใดรับออกซิเจนผ่านผิวลำตัว โดยไม่มีระบบหมุนเวียนเลือด",
+    "gills": "ภาพแสดงการรับออกซิเจนของสัตว์สี่ชนิด ภาพใดรับออกซิเจนที่เหงือก",
+    "tubes": "ภาพแสดงการรับออกซิเจนของสัตว์สี่ชนิด ภาพใดส่งออกซิเจนถึงเซลล์โดยตรงด้วยท่อลม",
+}
+
+
+@question_type("biology.posn2561_q93", display_name={"th": "การแลกเปลี่ยนแก๊สของสัตว์"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบหายใจ")
+class AnimalsTakingInOxygen(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GAS_PANELS), rng.choice(tuple(GAS_STEMS))
+        return _panel(
+            93, GAS_STEMS[case], spec, q93.solve(case=case, parts=spec.parts),
+            "ดูว่าลูกศรชี้เข้าที่ใด แล้วดูว่าในตัวมีเส้นเลือดหรือไม่",
+            "ระบบหายใจ", "ภาพการรับออกซิเจนของสัตว์ A ถึง D")
+
+
+SAC_STEMS = {
+    "bird_sac": "ภาพแสดงระบบหายใจของนกและของคน หมายเลขใดคือถุงลมของนก ซึ่งไม่ใช่ที่แลกเปลี่ยนแก๊ส",
+    "bird_lung": "ภาพแสดงระบบหายใจของนกและของคน หมายเลขใดคือที่แลกเปลี่ยนแก๊สของนก",
+    "windpipe": "ภาพแสดงระบบหายใจของนกและของคน หมายเลขใดคือทางผ่านของอากาศในคน ซึ่งไม่แลกเปลี่ยนแก๊ส",
+    "alveolus": "ภาพแสดงระบบหายใจของนกและของคน หมายเลขใดคือที่แลกเปลี่ยนแก๊สของคน",
+}
+
+
+@question_type("biology.posn2561_q94", display_name={"th": "ถุงลมของนกและของคน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบหายใจ")
+class BirdAndHumanBreathing(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SAC_PLATES), rng.choice(tuple(SAC_STEMS))
+        return _numbered(
+            94, SAC_STEMS[case], spec, q94.solve(case=case, parts=spec.parts),
+            "ถุงลมของนกอยู่นอกปอด ส่วนถุงลมของคนอยู่ปลายแขนงหลอดลมในปอด",
+            "ระบบหายใจ", "ภาพระบบหายใจของนกและคน มีหมายเลข 1 ถึง 4")
+
+
+LOOP_STEMS = {
+    "open": "ภาพแสดงแบบจำลองการลำเลียงในสัตว์สี่แบบ ภาพใดมีเลือดสัมผัสกับเซลล์โดยตรง เช่น ตั๊กแตนและกุ้ง",
+    "single": "ภาพแสดงแบบจำลองการลำเลียงในสัตว์สี่แบบ ภาพใดเป็นวงจรปิดที่เลือดผ่านหัวใจครั้งเดียวต่อรอบ",
+    "double": "ภาพแสดงแบบจำลองการลำเลียงในสัตว์สี่แบบ ภาพใดเป็นวงจรปิดที่เลือดผ่านหัวใจสองครั้งต่อรอบ",
+    "none": "ภาพแสดงแบบจำลองการลำเลียงในสัตว์สี่แบบ ภาพใดไม่มีเลือด แต่ใช้การแพร่จากช่องกลางลำตัว",
+}
+
+
+@question_type("biology.posn2561_q95", display_name={"th": "ระบบหมุนเวียนเลือดแบบเปิดและปิด"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบหมุนเวียนเลือด")
+class WaysBloodMoves(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LOOP_PANELS), rng.choice(tuple(LOOP_STEMS))
+        return _panel(
+            95, LOOP_STEMS[case], spec, q95.solve(case=case, parts=spec.parts),
+            "ดูว่าปลายหลอดเลือดเปิดออก หรือต่อกันเป็นวง",
+            "ระบบหมุนเวียนเลือด", "ภาพการลำเลียงในสัตว์ A ถึง D")
+
+
+MAKER_STEMS = {
+    "never": "ภาพแสดงทารกในครรภ์ช่วงกลางการตั้งครรภ์ หมายเลขใดไม่ได้สร้างเม็ดเลือดแดง",
+    "chief": "ภาพแสดงทารกในครรภ์ช่วงกลางการตั้งครรภ์ หมายเลขใดเป็นแหล่งสร้างเม็ดเลือดแดงหลักในช่วงกลาง",
+    "life": "ภาพแสดงทารกในครรภ์ช่วงกลางการตั้งครรภ์ หมายเลขใดสร้างเม็ดเลือดแดงต่อไปตลอดชีวิต",
+    "helper": "ภาพแสดงทารกในครรภ์ช่วงกลางการตั้งครรภ์ หมายเลขใดคือม้าม ซึ่งช่วยสร้างเม็ดเลือดแดงเพียงระยะหนึ่ง",
+}
+
+
+@question_type("biology.posn2561_q96", display_name={"th": "แหล่งสร้างเม็ดเลือดแดงก่อนเกิด"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบหมุนเวียนเลือด")
+class UnbornBloodMakers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MAKER_PLATES), rng.choice(tuple(MAKER_STEMS))
+        return _numbered(
+            96, MAKER_STEMS[case], spec, q96.solve(case=case, parts=spec.parts),
+            "ดูรูปร่างและตำแหน่งของอวัยวะ ไตมีรูปคล้ายเมล็ดถั่ว",
+            "ระบบหมุนเวียนเลือด", "ภาพทารกในครรภ์ มีหมายเลข 1 ถึง 4")
+
+
+FLUID_STEMS = {
+    "lymph": "ภาพแสดงของเหลวในร่างกายสี่ชนิดเมื่อขยายดู ภาพใดคือน้ำเหลือง ซึ่งมีโปรตีนน้อยกว่าพลาสมา",
+    "plasma": "ภาพแสดงของเหลวในร่างกายสี่ชนิดเมื่อขยายดู ภาพใดคือพลาสมา",
+    "blood": "ภาพแสดงของเหลวในร่างกายสี่ชนิดเมื่อขยายดู ภาพใดคือเลือดที่ยังไม่แยกเซลล์ออก",
+    "filtrate": "ภาพแสดงของเหลวในร่างกายสี่ชนิดเมื่อขยายดู ภาพใดคือของเหลวที่กรองผ่านโกลเมอรูลัส ซึ่งแทบไม่มีโปรตีน",
+}
+
+
+@question_type("biology.posn2561_q97", display_name={"th": "น้ำเหลืองและพลาสมา"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบน้ำเหลือง")
+class FluidsOfTheBody(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FLUID_PANELS), rng.choice(tuple(FLUID_STEMS))
+        return _panel(
+            97, FLUID_STEMS[case], spec, q97.solve(case=case, parts=spec.parts),
+            "ดูว่ามีเม็ดเลือดแดงหรือไม่ แล้วเทียบจำนวนโปรตีน",
+            "ระบบน้ำเหลือง", "ภาพของเหลวสี่ชนิด A ถึง D")
+
+
+RH_STEMS = {
+    "harmed": "ภาพแสดงเลือดของแม่และของลูกในครรภ์สี่คู่ ภาพใดลูกมีโอกาสเกิดอีริโทรบลาสโทซิสฟีทาลิสสูง",
+    "first": "ภาพแสดงเลือดของแม่และของลูกในครรภ์สี่คู่ ภาพใดแม่ Rh− มีลูก Rh+ เป็นคนแรก ลูกจึงมักปลอดภัย",
+    "reverse": "ภาพแสดงเลือดของแม่และของลูกในครรภ์สี่คู่ ภาพใดแม่ไม่สร้างแอนติบอดีต่อ Rh เพราะเลือดแม่มีโปรตีน Rh อยู่แล้ว",
+    "match": "ภาพแสดงเลือดของแม่และของลูกในครรภ์สี่คู่ ภาพใดทั้งแม่และลูกไม่มีโปรตีน Rh",
+}
+
+
+@question_type("biology.posn2561_q98", display_name={"th": "หมู่เลือด Rh ของแม่และลูก"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบภูมิคุ้มกัน")
+class MotherAndUnbornChild(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(RH_PANELS), rng.choice(tuple(RH_STEMS))
+        return _panel(
+            98, RH_STEMS[case], spec, q98.solve(case=case, parts=spec.parts),
+            "ดูโปรตีน Rh บนเม็ดเลือดแดงของทั้งสองฝ่าย แล้วดูลำดับลูก",
+            "ระบบภูมิคุ้มกัน", "ภาพเลือดแม่และลูกสี่คู่ A ถึง D")
+
+
+GUT_STEMS = {
+    "tube": "ภาพแสดงทางเดินอาหารสีส้มของสัตว์สี่ชนิด ภาพใดมีปากและทวารหนัก แต่ทางเดินอาหารไม่แยกเป็นส่วน ๆ",
+    "parts": "ภาพแสดงทางเดินอาหารสีส้มของสัตว์สี่ชนิด ภาพใดแยกเป็นส่วน ๆ เพื่อทำหน้าที่เฉพาะ",
+    "branches": "ภาพแสดงทางเดินอาหารสีส้มของสัตว์สี่ชนิด ภาพใดมีช่องเปิดเดียวและแตกแขนง",
+    "sac": "ภาพแสดงทางเดินอาหารสีส้มของสัตว์สี่ชนิด ภาพใดเป็นถุงที่มีช่องเปิดเดียว",
+}
+
+
+@question_type("biology.posn2561_q99", display_name={"th": "ทางเดินอาหารของสัตว์ไม่มีกระดูกสันหลัง"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบย่อยอาหาร")
+class SimpleGuts(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GUT_PANELS), rng.choice(tuple(GUT_STEMS))
+        return _panel(
+            99, GUT_STEMS[case], spec, q99.solve(case=case, parts=spec.parts),
+            "นับช่องเปิด แล้วดูว่าท่อมีส่วนที่พองหรือต่างกันหรือไม่",
+            "ระบบย่อยอาหาร", "ภาพทางเดินอาหารของสัตว์ A ถึง D")
+
+
+MUCUS_STEMS = {
+    "steroid": "ภาพแสดงเยื่อบุกระเพาะอาหารของคนสี่คน ภาพใดคือผลของยาสเตอรอยด์ ซึ่งลดการสร้างเมือก",
+    "healthy": "ภาพแสดงเยื่อบุกระเพาะอาหารของคนสี่คน ภาพใดคือกระเพาะอาหารปกติ",
+    "gastrin": "ภาพแสดงเยื่อบุกระเพาะอาหารของคนสี่คน ภาพใดคือผลของฮอร์โมนแกสตรินที่มากเกินไป",
+    "blocker": "ภาพแสดงเยื่อบุกระเพาะอาหารของคนสี่คน ภาพใดคือผลของยาลดการหลั่งกรด",
+}
+
+
+@question_type("biology.posn2561_q100", display_name={"th": "เมือกและกรดในกระเพาะอาหาร"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบย่อยอาหาร")
+class StomachLinings(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MUCUS_PANELS), rng.choice(tuple(MUCUS_STEMS))
+        return _panel(
+            100, MUCUS_STEMS[case], spec, q100.solve(case=case, parts=spec.parts),
+            "เทียบความหนาของชั้นเมือกก่อน แล้วเทียบจำนวนกรด",
+            "ระบบย่อยอาหาร", "ภาพเยื่อบุกระเพาะอาหาร A ถึง D")

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหมุนเวียนเลือด",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.open_vessels_bathe_the_cells.procedure",
+      "kind": "procedure",
+      "title": "ระบบหมุนเวียนเลือดแบบเปิดและปิด",
+      "statement": "ระบบหมุนเวียนเลือดแบบเปิดมีเลือดไหลออกจากหลอดเลือดไปสัมผัสเซลล์โดยตรง พบในแมลง กุ้ง ปู และหอยส่วนใหญ่",
+      "steps": [
+        "ตามหลอดเลือด",
+        "ดูว่าปลายเปิดหรือไม่",
+        "นับวงจร"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 95
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q95"
+      ],
+      "note": "Red blood in the open path is for easy reading; insect blood is not red."
+    }
+  ]
+}

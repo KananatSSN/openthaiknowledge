@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบย่อยอาหาร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.a_gut_without_separate_parts.procedure",
+      "kind": "procedure",
+      "title": "ทางเดินอาหารของสัตว์ไม่มีกระดูกสันหลัง",
+      "statement": "หนอนตัวกลมมีทางเดินอาหารเป็นท่อตรงจากปากถึงทวารหนัก ไม่แยกเป็นส่วน ๆ ต่างจากไส้เดือนดิน กุ้ง และแมลง",
+      "steps": [
+        "นับช่องเปิด",
+        "ดูรูปท่อ",
+        "หาส่วนพิเศษ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 99
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q99"
+      ],
+      "note": "A roundworm does have a muscular throat, which school books pass over."
+    }
+  ]
+}

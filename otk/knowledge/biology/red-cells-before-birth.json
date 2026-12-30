@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหมุนเวียนเลือด",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.red_cells_before_birth.procedure",
+      "kind": "procedure",
+      "title": "แหล่งสร้างเม็ดเลือดแดงก่อนเกิด",
+      "statement": "ก่อนเกิด เม็ดเลือดแดงสร้างที่ถุงไข่แดง ตับ ม้าม และไขกระดูกตามลำดับ ส่วนไตไม่ได้สร้าง",
+      "steps": [
+        "หาอวัยวะ",
+        "นึกช่วงเวลา",
+        "แยกอวัยวะที่ไม่เกี่ยว"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 96
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q96"
+      ],
+      "note": "The kidney's hormone later tells the marrow to make red cells. Organs are drawn larger than life."
+    }
+  ]
+}

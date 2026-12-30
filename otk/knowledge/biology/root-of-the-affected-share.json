@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "วิวัฒนาการ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.root_of_the_affected_share.procedure",
+      "kind": "procedure",
+      "title": "สมดุลฮาร์ดี-ไวน์เบิร์ก",
+      "statement": "ในสมดุลฮาร์ดี-ไวน์เบิร์ก สัดส่วนผู้ป่วยคือ q² จึงหา q ได้จากรากที่สอง และพาหะมี 2pq",
+      "steps": [
+        "หาสัดส่วน aa",
+        "ถอดรากที่สอง",
+        "คำนวณ 2pq"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 92
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q92"
+      ],
+      "note": "The exact answer to the paper is 2,469."
+    }
+  ]
+}

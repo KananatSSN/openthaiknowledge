@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหายใจ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.skin_with_or_without_blood.procedure",
+      "kind": "procedure",
+      "title": "การแลกเปลี่ยนแก๊สของสัตว์",
+      "statement": "ไส้เดือนดินและพลานาเรียแลกเปลี่ยนแก๊สผ่านผิวลำตัว แต่มีเพียงไส้เดือนดินที่ใช้เลือดลำเลียงแก๊ส",
+      "steps": [
+        "หาผิวแลกเปลี่ยน",
+        "มองหาเลือด",
+        "เทียบสัตว์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 93
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q93"
+      ],
+      "note": "Animals are not drawn to one scale."
+    }
+  ]
+}

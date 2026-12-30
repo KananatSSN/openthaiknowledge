@@ -4971,6 +4971,16 @@ SCIENCE_POSN_BIOLOGY_KEYS = frozenset({
     "biology.posn2561_q88",
     "biology.posn2561_q89",
     "biology.posn2561_q90",
+    "biology.posn2561_q91",
+    "biology.posn2561_q92",
+    "biology.posn2561_q93",
+    "biology.posn2561_q94",
+    "biology.posn2561_q95",
+    "biology.posn2561_q96",
+    "biology.posn2561_q97",
+    "biology.posn2561_q98",
+    "biology.posn2561_q99",
+    "biology.posn2561_q100",
 })
 SCIENCE_PLACEMENTS.update({
     "biology.posn2560_q01": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "โครงสร้างของเซลล์", "outside_scope"),
@@ -5813,6 +5823,16 @@ SCIENCE_PLACEMENTS.update({
     "biology.posn2561_q88": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สารพันธุกรรมและเทคโนโลยีทางดีเอ็นเอ", "outside_scope"),
     "biology.posn2561_q89": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "วิวัฒนาการ", "outside_scope"),
     "biology.posn2561_q90": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "วิวัฒนาการ", "outside_scope"),
+    "biology.posn2561_q91": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "วิวัฒนาการ", "outside_scope"),
+    "biology.posn2561_q92": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "วิวัฒนาการ", "outside_scope"),
+    "biology.posn2561_q93": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบหายใจ", "outside_scope"),
+    "biology.posn2561_q94": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบหายใจ", "outside_scope"),
+    "biology.posn2561_q95": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบหมุนเวียนเลือด", "outside_scope"),
+    "biology.posn2561_q96": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบหมุนเวียนเลือด", "outside_scope"),
+    "biology.posn2561_q97": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบน้ำเหลือง", "outside_scope"),
+    "biology.posn2561_q98": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบภูมิคุ้มกัน", "outside_scope"),
+    "biology.posn2561_q99": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบย่อยอาหาร", "outside_scope"),
+    "biology.posn2561_q100": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบย่อยอาหาร", "outside_scope"),
 })
 
 # Reviewed waves of the POSN 2560–2562 chemistry papers; school indicators

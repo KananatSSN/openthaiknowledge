@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหายใจ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.two_kinds_of_air_sac.procedure",
+      "kind": "procedure",
+      "title": "ถุงลมของนกและของคน",
+      "statement": "ถุงลมของนกเก็บและดันอากาศผ่านปอดแต่ไม่แลกเปลี่ยนแก๊ส ส่วนถุงลมปอดของคนเป็นที่แลกเปลี่ยนแก๊ส",
+      "steps": [
+        "แยกนกกับคน",
+        "หาผิวที่มีเลือดมาก",
+        "เทียบหน้าที่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 94
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q94"
+      ],
+      "note": "Only some of the bird's nine or so sacs are drawn, and human sacs are far too large."
+    }
+  ]
+}

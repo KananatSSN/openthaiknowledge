@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบย่อยอาหาร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.steroids_thin_the_mucus.procedure",
+      "kind": "procedure",
+      "title": "เมือกและกรดในกระเพาะอาหาร",
+      "statement": "ยาสเตอรอยด์ลดการสร้างพรอสตาแกลนดิน เมือกที่ปกป้องกระเพาะอาหารจึงลดลงและเสี่ยงต่อการเกิดแผล",
+      "steps": [
+        "เทียบชั้นเมือก",
+        "เทียบกรด",
+        "หาสาเหตุ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 100
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q100"
+      ],
+      "note": "Follows what is taught in school; ask a doctor about real medicines."
+    }
+  ]
+}
