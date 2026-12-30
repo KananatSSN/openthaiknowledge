@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเจริญของเอ็มบริโอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.the_stage_that_settles.procedure",
+      "kind": "procedure",
+      "title": "ระยะเอ็มบริโอที่ฝังตัว",
+      "statement": "หลังปฏิสนธิ ไซโกตแบ่งเป็นมอรูลาในประมาณวันที่ 4 และเป็นบลาสโทซิสต์ในประมาณวันที่ 5–6 แล้วเริ่มฝังตัวในผนังมดลูกราววันที่ 6–7",
+      "steps": [
+        "นับเซลล์",
+        "ดูช่องว่างภายใน",
+        "ระบุระยะ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 66
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q66"
+      ],
+      "note": "The blastocyst leaves its clear coat before settling. The fetus is not to scale."
+    }
+  ]
+}

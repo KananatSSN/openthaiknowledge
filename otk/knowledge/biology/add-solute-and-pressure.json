@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.add_solute_and_pressure.procedure",
+      "kind": "procedure",
+      "title": "ศักย์น้ำของเซลล์พืช",
+      "statement": "ศักย์น้ำเท่ากับศักย์ของตัวละลายบวกศักย์แรงดัน น้ำบริสุทธิ์มีค่าเป็นศูนย์ เซลล์เต่งมีแรงดันเป็นบวกจึงมีศักย์น้ำสูงกว่าเซลล์เหี่ยวที่มีตัวละลายเท่ากัน",
+      "steps": [
+        "อ่าน Ψs",
+        "อ่าน Ψp",
+        "บวกกันแล้วเปรียบเทียบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 63
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q63"
+      ],
+      "note": "A shrinking cell also gets more concentrated; the plate keeps the solute part equal."
+    }
+  ]
+}

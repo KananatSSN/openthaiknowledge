@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแบ่งเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.bands_from_one_testis_cell.procedure",
+      "kind": "procedure",
+      "title": "แถบ DNA ของเซลล์ในอัณฑะ",
+      "statement": "หลังจำลอง DNA เซลล์มีแอลลีลละสองชุด ไมโอซิส I แยกฮอมอโลกัสโครโมโซมจึงเหลือแอลลีลเดียวสองชุด ไมโอซิส II แยกโครมาทิดเหลือหนึ่งชุด โอโอไซต์ที่พร้อมปฏิสนธิอยู่ในไมโอซิส II",
+      "steps": [
+        "นับจำนวนแถบ",
+        "ดูความหนา",
+        "ระบุระยะ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 64
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q64"
+      ],
+      "note": "Crossing over between the gene and the centromere is ignored, as in the paper."
+    }
+  ]
+}

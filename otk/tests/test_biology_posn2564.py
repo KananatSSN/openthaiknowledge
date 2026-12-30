@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import sieve_diagrams as sieve
+from otk.sets._support import zona_diagrams as zona
 from otk.sets._support import phloem_diagrams as phloem
 from otk.sets._support import stroma_diagrams as stroma
 from otk.sets._support import chimera_diagrams as chimera
@@ -23,7 +25,7 @@ from otk.sets._support import assay_diagrams as assay
 from otk.sets._support import bristle_diagrams as bristle
 from otk.sets.biology.olympiad import posn2564 as sets
 
-NUMBERS = tuple(range(1, 61))
+NUMBERS = tuple(range(1, 71))
 FAMILIES = (assay.SORTED_PLATES, assay.TUBE_PANELS, assay.LANE_PLATES,
             assay.SPROUT_PANELS, assay.RESULT_PANELS, bristle.SECTION_PANELS,
             bristle.CHAIN_PANELS, bristle.GIANT_PANELS, bristle.KIND_PANELS,
@@ -47,7 +49,11 @@ FAMILIES = (assay.SORTED_PLATES, assay.TUBE_PANELS, assay.LANE_PLATES,
             phloem.CUT_PANELS, phloem.LEAF_PANELS, phloem.GROWTH_PANELS,
             phloem.CURVE_PANELS, phloem.WOOD_PLATES, stroma.PLASMID_PANELS,
             stroma.COPY_PANELS, stroma.LIGHT_PLATES, stroma.CYCLE_PLATES,
-            stroma.SUGAR_PANELS)
+            stroma.SUGAR_PANELS,
+            sieve.BAST_PLATES, sieve.FLOW_PANELS, sieve.PSI_PANELS,
+            sieve.LANE_PANELS, sieve.SIGNAL_PANELS, zona.AGE_PANELS,
+            zona.SPERM_PLATES, zona.COAT_PLATES, zona.LAYER_PLATES,
+            zona.SAC_PLATES)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.SORTED_STEMS, 2: sets.TUBE_STEMS, 3: sets.SECTION_STEMS,
@@ -73,7 +79,11 @@ PANEL_STEMS = {1: sets.SORTED_STEMS, 2: sets.TUBE_STEMS, 3: sets.SECTION_STEMS,
                51: sets.PLASMID_STEMS, 52: sets.COPY_STEMS, 53: sets.CUT_STEMS,
                54: sets.LEAF_STEMS, 55: sets.GROWTH_STEMS, 56: sets.LIGHT_STEMS,
                57: sets.CYCLE_STEMS, 58: sets.SUGAR_STEMS, 59: sets.WARMING_STEMS,
-               60: sets.WOOD_STEMS}
+               60: sets.WOOD_STEMS,
+               61: sets.BAST_STEMS, 62: sets.FLOW_STEMS, 63: sets.PSI_STEMS,
+               64: sets.LANE_STEMS, 65: sets.SIGNAL_STEMS, 66: sets.AGE_STEMS,
+               67: sets.PART_OF_SPERM_STEMS, 68: sets.COAT_STEMS, 69: sets.LAYER_STEMS,
+               70: sets.SAC_STEMS}
 
 
 def solver(n):
@@ -330,3 +340,36 @@ def test_the_phloem_and_stroma_plates_draw_what_the_solvers_say():
     assert solver(58).FACTS == stroma.SUGARS
     assert solver(59).FACTS == phloem.CURVES
     assert solver(60).FACTS == phloem.WOOD
+    assert shown(61) == "fibre"  # ข
+    assert shown(62) == "spring"  # ก
+    assert shown(63) == "firm"  # ค
+    assert shown(64) == "primary"  # ง
+    assert shown(65) == "hcg"  # ข
+    assert shown(66) == "blastocyst"  # ข
+    assert shown(67) == "nucleus"  # ง
+    assert shown(68) == "zona"  # ก
+    assert shown(69) == "rod"  # ข
+    assert shown(70) == "chorion"  # ก
+    assert solver(61).paper() == ["ข"]
+    assert solver(62).paper() == ["ก"]
+    assert solver(63).paper() == ["ค"]
+    assert solver(64).paper() == ["ง"]
+    assert solver(65).paper() == ["ข"]
+    assert solver(66).paper() == ["ข"]
+    assert solver(67).paper() == ["ง"]
+    assert solver(68).paper() == ["ก"]
+    assert solver(69).paper() == ["ข"]
+    assert solver(70).paper() == ["ก"]
+
+
+def test_the_sieve_and_zona_plates_draw_what_the_solvers_say():
+    assert solver(61).FACTS == sieve.BAST
+    assert solver(62).FACTS == sieve.FLOWS
+    assert solver(63).FACTS == sieve.WATERS
+    assert solver(64).FACTS == sieve.LANES
+    assert solver(65).FACTS == sieve.SIGNALS
+    assert solver(66).FACTS == zona.AGES
+    assert solver(67).FACTS == zona.SPERM
+    assert solver(68).FACTS == zona.COATS
+    assert solver(69).FACTS == zona.LAYERS
+    assert solver(70).FACTS == zona.SACS

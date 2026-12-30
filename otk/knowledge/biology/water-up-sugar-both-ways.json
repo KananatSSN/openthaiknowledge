@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.water_up_sugar_both_ways.procedure",
+      "kind": "procedure",
+      "title": "การลำเลียงน้ำและอาหารในพืช",
+      "statement": "น้ำลำเลียงขึ้นในเวสเซลและเทรคีดซึ่งเป็นเซลล์ไม่มีชีวิต อาหารลำเลียงในหลอดตะแกรงซึ่งมีชีวิต จากแหล่งสร้างหรือแหล่งสะสมไปยังแหล่งใช้ จึงขึ้นหรือลงก็ได้",
+      "steps": [
+        "ดูสีลูกศร",
+        "ดูทิศ",
+        "หาแรงขับ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 62
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q62"
+      ],
+      "note": "Real pipes are far thinner than the arrows."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์และฮอร์โมน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.the_embryo_saves_the_yellow_body.procedure",
+      "kind": "procedure",
+      "title": "ฮอร์โมนกับคอร์ปัสลูเทียม",
+      "statement": "เอ็มบริโอที่ฝังตัวสร้าง hCG กระตุ้นคอร์ปัสลูเทียมให้สร้างโพรเจสเทอโรนต่อ FSH กระตุ้นฟอลลิเคิล อีสโทรเจนทำให้เยื่อบุมดลูกหนาขึ้น และ LH ทำให้ไข่ตก",
+      "steps": [
+        "หาแหล่งสร้าง",
+        "หาอวัยวะเป้าหมาย",
+        "ดูผล"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 65
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q65"
+      ],
+      "note": "Organs are schematic and not to one scale."
+    }
+  ]
+}

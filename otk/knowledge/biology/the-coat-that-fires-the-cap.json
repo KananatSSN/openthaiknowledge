@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์และฮอร์โมน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.the_coat_that_fires_the_cap.procedure",
+      "kind": "procedure",
+      "title": "สิ่งที่ห่อหุ้มเซลล์ไข่",
+      "statement": "ไกลโคโปรตีนในโซนาเพลลูซิดาจับกับสเปิร์มและชักนำปฏิกิริยาอะโครโซม เอนไซม์จึงเปิดทางให้สเปิร์มเข้าถึงเซลล์ไข่ ส่วนโพลาร์บอดีเหลือจากไมโอซิส",
+      "steps": [
+        "หาชั้นที่ล้อมไข่",
+        "หาเซลล์เล็ก",
+        "ระบุช่องว่าง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 68
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q68"
+      ],
+      "note": "Recent work finds many sperm react earlier; the school-book answer is the clear coat."
+    }
+  ]
+}

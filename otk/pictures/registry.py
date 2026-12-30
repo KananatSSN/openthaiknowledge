@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import sieve_diagrams as sieve
+from otk.sets._support import zona_diagrams as zona
 from otk.sets._support import phloem_diagrams as phloem
 from otk.sets._support import stroma_diagrams as stroma
 from otk.sets._support import chimera_diagrams as chimera
@@ -995,6 +997,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (stroma.LIGHT_PLATES, "stroma_pictures:make_water_splitting"),
     (stroma.CYCLE_PLATES, "stroma_pictures:make_calvin_products"),
     (stroma.SUGAR_PANELS, "stroma_pictures:make_sugar_in_the_sieve"),
+    # food tissue, flows, water potential, a sperm gel and cycle signals: sieve_pictures.py
+    (sieve.BAST_PLATES, "sieve_pictures:make_food_pipe_tissue"),
+    (sieve.FLOW_PANELS, "sieve_pictures:make_up_and_down_pipes"),
+    (sieve.PSI_PANELS, "sieve_pictures:make_water_potential_steps"),
+    (sieve.LANE_PANELS, "sieve_pictures:make_sperm_gel_lanes"),
+    (sieve.SIGNAL_PANELS, "sieve_pictures:make_four_cycle_signals"),
+    # embryo ages, a sperm, an egg's coats, a tadpole and a chick's sacs: zona_pictures.py
+    (zona.AGE_PANELS, "zona_pictures:make_human_embryo_ages"),
+    (zona.SPERM_PLATES, "zona_pictures:make_four_parts_of_a_sperm"),
+    (zona.COAT_PLATES, "zona_pictures:make_egg_coats"),
+    (zona.LAYER_PLATES, "zona_pictures:make_frog_layers"),
+    (zona.SAC_PLATES, "zona_pictures:make_four_chick_sacs"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

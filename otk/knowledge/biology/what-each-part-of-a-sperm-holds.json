@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์และฮอร์โมน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_each_part_of_a_sperm_holds.procedure",
+      "kind": "procedure",
+      "title": "ส่วนประกอบของสเปิร์ม",
+      "statement": "อะโครโซมมีเอนไซม์สลายโซนาเพลลูซิดา นิวเคลียสมีเฮเทอโรโครมาทินที่ขดแน่น ส่วนกลางมีไมโทคอนเดรีย และหางมีไมโครทิวบูลแบบ 9 + 2",
+      "steps": [
+        "ไล่จากหัวไปหาง",
+        "ดูโครงสร้าง",
+        "บอกหน้าที่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 67
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q67"
+      ],
+      "note": "The head is drawn large beside the tail."
+    }
+  ]
+}

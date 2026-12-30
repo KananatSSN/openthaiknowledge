@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเจริญของเอ็มบริโอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.four_sacs_round_a_chick.procedure",
+      "kind": "procedure",
+      "title": "เยื่อหุ้มเอ็มบริโอ",
+      "statement": "คอเรียนเป็นเยื่อนอกสุดทำหน้าที่แลกเปลี่ยนแก๊ส แอมเนียนบรรจุน้ำคร่ำป้องกันเอ็มบริโอ แอลแลนทอยส์เก็บของเสีย และถุงไข่แดงเก็บอาหาร",
+      "steps": [
+        "หาเอ็มบริโอ",
+        "หาเยื่อที่ล้อม",
+        "ไล่ออกไปด้านนอก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 70
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q70"
+      ],
+      "note": "ข is arguable, since the allantois lines the plate at B; D is plainly the chorion."
+    }
+  ]
+}

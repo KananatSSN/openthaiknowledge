@@ -41,6 +41,12 @@ from otk.sets._support.phloem_diagrams import (
 from otk.sets._support.stroma_diagrams import (
     COPY_PANELS, CYCLE_PLATES, LIGHT_PLATES, PLASMID_PANELS, SUGAR_PANELS,
 )
+from otk.sets._support.sieve_diagrams import (
+    BAST_PLATES, FLOW_PANELS, LANE_PANELS, SIGNAL_PANELS, PSI_PANELS,
+)
+from otk.sets._support.zona_diagrams import (
+    AGE_PANELS, COAT_PLATES, LAYER_PLATES, SAC_PLATES, SPERM_PLATES,
+)
 from otk.sheets.posn2564_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -48,6 +54,7 @@ from otk.sheets.posn2564_biology import (
     q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
     q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
     q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
+    q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1230,3 +1237,193 @@ class WaterPipeWalls(_Base):
             60, WOOD_STEMS[case], spec, q60.solve(case=case, parts=spec.parts),
             "เวสเซลกว้าง เทรคีดปลายเรียว ไฟเบอร์ผนังหนามาก พาเรงคิมามีนิวเคลียส",
             "เนื้อเยื่อพืช", "ภาพเนื้อเยื่อลำเลียงน้ำ มีหมายเลข 1 ถึง 4")
+
+
+BAST_STEMS = {
+    "dead": "ภาพแสดงเซลล์ในเนื้อเยื่อลำเลียงอาหาร หมายเลขใดเป็นเซลล์ที่ไม่มีชีวิตเมื่อเจริญเต็มที่",
+    "sugar": "ภาพแสดงเซลล์ในเนื้อเยื่อลำเลียงอาหาร หมายเลขใดคือเซลล์หลอดตะแกรงที่ลำเลียงน้ำตาล",
+    "helper": "ภาพแสดงเซลล์ในเนื้อเยื่อลำเลียงอาหาร หมายเลขใดคือเซลล์คอมพาเนียน",
+    "store": "ภาพแสดงเซลล์ในเนื้อเยื่อลำเลียงอาหาร หมายเลขใดคือเซลล์พาเรงคิมาที่สะสมอาหาร",
+}
+
+
+@question_type("biology.posn2564_q61", display_name={"th": "เซลล์ในโฟลเอ็ม"},
+               level=LEVEL, subject=SUBJECT, topic="เนื้อเยื่อพืช")
+class FoodPipeTissue(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BAST_PLATES), rng.choice(tuple(BAST_STEMS))
+        return _numbered(
+            61, BAST_STEMS[case], spec, q61.solve(case=case, parts=spec.parts),
+            "หลอดตะแกรงมีแผ่นตะแกรงคั่น เซลล์คอมพาเนียนอยู่ชิดกันและมีนิวเคลียสใหญ่",
+            "เนื้อเยื่อพืช", "ภาพเนื้อเยื่อลำเลียงอาหาร มีหมายเลข 1 ถึง 4")
+
+
+FLOW_STEMS = {
+    "spring": "ภาพแสดงการลำเลียงในพืชสี่ภาวะ ภาพใดลำเลียงน้ำตาลขึ้นสู่ยอดที่กำลังผลิใบ",
+    "pull": "ภาพแสดงการลำเลียงในพืชสี่ภาวะ ภาพใดน้ำขึ้นสู่ยอดด้วยแรงดึงจากการคายน้ำ",
+    "push": "ภาพแสดงการลำเลียงในพืชสี่ภาวะ ภาพใดน้ำขึ้นด้วยแรงดันรากและเกิดหยดน้ำที่ขอบใบ",
+    "summer": "ภาพแสดงการลำเลียงในพืชสี่ภาวะ ภาพใดลำเลียงน้ำตาลจากใบลงสู่ราก",
+}
+
+
+@question_type("biology.posn2564_q62", display_name={"th": "การลำเลียงน้ำและอาหารในพืช"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงของพืช")
+class UpAndDownPipes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FLOW_PANELS), rng.choice(tuple(FLOW_STEMS))
+        return _panel(
+            62, FLOW_STEMS[case], spec, q62.solve(case=case, parts=spec.parts),
+            "สีของลูกศรบอกว่าเป็นน้ำหรือน้ำตาล ดูทิศทางและช่วงเวลา",
+            "การลำเลียงของพืช", "ภาพการลำเลียงในพืชสี่ภาวะ A ถึง D")
+
+
+PSI_STEMS = {
+    "firm": "ภาพแสดงค่าศักย์ของตัวละลาย (Ψs) และศักย์แรงดัน (Ψp) ของน้ำสี่แห่ง ภาพใดมีศักย์น้ำ −0.2 เมกะพาสคัล",
+    "limp": "ภาพแสดงค่าศักย์ของตัวละลาย (Ψs) และศักย์แรงดัน (Ψp) ของน้ำสี่แห่ง ภาพใดมีศักย์น้ำ −0.8 เมกะพาสคัล",
+    "highest": "ภาพแสดงค่าศักย์ของตัวละลาย (Ψs) และศักย์แรงดัน (Ψp) ของน้ำสี่แห่ง ภาพใดมีศักย์น้ำสูงที่สุด",
+    "lowest": "ภาพแสดงค่าศักย์ของตัวละลาย (Ψs) และศักย์แรงดัน (Ψp) ของน้ำสี่แห่ง ภาพใดมีศักย์น้ำต่ำที่สุด",
+}
+
+
+@question_type("biology.posn2564_q63", display_name={"th": "ศักย์น้ำของเซลล์พืช"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงของพืช")
+class WaterPotentialSteps(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PSI_PANELS), rng.choice(tuple(PSI_STEMS))
+        return _panel(
+            63, PSI_STEMS[case], spec, q63.solve(case=case, parts=spec.parts),
+            "ศักย์น้ำ Ψ = Ψs + Ψp น้ำไหลจากที่ศักย์สูงไปที่ศักย์ต่ำ",
+            "การลำเลียงของพืช", "ภาพน้ำและเซลล์สี่แห่ง A ถึง D")
+
+
+LANE_STEMS = {
+    "primary": "ชายจีโนไทป์ Aa แอลลีล A ให้ชิ้น DNA ขนาด 1000 คู่เบส แอลลีล a ให้ขนาด 500 คู่เบส ภาพแสดงแถบ DNA จากเซลล์อัณฑะสี่เซลล์ ภาพใดคือสเปอร์มาโทไซต์ระยะแรก",
+    "secondary": "ชายจีโนไทป์ Aa แอลลีล A ให้ชิ้น DNA ขนาด 1000 คู่เบส แอลลีล a ให้ขนาด 500 คู่เบส ภาพแสดงแถบ DNA จากเซลล์อัณฑะสี่เซลล์ ภาพใดคือสเปอร์มาโทไซต์ระยะที่สอง",
+    "sperm": "ชายจีโนไทป์ Aa แอลลีล A ให้ชิ้น DNA ขนาด 1000 คู่เบส แอลลีล a ให้ขนาด 500 คู่เบส ภาพแสดงแถบ DNA จากเซลล์อัณฑะสี่เซลล์ ภาพใดคือสเปิร์ม",
+    "body": "ชายจีโนไทป์ Aa แอลลีล A ให้ชิ้น DNA ขนาด 1000 คู่เบส แอลลีล a ให้ขนาด 500 คู่เบส ภาพแสดงแถบ DNA จากเซลล์อัณฑะสี่เซลล์ ภาพใดคือสเปอร์มาโทโกเนียมก่อนจำลอง DNA",
+}
+
+
+@question_type("biology.posn2564_q64", display_name={"th": "แถบ DNA ของเซลล์ในอัณฑะ"},
+               level=LEVEL, subject=SUBJECT, topic="การแบ่งเซลล์")
+class SpermGelLanes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LANE_PANELS), rng.choice(tuple(LANE_STEMS))
+        return _panel(
+            64, LANE_STEMS[case], spec, q64.solve(case=case, parts=spec.parts),
+            "แถบหนาคือมีสองชุดหลังจำลอง DNA แถบเดียวคือแยกฮอมอโลกัสโครโมโซมแล้ว",
+            "การแบ่งเซลล์", "ภาพเจลสี่ภาพ A ถึง D")
+
+
+SIGNAL_STEMS = {
+    "hcg": "ภาพแสดงการทำงานของฮอร์โมนเพศหญิงสี่ชนิด ภาพใดคือ hCG ที่ยับยั้งการสลายของคอร์ปัสลูเทียม",
+    "fsh": "ภาพแสดงการทำงานของฮอร์โมนเพศหญิงสี่ชนิด ภาพใดคือ FSH",
+    "estrogen": "ภาพแสดงการทำงานของฮอร์โมนเพศหญิงสี่ชนิด ภาพใดคืออีสโทรเจน",
+    "lh": "ภาพแสดงการทำงานของฮอร์โมนเพศหญิงสี่ชนิด ภาพใดคือการเพิ่มขึ้นอย่างรวดเร็วของ LH",
+}
+
+
+@question_type("biology.posn2564_q65", display_name={"th": "ฮอร์โมนกับคอร์ปัสลูเทียม"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์และฮอร์โมน")
+class FourCycleSignals(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SIGNAL_PANELS), rng.choice(tuple(SIGNAL_STEMS))
+        return _panel(
+            65, SIGNAL_STEMS[case], spec, q65.solve(case=case, parts=spec.parts),
+            "ดูแหล่งสร้างทางซ้าย แล้วดูผลที่อวัยวะทางขวา",
+            "การสืบพันธุ์และฮอร์โมน", "ภาพการทำงานของฮอร์โมนสี่ชนิด A ถึง D")
+
+
+AGE_STEMS = {
+    "settles": "ภาพแสดงการเจริญของมนุษย์สี่ระยะ ภาพใดคือระยะที่เริ่มฝังตัวที่ผนังมดลูก",
+    "first": "ภาพแสดงการเจริญของมนุษย์สี่ระยะ ภาพใดคือไซโกตหลังการปฏิสนธิ",
+    "ball": "ภาพแสดงการเจริญของมนุษย์สี่ระยะ ภาพใดคือมอรูลา",
+    "late": "ภาพแสดงการเจริญของมนุษย์สี่ระยะ ภาพใดคือระยะฟีตัส",
+}
+
+
+@question_type("biology.posn2564_q66", display_name={"th": "ระยะเอ็มบริโอที่ฝังตัว"},
+               level=LEVEL, subject=SUBJECT, topic="การเจริญของเอ็มบริโอ")
+class HumanEmbryoAges(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(AGE_PANELS), rng.choice(tuple(AGE_STEMS))
+        return _panel(
+            66, AGE_STEMS[case], spec, q66.solve(case=case, parts=spec.parts),
+            "ระยะที่ฝังตัวมีช่องว่างภายในและมีกลุ่มเซลล์ด้านใน",
+            "การเจริญของเอ็มบริโอ", "ภาพการเจริญของมนุษย์สี่ระยะ A ถึง D")
+
+
+PART_OF_SPERM_STEMS = {
+    "nucleus": "ภาพแสดงสเปิร์มของมนุษย์และหางตัดขวาง หมายเลขใดมีโครมาทินที่ขดแน่นมาก",
+    "cap": "ภาพแสดงสเปิร์มของมนุษย์และหางตัดขวาง หมายเลขใดมีเอนไซม์สลายโซนาเพลลูซิดา",
+    "power": "ภาพแสดงสเปิร์มของมนุษย์และหางตัดขวาง หมายเลขใดมีเอนไซม์ไพรูเวตดีไฮโดรจีเนส",
+    "tail": "ภาพแสดงสเปิร์มของมนุษย์และหางตัดขวาง หมายเลขใดมีไมโครทิวบูลเรียงตัวแบบ 9 + 2",
+}
+
+
+@question_type("biology.posn2564_q67", display_name={"th": "ส่วนประกอบของสเปิร์ม"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์และฮอร์โมน")
+class FourPartsOfASperm(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SPERM_PLATES), rng.choice(tuple(PART_OF_SPERM_STEMS))
+        return _numbered(
+            67, PART_OF_SPERM_STEMS[case], spec, q67.solve(case=case, parts=spec.parts),
+            "ปลายหัวเป็นอะโครโซม กลางหัวเป็นนิวเคลียส ส่วนกลางมีไมโทคอนเดรีย",
+            "การสืบพันธุ์และฮอร์โมน", "ภาพสเปิร์ม มีหมายเลข 1 ถึง 4")
+
+
+COAT_STEMS = {
+    "zona": "ภาพแสดงเซลล์ไข่ของมนุษย์และสิ่งที่ล้อมรอบ หมายเลขใดชักนำให้สเปิร์มเกิดปฏิกิริยาอะโครโซม",
+    "polar": "ภาพแสดงเซลล์ไข่ของมนุษย์และสิ่งที่ล้อมรอบ หมายเลขใดคือโพลาร์บอดี",
+    "space": "ภาพแสดงเซลล์ไข่ของมนุษย์และสิ่งที่ล้อมรอบ หมายเลขใดคือช่องระหว่าง เยื่อหุ้มเซลล์ไข่กับโซนาเพลลูซิดา",
+    "egg": "ภาพแสดงเซลล์ไข่ของมนุษย์และสิ่งที่ล้อมรอบ หมายเลขใดคือไซโทพลาซึมของเซลล์ไข่",
+}
+
+
+@question_type("biology.posn2564_q68", display_name={"th": "สิ่งที่ห่อหุ้มเซลล์ไข่"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์และฮอร์โมน")
+class EggCoats(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(COAT_PLATES), rng.choice(tuple(COAT_STEMS))
+        return _numbered(
+            68, COAT_STEMS[case], spec, q68.solve(case=case, parts=spec.parts),
+            "โซนาเพลลูซิดาเป็นชั้นใสหนาที่ล้อมเซลล์ไข่",
+            "การสืบพันธุ์และฮอร์โมน", "ภาพเซลล์ไข่ มีหมายเลข 1 ถึง 4")
+
+
+LAYER_STEMS = {
+    "rod": "ภาพแสดงเอ็มบริโอกบผ่าตามยาว หมายเลขใดเจริญจากมีโซเดิร์ม",
+    "gut": "ภาพแสดงเอ็มบริโอกบผ่าตามยาว หมายเลขใดเจริญจากเอนโดเดิร์ม",
+    "tube": "ภาพแสดงเอ็มบริโอกบผ่าตามยาว หมายเลขใดจะเจริญเป็นสมองและไขสันหลัง",
+    "skin": "ภาพแสดงเอ็มบริโอกบผ่าตามยาว หมายเลขใดจะเจริญเป็นหนังกำพร้า",
+}
+
+
+@question_type("biology.posn2564_q69", display_name={"th": "เนื้อเยื่อชั้นต่าง ๆ ของเอ็มบริโอ"},
+               level=LEVEL, subject=SUBJECT, topic="การเจริญของเอ็มบริโอ")
+class FrogLayers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LAYER_PLATES), rng.choice(tuple(LAYER_STEMS))
+        return _numbered(
+            69, LAYER_STEMS[case], spec, q69.solve(case=case, parts=spec.parts),
+            "จากหลังลงไป: ผิว ท่อประสาท โนโทคอร์ด ทางเดินอาหาร",
+            "การเจริญของเอ็มบริโอ", "ภาพเอ็มบริโอกบ มีหมายเลข 1 ถึง 4")
+
+
+SAC_STEMS = {
+    "outer": "ภาพแสดงเอ็มบริโอไก่ในไข่ หมายเลขใดคือคอเรียน",
+    "waste": "ภาพแสดงเอ็มบริโอไก่ในไข่ หมายเลขใดเก็บของเสียที่มีไนโตรเจน",
+    "guard": "ภาพแสดงเอ็มบริโอไก่ในไข่ หมายเลขใดคือถุงน้ำคร่ำที่ป้องกันเอ็มบริโอ",
+    "food": "ภาพแสดงเอ็มบริโอไก่ในไข่ หมายเลขใดคือถุงไข่แดง",
+}
+
+
+@question_type("biology.posn2564_q70", display_name={"th": "เยื่อหุ้มเอ็มบริโอ"},
+               level=LEVEL, subject=SUBJECT, topic="การเจริญของเอ็มบริโอ")
+class FourChickSacs(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SAC_PLATES), rng.choice(tuple(SAC_STEMS))
+        return _numbered(
+            70, SAC_STEMS[case], spec, q70.solve(case=case, parts=spec.parts),
+            "ถุงน้ำคร่ำล้อมตัวเอ็มบริโอ คอเรียนอยู่นอกสุดใต้เปลือกไข่",
+            "การเจริญของเอ็มบริโอ", "ภาพเอ็มบริโอไก่ มีหมายเลข 1 ถึง 4")

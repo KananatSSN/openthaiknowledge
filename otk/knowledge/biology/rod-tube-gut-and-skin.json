@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเจริญของเอ็มบริโอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.rod_tube_gut_and_skin.procedure",
+      "kind": "procedure",
+      "title": "เนื้อเยื่อชั้นต่าง ๆ ของเอ็มบริโอ",
+      "statement": "โนโทคอร์ดและเซลล์เม็ดเลือดเจริญจากมีโซเดิร์ม ท่อประสาทและผิวหนังชั้นนอกเจริญจากเอกโทเดิร์ม เยื่อบุทางเดินอาหารและตับอ่อนเจริญจากเอนโดเดิร์ม",
+      "steps": [
+        "เริ่มจากด้านหลัง",
+        "เรียงชั้น",
+        "ระบุเนื้อเยื่อ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 69
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q69"
+      ],
+      "note": "Colours follow the usual code: blue, red and yellow for the three layers."
+    }
+  ]
+}

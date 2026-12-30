@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เนื้อเยื่อพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.who_is_dead_in_the_bast.procedure",
+      "kind": "procedure",
+      "title": "เซลล์ในโฟลเอ็ม",
+      "statement": "โฟลเอ็มประกอบด้วยเซลล์หลอดตะแกรง เซลล์คอมพาเนียน พาเรงคิมา และไฟเบอร์ ทุกเซลล์มีผนังปฐมภูมิ ไฟเบอร์มีผนังทุติยภูมิและไม่มีชีวิต",
+      "steps": [
+        "หาแผ่นตะแกรง",
+        "ดูนิวเคลียส",
+        "ดูความหนาของผนัง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 61
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q61"
+      ],
+      "note": "A ripe sieve tube member is alive though it has lost its nucleus."
+    }
+  ]
+}
