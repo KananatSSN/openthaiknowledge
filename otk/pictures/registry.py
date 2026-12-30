@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import sulphur_diagrams as sulphur
+from otk.sets._support import peapod_diagrams as peapod
 from otk.sets._support import lignin_diagrams as lignin
 from otk.sets._support import follicle_diagrams as follicle
 from otk.sets._support import carpel_diagrams as carpel
@@ -1289,6 +1291,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (follicle.OVARY_PANELS, "follicle_pictures:make_ovaries_of_big_and_small_litters"),
     (follicle.PLACENTA_PLATES, "follicle_pictures:make_across_the_placenta"),
     (follicle.EGG_PLATES, "follicle_pictures:make_inside_a_hen_egg_with_embryo"),
+    # POSN 2561 biology Q71-Q75: sulphur_pictures.py
+    (sulphur.COUNT_PANELS, "sulphur_pictures:make_four_ways_to_count_life"),
+    (sulphur.MAP_PANELS, "sulphur_pictures:make_nests_seen_from_above"),
+    (sulphur.TRAVEL_PANELS, "sulphur_pictures:make_how_far_four_elements_go"),
+    (sulphur.STORE_PLATES, "sulphur_pictures:make_where_sulphur_is_kept"),
+    (sulphur.SOURCE_PANELS, "sulphur_pictures:make_four_sources_of_warming_gas"),
+    # POSN 2561 biology Q76-Q80: peapod_pictures.py
+    (peapod.SIGNAL_PANELS, "peapod_pictures:make_four_signals_between_animals"),
+    (peapod.MENDEL_PANELS, "peapod_pictures:make_mendels_four_steps"),
+    (peapod.LOCUS_PANELS, "peapod_pictures:make_alleles_on_their_places"),
+    (peapod.PEA_PANELS, "peapod_pictures:make_sixteen_peas_sorted"),
+    (peapod.CROSS_PANELS, "peapod_pictures:make_sixteen_pea_plants_from_a_cross"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

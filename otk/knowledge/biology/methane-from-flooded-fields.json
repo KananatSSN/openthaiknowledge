@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.methane_from_flooded_fields.procedure",
+      "kind": "procedure",
+      "title": "แหล่งของแก๊สเรือนกระจก",
+      "statement": "ดินนาที่น้ำท่วมขังขาดออกซิเจน อาร์เคียสร้างมีเทนปล่อยออกมาทางต้นข้าวและฟองแก๊ส",
+      "steps": [
+        "ดูสถานที่",
+        "ถามว่ามีออกซิเจนหรือไม่",
+        "จับคู่กับแก๊ส"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 75
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q75"
+      ],
+      "note": "Drained and fertilized rice fields also give nitrous oxide."
+    }
+  ]
+}

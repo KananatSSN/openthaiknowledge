@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.gases_go_round_the_world.procedure",
+      "kind": "procedure",
+      "title": "ขอบเขตของวัฏจักรสาร",
+      "statement": "คาร์บอนและไนโตรเจนอยู่ในบรรยากาศเป็นแก๊สจึงหมุนเวียนทั่วโลก ฟอสฟอรัสไม่มีช่วงเป็นแก๊สจึงหมุนเวียนในท้องถิ่น",
+      "steps": [
+        "ดูรูปของธาตุ",
+        "ดูทางที่ไป",
+        "บอกระยะทาง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 73
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q73"
+      ],
+      "note": "Dust can carry a little phosphorus across oceans; it is left out."
+    }
+  ]
+}

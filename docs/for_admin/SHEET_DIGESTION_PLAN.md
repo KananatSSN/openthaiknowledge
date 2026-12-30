@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2561 bank — in progress, 70/100 (2026-12-31)
+### Biology POSN 2561 bank — in progress, 80/100 (2026-12-31)
 
 - Branch: `digest/posn2561-biology`, here and in the bank repository, started from `digest/posn2562-biology`.
-- Questions 1–70 are done; next is wave 8, questions 71–80.
+- Questions 1–80 are done; next is wave 9, questions 81–90.
 - `docs/for_admin/sheet_digestion_biology2561.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - The PDF has 24 pages, a text layer that drops some letters, and no answer key; every question is read from rendered pages.
 - Plates come in 8 balanced orders, as for 2562.
@@ -4710,3 +4710,9 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten new picture families in the new modules `lignin` and `follicle`.
 - Answers: 61 ข, 62 ข, 63 ข, 64 ค, 65 ก, 66 ข, 67 ข, 68 ง, 69 ง, 70 ค.
 - Tests: 34,856 + 394 + 205 passed; Ruff clean, no cue flags, no golden line removed.
+
+### 2026-12-31 — POSN 2561 biology, wave 8 (questions 71–80)
+
+- Ten new picture families in the new modules `sulphur` and `peapod`.
+- Answers: 71 ค, 72 ข, 73 ค, 74 ค, 75 ข, 76 ข, 77 ค, 78 ค, 79 ก, 80 ข.
+- Tests: 34,939 + 444 + 215 passed; Ruff clean, no cue flags, no golden line removed.

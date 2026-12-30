@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.work_out_one_trait_at_a_time.procedure",
+      "kind": "procedure",
+      "title": "ผลการผสมถั่วลันเตาสองลักษณะ",
+      "statement": "การผสมสองลักษณะคิดทีละลักษณะแล้วคูณกัน TtPp ผสม TtPp ได้ 9:3:3:1 โดยแบบด้อยทั้งสองพบน้อยที่สุด",
+      "steps": [
+        "แยกคิดทีละยีน",
+        "คูณโอกาส",
+        "เทียบกับภาพ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 80
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q80"
+      ],
+      "note": "Plants are drawn sorted; the two genes are on different chromosomes."
+    }
+  ]
+}

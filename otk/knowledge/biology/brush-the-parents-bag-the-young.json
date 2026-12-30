@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.brush_the_parents_bag_the_young.procedure",
+      "kind": "procedure",
+      "title": "ขั้นตอนการทดลองของเมนเดล",
+      "statement": "เมนเดลผสมข้ามพ่อแม่พันธุ์แท้ที่ต่างกันหนึ่งลักษณะ แล้วให้รุ่น F1 ผสมตัวเองเพื่อศึกษารุ่น F2",
+      "steps": [
+        "ดูที่มาของละอองเรณู",
+        "ดูว่าเป็นรุ่นใด",
+        "เรียงลำดับ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 77
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q77"
+      ],
+      "note": "The counts, 705 purple and 224 white, are Mendel's own."
+    }
+  ]
+}

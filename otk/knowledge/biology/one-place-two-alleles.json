@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.one_place_two_alleles.procedure",
+      "kind": "procedure",
+      "title": "แอลลีลและตำแหน่งยีน",
+      "statement": "ยีนหนึ่งยีนอยู่ที่ตำแหน่งเดียวบนโครโมโซม มีสองแอลลีลบนโครโมโซมคู่เหมือน ซึ่งแยกจากกันเมื่อสร้างเซลล์สืบพันธุ์",
+      "steps": [
+        "นับตำแหน่ง",
+        "เทียบแอลลีล",
+        "ดูการแยก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 78
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q78"
+      ],
+      "note": "Unlike alleles are A and a. Chromosomes are drawn before copying."
+    }
+  ]
+}

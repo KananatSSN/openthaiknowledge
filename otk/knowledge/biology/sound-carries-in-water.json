@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พฤติกรรมของสัตว์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.sound_carries_in_water.procedure",
+      "kind": "procedure",
+      "title": "การสื่อสารของสัตว์",
+      "statement": "เสียงเดินทางในน้ำได้เร็วและไกลจึงเหมาะกับสัตว์น้ำ ฟีโรโมนติดอยู่เป็นทาง แสงเห็นได้ในที่มืด และผึ้งเต้นรำบอกแหล่งอาหาร",
+      "steps": [
+        "ดูที่อยู่",
+        "หาช่องทาง",
+        "บอกข้อดี"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 76
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q76"
+      ],
+      "note": "Animals are not drawn to one scale."
+    }
+  ]
+}

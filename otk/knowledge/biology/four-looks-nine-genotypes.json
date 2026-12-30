@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.four_looks_nine_genotypes.procedure",
+      "kind": "procedure",
+      "title": "อัตราส่วนจากการผสมสองลักษณะ",
+      "statement": "การผสมสองลักษณะได้รุ่น F2 สี่ฟีโนไทป์ในอัตราส่วน 9:3:3:1 แต่มีจีโนไทป์เก้าแบบ",
+      "steps": [
+        "นับแต่ละกลุ่ม",
+        "เทียบอัตราส่วน",
+        "บอกรุ่น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 79
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q79"
+      ],
+      "note": "Trays show the expected shares; real counts scatter around them."
+    }
+  ]
+}

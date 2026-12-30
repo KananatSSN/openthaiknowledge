@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.rivals_spread_out_evenly.procedure",
+      "kind": "procedure",
+      "title": "การแพร่กระจายของประชากร",
+      "statement": "การแก่งแย่งพื้นที่ทำรังทำให้แต่ละคู่กันอาณาเขต ประชากรจึงแพร่กระจายแบบสม่ำเสมอ",
+      "steps": [
+        "ดูระยะห่าง",
+        "หาทรัพยากร",
+        "บอกแบบการแพร่กระจาย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 72
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q72"
+      ],
+      "note": "Circles show the ground each pair guards."
+    }
+  ]
+}

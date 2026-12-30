@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.many_kinds_make_a_community.procedure",
+      "kind": "procedure",
+      "title": "ลักษณะของกลุ่มสิ่งมีชีวิต",
+      "statement": "ความหลากหลายของชนิดเป็นลักษณะของกลุ่มสิ่งมีชีวิต ส่วนอัตราเกิดตาย โครงสร้างอายุ และการแพร่กระจายเป็นของประชากร",
+      "steps": [
+        "นับชนิด",
+        "ถามว่ามีกี่ชนิด",
+        "แยกประชากรกับกลุ่มสิ่งมีชีวิต"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 71
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q71"
+      ],
+      "note": "Numbers are examples."
+    }
+  ]
+}

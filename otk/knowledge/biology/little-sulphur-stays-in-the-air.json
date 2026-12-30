@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.little_sulphur_stays_in_the_air.procedure",
+      "kind": "procedure",
+      "title": "แหล่งสะสมของซัลเฟอร์",
+      "statement": "ซัลเฟอร์ส่วนใหญ่อยู่ในหินและตะกอนใต้ทะเล รองลงมาคือน้ำทะเล และน้อยที่สุดในบรรยากาศ",
+      "steps": [
+        "หาแหล่งทั้งสี่",
+        "คิดว่าอยู่นานเพียงใด",
+        "เทียบปริมาณ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 74
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q74"
+      ],
+      "note": "Amounts are rough textbook sizes, right to within a factor of a few; only their order matters. Dots do not show amounts."
+    }
+  ]
+}

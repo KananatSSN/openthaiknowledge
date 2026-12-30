@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import sulphur_diagrams as sulphur
+from otk.sets._support import peapod_diagrams as peapod
 from otk.sets._support import lignin_diagrams as lignin
 from otk.sets._support import follicle_diagrams as follicle
 from otk.sets._support import carpel_diagrams as carpel
@@ -25,7 +27,7 @@ from otk.sets._support import cilium_diagrams as cilium
 from otk.sets._support import refuel_diagrams as refuel
 from otk.sets.biology.olympiad import posn2561 as sets
 
-NUMBERS = tuple(range(1, 71))
+NUMBERS = tuple(range(1, 81))
 FAMILIES = (cilium.AIRWAY_PLATES, cilium.EVENT_PANELS, cilium.PILE_PANELS,
             cilium.POLLEN_PANELS, cilium.LINE_PLATES, refuel.FUEL_PLATES,
             refuel.STEP_PANELS, refuel.ROAD_PLATES, refuel.BLOCK_PANELS,
@@ -53,7 +55,11 @@ FAMILIES = (cilium.AIRWAY_PLATES, cilium.EVENT_PANELS, cilium.PILE_PANELS,
             lignin.LIGNIN_PANELS, lignin.LEAF_PANELS, lignin.STAGE_PANELS,
             lignin.GROWTH_PANELS, lignin.CHAIN_PANELS, follicle.MONTH_PLATES,
             follicle.HELP_PANELS, follicle.OVARY_PANELS, follicle.PLACENTA_PLATES,
-            follicle.EGG_PLATES)
+            follicle.EGG_PLATES,
+            sulphur.COUNT_PANELS, sulphur.MAP_PANELS, sulphur.TRAVEL_PANELS,
+            sulphur.STORE_PLATES, sulphur.SOURCE_PANELS, peapod.SIGNAL_PANELS,
+            peapod.MENDEL_PANELS, peapod.LOCUS_PANELS, peapod.PEA_PANELS,
+            peapod.CROSS_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.AIRWAY_STEMS, 2: sets.EVENT_STEMS, 3: sets.FUEL_STEMS,
@@ -83,7 +89,11 @@ PANEL_STEMS = {1: sets.AIRWAY_STEMS, 2: sets.EVENT_STEMS, 3: sets.FUEL_STEMS,
                61: sets.LIGNIN_STEMS, 62: sets.LEAF_STEMS, 63: sets.MONTH_STEMS,
                64: sets.HELP_STEMS, 65: sets.OVARY_STEMS, 66: sets.STAGE_STEMS,
                67: sets.GROWTH_STEMS, 68: sets.PLACENTA_STEMS, 69: sets.EGG_STEMS,
-               70: sets.LINK_STEMS}
+               70: sets.LINK_STEMS,
+               71: sets.COUNT_STEMS, 72: sets.MAP_STEMS, 73: sets.TRAVEL_STEMS,
+               74: sets.STORE_STEMS, 75: sets.SOURCE_STEMS, 76: sets.SIGNAL_STEMS,
+               77: sets.MENDEL_STEMS, 78: sets.LOCUS_STEMS, 79: sets.PEA_STEMS,
+               80: sets.CROSS_STEMS}
 
 
 def solver(n):
@@ -373,3 +383,36 @@ def test_the_lignin_and_follicle_plates_draw_what_the_solvers_say():
     assert solver(68).FACTS == follicle.PLACENTA
     assert solver(69).FACTS == follicle.EGG
     assert solver(70).FACTS == lignin.CHAINS
+    assert shown(71) == "kinds"  # ค
+    assert shown(72) == "even"  # ข
+    assert shown(73) == "carbon"  # ค
+    assert shown(74) == "sky"  # ค
+    assert shown(75) == "paddy"  # ข
+    assert shown(76) == "whale"  # ข
+    assert shown(77) == "pure"  # ค
+    assert shown(78) == "mixed"  # ค
+    assert shown(79) == "second"  # ก
+    assert shown(80) == "both"  # ข
+    assert solver(71).paper() == ["ค"]
+    assert solver(72).paper() == ["ข"]
+    assert solver(73).paper() == ["ค"]
+    assert solver(74).paper() == ["ค"]
+    assert solver(75).paper() == ["ข"]
+    assert solver(76).paper() == ["ข"]
+    assert solver(77).paper() == ["ค"]
+    assert solver(78).paper() == ["ค"]
+    assert solver(79).paper() == ["ก"]
+    assert solver(80).paper() == ["ข"]
+
+
+def test_the_sulphur_and_peapod_plates_draw_what_the_solvers_say():
+    assert solver(71).FACTS == sulphur.COUNTS
+    assert solver(72).FACTS == sulphur.MAPS
+    assert solver(73).FACTS == sulphur.TRAVEL
+    assert solver(74).FACTS == sulphur.STORES
+    assert solver(75).FACTS == sulphur.SOURCES
+    assert solver(76).FACTS == peapod.SIGNALS
+    assert solver(77).FACTS == peapod.STEPS
+    assert solver(78).FACTS == peapod.LOCI
+    assert solver(79).FACTS == peapod.PEAS
+    assert solver(80).FACTS == peapod.CROSSES

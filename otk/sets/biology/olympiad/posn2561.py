@@ -47,6 +47,12 @@ from otk.sets._support.lignin_diagrams import (
 from otk.sets._support.follicle_diagrams import (
     EGG_PLATES, HELP_PANELS, MONTH_PLATES, OVARY_PANELS, PLACENTA_PLATES,
 )
+from otk.sets._support.sulphur_diagrams import (
+    COUNT_PANELS, MAP_PANELS, SOURCE_PANELS, STORE_PLATES, TRAVEL_PANELS,
+)
+from otk.sets._support.peapod_diagrams import (
+    CROSS_PANELS, LOCUS_PANELS, MENDEL_PANELS, PEA_PANELS, SIGNAL_PANELS,
+)
 from otk.sheets.posn2561_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -55,6 +61,7 @@ from otk.sheets.posn2561_biology import (
     q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
     q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
     q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
+    q71, q72, q73, q74, q75, q76, q77, q78, q79, q80,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1427,3 +1434,193 @@ class FoodChainsToSort(_Base):
             70, LINK_STEMS[case], spec, q70.solve(case=case, parts=spec.parts),
             "ดูข้อแรกของโซ่ ว่าเป็นซากพืช พืชที่ยังมีชีวิต หรือสัตว์",
             "ระบบนิเวศ", "ภาพโซ่อาหารสี่สาย A ถึง D")
+
+
+COUNT_STEMS = {
+    "kinds": "ภาพแสดงบันทึกการสำรวจนกในป่าสี่แบบ ภาพใดเป็นลักษณะของกลุ่มสิ่งมีชีวิต ไม่ใช่ของประชากร",
+    "ages": "ภาพแสดงบันทึกการสำรวจนกในป่าสี่แบบ ภาพใดแสดงโครงสร้างอายุ",
+    "births": "ภาพแสดงบันทึกการสำรวจนกในป่าสี่แบบ ภาพใดแสดงอัตราการเกิดและการตาย",
+    "places": "ภาพแสดงบันทึกการสำรวจนกในป่าสี่แบบ ภาพใดแสดงการแพร่กระจายของประชากร",
+}
+
+
+@question_type("biology.posn2561_q71", display_name={"th": "ลักษณะของกลุ่มสิ่งมีชีวิต"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class WaysToCountLife(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(COUNT_PANELS), rng.choice(tuple(COUNT_STEMS))
+        return _panel(
+            71, COUNT_STEMS[case], spec, q71.solve(case=case, parts=spec.parts),
+            "นับว่าภาพนั้นมีนกกี่ชนิด ประชากรมีเพียงชนิดเดียว",
+            "ระบบนิเวศ", "ภาพบันทึกการสำรวจนก A ถึง D")
+
+
+MAP_STEMS = {
+    "rivals": "ภาพแสดงตำแหน่งรังนกที่มองจากด้านบน ภาพใดเกิดจากการแก่งแย่งพื้นที่ทำรัง",
+    "food": "ภาพแสดงตำแหน่งรังนกที่มองจากด้านบน ภาพใดเกิดจากอาหารที่อยู่เป็นหย่อม",
+    "chance": "ภาพแสดงตำแหน่งรังนกที่มองจากด้านบน ภาพใดคือการแพร่กระจายแบบสุ่ม",
+    "bank": "ภาพแสดงตำแหน่งรังนกที่มองจากด้านบน ภาพใดเกิดจากทุกรังต้องอยู่ใกล้น้ำ",
+}
+
+
+@question_type("biology.posn2561_q72", display_name={"th": "การแพร่กระจายของประชากร"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class NestsFromAbove(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MAP_PANELS), rng.choice(tuple(MAP_STEMS))
+        return _panel(
+            72, MAP_STEMS[case], spec, q72.solve(case=case, parts=spec.parts),
+            "ดูระยะห่างระหว่างรัง และดูว่ารังอยู่ใกล้สิ่งใด",
+            "ระบบนิเวศ", "ภาพตำแหน่งรังนก A ถึง D")
+
+
+TRAVEL_STEMS = {
+    "carbon": "ภาพแสดงการเดินทางของธาตุสี่ชนิดในธรรมชาติ ภาพใดคือคาร์บอน",
+    "nitrogen": "ภาพแสดงการเดินทางของธาตุสี่ชนิดในธรรมชาติ ภาพใดคือไนโตรเจน",
+    "phosphorus": "ภาพแสดงการเดินทางของธาตุสี่ชนิดในธรรมชาติ ภาพใดคือธาตุที่ไม่มีช่วงเป็นแก๊ส",
+    "sulphur": "ภาพแสดงการเดินทางของธาตุสี่ชนิดในธรรมชาติ ภาพใดคือธาตุที่ตกกลับมาเป็นฝนกรด",
+}
+
+
+@question_type("biology.posn2561_q73", display_name={"th": "ขอบเขตของวัฏจักรสาร"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class HowFarElementsGo(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TRAVEL_PANELS), rng.choice(tuple(TRAVEL_STEMS))
+        return _panel(
+            73, TRAVEL_STEMS[case], spec, q73.solve(case=case, parts=spec.parts),
+            "ดูรูปโมเลกุล และดูว่าธาตุนั้นเดินทางในอากาศหรือในน้ำ",
+            "ระบบนิเวศ", "ภาพการเดินทางของธาตุสี่ชนิด A ถึง D")
+
+
+STORE_STEMS = {
+    "least": "ภาพแสดงแหล่งสะสมของซัลเฟอร์ หมายเลขใดมีซัลเฟอร์สะสมน้อยที่สุด",
+    "most": "ภาพแสดงแหล่งสะสมของซัลเฟอร์ หมายเลขใดมีซัลเฟอร์สะสมมากที่สุด",
+    "dissolved": "ภาพแสดงแหล่งสะสมของซัลเฟอร์ หมายเลขใดเก็บซัลเฟอร์ในรูปซัลเฟตที่ละลายน้ำ",
+    "protein": "ภาพแสดงแหล่งสะสมของซัลเฟอร์ หมายเลขใดเก็บซัลเฟอร์ไว้ในโปรตีน",
+}
+
+
+@question_type("biology.posn2561_q74", display_name={"th": "แหล่งสะสมของซัลเฟอร์"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class WhereSulphurIsKept(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(STORE_PLATES), rng.choice(tuple(STORE_STEMS))
+        return _numbered(
+            74, STORE_STEMS[case], spec, q74.solve(case=case, parts=spec.parts),
+            "แก๊สที่มีซัลเฟอร์อยู่ในอากาศเพียงไม่กี่วันก็ตกลงมากับฝน",
+            "ระบบนิเวศ", "ภาพแหล่งสะสมซัลเฟอร์ มีหมายเลข 1 ถึง 4")
+
+
+SOURCE_STEMS = {
+    "methane": "ภาพแสดงแหล่งปล่อยแก๊สเรือนกระจกสี่แหล่ง ภาพใดปล่อยมีเทนจากจุลินทรีย์ในดินที่ขาดออกซิเจน",
+    "carbon": "ภาพแสดงแหล่งปล่อยแก๊สเรือนกระจกสี่แหล่ง ภาพใดปล่อยคาร์บอนไดออกไซด์จากเชื้อเพลิง",
+    "cfc": "ภาพแสดงแหล่งปล่อยแก๊สเรือนกระจกสี่แหล่ง ภาพใดปล่อยคลอโรฟลูออโรคาร์บอน",
+    "nitrous": "ภาพแสดงแหล่งปล่อยแก๊สเรือนกระจกสี่แหล่ง ภาพใดปล่อยไนตรัสออกไซด์จากปุ๋ย",
+}
+
+
+@question_type("biology.posn2561_q75", display_name={"th": "แหล่งของแก๊สเรือนกระจก"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class SourcesOfWarmingGas(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SOURCE_PANELS), rng.choice(tuple(SOURCE_STEMS))
+        return _panel(
+            75, SOURCE_STEMS[case], spec, q75.solve(case=case, parts=spec.parts),
+            "ดูสถานที่ก่อน แล้วดูว่าโมเลกุลมีอะตอมอะไรบ้าง",
+            "ระบบนิเวศ", "ภาพแหล่งแก๊สเรือนกระจกสี่แหล่ง A ถึง D")
+
+
+SIGNAL_STEMS = {
+    "sound": "ภาพแสดงการสื่อสารของสัตว์สี่ชนิด ภาพใดใช้เสียงซึ่งเดินทางได้ไกลในน้ำ",
+    "scent": "ภาพแสดงการสื่อสารของสัตว์สี่ชนิด ภาพใดใช้ฟีโรโมน",
+    "light": "ภาพแสดงการสื่อสารของสัตว์สี่ชนิด ภาพใดใช้แสงเรียกคู่",
+    "dance": "ภาพแสดงการสื่อสารของสัตว์สี่ชนิด ภาพใดใช้ท่าทางบอกทิศทางของอาหาร",
+}
+
+
+@question_type("biology.posn2561_q76", display_name={"th": "การสื่อสารของสัตว์"},
+               level=LEVEL, subject=SUBJECT, topic="พฤติกรรมของสัตว์")
+class SignalsBetweenAnimals(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SIGNAL_PANELS), rng.choice(tuple(SIGNAL_STEMS))
+        return _panel(
+            76, SIGNAL_STEMS[case], spec, q76.solve(case=case, parts=spec.parts),
+            "ดูที่อยู่ของสัตว์ แล้วคิดว่าสัญญาณแบบใดไปถึงผู้รับได้ดี",
+            "พฤติกรรมของสัตว์", "ภาพการสื่อสารของสัตว์สี่ชนิด A ถึง D")
+
+
+MENDEL_STEMS = {
+    "pure": "ภาพแสดงขั้นตอนการทดลองของเมนเดล ภาพใดคือการเตรียมพันธุ์แท้",
+    "cross": "ภาพแสดงขั้นตอนการทดลองของเมนเดล ภาพใดคือการผสมข้ามในรุ่น P",
+    "selfing": "ภาพแสดงขั้นตอนการทดลองของเมนเดล ภาพใดคือการให้รุ่น F1 ผสมตัวเอง",
+    "tally": "ภาพแสดงขั้นตอนการทดลองของเมนเดล ภาพใดคือการนับลูกรุ่น F2",
+}
+
+
+@question_type("biology.posn2561_q77", display_name={"th": "ขั้นตอนการทดลองของเมนเดล"},
+               level=LEVEL, subject=SUBJECT, topic="การถ่ายทอดลักษณะทางพันธุกรรม")
+class MendelsSteps(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MENDEL_PANELS), rng.choice(tuple(MENDEL_STEMS))
+        return _panel(
+            77, MENDEL_STEMS[case], spec, q77.solve(case=case, parts=spec.parts),
+            "ดูว่าละอองเรณูย้ายไปดอกอื่นหรืออยู่ในดอกเดิม และดูจำนวนลูก",
+            "การถ่ายทอดลักษณะทางพันธุกรรม", "ภาพขั้นตอนการทดลองของเมนเดล A ถึง D")
+
+
+LOCUS_STEMS = {
+    "mixed": "ภาพแสดงแอลลีลบนโครโมโซมในเซลล์ ภาพใดคือเฮเทอโรไซกัสของยีนหนึ่งตำแหน่ง",
+    "alike": "ภาพแสดงแอลลีลบนโครโมโซมในเซลล์ ภาพใดคือฮอมอไซกัส",
+    "parted": "ภาพแสดงแอลลีลบนโครโมโซมในเซลล์ ภาพใดแสดงการแยกของแอลลีลในเซลล์สืบพันธุ์",
+    "two": "ภาพแสดงแอลลีลบนโครโมโซมในเซลล์ ภาพใดแสดงยีนสองตำแหน่ง",
+}
+
+
+@question_type("biology.posn2561_q78", display_name={"th": "แอลลีลและตำแหน่งยีน"},
+               level=LEVEL, subject=SUBJECT, topic="การถ่ายทอดลักษณะทางพันธุกรรม")
+class AllelesOnTheirPlaces(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LOCUS_PANELS), rng.choice(tuple(LOCUS_STEMS))
+        return _panel(
+            78, LOCUS_STEMS[case], spec, q78.solve(case=case, parts=spec.parts),
+            "นับตำแหน่งบนโครโมโซมหนึ่งแท่ง แล้วเทียบตัวอักษรบนแท่งคู่กัน",
+            "การถ่ายทอดลักษณะทางพันธุกรรม", "ภาพแอลลีลบนโครโมโซม A ถึง D")
+
+
+PEA_STEMS = {
+    "second": "ภาพแสดงเมล็ดถั่วลันเตา 16 เมล็ดในสี่ถาด ภาพใดคือลูกรุ่น F2 จากการผสมสองลักษณะ",
+    "first": "ภาพแสดงเมล็ดถั่วลันเตา 16 เมล็ดในสี่ถาด ภาพใดคือลูกรุ่น F1",
+    "parents": "ภาพแสดงเมล็ดถั่วลันเตา 16 เมล็ดในสี่ถาด ภาพใดคือพ่อแม่พันธุ์แท้",
+    "test": "ภาพแสดงเมล็ดถั่วลันเตา 16 เมล็ดในสี่ถาด ภาพใดคือลูกจากการผสมทดสอบของรุ่น F1",
+}
+
+
+@question_type("biology.posn2561_q79", display_name={"th": "อัตราส่วนจากการผสมสองลักษณะ"},
+               level=LEVEL, subject=SUBJECT, topic="การถ่ายทอดลักษณะทางพันธุกรรม")
+class SixteenPeasSorted(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PEA_PANELS), rng.choice(tuple(PEA_STEMS))
+        return _panel(
+            79, PEA_STEMS[case], spec, q79.solve(case=case, parts=spec.parts),
+            "นับเมล็ดเป็นสี่กลุ่ม คือ เหลืองกลม เหลืองย่น เขียวกลม และเขียวย่น",
+            "การถ่ายทอดลักษณะทางพันธุกรรม", "ภาพเมล็ดถั่วลันเตาในสี่ถาด A ถึง D")
+
+
+CROSS_STEMS = {
+    "both": "ภาพแสดงลูก 16 ต้นจากการผสมถั่วลันเตาสี่คู่ โดย T คือต้นสูง และ P คือดอกสีม่วง ภาพใดเป็นลูกของ TtPp กับ TtPp",
+    "pure": "ภาพแสดงลูก 16 ต้นจากการผสมถั่วลันเตาสี่คู่ โดย T คือต้นสูง และ P คือดอกสีม่วง ภาพใดเป็นลูกของ TTPP กับ ttpp",
+    "back": "ภาพแสดงลูก 16 ต้นจากการผสมถั่วลันเตาสี่คู่ โดย T คือต้นสูง และ P คือดอกสีม่วง ภาพใดเป็นลูกของ TtPp กับ ttpp",
+    "half": "ภาพแสดงลูก 16 ต้นจากการผสมถั่วลันเตาสี่คู่ โดย T คือต้นสูง และ P คือดอกสีม่วง ภาพใดเป็นลูกของ Ttpp กับ ttpp",
+}
+
+
+@question_type("biology.posn2561_q80", display_name={"th": "ผลการผสมถั่วลันเตาสองลักษณะ"},
+               level=LEVEL, subject=SUBJECT, topic="การถ่ายทอดลักษณะทางพันธุกรรม")
+class PeaPlantsFromACross(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CROSS_PANELS), rng.choice(tuple(CROSS_STEMS))
+        return _panel(
+            80, CROSS_STEMS[case], spec, q80.solve(case=case, parts=spec.parts),
+            "คิดความสูงกับสีดอกทีละลักษณะ แล้วนับต้นในภาพ",
+            "การถ่ายทอดลักษณะทางพันธุกรรม", "ภาพลูก 16 ต้นจากการผสมสี่คู่ A ถึง D")
