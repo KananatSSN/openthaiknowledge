@@ -4458,3 +4458,10 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - No option is right in item 24 of 2563 (15 polynomials) and item 5 of 2564 ({0}).
 - Three items of 2554 need a reading, given in the sheet notes: item 5 (the zero vector is perpendicular to every vector), item 24 (`a` and `b` from all ten digits) and item 30 (cubes that differ after turning: 230). The data of item 22 of 2555 cannot occur with whole numbers.
 - Knowledge: `sheet_digestion_tmc_m5.py` (claims) and `sheet_digestion_tmc_m5_sheets.py` (`sheet.json`); one new unit, `math.entrance.degree-sum-parity`, with no problem set yet.
+
+### Thailand Mathematics Contest (TMC) ม.4, `secondary-4/` (`8057`, `8041`, `8049`; 90 questions, all green)
+
+- The contests of academic years 2553 (`tmc8057_math`), 2554 (`tmc8041_math`) and 2555 (`tmc8049_math`), 30 items each: 24 with five options and 6 fill-in.
+- The files have no answers, so every answer rests on the solver and its independent check.
+- Two items need a note, given in the sheets: item 29 of 2553 (no point of the ellipse has the stated ratio, but the perimeter is the same for every point) and item 8 of 2554 (empty relations count as functions).
+- Knowledge: `sheet_digestion_tmc_m4.py` (claims) and `sheet_digestion_tmc_m4_sheets.py` (`sheet.json`).
