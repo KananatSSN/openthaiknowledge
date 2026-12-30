@@ -62,6 +62,32 @@ NEW = {
             'sources': [],
             'covered_by': [],
         },
+        {
+            'id': 'math.entrance.rolling-die-grid',
+            'kind': 'concept',
+            'title': 'กลิ้งลูกเต๋าไปบนตาราง',
+            'statement': 'เมื่อกลิ้งลูกเต๋าไปทางขวาหนึ่งช่อง หน้าที่เคยอยู่ทางซ้ายจะขึ้นมาอยู่ด้านบน และหน้าบนเดิมไปอยู่ทางขวา ส่วนหน้าที่หันไปด้านหน้าและด้านหลังไม่เปลี่ยน',
+            'steps': [
+                'จดตัวเลขของหน้าบน หน้าทางขวา และหน้าด้านหลัง หน้าตรงข้ามได้จากผลบวก 7',
+                'เปลี่ยนตัวเลขทั้งสามทีละช่องตามทิศที่กลิ้ง',
+                'การกลิ้งทิศเดิม 4 ช่องทำให้ลูกเต๋ากลับมาเหมือนเดิม จึงข้ามได้',
+            ],
+            'sources': [],
+            'covered_by': [],
+        },
+        {
+            'id': 'math.entrance.compass-arc-centres',
+            'kind': 'concept',
+            'title': 'หาจุดศูนย์กลางของส่วนโค้งที่ใช้สร้างรูปด้วยวงเวียน',
+            'statement': 'ส่วนโค้งทุกส่วนมาจากวงกลมหนึ่งวง จุดศูนย์กลางอยู่ห่างจากทุกจุดบนส่วนโค้งเท่ากัน',
+            'steps': [
+                'ต่อส่วนโค้งให้เห็นว่าส่วนใดเป็นวงกลมเดียวกัน',
+                'หาจุดที่อยู่ห่างจากส่วนโค้งนั้นเท่ากัน',
+                'นับจุดที่ต่างกัน วงกลมร่วมศูนย์กลางนับเพียงจุดเดียว',
+            ],
+            'sources': [],
+            'covered_by': [],
+        },
     ],
     'entrance-primary-gcd-lcm': [
         {
@@ -87,6 +113,19 @@ NEW = {
                 'เขียนตัวคูณเป็นผลต่างของจำนวนที่คูณง่าย',
                 'ลบกันแล้วดูแบบรูปของเลขโดดจากกรณีที่มีหลักน้อย ๆ',
                 'นับเลขโดดแต่ละชนิดหรือหาผลบวกของเลขโดด',
+            ],
+            'sources': [],
+            'covered_by': [],
+        },
+        {
+            'id': 'math.entrance.least-multiplier-power',
+            'kind': 'concept',
+            'title': 'ตัวคูณที่น้อยที่สุดที่ทำให้เป็นกำลังสองหรือกำลังสาม',
+            'statement': 'จำนวนนับเป็นกำลังสอง (กำลังสาม) เมื่อเลขชี้กำลังของตัวประกอบเฉพาะทุกตัวหารด้วย 2 (ด้วย 3) ลงตัว ตัวคูณที่น้อยที่สุดคือผลคูณของตัวประกอบเฉพาะที่ยังขาด',
+            'steps': [
+                'แยกจำนวนที่กำหนดเป็นผลคูณของกำลังของจำนวนเฉพาะ',
+                'ดูว่าเลขชี้กำลังแต่ละตัวขาดอีกเท่าไรจึงหารด้วย 2 หรือ 3 ลงตัว',
+                'คูณตัวประกอบเฉพาะที่ขาดเข้าด้วยกัน',
             ],
             'sources': [],
             'covered_by': [],
@@ -219,6 +258,50 @@ OWN = {
         entrance.program-flow-steps entrance.figure-pattern-count entrance.alloy-percent entrance.views-surface-area
         entrance.successive-percent-increase entrance.parallel-angle-chase entrance.triangle-angle-sum
         entrance.shaded-area-circles''',
+    '2566': '''
+        entrance.integer-bounds-inequalities entrance.table-reading entrance.least-multiplier-power
+        entrance.additive-multiplicative-inverse entrance.figure-pattern-count entrance.mean-total-parts
+        entrance.powers-evaluate entrance.square-circle-radius entrance.composite-squares-area
+        entrance.triangle-angle-sum entrance.powers-evaluate entrance.program-flow-steps
+        entrance.composite-squares-area entrance.triangle-angle-sum entrance.periodic-schedule-total
+        entrance.linear-cost-model entrance.percent-categories entrance.polygon-diagonals-angle-sum
+        entrance.paper-folding entrance.shaded-area-circles entrance.views-surface-area entrance.shaded-area-circles
+        entrance.linear-cost-model entrance.composite-squares-area entrance.similar-triangles-ratio
+        entrance.water-level-graph entrance.unit-fraction-sum entrance.rolling-polygon-path
+        entrance.number-triple-conditions entrance.distinct-prime-factors''',
+    '2567': '''
+        entrance.paper-folding entrance.defined-operation entrance.percent-categories
+        entrance.least-multiplier-power entrance.chart-two-series entrance.meeting-speed-system
+        entrance.wire-shapes-perimeter entrance.repeating-decimal-fraction entrance.arithmetic-sum
+        entrance.triangle-inequality entrance.views-surface-area entrance.venn-region-counts
+        entrance.lcm-meeting-time entrance.telescoping-product entrance.ratio-chain-parts
+        entrance.distinct-digit-numbers entrance.number-triple-conditions entrance.views-surface-area
+        entrance.shaded-area-circles entrance.count-squares-figure entrance.gcd-spacing entrance.rolling-die-grid
+        entrance.divisor-count-formula entrance.fraction-array-pattern entrance.continued-fraction
+        entrance.semicircle-tangent-circle entrance.square-points-angle entrance.views-surface-area
+        entrance.stacked-blocks-volume entrance.composite-squares-area''',
+    '2568': '''
+        entrance.integer-expression entrance.integer-bounds-inequalities entrance.compass-arc-centres
+        entrance.polygon-diagonals-angle-sum entrance.mean-total-parts entrance.percent-categories
+        entrance.polyhedron-euler-count entrance.views-surface-area entrance.percent-categories
+        entrance.triangle-angle-sum entrance.solid-lines-planes entrance.polygon-diagonals-angle-sum
+        entrance.decimal-expression entrance.logic-deduction entrance.volume-proportion-materials
+        entrance.solid-net-folding entrance.chart-two-series entrance.arc-perimeter entrance.logic-deduction
+        entrance.views-surface-area entrance.figure-pattern-count entrance.unit-fraction-sum
+        entrance.integer-mean-order entrance.shaded-area-circles entrance.periodic-schedule-total
+        entrance.small-integer-system entrance.overlap-outline entrance.hexagon-midpoint-triangle
+        entrance.integer-expression entrance.shortest-route-network''',
+    '2569': '''
+        entrance.trailing-zeros entrance.triangle-angle-sum entrance.polyhedron-euler-count
+        entrance.defined-operation entrance.solid-net-folding entrance.order-of-operations-nested
+        entrance.motion-graph-reading entrance.composite-squares-area entrance.composite-squares-area
+        entrance.views-surface-area entrance.solids-of-revolution entrance.percent-categories
+        entrance.arithmetic-pattern-term entrance.arithmetic-sum entrance.figure-pattern-count
+        entrance.figure-pattern-count entrance.compare-fraction-expressions entrance.polygon-diagonals-angle-sum
+        entrance.shaded-area-circles entrance.painted-cube-faces entrance.percent-categories
+        entrance.fraction-of-remainder entrance.angle-bisection-construction entrance.cone-from-sector
+        entrance.arc-perimeter entrance.decode-from-examples entrance.rolling-circle-path
+        entrance.views-surface-area entrance.number-base-codes entrance.digit-condition-casework''',
 }
 
 if __name__ == '__main__':
