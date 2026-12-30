@@ -4466,3 +4466,10 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Only 2564 and 2568 print a key; elsewhere every answer rests on the solver and its independent check. The solvers disagree with the key on items 3 and 7 of 2568 (reasons in the sheet notes).
 - Items that need a reading have a note in the sheet; among them: item 29 of 2553 (no point of the ellipse has the stated ratio, but the perimeter is the same for every point) and item 8 of 2554 (empty relations count as functions).
 - Knowledge: `sheet_digestion_tmc_m4.py` (claims) and `sheet_digestion_tmc_m4_sheets.py` (`sheet.json`).
+
+### Thailand Mathematics Contest (TMC) ม.3, `secondary-3/` (`8056`, `8040`, `8048`; 90 questions, all green)
+
+- The contests of academic years 2553 (`tmc8056_math`), 2554 (`tmc8040_math`) and 2555 (`tmc8048_math`), 30 items each: 24 with five options and 6 fill-in.
+- The files have no answers, so every answer rests on the solver and its independent check.
+- Six items of 2553 are flawed as printed; the sheet notes say how each is answered. Items 2, 12 and 21 have two right options, item 17 has none (32 printed for 16), item 27 has a gcd condition that does not fit the simplest root, and the conditions of item 30 contradict each other.
+- Knowledge: `sheet_digestion_tmc_m3.py` (claims) and `sheet_digestion_tmc_m3_sheets.py` (`sheet.json`).
