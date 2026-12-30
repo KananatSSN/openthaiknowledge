@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเจริญของเอ็มบริโอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.solid_hollow_or_layered.procedure",
+      "kind": "procedure",
+      "title": "ลำดับการเจริญของเอ็มบริโอ",
+      "statement": "ไซโกตแบ่งเป็นมอรูลาที่ตัน แล้วเป็นบลาสทูลาที่กลวง จากนั้นเซลล์เคลื่อนเข้าไปเป็นแกสทรูลาที่มีเนื้อเยื่อสามชั้น",
+      "steps": [
+        "นับเซลล์",
+        "ดูโพรงภายใน",
+        "ดูชั้นของเซลล์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 69
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q69"
+      ],
+      "note": "Drawn after a sea urchin; yolky eggs look different."
+    }
+  ]
+}

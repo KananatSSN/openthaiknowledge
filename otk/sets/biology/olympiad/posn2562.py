@@ -41,6 +41,12 @@ from otk.sets._support.shuttle_diagrams import (
 from otk.sets._support.lamella_diagrams import (
     ADDRESS_PLATES, CLIMB_PANELS, CLOCK_PANELS, DYE_PANELS, FLOW_PANELS, SUGAR_PANELS,
 )
+from otk.sets._support.guttation_diagrams import (
+    JUICE_PANELS, PORE_DAY_PANELS, POT_PANELS,
+)
+from otk.sets._support.nursery_diagrams import (
+    EARLY_PANELS, LIFETIME_PLATES, MEN_PANELS, PAINT_PANELS, STRIP_PLATES, SWIMMER_PANELS, WAITING_PANELS,
+)
 from otk.sheets.posn2562_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -48,6 +54,7 @@ from otk.sheets.posn2562_biology import (
     q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
     q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
     q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
+    q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1230,3 +1237,193 @@ class FourWaysWaterClimbs(_Base):
             60, CLIMB_STEMS[case], spec, q60.solve(case=case, parts=spec.parts),
             "ดูว่าน้ำถูกดึงจากด้านบน ถูกดันจากด้านล่าง หรือไต่ขึ้นเองในหลอดเล็ก",
             "การลำเลียงของพืช", "ภาพน้ำขึ้นที่สูงสี่ภาพ A ถึง D")
+
+
+POT_STEMS = {
+    "weeping": "ภาพแสดงต้นไม้กระถางสี่ต้น พร้อมภาพขยายปากใบ ภาพใดน้ำเคลื่อนขึ้นด้วยแรงดันรากจนเกิดกัตเทชัน",
+    "steaming": "ภาพแสดงต้นไม้กระถางสี่ต้น พร้อมภาพขยายปากใบ ภาพใดน้ำเคลื่อนขึ้นด้วยแรงดึงจากการคายน้ำโดยดินยังชุ่ม",
+    "drooping": "ภาพแสดงต้นไม้กระถางสี่ต้น พร้อมภาพขยายปากใบ ภาพใดพืชเหี่ยวเพราะคายน้ำเร็วกว่าที่รากดูดได้",
+    "waiting": "ภาพแสดงต้นไม้กระถางสี่ต้น พร้อมภาพขยายปากใบ ภาพใดปากใบปิดและดินแห้ง",
+}
+
+
+@question_type("biology.posn2562_q61", display_name={"th": "แรงดันรากกับกัตเทชัน"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงของพืช")
+class FourPottedPlants(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(POT_PANELS), rng.choice(tuple(POT_STEMS))
+        return _panel(
+            61, POT_STEMS[case], spec, q61.solve(case=case, parts=spec.parts),
+            "ดูว่าปากใบเปิดหรือปิด แล้วดูว่าน้ำออกจากใบเป็นหยดหรือเป็นไอ",
+            "การลำเลียงของพืช", "ภาพต้นไม้กระถางสี่ภาพ A ถึง D")
+
+
+PORE_DAY_STEMS = {
+    "turned": "ภาพแสดงความกว้างของปากใบตลอดวัน ภายใต้การให้แสงสี่แบบ ภาพใดแสดงว่าปากใบเปิดตามแสง แม้เปลี่ยนเวลาให้แสงเป็นกลางคืน",
+    "sun": "ภาพแสดงความกว้างของปากใบตลอดวัน ภายใต้การให้แสงสี่แบบ ภาพใดคือพืชทั่วไปในวันที่น้ำเพียงพอ",
+    "dark": "ภาพแสดงความกว้างของปากใบตลอดวัน ภายใต้การให้แสงสี่แบบ ภาพใดคือพืชที่อยู่ในห้องมืดตลอดวัน",
+    "noon": "ภาพแสดงความกว้างของปากใบตลอดวัน ภายใต้การให้แสงสี่แบบ ภาพใดปากใบแคบลงตอนเที่ยงเพราะอากาศร้อนและแห้ง",
+}
+
+
+@question_type("biology.posn2562_q62", display_name={"th": "แสงกับการเปิดปากใบ"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงของพืช")
+class PoreWidthThroughTheDay(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PORE_DAY_PANELS), rng.choice(tuple(PORE_DAY_STEMS))
+        return _panel(
+            62, PORE_DAY_STEMS[case], spec, q62.solve(case=case, parts=spec.parts),
+            "เทียบแถบสว่างและแถบมืดใต้กราฟกับช่วงที่ปากใบกว้าง",
+            "การลำเลียงของพืช", "ภาพกราฟความกว้างปากใบสี่ภาพ A ถึง D")
+
+
+JUICE_STEMS = {
+    "phloem": "ภาพแสดงจุดน้ำตาลบนกระดาษโครมาโทกราฟี ของน้ำจากพืชสี่แหล่ง ภาพใดตรงกับน้ำในโฟลเอ็ม",
+    "xylem": "ภาพแสดงจุดน้ำตาลบนกระดาษโครมาโทกราฟี ของน้ำจากพืชสี่แหล่ง ภาพใดตรงกับน้ำในไซเล็มของต้นไม้ฤดูร้อน",
+    "barley": "ภาพแสดงจุดน้ำตาลบนกระดาษโครมาโทกราฟี ของน้ำจากพืชสี่แหล่ง ภาพใดตรงกับเมล็ดข้าวบาร์เลย์งอกที่กำลังย่อยแป้ง",
+    "fruit": "ภาพแสดงจุดน้ำตาลบนกระดาษโครมาโทกราฟี ของน้ำจากพืชสี่แหล่ง ภาพใดตรงกับน้ำผลไม้สุกที่มีน้ำตาลสามชนิด",
+}
+
+
+@question_type("biology.posn2562_q63", display_name={"th": "น้ำตาลในโฟลเอ็ม"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงของพืช")
+class SugarSpotsOnPaper(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(JUICE_PANELS), rng.choice(tuple(JUICE_STEMS))
+        return _panel(
+            63, JUICE_STEMS[case], spec, q63.solve(case=case, parts=spec.parts),
+            "เทียบระดับของจุดในช่องน้ำจากพืชกับจุดน้ำตาลที่รู้ชื่อ",
+            "การลำเลียงของพืช", "ภาพกระดาษโครมาโทกราฟีสี่ภาพ A ถึง D")
+
+
+SWIMMER_STEMS = {
+    "capless": "ภาพแสดงอสุจิสี่ตัวที่เยื่อหุ้มเซลล์ไข่ ภาพใดว่ายมาถึงได้แต่ย่อยเยื่อหุ้มไข่ไม่ได้",
+    "powerless": "ภาพแสดงอสุจิสี่ตัวที่เยื่อหุ้มเซลล์ไข่ ภาพใดไม่เคลื่อนที่เพราะสร้าง ATP ไม่ได้",
+    "tailless": "ภาพแสดงอสุจิสี่ตัวที่เยื่อหุ้มเซลล์ไข่ ภาพใดไม่เคลื่อนที่เพราะไม่มีแฟลเจลลัม",
+    "whole": "ภาพแสดงอสุจิสี่ตัวที่เยื่อหุ้มเซลล์ไข่ ภาพใดผ่านเยื่อหุ้มไข่เข้าไปได้",
+}
+
+
+@question_type("biology.posn2562_q64", display_name={"th": "หน้าที่ของอะโครโซม"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์และฮอร์โมน")
+class SpermMeetTheCoat(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SWIMMER_PANELS), rng.choice(tuple(SWIMMER_STEMS))
+        return _panel(
+            64, SWIMMER_STEMS[case], spec, q64.solve(case=case, parts=spec.parts),
+            "ตรวจทีละส่วน ถุงเอนไซม์ที่หัว ไมโทคอนเดรีย และหาง",
+            "การสืบพันธุ์และฮอร์โมน", "ภาพอสุจิสี่ภาพ A ถึง D")
+
+
+PAINT_STEMS = {
+    "inner": "ภาพแสดงการย้อมสีเนื้อเยื่อของเอ็มบริโอ และตำแหน่งสีในลูกอ๊อด ภาพใดคือการย้อมเอนโดเดิร์ม",
+    "outer": "ภาพแสดงการย้อมสีเนื้อเยื่อของเอ็มบริโอ และตำแหน่งสีในลูกอ๊อด ภาพใดคือการย้อมเอกโทเดิร์ม",
+    "middle": "ภาพแสดงการย้อมสีเนื้อเยื่อของเอ็มบริโอ และตำแหน่งสีในลูกอ๊อด ภาพใดสีไปอยู่ที่หัวใจและกล้ามเนื้อ",
+    "rod": "ภาพแสดงการย้อมสีเนื้อเยื่อของเอ็มบริโอ และตำแหน่งสีในลูกอ๊อด ภาพใดสีไปอยู่ที่โนโทคอร์ด",
+}
+
+
+@question_type("biology.posn2562_q65", display_name={"th": "อวัยวะจากเนื้อเยื่อเอ็มบริโอ"},
+               level=LEVEL, subject=SUBJECT, topic="การเจริญของเอ็มบริโอ")
+class DyedLayerTadpoles(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PAINT_PANELS), rng.choice(tuple(PAINT_STEMS))
+        return _panel(
+            65, PAINT_STEMS[case], spec, q65.solve(case=case, parts=spec.parts),
+            "ดูชั้นที่ติดสีในเอ็มบริโอ แล้วดูอวัยวะที่ติดสีในลูกอ๊อด",
+            "การเจริญของเอ็มบริโอ", "ภาพเอ็มบริโอและลูกอ๊อดสี่ภาพ A ถึง D")
+
+
+LIFETIME_STEMS = {
+    "girl_birth": "ภาพแสดงเซลล์สืบพันธุ์ของเพศหญิงและเพศชาย ตามช่วงอายุ หมายเลขใดคือเซลล์ที่พบในรังไข่ของเด็กหญิงแรกเกิด",
+    "boy_birth": "ภาพแสดงเซลล์สืบพันธุ์ของเพศหญิงและเพศชาย ตามช่วงอายุ หมายเลขใดคือเซลล์ที่พบในอัณฑะของเด็กชายแรกเกิด",
+    "girl_early": "ภาพแสดงเซลล์สืบพันธุ์ของเพศหญิงและเพศชาย ตามช่วงอายุ หมายเลขใดคือโอโอโกเนียม",
+    "man": "ภาพแสดงเซลล์สืบพันธุ์ของเพศหญิงและเพศชาย ตามช่วงอายุ หมายเลขใดคือสเปอร์มาโทไซต์ปฐมภูมิ",
+}
+
+
+@question_type("biology.posn2562_q66", display_name={"th": "เซลล์สืบพันธุ์เมื่อแรกเกิด"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์และฮอร์โมน")
+class EggAndSpermLifetimes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LIFETIME_PLATES), rng.choice(tuple(LIFETIME_STEMS))
+        return _numbered(
+            66, LIFETIME_STEMS[case], spec, q66.solve(case=case, parts=spec.parts),
+            "ดูเส้นประที่แรกเกิดและแถวของแต่ละเพศ",
+            "การสืบพันธุ์และฮอร์โมน", "ภาพเส้นเวลาเซลล์สืบพันธุ์ มีหมายเลข 1 ถึง 4")
+
+
+MEN_STEMS = {
+    "taking": "ภาพแสดงระดับ LH และเทสโทสเตอโรนในเลือดของชายสี่คน ภาพใดคือชายที่ฉีดเทสโทสเตอโรนเพื่อสร้างกล้ามเนื้อ",
+    "testis": "ภาพแสดงระดับ LH และเทสโทสเตอโรนในเลือดของชายสี่คน ภาพใดคือชายที่อัณฑะทำงานไม่ได้",
+    "gland": "ภาพแสดงระดับ LH และเทสโทสเตอโรนในเลือดของชายสี่คน ภาพใดคือชายที่ต่อมใต้สมองทำงานไม่ได้",
+    "usual": "ภาพแสดงระดับ LH และเทสโทสเตอโรนในเลือดของชายสี่คน ภาพใดคือชายที่ระดับฮอร์โมนปกติทั้งสองชนิด",
+}
+
+
+@question_type("biology.posn2562_q67", display_name={"th": "การยับยั้งย้อนกลับของเทสโทสเตอโรน"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์และฮอร์โมน")
+class FourMenTwoHormones(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MEN_PANELS), rng.choice(tuple(MEN_STEMS))
+        return _panel(
+            67, MEN_STEMS[case], spec, q67.solve(case=case, parts=spec.parts),
+            "LH กระตุ้นการสร้างเทสโทสเตอโรน และเทสโทสเตอโรนยับยั้ง LH ย้อนกลับ",
+            "การสืบพันธุ์และฮอร์โมน", "ภาพกราฟแท่งฮอร์โมนสี่ภาพ A ถึง D")
+
+
+STRIP_STEMS = {
+    "grow": "ภาพแสดงฟอลลิเคิลในรังไข่และเยื่อบุมดลูก ในหนึ่งรอบเดือน หมายเลขใดเกิดจากการกระตุ้นของ FSH โดยตรง",
+    "burst": "ภาพแสดงฟอลลิเคิลในรังไข่และเยื่อบุมดลูก ในหนึ่งรอบเดือน หมายเลขใดเกิดจากการหลั่ง LH ปริมาณสูง",
+    "build": "ภาพแสดงฟอลลิเคิลในรังไข่และเยื่อบุมดลูก ในหนึ่งรอบเดือน หมายเลขใดเยื่อบุมดลูกหนาขึ้นใหม่เพราะอีสโทรเจน",
+    "hold": "ภาพแสดงฟอลลิเคิลในรังไข่และเยื่อบุมดลูก ในหนึ่งรอบเดือน หมายเลขใดเยื่อบุมดลูกคงความหนาไว้ เพราะโพรเจสเทอโรน",
+}
+
+
+@question_type("biology.posn2562_q68", display_name={"th": "ฮอร์โมนในรอบเดือน"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์และฮอร์โมน")
+class FollicleOverLining(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(STRIP_PLATES), rng.choice(tuple(STRIP_STEMS))
+        return _numbered(
+            68, STRIP_STEMS[case], spec, q68.solve(case=case, parts=spec.parts),
+            "แถบบนคือรังไข่ แถบล่างคือเยื่อบุมดลูก การตกไข่อยู่ราววันที่ 14",
+            "การสืบพันธุ์และฮอร์โมน", "ภาพรังไข่และเยื่อบุมดลูก มีหมายเลข 1 ถึง 4")
+
+
+EARLY_STEMS = {
+    "blastula": "ภาพแสดงระยะการเจริญของเอ็มบริโอสัตว์เมื่อผ่าครึ่ง ภาพใดคือบลาสทูลา",
+    "gastrula": "ภาพแสดงระยะการเจริญของเอ็มบริโอสัตว์เมื่อผ่าครึ่ง ภาพใดคือแกสทรูลา",
+    "morula": "ภาพแสดงระยะการเจริญของเอ็มบริโอสัตว์เมื่อผ่าครึ่ง ภาพใดคือมอรูลา",
+    "zygote": "ภาพแสดงระยะการเจริญของเอ็มบริโอสัตว์เมื่อผ่าครึ่ง ภาพใดคือระยะแรกสุดหลังการปฏิสนธิ",
+}
+
+
+@question_type("biology.posn2562_q69", display_name={"th": "ลำดับการเจริญของเอ็มบริโอ"},
+               level=LEVEL, subject=SUBJECT, topic="การเจริญของเอ็มบริโอ")
+class CutOpenEarlyStages(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(EARLY_PANELS), rng.choice(tuple(EARLY_STEMS))
+        return _panel(
+            69, EARLY_STEMS[case], spec, q69.solve(case=case, parts=spec.parts),
+            "นับเซลล์ก่อน แล้วดูว่าภายในตัน กลวง หรือมีหลายชั้น",
+            "การเจริญของเอ็มบริโอ", "ภาพระยะเอ็มบริโอสี่ภาพ A ถึง D")
+
+
+WAITING_STEMS = {
+    "second": "ภาพแสดงเซลล์ของสัตว์ที่มี 2n = 4 ภาพใดคือเซลล์ไข่ที่ตกแล้วและรอการปฏิสนธิในท่อนำไข่",
+    "first": "ภาพแสดงเซลล์ของสัตว์ที่มี 2n = 4 ภาพใดคือโอโอไซต์ปฐมภูมิในระยะเมทาเฟส I",
+    "done": "ภาพแสดงเซลล์ของสัตว์ที่มี 2n = 4 ภาพใดคือนิวเคลียสไข่ที่แบ่งไมโอซิสเสร็จแล้ว ยังไม่รวมกับของอสุจิ",
+    "joined": "ภาพแสดงเซลล์ของสัตว์ที่มี 2n = 4 ภาพใดเห็นนิวเคลียสของไข่และอสุจิอยู่ด้วยกัน",
+}
+
+
+@question_type("biology.posn2562_q70", display_name={"th": "ระยะของเซลล์ไข่ก่อนปฏิสนธิ"},
+               level=LEVEL, subject=SUBJECT, topic="การแบ่งเซลล์")
+class EggWaitingInTheTube(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WAITING_PANELS), rng.choice(tuple(WAITING_STEMS))
+        return _panel(
+            70, WAITING_STEMS[case], spec, q70.solve(case=case, parts=spec.parts),
+            "นับโครโมโซม ดูว่าแต่ละแท่งมีสองโครมาทิดหรือไม่ และนับโพลาร์บอดี",
+            "การแบ่งเซลล์", "ภาพเซลล์ไข่สี่ภาพ A ถึง D")

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์และฮอร์โมน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.which_hormone_does_this_step.procedure",
+      "kind": "procedure",
+      "title": "ฮอร์โมนในรอบเดือน",
+      "statement": "FSH กระตุ้นฟอลลิเคิล LH ทำให้ตกไข่ อีสโทรเจนทำให้เยื่อบุมดลูกหนาขึ้น โพรเจสเทอโรนคงความหนาไว้",
+      "steps": [
+        "ดูว่าอยู่แถบใด",
+        "ดูวันของรอบ",
+        "จับคู่ฮอร์โมน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 68
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q68"
+      ],
+      "note": "A cycle of 28 days with ovulation on day 14 is a textbook average."
+    }
+  ]
+}

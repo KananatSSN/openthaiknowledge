@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์และฮอร์โมน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.who_starts_before_birth.procedure",
+      "kind": "procedure",
+      "title": "เซลล์สืบพันธุ์เมื่อแรกเกิด",
+      "statement": "เด็กหญิงแรกเกิดมีโอโอไซต์ปฐมภูมิที่หยุดในไมโอซิส I ส่วนเด็กชายมีสเปอร์มาโทโกเนียมที่ยังไม่เริ่มไมโอซิสจนถึงวัยเจริญพันธุ์",
+      "steps": [
+        "หาแถวของเพศ",
+        "หาเส้นแรกเกิด",
+        "บอกชื่อเซลล์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 66
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q66"
+      ],
+      "note": "Drawn with four chromosomes for clarity; people have 46."
+    }
+  ]
+}

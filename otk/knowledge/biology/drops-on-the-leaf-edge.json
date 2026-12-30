@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.drops_on_the_leaf_edge.procedure",
+      "kind": "procedure",
+      "title": "แรงดันรากกับกัตเทชัน",
+      "statement": "เมื่อปากใบปิดและดินชุ่ม รากยังสะสมไอออนและดูดน้ำ เกิดแรงดันรากดันน้ำออกที่ขอบใบเรียกว่ากัตเทชัน",
+      "steps": [
+        "ดูปากใบ",
+        "ดูความชื้นของดิน",
+        "ดูว่าน้ำออกเป็นหยดหรือไอ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 61
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q61"
+      ],
+      "note": "Drops at the leaf edge come through water pores, not the leaf pores drawn."
+    }
+  ]
+}

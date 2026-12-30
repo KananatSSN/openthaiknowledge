@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import guttation_diagrams as guttation
+from otk.sets._support import nursery_diagrams as nursery
 from otk.sets._support import shuttle_diagrams as shuttle
 from otk.sets._support import lamella_diagrams as lamella
 from otk.sets._support import renal_diagrams as renal
@@ -23,7 +25,7 @@ from otk.sets._support import glycan_diagrams as glycan
 from otk.sets._support import lysosome_diagrams as lysosome
 from otk.sets.biology.olympiad import posn2562 as sets
 
-NUMBERS = tuple(range(1, 61))
+NUMBERS = tuple(range(1, 71))
 FAMILIES = (lysosome.ROUTE_PLATES, lysosome.COAT_PLATES, lysosome.STAGE_PANELS,
             lysosome.CHAIN_PLATES, lysosome.JOB_PANELS, glycan.FATE_PANELS,
             glycan.CHROMATID_PANELS, glycan.CHAIN_PANELS, glycan.BEAKER_PANELS,
@@ -47,7 +49,11 @@ FAMILIES = (lysosome.ROUTE_PLATES, lysosome.COAT_PLATES, lysosome.STAGE_PANELS,
             shuttle.ENTRY_PANELS, shuttle.SLICE_PANELS, shuttle.CELERY_PLATES,
             shuttle.ARM_PANELS, lamella.ADDRESS_PLATES, lamella.FLOW_PANELS,
             lamella.SUGAR_PANELS, lamella.CLOCK_PANELS, lamella.DYE_PANELS,
-            lamella.CLIMB_PANELS)
+            lamella.CLIMB_PANELS,
+            guttation.POT_PANELS, guttation.PORE_DAY_PANELS, guttation.JUICE_PANELS,
+            nursery.SWIMMER_PANELS, nursery.PAINT_PANELS, nursery.LIFETIME_PLATES,
+            nursery.MEN_PANELS, nursery.STRIP_PLATES, nursery.EARLY_PANELS,
+            nursery.WAITING_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.ROUTE_STEMS, 2: sets.COAT_STEMS, 3: sets.CARRIER_STEMS,
@@ -73,7 +79,11 @@ PANEL_STEMS = {1: sets.ROUTE_STEMS, 2: sets.COAT_STEMS, 3: sets.CARRIER_STEMS,
                51: sets.ENTRY_STEMS, 52: sets.SLICE_STEMS, 53: sets.CELERY_STEMS,
                54: sets.ADDRESS_STEMS, 55: sets.FLOW_STEMS, 56: sets.SUGAR_STEMS,
                57: sets.CLOCK_STEMS, 58: sets.ARM_STEMS, 59: sets.DYE_STEMS,
-               60: sets.CLIMB_STEMS}
+               60: sets.CLIMB_STEMS,
+               61: sets.POT_STEMS, 62: sets.PORE_DAY_STEMS, 63: sets.JUICE_STEMS,
+               64: sets.SWIMMER_STEMS, 65: sets.PAINT_STEMS, 66: sets.LIFETIME_STEMS,
+               67: sets.MEN_STEMS, 68: sets.STRIP_STEMS, 69: sets.EARLY_STEMS,
+               70: sets.WAITING_STEMS}
 
 
 def solver(n):
@@ -330,3 +340,36 @@ def test_the_shuttle_and_lamella_plates_draw_what_the_solvers_say():
     assert solver(58).FACTS == shuttle.ARMS
     assert solver(59).FACTS == lamella.FLOWERS
     assert solver(60).FACTS == lamella.CLIMBS
+    assert shown(61) == "weeping"  # ข
+    assert shown(62) == "turned"  # ก
+    assert shown(63) == "phloem"  # ข
+    assert shown(64) == "capless"  # ง
+    assert shown(65) == "inner"  # ก
+    assert shown(66) == "girl_birth"  # ค
+    assert shown(67) == "taking"  # ข
+    assert shown(68) == "grow"  # ข
+    assert shown(69) == "blastula"  # ค
+    assert shown(70) == "second"  # ก
+    assert solver(61).paper() == ["ข"]
+    assert solver(62).paper() == ["ก"]
+    assert solver(63).paper() == ["ข"]
+    assert solver(64).paper() == ["ง"]
+    assert solver(65).paper() == ["ก"]
+    assert solver(66).paper() == ["ค"]
+    assert solver(67).paper() == ["ข"]
+    assert solver(68).paper() == ["ข"]
+    assert solver(69).paper() == ["ค"]
+    assert solver(70).paper() == ["ก"]
+
+
+def test_the_guttation_and_nursery_plates_draw_what_the_solvers_say():
+    assert solver(61).FACTS == guttation.POTS
+    assert solver(62).FACTS == guttation.PORE_DAYS
+    assert solver(63).FACTS == guttation.JUICES
+    assert solver(64).FACTS == nursery.SWIMMERS
+    assert solver(65).FACTS == nursery.DYES
+    assert solver(66).FACTS == nursery.LIFETIMES
+    assert solver(67).FACTS == nursery.MEN
+    assert solver(68).FACTS == nursery.SIGNALS
+    assert solver(69).FACTS == nursery.EARLY
+    assert solver(70).FACTS == nursery.EGGS

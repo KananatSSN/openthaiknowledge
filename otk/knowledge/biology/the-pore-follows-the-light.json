@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.the_pore_follows_the_light.procedure",
+      "kind": "procedure",
+      "title": "แสงกับการเปิดปากใบ",
+      "statement": "แสงกระตุ้นให้เซลล์คุมสะสมโพแทสเซียมไอออน น้ำจึงเข้าเซลล์และปากใบเปิด",
+      "steps": [
+        "อ่านแถบแสง",
+        "อ่านช่วงที่ปากใบกว้าง",
+        "เทียบกัน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 62
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q62"
+      ],
+      "note": "Schematic curves; plants kept in the dark still show weak daily swings."
+    }
+  ]
+}

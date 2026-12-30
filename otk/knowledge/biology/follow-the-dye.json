@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเจริญของเอ็มบริโอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.follow_the_dye.procedure",
+      "kind": "procedure",
+      "title": "อวัยวะจากเนื้อเยื่อเอ็มบริโอ",
+      "statement": "เอนโดเดิร์มเจริญเป็นเยื่อบุทางเดินอาหารและตับ เอกโทเดิร์มเป็นผิวหนังและระบบประสาท เมโซเดิร์มเป็นหัวใจ กล้ามเนื้อ และโนโทคอร์ด",
+      "steps": [
+        "หาชั้นที่ติดสี",
+        "หาอวัยวะที่ติดสี",
+        "จับคู่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 65
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q65"
+      ],
+      "note": "Only the linings of gut and liver come from endoderm; their muscle does not."
+    }
+  ]
+}

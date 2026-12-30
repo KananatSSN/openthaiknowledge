@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแบ่งเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.where_does_the_egg_stop.procedure",
+      "kind": "procedure",
+      "title": "ระยะของเซลล์ไข่ก่อนปฏิสนธิ",
+      "statement": "ไข่ที่ตกหยุดอยู่ที่เมทาเฟส II มีโครโมโซม n แท่ง แต่ละแท่งมีสองโครมาทิด จะแบ่งต่อเมื่ออสุจิเข้ามา",
+      "steps": [
+        "นับโครโมโซม",
+        "ดูโครมาทิด",
+        "นับโพลาร์บอดี"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 70
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q70"
+      ],
+      "note": "The finished egg nucleus alone is a teaching step: the sperm is already inside by then."
+    }
+  ]
+}

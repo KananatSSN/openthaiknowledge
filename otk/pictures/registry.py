@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import guttation_diagrams as guttation
+from otk.sets._support import nursery_diagrams as nursery
 from otk.sets._support import shuttle_diagrams as shuttle
 from otk.sets._support import lamella_diagrams as lamella
 from otk.sets._support import renal_diagrams as renal
@@ -1135,6 +1137,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (lamella.CLOCK_PANELS, "lamella_pictures:make_pores_by_day_and_night"),
     (lamella.DYE_PANELS, "lamella_pictures:make_dyed_white_flowers"),
     (lamella.CLIMB_PANELS, "lamella_pictures:make_four_ways_water_climbs"),
+    # potted plants by pores and soil, pore width by the hour, and sugar spots: guttation_pictures.py
+    (guttation.POT_PANELS, "guttation_pictures:make_four_potted_plants"),
+    (guttation.PORE_DAY_PANELS, "guttation_pictures:make_pore_width_through_the_day"),
+    (guttation.JUICE_PANELS, "guttation_pictures:make_sugar_spots_on_paper"),
+    # sperm at the coat, dyed layers, germ-cell lifetimes, hormones, early stages and the waiting egg: nursery_pictures.py
+    (nursery.SWIMMER_PANELS, "nursery_pictures:make_sperm_meet_the_coat"),
+    (nursery.PAINT_PANELS, "nursery_pictures:make_dyed_layer_tadpoles"),
+    (nursery.LIFETIME_PLATES, "nursery_pictures:make_egg_and_sperm_lifetimes"),
+    (nursery.MEN_PANELS, "nursery_pictures:make_four_men_two_hormones"),
+    (nursery.STRIP_PLATES, "nursery_pictures:make_follicle_over_lining"),
+    (nursery.EARLY_PANELS, "nursery_pictures:make_cut_open_early_stages"),
+    (nursery.WAITING_PANELS, "nursery_pictures:make_egg_waiting_in_the_tube"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each
