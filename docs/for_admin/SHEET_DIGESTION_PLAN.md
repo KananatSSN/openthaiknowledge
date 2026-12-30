@@ -63,6 +63,7 @@ Phases in build order. Check an item only when its tests pass.
 
 - Branch: `digest/posn2564-biology`, here and in the bank repository, started from `digest/posn2565-biology`.
 - **100/100 complete:** solvers, generators and knowledge units, each solver with an independent check. The paper has no printed key, so every answer is worked out here.
+- Full suite, 2026-12-30: 126,471 passed, 317 skipped, 1 failed (`tu3848_math` q29, a singular matrix in an older maths solver, which failed the same way in the 2565 run); Ruff clean.
 - `docs/for_admin/sheet_digestion_biology2564.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - The PDF is a scan of 26 pages with no text layer and no answer key; every question is read from rendered pages.
 - Plates come in 8 balanced orders, as for 2565.
