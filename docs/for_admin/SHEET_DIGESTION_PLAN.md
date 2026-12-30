@@ -4517,3 +4517,10 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - No paper prints its answers, so the answers rest on the solver and its independent check. Eight items whose wording leaves room are read as the notes in `sheet.json` say (2557/28, 2559/5, 2559/14, 2561/8, 2564/18, 2569/20, 2569/23 and 2569/27); the lengths of 2566/14 make a flat triangle, which its note says.
 - `2638`, `2640`, `2654`, `2660`, `2662` and `2664` carry `.3` in the file name but are papers of ป.3.
 - Knowledge: `sheet_digestion_tedet_m3.py` (claims) and `sheet_digestion_tedet_m3_sheets.py` (`sheet.json`).
+
+### TEDET ม.2, `secondary-2/` and `secondary-3/` (5 papers; 150 questions, all green)
+
+- The papers of 2557 (`tedet2579_math`), 2558 (`tedet2577_math`), 2559 (`tedet2575_math`), 2560 (`tedet11009_math`) and 2561 (`tedet9445_math`), 30 items each: fill-in with whole numbers of at most three digits, and from 2558 on some items with five options. Transcribed by hand from the page images.
+- No paper prints its answers, so the answers rest on the solver and its independent check. Items whose wording or figure leaves room are read as the notes in `sheet.json` say (2559/21, 2560/9 and 2560/23).
+- `2609` to `2636` in `secondary-3/` carry `.2` in the file name; `2636` is a paper of ป.2, so check the others before digesting them.
+- Knowledge: `sheet_digestion_tedet_m2.py` (claims) and `sheet_digestion_tedet_m2_sheets.py` (`sheet.json`).
