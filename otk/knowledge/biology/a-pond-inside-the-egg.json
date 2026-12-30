@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์และการเจริญของสัตว์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.a_pond_inside_the_egg.procedure",
+      "kind": "procedure",
+      "title": "เยื่อหุ้มเอ็มบริโอในไข่ไก่",
+      "statement": "แอมเนียนเป็นถุงน้ำที่กันกระแทกและกันแห้ง คอเรียนแลกเปลี่ยนแก๊ส ถุงไข่แดงให้อาหาร แอลแลนทอยส์เก็บของเสีย",
+      "steps": [
+        "หาเอ็มบริโอ",
+        "ดูถุงที่หุ้ม",
+        "ดูสิ่งที่อยู่ในถุงอื่น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 69
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q69"
+      ],
+      "note": "Egg white is left out, and the allantois later spreads under the whole shell."
+    }
+  ]
+}

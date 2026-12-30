@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.lignin_keeps_the_pipe_open.procedure",
+      "kind": "procedure",
+      "title": "ลิกนินในผนังท่อลำเลียงน้ำ",
+      "statement": "ลิกนินที่สะสมในผนังเซลล์ทำให้ท่อลำเลียงน้ำแข็งแรง ไม่ยุบเมื่อถูกแรงดึงจากการคายน้ำ",
+      "steps": [
+        "หาลิกนิน",
+        "ดูแรงดึง",
+        "ดูว่าผนังยุบหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 61
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q61"
+      ],
+      "note": "Pipes are cut lengthways and widened."
+    }
+  ]
+}

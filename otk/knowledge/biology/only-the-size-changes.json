@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์และการเจริญของสัตว์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.only_the_size_changes.procedure",
+      "kind": "procedure",
+      "title": "เมทามอร์โฟซิส",
+      "statement": "แมลงสามง่ามไม่มีเมทามอร์โฟซิส ตัวอ่อนเหมือนตัวเต็มวัยแต่เล็กกว่า คล้ายสัตว์เลี้ยงลูกด้วยน้ำนม",
+      "steps": [
+        "ดูตัวอ่อน",
+        "ดูตัวเต็มวัย",
+        "หาระยะดักแด้"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 67
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q67"
+      ],
+      "note": "Animals are not drawn to one scale."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์และการเจริญของสัตว์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.cleavage_shrinks_the_cells.procedure",
+      "kind": "procedure",
+      "title": "ระยะการเจริญของเอ็มบริโอ",
+      "statement": "คลีเวจแบ่งเซลล์โดยไม่เติบโต เซลล์จึงเล็กลงและมีพื้นที่ผิวต่อปริมาตรเพิ่มขึ้นมาก",
+      "steps": [
+        "ดูขนาดเซลล์",
+        "ดูการเคลื่อนของเซลล์",
+        "ดูอวัยวะ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 66
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q66"
+      ],
+      "note": "Stages follow a frog-like embryo; panels are not drawn to one scale."
+    }
+  ]
+}

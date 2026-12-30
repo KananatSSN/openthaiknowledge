@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์และการเจริญของสัตว์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.one_egg_per_follicle.procedure",
+      "kind": "procedure",
+      "title": "จำนวนไข่ที่ตกกับจำนวนลูก",
+      "statement": "ฟอลลิเคิลสุกหนึ่งใบปล่อยไข่หนึ่งเซลล์แล้วกลายเป็นคอร์ปัสลูเทียมหนึ่งอัน สัตว์ที่มีลูกครอกใหญ่จึงมีทั้งสองอย่างหลายอัน",
+      "steps": [
+        "นับฟอลลิเคิลสุก",
+        "นับคอร์ปัสลูเทียม",
+        "เทียบกับจำนวนลูก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 65
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q65"
+      ],
+      "note": "A cat's eggs come from two ovaries; one is drawn."
+    }
+  ]
+}

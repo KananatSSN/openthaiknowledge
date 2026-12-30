@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์และการเจริญของสัตว์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.when_sperm_cannot_swim.procedure",
+      "kind": "procedure",
+      "title": "เทคโนโลยีช่วยการเจริญพันธุ์",
+      "statement": "ICSI ฉีดสเปิร์มหนึ่งตัวเข้าเซลล์ไข่โดยตรง จึงใช้ได้แม้สเปิร์มว่ายไม่ได้ วิธีอื่นสเปิร์มต้องว่ายไปหาไข่เอง",
+      "steps": [
+        "ดูสิ่งที่ใส่",
+        "ดูที่ที่ใส่",
+        "ถามว่าสเปิร์มต้องว่ายหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 64
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q64"
+      ],
+      "note": "In ZIFT the sperm meet the egg in a dish first, where they must still swim. Eggs are drawn far larger than life."
+    }
+  ]
+}

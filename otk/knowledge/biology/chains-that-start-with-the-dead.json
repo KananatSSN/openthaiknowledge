@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.chains_that_start_with_the_dead.procedure",
+      "kind": "procedure",
+      "title": "ชนิดของโซ่อาหาร",
+      "statement": "โซ่อาหารดีไทรทัสเริ่มจากซากสิ่งมีชีวิตที่ถูกกินโดยผู้บริโภคซาก เช่น ไส้เดือนดิน",
+      "steps": [
+        "ดูข้อแรก",
+        "ถามว่ายังมีชีวิตหรือไม่",
+        "ดูผู้กินลำดับแรก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 70
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q70"
+      ],
+      "note": "ก is a trap: rice straw is dead, but cattle are counted as grazers. Animals are not drawn to one scale."
+    }
+  ]
+}

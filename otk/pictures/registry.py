@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import lignin_diagrams as lignin
+from otk.sets._support import follicle_diagrams as follicle
 from otk.sets._support import carpel_diagrams as carpel
 from otk.sets._support import waterweed_diagrams as waterweed
 from otk.sets._support import zoospore_diagrams as zoospore
@@ -1275,6 +1277,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (waterweed.FIELD_PANELS, "waterweed_pictures:make_which_plant_works_hardest"),
     (waterweed.JAR_PANELS, "waterweed_pictures:make_counting_waterweed_bubbles"),
     (waterweed.PIPE_PLATES, "waterweed_pictures:make_living_and_dead_pipe_cells"),
+    # POSN 2561 biology Q61-Q70: lignin_pictures.py
+    (lignin.LIGNIN_PANELS, "lignin_pictures:make_four_pipe_walls_under_suction"),
+    (lignin.LEAF_PANELS, "lignin_pictures:make_leaves_losing_water"),
+    (lignin.STAGE_PANELS, "lignin_pictures:make_early_embryo_stages"),
+    (lignin.GROWTH_PANELS, "lignin_pictures:make_small_to_grown_in_four_animals"),
+    (lignin.CHAIN_PANELS, "lignin_pictures:make_four_food_chains_to_sort"),
+    # POSN 2561 biology Q63-Q69: follicle_pictures.py
+    (follicle.MONTH_PLATES, "follicle_pictures:make_four_hormones_of_the_month"),
+    (follicle.HELP_PANELS, "follicle_pictures:make_where_sperm_meets_egg_with_help"),
+    (follicle.OVARY_PANELS, "follicle_pictures:make_ovaries_of_big_and_small_litters"),
+    (follicle.PLACENTA_PLATES, "follicle_pictures:make_across_the_placenta"),
+    (follicle.EGG_PLATES, "follicle_pictures:make_inside_a_hen_egg_with_embryo"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

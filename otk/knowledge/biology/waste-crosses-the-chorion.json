@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์และการเจริญของสัตว์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.waste_crosses_the_chorion.procedure",
+      "kind": "procedure",
+      "title": "การขับของเสียของเอ็มบริโอในมดลูก",
+      "statement": "ในสัตว์ที่มีรก ยูเรียของตัวอ่อนแพร่ผ่านคอเรียนเข้าสู่เลือดแม่ ส่วนไก่และเต่าเก็บของเสียไว้ในแอลแลนทอยส์",
+      "steps": [
+        "หาตัวอ่อน",
+        "ตามสายสะดือ",
+        "หาจุดที่ของเสียข้ามไปเลือดแม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 68
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q68"
+      ],
+      "note": "The dog's belt-shaped placenta is drawn as a simple patch; the two bloods never mix."
+    }
+  ]
+}

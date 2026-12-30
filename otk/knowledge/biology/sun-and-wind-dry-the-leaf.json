@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.sun_and_wind_dry_the_leaf.procedure",
+      "kind": "procedure",
+      "title": "ปัจจัยของการคายน้ำ",
+      "statement": "การคายน้ำเร็วขึ้นเมื่อแดดจัดและลมแรงหากดินมีน้ำพอ กลางคืนยังเสียน้ำผ่านคิวทิเคิลได้บ้าง ส่วนหยดน้ำที่ขอบใบคือกัตเตชัน",
+      "steps": [
+        "ดูปากใบ",
+        "ดูลมและความชื้น",
+        "แยกไอกับหยด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 62
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q62"
+      ],
+      "note": "Losses are examples. The soil is taken as wet, as at the waterside."
+    }
+  ]
+}

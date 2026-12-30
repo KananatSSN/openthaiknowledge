@@ -41,6 +41,12 @@ from otk.sets._support.carpel_diagrams import (
 from otk.sets._support.waterweed_diagrams import (
     FIELD_PANELS, JAR_PANELS, LAMP_PANELS, PIPE_PLATES, TRADE_PLATES,
 )
+from otk.sets._support.lignin_diagrams import (
+    CHAIN_PANELS, GROWTH_PANELS, LEAF_PANELS, LIGNIN_PANELS, STAGE_PANELS,
+)
+from otk.sets._support.follicle_diagrams import (
+    EGG_PLATES, HELP_PANELS, MONTH_PLATES, OVARY_PANELS, PLACENTA_PLATES,
+)
 from otk.sheets.posn2561_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -48,6 +54,7 @@ from otk.sheets.posn2561_biology import (
     q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
     q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
     q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
+    q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1230,3 +1237,193 @@ class LivingAndDeadPipes(_Base):
             60, PIPE_STEMS[case], spec, q60.solve(case=case, parts=spec.parts),
             "หานิวเคลียสและไมโทคอนเดรียก่อน แล้วดูความหนาของผนัง",
             "การลำเลียงของพืช", "ภาพเซลล์ของเนื้อเยื่อลำเลียง มีหมายเลข 1 ถึง 4")
+
+
+LIGNIN_STEMS = {
+    "cave": "ภาพแสดงท่อลำเลียงน้ำสี่แบบ ขณะน้ำถูกดึงขึ้น ภาพใดคือท่อที่ไม่มีลิกนินสะสม",
+    "stretch": "ภาพแสดงท่อลำเลียงน้ำสี่แบบ ขณะน้ำถูกดึงขึ้น ภาพใดคือท่อที่แข็งแรงแต่ยังยืดตัวได้",
+    "firm": "ภาพแสดงท่อลำเลียงน้ำสี่แบบ ขณะน้ำถูกดึงขึ้น ภาพใดคือท่อที่ลิกนินหนาเกือบทั่วผนัง และยังลำเลียงน้ำได้",
+    "air": "ภาพแสดงท่อลำเลียงน้ำสี่แบบ ขณะน้ำถูกดึงขึ้น ภาพใดคือท่อที่ลำเลียงน้ำไม่ได้ ทั้งที่ผนังไม่ยุบ",
+}
+
+
+@question_type("biology.posn2561_q61", display_name={"th": "ลิกนินในผนังท่อลำเลียงน้ำ"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงของพืช")
+class PipeWallsUnderSuction(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LIGNIN_PANELS), rng.choice(tuple(LIGNIN_STEMS))
+        return _panel(
+            61, LIGNIN_STEMS[case], spec, q61.solve(case=case, parts=spec.parts),
+            "สีแดงคือลิกนิน ดูว่ามีมากเพียงใดและผนังยุบหรือไม่",
+            "การลำเลียงของพืช", "ภาพท่อลำเลียงน้ำสี่แบบ A ถึง D")
+
+
+LEAF_STEMS = {
+    "most": "ภาพแสดงการเสียน้ำของใบไม้ในสี่สภาวะ ภาพใดคายน้ำเร็วที่สุด",
+    "damp": "ภาพแสดงการเสียน้ำของใบไม้ในสี่สภาวะ ภาพใดปากใบเปิด แต่คายน้ำช้าเพราะอากาศชื้นและลมสงบ",
+    "night": "ภาพแสดงการเสียน้ำของใบไม้ในสี่สภาวะ ภาพใดยังมีไอน้ำออกบ้าง แม้ปากใบปิดในเวลากลางคืน",
+    "drops": "ภาพแสดงการเสียน้ำของใบไม้ในสี่สภาวะ ภาพใดคือกัตเตชัน",
+}
+
+
+@question_type("biology.posn2561_q62", display_name={"th": "ปัจจัยของการคายน้ำ"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงของพืช")
+class LeavesLosingWater(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LEAF_PANELS), rng.choice(tuple(LEAF_STEMS))
+        return _panel(
+            62, LEAF_STEMS[case], spec, q62.solve(case=case, parts=spec.parts),
+            "ดูปากใบ ลม และดูว่าน้ำออกมาเป็นไอหรือเป็นหยด",
+            "การลำเลียงของพืช", "ภาพใบไม้ในสี่สภาวะ A ถึง D")
+
+
+MONTH_STEMS = {
+    "lh": "กราฟแสดงระดับฮอร์โมนสี่ชนิด ในรอบประจำเดือน หมายเลขใดคือ LH ซึ่งกระตุ้นการตกไข่",
+    "fsh": "กราฟแสดงระดับฮอร์โมนสี่ชนิด ในรอบประจำเดือน หมายเลขใดคือ FSH ซึ่งกระตุ้นการเติบโตของฟอลลิเคิล",
+    "oestrogen": "กราฟแสดงระดับฮอร์โมนสี่ชนิด ในรอบประจำเดือน หมายเลขใดคือเอสโทรเจน",
+    "progesterone": "กราฟแสดงระดับฮอร์โมนสี่ชนิด ในรอบประจำเดือน หมายเลขใดคือโพรเจสเทอโรน",
+}
+
+
+@question_type("biology.posn2561_q63", display_name={"th": "ฮอร์โมนในรอบประจำเดือน"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์และการเจริญของสัตว์")
+class HormonesOfTheMonth(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MONTH_PLATES), rng.choice(tuple(MONTH_STEMS))
+        return _numbered(
+            63, MONTH_STEMS[case], spec, q63.solve(case=case, parts=spec.parts),
+            "หายอดของแต่ละเส้น ว่าอยู่ก่อนวันที่ 14 ตรงวันที่ 14 หรือหลังจากนั้น",
+            "การสืบพันธุ์และการเจริญของสัตว์", "กราฟระดับฮอร์โมนสี่ชนิด มีหมายเลข 1 ถึง 4")
+
+
+HELP_STEMS = {
+    "icsi": "ภาพแสดงเทคโนโลยีช่วยการเจริญพันธุ์สี่วิธี ภาพใดใช้ได้กับสเปิร์มที่ว่ายไม่ได้",
+    "ai": "ภาพแสดงเทคโนโลยีช่วยการเจริญพันธุ์สี่วิธี ภาพใดคือการผสมเทียม (AI)",
+    "gift": "ภาพแสดงเทคโนโลยีช่วยการเจริญพันธุ์สี่วิธี ภาพใดคือ GIFT",
+    "zift": "ภาพแสดงเทคโนโลยีช่วยการเจริญพันธุ์สี่วิธี ภาพใดคือ ZIFT",
+}
+
+
+@question_type("biology.posn2561_q64", display_name={"th": "เทคโนโลยีช่วยการเจริญพันธุ์"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์และการเจริญของสัตว์")
+class SpermMeetsEggWithHelp(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(HELP_PANELS), rng.choice(tuple(HELP_STEMS))
+        return _panel(
+            64, HELP_STEMS[case], spec, q64.solve(case=case, parts=spec.parts),
+            "ดูว่าใส่อะไรเข้าไป และใส่ที่ใด เซลล์ไข่ ท่อนำไข่ หรือมดลูก",
+            "การสืบพันธุ์และการเจริญของสัตว์", "ภาพวิธีช่วยการเจริญพันธุ์สี่วิธี A ถึง D")
+
+
+OVARY_STEMS = {
+    "cat_before": "ภาพแสดงรังไข่ของสัตว์เลี้ยงลูกด้วยน้ำนมสี่รัง ภาพใดคือรังไข่แมวก่อนตกไข่",
+    "monkey_before": "ภาพแสดงรังไข่ของสัตว์เลี้ยงลูกด้วยน้ำนมสี่รัง ภาพใดคือรังไข่ลิงแสมก่อนตกไข่",
+    "cat_after": "ภาพแสดงรังไข่ของสัตว์เลี้ยงลูกด้วยน้ำนมสี่รัง ภาพใดคือรังไข่แมวหลังตกไข่",
+    "monkey_after": "ภาพแสดงรังไข่ของสัตว์เลี้ยงลูกด้วยน้ำนมสี่รัง ภาพใดคือรังไข่ลิงแสมหลังตกไข่",
+}
+
+
+@question_type("biology.posn2561_q65", display_name={"th": "จำนวนไข่ที่ตกกับจำนวนลูก"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์และการเจริญของสัตว์")
+class OvariesAndLitters(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(OVARY_PANELS), rng.choice(tuple(OVARY_STEMS))
+        return _panel(
+            65, OVARY_STEMS[case], spec, q65.solve(case=case, parts=spec.parts),
+            "แมวออกลูกหลายตัว ลิงแสมออกลูกตัวเดียว ฟอลลิเคิลที่ตกไข่แล้วจะกลายเป็นคอร์ปัสลูเทียม",
+            "การสืบพันธุ์และการเจริญของสัตว์", "ภาพรังไข่สี่รัง A ถึง D")
+
+
+STAGE_STEMS = {
+    "cleavage": "ภาพแสดงการเจริญของเอ็มบริโอสี่ระยะ ภาพใดที่อัตราส่วนพื้นที่ผิวต่อปริมาตรของเซลล์ เพิ่มขึ้นมากที่สุด",
+    "gastrula": "ภาพแสดงการเจริญของเอ็มบริโอสี่ระยะ ภาพใดคือแกสทรูเลชัน",
+    "organ": "ภาพแสดงการเจริญของเอ็มบริโอสี่ระยะ ภาพใดคือการเกิดอวัยวะ เห็นท่อประสาท",
+    "shape": "ภาพแสดงการเจริญของเอ็มบริโอสี่ระยะ ภาพใดคือการเกิดรูปร่างที่เห็นหัวและหาง",
+}
+
+
+@question_type("biology.posn2561_q66", display_name={"th": "ระยะการเจริญของเอ็มบริโอ"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์และการเจริญของสัตว์")
+class EarlyEmbryoStages(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(STAGE_PANELS), rng.choice(tuple(STAGE_STEMS))
+        return _panel(
+            66, STAGE_STEMS[case], spec, q66.solve(case=case, parts=spec.parts),
+            "ดูว่าเซลล์เล็กลงเรื่อย ๆ เคลื่อนเข้าด้านใน หรือเรียงเป็นอวัยวะแล้ว",
+            "การสืบพันธุ์และการเจริญของสัตว์", "ภาพเอ็มบริโอสี่ระยะ A ถึง D")
+
+
+GROWTH_STEMS = {
+    "none": "ภาพแสดงการเติบโตของสัตว์สี่ชนิด ภาพใดเติบโตคล้ายสัตว์เลี้ยงลูกด้วยน้ำนม คือไม่มีเมทามอร์โฟซิส",
+    "part": "ภาพแสดงการเติบโตของสัตว์สี่ชนิด ภาพใดคือแมลงที่ปีกค่อย ๆ เจริญ โดยไม่มีระยะดักแด้",
+    "full": "ภาพแสดงการเติบโตของสัตว์สี่ชนิด ภาพใดมีระยะดักแด้",
+    "pond": "ภาพแสดงการเติบโตของสัตว์สี่ชนิด ภาพใดคือสัตว์มีกระดูกสันหลังที่เปลี่ยนรูปร่าง",
+}
+
+
+@question_type("biology.posn2561_q67", display_name={"th": "เมทามอร์โฟซิส"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์และการเจริญของสัตว์")
+class SmallToGrown(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GROWTH_PANELS), rng.choice(tuple(GROWTH_STEMS))
+        return _panel(
+            67, GROWTH_STEMS[case], spec, q67.solve(case=case, parts=spec.parts),
+            "เทียบตัวอ่อนกับตัวเต็มวัยว่าต่างกันแค่ขนาด หรือรูปร่างเปลี่ยนด้วย",
+            "การสืบพันธุ์และการเจริญของสัตว์", "ภาพการเติบโตของสัตว์สี่ชนิด A ถึง D")
+
+
+PLACENTA_STEMS = {
+    "cross": "ภาพแสดงลูกสุนัขในมดลูก หมายเลขใดคือคอเรียน ที่ยูเรียแพร่ผ่านออกไป",
+    "cord": "ภาพแสดงลูกสุนัขในมดลูก หมายเลขใดนำเลือดระหว่างตัวอ่อนกับรก",
+    "mother": "ภาพแสดงลูกสุนัขในมดลูก หมายเลขใดคือเลือดแม่ที่รับยูเรียไปขับออก",
+    "bag": "ภาพแสดงลูกสุนัขในมดลูก หมายเลขใดคือน้ำคร่ำที่กันกระแทก",
+}
+
+
+@question_type("biology.posn2561_q68", display_name={"th": "การขับของเสียของเอ็มบริโอในมดลูก"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์และการเจริญของสัตว์")
+class AcrossThePlacenta(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PLACENTA_PLATES), rng.choice(tuple(PLACENTA_STEMS))
+        return _numbered(
+            68, PLACENTA_STEMS[case], spec, q68.solve(case=case, parts=spec.parts),
+            "ตามก้อนสีเหลืองจากตัวอ่อน ผ่านสายสะดือ จนถึงเลือดแม่",
+            "การสืบพันธุ์และการเจริญของสัตว์", "ภาพลูกสุนัขในมดลูก มีหมายเลข 1 ถึง 4")
+
+
+EGG_STEMS = {
+    "cushion": "ภาพแสดงเอ็มบริโอในไข่ไก่ หมายเลขใดกันกระแทก และกันไม่ให้เอ็มบริโอเสียน้ำ",
+    "outer": "ภาพแสดงเอ็มบริโอในไข่ไก่ หมายเลขใดคือคอเรียน",
+    "food": "ภาพแสดงเอ็มบริโอในไข่ไก่ หมายเลขใดคือถุงไข่แดง",
+    "waste": "ภาพแสดงเอ็มบริโอในไข่ไก่ หมายเลขใดเก็บของเสียของเอ็มบริโอ",
+}
+
+
+@question_type("biology.posn2561_q69", display_name={"th": "เยื่อหุ้มเอ็มบริโอในไข่ไก่"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์และการเจริญของสัตว์")
+class InsideAHenEgg(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(EGG_PLATES), rng.choice(tuple(EGG_STEMS))
+        return _numbered(
+            69, EGG_STEMS[case], spec, q69.solve(case=case, parts=spec.parts),
+            "ดูสิ่งที่อยู่ในแต่ละถุง เช่น น้ำรอบตัว ไข่แดง หรือของเสียสีเหลือง",
+            "การสืบพันธุ์และการเจริญของสัตว์", "ภาพเอ็มบริโอในไข่ไก่ มีหมายเลข 1 ถึง 4")
+
+
+LINK_STEMS = {
+    "detritus": "ภาพแสดงโซ่อาหารสี่สาย ภาพใดคือโซ่อาหารแบบดีไทรทัส",
+    "land": "ภาพแสดงโซ่อาหารสี่สาย ภาพใดเริ่มจากผู้ผลิตบนบก",
+    "water": "ภาพแสดงโซ่อาหารสี่สาย ภาพใดเริ่มจากผู้ผลิตในน้ำ",
+    "parasite": "ภาพแสดงโซ่อาหารสี่สาย ภาพใดคือโซ่อาหารแบบปรสิต",
+}
+
+
+@question_type("biology.posn2561_q70", display_name={"th": "ชนิดของโซ่อาหาร"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class FoodChainsToSort(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CHAIN_PANELS), rng.choice(tuple(LINK_STEMS))
+        return _panel(
+            70, LINK_STEMS[case], spec, q70.solve(case=case, parts=spec.parts),
+            "ดูข้อแรกของโซ่ ว่าเป็นซากพืช พืชที่ยังมีชีวิต หรือสัตว์",
+            "ระบบนิเวศ", "ภาพโซ่อาหารสี่สาย A ถึง D")

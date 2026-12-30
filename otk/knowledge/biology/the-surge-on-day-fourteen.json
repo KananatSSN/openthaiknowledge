@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์และการเจริญของสัตว์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.the_surge_on_day_fourteen.procedure",
+      "kind": "procedure",
+      "title": "ฮอร์โมนในรอบประจำเดือน",
+      "statement": "LH พุ่งสูงกลางรอบทำให้โอโอไซต์แบ่งไมโอซิส I ต่อจนได้โพลาร์บอดีแรก และในชาย LH กระตุ้นอัณฑะให้สร้างเทสโทสเทอโรน",
+      "steps": [
+        "หายอดกลางรอบ",
+        "แยกฮอร์โมนจากต่อมใต้สมองกับรังไข่",
+        "ดูวันที่ของยอด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 63
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q63"
+      ],
+      "note": "Levels are drawn on one made-up scale."
+    }
+  ]
+}
