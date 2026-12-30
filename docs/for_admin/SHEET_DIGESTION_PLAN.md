@@ -4508,3 +4508,10 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - All papers except that of 2558 have a filled-in answer sheet, and it agrees with every solver. The paper of 2558 has no answers, so its answers rest on the solver and its independent check.
 - Nets, wheels and grids are read from the drawings; the transcripts describe each drawing in words.
 - Knowledge: `sheet_digestion_onet_p6.py` (claims) and `sheet_digestion_onet_p6_sheets.py` (`sheet.json`).
+
+### TEDET ม.3, `secondary-3/` (4 papers; 120 questions, all green)
+
+- The papers of 2557 (`tedet2607_math`), 2558 (`tedet2605_math`), 2559 (`tedet2603_math`) and 2560 (`tedet9889_math`), 30 items each: fill-in with whole numbers of at most three digits, and from 2559 on some items with five options. Transcribed by hand from the page images.
+- No paper prints its answers, so the answers rest on the solver and its independent check. Three items whose wording leaves room are read as the notes in `sheet.json` say (2557/28, 2559/5 and 2559/14).
+- `2638`, `2640`, `2654`, `2660`, `2662` and `2664` carry `.3` in the file name but are papers of ป.3.
+- Knowledge: `sheet_digestion_tedet_m3.py` (claims) and `sheet_digestion_tedet_m3_sheets.py` (`sheet.json`).
