@@ -4490,11 +4490,12 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Flawed items of 2553: item 9 has no right option (3 : 7 is printed the other way round), item 12 has two, and the conditions of item 30 contradict each other. The sheet notes say how each is answered.
 - Knowledge: `sheet_digestion_tmc_m1.py` (claims) and `sheet_digestion_tmc_m1_sheets.py` (`sheet.json`).
 
-### O-NET ม.3, `secondary-3/` (8 papers; 200 questions, all green)
+### O-NET ม.3, `secondary-3/` (12 papers; 290 questions, all green)
 
 - The papers of school years 2558 (`onet928428_math`) and 2559 (`onet103109_math`), 30 items each, and 2560 (`onet103091_math`) and 2562 (`onet27072_math`), 25 items each: four options, and 5 to 7 fill-in items at the end. All are scans, transcribed by hand.
 - Then the papers of 2561 (`onet2944899_math`) and 2563 (`onet27076_math`), 25 items each, and 2564 (`onet2944950_math`) and 2565 (`onet27082_math`), 20 items each.
+- Then the papers of 2566 (`onet13143_math`), 2567 (`onet7726_math`) and 2568 (`onet7730_math`), 20 items each, and the mathematics part of the joint Thai and mathematics paper of 2552 (`onet26752_math`, pages 31–45, 30 items). Its Thai part (50 items) is left to the Thai series.
 - Not digested: `27080` (2564) is a cut-off file without a usable page, and `2944950` is the paper of that year; `23549` is a collection of the papers of 2560–2566 sorted by indicator; `23550` is a retyped copy of the paper of 2566 (`13143`).
-- All papers except that of 2558 have a filled-in answer sheet, and it agrees with every solver. The paper of 2558 has no answers, so its answers rest on the solver and its independent check.
+- All papers except those of 2552 and 2558 have a filled-in answer sheet, and it agrees with every solver. Those two have no answers, so theirs rest on the solver and its independent check.
 - Views of solids are read from the drawings into cube heights; the transcripts describe each drawing in words.
 - Knowledge: `sheet_digestion_onet_m3.py` (claims) and `sheet_digestion_onet_m3_sheets.py` (`sheet.json`).

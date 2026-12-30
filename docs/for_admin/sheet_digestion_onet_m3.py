@@ -6,6 +6,47 @@ Usage: ``PYTHONPATH=. python docs/for_admin/sheet_digestion_onet_m3.py``
 """
 from sheet_digestion_pat1_wave1 import apply
 
+NEW = {'entrance-solids': [{
+    'id': 'math.entrance.pyramid-plane-sections',
+    'kind': 'concept',
+    'title': 'หน้าตัดของพีระมิดฐานสี่เหลี่ยมเมื่อตัดด้วยระนาบ',
+    'statement': 'ระนาบตัดหน้าของทรงหลายหน้าแต่ละหน้าได้ไม่เกินหนึ่งด้าน หน้าตัดของพีระมิดฐานสี่เหลี่ยมซึ่งมี 5 หน้าจึงมีได้ 3, 4 หรือ 5 ด้าน แต่ไม่ถึง 6 ด้าน',
+    'steps': [
+        'นับจำนวนหน้าของทรงหลายหน้า ซึ่งเป็นจำนวนด้านที่มากที่สุดของหน้าตัด',
+        'ตัดขนานกับฐานได้รูปที่คล้ายกับฐาน',
+        'ตัดผ่านยอดได้รูปสามเหลี่ยม และตัดขนานกับขอบฐานโดยไม่ผ่านยอดได้รูปสี่เหลี่ยมคางหมู',
+    ],
+    'sources': [],
+    'covered_by': [],
+}], 'entrance-geometry': [{
+    'id': 'math.entrance.trapezoid-midline',
+    'kind': 'formula',
+    'title': 'ส่วนของเส้นตรงที่เชื่อมจุดกึ่งกลางของด้านที่ไม่ขนานของรูปสี่เหลี่ยมคางหมู',
+    'statement': 'm = (a + b)/2 และพื้นที่ = m × h ส่วนของเส้นตรงนี้ขนานกับด้านคู่ขนาน',
+    'variables': [
+        {'name': 'a, b', 'meaning': 'ความยาวของด้านคู่ขนาน'},
+        {'name': 'm', 'meaning': 'ความยาวของส่วนของเส้นตรงที่เชื่อมจุดกึ่งกลาง'},
+        {'name': 'h', 'meaning': 'ระยะห่างระหว่างด้านคู่ขนาน'},
+    ],
+    'steps': [
+        'ให้ความยาวของส่วนของเส้นตรงเป็น m = (a + b)/2',
+        'ใช้พื้นที่ = m × h หาค่าที่ไม่ทราบ',
+    ],
+    'sources': [],
+    'covered_by': [],
+}], 'entrance-functions': [{
+    'id': 'math.entrance.water-level-graph',
+    'kind': 'concept',
+    'title': 'กราฟระดับน้ำเมื่อน้ำไหลลงภาชนะด้วยอัตราคงที่',
+    'statement': 'ความชันของกราฟระดับน้ำเท่ากับอัตราการไหลหารด้วยพื้นที่ผิวน้ำขณะนั้น ผิวน้ำยิ่งกว้าง ระดับน้ำยิ่งขึ้นช้า',
+    'steps': [
+        'ดูว่าพื้นที่ผิวน้ำเพิ่มขึ้น ลดลง หรือคงที่เมื่อระดับน้ำสูงขึ้น โดยหักส่วนที่มีของแข็งอยู่',
+        'พื้นที่คงที่ให้เส้นตรง พื้นที่เพิ่มให้เส้นโค้งที่ชันน้อยลง พื้นที่ลดให้เส้นโค้งที่ชันขึ้น',
+    ],
+    'sources': [],
+    'covered_by': [],
+}]}
+
 # month and year of the exam -> unit(s) of the items in order, without ``math.``
 OWN = {
     'ก.พ. 2559': '''
@@ -82,8 +123,42 @@ OWN = {
         trig.right-triangle-ratios entrance.similar-right-triangles-parallel entrance.mean-to-median
         probability.complement radical.simplify secondary3.number-story-system entrance.pythagoras-figures
         entrance.mean-median-mode-conditions''',
+    'ก.พ. 2567': '''
+        entrance.ratio-chain-parts entrance.large-add-sub entrance.pythagoras-figures
+        entrance.parabola-from-vertex-point entrance.percent-categories entrance.table-reading
+        entrance.mean-total-parts entrance.ceiling-division-units entrance.composite-solid-volume
+        entrance.composite-solid-volume entrance.pythagoras-figures entrance.rotation-point-triangle
+        trig.right-triangle-ratios entrance.similar-right-triangles-parallel entrance.mean-total-parts
+        probability.classical radical.simplify entrance.linear-cost-model entrance.similar-triangles-ratio
+        entrance.mean-median-mode-conditions''',
+    'ก.พ. 2568': '''
+        entrance.ratio-chain-parts entrance.large-add-sub secondary3.quadratic-geometric-dimension
+        entrance.parabola-parameters entrance.solve-linear-equation entrance.table-reading
+        secondary3.exact-linear-system entrance.solve-linear-equation preolympiad.cylinder-volume
+        entrance.cone-from-sector entrance.similar-triangles-ratio secondary3.central-to-inscribed
+        entrance.pythagoras-figures trig.right-triangle-ratios entrance.mean-adjust-total counting.permutation
+        power.laws entrance.place-value-digit-values entrance.pythagoras-figures
+        entrance.mean-median-mode-conditions''',
+    'ปีการศึกษา 2568': '''
+        entrance.ratio-chain-parts entrance.large-add-sub entrance.composite-squares-area
+        entrance.parabola-parameters entrance.pie-angle-share entrance.table-reading secondary3.two-item-prices
+        secondary3.two-item-prices entrance.recast-volume-count secondary3.hemisphere-sphere-recast-radius
+        entrance.pyramid-plane-sections secondary3.circle-triangle-angle-chain entrance.isosceles-trapezoid-area
+        entrance.similar-right-triangles-parallel entrance.mean-total-parts probability.complement radical.simplify
+        secondary3.two-item-prices trig.right-triangle-ratios entrance.stem-leaf-median''',
+    'ก.พ. 2553': '''
+        entrance.repeating-decimal-fraction preolympiad.number-classes entrance.fraction-of-remainder
+        entrance.ratio-chain-parts entrance.compare-fraction-expressions entrance.gcd-with-remainders
+        entrance.composite-solid-volume entrance.trapezoid-midline entrance.composite-solid-surface
+        entrance.rectangle-square-area-split entrance.pythagoras-figures entrance.polygon-diagonals-angle-sum
+        entrance.similar-triangles-ratio entrance.similar-right-triangles-parallel entrance.row-pattern-position
+        entrance.water-level-graph entrance.coordinate-triangle-area real.order-properties
+        secondary3.exact-linear-system entrance.work-together-rate entrance.pie-angle-share stats.central
+        stats.standard-score counting.combination probability.draw-together counting.combination
+        entrance.triangle-inequality entrance.pairwise-sum-mean trig.right-triangle-ratios
+        entrance.figure-pattern-count''',
 }
 
 if __name__ == '__main__':
     apply([('math.' + uid, f'O-NET คณิตศาสตร์ ม.3 ({sat}/{n})') for sat, text in OWN.items()
-           for n, joined in enumerate(text.split(), 1) for uid in joined.split('+')], {}, {}, {})
+           for n, joined in enumerate(text.split(), 1) for uid in joined.split('+')], {}, NEW, {})
