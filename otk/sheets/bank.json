@@ -32528,7 +32528,8 @@
    "pages": 102,
    "text_chars": 85033,
    "layout": "numbered",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Collection of the O-NET papers of 2560-2566 sorted by indicator; the papers are digested one by one"
   },
   {
    "path": "mathematics/level/secondary-3/23550-O-NET-.3-2566-20-GTRmath.pdf",
@@ -32538,7 +32539,8 @@
    "pages": 13,
    "text_chars": 11799,
    "layout": "numbered",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Retyped copy of the paper of school year 2566 (13143)"
   },
   {
    "path": "mathematics/level/secondary-3/2581-TEDET-2569-.3.pdf",
@@ -32916,6 +32918,9 @@
    "pages": 26,
    "layout": "no-text",
    "scan_pages": 26,
+   "items": 25,
+   "sheet_id": "onet27076_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -32924,7 +32929,8 @@
    "sha256": "910e0b722f37f3be",
    "size": 704046,
    "layout": "no-text",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Cut-off file without a usable page; the paper of school year 2564 is digested from 2944950"
   },
   {
    "path": "mathematics/level/secondary-3/27082-O-NET-.3-2565-.3.pdf",
@@ -32934,6 +32940,9 @@
    "pages": 18,
    "layout": "no-text",
    "scan_pages": 18,
+   "items": 20,
+   "sheet_id": "onet27082_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -33048,6 +33057,9 @@
    "text_chars": 8243,
    "layout": "unknown",
    "scan_pages": 2,
+   "items": 25,
+   "sheet_id": "onet2944899_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -33058,6 +33070,9 @@
    "pages": 20,
    "layout": "no-text",
    "scan_pages": 20,
+   "items": 20,
+   "sheet_id": "onet2944950_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {

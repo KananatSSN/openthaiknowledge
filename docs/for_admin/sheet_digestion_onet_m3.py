@@ -48,6 +48,40 @@ OWN = {
         entrance.mean-adjust-total probability.sequential-no-replacement probability.classical
         entrance.fraction-order-of-operations entrance.square-rectangle-area entrance.parallel-angle-chase
         entrance.savings-schedule entrance.mean-median-mode-conditions''',
+    'ก.พ. 2562': '''
+        power.laws entrance.roots-arithmetic entrance.exponent-laws-m2 entrance.gcd-lcm-statements
+        entrance.ratio-chain-parts entrance.composite-solid-surface entrance.square-circle-radius
+        entrance.transformations-coordinates entrance.transformations-coordinates entrance.congruence-reasoning
+        entrance.views-surface-area entrance.views-surface-area secondary3.two-item-prices linear.word-inequality
+        sequence.patterns line.slope-equation entrance.mean-total-parts entrance.pie-angle-share
+        probability.classical probability.solve-for-count entrance.mixed-number-quantities
+        entrance.tank-volume-fraction entrance.mean-median-mode-conditions secondary3.two-item-prices
+        entrance.similar-triangles-ratio''',
+    'มี.ค. 2564': '''
+        entrance.roots-arithmetic quad.discriminant preolympiad.special-products entrance.parabola-from-vertex-point
+        entrance.ratio-after-removal entrance.linear-cost-model linear.word-inequality
+        secondary3.quadratic-geometric-dimension function.piecewise entrance.transformations-coordinates
+        entrance.views-surface-area entrance.composite-solid-surface secondary3.hemisphere-sphere-recast-radius
+        entrance.congruence-reasoning entrance.paper-folding entrance.parallel-angle-chase
+        entrance.two-observer-elevation entrance.similar-triangles-ratio probability.classical
+        entrance.box-plot-quartiles secondary3.two-rate-allocation power.laws entrance.mean-to-median
+        entrance.chord-angle-chase entrance.prism-pyramid-volume''',
+    'ก.พ. 2565': '''
+        entrance.ratio-chain-parts entrance.mean-total-parts entrance.quadratic-substitution-equation
+        entrance.parabola-from-vertex-point entrance.table-reading entrance.fence-area-partition
+        secondary3.two-item-prices secondary3.quadratic-number-relations entrance.composite-solid-volume
+        entrance.composite-solid-surface entrance.similar-triangles-ratio entrance.two-observer-elevation
+        entrance.arc-perimeter entrance.transformations-coordinates entrance.mean-adjust-total probability.classical
+        entrance.roots-arithmetic entrance.ratio-chain-parts entrance.shaded-area-circles
+        entrance.mean-median-mode-conditions''',
+    'ก.พ. 2566': '''
+        entrance.ratio-chain-parts entrance.large-add-sub entrance.square-rectangle-area
+        entrance.parabola-from-vertex-point entrance.percent-categories entrance.table-reading
+        entrance.mean-total-parts entrance.ceiling-division-units entrance.hollow-cylinder
+        entrance.pyramid-lateral-area entrance.solve-linear-equation entrance.arc-perimeter
+        trig.right-triangle-ratios entrance.similar-right-triangles-parallel entrance.mean-to-median
+        probability.complement radical.simplify secondary3.number-story-system entrance.pythagoras-figures
+        entrance.mean-median-mode-conditions''',
 }
 
 if __name__ == '__main__':
