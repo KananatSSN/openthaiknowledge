@@ -76,6 +76,44 @@ NEW = {
             'sources': [],
             'covered_by': [],
         },
+        {
+            'id': 'math.entrance.connect-all-places',
+            'kind': 'concept',
+            'title': 'นับวิธีสร้างสะพานให้น้อยที่สุดที่เชื่อมทุกพื้นที่เข้าด้วยกัน',
+            'statement': 'พื้นที่ n แห่งต้องใช้สะพานอย่างน้อย n − 1 สะพาน และวิธีที่ใช้ n − 1 สะพานพอดีต้องไม่มีสะพานวนเป็นวง มีทั้งหมด nⁿ⁻² วิธี',
+            'steps': [
+                'แยกกรณีตามจำนวนสะพานที่ต่อกับแต่ละพื้นที่ เช่น เรียงเป็นแนวเดียว หรือมีพื้นที่หนึ่งเป็นศูนย์กลาง',
+                'นับแต่ละกรณีโดยไม่นับซ้ำแล้วรวมกัน',
+            ],
+            'sources': [],
+            'covered_by': [],
+        },
+    ],
+    'entrance-geometry': [
+        {
+            'id': 'math.entrance.rolling-polygon-path',
+            'kind': 'concept',
+            'title': 'ทางเดินของจุดยอดเมื่อรูปหลายเหลี่ยมพลิกไปบนเส้นตรง',
+            'statement': 'ทุกครั้งที่พลิก จุดยอดเคลื่อนที่บนส่วนโค้งของวงกลมที่มีจุดหมุนเป็นศูนย์กลาง และรัศมีเท่ากับระยะจากจุดหมุนถึงจุดยอดนั้น',
+            'steps': [
+                'หาระยะจากจุดหมุนแต่ละครั้งถึงจุดที่ติดตาม',
+                'คูณรัศมีกับมุมที่หมุนเพื่อหาความยาวส่วนโค้งแล้วรวมทุกส่วน',
+            ],
+            'sources': [],
+            'covered_by': [],
+        },
+        {
+            'id': 'math.entrance.least-total-distance',
+            'kind': 'concept',
+            'title': 'จุดที่ผลรวมระยะทางไปยังจุดยอดทั้งสามของรูปสามเหลี่ยมน้อยที่สุด',
+            'statement': 'เมื่อทุกมุมของรูปสามเหลี่ยมเล็กกว่า 120° การหมุนรูปรอบจุดยอดหนึ่ง 60° เปลี่ยนผลรวมของระยะทั้งสามเป็นเส้นหักเส้นเดียว ผลรวมน้อยที่สุดเท่ากับความยาวของส่วนของเส้นตรงที่เชื่อมปลายทั้งสอง',
+            'steps': [
+                'หมุนรูปรอบจุดยอดหนึ่ง 60° ให้ระยะทั้งสามต่อกันเป็นเส้นหัก',
+                'หาความยาวของส่วนของเส้นตรงระหว่างปลายทั้งสองด้วยทฤษฎีบทพีทาโกรัส',
+            ],
+            'sources': [],
+            'covered_by': [],
+        },
     ],
 }
 
@@ -135,6 +173,60 @@ OWN = {
         entrance.square-rectangle-area entrance.program-flow-steps entrance.triangle-angle-sum
         preolympiad.which-factor entrance.triangle-inequality entrance.sd-from-deviations
         entrance.periodic-schedule-total entrance.quadratic-substitution-equation''',
+    '2562 All Star': '''
+        entrance.work-backwards-money entrance.triangle-angle-sum entrance.age-fraction-relations
+        entrance.composite-solid-surface entrance.rationalize-surds entrance.digit-condition-casework
+        entrance.solid-net-folding entrance.scoring-equation entrance.painted-cube-faces entrance.two-event-union
+        entrance.range-count-multiples entrance.repeating-decimal-fraction entrance.remainder-conditions
+        entrance.gcd-with-remainders entrance.congruent-triangles-area entrance.similar-right-triangles-parallel
+        entrance.whole-from-percent entrance.rate-over-time entrance.percent-categories
+        entrance.divisor-count-formula entrance.radical-simplify-solve entrance.coordinate-triangle-area
+        entrance.ratio-chain-linear-system probability.digit-numbers entrance.polyhedron-euler-count
+        entrance.paper-folding entrance.pigeonhole-basic entrance.ratio-chain-parts entrance.powers-of-two-measuring
+        entrance.logic-deduction''',
+    '2562': '''
+        radical.simplify entrance.small-integer-system entrance.factor-theorem-conditions
+        entrance.rational-conditions entrance.congruence-reasoning preolympiad.special-products
+        entrance.solve-linear-equation entrance.arithmetic-sum preolympiad.special-products
+        entrance.exponent-laws-m2 entrance.complete-the-square entrance.transformations-coordinates
+        entrance.transformations-coordinates entrance.multi-step-money entrance.ratio-chain-parts
+        entrance.hollow-cylinder entrance.composite-solid-surface entrance.integer-bounds-inequalities
+        entrance.linear-cost-model entrance.table-reading entrance.tiling-cost-estimate entrance.exponent-laws-m2
+        entrance.arithmetic-table-entry entrance.triangle-inequality entrance.arithmetic-sum
+        entrance.units-digit-power entrance.difference-of-squares-count entrance.weighted-average
+        entrance.congruence-reasoning entrance.program-flow-steps''',
+    '2563': '''
+        entrance.roots-arithmetic entrance.exponent-laws-m2 entrance.solve-linear-equation entrance.table-reading
+        entrance.table-reading entrance.pie-angle-share entrance.pythagoras-figures entrance.composite-solid-surface
+        preolympiad.cylinder-volume entrance.absolute-value-statements entrance.units-digit-power
+        entrance.rate-over-time entrance.pythagoras-figures entrance.pythagoras-figures
+        entrance.markup-then-discount entrance.ratio-chain-parts entrance.composite-solid-surface
+        entrance.composite-solid-volume entrance.tank-volume-fraction entrance.counting-arrangements
+        entrance.integer-statements entrance.composite-solid-surface entrance.similar-right-triangles-parallel
+        entrance.composite-solid-volume entrance.tilted-cylinder-half entrance.composite-solid-surface
+        entrance.exponent-laws-m2 set.two-set-word entrance.clock-hands entrance.factor-product-extremes''',
+    '2564': '''
+        entrance.ratio-chain-parts entrance.roots-arithmetic entrance.triangle-area-ratio entrance.table-reading
+        entrance.pictograph-reading entrance.prism-net entrance.integer-statements
+        entrance.repeating-decimal-fraction entrance.transformations-coordinates entrance.composite-solid-surface
+        preolympiad.cylinder-volume entrance.pythagoras-figures entrance.triangle-area-ratio
+        entrance.coordinate-triangle-area entrance.repeating-decimal-fraction entrance.constrained-extremum
+        entrance.pythagoras-figures entrance.percent-categories entrance.ratio-chain-parts
+        entrance.views-surface-area entrance.solid-net-folding entrance.markup-then-discount
+        entrance.fibonacci-like-sum entrance.rectangle-square-area-split entrance.group-ratio-equation
+        entrance.exponent-laws-m2 entrance.clock-hands entrance.digit-condition-casework
+        entrance.figure-pattern-count entrance.digit-condition-casework''',
+    '2565': '''
+        entrance.solve-linear-equation entrance.exponent-laws-m2 entrance.exponent-laws-m2 entrance.prism-net
+        entrance.polynomial-operations entrance.table-reading radical.simplify entrance.congruence-reasoning
+        entrance.data-conditions-statistics entrance.trailing-zeros entrance.composite-solid-surface
+        entrance.composite-solid-surface entrance.repeating-decimal-fraction counting.adjacency
+        entrance.line-through-point entrance.transformations-coordinates entrance.mean-median-mode-conditions
+        entrance.pythagoras-figures entrance.pythagoras-figures entrance.weighted-average
+        entrance.pythagoras-figures entrance.group-ratio-equation entrance.connect-all-places
+        entrance.pie-angle-share entrance.wire-shapes-perimeter entrance.line-through-point
+        entrance.rolling-polygon-path entrance.pythagoras-figures entrance.least-total-distance
+        entrance.mirror-reflection-unfolding''',
 }
 
 if __name__ == '__main__':
