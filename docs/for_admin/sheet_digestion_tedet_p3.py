@@ -43,6 +43,38 @@ OWN = {
         entrance.shortest-route-network entrance.multiplier-pattern-terms entrance.views-surface-area
         entrance.row-pattern-position entrance.magic-square entrance.multiplier-pattern-terms
         entrance.overlap-outline entrance.shortest-route-network entrance.program-flow-steps''',
+    '2562 All Star': '''
+        entrance.clock-elapsed-time entrance.small-integer-system entrance.magic-square
+        entrance.arithmetic-table-entry entrance.cryptarithm-digits entrance.mixed-operations entrance.scale-reading
+        entrance.logic-deduction entrance.pouring-shares entrance.defined-operation entrance.count-triangles-figure
+        entrance.arithmetic-pattern-term entrance.ceiling-division-units entrance.small-integer-system
+        entrance.digit-condition-casework entrance.count-triangles-figure entrance.counting-arrangements
+        entrance.figure-pattern-count entrance.round-robin-points entrance.views-surface-area
+        entrance.unit-length-counting entrance.figure-pattern-count entrance.count-triangles-figure
+        entrance.distinct-digit-numbers entrance.program-flow-steps entrance.counting-arrangements
+        entrance.taxicab-distance entrance.scoring-equation entrance.digit-condition-casework
+        entrance.route-count-bridges''',
+    '2568': '''
+        entrance.mixed-operations entrance.square-rectangle-area entrance.large-add-sub entrance.mixed-operations
+        entrance.clock-elapsed-time entrance.mixed-operations entrance.shape-names-sides entrance.flip-figures
+        entrance.stacked-blocks-volume entrance.pictograph-reading entrance.chart-two-series
+        entrance.calendar-weekday entrance.calendar-weekday entrance.table-reading entrance.capacity-compare
+        entrance.paper-folding entrance.solid-lines-planes entrance.pictograph-reading
+        entrance.fraction-order-of-operations entrance.symbol-grid-equations entrance.overlap-outline
+        entrance.row-pattern-position entrance.calendar-weekday entrance.program-flow-steps
+        entrance.row-pattern-position entrance.logic-deduction entrance.row-pattern-position
+        entrance.number-triple-conditions entrance.number-triple-conditions entrance.table-reading''',
+    '2569': '''
+        entrance.large-add-sub entrance.flip-figures entrance.block-fraction-sum entrance.clock-elapsed-time
+        entrance.table-reading entrance.figure-pattern-count entrance.shape-names-sides
+        entrance.unit-length-counting entrance.grid-pattern-relation entrance.inequality-bounds
+        entrance.flip-figures entrance.mirror-completed-figure entrance.arithmetic-table-entry
+        entrance.overlap-outline entrance.block-fraction-sum entrance.fraction-order-of-operations
+        entrance.clock-elapsed-time entrance.periodic-schedule-total entrance.small-integer-system
+        entrance.pictograph-reading entrance.fraction-order-of-operations entrance.scoring-equation
+        entrance.clock-elapsed-time entrance.weight-relations entrance.logic-deduction entrance.unit-length-counting
+        entrance.scoring-equation entrance.figure-pattern-count entrance.symbol-grid-equations
+        entrance.tile-shape-enumeration''',
 }
 
 if __name__ == '__main__':
