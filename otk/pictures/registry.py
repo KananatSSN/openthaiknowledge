@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import orchard_diagrams as orchard
+from otk.sets._support import quiver_diagrams as quiver
 from otk.sets._support import patchwork_diagrams as patchwork
 from otk.sets._support import villus_diagrams as villus
 from otk.sets._support import lysosome_diagrams as lysosome
@@ -1079,6 +1081,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (villus.JAR_PANELS, "villus_pictures:make_balloon_jar_lungs"),
     (villus.MEETING_PANELS, "villus_pictures:make_two_meetings_with_a_germ"),
     (villus.VESSEL_PANELS, "villus_pictures:make_curves_along_the_vessels"),
+    # ovary places, shared flowers, a mango and food for embryos: orchard_pictures.py
+    (orchard.OVARY_PANELS, "orchard_pictures:make_ovary_above_or_below"),
+    (orchard.SHARE_PANELS, "orchard_pictures:make_who_has_which_flowers"),
+    (orchard.MANGO_PLATES, "orchard_pictures:make_mango_cut_open"),
+    (orchard.STORE_PANELS, "orchard_pictures:make_stores_for_the_embryo"),
+    # heart traces, a mimosa joint, plant signals, sprays, stomata and brainstem cuts: quiver_pictures.py
+    (quiver.TRACE_PANELS, "quiver_pictures:make_four_heart_traces"),
+    (quiver.MIMOSA_PLATES, "quiver_pictures:make_mimosa_joint"),
+    (quiver.SIGNAL_PANELS, "quiver_pictures:make_bent_by_which_signal"),
+    (quiver.SPRAY_PANELS, "quiver_pictures:make_four_sprays"),
+    (quiver.HEIGHT_PANELS, "quiver_pictures:make_stomata_heights"),
+    (quiver.CUT_PANELS, "quiver_pictures:make_cuts_in_the_brainstem"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

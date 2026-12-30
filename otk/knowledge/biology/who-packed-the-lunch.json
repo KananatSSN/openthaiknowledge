@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.who_packed_the_lunch.procedure",
+      "kind": "procedure",
+      "title": "แหล่งอาหารของเอ็มบริโอพืช",
+      "statement": "เอ็มบริโอพืชเมล็ดเปลือยใช้อาหารจากแกมีโทไฟต์เพศเมีย (n) ธัญพืชใช้เอนโดสเปิร์ม (3n) ถั่วใช้ใบเลี้ยง (2n) เฟินไม่มีเมล็ด",
+      "steps": [
+        "นับชุดโครโมโซม",
+        "ดูเปลือกเมล็ด",
+        "บอกแหล่งอาหาร"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 25
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q25"
+      ],
+      "note": "Many books loosely call the conifer's store an endosperm; the paper seems to want the strict sense."
+    }
+  ]
+}

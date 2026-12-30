@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.which_part_is_still_connected.procedure",
+      "kind": "procedure",
+      "title": "ก้านสมองกับการหายใจ",
+      "statement": "เมดัลลาสร้างจังหวะหายใจ พอนส์ปรับให้สม่ำเสมอ ไฮโพทาลามัสปรับผ่านระบบประสาทอัตโนมัติ ถ้าตัดใต้เมดัลลาการหายใจจะหยุด",
+      "steps": [
+        "หารอยตัด",
+        "ดูว่าส่วนใดยังต่ออยู่",
+        "อ่านกราฟ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 30
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q30"
+      ],
+      "note": "The long held breaths of the middle cut also need the vagus nerves cut in the classic experiments."
+    }
+  ]
+}

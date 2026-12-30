@@ -17,9 +17,16 @@ from otk.sets._support.patchwork_diagrams import (
 from otk.sets._support.villus_diagrams import (
     CUTTER_PANELS, JAR_PANELS, MEETING_PANELS, TUBE_PANELS, VESSEL_PANELS, VILLUS_PLATES,
 )
+from otk.sets._support.orchard_diagrams import (
+    MANGO_PLATES, OVARY_PANELS, SHARE_PANELS, STORE_PANELS,
+)
+from otk.sets._support.quiver_diagrams import (
+    CUT_PANELS, HEIGHT_PANELS, MIMOSA_PLATES, SIGNAL_PANELS, SPRAY_PANELS, TRACE_PANELS,
+)
 from otk.sheets.posn2562_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
+    q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -442,3 +449,193 @@ class CurvesAlongTheVessels(_Base):
             20, VESSEL_STEMS[case], spec, q20.solve(case=case, parts=spec.parts),
             "ความดันลดลงตลอดทาง ส่วนเลือดไหลช้าที่สุดที่หลอดเลือดฝอย",
             "ระบบหมุนเวียนเลือด", "ภาพกราฟสี่ภาพ A ถึง D ตลอดหลอดเลือด")
+
+
+TRACE_STEMS = {
+    "lost": "ภาพแสดงคลื่นไฟฟ้าหัวใจของคนสี่คนในเวลาเท่ากัน ภาพใดแสดงว่าไซโนเอเทรียลโนดหยุดทำงาน",
+    "excited": "ภาพแสดงคลื่นไฟฟ้าหัวใจของคนสี่คนในเวลาเท่ากัน ภาพใดคือหัวใจที่ถูกกระตุ้นด้วยระบบประสาทซิมพาเทติก",
+    "blocked": "ภาพแสดงคลื่นไฟฟ้าหัวใจของคนสี่คนในเวลาเท่ากัน ภาพใดสัญญาณจากหัวใจห้องบนบางครั้งไปไม่ถึงห้องล่าง",
+    "calm": "ภาพแสดงคลื่นไฟฟ้าหัวใจของคนสี่คนในเวลาเท่ากัน ภาพใดคือหัวใจปกติขณะพัก",
+}
+
+
+@question_type("biology.posn2562_q21", display_name={"th": "คลื่นไฟฟ้าหัวใจ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบหมุนเวียนเลือด")
+class FourHeartTraces(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TRACE_PANELS), rng.choice(tuple(TRACE_STEMS))
+        return _panel(
+            21, TRACE_STEMS[case], spec, q21.solve(case=case, parts=spec.parts),
+            "นับคลื่นเล็กที่มาก่อน แล้วนับยอดสูง",
+            "ระบบหมุนเวียนเลือด", "ภาพคลื่นไฟฟ้าหัวใจสี่ภาพ A ถึง D")
+
+
+OVARY_STEMS = {
+    "below": "ภาพแสดงดอกไม้ผ่าตามยาวสี่แบบ ภาพใดมีรังไข่อยู่ใต้วงกลีบแบบเดียวกับดอกทับทิม",
+    "above": "ภาพแสดงดอกไม้ผ่าตามยาวสี่แบบ ภาพใดมีรังไข่เดี่ยวอยู่เหนือวงกลีบแบบเดียวกับดอกมะเขือ",
+    "lotus": "ภาพแสดงดอกไม้ผ่าตามยาวสี่แบบ ภาพใดคือดอกบัวหลวงที่รังไข่ฝังอยู่ในฐานรองดอก",
+    "cup": "ภาพแสดงดอกไม้ผ่าตามยาวสี่แบบ ภาพใดมีรังไข่หลายอันอยู่ในฐานดอกรูปถ้วย",
+}
+
+
+@question_type("biology.posn2562_q22", display_name={"th": "ตำแหน่งรังไข่ของดอก"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืชดอก")
+class OvaryAboveOrBelow(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(OVARY_PANELS), rng.choice(tuple(OVARY_STEMS))
+        return _panel(
+            22, OVARY_STEMS[case], spec, q22.solve(case=case, parts=spec.parts),
+            "หาจุดที่กลีบติดกับดอก แล้วดูว่ารังไข่อยู่เหนือหรือใต้จุดนั้น",
+            "การสืบพันธุ์ของพืชดอก", "ภาพดอกผ่าตามยาวสี่ภาพ A ถึง D")
+
+
+SHARE_STEMS = {
+    "apart": "ภาพแสดงพืชสองต้นของชนิดเดียวกันและดอกที่พบ ภาพใดคือพืชที่ดอกเพศผู้และดอกเพศเมียอยู่ต่างต้น",
+    "together": "ภาพแสดงพืชสองต้นของชนิดเดียวกันและดอกที่พบ ภาพใดคือพืชที่ดอกเพศผู้และดอกเพศเมีย แยกดอกแต่อยู่ร่วมต้น",
+    "perfect": "ภาพแสดงพืชสองต้นของชนิดเดียวกันและดอกที่พบ ภาพใดทุกดอกเป็นดอกสมบูรณ์เพศ",
+    "mixed": "ภาพแสดงพืชสองต้นของชนิดเดียวกันและดอกที่พบ ภาพใดมีดอกสมบูรณ์เพศและดอกเพศผู้อยู่ในต้นเดียวกัน",
+}
+
+
+@question_type("biology.posn2562_q23", display_name={"th": "ดอกแยกเพศและพืชแยกต้น"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืชดอก")
+class WhoHasWhichFlowers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SHARE_PANELS), rng.choice(tuple(SHARE_STEMS))
+        return _panel(
+            23, SHARE_STEMS[case], spec, q23.solve(case=case, parts=spec.parts),
+            "ดูทีละดอกว่ามีเกสรสีเหลือง สีเขียว หรือทั้งสองอย่าง",
+            "การสืบพันธุ์ของพืชดอก", "ภาพพืชสองต้นสี่ภาพ A ถึง D")
+
+
+MANGO_STEMS = {
+    "coat": "ภาพแสดงผลมะม่วงผ่าตามยาว หมายเลขใดเจริญมาจากผนังออวุล",
+    "stone": "ภาพแสดงผลมะม่วงผ่าตามยาว หมายเลขใดคือผนังผลชั้นใน",
+    "flesh": "ภาพแสดงผลมะม่วงผ่าตามยาว หมายเลขใดคือผนังผลชั้นกลาง",
+    "skin": "ภาพแสดงผลมะม่วงผ่าตามยาว หมายเลขใดคือผนังผลชั้นนอก",
+}
+
+
+@question_type("biology.posn2562_q24", display_name={"th": "ส่วนของผลและเมล็ด"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืชดอก")
+class MangoCutOpen(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MANGO_PLATES), rng.choice(tuple(MANGO_STEMS))
+        return _numbered(
+            24, MANGO_STEMS[case], spec, q24.solve(case=case, parts=spec.parts),
+            "ผนังรังไข่เจริญเป็นผนังผลสามชั้น ผนังออวุลเจริญเป็นเปลือกหุ้มเมล็ด",
+            "การสืบพันธุ์ของพืชดอก", "ภาพผลมะม่วงผ่าตามยาว มีหมายเลข 1 ถึง 4")
+
+
+STORE_STEMS = {
+    "pine": "ภาพแสดงแหล่งอาหารของเอ็มบริโอพืชสี่แบบ ภาพใดคือเมล็ดของพืชเมล็ดเปลือย",
+    "grain": "ภาพแสดงแหล่งอาหารของเอ็มบริโอพืชสี่แบบ ภาพใดมีเอนโดสเปิร์มจากการปฏิสนธิซ้อน",
+    "bean": "ภาพแสดงแหล่งอาหารของเอ็มบริโอพืชสี่แบบ ภาพใดเก็บอาหารไว้ในใบเลี้ยง",
+    "fern": "ภาพแสดงแหล่งอาหารของเอ็มบริโอพืชสี่แบบ ภาพใดไม่มีเมล็ด",
+}
+
+
+@question_type("biology.posn2562_q25", display_name={"th": "แหล่งอาหารของเอ็มบริโอพืช"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืชดอก")
+class StoresForTheEmbryo(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(STORE_PANELS), rng.choice(tuple(STORE_STEMS))
+        return _panel(
+            25, STORE_STEMS[case], spec, q25.solve(case=case, parts=spec.parts),
+            "ดูจำนวนชุดโครโมโซมของแหล่งอาหาร แล้วดูว่ามีเปลือกหุ้มเมล็ดหรือไม่",
+            "การสืบพันธุ์ของพืชดอก", "ภาพเอ็มบริโอและแหล่งอาหารสี่ภาพ A ถึง D")
+
+
+MIMOSA_STEMS = {
+    "joint": "ภาพแสดงใบไมยราบหลังถูกสัมผัส หมายเลขใดคือพัลไวนัส",
+    "lower": "ภาพแสดงใบไมยราบหลังถูกสัมผัส หมายเลขใดคือเซลล์ที่สูญเสียแรงดันเต่ง",
+    "upper": "ภาพแสดงใบไมยราบหลังถูกสัมผัส หมายเลขใดคือเซลล์ที่ยังเต่งอยู่",
+    "leaflet": "ภาพแสดงใบไมยราบหลังถูกสัมผัส หมายเลขใดคือใบย่อยที่หุบแล้ว",
+}
+
+
+@question_type("biology.posn2562_q26", display_name={"th": "การหุบของใบไมยราบ"},
+               level=LEVEL, subject=SUBJECT, topic="การตอบสนองของพืช")
+class MimosaJoint(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MIMOSA_PLATES), rng.choice(tuple(MIMOSA_STEMS))
+        return _numbered(
+            26, MIMOSA_STEMS[case], spec, q26.solve(case=case, parts=spec.parts),
+            "ก้านใบตกเพราะเซลล์ด้านล่างของโคนก้านเสียน้ำ",
+            "การตอบสนองของพืช", "ภาพใบไมยราบและภาพขยายโคนก้านใบ มีหมายเลข 1 ถึง 4")
+
+
+SIGNAL_STEMS = {
+    "pull": "ภาพแสดงการเคลื่อนไหวของพืชต่อสิ่งเร้าสี่แบบ ภาพใดคือการตอบสนองต่อแรงโน้มถ่วง",
+    "warm": "ภาพแสดงการเคลื่อนไหวของพืชต่อสิ่งเร้าสี่แบบ ภาพใดทิศการเคลื่อนไหวไม่สัมพันธ์กับทิศของสิ่งเร้า",
+    "sun": "ภาพแสดงการเคลื่อนไหวของพืชต่อสิ่งเร้าสี่แบบ ภาพใดคือโฟโททรอปิซึม",
+    "wet": "ภาพแสดงการเคลื่อนไหวของพืชต่อสิ่งเร้าสี่แบบ ภาพใดคือไฮโดรทรอปิซึม",
+}
+
+
+@question_type("biology.posn2562_q27", display_name={"th": "ทรอปิซึมและนาสติก"},
+               level=LEVEL, subject=SUBJECT, topic="การตอบสนองของพืช")
+class BentByWhichSignal(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SIGNAL_PANELS), rng.choice(tuple(SIGNAL_STEMS))
+        return _panel(
+            27, SIGNAL_STEMS[case], spec, q27.solve(case=case, parts=spec.parts),
+            "ดูว่าส่วนของพืชโค้งเข้าหาหรือหนีสิ่งเร้า หรือเพียงบานออก",
+            "การตอบสนองของพืช", "ภาพการเคลื่อนไหวของพืชสี่ภาพ A ถึง D")
+
+
+SPRAY_STEMS = {
+    "leaf": "ภาพแสดงผลของการให้น้ำเปล่าเทียบกับฮอร์โมนพืชสี่ชนิด ภาพใดแสดงการชะลอการแก่ของใบ",
+    "cutting": "ภาพแสดงผลของการให้น้ำเปล่าเทียบกับฮอร์โมนพืชสี่ชนิด ภาพใดใช้ในการปักชำกิ่ง",
+    "dwarf": "ภาพแสดงผลของการให้น้ำเปล่าเทียบกับฮอร์โมนพืชสี่ชนิด ภาพใดแสดงการยืดของลำต้น",
+    "seed": "ภาพแสดงผลของการให้น้ำเปล่าเทียบกับฮอร์โมนพืชสี่ชนิด ภาพใดแสดงการยับยั้งการงอกของเมล็ด",
+}
+
+
+@question_type("biology.posn2562_q28", display_name={"th": "ผลของฮอร์โมนพืช"},
+               level=LEVEL, subject=SUBJECT, topic="การตอบสนองของพืช")
+class FourSprays(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SPRAY_PANELS), rng.choice(tuple(SPRAY_STEMS))
+        return _panel(
+            28, SPRAY_STEMS[case], spec, q28.solve(case=case, parts=spec.parts),
+            "เทียบด้านซ้ายที่ได้น้ำเปล่ากับด้านขวาที่ได้ฮอร์โมน",
+            "การตอบสนองของพืช", "ภาพเทียบผลของน้ำกับฮอร์โมนสี่ภาพ A ถึง D")
+
+
+HEIGHT_STEMS = {
+    "raised": "ภาพแสดงผิวใบสี่แบบเมื่อลมและแสงเท่ากัน ภาพใดคายน้ำได้มากที่สุด",
+    "hairy": "ภาพแสดงผิวใบสี่แบบเมื่อลมและแสงเท่ากัน ภาพใดคายน้ำได้น้อยที่สุด",
+    "level": "ภาพแสดงผิวใบสี่แบบเมื่อลมและแสงเท่ากัน ภาพใดคือปากใบแบบทั่วไปที่อยู่ระดับเดียวกับผิวใบ",
+    "sunken": "ภาพแสดงผิวใบสี่แบบเมื่อลมและแสงเท่ากัน ภาพใดคือปากใบจมที่ไม่มีขนปกคลุม",
+}
+
+
+@question_type("biology.posn2562_q29", display_name={"th": "ตำแหน่งปากใบกับการคายน้ำ"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงของพืช")
+class StomataHeights(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(HEIGHT_PANELS), rng.choice(tuple(HEIGHT_STEMS))
+        return _panel(
+            29, HEIGHT_STEMS[case], spec, q29.solve(case=case, parts=spec.parts),
+            "อากาศชื้นที่ค้างอยู่เหนือปากใบทำให้คายน้ำช้าลง",
+            "การลำเลียงของพืช", "ภาพผิวใบตัดขวางสี่ภาพ A ถึง D")
+
+
+CUT_STEMS = {
+    "below": "ภาพแสดงการตัดก้านสมองที่ระดับต่างกัน และการหายใจหลังตัด ภาพใดแสดงว่าเมดัลลาส่งคำสั่งไปยังกล้ามเนื้อหายใจไม่ได้",
+    "high": "ภาพแสดงการตัดก้านสมองที่ระดับต่างกัน และการหายใจหลังตัด ภาพใดแสดงว่าสมองส่วนกลาง ไม่จำเป็นต่อจังหวะการหายใจ",
+    "low": "ภาพแสดงการตัดก้านสมองที่ระดับต่างกัน และการหายใจหลังตัด ภาพใดเหลือเมดัลลาทำงานลำพังโดยไม่มีพอนส์",
+    "middle": "ภาพแสดงการตัดก้านสมองที่ระดับต่างกัน และการหายใจหลังตัด ภาพใดหายใจเข้าค้างไว้นานหลังเสียพอนส์ส่วนบน",
+}
+
+
+@question_type("biology.posn2562_q30", display_name={"th": "ก้านสมองกับการหายใจ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class CutsInTheBrainstem(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CUT_PANELS), rng.choice(tuple(CUT_STEMS))
+        return _panel(
+            30, CUT_STEMS[case], spec, q30.solve(case=case, parts=spec.parts),
+            "ดูว่าส่วนใดยังต่ออยู่กับไขสันหลังใต้รอยตัด",
+            "ระบบประสาท", "ภาพก้านสมองที่ถูกตัดและกราฟการหายใจสี่ภาพ A ถึง D")

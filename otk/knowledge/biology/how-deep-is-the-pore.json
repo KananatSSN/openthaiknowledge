@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.how_deep_is_the_pore.procedure",
+      "kind": "procedure",
+      "title": "ตำแหน่งปากใบกับการคายน้ำ",
+      "statement": "ปากใบยกสูงคายน้ำได้มาก ปากใบจมและมีขนกักอากาศชื้นไว้จึงคายน้ำน้อย เมื่อเซลล์คุมเสียน้ำ ปากใบจะปิด",
+      "steps": [
+        "ดูระดับของปากใบ",
+        "ดูขน",
+        "เทียบชั้นอากาศชื้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 29
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q29"
+      ],
+      "note": "Drops stand for water vapour and are counted only roughly."
+    }
+  ]
+}

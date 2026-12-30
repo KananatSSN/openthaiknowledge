@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหมุนเวียนเลือด",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.small_wave_then_tall_beat.procedure",
+      "kind": "procedure",
+      "title": "คลื่นไฟฟ้าหัวใจ",
+      "statement": "ไซโนเอเทรียลโนดกระตุ้นให้หัวใจเต้นเอง คลื่นเล็กคือห้องบนถูกกระตุ้น ยอดสูงคือห้องล่างถูกกระตุ้น ระบบประสาทอัตโนมัติปรับอัตราการเต้น",
+      "steps": [
+        "นับคลื่นเล็ก",
+        "นับยอดสูง",
+        "เทียบสองจำนวน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 21
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q21"
+      ],
+      "note": "Schematic single-lead traces, not for reading a real patient."
+    }
+  ]
+}

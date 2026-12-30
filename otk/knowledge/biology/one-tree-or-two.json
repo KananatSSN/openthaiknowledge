@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.one_tree_or_two.procedure",
+      "kind": "procedure",
+      "title": "ดอกแยกเพศและพืชแยกต้น",
+      "statement": "พืชแยกต้นมีดอกเพศผู้และดอกเพศเมียอยู่คนละต้น พืชร่วมต้นมีดอกสองเพศแยกดอกในต้นเดียวกัน ดอกสมบูรณ์เพศมีเกสรทั้งสองในดอกเดียว",
+      "steps": [
+        "ดูเกสรในแต่ละดอก",
+        "ดูดอกทั้งต้น",
+        "เทียบสองต้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 23
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q23"
+      ],
+      "note": "Choice ค, stamens and pistils in separate flowers, is true of both separate arrangements, so it does not define this one."
+    }
+  ]
+}

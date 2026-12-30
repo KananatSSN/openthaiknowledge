@@ -9,13 +9,15 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import orchard_diagrams as orchard
+from otk.sets._support import quiver_diagrams as quiver
 from otk.sets._support import patchwork_diagrams as patchwork
 from otk.sets._support import villus_diagrams as villus
 from otk.sets._support import glycan_diagrams as glycan
 from otk.sets._support import lysosome_diagrams as lysosome
 from otk.sets.biology.olympiad import posn2562 as sets
 
-NUMBERS = tuple(range(1, 21))
+NUMBERS = tuple(range(1, 31))
 FAMILIES = (lysosome.ROUTE_PLATES, lysosome.COAT_PLATES, lysosome.STAGE_PANELS,
             lysosome.CHAIN_PLATES, lysosome.JOB_PANELS, glycan.FATE_PANELS,
             glycan.CHROMATID_PANELS, glycan.CHAIN_PANELS, glycan.BEAKER_PANELS,
@@ -23,7 +25,11 @@ FAMILIES = (lysosome.ROUTE_PLATES, lysosome.COAT_PLATES, lysosome.STAGE_PANELS,
             patchwork.FAMILY_PANELS, patchwork.EAR_PANELS, patchwork.SKIN_PANELS,
             patchwork.SPOT_PANELS, villus.TUBE_PANELS, villus.VILLUS_PLATES,
             villus.CUTTER_PANELS, villus.JAR_PANELS, villus.MEETING_PANELS,
-            villus.VESSEL_PANELS)
+            villus.VESSEL_PANELS,
+            orchard.OVARY_PANELS, orchard.SHARE_PANELS, orchard.MANGO_PLATES,
+            orchard.STORE_PANELS, quiver.TRACE_PANELS, quiver.MIMOSA_PLATES,
+            quiver.SIGNAL_PANELS, quiver.SPRAY_PANELS, quiver.HEIGHT_PANELS,
+            quiver.CUT_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.ROUTE_STEMS, 2: sets.COAT_STEMS, 3: sets.CARRIER_STEMS,
@@ -33,7 +39,11 @@ PANEL_STEMS = {1: sets.ROUTE_STEMS, 2: sets.COAT_STEMS, 3: sets.CARRIER_STEMS,
                11: sets.FAMILY_STEMS, 12: sets.EAR_STEMS, 13: sets.SKIN_STEMS,
                14: sets.SPOT_STEMS, 15: sets.TUBE_STEMS, 16: sets.MILK_STEMS,
                17: sets.CUTTER_STEMS, 18: sets.JAR_STEMS, 19: sets.MEETING_STEMS,
-               20: sets.VESSEL_STEMS}
+               20: sets.VESSEL_STEMS,
+               21: sets.TRACE_STEMS, 22: sets.OVARY_STEMS, 23: sets.SHARE_STEMS,
+               24: sets.MANGO_STEMS, 25: sets.STORE_STEMS, 26: sets.MIMOSA_STEMS,
+               27: sets.SIGNAL_STEMS, 28: sets.SPRAY_STEMS, 29: sets.HEIGHT_STEMS,
+               30: sets.CUT_STEMS}
 
 
 def solver(n):
@@ -158,3 +168,36 @@ def test_the_patchwork_and_villus_plates_draw_what_the_solvers_say():
     assert solver(18).FACTS == villus.JARS
     assert solver(19).FACTS == villus.MEETINGS
     assert solver(20).FACTS == villus.CURVES
+    assert shown(21) == "lost"  # ข
+    assert shown(22) == "below"  # ค
+    assert shown(23) == "apart"  # ข
+    assert shown(24) == "coat"  # ข
+    assert shown(25) == "pine"  # ง
+    assert shown(26) == "joint"  # ค
+    assert shown(27) == "pull"  # ข
+    assert shown(28) == "leaf"  # ค
+    assert shown(29) == "raised"  # ค
+    assert shown(30) == "below"  # ข
+    assert solver(21).paper() == ["ข"]
+    assert solver(22).paper() == ["ค"]
+    assert solver(23).paper() == ["ข"]
+    assert solver(24).paper() == ["ข"]
+    assert solver(25).paper() == ["ง"]
+    assert solver(26).paper() == ["ค"]
+    assert solver(27).paper() == ["ข"]
+    assert solver(28).paper() == ["ค"]
+    assert solver(29).paper() == ["ค"]
+    assert solver(30).paper() == ["ข"]
+
+
+def test_the_orchard_and_quiver_plates_draw_what_the_solvers_say():
+    assert solver(21).FACTS == quiver.TRACES
+    assert solver(22).FACTS == orchard.OVARIES
+    assert solver(23).FACTS == orchard.SHARES
+    assert solver(24).FACTS == orchard.MANGO
+    assert solver(25).FACTS == orchard.STORES
+    assert solver(26).FACTS == quiver.MIMOSA
+    assert solver(27).FACTS == quiver.SIGNALS
+    assert solver(28).FACTS == quiver.SPRAYS
+    assert solver(29).FACTS == quiver.HEIGHTS
+    assert solver(30).FACTS == quiver.CUTS

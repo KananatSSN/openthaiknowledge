@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.four_coats_of_a_mango.procedure",
+      "kind": "procedure",
+      "title": "ส่วนของผลและเมล็ด",
+      "statement": "ผลมะม่วงมีผนังผลสามชั้นจากผนังรังไข่ ชั้นในแข็งหุ้มเมล็ด เปลือกหุ้มเมล็ดเจริญจากผนังออวุล",
+      "steps": [
+        "เริ่มจากด้านนอก",
+        "นับชั้นของผนังผล",
+        "หาเปลือกหุ้มเมล็ด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 24
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q24"
+      ],
+      "note": "The seed's own coat is drawn thicker than in life."
+    }
+  ]
+}

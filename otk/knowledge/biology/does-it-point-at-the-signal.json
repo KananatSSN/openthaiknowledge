@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การตอบสนองของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.does_it_point_at_the_signal.procedure",
+      "kind": "procedure",
+      "title": "ทรอปิซึมและนาสติก",
+      "statement": "ทรอปิซึมมีทิศสัมพันธ์กับสิ่งเร้า เช่น รากโค้งตามแรงโน้มถ่วงหรือไปหาน้ำ นาสติกไม่ขึ้นกับทิศของสิ่งเร้า เช่น ดอกทิวลิปบานเมื่ออุ่น",
+      "steps": [
+        "หาสิ่งเร้า",
+        "ดูทิศการโค้ง",
+        "ตัดสินว่าสัมพันธ์กันหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 27
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q27"
+      ],
+      "note": "Tulip petals open because their inner side grows faster in warmth."
+    }
+  ]
+}

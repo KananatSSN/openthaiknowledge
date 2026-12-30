@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การตอบสนองของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.why_the_leaf_stalk_drops.procedure",
+      "kind": "procedure",
+      "title": "การหุบของใบไมยราบ",
+      "statement": "พัลไวนัสที่โคนก้านใบไมยราบทำให้ใบหุบเมื่อเซลล์ด้านล่างเสียน้ำอย่างรวดเร็ว ทิศการหุบไม่ขึ้นกับทิศของสิ่งเร้า จึงเป็นนาสติก",
+      "steps": [
+        "หาโคนก้านใบ",
+        "เทียบเซลล์บนกับล่าง",
+        "อธิบายการตกของก้าน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 26
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q26"
+      ],
+      "note": "Cells are drawn far larger than in life."
+    }
+  ]
+}

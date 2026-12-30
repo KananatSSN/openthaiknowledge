@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.where_do_the_petals_join.procedure",
+      "kind": "procedure",
+      "title": "ตำแหน่งรังไข่ของดอก",
+      "statement": "ดอกทับทิมมีรังไข่ใต้วงกลีบ ดอกมะเขือและพริกมีรังไข่เหนือวงกลีบ ดอกบัวหลวงมีรังไข่หลายอันฝังในฐานรองดอก",
+      "steps": [
+        "หารังไข่",
+        "หาจุดติดของกลีบ",
+        "เทียบตำแหน่ง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 22
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q22"
+      ],
+      "note": "A real lotus holds more ovaries than the nine drawn; only the arrangement matters."
+    }
+  ]
+}

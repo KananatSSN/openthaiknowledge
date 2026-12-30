@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การตอบสนองของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.water_on_the_left_hormone_on_the_right.procedure",
+      "kind": "procedure",
+      "title": "ผลของฮอร์โมนพืช",
+      "statement": "ออกซินช่วยให้กิ่งปักชำออกราก จิบเบอเรลลินทำให้ลำต้นยืด ไซโทไคนินชะลอการแก่ของใบ กรดแอบไซซิกยับยั้งการงอกของเมล็ด",
+      "steps": [
+        "ดูชุดที่ได้น้ำ",
+        "ดูชุดที่ได้ฮอร์โมน",
+        "บอกความต่าง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 28
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q28"
+      ],
+      "note": "The amount matters: too much auxin stops roots growing longer."
+    }
+  ]
+}
