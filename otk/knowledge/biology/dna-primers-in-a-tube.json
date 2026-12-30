@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เทคโนโลยีทางดีเอ็นเอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.dna_primers_in_a_tube.procedure",
+      "kind": "procedure",
+      "title": "ขั้นตอนของพีซีอาร์",
+      "statement": "พีซีอาร์เลียนแบบการจำลอง DNA โดยแยกสายที่ประมาณ 95 องศาเซลเซียส ให้ไพรเมอร์ DNA จับ แล้วใช้ DNA พอลิเมอเรสทนร้อนต่อสายที่ 72 องศาเซลเซียส ส่วนในเซลล์ใช้ไพรเมอร์ RNA",
+      "steps": [
+        "อ่านอุณหภูมิ",
+        "ดูสีของไพรเมอร์",
+        "ดูเอนไซม์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 52
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q52"
+      ],
+      "note": "Pairing temperature varies with the primers."
+    }
+  ]
+}

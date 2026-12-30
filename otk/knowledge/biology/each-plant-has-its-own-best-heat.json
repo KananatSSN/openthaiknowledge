@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์ด้วยแสง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.each_plant_has_its_own_best_heat.procedure",
+      "kind": "procedure",
+      "title": "อุณหภูมิกับการสังเคราะห์ด้วยแสง",
+      "statement": "พืชแต่ละชนิดมีอุณหภูมิที่เหมาะสมต่างกัน ภาวะโลกร้อนจึงมีผลไม่เท่ากัน เมื่ออุณหภูมิสูงเกินจุดเหมาะสม อัตราการสังเคราะห์ด้วยแสงลดลง",
+      "steps": [
+        "หาจุดสูงสุด",
+        "อ่านแกนนอน",
+        "เปรียบเทียบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 59
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q59"
+      ],
+      "note": "ง is weak, not absurd: heat does favour rubisco taking oxygen, but not both reactions. Curves are schematic."
+    }
+  ]
+}

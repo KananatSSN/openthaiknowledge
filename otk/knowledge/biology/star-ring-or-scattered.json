@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เนื้อเยื่อพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.star_ring_or_scattered.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างภายในของรากและลำต้น",
+      "statement": "รากพืชใบเลี้ยงเดี่ยวมีพิธอยู่กลางและไซเลมหลายแฉก รากพืชใบเลี้ยงคู่มีไซเลมรูปดาว 3–5 แฉกอยู่กลาง ลำต้นใบเลี้ยงเดี่ยวมีมัดท่อลำเลียงกระจาย ส่วนใบเลี้ยงคู่เรียงเป็นวง",
+      "steps": [
+        "แยกรากกับลำต้น",
+        "ดูใจกลาง",
+        "ดูการเรียงของมัด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 53
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q53"
+      ],
+      "note": "Young organs before any thickening."
+    }
+  ]
+}

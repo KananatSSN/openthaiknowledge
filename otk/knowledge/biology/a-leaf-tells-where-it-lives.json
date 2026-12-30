@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.a_leaf_tells_where_it_lives.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างใบกับสิ่งแวดล้อม",
+      "statement": "พืชในที่ชุ่มน้ำมีคิวทิเคิลบางและมีแอเรงคิมามากเพื่อเก็บอากาศ ใบลอยน้ำมีปากใบด้านบน พืชที่แห้งแล้งมีคิวทิเคิลหนา ปากใบอยู่ในร่องลึก และมีสเกลอเรงคิมาใต้ผิว",
+      "steps": [
+        "ดูคิวทิเคิล",
+        "หาปากใบ",
+        "ดูช่องอากาศ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 54
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q54"
+      ],
+      "note": "Leaves are not drawn to one scale."
+    }
+  ]
+}

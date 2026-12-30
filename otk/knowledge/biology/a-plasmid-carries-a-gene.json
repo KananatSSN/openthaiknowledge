@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เทคโนโลยีทางดีเอ็นเอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.a_plasmid_carries_a_gene.procedure",
+      "kind": "procedure",
+      "title": "พลาสมิดกับการโคลนยีน",
+      "statement": "พลาสมิดเป็น DNA วงแหวนที่ใช้เป็นพาหะ แทรกยีนที่ต้องการด้วยเอนไซม์ตัดจำเพาะและไลเกส แล้วนำเข้าสู่แบคทีเรียให้เพิ่มจำนวน",
+      "steps": [
+        "ดูว่าวงแหวนเปิดหรือปิด",
+        "หายีนใหม่",
+        "ดูเซลล์หรือโคโลนี"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 51
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q51"
+      ],
+      "note": "The plasmid is drawn far larger than life beside the cell."
+    }
+  ]
+}

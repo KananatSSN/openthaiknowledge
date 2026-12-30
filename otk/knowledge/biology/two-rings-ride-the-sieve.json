@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.two_rings_ride_the_sieve.procedure",
+      "kind": "procedure",
+      "title": "คาร์โบไฮเดรตที่พืชลำเลียง",
+      "statement": "พืชลำเลียงคาร์โบไฮเดรตในรูปซูโครสผ่านโฟลเอ็ม ไทรโอสฟอสเฟตออกจากคลอโรพลาสต์มาสร้างซูโครสในไซโทซอล ส่วนแป้งเป็นสารสะสม",
+      "steps": [
+        "นับวง",
+        "ระบุชนิด",
+        "บอกหน้าที่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 58
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q58"
+      ],
+      "note": "A few plant families also send raffinose or sugar alcohols."
+    }
+  ]
+}

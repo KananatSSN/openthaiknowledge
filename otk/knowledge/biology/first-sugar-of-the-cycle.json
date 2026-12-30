@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์ด้วยแสง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.first_sugar_of_the_cycle.procedure",
+      "kind": "procedure",
+      "title": "ผลิตภัณฑ์ของวัฏจักรคัลวิน",
+      "statement": "RuBP รับ CO₂ ได้ 3-PGA แล้วถูกรีดิวซ์ด้วย ATP และ NADPH เป็น 3-PGAL ซึ่งเป็นคาร์โบไฮเดรตตัวแรก ส่วนกลูโคสและแป้งสร้างขึ้นภายหลัง",
+      "steps": [
+        "หาจุดที่ CO₂ เข้า",
+        "ตามลูกศร",
+        "นับคาร์บอน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 57
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q57"
+      ],
+      "note": "Numbers of molecules in each turn are left out."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เนื้อเยื่อพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.who_is_alive_in_the_wood.procedure",
+      "kind": "procedure",
+      "title": "เซลล์ในไซเลม",
+      "statement": "ไซเลมประกอบด้วยเวสเซล เทรคีด ไฟเบอร์ และพาเรงคิมา ทุกเซลล์มีผนังปฐมภูมิ แต่พาเรงคิมายังมีชีวิตและมักไม่มีผนังทุติยภูมิ",
+      "steps": [
+        "หาเซลล์ที่มีนิวเคลียส",
+        "ดูความกว้างของท่อ",
+        "ดูปลายเซลล์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 60
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q60"
+      ],
+      "note": "Wood parenchyma can later lay down a second wall; the question speaks of every cell."
+    }
+  ]
+}

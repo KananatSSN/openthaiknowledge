@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import phloem_diagrams as phloem
+from otk.sets._support import stroma_diagrams as stroma
 from otk.sets._support import chimera_diagrams as chimera
 from otk.sets._support import polyp_diagrams as polyp
 from otk.sets._support import ganglion_diagrams as ganglion
@@ -981,6 +983,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (polyp.HYDRA_PANELS, "polyp_pictures:make_polyp_life"),
     (polyp.CHILL_PANELS, "polyp_pictures:make_cold_body"),
     (polyp.PIPE_PANELS, "polyp_pictures:make_two_pipe_cells"),
+    # roots and stems, wet leaves, thickening, warming curves and wood cells: phloem_pictures.py
+    (phloem.CUT_PANELS, "phloem_pictures:make_root_and_stem_cuts"),
+    (phloem.LEAF_PANELS, "phloem_pictures:make_wet_and_dry_leaf"),
+    (phloem.GROWTH_PANELS, "phloem_pictures:make_growing_wider"),
+    (phloem.CURVE_PANELS, "phloem_pictures:make_warming_curves"),
+    (phloem.WOOD_PLATES, "phloem_pictures:make_water_pipe_walls"),
+    # plasmids, copying DNA, the light reactions, the Calvin cycle and sugars: stroma_pictures.py
+    (stroma.PLASMID_PANELS, "stroma_pictures:make_plasmid_uses"),
+    (stroma.COPY_PANELS, "stroma_pictures:make_copying_in_a_tube"),
+    (stroma.LIGHT_PLATES, "stroma_pictures:make_water_splitting"),
+    (stroma.CYCLE_PLATES, "stroma_pictures:make_calvin_products"),
+    (stroma.SUGAR_PANELS, "stroma_pictures:make_sugar_in_the_sieve"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

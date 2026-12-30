@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เนื้อเยื่อพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.cambium_makes_stems_wide.procedure",
+      "kind": "procedure",
+      "title": "การเติบโตทุติยภูมิ",
+      "statement": "การเติบโตทุติยภูมิเกิดจากการแบ่งเซลล์ของแคมเบียม ทำให้ลำต้นและรากขยายออกทางด้านข้าง ส่วนการยืดยาวจากปลายยอดและปลายรากเป็นการเติบโตปฐมภูมิ",
+      "steps": [
+        "หาบริเวณที่โต",
+        "โตยาวหรือโตหนา",
+        "ระบุแบบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 55
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q55"
+      ],
+      "note": "Stems are shown at three ages from left to right."
+    }
+  ]
+}
