@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การตอบสนองของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.how_plants_meet_four_stresses.procedure",
+      "kind": "procedure",
+      "title": "การตอบสนองต่อความเครียดของพืช",
+      "statement": "เมื่อแล้ง กรดแอบไซซิกทำให้ปากใบปิด เมื่อน้ำท่วม เอทิลีนทำให้เกิดช่องอากาศในราก เมื่อดินเค็ม รากสะสมสารละลาย และเมื่อหนาว เยื่อหุ้มเซลล์มีกรดไขมันไม่อิ่มตัวเพิ่มขึ้น",
+      "steps": [
+        "ระบุอวัยวะในภาพ",
+        "ดูสิ่งที่เปลี่ยน",
+        "จับคู่กับสภาวะ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 26
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q26"
+      ],
+      "note": "Bent tails stand for unsaturated fatty acids."
+    }
+  ]
+}

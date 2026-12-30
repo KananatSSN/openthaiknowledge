@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบภูมิคุ้มกัน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.the_second_meeting_is_faster.procedure",
+      "kind": "procedure",
+      "title": "แอนติบอดีและเซลล์ความจำ",
+      "statement": "เมื่อพบแอนติเจนเดิมอีกครั้ง เซลล์ความจำแบ่งตัวและเปลี่ยนเป็นเซลล์พลาสมา จึงสร้างแอนติบอดีได้เร็วและมากกว่าครั้งแรก แอนติบอดีหนึ่งโมเลกุลรูปตัว Y มีบริเวณจับแอนติเจนสองตำแหน่ง",
+      "steps": [
+        "หาวันที่ได้รับเชื้อ",
+        "เทียบความสูงของยอด",
+        "ดูระยะเวลา"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 21
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q21"
+      ],
+      "note": "The curve is schematic, not data."
+    }
+  ]
+}

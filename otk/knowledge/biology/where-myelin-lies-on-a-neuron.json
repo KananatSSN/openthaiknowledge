@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.where_myelin_lies_on_a_neuron.procedure",
+      "kind": "procedure",
+      "title": "ส่วนประกอบของเซลล์ประสาท",
+      "statement": "เยื่อไมอีลินหุ้มเฉพาะแอกซอน นิสเซิลบอดีอยู่ในตัวเซลล์และเดนไดรต์ แอกชันโพเทนเชียลเริ่มที่โคนแอกซอน และเซลล์ที่มีหลายแขนงเรียกว่าเซลล์ประสาทหลายขั้ว",
+      "steps": [
+        "หาตัวเซลล์",
+        "หาแอกซอน",
+        "ดูปลาย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 30
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q30"
+      ],
+      "note": "The axon is shortened."
+    }
+  ]
+}

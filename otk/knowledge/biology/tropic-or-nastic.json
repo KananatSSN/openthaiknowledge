@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การตอบสนองของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.tropic_or_nastic.procedure",
+      "kind": "procedure",
+      "title": "การเคลื่อนไหวของพืช",
+      "statement": "ทรอปิกมูฟเมนต์มีทิศสัมพันธ์กับสิ่งเร้า เช่น หลอดเรณูงอกเข้าหาสารเคมี มือเกาะพันหลัก รากงอกเข้าหาน้ำ ส่วนการหุบของใบไมยราบมีทิศเดิมเสมอ จึงเป็นนาสติกมูฟเมนต์",
+      "steps": [
+        "หาสิ่งเร้า",
+        "ดูทิศการเคลื่อนไหว",
+        "ระบุแบบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 23
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q23"
+      ],
+      "note": "Plants are not drawn to one scale."
+    }
+  ]
+}

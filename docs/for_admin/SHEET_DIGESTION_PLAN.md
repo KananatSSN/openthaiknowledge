@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2564 bank — in progress, 20/100 (2026-12-30)
+### Biology POSN 2564 bank — in progress, 30/100 (2026-12-30)
 
 - Branch: `digest/posn2564-biology`, here and in the bank repository, started from `digest/posn2565-biology`.
-- Questions 1–20 are done; next is wave 3, questions 21–30.
+- Questions 1–30 are done; next is wave 4, questions 31–40.
 - `docs/for_admin/sheet_digestion_biology2564.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - The PDF is a scan of 26 pages with no text layer and no answer key; every question is read from rendered pages.
 - Plates come in 8 balanced orders, as for 2565.
@@ -4541,4 +4541,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten solvers, generators and knowledge units on transport and ATP, additive genes, linked X genes, the gut, ruminant stomachs, sex-influenced and X-linked traits, digestive enzymes, breathing, blood vessels and helper T cells; the genetics solvers list every genotype.
 - Ten new plate families: `otk/pictures/canal_pictures.py` and `otk/pictures/carrier_pictures.py`.
 - Question 15: the reticulum also holds cellulose-digesting microbes; ก (rumen) is the expected key.
+- Targeted batch passed.
+
+### 2026-12-30 — POSN 2564 biology, wave 3 (questions 21–30)
+
+- Ten solvers, generators and knowledge units on antibody memory, seed dormancy, plant movements, auxin, bracts, plant stress, the embryo sac, kinds of fruit, the anther and the neuron.
+- Ten new plate families: `otk/pictures/husk_pictures.py` and `otk/pictures/tendril_pictures.py`.
+- Question 22 follows school books (ข); in the field takhian seeds do not need fire. Question 25: ข is arguable, ก is the expected key.
 - Targeted batch passed.

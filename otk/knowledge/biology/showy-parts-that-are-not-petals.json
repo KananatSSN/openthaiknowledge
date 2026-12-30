@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.showy_parts_that_are_not_petals.procedure",
+      "kind": "procedure",
+      "title": "ใบประดับของดอก",
+      "statement": "ใบประดับเป็นใบที่เปลี่ยนรูปมารองรับดอกหรือช่อดอก เช่น ใบสีสดของเฟื่องฟ้า จานรองช่อของหน้าวัว และกาบปลีกล้วย ส่วนสีสดของดอกมะเขือเป็นกลีบดอก",
+      "steps": [
+        "หาดอกจริง",
+        "ดูตำแหน่งของส่วนที่มีสี",
+        "ระบุว่าเป็นกลีบหรือใบประดับ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 25
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q25"
+      ],
+      "note": "ข is arguable: anthurium has a bract, and peacock flower has small ones that drop early. ก is the expected key."
+    }
+  ]
+}

@@ -9,13 +9,15 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import husk_diagrams as husk
+from otk.sets._support import tendril_diagrams as tendril
 from otk.sets._support import canal_diagrams as canal
 from otk.sets._support import carrier_diagrams as carrier
 from otk.sets._support import assay_diagrams as assay
 from otk.sets._support import bristle_diagrams as bristle
 from otk.sets.biology.olympiad import posn2564 as sets
 
-NUMBERS = tuple(range(1, 21))
+NUMBERS = tuple(range(1, 31))
 FAMILIES = (assay.SORTED_PLATES, assay.TUBE_PANELS, assay.LANE_PLATES,
             assay.SPROUT_PANELS, assay.RESULT_PANELS, bristle.SECTION_PANELS,
             bristle.CHAIN_PANELS, bristle.GIANT_PANELS, bristle.KIND_PANELS,
@@ -23,7 +25,11 @@ FAMILIES = (assay.SORTED_PLATES, assay.TUBE_PANELS, assay.LANE_PLATES,
             canal.GUT_PLATES, canal.CHAMBER_PLATES, canal.STEP_PANELS,
             canal.BREATH_PANELS, canal.VESSEL_PLATES, carrier.UPTAKE_PANELS,
             carrier.STALK_PANELS, carrier.SON_PANELS, carrier.PEOPLE_PANELS,
-            carrier.DEFENDER_PANELS)
+            carrier.DEFENDER_PANELS,
+            husk.WAKER_PANELS, husk.SHOWY_PANELS, husk.STAGE_PANELS,
+            husk.FRUIT_PANELS, husk.ANTHER_PLATES, tendril.CURVE_PLATES,
+            tendril.MOVE_PANELS, tendril.SHOOT_PANELS, tendril.STRESS_PANELS,
+            tendril.NEURON_PLATES)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.SORTED_STEMS, 2: sets.TUBE_STEMS, 3: sets.SECTION_STEMS,
@@ -33,7 +39,11 @@ PANEL_STEMS = {1: sets.SORTED_STEMS, 2: sets.TUBE_STEMS, 3: sets.SECTION_STEMS,
                11: sets.UPTAKE_STEMS, 12: sets.STALK_STEMS, 13: sets.SON_STEMS,
                14: sets.GUT_STEMS, 15: sets.CHAMBER_STEMS, 16: sets.PEOPLE_STEMS,
                17: sets.STEP_STEMS, 18: sets.BREATH_STEMS, 19: sets.VESSEL_STEMS,
-               20: sets.DEFENDER_STEMS}
+               20: sets.DEFENDER_STEMS,
+               21: sets.CURVE_STEMS, 22: sets.WAKER_STEMS, 23: sets.NASTIC_STEMS,
+               24: sets.SHOOT_STEMS, 25: sets.SHOWY_STEMS, 26: sets.STRESS_STEMS,
+               27: sets.STAGE_STEMS, 28: sets.FRUIT_STEMS, 29: sets.ANTHER_STEMS,
+               30: sets.NEURON_STEMS}
 
 
 def solver(n):
@@ -158,3 +168,36 @@ def test_the_canal_and_carrier_plates_draw_what_the_solvers_say():
     assert solver(18).FACTS == canal.BREATHS
     assert solver(19).FACTS == canal.VESSELS
     assert solver(20).FACTS == carrier.DEFENDERS
+    assert shown(21) == "second"  # ง
+    assert shown(22) == "fire"  # ข
+    assert shown(23) == "mimosa"  # ง
+    assert shown(24) == "side"  # ง
+    assert shown(25) == "bougainvillea"  # ก
+    assert shown(26) == "cold"  # ง
+    assert shown(27) == "ripe"  # ข
+    assert shown(28) == "lotus"  # ข
+    assert shown(29) == "mother"  # ข
+    assert shown(30) == "axon"  # ก
+    assert solver(21).paper() == ["ง"]
+    assert solver(22).paper() == ["ข"]
+    assert solver(23).paper() == ["ง"]
+    assert solver(24).paper() == ["ง"]
+    assert solver(25).paper() == ["ก"]
+    assert solver(26).paper() == ["ง"]
+    assert solver(27).paper() == ["ข"]
+    assert solver(28).paper() == ["ข"]
+    assert solver(29).paper() == ["ข"]
+    assert solver(30).paper() == ["ก"]
+
+
+def test_the_husk_and_tendril_plates_draw_what_the_solvers_say():
+    assert solver(21).FACTS == tendril.CURVE
+    assert solver(22).FACTS == husk.WAKERS
+    assert solver(23).FACTS == tendril.MOVES
+    assert solver(24).FACTS == tendril.SHOOTS
+    assert solver(25).FACTS == husk.SHOWY
+    assert solver(26).FACTS == tendril.STRESSES
+    assert solver(27).FACTS == husk.STAGES
+    assert solver(28).FACTS == husk.FRUITS
+    assert solver(29).FACTS == husk.ANTHER
+    assert solver(30).FACTS == tendril.NEURON

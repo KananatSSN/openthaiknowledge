@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.count_flowers_then_ovaries.procedure",
+      "kind": "procedure",
+      "title": "ผลเดี่ยว ผลกลุ่ม และผลรวม",
+      "statement": "ผลกลุ่มเกิดจากดอกเดียวที่มีหลายรังไข่ เช่น บัวหลวง ซึ่งผลเล็ก ๆ ฝังอยู่ในฐานรองดอก ผลละหนึ่งเมล็ด ผลรวมเกิดจากหลายดอก เช่น สับปะรด ผลเดี่ยวเกิดจากหนึ่งดอกหนึ่งรังไข่",
+      "steps": [
+        "นับดอก",
+        "นับรังไข่ในดอก",
+        "นับเมล็ด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 28
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q28"
+      ],
+      "note": "A common receptacle holds many flowers, as in a sunflower head; a lotus has one flower on its receptacle."
+    }
+  ]
+}

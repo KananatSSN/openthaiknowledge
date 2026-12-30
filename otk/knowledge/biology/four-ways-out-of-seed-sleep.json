@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การตอบสนองของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.four_ways_out_of_seed_sleep.procedure",
+      "kind": "procedure",
+      "title": "การทำลายการพักตัวของเมล็ด",
+      "statement": "การพักตัวของเมล็ดเกิดจากเปลือกแข็งหรือสารยับยั้ง ไฟป่าทำให้เปลือกแตก น้ำล้างสารยับยั้ง ทางเดินอาหารของสัตว์ทำให้เปลือกบางลง ส่วนโกงกางงอกบนต้นแม่โดยไม่พักตัว",
+      "steps": [
+        "ดูเปลือกเมล็ด",
+        "ดูสารยับยั้ง",
+        "ระบุวิธี"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 22
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q22"
+      ],
+      "note": "ข follows Thai school books. In the field takhian seeds sprout within days and do not need fire, so the plate shows only an unnamed hard-coated seed."
+    }
+  ]
+}

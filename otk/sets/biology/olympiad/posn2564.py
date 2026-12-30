@@ -17,9 +17,16 @@ from otk.sets._support.canal_diagrams import (
 from otk.sets._support.carrier_diagrams import (
     DEFENDER_PANELS, PEOPLE_PANELS, SON_PANELS, STALK_PANELS, UPTAKE_PANELS,
 )
+from otk.sets._support.husk_diagrams import (
+    ANTHER_PLATES, FRUIT_PANELS, SHOWY_PANELS, STAGE_PANELS, WAKER_PANELS,
+)
+from otk.sets._support.tendril_diagrams import (
+    CURVE_PLATES, MOVE_PANELS, NEURON_PLATES, SHOOT_PANELS, STRESS_PANELS,
+)
 from otk.sheets.posn2564_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
+    q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -442,3 +449,193 @@ class FourDefenders(_Base):
             20, DEFENDER_STEMS[case], spec, q20.solve(case=case, parts=spec.parts),
             "ดูสิ่งที่เซลล์ปล่อยออกมา และดูว่าเซลล์เป้าหมายเป็นอย่างไร",
             "ระบบภูมิคุ้มกัน", "ภาพเซลล์ในระบบภูมิคุ้มกันสี่ชนิด A ถึง D")
+
+
+CURVE_STEMS = {
+    "memory": "กราฟแสดงระดับแอนติบอดีในเลือด ของผู้ที่ได้รับเชื้อโรคชนิดเดียวกันสองครั้ง หมายเลขใดคือผลจากเซลล์ความจำ ที่พัฒนาเป็นเซลล์พลาสมาอย่างรวดเร็ว",
+    "primary": "กราฟแสดงระดับแอนติบอดีในเลือด ของผู้ที่ได้รับเชื้อโรคชนิดเดียวกันสองครั้ง หมายเลขใดคือระดับสูงสุดของการตอบสนองครั้งแรก",
+    "lag": "กราฟแสดงระดับแอนติบอดีในเลือด ของผู้ที่ได้รับเชื้อโรคชนิดเดียวกันสองครั้ง หมายเลขใดคือช่วงที่เซลล์บีกำลังเพิ่มจำนวน หลังพบเชื้อครั้งแรก",
+    "rest": "กราฟแสดงระดับแอนติบอดีในเลือด ของผู้ที่ได้รับเชื้อโรคชนิดเดียวกันสองครั้ง หมายเลขใดคือช่วงที่แอนติบอดีลดลงแล้ว แต่ยังมีเซลล์ความจำ",
+}
+
+
+@question_type("biology.posn2564_q21", display_name={"th": "แอนติบอดีและเซลล์ความจำ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบภูมิคุ้มกัน")
+class ResponseCurvePoints(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CURVE_PLATES), rng.choice(tuple(CURVE_STEMS))
+        return _numbered(
+            21, CURVE_STEMS[case], spec, q21.solve(case=case, parts=spec.parts),
+            "การตอบสนองครั้งที่สองเร็วและสูงกว่าครั้งแรก",
+            "ระบบภูมิคุ้มกัน", "กราฟระดับแอนติบอดี มีหมายเลข 1 ถึง 4")
+
+
+WAKER_STEMS = {
+    "fire": "ภาพแสดงเมล็ดสี่แบบกับสิ่งที่ทำให้งอก ภาพใดคือเมล็ดเปลือกแข็งที่งอกได้หลังไฟป่า",
+    "none": "ภาพแสดงเมล็ดสี่แบบกับสิ่งที่ทำให้งอก ภาพใดคือเมล็ดที่ไม่มีการพักตัว",
+    "wash": "ภาพแสดงเมล็ดสี่แบบกับสิ่งที่ทำให้งอก ภาพใดคือการล้างสารยับยั้งการงอกออก",
+    "gut": "ภาพแสดงเมล็ดสี่แบบกับสิ่งที่ทำให้งอก ภาพใดที่เอนไซม์และกรดทำให้เปลือกเมล็ดบางลง",
+}
+
+
+@question_type("biology.posn2564_q22", display_name={"th": "การทำลายการพักตัวของเมล็ด"},
+               level=LEVEL, subject=SUBJECT, topic="การตอบสนองของพืช")
+class SeedWakers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WAKER_PANELS), rng.choice(tuple(WAKER_STEMS))
+        return _panel(
+            22, WAKER_STEMS[case], spec, q22.solve(case=case, parts=spec.parts),
+            "ดูว่าสิ่งใดเปลี่ยนไป: เปลือกแตก สารถูกล้าง เปลือกบางลง หรือไม่ต้องรอ",
+            "การตอบสนองของพืช", "ภาพเมล็ดสี่แบบ A ถึง D")
+
+
+NASTIC_STEMS = {
+    "nastic": "ภาพแสดงการเคลื่อนไหวของพืชสี่แบบ ภาพใดคือ nastic movement",
+    "touch": "ภาพแสดงการเคลื่อนไหวของพืชสี่แบบ ภาพใดคือ thigmotropism",
+    "chemical": "ภาพแสดงการเคลื่อนไหวของพืชสี่แบบ ภาพใดคือ chemotropism",
+    "water": "ภาพแสดงการเคลื่อนไหวของพืชสี่แบบ ภาพใดคือ hydrotropism",
+}
+
+
+@question_type("biology.posn2564_q23", display_name={"th": "การเคลื่อนไหวของพืช"},
+               level=LEVEL, subject=SUBJECT, topic="การตอบสนองของพืช")
+class PlantMoves(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MOVE_PANELS), rng.choice(tuple(NASTIC_STEMS))
+        return _panel(
+            23, NASTIC_STEMS[case], spec, q23.solve(case=case, parts=spec.parts),
+            "ถ้าทิศการเคลื่อนไหวไม่ขึ้นกับทิศของสิ่งเร้า เรียกว่า nastic movement",
+            "การตอบสนองของพืช", "ภาพการเคลื่อนไหวของพืชสี่แบบ A ถึง D")
+
+
+SHOOT_STEMS = {
+    "bend": "ภาพแสดงออกซินในยอดอ่อนของพืชสี่ต้น ภาพใดด้านที่ไม่ได้รับแสงยืดตัวมากกว่า ยอดจึงเอนเข้าหาแสง",
+    "none": "ภาพแสดงออกซินในยอดอ่อนของพืชสี่ต้น ภาพใดยอดไม่เอนเพราะไม่มีแหล่งสร้างออกซิน",
+    "blind": "ภาพแสดงออกซินในยอดอ่อนของพืชสี่ต้น ภาพใดยอดไม่เอนเพราะปลายยอดรับแสงไม่ได้",
+    "even": "ภาพแสดงออกซินในยอดอ่อนของพืชสี่ต้น ภาพใดยอดตั้งตรงเพราะได้รับแสงจากด้านบน",
+}
+
+
+@question_type("biology.posn2564_q24", display_name={"th": "ออกซินกับการเอนเข้าหาแสง"},
+               level=LEVEL, subject=SUBJECT, topic="การตอบสนองของพืช")
+class AuxinInFourShoots(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SHOOT_PANELS), rng.choice(tuple(SHOOT_STEMS))
+        return _panel(
+            24, SHOOT_STEMS[case], spec, q24.solve(case=case, parts=spec.parts),
+            "ออกซินสะสมด้านที่ไม่ได้รับแสงและทำให้เซลล์ยอดยืดตัว",
+            "การตอบสนองของพืช", "ภาพยอดอ่อนของพืชสี่ต้น A ถึง D")
+
+
+SHOWY_STEMS = {
+    "three": "ภาพแสดงดอกหรือช่อดอกของพืชสี่ชนิด ภาพใดมีใบประดับสีสดสามใบล้อมดอกขนาดเล็ก",
+    "none": "ภาพแสดงดอกหรือช่อดอกของพืชสี่ชนิด ภาพใดส่วนที่มีสีสดคือกลีบดอก ไม่ใช่ใบประดับ",
+    "spathe": "ภาพแสดงดอกหรือช่อดอกของพืชสี่ชนิด ภาพใดมีใบประดับแผ่นเดียวรองรับช่อดอกแบบแท่ง",
+    "rows": "ภาพแสดงดอกหรือช่อดอกของพืชสี่ชนิด ภาพใดมีใบประดับหลายใบหุ้มดอกที่เรียงเป็นแถว",
+}
+
+
+@question_type("biology.posn2564_q25", display_name={"th": "ใบประดับของดอก"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืชดอก")
+class BractsOrPetals(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SHOWY_PANELS), rng.choice(tuple(SHOWY_STEMS))
+        return _panel(
+            25, SHOWY_STEMS[case], spec, q25.solve(case=case, parts=spec.parts),
+            "ใบประดับอยู่นอกดอก ให้หาดอกจริงที่มีเกสรก่อน",
+            "การสืบพันธุ์ของพืชดอก", "ภาพดอกหรือช่อดอกของพืชสี่ชนิด A ถึง D")
+
+
+STRESS_STEMS = {
+    "cold": "ภาพแสดงการปรับตัวของพืชในสภาวะเครียดสี่แบบ ภาพใดคือการเพิ่มกรดไขมันไม่อิ่มตัว เพื่อให้เยื่อหุ้มไม่แข็งตัวเมื่อหนาว",
+    "dry": "ภาพแสดงการปรับตัวของพืชในสภาวะเครียดสี่แบบ ภาพใดคือผลของกรดแอบไซซิกเมื่อขาดน้ำ",
+    "wet": "ภาพแสดงการปรับตัวของพืชในสภาวะเครียดสี่แบบ ภาพใดคือผลของเอทิลีนเมื่อน้ำท่วมขัง",
+    "salt": "ภาพแสดงการปรับตัวของพืชในสภาวะเครียดสี่แบบ ภาพใดคือการลดค่าชลศักย์ในรากเพื่อดูดน้ำจากดินเค็ม",
+}
+
+
+@question_type("biology.posn2564_q26", display_name={"th": "การตอบสนองต่อความเครียดของพืช"},
+               level=LEVEL, subject=SUBJECT, topic="การตอบสนองของพืช")
+class StressAnswers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(STRESS_PANELS), rng.choice(tuple(STRESS_STEMS))
+        return _panel(
+            26, STRESS_STEMS[case], spec, q26.solve(case=case, parts=spec.parts),
+            "ดูว่าภาพแสดงปากใบ ช่องอากาศ สารละลายในเซลล์ หรือเยื่อหุ้มเซลล์",
+            "การตอบสนองของพืช", "ภาพการปรับตัวของพืชสี่แบบ A ถึง D")
+
+
+STAGE_STEMS = {
+    "ripe": "ภาพแสดงการพัฒนาของถุงเอ็มบริโอสี่ระยะ ภาพใดคือถุงเอ็มบริโอที่พัฒนาเต็มที่",
+    "twice": "ภาพแสดงการพัฒนาของถุงเอ็มบริโอสี่ระยะ ภาพใดคือถุงเอ็มบริโอหลังไมโทซิสครั้งที่สอง",
+    "once": "ภาพแสดงการพัฒนาของถุงเอ็มบริโอสี่ระยะ ภาพใดคือถุงเอ็มบริโอหลังไมโทซิสครั้งแรก",
+    "start": "ภาพแสดงการพัฒนาของถุงเอ็มบริโอสี่ระยะ ภาพใดคือเมกะสปอร์ก่อนไมโทซิส",
+}
+
+
+@question_type("biology.posn2564_q27", display_name={"th": "จำนวนนิวเคลียสในถุงเอ็มบริโอ"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืชดอก")
+class SacGrowthStages(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(STAGE_PANELS), rng.choice(tuple(STAGE_STEMS))
+        return _panel(
+            27, STAGE_STEMS[case], spec, q27.solve(case=case, parts=spec.parts),
+            "นิวเคลียสเพิ่มเป็นสองเท่าทุกครั้งที่แบ่งแบบไมโทซิส",
+            "การสืบพันธุ์ของพืชดอก", "ภาพถุงเอ็มบริโอสี่ระยะ A ถึง D")
+
+
+FRUIT_STEMS = {
+    "group": "ภาพแสดงผลของพืชสี่ชนิด ภาพใดคือผลกลุ่มที่เกิดจากดอกเดียวซึ่งมีหลายรังไข่",
+    "joined": "ภาพแสดงผลของพืชสี่ชนิด ภาพใดคือผลรวมที่เกิดจากดอกหลายดอก",
+    "pod": "ภาพแสดงผลของพืชสี่ชนิด ภาพใดคือผลเดี่ยวที่มีหลายเมล็ด",
+    "stone": "ภาพแสดงผลของพืชสี่ชนิด ภาพใดคือผลเดี่ยวที่มีเมล็ดเดียว",
+}
+
+
+@question_type("biology.posn2564_q28", display_name={"th": "ผลเดี่ยว ผลกลุ่ม และผลรวม"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืชดอก")
+class FourFruitKinds(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FRUIT_PANELS), rng.choice(tuple(FRUIT_STEMS))
+        return _panel(
+            28, FRUIT_STEMS[case], spec, q28.solve(case=case, parts=spec.parts),
+            "ถามว่าเกิดจากกี่ดอก แล้วแต่ละดอกมีกี่รังไข่",
+            "การสืบพันธุ์ของพืชดอก", "ภาพผลของพืชสี่ชนิด A ถึง D")
+
+
+ANTHER_STEMS = {
+    "mother": "ภาพแสดงอับเรณูตัดขวาง หมายเลขใดคือไมโครสปอร์มาเทอร์เซลล์",
+    "feeds": "ภาพแสดงอับเรณูตัดขวาง หมายเลขใดคือชั้นเซลล์ที่ให้อาหารแก่ละอองเรณู",
+    "veins": "ภาพแสดงอับเรณูตัดขวาง หมายเลขใดคือมัดท่อลำเลียง",
+    "skin": "ภาพแสดงอับเรณูตัดขวาง หมายเลขใดคือเอพิเดอร์มิส",
+}
+
+
+@question_type("biology.posn2564_q29", display_name={"th": "โครงสร้างภายในอับเรณู"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืชดอก")
+class AntherCut(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ANTHER_PLATES), rng.choice(tuple(ANTHER_STEMS))
+        return _numbered(
+            29, ANTHER_STEMS[case], spec, q29.solve(case=case, parts=spec.parts),
+            "ไมโครสปอร์มาเทอร์เซลล์อยู่ภายในถุงเรณู ชั้นที่ล้อมติดกันคือทาพีตัม",
+            "การสืบพันธุ์ของพืชดอก", "ภาพอับเรณูตัดขวาง มีหมายเลข 1 ถึง 4")
+
+
+NEURON_STEMS = {
+    "myelin": "ภาพแสดงเซลล์ประสาท หมายเลขใดคือส่วนที่มีเยื่อไมอีลินหุ้ม",
+    "nissl": "ภาพแสดงเซลล์ประสาท หมายเลขใดคือส่วนที่มีนิวเคลียสและนิสเซิลบอดี (Nissl body)",
+    "takes": "ภาพแสดงเซลล์ประสาท หมายเลขใดรับสัญญาณเข้าสู่เซลล์",
+    "gives": "ภาพแสดงเซลล์ประสาท หมายเลขใดปล่อยสารสื่อประสาท",
+}
+
+
+@question_type("biology.posn2564_q30", display_name={"th": "ส่วนประกอบของเซลล์ประสาท"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class NeuronParts(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(NEURON_PLATES), rng.choice(tuple(NEURON_STEMS))
+        return _numbered(
+            30, NEURON_STEMS[case], spec, q30.solve(case=case, parts=spec.parts),
+            "สัญญาณเข้าทางเดนไดรต์ ผ่านตัวเซลล์ ไปตามแอกซอน แล้วถึงปลายแอกซอน",
+            "ระบบประสาท", "ภาพเซลล์ประสาท มีหมายเลข 1 ถึง 4")

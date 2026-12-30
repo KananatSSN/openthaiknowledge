@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import husk_diagrams as husk
+from otk.sets._support import tendril_diagrams as tendril
 from otk.sets._support import canal_diagrams as canal
 from otk.sets._support import carrier_diagrams as carrier
 from otk.sets._support import assay_diagrams as assay
@@ -939,6 +941,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (carrier.SON_PANELS, "carrier_pictures:make_sons_with_two_genes"),
     (carrier.PEOPLE_PANELS, "carrier_pictures:make_hair_and_sight_genes"),
     (carrier.DEFENDER_PANELS, "carrier_pictures:make_four_defenders"),
+    # sleeping seeds, bracts, embryo sacs, fruits and an anther: husk_pictures.py
+    (husk.WAKER_PANELS, "husk_pictures:make_seed_wakers"),
+    (husk.SHOWY_PANELS, "husk_pictures:make_bracts_or_petals"),
+    (husk.STAGE_PANELS, "husk_pictures:make_sac_growth_stages"),
+    (husk.FRUIT_PANELS, "husk_pictures:make_four_fruit_kinds"),
+    (husk.ANTHER_PLATES, "husk_pictures:make_anther_cut"),
+    # an antibody curve, plant movements, auxin, plant stress and a neuron: tendril_pictures.py
+    (tendril.CURVE_PLATES, "tendril_pictures:make_response_curve_points"),
+    (tendril.MOVE_PANELS, "tendril_pictures:make_plant_moves"),
+    (tendril.SHOOT_PANELS, "tendril_pictures:make_auxin_in_four_shoots"),
+    (tendril.STRESS_PANELS, "tendril_pictures:make_stress_answers"),
+    (tendril.NEURON_PLATES, "tendril_pictures:make_neuron_parts"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

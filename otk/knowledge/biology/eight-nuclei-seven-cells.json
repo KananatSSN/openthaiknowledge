@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.eight_nuclei_seven_cells.procedure",
+      "kind": "procedure",
+      "title": "จำนวนนิวเคลียสในถุงเอ็มบริโอ",
+      "statement": "เมกะสปอร์แบ่งไมโทซิส 3 ครั้งได้ 8 นิวเคลียส แล้วแบ่งเป็น 7 เซลล์ เพราะเซลล์กลางมีโพลาร์นิวเคลียสสองอัน",
+      "steps": [
+        "นับนิวเคลียส",
+        "หาจำนวนครั้งที่แบ่ง",
+        "นับเซลล์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 27
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q27"
+      ],
+      "note": "The common Polygonum type is drawn."
+    }
+  ]
+}

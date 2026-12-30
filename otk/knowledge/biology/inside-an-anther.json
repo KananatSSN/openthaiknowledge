@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.inside_an_anther.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างภายในอับเรณู",
+      "statement": "อับเรณูมีถุงเรณู 4 ถุง ภายในมีไมโครสปอร์มาเทอร์เซลล์ที่มีโครโมโซม 2 ชุด ล้อมด้วยทาพีตัมที่ให้อาหาร อับเรณูอยู่บนก้านชูอับเรณูในวงเกสรเพศผู้",
+      "steps": [
+        "นับถุงเรณู",
+        "ดูเซลล์ข้างใน",
+        "ดูชั้นที่ล้อม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 29
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q29"
+      ],
+      "note": "Walls are simplified to a few layers."
+    }
+  ]
+}

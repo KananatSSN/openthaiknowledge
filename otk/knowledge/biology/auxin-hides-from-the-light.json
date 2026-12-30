@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การตอบสนองของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.auxin_hides_from_the_light.procedure",
+      "kind": "procedure",
+      "title": "ออกซินกับการเอนเข้าหาแสง",
+      "statement": "แสงจากด้านข้างทำให้ออกซินที่ปลายยอดเคลื่อนไปด้านที่ไม่ได้รับแสง เซลล์ด้านนั้นยืดตัวมากกว่า ยอดจึงเอนเข้าหาแสง ออกซินลำเลียงจากยอดลงสู่ราก",
+      "steps": [
+        "หาทิศของแสง",
+        "นับออกซินสองด้าน",
+        "ดูการเอน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 24
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q24"
+      ],
+      "note": "Dots show relative auxin, not counts."
+    }
+  ]
+}
