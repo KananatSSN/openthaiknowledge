@@ -4549,10 +4549,10 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - No paper prints its answers, so the answers rest on the solver and its independent check. Items whose wording or figure leaves room are read as the notes in `sheet.json` say (2557/29, 2558/12 and 17, 2559/14 and 27, All Star 2562/12, 15 and 26, 2568/26, 2569/10).
 - Knowledge: `sheet_digestion_tedet_p4.py` (claims) and `sheet_digestion_tedet_p4_sheets.py` (`sheet.json`).
 
-### TEDET ป.5, `secondary-3/` (6 papers; 180 questions, all green)
+### TEDET ป.5, `secondary-3/` (9 papers; 270 questions, all green)
 
-- The papers of 2557 (`tedet2719_math`), 2558 (`tedet2717_math`), 2559 (`tedet2715_math`), the All Star round of 2562 (`tedet2709_math`), 2568 (`tedet2695_math`) and 2569 (`tedet2693_math`), 30 items each: fill-in with whole numbers of at most three digits, and some items with five options.
-- No paper prints its answers, so the answers rest on the solver and its independent check. Items whose wording or figure leaves room are read as the notes in `sheet.json` say (2557/26 and 29, 2558/17, 2559/14 and 26, All Star 2562/27 and 29, 2568/17, 19 and 30).
+- The papers of 2557 (`tedet2719_math`), 2558 (`tedet2717_math`), 2559 (`tedet2715_math`), the All Star round of 2562 (`tedet2709_math`), 2568 (`tedet2695_math`), 2569 (`tedet2693_math`), 2560 (`tedet9609_math`), 2561 (`tedet11105_math`) and the All Thailand round of 2562 (`tedet11091_math`), 30 items each: fill-in with whole numbers of at most three digits, and some items with five options.
+- No paper prints its answers, so the answers rest on the solver and its independent check. Items whose wording or figure leaves room are read as the notes in `sheet.json` say (2557/26 and 29, 2558/17, 2559/14 and 26, All Star 2562/27 and 29, 2568/17, 19 and 30, 2560/10 and 21, 2561/26, All Thailand 2562/29 and 30).
 - Knowledge: `sheet_digestion_tedet_p5.py` (claims) and `sheet_digestion_tedet_p5_sheets.py` (`sheet.json`).
 
 ### TEDET ป.6, `secondary-3/` (14 papers; 419 questions, all green)

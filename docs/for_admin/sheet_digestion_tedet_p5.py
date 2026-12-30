@@ -74,6 +74,39 @@ OWN = {
         entrance.small-integer-system entrance.fraction-order-of-operations entrance.best-buy-unit-price
         entrance.wire-shapes-perimeter entrance.count-squares-figure entrance.fraction-order-of-operations
         entrance.fraction-of-whole-equation entrance.program-flow-steps''',
+    '2560': '''
+        entrance.best-buy-unit-price entrance.large-add-sub entrance.block-fraction-sum entrance.clock-hands
+        entrance.solid-lines-planes entrance.fraction-order-of-operations entrance.angle-sum-straight-line
+        entrance.clock-elapsed-time entrance.square-rectangle-area entrance.paper-folding
+        entrance.integer-part-division entrance.unit-length-counting entrance.rate-over-time
+        entrance.fraction-order-of-operations entrance.chart-two-series entrance.calendar-weekday
+        entrance.paper-folding entrance.logic-deduction entrance.solid-net-folding entrance.mirrored-clock-time
+        entrance.stacked-blocks-volume entrance.board-invariant entrance.solid-net-folding
+        entrance.small-integer-system entrance.small-integer-system entrance.symbol-grid-equations
+        entrance.shortest-route-network entrance.decode-from-examples entrance.unit-fraction-sum
+        entrance.venn-region-counts''',
+    '2561': '''
+        entrance.unit-length-counting entrance.polygon-diagonals-angle-sum entrance.wire-shapes-perimeter
+        entrance.compare-large-numbers entrance.clock-elapsed-time entrance.shaded-percent-grid
+        entrance.fraction-order-of-operations entrance.fraction-of-whole-equation entrance.wire-shapes-perimeter
+        entrance.weight-relations entrance.flip-figures entrance.clock-elapsed-time entrance.legs-count-equation
+        entrance.scoring-equation entrance.composite-squares-area entrance.small-integer-system
+        entrance.powers-evaluate entrance.angle-sum-straight-line entrance.venn-region-counts
+        entrance.integer-part-division entrance.defined-operation entrance.ratio-chain-parts
+        entrance.wire-shapes-perimeter entrance.train-passing entrance.digit-condition-casework
+        entrance.solid-lines-planes entrance.paper-folding entrance.arithmetic-sum entrance.pigeonhole-basic
+        entrance.taxicab-distance''',
+    '2562 All Thailand': '''
+        entrance.place-value-digit-values entrance.block-fraction-sum entrance.block-fraction-sum
+        entrance.square-rectangle-area entrance.table-reading entrance.inequality-bounds
+        entrance.digit-condition-casework entrance.triangle-angle-sum entrance.table-reading
+        entrance.latin-square-fill entrance.unit-length-counting entrance.scoring-equation entrance.pipe-fill-rates
+        entrance.figure-pattern-count entrance.wire-shapes-perimeter entrance.fraction-of-whole-equation
+        entrance.range-count-multiples entrance.solid-lines-planes entrance.composite-squares-area
+        entrance.fraction-of-remainder entrance.arithmetic-pattern-term entrance.stacked-blocks-volume
+        entrance.work-rate-people entrance.fraction-of-whole-equation entrance.assign-names-permutation
+        entrance.figure-pattern-count entrance.digit-condition-casework entrance.triangle-angle-sum
+        entrance.tile-shape-enumeration entrance.task-scheduling''',
 }
 
 if __name__ == '__main__':
