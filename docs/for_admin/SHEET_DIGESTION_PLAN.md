@@ -4536,3 +4536,9 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - The papers of 2557 (`tedet2636_math`), 2558 (`tedet2634_math`), 2559 (`tedet2632_math`), 2560 (`tedet2630_math`), 2561 (`tedet2628_math`), 2562 (`tedet2626_math` for the All Star round and `tedet2623_math`), 2563 (`tedet2621_math`), 2564 (`tedet2619_math`), 2565 (`tedet2617_math`), 2566 (`tedet2615_math`), 2567 (`tedet2613_math`), 2568 (`tedet2611_math`) and 2569 (`tedet2609_math`), 30 items each: fill-in with whole numbers of at most three digits, and some items with five options (four in 2558/10). Transcribed by hand from the page images. The bank keeps them in the folder `secondary-3/`, although they are for primary 2.
 - No paper prints its answers, so the answers rest on the solver and its independent check. Items whose wording or figure leaves room are read as the notes in `sheet.json` say (2557/28, 2559/13 and 29, 2561/9, All Star 2562/19 and 30, 2562/4, 2563/29, 2567/12 and 23, 2568/5 and 30).
 - Knowledge: `sheet_digestion_tedet_p2.py` (claims) and `sheet_digestion_tedet_p2_sheets.py` (`sheet.json`).
+
+### TEDET ป.3, `secondary-3/` (3 papers; 90 questions, all green)
+
+- The papers of 2557 (`tedet2664_math`), 2558 (`tedet2662_math`) and 2559 (`tedet2660_math`), 30 items each: fill-in with whole numbers of at most three digits, and some items with five options.
+- No paper prints its answers, so the answers rest on the solver and its independent check. Items whose wording or figure leaves room are read as the notes in `sheet.json` say (2557/26, 2559/19, 25 and 29).
+- Knowledge: `sheet_digestion_tedet_p3.py` (claims) and `sheet_digestion_tedet_p3_sheets.py` (`sheet.json`).
