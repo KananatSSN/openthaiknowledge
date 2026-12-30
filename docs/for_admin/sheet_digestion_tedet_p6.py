@@ -107,6 +107,39 @@ OWN = {
         entrance.polygon-diagonals-angle-sum entrance.fraction-of-whole-equation entrance.count-triangles-figure
         entrance.gcd-spacing entrance.parallel-tasks-time entrance.arithmetic-table-entry
         entrance.shortest-route-network entrance.program-flow-steps entrance.program-flow-steps''',
+    '2563': '''
+        entrance.fraction-order-of-operations entrance.shaded-percent-grid entrance.arithmetic-pattern-term
+        entrance.capacity-compare entrance.markup-then-discount entrance.square-rectangle-area
+        entrance.pictograph-reading entrance.lcm-meeting-time entrance.order-of-operations-nested
+        entrance.best-buy-unit-price entrance.clock-elapsed-time entrance.successive-percent-increase
+        entrance.solid-net-folding entrance.remainder-conditions entrance.gcd-spacing
+        entrance.polygon-diagonals-angle-sum entrance.digit-condition-casework entrance.inequality-bounds
+        entrance.stacked-blocks-volume entrance.range-count-multiples entrance.angle-sum-straight-line
+        entrance.triangle-angle-sum entrance.views-surface-area entrance.chart-two-series entrance.pipe-fill-rates
+        entrance.ratio-chain-parts entrance.calendar-weekday entrance.wire-shapes-perimeter entrance.overlap-outline
+        entrance.cryptarithm-digits''',
+    '2564': '''
+        entrance.order-of-operations-nested entrance.square-rectangle-area entrance.composite-squares-area
+        entrance.fraction-order-of-operations entrance.stacked-blocks-volume entrance.stacked-blocks-volume
+        entrance.stacked-blocks-volume entrance.percent-categories entrance.composite-squares-area
+        entrance.map-directions entrance.angle-sum-straight-line entrance.age-ratio-system entrance.chart-two-series
+        entrance.fraction-order-of-operations entrance.gcd-spacing entrance.remainder-conditions
+        entrance.figure-pattern-count entrance.chart-two-series entrance.ratio-chain-parts
+        entrance.clock-elapsed-time entrance.paper-folding entrance.range-count-multiples
+        entrance.counting-arrangements entrance.rate-over-time entrance.arithmetic-sum
+        entrance.range-count-multiples entrance.figure-pattern-count entrance.program-flow-steps
+        entrance.range-count-multiples entrance.arithmetic-pattern-term''',
+    '2565': '''
+        entrance.shape-names-sides entrance.weight-relations entrance.angle-sum-straight-line
+        entrance.percent-change-count entrance.stacked-blocks-volume entrance.composite-squares-area
+        entrance.solid-net-folding entrance.polygon-diagonals-angle-sum entrance.rate-over-time
+        entrance.percent-change-count entrance.figure-pattern-count entrance.best-buy-unit-price
+        entrance.fraction-of-remainder entrance.range-count-multiples entrance.lcm-meeting-time
+        entrance.lcm-meeting-time entrance.ratio-chain-parts entrance.rate-over-time
+        entrance.adjacent-colour-sequences entrance.chart-two-series entrance.shaded-area-circles
+        entrance.table-reading entrance.best-buy-unit-price entrance.triangle-angle-sum
+        entrance.successive-percent-increase entrance.work-rate-people entrance.mean-total-parts
+        entrance.periodic-schedule-total entrance.number-triple-conditions entrance.paper-folding''',
 }
 
 if __name__ == '__main__':
