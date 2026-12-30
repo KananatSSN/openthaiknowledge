@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.three_to_one_needs_one_to_show_through.procedure",
+      "kind": "procedure",
+      "title": "อัตราส่วนลูกกับกฎการแยก",
+      "statement": "เมื่อลักษณะเด่นข่มสมบูรณ์ Pp × Pp ให้ลูกเด่นต่อด้อย 3 : 1 แผ่นใสจำลองลักษณะด้อยเพราะมองเห็นสีแดงผ่านได้ แผ่นทึบสองสีให้ 1 : 1",
+      "steps": [
+        "เขียนเซลล์สืบพันธุ์",
+        "รวมเป็นตาราง",
+        "เทียบอัตราส่วน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 81
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q81"
+      ],
+      "note": "Bars show expected numbers; real counts wobble around them."
+    }
+  ]
+}

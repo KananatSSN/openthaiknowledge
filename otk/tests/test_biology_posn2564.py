@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import mosaic_diagrams as mosaic
+from otk.sets._support import allele_diagrams as allele
 from otk.sets._support import streak_diagrams as streak
 from otk.sets._support import detritus_diagrams as detritus
 from otk.sets._support import sieve_diagrams as sieve
@@ -27,7 +29,7 @@ from otk.sets._support import assay_diagrams as assay
 from otk.sets._support import bristle_diagrams as bristle
 from otk.sets.biology.olympiad import posn2564 as sets
 
-NUMBERS = tuple(range(1, 81))
+NUMBERS = tuple(range(1, 91))
 FAMILIES = (assay.SORTED_PLATES, assay.TUBE_PANELS, assay.LANE_PLATES,
             assay.SPROUT_PANELS, assay.RESULT_PANELS, bristle.SECTION_PANELS,
             bristle.CHAIN_PANELS, bristle.GIANT_PANELS, bristle.KIND_PANELS,
@@ -59,7 +61,11 @@ FAMILIES = (assay.SORTED_PLATES, assay.TUBE_PANELS, assay.LANE_PLATES,
             streak.STREAK_PLATES, streak.CATCH_PANELS, streak.SURVIVAL_PANELS,
             streak.LOGISTIC_PLATES, streak.LICK_PANELS, detritus.EATER_PANELS,
             detritus.PARTNER_PANELS, detritus.BARRIER_PANELS, detritus.LEARNING_PANELS,
-            detritus.MIX_PANELS)
+            detritus.MIX_PANELS,
+            mosaic.COUNT_PANELS, mosaic.PARTING_PANELS, mosaic.CROSS_PANELS,
+            mosaic.COIN_PANELS, mosaic.TRAIT_PANELS, allele.BLOOD_PANELS,
+            allele.FLOWER_PANELS, allele.YOUNG_PANELS, allele.VIRUS_PANELS,
+            allele.SHIFT_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.SORTED_STEMS, 2: sets.TUBE_STEMS, 3: sets.SECTION_STEMS,
@@ -93,7 +99,11 @@ PANEL_STEMS = {1: sets.SORTED_STEMS, 2: sets.TUBE_STEMS, 3: sets.SECTION_STEMS,
                71: sets.STREAK_STEMS, 72: sets.CATCH_STEMS, 73: sets.SURVIVAL_STEMS,
                74: sets.LOGISTIC_STEMS, 75: sets.LICK_STEMS, 76: sets.EATER_STEMS,
                77: sets.PARTNER_STEMS, 78: sets.BARRIER_STEMS, 79: sets.LEARNING_STEMS,
-               80: sets.MIX_STEMS}
+               80: sets.MIX_STEMS,
+               81: sets.COUNT_STEMS, 82: sets.PARTING_STEMS, 83: sets.CROSS_STEMS,
+               84: sets.COIN_STEMS, 85: sets.TRAIT_STEMS, 86: sets.BLOOD_ALLELE_STEMS,
+               87: sets.FLOWER_STEMS, 88: sets.YOUNG_STEMS, 89: sets.VIRUS_STEMS,
+               90: sets.SHIFT_STEMS}
 
 
 def solver(n):
@@ -416,3 +426,36 @@ def test_the_streak_and_detritus_plates_draw_what_the_solvers_say():
     assert solver(78).FACTS == detritus.BARRIERS
     assert solver(79).FACTS == detritus.LEARNINGS
     assert solver(80).FACTS == detritus.MIXES
+    assert shown(81) == "hidden"  # ข
+    assert shown(82) == "homologs"  # ข
+    assert shown(83) == "first"  # ค
+    assert shown(84) == "both"  # ข
+    assert shown(85) == "free"  # ง
+    assert shown(86) == "hidden"  # ข
+    assert shown(87) == "blend"  # ก
+    assert shown(88) == "parent"  # ง
+    assert shown(89) == "corona"  # ก
+    assert shown(90) == "river"  # ง
+    assert solver(81).paper() == ["ข"]
+    assert solver(82).paper() == ["ข"]
+    assert solver(83).paper() == ["ค"]
+    assert solver(84).paper() == ["ข"]
+    assert solver(85).paper() == ["ง"]
+    assert solver(86).paper() == ["ข"]
+    assert solver(87).paper() == ["ก"]
+    assert solver(88).paper() == ["ง"]
+    assert solver(89).paper() == ["ก"]
+    assert solver(90).paper() == ["ง"]
+
+
+def test_the_mosaic_and_allele_plates_draw_what_the_solvers_say():
+    assert solver(81).FACTS == mosaic.COUNTS
+    assert solver(82).FACTS == mosaic.PARTINGS
+    assert solver(83).FACTS == mosaic.CROSSES
+    assert solver(84).FACTS == mosaic.COINS
+    assert solver(85).FACTS == mosaic.TRAITS
+    assert solver(86).FACTS == allele.BLOOD
+    assert solver(87).FACTS == allele.FLOWERS
+    assert solver(88).FACTS == allele.YOUNG
+    assert solver(89).FACTS == allele.VIRUSES
+    assert solver(90).FACTS == allele.SHIFTS

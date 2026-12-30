@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.rna_is_copied_with_more_slips.procedure",
+      "kind": "procedure",
+      "title": "สารพันธุกรรมของไวรัส",
+      "statement": "โคโรนาไวรัสมี RNA สายเดี่ยวเป็นสารพันธุกรรม การสร้าง RNA มีความผิดพลาดมากกว่าการจำลอง DNA จึงเกิดมิวเทชันบ่อย",
+      "steps": [
+        "ดูสีของสายพันธุกรรม",
+        "นับจำนวนสาย",
+        "ดูเอนไซม์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 89
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q89"
+      ],
+      "note": "Coronaviruses do have some proofreading and change more slowly than influenza."
+    }
+  ]
+}

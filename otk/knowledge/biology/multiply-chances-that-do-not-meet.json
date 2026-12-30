@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.multiply_chances_that_do_not_meet.procedure",
+      "kind": "procedure",
+      "title": "ความน่าจะเป็นของเหตุการณ์อิสระ",
+      "statement": "เหตุการณ์ที่เป็นอิสระต่อกันเกิดพร้อมกันด้วยความน่าจะเป็นเท่ากับผลคูณ เหรียญหนึ่งคู่ออกหัวและก้อยด้วยความน่าจะเป็น 1/2",
+      "steps": [
+        "หาความน่าจะเป็นของคู่แรก",
+        "หาของคู่ที่สอง",
+        "คูณกัน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 84
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q84"
+      ],
+      "note": "Two coins of one kind are not told apart in the picture."
+    }
+  ]
+}

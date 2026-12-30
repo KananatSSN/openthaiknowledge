@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.cross_first_then_self.procedure",
+      "kind": "procedure",
+      "title": "ลำดับการผสมของเมนเดล",
+      "statement": "เมนเดลผสมข้ามระหว่างพันธุ์แท้สองพันธุ์ได้รุ่น F1 แล้วปล่อยให้ F1 ผสมตัวเองได้รุ่น F2 ที่มีอัตราส่วน 3 : 1",
+      "steps": [
+        "ดูจีโนไทป์",
+        "ดูลูกศร",
+        "ระบุรุ่น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 83
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q83"
+      ],
+      "note": "Mendel let pure lines self for some seasons first to be sure they were pure."
+    }
+  ]
+}

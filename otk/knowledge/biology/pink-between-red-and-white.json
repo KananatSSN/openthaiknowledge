@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่นอกเหนือกฎของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.pink_between_red_and_white.procedure",
+      "kind": "procedure",
+      "title": "การข่มไม่สมบูรณ์",
+      "statement": "การข่มไม่สมบูรณ์ให้ลูกเฮเทอโรไซกัสมีลักษณะกึ่งกลางระหว่างพ่อแม่ การข่มร่วมกันแสดงลักษณะของทั้งสองแอลลีลแยกกัน",
+      "steps": [
+        "เทียบลูกกับพ่อแม่",
+        "ดูว่ากึ่งกลางหรือแสดงทั้งคู่",
+        "ระบุแบบการข่ม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 87
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q87"
+      ],
+      "note": "Each cross starts from pure parents."
+    }
+  ]
+}

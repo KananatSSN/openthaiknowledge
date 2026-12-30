@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่นอกเหนือกฎของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.two_looks_times_three_looks.procedure",
+      "kind": "procedure",
+      "title": "ความน่าจะเป็นของสองลักษณะ",
+      "statement": "ลักษณะที่ข่มสมบูรณ์ให้ 2 แบบ (3 : 1) ลักษณะที่ข่มไม่สมบูรณ์ให้ 3 แบบ (1 : 2 : 1) รวมเป็น 6 แบบ และเหมือนพ่อแม่ 3/4 × 1/2 = 3/8",
+      "steps": [
+        "คิดความสูง",
+        "คิดสีดอก",
+        "คูณกัน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 88
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q88"
+      ],
+      "note": "The two gene pairs are taken to part freely."
+    }
+  ]
+}

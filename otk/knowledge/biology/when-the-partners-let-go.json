@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแบ่งเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.when_the_partners_let_go.procedure",
+      "kind": "procedure",
+      "title": "การแยกของโครโมโซมกับกฎเมนเดล",
+      "statement": "กฎการแยกเกิดจากฮอมอโลกัสโครโมโซมแยกจากกันในแอนาเฟส I ของไมโอซิส เช่น เมื่อเซลล์แม่เมกะสปอร์แบ่งเป็นเมกะสปอร์",
+      "steps": [
+        "ดูว่าแท่งมีกี่โครมาทิด",
+        "นับแท่งต่อขั้ว",
+        "ระบุระยะ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 82
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q82"
+      ],
+      "note": "Crossing over is left out."
+    }
+  ]
+}

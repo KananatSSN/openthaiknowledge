@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "วิวัฒนาการของประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.four_roads_to_a_new_allele_share.procedure",
+      "kind": "procedure",
+      "title": "การเปลี่ยนแปลงความถี่แอลลีล",
+      "statement": "ความถี่แอลลีลในประชากรเปลี่ยนได้จากการคัดเลือกโดยธรรมชาติ การถ่ายเทยีน เจเนติกดริฟต์ และมิวเทชัน การแบ่งแยกทางภูมิศาสตร์ทำให้ประชากรเปลี่ยนไปคนละทาง",
+      "steps": [
+        "ดูเหตุการณ์",
+        "ดูว่าใครเหลืออยู่",
+        "ระบุกลไก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 90
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q90"
+      ],
+      "note": "Genotype shares can shift by mating pattern alone without evolution, so ค is weaker than ข."
+    }
+  ]
+}

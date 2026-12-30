@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่นอกเหนือกฎของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.six_ways_to_pair_three_alleles.procedure",
+      "kind": "procedure",
+      "title": "จีโนไทป์หมู่เลือด ABO",
+      "statement": "ยีนหมู่เลือด ABO มีสามแอลลีล จับคู่ได้ 6 จีโนไทป์ เป็นเฮเทอโรไซกัส 3 แบบ (IAIB, IAi, IBi) และฮอมอไซกัส 3 แบบ",
+      "steps": [
+        "อ่านแอลลีลสองแท่ง",
+        "ดูการข่ม",
+        "ระบุหมู่เลือด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 86
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q86"
+      ],
+      "note": "The gene sits near the end of chromosome 9; the bands are schematic."
+    }
+  ]
+}

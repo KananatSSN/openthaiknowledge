@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import mosaic_diagrams as mosaic
+from otk.sets._support import allele_diagrams as allele
 from otk.sets._support import streak_diagrams as streak
 from otk.sets._support import detritus_diagrams as detritus
 from otk.sets._support import sieve_diagrams as sieve
@@ -1023,6 +1025,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (detritus.BARRIER_PANELS, "detritus_pictures:make_snail_barriers"),
     (detritus.LEARNING_PANELS, "detritus_pictures:make_four_learnings"),
     (detritus.MIX_PANELS, "detritus_pictures:make_mixing_or_not"),
+    # cross counts, parting chromosomes, pea crosses, coins and two-trait counts: mosaic_pictures.py
+    (mosaic.COUNT_PANELS, "mosaic_pictures:make_four_cross_counts"),
+    (mosaic.PARTING_PANELS, "mosaic_pictures:make_four_partings"),
+    (mosaic.CROSS_PANELS, "mosaic_pictures:make_four_pea_crosses"),
+    (mosaic.COIN_PANELS, "mosaic_pictures:make_coins_in_pairs"),
+    (mosaic.TRAIT_PANELS, "mosaic_pictures:make_two_trait_counts"),
+    # blood alleles, mixed flowers, tall and pink plants, viruses and shifting alleles: allele_pictures.py
+    (allele.BLOOD_PANELS, "allele_pictures:make_abo_allele_pairs"),
+    (allele.FLOWER_PANELS, "allele_pictures:make_four_mixed_offspring"),
+    (allele.YOUNG_PANELS, "allele_pictures:make_tall_pink_offspring"),
+    (allele.VIRUS_PANELS, "allele_pictures:make_four_virus_kinds"),
+    (allele.SHIFT_PANELS, "allele_pictures:make_four_ways_alleles_shift"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.nine_three_three_one_or_not.procedure",
+      "kind": "procedure",
+      "title": "อัตราส่วนกฎการรวมกลุ่มอย่างอิสระ",
+      "statement": "เมื่อยีนสองคู่รวมกลุ่มอย่างอิสระ YyRr × YyRr ให้ 9 : 3 : 3 : 1 ซึ่งมาจาก (3 : 1) × (3 : 1) แผ่นทึบให้แต่ละสี 1 : 1 จึงไม่ได้อัตราส่วนนี้",
+      "steps": [
+        "คิดทีละลักษณะ",
+        "คูณอัตราส่วน",
+        "เทียบกับกราฟ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 85
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q85"
+      ],
+      "note": "Bars show expected numbers."
+    }
+  ]
+}

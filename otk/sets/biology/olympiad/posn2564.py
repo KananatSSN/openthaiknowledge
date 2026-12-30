@@ -53,6 +53,12 @@ from otk.sets._support.streak_diagrams import (
 from otk.sets._support.detritus_diagrams import (
     BARRIER_PANELS, EATER_PANELS, LEARNING_PANELS, MIX_PANELS, PARTNER_PANELS,
 )
+from otk.sets._support.mosaic_diagrams import (
+    COIN_PANELS, COUNT_PANELS, CROSS_PANELS, PARTING_PANELS, TRAIT_PANELS,
+)
+from otk.sets._support.allele_diagrams import (
+    BLOOD_PANELS, FLOWER_PANELS, SHIFT_PANELS, VIRUS_PANELS, YOUNG_PANELS,
+)
 from otk.sheets.posn2564_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -62,6 +68,7 @@ from otk.sheets.posn2564_biology import (
     q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
     q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
     q71, q72, q73, q74, q75, q76, q77, q78, q79, q80,
+    q81, q82, q83, q84, q85, q86, q87, q88, q89, q90,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1624,3 +1631,193 @@ class MixingOrNot(_Base):
             80, MIX_STEMS[case], spec, q80.solve(case=case, parts=spec.parts),
             "สีบอกว่ามาจากพ่อหรือแม่ เซลล์จากไมโอซิสมีโครโมโซมขนาดละหนึ่งแท่ง",
             "การถ่ายทอดลักษณะทางพันธุกรรม", "ภาพโครโมโซมในเซลล์สี่ภาพ A ถึง D")
+
+
+COUNT_STEMS = {
+    "hidden": "กราฟแสดงจำนวนลูกถั่วลันเตา 400 ต้นตามสีดอกจากการผสมสี่แบบ ภาพใดคือการผสม Pp กับ Pp เมื่อสีม่วงข่มสมบูรณ์",
+    "test": "กราฟแสดงจำนวนลูกถั่วลันเตา 400 ต้นตามสีดอกจากการผสมสี่แบบ ภาพใดคือการผสมทดสอบ Pp กับ pp",
+    "blend": "กราฟแสดงจำนวนลูกถั่วลันเตา 400 ต้นตามสีดอกจากการผสมสี่แบบ ภาพใดคือการผสม Pp กับ Pp เมื่อข่มไม่สมบูรณ์",
+    "pure": "กราฟแสดงจำนวนลูกถั่วลันเตา 400 ต้นตามสีดอกจากการผสมสี่แบบ ภาพใดคือการผสม PP กับ pp เมื่อสีม่วงข่มสมบูรณ์",
+}
+
+
+@question_type("biology.posn2564_q81", display_name={"th": "อัตราส่วนลูกกับกฎการแยก"},
+               level=LEVEL, subject=SUBJECT, topic="พันธุศาสตร์ของเมนเดล")
+class FourCrossCounts(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(COUNT_PANELS), rng.choice(tuple(COUNT_STEMS))
+        return _panel(
+            81, COUNT_STEMS[case], spec, q81.solve(case=case, parts=spec.parts),
+            "เขียนตารางการรวมเซลล์สืบพันธุ์ก่อน แล้วเทียบอัตราส่วนลักษณะ",
+            "พันธุศาสตร์ของเมนเดล", "กราฟจำนวนลูกสี่ภาพ A ถึง D")
+
+
+PARTING_STEMS = {
+    "homologs": "ภาพแสดงการแบ่งเซลล์ของสิ่งมีชีวิตที่มี 2n = 4 ภาพใดฮอมอโลกัสโครโมโซม กำลังแยกจากกันตามกฎการแยก",
+    "sisters": "ภาพแสดงการแบ่งเซลล์ของสิ่งมีชีวิตที่มี 2n = 4 ภาพใดคือแอนาเฟส II",
+    "body": "ภาพแสดงการแบ่งเซลล์ของสิ่งมีชีวิตที่มี 2n = 4 ภาพใดคือแอนาเฟสของไมโทซิส",
+    "pairing": "ภาพแสดงการแบ่งเซลล์ของสิ่งมีชีวิตที่มี 2n = 4 ภาพใดคือเมทาเฟส I ที่ฮอมอโลกัสโครโมโซมเรียงเป็นคู่",
+}
+
+
+@question_type("biology.posn2564_q82", display_name={"th": "การแยกของโครโมโซมกับกฎเมนเดล"},
+               level=LEVEL, subject=SUBJECT, topic="การแบ่งเซลล์")
+class FourPartings(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PARTING_PANELS), rng.choice(tuple(PARTING_STEMS))
+        return _panel(
+            82, PARTING_STEMS[case], spec, q82.solve(case=case, parts=spec.parts),
+            "ดูว่าแต่ละขั้วได้โครโมโซมสองโครมาทิดหรือหนึ่งโครมาทิด และนับจำนวนชุด",
+            "การแบ่งเซลล์", "ภาพการแบ่งเซลล์สี่ภาพ A ถึง D")
+
+
+CROSS_STEMS = {
+    "first": "ภาพแสดงการผสมถั่วลันเตาสี่แบบ P คือดอกสีม่วง p คือดอกสีขาว ภาพใดคือการผสมรุ่น P ของเมนเดล",
+    "second": "ภาพแสดงการผสมถั่วลันเตาสี่แบบ P คือดอกสีม่วง p คือดอกสีขาว ภาพใดคือการผสมที่ให้ลูกรุ่น F2 ของเมนเดล",
+    "test": "ภาพแสดงการผสมถั่วลันเตาสี่แบบ P คือดอกสีม่วง p คือดอกสีขาว ภาพใดคือการผสมทดสอบ",
+    "pure": "ภาพแสดงการผสมถั่วลันเตาสี่แบบ P คือดอกสีม่วง p คือดอกสีขาว ภาพใดให้ลูกดอกสีขาวทุกต้น",
+}
+
+
+@question_type("biology.posn2564_q83", display_name={"th": "ลำดับการผสมของเมนเดล"},
+               level=LEVEL, subject=SUBJECT, topic="พันธุศาสตร์ของเมนเดล")
+class FourPeaCrosses(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CROSS_PANELS), rng.choice(tuple(CROSS_STEMS))
+        return _panel(
+            83, CROSS_STEMS[case], spec, q83.solve(case=case, parts=spec.parts),
+            "ลูกศรวนกลับคือผสมในดอกเดียวกัน ลูกศรข้ามคือผสมข้ามต้น",
+            "พันธุศาสตร์ของเมนเดล", "ภาพการผสมถั่วสี่ภาพ A ถึง D")
+
+
+COIN_STEMS = {
+    "both": "โยนเหรียญ 1 บาท 2 เหรียญ (สีเงิน) และเหรียญ 5 บาท 2 เหรียญ (สีทอง) พร้อมกัน H คือหัว T คือก้อย ภาพใดคือผลที่มีความน่าจะเป็น 0.25",
+    "heads": "โยนเหรียญ 1 บาท 2 เหรียญ (สีเงิน) และเหรียญ 5 บาท 2 เหรียญ (สีทอง) พร้อมกัน H คือหัว T คือก้อย ภาพใดคือผลที่มีความน่าจะเป็น 1/16",
+    "small": "โยนเหรียญ 1 บาท 2 เหรียญ (สีเงิน) และเหรียญ 5 บาท 2 เหรียญ (สีทอง) พร้อมกัน H คือหัว T คือก้อย ภาพใดที่เฉพาะเหรียญ 1 บาทออกทั้งหัวและก้อย",
+    "big": "โยนเหรียญ 1 บาท 2 เหรียญ (สีเงิน) และเหรียญ 5 บาท 2 เหรียญ (สีทอง) พร้อมกัน H คือหัว T คือก้อย ภาพใดที่เฉพาะเหรียญ 5 บาทออกทั้งหัวและก้อย",
+}
+
+
+@question_type("biology.posn2564_q84", display_name={"th": "ความน่าจะเป็นของเหตุการณ์อิสระ"},
+               level=LEVEL, subject=SUBJECT, topic="พันธุศาสตร์ของเมนเดล")
+class CoinsInPairs(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(COIN_PANELS), rng.choice(tuple(COIN_STEMS))
+        return _panel(
+            84, COIN_STEMS[case], spec, q84.solve(case=case, parts=spec.parts),
+            "เหรียญสองเหรียญออกหัวและก้อยอย่างละหนึ่งได้สองทางจากสี่ทาง แล้วคูณกันเพราะเป็นอิสระ",
+            "พันธุศาสตร์ของเมนเดล", "ภาพเหรียญสี่ภาพ A ถึง D")
+
+
+TRAIT_STEMS = {
+    "free": "กราฟแสดงจำนวนเมล็ดถั่วลันเตา 1,600 เมล็ดตามสีและรูปร่างจากการผสมสี่แบบ ภาพใดคือการผสม YyRr กับ YyRr เมื่อยีนรวมกลุ่มอย่างอิสระ",
+    "equal": "กราฟแสดงจำนวนเมล็ดถั่วลันเตา 1,600 เมล็ดตามสีและรูปร่างจากการผสมสี่แบบ ภาพใดคือการผสม YyRr กับ yyrr เมื่อยีนรวมกลุ่มอย่างอิสระ",
+    "half": "กราฟแสดงจำนวนเมล็ดถั่วลันเตา 1,600 เมล็ดตามสีและรูปร่างจากการผสมสี่แบบ ภาพใดคือการผสม YyRr กับ yyRr เมื่อยีนรวมกลุ่มอย่างอิสระ",
+    "tied": "กราฟแสดงจำนวนเมล็ดถั่วลันเตา 1,600 เมล็ดตามสีและรูปร่างจากการผสมสี่แบบ ภาพใดคือยีนสองคู่อยู่ชิดกันบนโครโมโซมเดียวกัน จึงไม่แยกจากกัน",
+}
+
+
+@question_type("biology.posn2564_q85", display_name={"th": "อัตราส่วนกฎการรวมกลุ่มอย่างอิสระ"},
+               level=LEVEL, subject=SUBJECT, topic="พันธุศาสตร์ของเมนเดล")
+class TwoTraitCounts(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TRAIT_PANELS), rng.choice(tuple(TRAIT_STEMS))
+        return _panel(
+            85, TRAIT_STEMS[case], spec, q85.solve(case=case, parts=spec.parts),
+            "แยกคิดทีละลักษณะ แล้วนำอัตราส่วนมาคูณกัน",
+            "พันธุศาสตร์ของเมนเดล", "กราฟจำนวนเมล็ดสี่ภาพ A ถึง D")
+
+
+BLOOD_ALLELE_STEMS = {
+    "hidden": "ภาพแสดงแอลลีลหมู่เลือด ABO บนโครโมโซมคู่หนึ่งของคนสี่คน ภาพใดคือคนหมู่เลือด A ที่เป็นเฮเทอโรไซกัส",
+    "both": "ภาพแสดงแอลลีลหมู่เลือด ABO บนโครโมโซมคู่หนึ่งของคนสี่คน ภาพใดคือคนหมู่เลือด AB",
+    "none": "ภาพแสดงแอลลีลหมู่เลือด ABO บนโครโมโซมคู่หนึ่งของคนสี่คน ภาพใดคือคนหมู่เลือด O",
+    "twin": "ภาพแสดงแอลลีลหมู่เลือด ABO บนโครโมโซมคู่หนึ่งของคนสี่คน ภาพใดคือคนหมู่เลือด B",
+}
+
+
+@question_type("biology.posn2564_q86", display_name={"th": "จีโนไทป์หมู่เลือด ABO"},
+               level=LEVEL, subject=SUBJECT, topic="ลักษณะที่นอกเหนือกฎของเมนเดล")
+class AboAllelePairs(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BLOOD_PANELS), rng.choice(tuple(BLOOD_ALLELE_STEMS))
+        return _panel(
+            86, BLOOD_ALLELE_STEMS[case], spec, q86.solve(case=case, parts=spec.parts),
+            "แอลลีล IA และ IB ข่มร่วมกัน และต่างข่มแอลลีล i",
+            "ลักษณะที่นอกเหนือกฎของเมนเดล", "ภาพโครโมโซมสี่คู่ A ถึง D")
+
+
+FLOWER_STEMS = {
+    "blend": "ภาพแสดงพ่อแม่และลูกรุ่นแรกของดอกไม้สี่ชนิด ภาพใดเป็นการข่มไม่สมบูรณ์",
+    "cover": "ภาพแสดงพ่อแม่และลูกรุ่นแรกของดอกไม้สี่ชนิด ภาพใดเป็นการข่มสมบูรณ์",
+    "patch": "ภาพแสดงพ่อแม่และลูกรุ่นแรกของดอกไม้สี่ชนิด ภาพใดเป็นการข่มร่วมกัน",
+    "team": "ภาพแสดงพ่อแม่และลูกรุ่นแรกของดอกไม้สี่ชนิด ภาพใดลักษณะลูกเกิดจากยีนสองคู่ที่ทำงานร่วมกัน",
+}
+
+
+@question_type("biology.posn2564_q87", display_name={"th": "การข่มไม่สมบูรณ์"},
+               level=LEVEL, subject=SUBJECT, topic="ลักษณะที่นอกเหนือกฎของเมนเดล")
+class FourMixedOffspring(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FLOWER_PANELS), rng.choice(tuple(FLOWER_STEMS))
+        return _panel(
+            87, FLOWER_STEMS[case], spec, q87.solve(case=case, parts=spec.parts),
+            "ข่มไม่สมบูรณ์ลูกมีลักษณะกึ่งกลาง ข่มร่วมกันลูกแสดงทั้งสองลักษณะ",
+            "ลักษณะที่นอกเหนือกฎของเมนเดล", "ภาพการผสมดอกไม้สี่ภาพ A ถึง D")
+
+
+YOUNG_STEMS = {
+    "parent": "ผสมพืช TtRr กับ TtRr T ต้นสูงข่มต้นเตี้ยสมบูรณ์ ส่วน Rr ดอกสีชมพูเพราะข่มไม่สมบูรณ์ ภาพใดคือลูกที่มีความน่าจะเป็น 0.375",
+    "red": "ผสมพืช TtRr กับ TtRr T ต้นสูงข่มต้นเตี้ยสมบูรณ์ ส่วน Rr ดอกสีชมพูเพราะข่มไม่สมบูรณ์ ภาพใดคือลูกที่มีความน่าจะเป็น 3/16",
+    "shortpink": "ผสมพืช TtRr กับ TtRr T ต้นสูงข่มต้นเตี้ยสมบูรณ์ ส่วน Rr ดอกสีชมพูเพราะข่มไม่สมบูรณ์ ภาพใดคือลูกที่มีความน่าจะเป็น 1/8",
+    "rare": "ผสมพืช TtRr กับ TtRr T ต้นสูงข่มต้นเตี้ยสมบูรณ์ ส่วน Rr ดอกสีชมพูเพราะข่มไม่สมบูรณ์ ภาพใดคือลูกที่มีความน่าจะเป็น 1/16",
+}
+
+
+@question_type("biology.posn2564_q88", display_name={"th": "ความน่าจะเป็นของสองลักษณะ"},
+               level=LEVEL, subject=SUBJECT, topic="ลักษณะที่นอกเหนือกฎของเมนเดล")
+class TallPinkOffspring(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(YOUNG_PANELS), rng.choice(tuple(YOUNG_STEMS))
+        return _panel(
+            88, YOUNG_STEMS[case], spec, q88.solve(case=case, parts=spec.parts),
+            "ต้นสูงต่อต้นเตี้ยเป็น 3 : 1 ดอกแดงต่อชมพูต่อขาวเป็น 1 : 2 : 1 แล้วคูณกัน",
+            "ลักษณะที่นอกเหนือกฎของเมนเดล", "ภาพต้นไม้สี่ต้น A ถึง D")
+
+
+VIRUS_STEMS = {
+    "corona": "ภาพแสดงไวรัสสี่ชนิดและสารพันธุกรรมภายใน ภาพใดคือโคโรนาไวรัสที่มี RNA หนึ่งสาย",
+    "flu": "ภาพแสดงไวรัสสี่ชนิดและสารพันธุกรรมภายใน ภาพใดคือไวรัสไข้หวัดใหญ่ที่มี RNA แปดท่อน",
+    "phage": "ภาพแสดงไวรัสสี่ชนิดและสารพันธุกรรมภายใน ภาพใดคือไวรัสที่มี DNA เป็นสารพันธุกรรม",
+    "hiv": "ภาพแสดงไวรัสสี่ชนิดและสารพันธุกรรมภายใน ภาพใดคือ HIV ที่มีเอนไซม์สร้าง DNA จาก RNA",
+}
+
+
+@question_type("biology.posn2564_q89", display_name={"th": "สารพันธุกรรมของไวรัส"},
+               level=LEVEL, subject=SUBJECT, topic="สารพันธุกรรม")
+class FourVirusKinds(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(VIRUS_PANELS), rng.choice(tuple(VIRUS_STEMS))
+        return _panel(
+            89, VIRUS_STEMS[case], spec, q89.solve(case=case, parts=spec.parts),
+            "สีส้มคือ RNA สีน้ำเงินคือ DNA นับจำนวนสายและหาเอนไซม์",
+            "สารพันธุกรรม", "ภาพไวรัสสี่ชนิด A ถึง D")
+
+
+SHIFT_STEMS = {
+    "river": "ภาพแสดงเหตุการณ์สี่แบบ ที่เปลี่ยนความถี่แอลลีลในประชากรแมลง ภาพใดคือการแบ่งแยกทางภูมิศาสตร์",
+    "bird": "ภาพแสดงเหตุการณ์สี่แบบ ที่เปลี่ยนความถี่แอลลีลในประชากรแมลง ภาพใดคือการคัดเลือกโดยธรรมชาติ",
+    "newcomer": "ภาพแสดงเหตุการณ์สี่แบบ ที่เปลี่ยนความถี่แอลลีลในประชากรแมลง ภาพใดคือการถ่ายเทยีนระหว่างประชากร",
+    "crash": "ภาพแสดงเหตุการณ์สี่แบบ ที่เปลี่ยนความถี่แอลลีลในประชากรแมลง ภาพใดคือปรากฏการณ์คอขวดที่เกิดโดยบังเอิญ",
+}
+
+
+@question_type("biology.posn2564_q90", display_name={"th": "การเปลี่ยนแปลงความถี่แอลลีล"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการของประชากร")
+class FourWaysAllelesShift(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SHIFT_PANELS), rng.choice(tuple(SHIFT_STEMS))
+        return _panel(
+            90, SHIFT_STEMS[case], spec, q90.solve(case=case, parts=spec.parts),
+            "ถามว่าใครรอดเพราะลักษณะ ใครรอดเพราะบังเอิญ และมีการเดินทางหรือสิ่งกีดขวางหรือไม่",
+            "วิวัฒนาการของประชากร", "ภาพประชากรแมลงสี่ภาพ A ถึง D")
