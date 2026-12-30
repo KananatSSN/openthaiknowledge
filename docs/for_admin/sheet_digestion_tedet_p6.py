@@ -74,6 +74,39 @@ OWN = {
         entrance.composite-squares-area entrance.inequality-bounds entrance.figure-pattern-count
         entrance.stacked-blocks-volume entrance.figure-pattern-count entrance.range-count-multiples
         entrance.pigeonhole-basic entrance.count-triangles-figure''',
+    '2560': '''
+        entrance.overlap-outline entrance.ceiling-division-units entrance.order-of-operations-nested
+        entrance.range-count-multiples entrance.percent-change-count entrance.solid-lines-planes
+        entrance.compass-arc-centres entrance.composite-squares-area entrance.rate-over-time
+        entrance.stacked-blocks-volume entrance.digit-condition-casework entrance.lcm-meeting-time
+        entrance.solid-net-folding entrance.wire-shapes-perimeter entrance.mirror-completed-figure
+        entrance.triangle-angle-sum entrance.paper-folding entrance.counting-arrangements
+        entrance.angle-sum-straight-line entrance.counting-arrangements entrance.table-reading
+        entrance.queue-position-count entrance.row-pattern-position entrance.count-squares-figure
+        entrance.small-integer-system primary5.find-percent-from-part entrance.mean-total-parts
+        entrance.tile-shape-enumeration entrance.logic-deduction entrance.inequality-bounds''',
+    '2561': '''
+        entrance.angle-sum-straight-line entrance.square-rectangle-area entrance.compass-arc-centres
+        entrance.shape-names-sides entrance.tile-shape-enumeration entrance.markup-then-discount
+        entrance.fraction-of-whole-equation entrance.triangle-angle-sum entrance.solid-net-folding
+        entrance.paper-folding entrance.units-digit-power entrance.gcd-spacing entrance.defined-operation
+        entrance.work-rate-people entrance.stacked-blocks-volume entrance.inequality-bounds
+        entrance.solid-net-folding entrance.gcd-spacing entrance.wire-shapes-perimeter
+        entrance.composite-squares-area entrance.telescoping-product entrance.fraction-of-whole-equation
+        entrance.cryptarithm-digits entrance.polygon-diagonals-angle-sum entrance.remainder-conditions
+        entrance.views-surface-area entrance.digit-triple-count entrance.chart-two-series entrance.logic-deduction
+        entrance.weight-relations''',
+    '2562 All Thailand': '''
+        entrance.compass-arc-centres entrance.stacked-blocks-volume entrance.composite-squares-area
+        entrance.angle-sum-straight-line entrance.lcm-meeting-time entrance.stacked-blocks-volume
+        entrance.range-count-multiples entrance.work-rate-people entrance.wire-shapes-perimeter
+        entrance.digit-condition-casework entrance.cryptarithm-digits entrance.composite-squares-area
+        entrance.fraction-of-remainder entrance.unit-length-counting entrance.clock-hands
+        entrance.solve-linear-equation entrance.table-reading entrance.figure-pattern-count
+        entrance.chart-two-series entrance.unit-length-counting finance.compound
+        entrance.polygon-diagonals-angle-sum entrance.fraction-of-whole-equation entrance.count-triangles-figure
+        entrance.gcd-spacing entrance.parallel-tasks-time entrance.arithmetic-table-entry
+        entrance.shortest-route-network entrance.program-flow-steps entrance.program-flow-steps''',
 }
 
 if __name__ == '__main__':

@@ -4555,8 +4555,8 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - No paper prints its answers, so the answers rest on the solver and its independent check. Items whose wording or figure leaves room are read as the notes in `sheet.json` say (2557/26 and 29, 2558/17, 2559/14 and 26, All Star 2562/27 and 29, 2568/17, 19 and 30).
 - Knowledge: `sheet_digestion_tedet_p5.py` (claims) and `sheet_digestion_tedet_p5_sheets.py` (`sheet.json`).
 
-### TEDET ป.6, `secondary-3/` (6 papers; 179 questions, all green)
+### TEDET ป.6, `secondary-3/` (9 papers; 269 questions, all green)
 
-- The papers of 2557 (`tedet22087_math`), 2558 (`tedet22088_math`), 2559 (`tedet22089_math`), the All Star round of 2562 (`tedet2737_math`), 2568 (`tedet22098_math`) and 2569 (`tedet2721_math`), 30 items each except 2557, whose item 30 the committee withdrew (the paper prints only a note): fill-in with whole numbers of at most three digits, and some items with five options.
-- No paper prints its answers, so the answers rest on the solver and its independent check. Items whose wording or figure leaves room are read as the notes in `sheet.json` say (2557/14 and 20, 2559/15 and 30, All Star 2562/5, 18, 20, 22 and 24, 2568/28).
+- The papers of 2557 (`tedet22087_math`), 2558 (`tedet22088_math`), 2559 (`tedet22089_math`), the All Star round of 2562 (`tedet2737_math`), 2568 (`tedet22098_math`), 2569 (`tedet2721_math`), 2560 (`tedet10545_math`), 2561 (`tedet9875_math`) and the All Thailand round of 2562 (`tedet9548_math`), 30 items each except 2557, whose item 30 the committee withdrew (the paper prints only a note): fill-in with whole numbers of at most three digits, and some items with five options.
+- No paper prints its answers, so the answers rest on the solver and its independent check. Items whose wording or figure leaves room are read as the notes in `sheet.json` say (2557/14 and 20, 2559/15 and 30, All Star 2562/5, 18, 20, 22 and 24, 2568/28, 2560/4, 15 and 24, 2561/5, 12 and 23, All Thailand 2562/5 and 26).
 - Knowledge: `sheet_digestion_tedet_p6.py` (claims) and `sheet_digestion_tedet_p6_sheets.py` (`sheet.json`).
