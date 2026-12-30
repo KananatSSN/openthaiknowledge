@@ -4450,9 +4450,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - `23528` (exponentials and logarithms, 92 items) and `23529` (sets, 44 items) sort PAT 1 questions by topic and have no answers. Their sheets `pat1_23528_math` (8) and `pat1_23529_math` (4) hold only the items of sittings that are not in the bank as papers: the trial test of October 2551, and 2564 and 2565. Item 91 of `23528` is left out because it needs the fare of "company A" from an earlier question that the file does not give. Claims: `sheet_digestion_pat1_topics.py`.
 - Knowledge: `sheet_digestion_samakhom_books.py` (claims) and `sheet_digestion_samakhom_books_sheets.py` (`sheet.json`); no new units or sets.
 
-### Thailand Mathematics Contest (TMC) ม.5, `secondary-5/` (`8058`, `8042`, `8050`; 90 questions, all green)
+### Thailand Mathematics Contest (TMC) ม.5, `secondary-5/` (8 papers; 240 questions, all green)
 
 - The contests of academic years 2553 (`tmc8058_math`), 2554 (`tmc8042_math`) and 2555 (`tmc8050_math`), 30 items each: 24 with five options and 6 fill-in. The file names carry the calendar year of the contest, one later than the academic year.
-- The files have no answers, so every answer rests on the solver and its independent check.
+- Later contests: 2563 (`tmc7982_math`), 2564 (`tmc8002_math`), 2565 (`tmc7992_math`), 2566 (`tmc8012_math`) and 2568 (`tmc8032_math`).
+- Only 2564 and 2568 print a key; elsewhere every answer rests on the solver and its independent check. The solvers disagree with the key on three items: 5 and 20 of 2564 and 9 of 2568 (reasons in the sheet notes).
+- No option is right in item 24 of 2563 (15 polynomials) and item 5 of 2564 ({0}).
 - Three items of 2554 need a reading, given in the sheet notes: item 5 (the zero vector is perpendicular to every vector), item 24 (`a` and `b` from all ten digits) and item 30 (cubes that differ after turning: 230). The data of item 22 of 2555 cannot occur with whole numbers.
 - Knowledge: `sheet_digestion_tmc_m5.py` (claims) and `sheet_digestion_tmc_m5_sheets.py` (`sheet.json`); one new unit, `math.entrance.degree-sum-parity`, with no problem set yet.

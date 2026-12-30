@@ -45,6 +45,44 @@ OWN = {
         series.telescoping real.factoring complex.polar-roots complex.conjugate-root counting.adjacency stats.transform-sums
         linear.word-inequality entrance.divisor-count-formula counting.binomial-theorem trig.unit-circle-values
         entrance.distinct-prime-factors vector.dot-angle set.extremal entrance.fibonacci-like-sum''',
+    (8, 2563): '''
+        log.mixed-bases series.telescoping+log.basics trig.inverse-compose vector.dot-angle complex.arithmetic
+        counting.adjacency matrix.det-properties trig.unit-circle-values vector.identities counting.permutation
+        matrix.adjugate sequence.arithmetic log.inequality log.inequality+entrance.coordinate-region-area trig.product-sum
+        log.equation-advanced conic.standard-forms+probability.ordered-pairs trig.equation-count
+        function.composition-inverse+function.domain-range complex.polar-roots complex.polynomial-solve+probability.draw-together
+        log.mixed-bases trig.cosine-rule complex.conjugate-root sequence.patterns sequence.patterns sequence.patterns
+        radical.simplify entrance.integer-part-division entrance.integer-part-division''',
+    (9, 2564): '''
+        log.basics log.basics matrix.arithmetic log.basics vector.dot-angle complex.arithmetic matrix.arithmetic
+        function.domain-range matrix.adjugate trig.sum-double-formulas power.laws+series.telescoping complex.modulus-rules
+        trig.sum-double-formulas log.inequality trig.identity-reduce vector.cross-product counting.permutation
+        probability.union complex.polynomial-solve complex.polar-roots trig.product-sum vector.dot-angle+probability.classical
+        complex.modulus-rules trig.inverse-compose function.piecewise function.piecewise function.piecewise
+        function.piecewise+function.composition-inverse function.piecewise+function.composition-inverse
+        function.piecewise+function.composition-inverse''',
+    (10, 2565): '''
+        log.basics log.basics trig.reduction vector.dot-angle counting.addition-cases matrix.arithmetic
+        function.domain-range log.basics complex.modulus-rules vector.dot-angle complex.polynomial-solve log.basics log.basics
+        sequence.patterns sequence.geometric+sequence.arithmetic trig.cosine-rule vector.identities log.equation-advanced
+        function.exponential-models function.exponential-models trig.unit-circle-values trig.unit-circle-values
+        complex.modulus-rules probability.draw-together sequence.patterns matrix.arithmetic poly.division-algorithm
+        function.exponential-models+abs.piecewise-equation trig.reduction entrance.number-base-codes''',
+    (11, 2566): '''
+        log.basics log.basics trig.unit-circle-values vector.points counting.adjacency matrix.det-properties
+        power.laws trig.identity-reduce complex.modulus-rules complex.arithmetic function.transformations trig.inverse-compose
+        log.inequality radical.equations sequence.arithmetic vector.triple-product function.composition-inverse
+        matrix.adjugate complex.modulus-rules+conic.focal-definition vector.basics+trig.sum-double-formulas
+        trig.inverse-compose complex.powers-of-i trig.unit-circle-values random.binomial complex.modulus-rules
+        complex.polynomial-solve trig.sum-double-formulas sequence.arithmetic expeq.advanced probability.draw-together''',
+    (13, 2568): '''
+        radical.simplify power.laws entrance.distinct-prime-factors sequence.arithmetic+real.remainders
+        matrix.det-properties vector.identities log.mixed-bases trig.unit-circle-values trig.inverse-compose
+        trig.unit-circle-values complex.polar-roots vector.cross-product radical.equations function.graph-inequality
+        trig.reduction counting.combination probability.sequential-no-replacement linear.word-inequality
+        log.basics+quad.roots-coefficients real.factoring sequence.patterns sequence.arithmetic matrix.matrix-equation
+        complex.modulus-rules vector.identities counting.stars-bars line.slope-equation function.piecewise
+        complex.polynomial-solve sequence.patterns''',
 }
 
 if __name__ == '__main__':
