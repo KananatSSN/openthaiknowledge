@@ -114,6 +114,18 @@ NEW = {
             'sources': [],
             'covered_by': [],
         },
+        {
+            'id': 'math.entrance.wrapped-thread-sectors',
+            'kind': 'concept',
+            'title': 'พื้นที่ที่ด้ายตึงกวาดเมื่อพันรอบรูปหลายเหลี่ยม',
+            'statement': 'เมื่อพันด้ายตึงรอบรูปหลายเหลี่ยมด้านเท่ามุมเท่า ด้ายกวาดเป็นเซกเตอร์ที่มีมุมเท่ากับมุมภายนอก และรัศมีลดลงเท่ากับความยาวด้านทุกครั้งที่ผ่านจุดยอด',
+            'steps': [
+                'เขียนรัศมีของแต่ละเซกเตอร์โดยลบความยาวด้านทีละด้านจนด้ายหมด',
+                'รวมพื้นที่เซกเตอร์ทุกรูปที่มีมุมเท่ากับ 360° หารด้วยจำนวนด้าน',
+            ],
+            'sources': [],
+            'covered_by': [],
+        },
     ],
 }
 
@@ -227,6 +239,50 @@ OWN = {
         entrance.pie-angle-share entrance.wire-shapes-perimeter entrance.line-through-point
         entrance.rolling-polygon-path entrance.pythagoras-figures entrance.least-total-distance
         entrance.mirror-reflection-unfolding''',
+    '2566': '''
+        entrance.roots-arithmetic entrance.polyhedron-euler-count entrance.line-through-point
+        entrance.repeating-decimal-fraction entrance.percent-categories entrance.pythagoras-figures
+        entrance.ratio-power-relations entrance.arc-perimeter entrance.triangle-angle-sum
+        entrance.polynomial-operations entrance.rational-conditions entrance.repeating-decimal-fraction
+        entrance.compound-deposits entrance.table-reading entrance.mean-total-parts entrance.prism-net
+        entrance.fraction-of-remainder entrance.exponent-laws-m2 entrance.rational-conditions
+        entrance.count-squares-figure entrance.transformations-coordinates entrance.exponent-laws-m2
+        entrance.paper-folding entrance.views-surface-area entrance.geometric-sum-closed-form
+        entrance.constrained-extremum entrance.shaded-area-circles entrance.mirror-reflection-unfolding
+        entrance.pythagoras-figures entrance.mirror-reflection-unfolding''',
+    '2567': '''
+        entrance.roots-arithmetic entrance.pythagoras-figures entrance.percent-categories
+        entrance.solve-linear-equation entrance.exponent-laws-m2 entrance.rational-conditions
+        entrance.group-ratio-equation entrance.ratio-power-relations entrance.repeating-decimal-fraction
+        entrance.pythagoras-figures entrance.repeating-decimal-fraction entrance.painted-cube-faces
+        entrance.volume-proportion-materials entrance.percent-categories entrance.gcd-spacing
+        entrance.periodic-schedule-total entrance.transformations-coordinates entrance.box-surface-from-relations
+        entrance.program-flow-steps entrance.difference-of-squares-count entrance.figure-pattern-count
+        entrance.percent-categories entrance.pipe-fill-rates entrance.right-triangle-two-heights
+        entrance.line-through-point entrance.views-surface-area entrance.pyramid-plane-sections
+        entrance.water-level-graph entrance.arc-perimeter entrance.wrapped-thread-sectors''',
+    '2568': '''
+        entrance.solve-linear-equation entrance.transformations-coordinates entrance.figure-pattern-count
+        entrance.repeating-decimal-fraction entrance.legs-count-equation entrance.exponent-laws-m2
+        entrance.pythagoras-figures entrance.linear-variation-statements entrance.rational-conditions
+        entrance.powers-evaluate entrance.exponent-laws-m2 entrance.transformations-coordinates
+        entrance.table-reading entrance.pie-angle-share entrance.composite-solid-surface entrance.hollow-cylinder
+        entrance.fraction-of-whole-equation entrance.parallel-angle-chase entrance.mirror-reflection-unfolding
+        entrance.coordinate-region-area entrance.repeating-decimal-fraction entrance.percent-after-adding
+        entrance.line-through-point entrance.linear-cost-model entrance.pyramid-plane-sections
+        entrance.tank-volume-fraction entrance.composite-solid-surface entrance.figure-pattern-count
+        entrance.pythagoras-figures entrance.mirror-reflection-unfolding''',
+    '2569': '''
+        entrance.repeating-decimal-fraction entrance.pythagoras-figures entrance.roots-arithmetic
+        preolympiad.cylinder-volume entrance.rate-over-time entrance.multi-step-money entrance.table-reading
+        entrance.arithmetic-pattern-term entrance.rational-conditions entrance.percent-categories
+        entrance.exponent-laws-m2 entrance.coordinate-region-area entrance.transformations-coordinates
+        entrance.fraction-change-system preolympiad.cylinder-volume entrance.table-reading
+        entrance.repeating-decimal-fraction entrance.radical-simplify-solve entrance.arithmetic-sum
+        entrance.rate-over-time entrance.successive-percent-increase entrance.whole-from-percent
+        entrance.repeating-decimal-fraction entrance.tilted-cylinder-half entrance.rational-conditions
+        entrance.triangle-area-ratio entrance.percent-categories entrance.tiling-recurrence-count
+        entrance.composite-solid-volume entrance.lcm-meeting-time''',
 }
 
 if __name__ == '__main__':

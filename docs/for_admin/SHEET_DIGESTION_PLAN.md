@@ -4518,9 +4518,9 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - `2638`, `2640`, `2654`, `2660`, `2662` and `2664` carry `.3` in the file name but are papers of ป.3.
 - Knowledge: `sheet_digestion_tedet_m3.py` (claims) and `sheet_digestion_tedet_m3_sheets.py` (`sheet.json`).
 
-### TEDET ม.2, `secondary-2/` and `secondary-3/` (10 papers; 300 questions, all green)
+### TEDET ม.2, `secondary-2/` and `secondary-3/` (14 papers; 420 questions, all green)
 
-- The papers of 2557 (`tedet2579_math`), 2558 (`tedet2577_math`), 2559 (`tedet2575_math`), 2560 (`tedet11009_math`), 2561 (`tedet9445_math`), 2562 (`tedet2571_math` for the All Star round and `tedet10824_math`), 2563 (`tedet11098_math`), 2564 (`tedet10639_math`) and 2565 (`tedet9948_math`), 30 items each: fill-in with whole numbers of at most three digits, and from 2558 on some items with five options. Transcribed by hand from the page images.
-- No paper prints its answers, so the answers rest on the solver and its independent check. Items whose wording or figure leaves room are read as the notes in `sheet.json` say (2559/21, 2560/9 and 2560/23; All Star 2562/10, 19 and 29; 2563/4 and 24; 2565/12).
+- The papers of 2557 (`tedet2579_math`), 2558 (`tedet2577_math`), 2559 (`tedet2575_math`), 2560 (`tedet11009_math`), 2561 (`tedet9445_math`), 2562 (`tedet2571_math` for the All Star round and `tedet10824_math`), 2563 (`tedet11098_math`), 2564 (`tedet10639_math`), 2565 (`tedet9948_math`), 2566 (`tedet10385_math`), 2567 (`tedet9756_math`), 2568 (`tedet2557_math`) and 2569 (`tedet2555_math`), 30 items each: fill-in with whole numbers of at most three digits, and from 2558 on some items with five options. Transcribed by hand from the page images.
+- No paper prints its answers, so the answers rest on the solver and its independent check. Items whose wording or figure leaves room are read as the notes in `sheet.json` say (2559/21, 2560/9 and 2560/23; All Star 2562/10, 19 and 29; 2563/4 and 24; 2565/12; 2566/20; 2567/3 and 25; 2568/12).
 - `2609` to `2636` in `secondary-3/` carry `.2` in the file name; `2636` is a paper of ป.2, so check the others before digesting them.
 - Knowledge: `sheet_digestion_tedet_m2.py` (claims) and `sheet_digestion_tedet_m2_sheets.py` (`sheet.json`).
