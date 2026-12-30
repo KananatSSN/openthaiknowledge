@@ -4475,9 +4475,9 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Six items of 2553 are flawed as printed; the sheet notes say how each is answered. Items 2, 12 and 21 have two right options, item 17 has none (32 printed for 16), item 27 has a gcd condition that does not fit the simplest root, and the conditions of item 30 contradict each other.
 - Knowledge: `sheet_digestion_tmc_m3.py` (claims and three new units: the pigeonhole principle, the subtraction game, powers of two as measures) and `sheet_digestion_tmc_m3_sheets.py` (`sheet.json`).
 
-### Thailand Mathematics Contest (TMC) ม.2, `secondary-2/` (`8055`, `8039`, `8047`, `7979`; 120 questions, all green)
+### Thailand Mathematics Contest (TMC) ม.2, `secondary-2/` (8 papers; 240 questions, all green)
 
-- The contests of academic years 2553 (`tmc8055_math`), 2554 (`tmc8039_math`), 2555 (`tmc8047_math`) and 2563 (`tmc7979_math`), 30 items each: 24 with five options and 6 fill-in.
-- The files have no answers, so every answer rests on the solver and its independent check.
+- The contests of academic years 2553–2555 (`tmc8055_math`, `tmc8039_math`, `tmc8047_math`), 2563–2566 (`tmc7979_math`, `tmc7999_math`, `tmc7989_math`, `tmc8009_math`) and 2568 (`tmc8029_math`), 30 items each: 24 with five options and 6 fill-in.
+- Only 2564 and 2568 have a key. It is wrong for item 4 of 2564 and items 4, 19 and 29 of 2568; the sheet notes give the reasons. In the other papers every answer rests on the solver and its independent check.
 - Flawed items of 2553: two options of item 6 say the same, item 18 has no right option, item 23 needs a fourth term that is not given, and the conditions of item 30 contradict each other. The sheet notes say how each is answered.
 - Knowledge: `sheet_digestion_tmc_m2.py` (claims) and `sheet_digestion_tmc_m2_sheets.py` (`sheet.json`).
