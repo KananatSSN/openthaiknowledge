@@ -9,6 +9,30 @@ from sheet_digestion_pat1_wave1 import apply
 NEW = {
     'entrance-geometry': [
         {
+            'id': 'math.entrance.tilted-cylinder-half',
+            'kind': 'concept',
+            'title': 'น้ำในทรงกระบอกที่เอียงจนผิวน้ำผ่านขอบปากและขอบก้น',
+            'statement': 'เมื่อเอียงทรงกระบอกจนผิวน้ำผ่านขอบปากด้านหนึ่งและขอบก้นด้านตรงข้าม ปริมาตรน้ำเป็นครึ่งหนึ่งของความจุ เพราะผิวน้ำแบ่งทรงกระบอกเป็นสองส่วนที่เท่ากันทุกประการ',
+            'steps': [
+                'เขียนปริมาตรน้ำเป็น ½ × π × r² × h',
+                'ให้เท่ากับปริมาตรน้ำที่ทราบ แล้วหาค่าที่ต้องการ',
+            ],
+            'sources': [],
+            'covered_by': [],
+        },
+        {
+            'id': 'math.entrance.sphere-in-cylinder-ratio',
+            'kind': 'concept',
+            'title': 'ทรงกลมที่บรรจุพอดีในทรงกระบอก มีปริมาตรเป็น 2/3 ของทรงกระบอก',
+            'statement': 'ถ้าทรงกลมรัศมี r บรรจุพอดีในทรงกระบอกรัศมี r สูง 2r ปริมาตรทรงกลมต่อทรงกระบอกเป็น 2 : 3 และพื้นที่ผิวทรงกลม 4πr² เท่ากับพื้นที่ผิวข้างของทรงกระบอก',
+            'steps': [
+                'เขียนความสูงของทรงกระบอกเป็น 2r ต่อทรงกลมหนึ่งลูก',
+                'เทียบ (4/3)πr³ กับ 2πr³ หรือใช้พื้นที่ผิว 4πr²',
+            ],
+            'sources': [],
+            'covered_by': [],
+        },
+        {
             'id': 'math.entrance.centroid-area-ratios',
             'kind': 'concept',
             'title': 'พื้นที่และระยะที่เกิดจากจุดเซนทรอยด์',
@@ -204,6 +228,61 @@ OWN = {
         entrance.pouring-shares entrance.painted-cube-faces entrance.figure-pattern-count
         entrance.moving-stairs-speed entrance.board-move-count entrance.inverse-variation
         secondary3.quadratic-number-relations''',
+    '2561': '''
+        entrance.similar-right-triangles-parallel preolympiad.special-products entrance.trapezoid-midline
+        radical.simplify entrance.hollow-cylinder entrance.rational-conditions entrance.coordinate-region-area
+        entrance.map-colouring entrance.difference-of-squares-count entrance.shaded-area-circles
+        entrance.parabola-parameters entrance.data-conditions-statistics entrance.similar-right-triangles-parallel
+        entrance.mean-median-mode-conditions entrance.small-integer-system radical.simplify
+        entrance.count-triangles-figure entrance.moving-points-distance entrance.cone-from-sector
+        entrance.similar-triangles-ratio quad.discriminant entrance.recast-volume-count
+        entrance.constrained-extremum entrance.compare-radicals-infinite-nest entrance.integer-statements
+        entrance.incircle-right-triangle stats.transform-sums entrance.centroid-area-ratios
+        entrance.square-rectangle-area entrance.always-positive-quadratic''',
+    '2562 All Star': '''
+        entrance.roots-arithmetic entrance.paper-folding entrance.exponent-laws-compare
+        entrance.tilted-cylinder-half entrance.quadratic-substitution-equation entrance.chord-angle-chase
+        entrance.similar-triangles-ratio entrance.constrained-extremum entrance.dilution
+        entrance.integer-bounds-inequalities entrance.cost-profit-ratio entrance.sphere-in-cylinder-ratio
+        entrance.rate-over-time preolympiad.special-products secondary3.root-relations entrance.table-reading
+        secondary3.quadratic-geometric-dimension entrance.linear-cost-model entrance.divisor-count-formula
+        entrance.map-colouring entrance.paper-folding entrance.parabola-from-vertex-point
+        entrance.composite-squares-area entrance.similar-right-triangles-parallel entrance.inverse-variation
+        probability.draw-together entrance.factor-product-extremes entrance.trapezoid-midline
+        entrance.ceiling-division-units entrance.stacked-blocks-volume''',
+    '2562': '''
+        entrance.pyramid-lateral-area entrance.sphere-in-cylinder-ratio quad.discriminant
+        entrance.perpendicular-lines-intercepts entrance.transformations-coordinates entrance.recast-volume-count
+        preolympiad.line-intercepts entrance.parabola-parameters entrance.mean-median-mode-conditions
+        secondary3.root-relations secondary3.sphere-surface entrance.water-level-graph
+        entrance.composite-solid-volume entrance.tank-volume-fraction entrance.quadratic-profit-max
+        entrance.cone-from-sector entrance.pythagoras-figures entrance.similar-right-triangles-parallel
+        entrance.parallel-angle-chase entrance.geometric-sum-closed-form entrance.similar-right-triangles-parallel
+        entrance.constrained-extremum entrance.factor-product-extremes entrance.centroid-area-ratios
+        entrance.mirror-reflection-unfolding quad.discriminant entrance.sum-of-squares-zero
+        entrance.line-through-point quad.discriminant entrance.factor-quadratic-conditions''',
+    '2563': '''
+        secondary3.quadratic-geometric-dimension preolympiad.special-products entrance.line-through-point
+        secondary3.exact-linear-system entrance.parabola-from-vertex-point secondary3.quadratic-geometric-dimension
+        entrance.chart-two-series entrance.pythagoras-figures entrance.rotation-point-triangle
+        entrance.mean-adjust-total entrance.rotation-point-triangle entrance.factor-theorem-conditions
+        entrance.chart-two-series entrance.stem-leaf-median entrance.ceiling-division-units
+        entrance.markup-then-discount entrance.congruence-reasoning radical.simplify
+        entrance.integer-and-fractional-part entrance.similar-right-triangles-parallel entrance.parabola-parameters
+        entrance.quadratic-profit-max entrance.consecutive-product-plus-one entrance.integer-fraction-pairs
+        entrance.triangle-area-ratio entrance.triangle-angle-sum entrance.paper-folding entrance.mean-adjust-total
+        entrance.integer-and-fractional-part entrance.integer-statements''',
+    '2564': '''
+        entrance.parallel-angle-chase entrance.mean-total-parts entrance.chart-two-series secondary3.root-relations
+        entrance.quadrilateral-properties secondary3.solve-factor-quadratic entrance.stem-leaf-median
+        entrance.mean-adjust-total entrance.parabola-from-vertex-point preolympiad.grouping
+        entrance.factor-quadratic-conditions secondary3.numberline-ray entrance.congruence-reasoning
+        entrance.congruence-reasoning entrance.gcd-spacing entrance.weight-relations entrance.weighted-average
+        entrance.painted-cube-faces entrance.round-robin-points entrance.successive-percent-increase
+        entrance.transformations-coordinates entrance.geometric-sum-closed-form entrance.triangle-area-ratio
+        entrance.painted-cube-faces entrance.polygon-diagonals-angle-sum entrance.equilateral-triangle-area
+        entrance.mean-adjust-total entrance.centroid-area-ratios entrance.cryptarithm-digits
+        entrance.rotation-point-triangle''',
 }
 
 if __name__ == '__main__':
