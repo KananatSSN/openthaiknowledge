@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import axon_diagrams as axon
+from otk.sets._support import spawn_diagrams as spawn
 from otk.sets._support import orchard_diagrams as orchard
 from otk.sets._support import quiver_diagrams as quiver
 from otk.sets._support import patchwork_diagrams as patchwork
@@ -17,7 +19,7 @@ from otk.sets._support import glycan_diagrams as glycan
 from otk.sets._support import lysosome_diagrams as lysosome
 from otk.sets.biology.olympiad import posn2562 as sets
 
-NUMBERS = tuple(range(1, 31))
+NUMBERS = tuple(range(1, 41))
 FAMILIES = (lysosome.ROUTE_PLATES, lysosome.COAT_PLATES, lysosome.STAGE_PANELS,
             lysosome.CHAIN_PLATES, lysosome.JOB_PANELS, glycan.FATE_PANELS,
             glycan.CHROMATID_PANELS, glycan.CHAIN_PANELS, glycan.BEAKER_PANELS,
@@ -29,7 +31,11 @@ FAMILIES = (lysosome.ROUTE_PLATES, lysosome.COAT_PLATES, lysosome.STAGE_PANELS,
             orchard.OVARY_PANELS, orchard.SHARE_PANELS, orchard.MANGO_PLATES,
             orchard.STORE_PANELS, quiver.TRACE_PANELS, quiver.MIMOSA_PLATES,
             quiver.SIGNAL_PANELS, quiver.SPRAY_PANELS, quiver.HEIGHT_PANELS,
-            quiver.CUT_PANELS)
+            quiver.CUT_PANELS,
+            axon.CHAIN_ROUTE_PANELS, axon.AXON_PANELS, axon.GAP_PANELS,
+            axon.CORD_PANELS, axon.SENSE_PANELS, axon.DARK_PANELS,
+            spawn.EAR_PLATES, spawn.GENOME_PANELS, spawn.FLASK_PANELS,
+            spawn.MUSHROOM_PLATES)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.ROUTE_STEMS, 2: sets.COAT_STEMS, 3: sets.CARRIER_STEMS,
@@ -43,7 +49,11 @@ PANEL_STEMS = {1: sets.ROUTE_STEMS, 2: sets.COAT_STEMS, 3: sets.CARRIER_STEMS,
                21: sets.TRACE_STEMS, 22: sets.OVARY_STEMS, 23: sets.SHARE_STEMS,
                24: sets.MANGO_STEMS, 25: sets.STORE_STEMS, 26: sets.MIMOSA_STEMS,
                27: sets.SIGNAL_STEMS, 28: sets.SPRAY_STEMS, 29: sets.HEIGHT_STEMS,
-               30: sets.CUT_STEMS}
+               30: sets.CUT_STEMS,
+               31: sets.CHAIN_ROUTE_STEMS, 32: sets.AXON_STEMS, 33: sets.GAP_STEMS,
+               34: sets.CORD_STEMS, 35: sets.SENSE_STEMS, 36: sets.DARK_STEMS,
+               37: sets.EAR_PART_STEMS, 38: sets.GENOME_STEMS, 39: sets.FLASK_STEMS,
+               40: sets.MUSHROOM_STEMS}
 
 
 def solver(n):
@@ -201,3 +211,36 @@ def test_the_orchard_and_quiver_plates_draw_what_the_solvers_say():
     assert solver(28).FACTS == quiver.SPRAYS
     assert solver(29).FACTS == quiver.HEIGHTS
     assert solver(30).FACTS == quiver.CUTS
+    assert shown(31) == "fight"  # ก
+    assert shown(32) == "thick_wrapped"  # ค
+    assert shown(33) == "cut"  # ข
+    assert shown(34) == "back"  # ก, ค
+    assert shown(35) == "taste"  # ง
+    assert shown(36) == "no_rods"  # ข
+    assert shown(37) == "ampulla"  # ก
+    assert shown(38) == "archaeon"  # ข
+    assert shown(39) == "virus"  # ก
+    assert shown(40) == "gill"  # ค
+    assert solver(31).paper() == ["ก"]
+    assert solver(32).paper() == ["ค"]
+    assert solver(33).paper() == ["ข"]
+    assert solver(34).paper() == ["ก", "ค"]
+    assert solver(35).paper() == ["ง"]
+    assert solver(36).paper() == ["ข"]
+    assert solver(37).paper() == ["ก"]
+    assert solver(38).paper() == ["ข"]
+    assert solver(39).paper() == ["ก"]
+    assert solver(40).paper() == ["ค"]
+
+
+def test_the_axon_and_spawn_plates_draw_what_the_solvers_say():
+    assert solver(31).FACTS == axon.CHAINS
+    assert solver(32).FACTS == axon.AXONS
+    assert solver(33).FACTS == axon.GAPS
+    assert solver(34).FACTS == axon.CORD_CUTS
+    assert solver(35).FACTS == axon.SENSES
+    assert solver(36).FACTS == axon.DARK
+    assert solver(37).FACTS == spawn.EAR
+    assert solver(38).FACTS == spawn.GENOMES
+    assert solver(39).FACTS == spawn.FLASKS
+    assert solver(40).FACTS == spawn.MUSHROOM

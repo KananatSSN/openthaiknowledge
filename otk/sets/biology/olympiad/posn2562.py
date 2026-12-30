@@ -23,10 +23,17 @@ from otk.sets._support.orchard_diagrams import (
 from otk.sets._support.quiver_diagrams import (
     CUT_PANELS, HEIGHT_PANELS, MIMOSA_PLATES, SIGNAL_PANELS, SPRAY_PANELS, TRACE_PANELS,
 )
+from otk.sets._support.axon_diagrams import (
+    AXON_PANELS, CHAIN_ROUTE_PANELS, CORD_PANELS, DARK_PANELS, GAP_PANELS, SENSE_PANELS,
+)
+from otk.sets._support.spawn_diagrams import (
+    EAR_PLATES, FLASK_PANELS, GENOME_PANELS, MUSHROOM_PLATES,
+)
 from otk.sheets.posn2562_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
     q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
+    q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -639,3 +646,193 @@ class CutsInTheBrainstem(_Base):
             30, CUT_STEMS[case], spec, q30.solve(case=case, parts=spec.parts),
             "ดูว่าส่วนใดยังต่ออยู่กับไขสันหลังใต้รอยตัด",
             "ระบบประสาท", "ภาพก้านสมองที่ถูกตัดและกราฟการหายใจสี่ภาพ A ถึง D")
+
+
+CHAIN_ROUTE_STEMS = {
+    "fight": "ภาพแสดงเส้นทางประสาทสั่งการจากไขสันหลังสี่แบบ ภาพใดคือระบบประสาทซิมพาเทติกที่ไปยังหัวใจ",
+    "rest": "ภาพแสดงเส้นทางประสาทสั่งการจากไขสันหลังสี่แบบ ภาพใดคือระบบประสาทพาราซิมพาเทติก",
+    "will": "ภาพแสดงเส้นทางประสาทสั่งการจากไขสันหลังสี่แบบ ภาพใดคือระบบประสาทโซมาติก",
+    "gland": "ภาพแสดงเส้นทางประสาทสั่งการจากไขสันหลังสี่แบบ ภาพใดคือการกระตุ้นต่อมหมวกไตชั้นใน",
+}
+
+
+@question_type("biology.posn2562_q31", display_name={"th": "เส้นทางประสาทสั่งการ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class FourWaysOutOfTheCord(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CHAIN_ROUTE_PANELS), rng.choice(tuple(CHAIN_ROUTE_STEMS))
+        return _panel(
+            31, CHAIN_ROUTE_STEMS[case], spec, q31.solve(case=case, parts=spec.parts),
+            "ดูว่ามีเซลล์ประสาทกี่เซลล์ และปมประสาทอยู่ใกล้ไขสันหลังหรือใกล้อวัยวะ",
+            "ระบบประสาท", "ภาพเส้นทางประสาทสี่ภาพ A ถึง D")
+
+
+AXON_STEMS = {
+    "thick_wrapped": "ภาพแสดงแอกซอนสี่เส้น และระยะที่กระแสประสาทเดินทางได้ในเวลาเท่ากัน ภาพใดกระแสประสาทเคลื่อนที่เร็วที่สุด",
+    "thin_bare": "ภาพแสดงแอกซอนสี่เส้น และระยะที่กระแสประสาทเดินทางได้ในเวลาเท่ากัน ภาพใดกระแสประสาทเคลื่อนที่ช้าที่สุด",
+    "thin_wrapped": "ภาพแสดงแอกซอนสี่เส้น และระยะที่กระแสประสาทเดินทางได้ในเวลาเท่ากัน ภาพใดเป็นแอกซอนเล็กที่เร็วกว่าแอกซอนใหญ่ เพราะมีเยื่อไมอีลิน",
+    "thick_bare": "ภาพแสดงแอกซอนสี่เส้น และระยะที่กระแสประสาทเดินทางได้ในเวลาเท่ากัน ภาพใดเร็วขึ้นด้วยขนาดใหญ่เพียงอย่างเดียว แบบเดียวกับแอกซอนยักษ์ของหมึก",
+}
+
+
+@question_type("biology.posn2562_q32", display_name={"th": "ความเร็วของกระแสประสาท"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class FourAxonsRace(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(AXON_PANELS), rng.choice(tuple(AXON_STEMS))
+        return _panel(
+            32, AXON_STEMS[case], spec, q32.solve(case=case, parts=spec.parts),
+            "ดูแถบสีแดงใต้แอกซอน แล้วเทียบความหนาและเยื่อหุ้ม",
+            "ระบบประสาท", "ภาพแอกซอนสี่ภาพ A ถึง D")
+
+
+GAP_STEMS = {
+    "cut": "ภาพแสดงการกำจัดสารสื่อประสาทออกจากไซแนปส์ ภาพใดตรงกับการสลายแอซิทิลโคลีนด้วยเอนไซม์",
+    "back": "ภาพแสดงการกำจัดสารสื่อประสาทออกจากไซแนปส์ ภาพใดสารสื่อประสาทถูกดูดกลับเข้าเซลล์ก่อนไซแนปส์",
+    "glia": "ภาพแสดงการกำจัดสารสื่อประสาทออกจากไซแนปส์ ภาพใดเซลล์เกลียช่วยเก็บสารสื่อประสาท",
+    "stuck": "ภาพแสดงการกำจัดสารสื่อประสาทออกจากไซแนปส์ ภาพใดเซลล์หลังไซแนปส์จะถูกกระตุ้นต่อเนื่อง",
+}
+
+
+@question_type("biology.posn2562_q33", display_name={"th": "การกำจัดสารสื่อประสาท"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class ClearingTheGap(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GAP_PANELS), rng.choice(tuple(GAP_STEMS))
+        return _panel(
+            33, GAP_STEMS[case], spec, q33.solve(case=case, parts=spec.parts),
+            "ดูลูกศรสีแดงหรือเอนไซม์ในช่องไซแนปส์",
+            "ระบบประสาท", "ภาพไซแนปส์สี่ภาพ A ถึง D")
+
+
+CORD_STEMS = {
+    "back": "ภาพแสดงการตัดเส้นประสาทใกล้ไขสันหลัง ข้างที่ตัดเชื่อมกับผิวหนังและกล้ามเนื้อ ภาพใดผิวหนังไม่รู้สึกแต่กล้ามเนื้อยังขยับได้",
+    "front": "ภาพแสดงการตัดเส้นประสาทใกล้ไขสันหลัง ข้างที่ตัดเชื่อมกับผิวหนังและกล้ามเนื้อ ภาพใดผิวหนังรู้สึกแต่กล้ามเนื้อขยับไม่ได้",
+    "mixed": "ภาพแสดงการตัดเส้นประสาทใกล้ไขสันหลัง ข้างที่ตัดเชื่อมกับผิวหนังและกล้ามเนื้อ ภาพใดทั้งไม่รู้สึกและขยับไม่ได้",
+    "whole": "ภาพแสดงการตัดเส้นประสาทใกล้ไขสันหลัง ข้างที่ตัดเชื่อมกับผิวหนังและกล้ามเนื้อ ภาพใดยังรู้สึกและขยับได้ตามปกติ",
+}
+
+
+@question_type("biology.posn2562_q34", display_name={"th": "รากประสาทไขสันหลัง"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class FourCutsNearTheCord(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CORD_PANELS), rng.choice(tuple(CORD_STEMS))
+        return _panel(
+            34, CORD_STEMS[case], spec, q34.solve(case=case, parts=spec.parts),
+            "เส้นสีน้ำเงินนำความรู้สึกเข้าทางรากบน เส้นสีแดงนำคำสั่งออกทางรากล่าง",
+            "ระบบประสาท", "ภาพไขสันหลังและเส้นประสาทสี่ภาพ A ถึง D")
+
+
+SENSE_STEMS = {
+    "taste": "ภาพแสดงเส้นทางรับความรู้สึกสี่ชนิดเข้าสู่สมอง ภาพใดคือเส้นทางรับรส",
+    "smell": "ภาพแสดงเส้นทางรับความรู้สึกสี่ชนิดเข้าสู่สมอง ภาพใดไปถึงสมองส่วนหน้าโดยไม่ผ่านทาลามัสก่อน",
+    "sight": "ภาพแสดงเส้นทางรับความรู้สึกสี่ชนิดเข้าสู่สมอง ภาพใดคือเส้นทางการมองเห็น",
+    "hearing": "ภาพแสดงเส้นทางรับความรู้สึกสี่ชนิดเข้าสู่สมอง ภาพใดคือเส้นทางการได้ยิน",
+}
+
+
+@question_type("biology.posn2562_q35", display_name={"th": "เส้นทางรับความรู้สึกสู่สมอง"},
+               level=LEVEL, subject=SUBJECT, topic="อวัยวะรับความรู้สึก")
+class FourSensePaths(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SENSE_PANELS), rng.choice(tuple(SENSE_STEMS))
+        return _panel(
+            35, SENSE_STEMS[case], spec, q35.solve(case=case, parts=spec.parts),
+            "เริ่มจากอวัยวะรับความรู้สึก แล้วตามจุดสีเหลืองไปจนถึงจุดสีแดง",
+            "อวัยวะรับความรู้สึก", "ภาพสมองและเส้นทางประสาทสี่ภาพ A ถึง D")
+
+
+DARK_STEMS = {
+    "no_rods": "ภาพแสดงความสว่างต่ำสุดที่คนสี่คนมองเห็นหลังเข้าห้องมืด ภาพใดคือคนที่เซลล์รูปแท่งไม่ทำงาน",
+    "no_cones": "ภาพแสดงความสว่างต่ำสุดที่คนสี่คนมองเห็นหลังเข้าห้องมืด ภาพใดคือคนที่มีแต่เซลล์รูปแท่ง จึงแยกสีไม่ได้",
+    "slow_rods": "ภาพแสดงความสว่างต่ำสุดที่คนสี่คนมองเห็นหลังเข้าห้องมืด ภาพใดคือคนขาดวิตามินเอที่ปรับตาในที่มืดได้ช้า",
+    "normal": "ภาพแสดงความสว่างต่ำสุดที่คนสี่คนมองเห็นหลังเข้าห้องมืด ภาพใดคือคนที่ตาปกติ",
+}
+
+
+@question_type("biology.posn2562_q36", display_name={"th": "เซลล์รูปแท่งและเซลล์รูปกรวย"},
+               level=LEVEL, subject=SUBJECT, topic="อวัยวะรับความรู้สึก")
+class SeeingInTheDarkCurves(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(DARK_PANELS), rng.choice(tuple(DARK_STEMS))
+        return _panel(
+            36, DARK_STEMS[case], spec, q36.solve(case=case, parts=spec.parts),
+            "เส้นสีส้มคือเซลล์รูปกรวย เส้นสีน้ำเงินคือเซลล์รูปแท่งซึ่งไวแสงกว่า",
+            "อวัยวะรับความรู้สึก", "ภาพกราฟการปรับตาในที่มืดสี่ภาพ A ถึง D")
+
+
+EAR_PART_STEMS = {
+    "ampulla": "ภาพแสดงโครงสร้างของหูชั้นใน หมายเลขใดรับรู้การหมุนของศีรษะ",
+    "otolith": "ภาพแสดงโครงสร้างของหูชั้นใน หมายเลขใดมีผลึกแคลเซียมและรับรู้การเอียงของศีรษะ",
+    "cochlea": "ภาพแสดงโครงสร้างของหูชั้นใน หมายเลขใดรับคลื่นเสียง",
+    "nerve": "ภาพแสดงโครงสร้างของหูชั้นใน หมายเลขใดคือเส้นประสาทสมองคู่ที่ 8",
+}
+
+
+@question_type("biology.posn2562_q37", display_name={"th": "โครงสร้างของหูชั้นใน"},
+               level=LEVEL, subject=SUBJECT, topic="อวัยวะรับความรู้สึก")
+class InnerEarParts(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(EAR_PLATES), rng.choice(tuple(EAR_PART_STEMS))
+        return _numbered(
+            37, EAR_PART_STEMS[case], spec, q37.solve(case=case, parts=spec.parts),
+            "ท่อครึ่งวงกลมรับการหมุน ถุงที่มีผลึกรับการเอียง ท่อรูปก้นหอยรับเสียง",
+            "อวัยวะรับความรู้สึก", "ภาพหูชั้นใน มีหมายเลข 1 ถึง 4")
+
+
+GENOME_STEMS = {
+    "archaeon": "ภาพแสดงสารพันธุกรรมของสิ่งมีชีวิตและไวรัส ภาพใดคืออาร์เคียซึ่งมีโปรตีนคล้ายฮิสโตนแต่ไม่มีนิวเคลียส",
+    "bacterium": "ภาพแสดงสารพันธุกรรมของสิ่งมีชีวิตและไวรัส ภาพใดคือแบคทีเรีย",
+    "nucleus": "ภาพแสดงสารพันธุกรรมของสิ่งมีชีวิตและไวรัส ภาพใดคือยูแคริโอต",
+    "phage": "ภาพแสดงสารพันธุกรรมของสิ่งมีชีวิตและไวรัส ภาพใดคือไวรัสที่ติดเชื้อแบคทีเรีย",
+}
+
+
+@question_type("biology.posn2562_q38", display_name={"th": "จีโนมของสิ่งมีชีวิตและไวรัส"},
+               level=LEVEL, subject=SUBJECT, topic="อาณาจักรมอเนอรา")
+class DnaOfFourKinds(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GENOME_PANELS), rng.choice(tuple(GENOME_STEMS))
+        return _panel(
+            38, GENOME_STEMS[case], spec, q38.solve(case=case, parts=spec.parts),
+            "ดูว่าดีเอ็นเอเป็นวงหรือเส้น มีนิวเคลียสหรือไม่ และพันรอบโปรตีนหรือไม่",
+            "อาณาจักรมอเนอรา", "ภาพสารพันธุกรรมสี่ภาพ A ถึง D")
+
+
+FLASK_STEMS = {
+    "virus": "ภาพแสดงขวดเพาะเลี้ยงสองขวดในแต่ละภาพ ขวดซ้ายมีอาหารอย่างเดียว ขวดขวามีเซลล์ที่มีชีวิตด้วย ภาพใดคือเชื้อที่เพิ่มจำนวนได้เฉพาะเมื่ออยู่กับเซลล์ เช่น ไวรัส",
+    "free": "ภาพแสดงขวดเพาะเลี้ยงสองขวดในแต่ละภาพ ขวดซ้ายมีอาหารอย่างเดียว ขวดขวามีเซลล์ที่มีชีวิตด้วย ภาพใดคือแบคทีเรียที่เจริญได้เองและไม่ถูกเซลล์กำจัด",
+    "eaten": "ภาพแสดงขวดเพาะเลี้ยงสองขวดในแต่ละภาพ ขวดซ้ายมีอาหารอย่างเดียว ขวดขวามีเซลล์ที่มีชีวิตด้วย ภาพใดคือแบคทีเรียที่ถูกเซลล์กลืนกินจนหมด",
+    "dead": "ภาพแสดงขวดเพาะเลี้ยงสองขวดในแต่ละภาพ ขวดซ้ายมีอาหารอย่างเดียว ขวดขวามีเซลล์ที่มีชีวิตด้วย ภาพใดคือเชื้อที่ตายแล้วก่อนใส่ลงขวด",
+}
+
+
+@question_type("biology.posn2562_q39", display_name={"th": "ปรสิตภายในเซลล์อย่างแท้จริง"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class BrothWithAndWithoutCells(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FLASK_PANELS), rng.choice(tuple(FLASK_STEMS))
+        return _panel(
+            39, FLASK_STEMS[case], spec, q39.solve(case=case, parts=spec.parts),
+            "ขวดที่ขุ่นและมีจุดสีม่วงคือขวดที่เชื้อเพิ่มจำนวน",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพขวดเพาะเลี้ยงสี่ภาพ A ถึง D")
+
+
+MUSHROOM_STEMS = {
+    "gill": "ภาพแสดงโครงสร้างของเห็ด หมายเลขใดเป็นบริเวณที่สร้างสปอร์",
+    "threads": "ภาพแสดงโครงสร้างของเห็ด หมายเลขใดคือไมซีเลียมที่ดูดซึมอาหาร",
+    "cap": "ภาพแสดงโครงสร้างของเห็ด หมายเลขใดคือหมวกเห็ด",
+    "stalk": "ภาพแสดงโครงสร้างของเห็ด หมายเลขใดคือก้านดอกเห็ด",
+}
+
+
+@question_type("biology.posn2562_q40", display_name={"th": "โครงสร้างของเห็ด"},
+               level=LEVEL, subject=SUBJECT, topic="อาณาจักรฟังไจ")
+class MushroomParts(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MUSHROOM_PLATES), rng.choice(tuple(MUSHROOM_STEMS))
+        return _numbered(
+            40, MUSHROOM_STEMS[case], spec, q40.solve(case=case, parts=spec.parts),
+            "สปอร์ร่วงจากครีบใต้หมวก เส้นใยใต้ดินดูดซึมอาหาร",
+            "อาณาจักรฟังไจ", "ภาพเห็ดเหนือดินและใต้ดิน มีหมายเลข 1 ถึง 4")

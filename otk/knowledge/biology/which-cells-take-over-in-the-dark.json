@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "อวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.which_cells_take_over_in_the_dark.procedure",
+      "kind": "procedure",
+      "title": "เซลล์รูปแท่งและเซลล์รูปกรวย",
+      "statement": "เซลล์รูปกรวยแยกสีได้แต่ไวแสงน้อย เซลล์รูปแท่งไวแสงมากแต่แยกสีไม่ได้ ในที่มืดเซลล์รูปแท่งจึงทำงานแทนหลังผ่านไปหลายนาที",
+      "steps": [
+        "ดูสีของเส้น",
+        "หาจุดเปลี่ยน",
+        "เทียบระดับสุดท้าย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 36
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q36"
+      ],
+      "note": "The brightness scale is schematic; it stands for a logarithmic one."
+    }
+  ]
+}

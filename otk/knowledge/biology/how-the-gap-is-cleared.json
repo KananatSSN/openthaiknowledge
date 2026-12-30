@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.how_the_gap_is_cleared.procedure",
+      "kind": "procedure",
+      "title": "การกำจัดสารสื่อประสาท",
+      "statement": "สารสื่อประสาทเก็บในถุงของเซลล์ก่อนไซแนปส์ หลังออกฤทธิ์จะถูกเอนไซม์สลาย ถูกดูดกลับ หรือถูกเซลล์เกลียเก็บ ถ้าค้างอยู่จะกระตุ้นต่อเนื่อง",
+      "steps": [
+        "ดูช่องไซแนปส์",
+        "ตามสารสื่อประสาท",
+        "บอกวิธีกำจัด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 33
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q33"
+      ],
+      "note": "Choices ค and ง are also loose: a messenger mainly acts on the receiver, and it is cleared after it lets go."
+    }
+  ]
+}

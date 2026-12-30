@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "อาณาจักรมอเนอรา",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.ring_rods_or_a_coat.procedure",
+      "kind": "procedure",
+      "title": "จีโนมของสิ่งมีชีวิตและไวรัส",
+      "statement": "แบคทีเรียและอาร์เคียมีดีเอ็นเอเป็นวงและไม่มีนิวเคลียส อาร์เคียหลายชนิดมีโปรตีนคล้ายฮิสโตน ยูแคริโอตมีดีเอ็นเอหลายเส้นในนิวเคลียส",
+      "steps": [
+        "ดูรูปร่างดีเอ็นเอ",
+        "ดูนิวเคลียส",
+        "ดูโปรตีน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 38
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q38"
+      ],
+      "note": "By single genes archaea are nearer to eukaryotes in some ways; the paper asks for the layout of the genome."
+    }
+  ]
+}

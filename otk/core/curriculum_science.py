@@ -4811,6 +4811,16 @@ SCIENCE_POSN_BIOLOGY_KEYS = frozenset({
     "biology.posn2562_q28",
     "biology.posn2562_q29",
     "biology.posn2562_q30",
+    "biology.posn2562_q31",
+    "biology.posn2562_q32",
+    "biology.posn2562_q33",
+    "biology.posn2562_q34",
+    "biology.posn2562_q35",
+    "biology.posn2562_q36",
+    "biology.posn2562_q37",
+    "biology.posn2562_q38",
+    "biology.posn2562_q39",
+    "biology.posn2562_q40",
 })
 SCIENCE_PLACEMENTS.update({
     "biology.posn2560_q01": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "โครงสร้างของเซลล์", "outside_scope"),
@@ -5493,6 +5503,16 @@ SCIENCE_PLACEMENTS.update({
     "biology.posn2562_q28": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การตอบสนองของพืช", "outside_scope"),
     "biology.posn2562_q29": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การลำเลียงของพืช", "outside_scope"),
     "biology.posn2562_q30": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบประสาท", "outside_scope"),
+    "biology.posn2562_q31": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบประสาท", "outside_scope"),
+    "biology.posn2562_q32": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบประสาท", "outside_scope"),
+    "biology.posn2562_q33": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบประสาท", "outside_scope"),
+    "biology.posn2562_q34": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบประสาท", "outside_scope"),
+    "biology.posn2562_q35": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "อวัยวะรับความรู้สึก", "outside_scope"),
+    "biology.posn2562_q36": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "อวัยวะรับความรู้สึก", "outside_scope"),
+    "biology.posn2562_q37": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "อวัยวะรับความรู้สึก", "outside_scope"),
+    "biology.posn2562_q38": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "อาณาจักรมอเนอรา", "outside_scope"),
+    "biology.posn2562_q39": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ความหลากหลายของสิ่งมีชีวิต", "outside_scope"),
+    "biology.posn2562_q40": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "อาณาจักรฟังไจ", "outside_scope"),
 })
 
 # Reviewed waves of the POSN 2560–2562 chemistry papers; school indicators

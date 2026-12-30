@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "อวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.follow_the_yellow_stops.procedure",
+      "kind": "procedure",
+      "title": "เส้นทางรับความรู้สึกสู่สมอง",
+      "statement": "การรับรสส่งผ่านเส้นประสาทสมองคู่ที่ 7 และ 9 ไปเมดัลลา ทาลามัส และสมองส่วนหน้า การดมกลิ่นไม่ผ่านทาลามัสก่อน",
+      "steps": [
+        "หาอวัยวะ",
+        "นับจุดแวะ",
+        "หาจุดสิ้นสุด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 35
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q35"
+      ],
+      "note": "Stops are placed roughly; hearing has more stops than drawn."
+    }
+  ]
+}

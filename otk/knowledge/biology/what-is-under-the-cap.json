@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "อาณาจักรฟังไจ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_is_under_the_cap.procedure",
+      "kind": "procedure",
+      "title": "โครงสร้างของเห็ด",
+      "statement": "เห็ดประกอบด้วยเส้นใยที่มีผนังไคทิน สร้างสปอร์ที่ครีบใต้หมวก และดูดซึมอาหารด้วยไมซีเลียมใต้ดิน",
+      "steps": [
+        "ดูส่วนเหนือดิน",
+        "หาที่มาของสปอร์",
+        "ดูส่วนใต้ดิน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 40
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q40"
+      ],
+      "note": "The mushroom drawn has a cap of the red-and-white kind, which is poisonous."
+    }
+  ]
+}

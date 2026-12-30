@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.near_the_cord_or_near_the_organ.procedure",
+      "kind": "procedure",
+      "title": "เส้นทางประสาทสั่งการ",
+      "statement": "ซิมพาเทติกมีเซลล์ประสาทตัวแรกสั้น พาราซิมพาเทติกมีตัวแรกยาว โซมาติกมีเซลล์เดียวไปถึงกล้ามเนื้อลาย ซิมพาเทติกกระตุ้นต่อมหมวกไตชั้นในโดยตรง",
+      "steps": [
+        "นับเซลล์ประสาท",
+        "หาปมประสาท",
+        "ดูอวัยวะปลายทาง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 31
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q31"
+      ],
+      "note": "Sympathetic nerves do reach salivary glands, giving a little thick saliva; the paper means the main flow."
+    }
+  ]
+}

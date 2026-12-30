@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.wide_or_wrapped_or_both.procedure",
+      "kind": "procedure",
+      "title": "ความเร็วของกระแสประสาท",
+      "statement": "กระแสประสาทเร็วขึ้นเมื่อแอกซอนใหญ่ขึ้นและเมื่อมีเยื่อไมอีลิน เพราะศักย์กระโดดจากโนดหนึ่งไปอีกโนดหนึ่ง",
+      "steps": [
+        "ดูเยื่อไมอีลิน",
+        "ดูความหนา",
+        "เทียบระยะทาง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 32
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q32"
+      ],
+      "note": "Speeds follow the usual rules of thumb: about 6 m/s for each micrometre when wrapped."
+    }
+  ]
+}

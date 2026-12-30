@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.can_it_grow_without_cells.procedure",
+      "kind": "procedure",
+      "title": "ปรสิตภายในเซลล์อย่างแท้จริง",
+      "statement": "ไวรัสเพิ่มจำนวนได้เฉพาะในเซลล์ที่มีชีวิต ส่วนแบคทีเรียทั่วไปเพิ่มจำนวนได้ในอาหารเพาะเลี้ยงโดยไม่ต้องมีเซลล์อื่น",
+      "steps": [
+        "ดูขวดซ้าย",
+        "ดูขวดขวา",
+        "เทียบผล"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 39
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q39"
+      ],
+      "note": "Germs are drawn large; a virus could not be seen this way."
+    }
+  ]
+}

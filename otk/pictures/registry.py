@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import axon_diagrams as axon
+from otk.sets._support import spawn_diagrams as spawn
 from otk.sets._support import orchard_diagrams as orchard
 from otk.sets._support import quiver_diagrams as quiver
 from otk.sets._support import patchwork_diagrams as patchwork
@@ -1093,6 +1095,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (quiver.SPRAY_PANELS, "quiver_pictures:make_four_sprays"),
     (quiver.HEIGHT_PANELS, "quiver_pictures:make_stomata_heights"),
     (quiver.CUT_PANELS, "quiver_pictures:make_cuts_in_the_brainstem"),
+    # nerve routes, racing axons, synapses, cord cuts, sense paths and dark sight: axon_pictures.py
+    (axon.CHAIN_ROUTE_PANELS, "axon_pictures:make_four_ways_out_of_the_cord"),
+    (axon.AXON_PANELS, "axon_pictures:make_four_axons_race"),
+    (axon.GAP_PANELS, "axon_pictures:make_clearing_the_gap"),
+    (axon.CORD_PANELS, "axon_pictures:make_four_cuts_near_the_cord"),
+    (axon.SENSE_PANELS, "axon_pictures:make_four_sense_paths"),
+    (axon.DARK_PANELS, "axon_pictures:make_seeing_in_the_dark_curves"),
+    # the inner ear, four genomes, two flasks and a mushroom: spawn_pictures.py
+    (spawn.EAR_PLATES, "spawn_pictures:make_inner_ear_parts"),
+    (spawn.GENOME_PANELS, "spawn_pictures:make_dna_of_four_kinds"),
+    (spawn.FLASK_PANELS, "spawn_pictures:make_broth_with_and_without_cells"),
+    (spawn.MUSHROOM_PLATES, "spawn_pictures:make_mushroom_parts"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.feel_move_both_or_neither.procedure",
+      "kind": "procedure",
+      "title": "รากประสาทไขสันหลัง",
+      "statement": "รากบนของเส้นประสาทไขสันหลังนำความรู้สึก รากล่างนำคำสั่ง เส้นประสาทไขสันหลังจึงเป็นเส้นประสาทผสม ตัวเซลล์ประสาทอยู่ในเนื้อสีเทา",
+      "steps": [
+        "หาจุดที่ถูกตัด",
+        "ดูว่าเส้นสีใดขาด",
+        "ทำนายผล"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 34
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q34"
+      ],
+      "note": "Two choices of the paper, ก and ค, are both true."
+    }
+  ]
+}
