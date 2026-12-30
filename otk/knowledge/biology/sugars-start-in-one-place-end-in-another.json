@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.sugars_start_in_one_place_end_in_another.procedure",
+      "kind": "procedure",
+      "title": "การเติมน้ำตาลให้โปรตีน",
+      "statement": "โปรตีนที่สร้างบนเอนโดพลาสมิกเรติคูลัมแบบขรุขระได้รับน้ำตาลชุดแรกที่นั่น แล้วส่งไปกอลจิบอดีเพื่อตัดแต่งและเติมน้ำตาลให้สมบูรณ์ก่อนไปเยื่อหุ้มเซลล์",
+      "steps": [
+        "หาที่ที่เริ่มมีน้ำตาล",
+        "ตามถุงขนส่ง",
+        "หาที่ที่น้ำตาลครบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 2
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q02"
+      ],
+      "note": "Some sugars are added only in the Golgi body; the paper means the main route."
+    }
+  ]
+}

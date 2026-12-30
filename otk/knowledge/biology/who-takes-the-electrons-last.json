@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.who_takes_the_electrons_last.procedure",
+      "kind": "procedure",
+      "title": "ลูกโซ่ถ่ายทอดอิเล็กตรอน",
+      "statement": "อิเล็กตรอนจาก NADH ผ่านโปรตีนในเยื่อหุ้มชั้นในไปยังออกซิเจนซึ่งเป็นตัวรับสุดท้าย โปรตอนไหลกลับผ่านเอนไซม์สร้าง ATP ซึ่งให้ ATP ในเมทริกซ์",
+      "steps": [
+        "เริ่มที่ NADH",
+        "ตามอิเล็กตรอน",
+        "ตามโปรตอน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 4
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q04"
+      ],
+      "note": "Iron in cytochrome c switches between Fe2+ and Fe3+. Complex II is left out."
+    }
+  ]
+}

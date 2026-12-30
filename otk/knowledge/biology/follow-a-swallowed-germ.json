@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.follow_a_swallowed_germ.procedure",
+      "kind": "procedure",
+      "title": "การย่อยสลายภายในเซลล์สัตว์",
+      "statement": "สิ่งที่เซลล์กลืนเข้ามาอยู่ในเอนโดโซม แล้วรวมกับไลโซโซมซึ่งมีเอนไซม์ย่อยสลายที่บรรจุจากกอลจิบอดี",
+      "steps": [
+        "ตามถุงที่กลืนเข้ามา",
+        "หาถุงที่มีเอนไซม์",
+        "หาแหล่งบรรจุเอนไซม์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 1
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q01"
+      ],
+      "note": "The enzymes are first made on the rough ER, which the plate leaves out."
+    }
+  ]
+}

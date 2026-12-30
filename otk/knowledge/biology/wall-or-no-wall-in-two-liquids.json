@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงสารผ่านเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.wall_or_no_wall_in_two_liquids.procedure",
+      "kind": "procedure",
+      "title": "ออสโมซิสของเซลล์พืชและสัตว์",
+      "statement": "ในสารละลายไฮเพอร์โทนิก น้ำออกจากเซลล์ เซลล์สัตว์เหี่ยวและเซลล์พืชเกิดพลาสโมไลซิส ในสารละลายไฮโพโทนิก น้ำเข้าเซลล์ เซลล์สัตว์แตกแต่เซลล์พืชเต่ง ออสโมซิสไม่ใช้พลังงาน",
+      "steps": [
+        "ดูความเข้มข้นภายนอก",
+        "หาทิศทางของน้ำ",
+        "ดูว่ามีผนังเซลล์หรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 9
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q09"
+      ],
+      "note": "Red cells are drawn large beside the plant cell."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารชีวโมเลกุล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.straight_coiled_branched_or_with_nitrogen.procedure",
+      "kind": "procedure",
+      "title": "พอลิแซ็กคาไรด์สี่ชนิด",
+      "statement": "ไคทินเป็นสายของ N-แอซีทิลกลูโคซามีน เซลลูโลสเป็นกลูโคสเชื่อมด้วยพันธะบีตา 1,4 อะไมโลสและไกลโคเจนเป็นกลูโคสเชื่อมด้วยพันธะแอลฟา โดยไกลโคเจนแตกแขนงมาก",
+      "steps": [
+        "ดูหมู่ข้าง",
+        "ดูว่าตรงหรือขด",
+        "ดูการแตกแขนง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 8
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q08"
+      ],
+      "note": "Real chains hold hundreds to thousands of units."
+    }
+  ]
+}

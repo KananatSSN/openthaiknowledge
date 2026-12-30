@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import lysosome_diagrams as lysosome
+from otk.sets._support import glycan_diagrams as glycan
 from otk.sets._support import sinew_diagrams as sinew
 from otk.sets._support import frogling_diagrams as frogling
 from otk.sets._support import mosaic_diagrams as mosaic
@@ -1051,6 +1053,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (frogling.TARGET_PANELS, "frogling_pictures:make_front_pituitary_targets"),
     (frogling.ACID_PLATES, "frogling_pictures:make_gut_hormone_triggers"),
     (frogling.TADPOLE_PANELS, "frogling_pictures:make_tadpoles_and_thyroid"),
+    # inner digestion, a sugar coat, carriers, an electron chain and enzyme jobs: lysosome_pictures.py
+    (lysosome.ROUTE_PLATES, "lysosome_pictures:make_inside_digestion_route"),
+    (lysosome.COAT_PLATES, "lysosome_pictures:make_sugar_coat_route"),
+    (lysosome.STAGE_PANELS, "lysosome_pictures:make_carriers_by_stage"),
+    (lysosome.CHAIN_PLATES, "lysosome_pictures:make_electron_chain_members"),
+    (lysosome.JOB_PANELS, "lysosome_pictures:make_four_enzyme_jobs"),
+    # fates of glucose, chromatids, sugar chains, two beakers and lipids: glycan_pictures.py
+    (glycan.FATE_PANELS, "glycan_pictures:make_what_glucose_becomes"),
+    (glycan.CHROMATID_PANELS, "glycan_pictures:make_count_the_chromatids"),
+    (glycan.CHAIN_PANELS, "glycan_pictures:make_four_sugar_chains"),
+    (glycan.BEAKER_PANELS, "glycan_pictures:make_cells_in_two_beakers"),
+    (glycan.LIPID_PANELS, "glycan_pictures:make_four_lipid_shapes"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

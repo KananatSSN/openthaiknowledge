@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.phosphate_handed_straight_to_adp.procedure",
+      "kind": "procedure",
+      "title": "การสร้าง ATP ระดับสารตั้งต้น",
+      "statement": "การสร้าง ATP ระดับสารตั้งต้นคือการย้ายหมู่ฟอสเฟตจากสารตั้งต้นไปยัง ADP โดยตรง พบในไกลโคลิซิสและในเมทริกซ์ของไมโทคอนเดรีย",
+      "steps": [
+        "ดูว่าอะไรย้าย",
+        "ดูว่าย้ายไปที่ใด",
+        "ตั้งชื่อปฏิกิริยา"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 5
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q05"
+      ],
+      "note": "In animals the matrix enzyme often makes GTP rather than ATP."
+    }
+  ]
+}

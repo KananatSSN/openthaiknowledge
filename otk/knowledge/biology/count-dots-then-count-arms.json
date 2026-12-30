@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแบ่งเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.count_dots_then_count_arms.procedure",
+      "kind": "procedure",
+      "title": "จำนวนโครมาทิดในระยะต่าง ๆ",
+      "statement": "จำนวนโครมาทิดเพิ่มเป็นสองเท่าหลังระยะ S และลดลงครึ่งหนึ่งเมื่อจบไมโอซิส I เซลล์ในแอนาเฟส I ยังมีโครมาทิดเท่ากับโพรเฟส",
+      "steps": [
+        "นับเซนโทรเมียร์",
+        "ดูว่าแต่ละแท่งมีกี่โครมาทิด",
+        "คูณกัน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 7
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q07"
+      ],
+      "note": "Once parted, each chromatid counts as a chromosome; the paper still counts it as one chromatid."
+    }
+  ]
+}

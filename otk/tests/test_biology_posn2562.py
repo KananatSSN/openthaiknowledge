@@ -1,0 +1,117 @@
+"""POSN 2562 biology: solvers against the paper, stems re-read, and the plates' specs."""
+
+from collections import Counter
+from importlib import import_module
+from random import Random
+
+import pytest
+from PIL import Image
+
+from otk.core import generate
+from otk.pictures.registry import diagram_path
+from otk.sets._support import glycan_diagrams as glycan
+from otk.sets._support import lysosome_diagrams as lysosome
+from otk.sets.biology.olympiad import posn2562 as sets
+
+NUMBERS = tuple(range(1, 11))
+FAMILIES = (lysosome.ROUTE_PLATES, lysosome.COAT_PLATES, lysosome.STAGE_PANELS,
+            lysosome.CHAIN_PLATES, lysosome.JOB_PANELS, glycan.FATE_PANELS,
+            glycan.CHROMATID_PANELS, glycan.CHAIN_PANELS, glycan.BEAKER_PANELS,
+            glycan.LIPID_PANELS)
+SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
+#: The stems each question's cases use.
+PANEL_STEMS = {1: sets.ROUTE_STEMS, 2: sets.COAT_STEMS, 3: sets.CARRIER_STEMS,
+               4: sets.CHAIN_STEMS, 5: sets.JOB_STEMS, 6: sets.FATE_STEMS,
+               7: sets.CHROMATID_STEMS, 8: sets.POLYSACCHARIDE_STEMS, 9: sets.BEAKER_STEMS,
+               10: sets.LIPID_STEMS}
+
+
+def solver(n):
+    return import_module(f"otk.sheets.posn2562_biology.q{n:02d}")
+
+
+def draw(n, seed):
+    q = generate(f"biology.posn2562_q{n:02d}", Random(seed))
+    stem = " ".join(b.text for b in q.stem if b.kind == "text")
+    picture = next((SPECS[b.asset_id] for b in q.stem if b.kind == "image"), None)
+    choices = [" ".join(b.text for b in c.content) for c in q.choices]
+    return stem, picture, choices[q.answer], choices
+
+
+def shown(n):
+    """The part the solver picks for the paper's own case."""
+    m = solver(n)
+    place = m.ANSWER - 1 if isinstance(m.ANSWER, int) else "ABCD".index(m.ANSWER)
+    return m.PARAMS["parts"][place]
+
+
+def test_the_papers_own_answers():
+    assert shown(1) == "mitochondrion"  # ก
+    assert shown(2) == "rough"  # ค
+    assert shown(3) == "krebs"  # ง
+    assert shown(4) == "oxygen"  # ง
+    assert shown(5) == "hand"  # ก
+    assert shown(6) == "wine"  # ก
+    assert shown(7) == "second"  # ง
+    assert shown(8) == "chitin"  # ค
+    assert shown(9) == "pulled"  # ข
+    assert shown(10) == "sugary"  # ค
+    assert solver(1).paper() == ["ก"]
+    assert solver(2).paper() == ["ค"]
+    assert solver(3).paper() == ["ง"]
+    assert solver(4).paper() == ["ง"]
+    assert solver(5).paper() == ["ก"]
+    assert solver(6).paper() == ["ก"]
+    assert solver(7).paper() == ["ง"]
+    assert solver(8).paper() == ["ค"]
+    assert solver(9).paper() == ["ข"]
+    assert solver(10).paper() == ["ค"]
+
+
+@pytest.mark.parametrize("n", NUMBERS)
+def test_two_methods_agree(n):
+    m = solver(n)
+    for params in (m.PARAMS, *m.VARIANTS):
+        assert m.solve(**params) == m.check(**params) is not None
+
+
+@pytest.mark.parametrize("n", NUMBERS)
+def test_answers_follow_from_the_stem_and_picture(n):
+    check = solver(n).check
+    for seed in range(120):
+        stem, spec, answer, choices = draw(n, seed)
+        assert len(set(choices)) == 4
+        case, = (c for c, words in PANEL_STEMS[n].items() if words == stem)
+        found = check(case=case, parts=spec.parts)
+        assert answer == (f"หมายเลข {found}" if isinstance(found, int) else f"ภาพ {found}")
+
+
+def test_ids_are_unique_and_every_part_stands_equally_often_in_every_place():
+    assert len(SPECS) == sum(map(len, FAMILIES)) == 8 * len(FAMILIES)
+    for family in FAMILIES:
+        for place in range(4):
+            assert set(Counter(spec.parts[place] for spec in family).values()) == {2}
+
+
+@pytest.mark.parametrize("asset_id", [family[0].asset_id for family in FAMILIES])
+def test_plates_are_sharp_and_keep_a_clear_margin(asset_id, tmp_path, monkeypatch):
+    monkeypatch.setenv("GENERATOR_DIAGRAM_DIR", str(tmp_path))
+    picture = Image.open(diagram_path(asset_id)).convert("L")
+    assert picture.width >= 1200
+    for box in ((0, 0, picture.width, 4), (0, 0, 4, picture.height),
+                (0, picture.height - 4, picture.width, picture.height),
+                (picture.width - 4, 0, picture.width, picture.height)):
+        assert picture.crop(box).getextrema()[0] > 245
+
+
+def test_the_lysosome_and_glycan_plates_draw_what_the_solvers_say():
+    assert solver(1).FACTS == lysosome.ROUTE
+    assert solver(2).FACTS == lysosome.COAT
+    assert solver(3).FACTS == lysosome.STAGES
+    assert solver(4).FACTS == lysosome.CHAIN
+    assert solver(5).FACTS == lysosome.JOBS
+    assert solver(6).FACTS == glycan.FATES
+    assert solver(7).FACTS == glycan.CELLS
+    assert solver(8).FACTS == glycan.CHAINS
+    assert solver(9).FACTS == glycan.BEAKERS
+    assert solver(10).FACTS == glycan.LIPIDS

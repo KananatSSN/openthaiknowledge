@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.yeast_with_air_and_without.procedure",
+      "kind": "procedure",
+      "title": "การหายใจระดับเซลล์ของยีสต์",
+      "statement": "ยีสต์ที่มีออกซิเจนสลายกลูโคสเป็นคาร์บอนไดออกไซด์และน้ำ ได้ ATP มาก เมื่อขาดออกซิเจนจะหมักได้เอทานอล คาร์บอนไดออกไซด์ และ ATP สองโมเลกุล",
+      "steps": [
+        "ดูสารที่เหลือ",
+        "นับคาร์บอนไดออกไซด์",
+        "นับ ATP"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 6
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q06"
+      ],
+      "note": "About 30 ATP is a usual modern estimate; older books give 36 or 38."
+    }
+  ]
+}

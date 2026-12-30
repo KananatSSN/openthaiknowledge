@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.count_the_loaded_carriers.procedure",
+      "kind": "procedure",
+      "title": "สารพลังงานสูงจากการสลายกลูโคส",
+      "statement": "กลูโคสหนึ่งโมเลกุลให้ 2 NADH ในไกลโคลิซิส 2 NADH ในขั้นเชื่อม และ 6 NADH กับ 2 FADH2 ในวัฏจักรเครบส์",
+      "steps": [
+        "นับ NADH",
+        "นับ FADH2",
+        "นับ ATP"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 3
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q03"
+      ],
+      "note": "ATP in the Krebs cycle may be made as GTP first."
+    }
+  ]
+}

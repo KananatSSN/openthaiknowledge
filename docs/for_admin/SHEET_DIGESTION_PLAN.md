@@ -59,6 +59,14 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
+### Biology POSN 2562 bank — in progress, 10/100 (2026-12-30)
+
+- Branch: `digest/posn2562-biology`, here and in the bank repository, started from `digest/posn2564-biology`.
+- Questions 1–10 are done; next is wave 2, questions 11–20.
+- `docs/for_admin/sheet_digestion_biology2562.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
+- The PDF has 21 pages, a text layer that drops some letters, and no answer key; every question is read from rendered pages.
+- Plates come in 8 balanced orders, as for 2564.
+
 ### Biology POSN 2564 bank — complete, 2026-12-30
 
 - Branch: `digest/posn2564-biology`, here and in the bank repository, started from `digest/posn2565-biology`.
@@ -4593,3 +4601,9 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten solvers, generators and knowledge units on adaptation, fossils, muscle and tendon, the somatic nervous system, glucagon in exercise, steroid hormones, smooth ER, prolactin, secretin and the thyroid in frogs.
 - Ten new plate families: `otk/pictures/sinew_pictures.py` and `otk/pictures/frogling_pictures.py`.
 - Targeted batch passed.
+
+### 2026-12-30 — POSN 2562 biology, wave 1 (questions 1–10)
+
+- Wave 1, questions 1–10 (2026-12-30): new modules `lysosome` and `glycan` (10 picture families).
+- Answers: 1 ก, 2 ค, 3 ง, 4 ง, 5 ก, 6 ก, 7 ง, 8 ค, 9 ข, 10 ค.
+- Targeted batch passed (33,836 + 94 + 141), Ruff clean, no cue flags, no golden line removed.

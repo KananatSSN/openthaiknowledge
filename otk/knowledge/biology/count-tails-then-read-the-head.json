@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารชีวโมเลกุล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.count_tails_then_read_the_head.procedure",
+      "kind": "procedure",
+      "title": "ลิพิดสี่ชนิด",
+      "statement": "ไตรเอซิลกลีเซอรอลมีสามหางและไม่มีหัวชอบน้ำ ฟอสโฟลิพิดและไกลโคลิพิดมีสองหางกับหัวชอบน้ำ จึงเป็นแอมฟิพาทิก คอเลสเตอรอลมีวงแหวนสี่วง",
+      "steps": [
+        "นับหาง",
+        "ดูส่วนหัว",
+        "ตั้งชื่อ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 10
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q10"
+      ],
+      "note": "Sphingosine is itself built from the amino acid serine, so claim 1 is a tempting trap."
+    }
+  ]
+}
