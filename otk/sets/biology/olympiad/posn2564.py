@@ -59,6 +59,12 @@ from otk.sets._support.mosaic_diagrams import (
 from otk.sets._support.allele_diagrams import (
     BLOOD_PANELS, FLOWER_PANELS, SHIFT_PANELS, VIRUS_PANELS, YOUNG_PANELS,
 )
+from otk.sets._support.sinew_diagrams import (
+    CHANGE_PANELS, HOUR_PANELS, MOVER_PANELS, MUSCLE_PLATES, ROCK_PLATES,
+)
+from otk.sets._support.frogling_diagrams import (
+    ACID_PLATES, ENTRY_PANELS, STEROID_PLATES, TADPOLE_PANELS, TARGET_PANELS,
+)
 from otk.sheets.posn2564_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -69,6 +75,7 @@ from otk.sheets.posn2564_biology import (
     q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
     q71, q72, q73, q74, q75, q76, q77, q78, q79, q80,
     q81, q82, q83, q84, q85, q86, q87, q88, q89, q90,
+    q91, q92, q93, q94, q95, q96, q97, q98, q99, q100,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1821,3 +1828,193 @@ class FourWaysAllelesShift(_Base):
             90, SHIFT_STEMS[case], spec, q90.solve(case=case, parts=spec.parts),
             "ถามว่าใครรอดเพราะลักษณะ ใครรอดเพราะบังเอิญ และมีการเดินทางหรือสิ่งกีดขวางหรือไม่",
             "วิวัฒนาการของประชากร", "ภาพประชากรแมลงสี่ภาพ A ถึง D")
+
+
+CHANGE_STEMS = {
+    "trained": "ภาพแสดงลักษณะของสิ่งมีชีวิตสี่แบบ (ในจานเพาะเชื้อ 1 และ 2 คือแผ่นยาปฏิชีวนะ) ภาพใดไม่ใช่การปรับตัวที่ถ่ายทอดทางพันธุกรรม",
+    "hidden": "ภาพแสดงลักษณะของสิ่งมีชีวิตสี่แบบ (ในจานเพาะเชื้อ 1 และ 2 คือแผ่นยาปฏิชีวนะ) ภาพใดคือการพรางตัว (camouflage)",
+    "resist": "ภาพแสดงลักษณะของสิ่งมีชีวิตสี่แบบ (ในจานเพาะเชื้อ 1 และ 2 คือแผ่นยาปฏิชีวนะ) ภาพใดคือการดื้อยาปฏิชีวนะ",
+    "beaks": "ภาพแสดงลักษณะของสิ่งมีชีวิตสี่แบบ (ในจานเพาะเชื้อ 1 และ 2 คือแผ่นยาปฏิชีวนะ) ภาพใดคือรูปร่างที่เหมาะกับชนิดของอาหาร",
+}
+
+
+@question_type("biology.posn2564_q91", display_name={"th": "การปรับตัวทางวิวัฒนาการ"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการของประชากร")
+class AdaptedOrNot(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CHANGE_PANELS), rng.choice(tuple(CHANGE_STEMS))
+        return _panel(
+            91, CHANGE_STEMS[case], spec, q91.solve(case=case, parts=spec.parts),
+            "การปรับตัวเกิดในประชากรผ่านการคัดเลือก และส่งต่อถึงลูกหลานได้",
+            "วิวัฒนาการของประชากร", "ภาพสิ่งมีชีวิตสี่ภาพ A ถึง D")
+
+
+ROCK_STEMS = {
+    "oldest": "ภาพแสดงซากดึกดำบรรพ์ในชั้นหินที่ไม่ถูกพลิกกลับ หมายเลขใดมีอายุเก่าแก่ที่สุด",
+    "newest": "ภาพแสดงซากดึกดำบรรพ์ในชั้นหินที่ไม่ถูกพลิกกลับ หมายเลขใดมีอายุน้อยที่สุด",
+    "second": "ภาพแสดงซากดึกดำบรรพ์ในชั้นหินที่ไม่ถูกพลิกกลับ หมายเลขใดเกิดก่อนหมายเลขอื่นเป็นลำดับที่สอง",
+    "reptile": "ภาพแสดงซากดึกดำบรรพ์ในชั้นหินที่ไม่ถูกพลิกกลับ หมายเลขใดคือไดโนเสาร์",
+}
+
+
+@question_type("biology.posn2564_q92", display_name={"th": "ซากดึกดำบรรพ์ในชั้นหิน"},
+               level=LEVEL, subject=SUBJECT, topic="วิวัฒนาการของประชากร")
+class RockLayers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ROCK_PLATES), rng.choice(tuple(ROCK_STEMS))
+        return _numbered(
+            92, ROCK_STEMS[case], spec, q92.solve(case=case, parts=spec.parts),
+            "ชั้นหินด้านล่างทับถมก่อน จึงเก่ากว่าชั้นบน",
+            "วิวัฒนาการของประชากร", "ภาพชั้นหินสี่ชั้น มีหมายเลข 1 ถึง 4")
+
+
+MUSCLE_STEMS = {
+    "tendon": "ภาพแสดงกล้ามเนื้อที่ยึดกับกระดูก หมายเลขใดคือเอ็นกล้ามเนื้อ",
+    "fibre": "ภาพแสดงกล้ามเนื้อที่ยึดกับกระดูก หมายเลขใดคือเส้นใยกล้ามเนื้อหนึ่งเซลล์",
+    "bundle": "ภาพแสดงกล้ามเนื้อที่ยึดกับกระดูก หมายเลขใดคือมัดของเส้นใยกล้ามเนื้อ",
+    "bone": "ภาพแสดงกล้ามเนื้อที่ยึดกับกระดูก หมายเลขใดคือกระดูก",
+}
+
+
+@question_type("biology.posn2564_q93", display_name={"th": "กล้ามเนื้อ เอ็น และกระดูก"},
+               level=LEVEL, subject=SUBJECT, topic="การเคลื่อนที่ของสิ่งมีชีวิต")
+class MuscleTendonBone(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MUSCLE_PLATES), rng.choice(tuple(MUSCLE_STEMS))
+        return _numbered(
+            93, MUSCLE_STEMS[case], spec, q93.solve(case=case, parts=spec.parts),
+            "เอ็นกล้ามเนื้อสีขาวเชื่อมปลายกล้ามเนื้อกับกระดูก",
+            "การเคลื่อนที่ของสิ่งมีชีวิต", "ภาพกล้ามเนื้อยึดกับกระดูก มีหมายเลข 1 ถึง 4")
+
+
+MOVER_STEMS = {
+    "will": "ภาพแสดงเส้นประสาทจากไขสันหลังไปยังอวัยวะสี่แบบ ภาพใดควบคุมโดยระบบประสาทโซมาติก",
+    "heart": "ภาพแสดงเส้นประสาทจากไขสันหลังไปยังอวัยวะสี่แบบ ภาพใดคือกล้ามเนื้อลายที่อยู่นอกอำนาจจิตใจ",
+    "smooth": "ภาพแสดงเส้นประสาทจากไขสันหลังไปยังอวัยวะสี่แบบ ภาพใดคือกล้ามเนื้อเรียบ",
+    "gland": "ภาพแสดงเส้นประสาทจากไขสันหลังไปยังอวัยวะสี่แบบ ภาพใดที่เส้นประสาทกระตุ้นให้ต่อมหลั่งสาร",
+}
+
+
+@question_type("biology.posn2564_q94", display_name={"th": "ระบบประสาทโซมาติกและอัตโนวัติ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class WhatEachNerveMoves(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MOVER_PANELS), rng.choice(tuple(MOVER_STEMS))
+        return _panel(
+            94, MOVER_STEMS[case], spec, q94.solve(case=case, parts=spec.parts),
+            "เส้นประสาทอัตโนวัติมีปมประสาทคั่นระหว่างทาง ส่วนโซมาติกไปถึงกล้ามเนื้อโดยตรง",
+            "ระบบประสาท", "ภาพเส้นประสาทไปยังอวัยวะสี่ภาพ A ถึง D")
+
+
+HOUR_STEMS = {
+    "run": "กราฟแสดงระดับน้ำตาลและกลูคากอนในเลือดสี่ภาวะ ภาพใดคือการออกกำลังกายต่อเนื่องหลายชั่วโมง",
+    "meal": "กราฟแสดงระดับน้ำตาลและกลูคากอนในเลือดสี่ภาวะ ภาพใดคือช่วงหลังกินข้าว",
+    "shot": "กราฟแสดงระดับน้ำตาลและกลูคากอนในเลือดสี่ภาวะ ภาพใดคือการฉีดกลูคากอนเข้าเลือดต่อเนื่อง",
+    "rest": "กราฟแสดงระดับน้ำตาลและกลูคากอนในเลือดสี่ภาวะ ภาพใดคือการนั่งพักที่ระดับน้ำตาลคงที่",
+}
+
+
+@question_type("biology.posn2564_q95", display_name={"th": "น้ำตาลและกลูคากอนเมื่อออกกำลังกายนาน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class SugarAndGlucagon(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(HOUR_PANELS), rng.choice(tuple(HOUR_STEMS))
+        return _panel(
+            95, HOUR_STEMS[case], spec, q95.solve(case=case, parts=spec.parts),
+            "กลูคากอนหลั่งมากขึ้นเมื่อน้ำตาลในเลือดลดลง และทำให้น้ำตาลสูงขึ้น",
+            "ระบบต่อมไร้ท่อ", "กราฟน้ำตาลและกลูคากอนสี่ภาพ A ถึง D")
+
+
+ENTRY_STEMS = {
+    "steroid": "ภาพแสดงวิธีที่สารสื่อสารสี่ชนิดออกฤทธิ์ต่อเซลล์ ภาพใดคืออีสโทรเจน",
+    "peptide": "ภาพแสดงวิธีที่สารสื่อสารสี่ชนิดออกฤทธิ์ต่อเซลล์ ภาพใดคือฮอร์โมนเพปไทด์ที่จับตัวรับบนผิวเซลล์",
+    "carried": "ภาพแสดงวิธีที่สารสื่อสารสี่ชนิดออกฤทธิ์ต่อเซลล์ ภาพใดเข้าสู่เซลล์โดยอาศัยโปรตีนตัวพา",
+    "gate": "ภาพแสดงวิธีที่สารสื่อสารสี่ชนิดออกฤทธิ์ต่อเซลล์ ภาพใดคือสารที่ทำให้ช่องไอออนเปิด",
+}
+
+
+@question_type("biology.posn2564_q96", display_name={"th": "การออกฤทธิ์ของฮอร์โมน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class HowHormonesEnter(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ENTRY_PANELS), rng.choice(tuple(ENTRY_STEMS))
+        return _panel(
+            96, ENTRY_STEMS[case], spec, q96.solve(case=case, parts=spec.parts),
+            "สารที่ละลายในลิพิดผ่านเยื่อหุ้มเซลล์ได้เองโดยไม่ต้องใช้โปรตีน",
+            "ระบบต่อมไร้ท่อ", "ภาพสารสื่อสารกับเซลล์สี่ภาพ A ถึง D")
+
+
+ORGANELLE_STEMS = {
+    "smooth": "ภาพแสดงเซลล์ที่สร้างฮอร์โมนสเตอรอยด์ หมายเลขใดคือออร์แกเนลล์ที่พบมากเพราะสร้างสเตอรอยด์",
+    "rough": "ภาพแสดงเซลล์ที่สร้างฮอร์โมนสเตอรอยด์ หมายเลขใดคือเอนโดพลาสมิกเรติคูลัมแบบขรุขระ",
+    "power": "ภาพแสดงเซลล์ที่สร้างฮอร์โมนสเตอรอยด์ หมายเลขใดคือไมโทคอนเดรีย",
+    "drop": "ภาพแสดงเซลล์ที่สร้างฮอร์โมนสเตอรอยด์ หมายเลขใดคือหยดไขมันที่สะสมวัตถุดิบ",
+}
+
+
+@question_type("biology.posn2564_q97", display_name={"th": "ออร์แกเนลล์ของเซลล์สร้างสเตอรอยด์"},
+               level=LEVEL, subject=SUBJECT, topic="โครงสร้างของเซลล์")
+class SteroidMakingCell(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(STEROID_PLATES), rng.choice(tuple(ORGANELLE_STEMS))
+        return _numbered(
+            97, ORGANELLE_STEMS[case], spec, q97.solve(case=case, parts=spec.parts),
+            "แบบเรียบเป็นร่างแหท่อไม่มีจุดไรโบโซม แบบขรุขระเป็นแผ่นที่มีไรโบโซมเกาะ",
+            "โครงสร้างของเซลล์", "ภาพเซลล์ มีหมายเลข 1 ถึง 4")
+
+
+TARGET_STEMS = {
+    "prolactin": "ภาพแสดงฮอร์โมนจากต่อมใต้สมองส่วนหน้า กับอวัยวะเป้าหมาย ภาพใดคือโพรแลกทิน",
+    "tsh": "ภาพแสดงฮอร์โมนจากต่อมใต้สมองส่วนหน้า กับอวัยวะเป้าหมาย ภาพใดคือ TSH",
+    "acth": "ภาพแสดงฮอร์โมนจากต่อมใต้สมองส่วนหน้า กับอวัยวะเป้าหมาย ภาพใดคือ ACTH",
+    "growth": "ภาพแสดงฮอร์โมนจากต่อมใต้สมองส่วนหน้า กับอวัยวะเป้าหมาย ภาพใดคือโกรทฮอร์โมน",
+}
+
+
+@question_type("biology.posn2564_q98", display_name={"th": "ฮอร์โมนจากต่อมใต้สมองส่วนหน้า"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class FrontPituitaryTargets(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TARGET_PANELS), rng.choice(tuple(TARGET_STEMS))
+        return _panel(
+            98, TARGET_STEMS[case], spec, q98.solve(case=case, parts=spec.parts),
+            "ดูอวัยวะทางขวาของแต่ละภาพ",
+            "ระบบต่อมไร้ท่อ", "ภาพต่อมใต้สมองกับอวัยวะเป้าหมายสี่ภาพ A ถึง D")
+
+
+ACID_STEMS = {
+    "source": "ภาพแสดงทางเดินอาหารส่วนต้นและอวัยวะข้างเคียง หมายเลขใดหลั่งซีครีทินเมื่ออาหารที่เป็นกรดผ่านเข้ามา",
+    "answer": "ภาพแสดงทางเดินอาหารส่วนต้นและอวัยวะข้างเคียง หมายเลขใดหลั่งโซเดียมไฮโดรเจนคาร์บอเนตมาก เมื่อได้รับซีครีทิน",
+    "acid": "ภาพแสดงทางเดินอาหารส่วนต้นและอวัยวะข้างเคียง หมายเลขใดหลั่งกรดไฮโดรคลอริก",
+    "bile": "ภาพแสดงทางเดินอาหารส่วนต้นและอวัยวะข้างเคียง หมายเลขใดเก็บน้ำดี",
+}
+
+
+@question_type("biology.posn2564_q99", display_name={"th": "การหลั่งซีครีทิน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบย่อยอาหาร")
+class GutHormoneTriggers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ACID_PLATES), rng.choice(tuple(ACID_STEMS))
+        return _numbered(
+            99, ACID_STEMS[case], spec, q99.solve(case=case, parts=spec.parts),
+            "ซีครีทินสร้างจากผนังลำไส้เล็กส่วนต้น แล้วไปกระตุ้นตับอ่อน",
+            "ระบบย่อยอาหาร", "ภาพทางเดินอาหารส่วนต้น มีหมายเลข 1 ถึง 4")
+
+
+TADPOLE_STEMS = {
+    "removed": "ภาพแสดงการทดลองกับลูกอ๊อดสี่ชุด ภาพใดคือลูกอ๊อดที่ถูกตัดต่อมไทรอยด์ และไม่เกิดเมทามอร์โฟซิส",
+    "early": "ภาพแสดงการทดลองกับลูกอ๊อดสี่ชุด ภาพใดแสดงว่าไทรอกซินที่มากเกิน เร่งให้เป็นกบเร็วขณะตัวยังเล็ก",
+    "rescued": "ภาพแสดงการทดลองกับลูกอ๊อดสี่ชุด ภาพใดแสดงว่าไทรอกซินทดแทนต่อมที่ถูกตัดได้",
+    "normal": "ภาพแสดงการทดลองกับลูกอ๊อดสี่ชุด ภาพใดคือชุดควบคุม",
+}
+
+
+@question_type("biology.posn2564_q100", display_name={"th": "ไทรอยด์กับเมทามอร์โฟซิส"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class TadpolesAndThyroid(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TADPOLE_PANELS), rng.choice(tuple(TADPOLE_STEMS))
+        return _panel(
+            100, TADPOLE_STEMS[case], spec, q100.solve(case=case, parts=spec.parts),
+            "ดูว่ามีต่อมไทรอยด์หรือไม่ และเติมไทรอกซินหรือไม่",
+            "ระบบต่อมไร้ท่อ", "ภาพการทดลองลูกอ๊อดสี่ภาพ A ถึง D")

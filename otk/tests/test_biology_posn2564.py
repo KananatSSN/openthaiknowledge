@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import sinew_diagrams as sinew
+from otk.sets._support import frogling_diagrams as frogling
 from otk.sets._support import mosaic_diagrams as mosaic
 from otk.sets._support import allele_diagrams as allele
 from otk.sets._support import streak_diagrams as streak
@@ -29,7 +31,7 @@ from otk.sets._support import assay_diagrams as assay
 from otk.sets._support import bristle_diagrams as bristle
 from otk.sets.biology.olympiad import posn2564 as sets
 
-NUMBERS = tuple(range(1, 91))
+NUMBERS = tuple(range(1, 101))
 FAMILIES = (assay.SORTED_PLATES, assay.TUBE_PANELS, assay.LANE_PLATES,
             assay.SPROUT_PANELS, assay.RESULT_PANELS, bristle.SECTION_PANELS,
             bristle.CHAIN_PANELS, bristle.GIANT_PANELS, bristle.KIND_PANELS,
@@ -65,7 +67,11 @@ FAMILIES = (assay.SORTED_PLATES, assay.TUBE_PANELS, assay.LANE_PLATES,
             mosaic.COUNT_PANELS, mosaic.PARTING_PANELS, mosaic.CROSS_PANELS,
             mosaic.COIN_PANELS, mosaic.TRAIT_PANELS, allele.BLOOD_PANELS,
             allele.FLOWER_PANELS, allele.YOUNG_PANELS, allele.VIRUS_PANELS,
-            allele.SHIFT_PANELS)
+            allele.SHIFT_PANELS,
+            sinew.CHANGE_PANELS, sinew.ROCK_PLATES, sinew.MUSCLE_PLATES,
+            sinew.MOVER_PANELS, sinew.HOUR_PANELS, frogling.ENTRY_PANELS,
+            frogling.STEROID_PLATES, frogling.TARGET_PANELS, frogling.ACID_PLATES,
+            frogling.TADPOLE_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.SORTED_STEMS, 2: sets.TUBE_STEMS, 3: sets.SECTION_STEMS,
@@ -103,7 +109,11 @@ PANEL_STEMS = {1: sets.SORTED_STEMS, 2: sets.TUBE_STEMS, 3: sets.SECTION_STEMS,
                81: sets.COUNT_STEMS, 82: sets.PARTING_STEMS, 83: sets.CROSS_STEMS,
                84: sets.COIN_STEMS, 85: sets.TRAIT_STEMS, 86: sets.BLOOD_ALLELE_STEMS,
                87: sets.FLOWER_STEMS, 88: sets.YOUNG_STEMS, 89: sets.VIRUS_STEMS,
-               90: sets.SHIFT_STEMS}
+               90: sets.SHIFT_STEMS,
+               91: sets.CHANGE_STEMS, 92: sets.ROCK_STEMS, 93: sets.MUSCLE_STEMS,
+               94: sets.MOVER_STEMS, 95: sets.HOUR_STEMS, 96: sets.ENTRY_STEMS,
+               97: sets.ORGANELLE_STEMS, 98: sets.TARGET_STEMS, 99: sets.ACID_STEMS,
+               100: sets.TADPOLE_STEMS}
 
 
 def solver(n):
@@ -459,3 +469,36 @@ def test_the_mosaic_and_allele_plates_draw_what_the_solvers_say():
     assert solver(88).FACTS == allele.YOUNG
     assert solver(89).FACTS == allele.VIRUSES
     assert solver(90).FACTS == allele.SHIFTS
+    assert shown(91) == "arm"  # ง
+    assert shown(92) == "trilobite"  # ง
+    assert shown(93) == "tendon"  # ข
+    assert shown(94) == "arm"  # ก
+    assert shown(95) == "run"  # ข
+    assert shown(96) == "steroid"  # ง
+    assert shown(97) == "smooth"  # ง
+    assert shown(98) == "prolactin"  # ค
+    assert shown(99) == "duodenum"  # ค
+    assert shown(100) == "removed"  # ก
+    assert solver(91).paper() == ["ง"]
+    assert solver(92).paper() == ["ง"]
+    assert solver(93).paper() == ["ข"]
+    assert solver(94).paper() == ["ก"]
+    assert solver(95).paper() == ["ข"]
+    assert solver(96).paper() == ["ง"]
+    assert solver(97).paper() == ["ง"]
+    assert solver(98).paper() == ["ค"]
+    assert solver(99).paper() == ["ค"]
+    assert solver(100).paper() == ["ก"]
+
+
+def test_the_sinew_and_frogling_plates_draw_what_the_solvers_say():
+    assert solver(91).FACTS == sinew.CHANGES
+    assert solver(92).FACTS == sinew.ROCKS
+    assert solver(93).FACTS == sinew.MUSCLE
+    assert solver(94).FACTS == sinew.NERVES
+    assert solver(95).FACTS == sinew.HOURS
+    assert solver(96).FACTS == frogling.ENTRY
+    assert solver(97).FACTS == frogling.CELL
+    assert solver(98).FACTS == frogling.TARGETS
+    assert solver(99).FACTS == frogling.GUT
+    assert solver(100).FACTS == frogling.TADPOLES

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเคลื่อนที่ของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.muscle_cord_and_bone.procedure",
+      "kind": "procedure",
+      "title": "กล้ามเนื้อ เอ็น และกระดูก",
+      "statement": "กล้ามเนื้อโครงร่างประกอบด้วยมัดของเส้นใยกล้ามเนื้อ ปลายกล้ามเนื้อเป็นเอ็นกล้ามเนื้อที่ยึดกับกระดูก เมื่อกล้ามเนื้อหดตัวจะดึงกระดูกผ่านเอ็น",
+      "steps": [
+        "หากระดูก",
+        "หาส่วนที่ยึดกับกระดูก",
+        "ไล่เข้าไปในมัดกล้ามเนื้อ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 93
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q93"
+      ],
+      "note": "A ligament, which ties bone to bone, is not drawn."
+    }
+  ]
+}

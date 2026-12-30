@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.one_nerve_cell_or_a_relay.procedure",
+      "kind": "procedure",
+      "title": "ระบบประสาทโซมาติกและอัตโนวัติ",
+      "statement": "ระบบประสาทโซมาติกสั่งกล้ามเนื้อโครงร่างด้วยเซลล์ประสาทสั่งการหนึ่งเซลล์ ระบบประสาทอัตโนวัติสั่งหัวใจ กล้ามเนื้อเรียบ และต่อมผ่านปมประสาท",
+      "steps": [
+        "ดูว่ามีปมประสาทหรือไม่",
+        "ดูอวัยวะปลายทาง",
+        "ระบุระบบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 94
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q94"
+      ],
+      "note": "The adrenal medulla, served without a relay, is an exception."
+    }
+  ]
+}

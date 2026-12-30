@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.a_net_of_tubes_builds_steroids.procedure",
+      "kind": "procedure",
+      "title": "ออร์แกเนลล์ของเซลล์สร้างสเตอรอยด์",
+      "statement": "เอนโดพลาสมิกเรติคูลัมแบบเรียบสังเคราะห์ลิพิดและสเตอรอยด์ จึงพบมากในเซลล์ของรังไข่ อัณฑะ และต่อมหมวกไตส่วนนอก",
+      "steps": [
+        "มองหาจุดไรโบโซม",
+        "ดูรูปร่าง",
+        "จับคู่หน้าที่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 97
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q97"
+      ],
+      "note": "Mitochondria carry out some of the steps too."
+    }
+  ]
+}

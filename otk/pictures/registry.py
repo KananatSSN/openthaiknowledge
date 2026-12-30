@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import sinew_diagrams as sinew
+from otk.sets._support import frogling_diagrams as frogling
 from otk.sets._support import mosaic_diagrams as mosaic
 from otk.sets._support import allele_diagrams as allele
 from otk.sets._support import streak_diagrams as streak
@@ -1037,6 +1039,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (allele.YOUNG_PANELS, "allele_pictures:make_tall_pink_offspring"),
     (allele.VIRUS_PANELS, "allele_pictures:make_four_virus_kinds"),
     (allele.SHIFT_PANELS, "allele_pictures:make_four_ways_alleles_shift"),
+    # adaptation, fossils, a muscle on bone, nerves and long exercise: sinew_pictures.py
+    (sinew.CHANGE_PANELS, "sinew_pictures:make_adapted_or_not"),
+    (sinew.ROCK_PLATES, "sinew_pictures:make_rock_layers"),
+    (sinew.MUSCLE_PLATES, "sinew_pictures:make_muscle_tendon_bone"),
+    (sinew.MOVER_PANELS, "sinew_pictures:make_what_each_nerve_moves"),
+    (sinew.HOUR_PANELS, "sinew_pictures:make_sugar_and_glucagon"),
+    # hormone entry, a steroid cell, pituitary targets, the gut and tadpoles: frogling_pictures.py
+    (frogling.ENTRY_PANELS, "frogling_pictures:make_how_hormones_enter"),
+    (frogling.STEROID_PLATES, "frogling_pictures:make_steroid_making_cell"),
+    (frogling.TARGET_PANELS, "frogling_pictures:make_front_pituitary_targets"),
+    (frogling.ACID_PLATES, "frogling_pictures:make_gut_hormone_triggers"),
+    (frogling.TADPOLE_PANELS, "frogling_pictures:make_tadpoles_and_thyroid"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

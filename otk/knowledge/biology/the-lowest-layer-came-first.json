@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "วิวัฒนาการของประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.the_lowest_layer_came_first.procedure",
+      "kind": "procedure",
+      "title": "ซากดึกดำบรรพ์ในชั้นหิน",
+      "statement": "ในชั้นหินที่ไม่ถูกรบกวน ชั้นล่างเก่ากว่าชั้นบน ซากดึกดำบรรพ์จากทุกช่วงอายุใช้เปรียบเทียบลำดับการเปลี่ยนแปลงของสิ่งมีชีวิต",
+      "steps": [
+        "หาชั้นล่างสุด",
+        "ไล่ขึ้นด้านบน",
+        "เรียงอายุ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 92
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q92"
+      ],
+      "note": "Simple living things are still alive today, so ค is only a broad trend."
+    }
+  ]
+}

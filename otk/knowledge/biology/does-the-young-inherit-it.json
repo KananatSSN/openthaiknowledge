@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "วิวัฒนาการของประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.does_the_young_inherit_it.procedure",
+      "kind": "procedure",
+      "title": "การปรับตัวทางวิวัฒนาการ",
+      "statement": "การปรับตัวทางวิวัฒนาการเป็นลักษณะทางพันธุกรรมที่ช่วยให้อยู่รอดและสืบพันธุ์ จึงพบมากขึ้นในรุ่นต่อไป กล้ามเนื้อที่ใหญ่จากการฝึกไม่ถ่ายทอดสู่ลูก",
+      "steps": [
+        "ถามว่าช่วยให้อยู่รอดหรือไม่",
+        "ถามว่าถ่ายทอดได้หรือไม่",
+        "ตัดสิน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 91
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q91"
+      ],
+      "note": "On the plate, germs grow right up to disc 2 but not disc 1."
+    }
+  ]
+}

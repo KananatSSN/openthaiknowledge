@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.where_the_front_pituitary_aims.procedure",
+      "kind": "procedure",
+      "title": "ฮอร์โมนจากต่อมใต้สมองส่วนหน้า",
+      "statement": "ต่อมใต้สมองส่วนหน้าหลั่งโพรแลกทิน (ต่อมน้ำนม) TSH (ไทรอยด์) ACTH (ต่อมหมวกไตส่วนนอก) และโกรทฮอร์โมน (กระดูกและกล้ามเนื้อ) ส่วน GnRH มาจากไฮโพทาลามัส",
+      "steps": [
+        "ดูอวัยวะเป้าหมาย",
+        "นึกชื่อฮอร์โมน",
+        "ตรวจแหล่งสร้าง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 98
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q98"
+      ],
+      "note": "Aldosterone does act on the kidney but is made by the adrenal cortex."
+    }
+  ]
+}

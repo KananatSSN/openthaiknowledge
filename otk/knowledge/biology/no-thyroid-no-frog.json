@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.no_thyroid_no_frog.procedure",
+      "kind": "procedure",
+      "title": "ไทรอยด์กับเมทามอร์โฟซิส",
+      "statement": "ไทรอกซินกระตุ้นเมทามอร์โฟซิสของสัตว์สะเทินน้ำสะเทินบก ถ้าตัดต่อมไทรอยด์ ลูกอ๊อดจะโตขึ้นแต่ไม่กลายเป็นกบ การเติมไทรอกซินทดแทนได้",
+      "steps": [
+        "ดูต่อม",
+        "ดูการเติมไทรอกซิน",
+        "ดูผล"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 100
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q100"
+      ],
+      "note": "In people, losing the thyroid lowers the metabolic rate. Taking out the parathyroids with it would upset calcium."
+    }
+  ]
+}

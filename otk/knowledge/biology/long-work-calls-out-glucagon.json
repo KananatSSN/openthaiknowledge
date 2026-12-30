@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.long_work_calls_out_glucagon.procedure",
+      "kind": "procedure",
+      "title": "น้ำตาลและกลูคากอนเมื่อออกกำลังกายนาน",
+      "statement": "กล้ามเนื้อที่ทำงานนานใช้กลูโคสมาก ระดับน้ำตาลในเลือดจึงมีแนวโน้มลดลง ตับอ่อนหลั่งกลูคากอนมากขึ้นให้ตับปล่อยกลูโคส",
+      "steps": [
+        "ดูเส้นน้ำตาล",
+        "ดูเส้นกลูคากอน",
+        "จับคู่ภาวะ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 95
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q95"
+      ],
+      "note": "Curves are made up to show direction only; in health the fall is small."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.through_the_skin_or_stopped_at_it.procedure",
+      "kind": "procedure",
+      "title": "การออกฤทธิ์ของฮอร์โมน",
+      "statement": "ฮอร์โมนสเตอรอยด์ละลายในลิพิดจึงแพร่ผ่านเยื่อหุ้มเซลล์ไปจับตัวรับภายใน ฮอร์โมนเพปไทด์ละลายน้ำจึงจับตัวรับบนผิวเซลล์",
+      "steps": [
+        "ดูว่าผ่านเยื่อหุ้มหรือไม่",
+        "ดูโปรตีนที่ใช้",
+        "ระบุชนิด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 96
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q96"
+      ],
+      "note": "Sizes are not to scale."
+    }
+  ]
+}
