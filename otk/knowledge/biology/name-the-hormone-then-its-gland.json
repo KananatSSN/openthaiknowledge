@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.name_the_hormone_then_its_gland.procedure",
+      "kind": "procedure",
+      "title": "แหล่งสร้างและหน้าที่ของฮอร์โมน",
+      "statement": "เมลาโทนินสร้างจากต่อมไพเนียลและเกี่ยวกับการนอน ฮอร์โมนที่กระตุ้นการสร้างเมลานินคือ MSH",
+      "steps": [
+        "ดูผลที่เกิด",
+        "บอกชื่อฮอร์โมน",
+        "จับคู่กับต่อม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 19
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q19"
+      ],
+      "note": "Row ก says calcitonin lowers calcium uptake in the gut; that effect is small, its main work is on bone."
+    }
+  ]
+}

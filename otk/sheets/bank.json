@@ -2848,7 +2848,7 @@
    "items": 100,
    "sheet_id": "posn2561_biology",
    "stage": "converted",
-   "note": "PARTIAL 10/100: questions 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 have independent solvers, generators and knowledge claims; the other questions are pending. The text layer drops some letters; every question is read from rendered pages."
+   "note": "PARTIAL 20/100: questions 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 have independent solvers, generators and knowledge claims; the other questions are pending. The text layer drops some letters; every question is read from rendered pages."
   },
   {
    "path": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",

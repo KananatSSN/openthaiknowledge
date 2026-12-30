@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงสารผ่านเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.small_ones_pass_the_cellophane.procedure",
+      "kind": "procedure",
+      "title": "การแพร่ผ่านถุงเซลโลเฟน",
+      "statement": "เซลโลเฟนยอมให้กรดอะมิโนผ่าน แต่ไม่ยอมให้แป้งผ่าน เพราะแป้งเป็นโมเลกุลขนาดใหญ่",
+      "steps": [
+        "เทียบขนาดโมเลกุล",
+        "ดูว่าสารใดผ่านรูได้",
+        "บอกว่าพบสารใดแต่ละด้าน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 11
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q11"
+      ],
+      "note": "No printed row is right: free amino acids do not react with biuret reagent. Row ง is wrong in one box and row ค in two."
+    }
+  ]
+}

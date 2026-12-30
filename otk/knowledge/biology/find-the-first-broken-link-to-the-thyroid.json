@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.find_the_first_broken_link_to_the_thyroid.procedure",
+      "kind": "procedure",
+      "title": "ผลของการขาด TSH",
+      "statement": "ถ้าไม่มี TSH ต่อมไทรอยด์ไม่ถูกกระตุ้นจึงแทบไม่สร้างไทรอกซิน TRH สูงขึ้น และต่อมไทรอยด์เล็กลงไม่ใช่โตขึ้น",
+      "steps": [
+        "ไล่จากไฮโพทาลามัส",
+        "หาจุดที่ขาด",
+        "บอกผลต่อต่อมไทรอยด์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 18
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q18"
+      ],
+      "note": "A thyroid without TSH still makes a trace of thyroxine; the plate shows none."
+    }
+  ]
+}

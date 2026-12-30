@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.many_genes_make_a_smooth_hill.procedure",
+      "kind": "procedure",
+      "title": "พอลิยีนกับการกระจายของลักษณะ",
+      "statement": "ลักษณะที่ควบคุมด้วยพอลิยีนแปรผันต่อเนื่อง ลดหลั่นตามจำนวนแอลลีลที่มีผล ส่วนยีนเดียวให้ลักษณะเพียงไม่กี่แบบ",
+      "steps": [
+        "นับจำนวนแบบ",
+        "ดูว่าไล่ระดับหรือไม่",
+        "ดูอัตราส่วน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 14
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q14"
+      ],
+      "note": "Counts are made up to match the usual ratios; the blood-group bars are for many families."
+    }
+  ]
+}

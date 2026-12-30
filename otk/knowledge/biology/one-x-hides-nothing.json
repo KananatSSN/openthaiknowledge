@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.one_x_hides_nothing.procedure",
+      "kind": "procedure",
+      "title": "ลักษณะด้อยบนโครโมโซม X",
+      "statement": "ชายมีโครโมโซม X แท่งเดียว แอลลีลด้อยบน X จึงแสดงออกเสมอ ส่วนหญิงต้องมีแอลลีลด้อยสองแอลลีล",
+      "steps": [
+        "นับโครโมโซม X",
+        "ดูแอลลีลบนแต่ละแท่ง",
+        "บอกว่าแสดงลักษณะหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 13
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q13"
+      ],
+      "note": "A few genes sit on both X and Y; the paper ignores them."
+    }
+  ]
+}

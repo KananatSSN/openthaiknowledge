@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import cellophane_diagrams as cellophane
+from otk.sets._support import thirst_diagrams as thirst
 from otk.sets._support import cilium_diagrams as cilium
 from otk.sets._support import refuel_diagrams as refuel
 from otk.sets._support import crawler_diagrams as crawler
@@ -1205,6 +1207,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (refuel.ROAD_PLATES, "refuel_pictures:make_steps_without_oxygen"),
     (refuel.BLOCK_PANELS, "refuel_pictures:make_what_each_is_built_from"),
     (refuel.DRINK_PANELS, "refuel_pictures:make_four_drinks_close_up"),
+    # POSN 2561 biology Q11-Q16: cellophane_pictures.py
+    (cellophane.BAG_PANELS, "cellophane_pictures:make_bag_after_an_hour"),
+    (cellophane.HAIR_PANELS, "cellophane_pictures:make_root_hair_in_four_soils"),
+    (cellophane.SEX_PANELS, "cellophane_pictures:make_one_gene_on_the_x"),
+    (cellophane.CHART_PANELS, "cellophane_pictures:make_classes_of_a_trait"),
+    (cellophane.HEAD_PANELS, "cellophane_pictures:make_four_heads_of_hair"),
+    (cellophane.COUPLE_PANELS, "cellophane_pictures:make_four_sight_couples"),
+    # POSN 2561 biology Q17-Q20: thirst_pictures.py
+    (thirst.WATER_PANELS, "thirst_pictures:make_four_water_dials"),
+    (thirst.AXIS_PANELS, "thirst_pictures:make_four_thyroid_axes"),
+    (thirst.WORK_PANELS, "thirst_pictures:make_four_hormones_at_work"),
+    (thirst.LOBE_PLATES, "thirst_pictures:make_organs_around_the_pituitary"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

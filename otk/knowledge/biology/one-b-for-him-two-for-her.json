@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.one_b_for_him_two_for_her.procedure",
+      "kind": "procedure",
+      "title": "ลักษณะที่อยู่ใต้อิทธิพลของเพศ",
+      "statement": "ในลักษณะที่อยู่ใต้อิทธิพลของเพศ ชาย Bb ศีรษะล้านแต่หญิง Bb ไม่ล้าน หญิงต้องมี BB จึงจะล้าน",
+      "steps": [
+        "ดูเพศ",
+        "นับ B ที่ต้องใช้",
+        "หาจีโนไทป์ที่เป็นไปได้"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 15
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q15"
+      ],
+      "note": "This one-gene rule is a school model; real hair loss depends on many genes and on age."
+    }
+  ]
+}

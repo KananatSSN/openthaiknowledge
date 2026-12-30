@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.count_the_boxes_for_a_colour_blind_boy.procedure",
+      "kind": "procedure",
+      "title": "โอกาสมีลูกตาบอดสี",
+      "statement": "หญิงพาหะกับชายตาปกติมีโอกาส 1 ใน 4 ที่ลูกจะเป็นชายตาบอดสี หรือครึ่งหนึ่งของลูกชายทั้งหมด",
+      "steps": [
+        "เขียนแอลลีลบน X ของพ่อแม่",
+        "จับคู่เซลล์สืบพันธุ์",
+        "นับช่อง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 16
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q16"
+      ],
+      "note": "The answer 25% counts all children; among sons alone it is 50% (ค)."
+    }
+  ]
+}

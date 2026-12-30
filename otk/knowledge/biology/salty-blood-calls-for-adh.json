@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การรักษาดุลยภาพ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.salty_blood_calls_for_adh.procedure",
+      "kind": "procedure",
+      "title": "ADH กับสมดุลน้ำ",
+      "statement": "เมื่อเลือดเข้มข้น ไฮโพทาลามัสทำให้กระหายน้ำและหลั่ง ADH มากขึ้น ไตจึงดูดน้ำกลับมากและปัสสาวะน้อย",
+      "steps": [
+        "อ่านความเข้มข้นของเลือด",
+        "เทียบกับ ADH",
+        "ดูปริมาณปัสสาวะ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 17
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q17"
+      ],
+      "note": "Dials show direction only, not measured values."
+    }
+  ]
+}

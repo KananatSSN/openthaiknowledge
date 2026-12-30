@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงสารผ่านเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.the_hair_cell_dries_first.procedure",
+      "kind": "procedure",
+      "title": "ขนรากในสารละลายเข้มข้น",
+      "statement": "ปุ๋ยยูเรียเข้มข้นทำให้น้ำออสโมซิสออกจากเซลล์ขนราก แวคิวโอลจึงเล็กลง แล้วน้ำจากเซลล์ข้างเคียงก็ออกตาม",
+      "steps": [
+        "เทียบความเข้มข้นในดินกับในเซลล์",
+        "บอกทิศของน้ำ",
+        "ดูว่าเซลล์ใดเสียน้ำก่อน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 12
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q12"
+      ],
+      "note": "Urea also leaks slowly into cells, so real cells may recover part of their water."
+    }
+  ]
+}

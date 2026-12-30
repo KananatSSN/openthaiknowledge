@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.two_messages_from_the_back_lobe.procedure",
+      "kind": "procedure",
+      "title": "อวัยวะเป้าหมายของฮอร์โมนต่อมใต้สมอง",
+      "statement": "ต่อมใต้สมองส่วนหลังปล่อย ADH ไปยังไต และออกซิโทซินไปยังเต้านมกับมดลูก",
+      "steps": [
+        "แยกส่วนหน้ากับส่วนหลัง",
+        "ตามลูกศร",
+        "จับคู่ฮอร์โมนกับอวัยวะ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 20
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q20"
+      ],
+      "note": "Hormones travel in the blood to the whole body; arrows show only the organs that answer."
+    }
+  ]
+}
