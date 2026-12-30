@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.which_part_times_the_breath.procedure",
+      "kind": "procedure",
+      "title": "ไฮโพทาลามัสและเมดัลลา",
+      "statement": "เมดัลลาเป็นศูนย์ควบคุมจังหวะการหายใจ ไฮโพทาลามัสควบคุมอุณหภูมิ ความหิว ความกระหายน้ำ และมีผลต่อหัวใจและความดันเลือดผ่านระบบประสาทอัตโนวัติ",
+      "steps": [
+        "หาทาลามัส",
+        "หาส่วนที่อยู่ใต้ลงมา",
+        "ไล่ตามก้านสมอง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 36
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q36"
+      ],
+      "note": "The medulla also holds the heart and vessel centres; school books still list heart beat and blood pressure under the hypothalamus."
+    }
+  ]
+}

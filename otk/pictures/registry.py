@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import ganglion_diagrams as ganglion
+from otk.sets._support import spore_diagrams as spore
 from otk.sets._support import husk_diagrams as husk
 from otk.sets._support import tendril_diagrams as tendril
 from otk.sets._support import canal_diagrams as canal
@@ -953,6 +955,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (tendril.SHOOT_PANELS, "tendril_pictures:make_auxin_in_four_shoots"),
     (tendril.STRESS_PANELS, "tendril_pictures:make_stress_answers"),
     (tendril.NEURON_PLATES, "tendril_pictures:make_neuron_parts"),
+    # synapses, the spinal cord, pupils and pulse, head nerves and voltage traces: ganglion_pictures.py
+    (ganglion.SYNAPSE_PANELS, "ganglion_pictures:make_synapse_faults"),
+    (ganglion.CORD_PLATES, "ganglion_pictures:make_spinal_cord_cut"),
+    (ganglion.PUPIL_PANELS, "ganglion_pictures:make_pupil_and_pulse"),
+    (ganglion.NERVE_PANELS, "ganglion_pictures:make_four_head_nerves"),
+    (ganglion.TRACE_PANELS, "ganglion_pictures:make_four_voltage_traces"),
+    # speech areas, a brain section, cells and viruses, fungi and body plans: spore_pictures.py
+    (spore.SPEECH_PLATES, "spore_pictures:make_speech_areas"),
+    (spore.MIDLINE_PLATES, "spore_pictures:make_brain_midline"),
+    (spore.CELL_PANELS, "spore_pictures:make_cells_and_viruses"),
+    (spore.SPORE_PANELS, "spore_pictures:make_spore_makers"),
+    (spore.PLAN_PANELS, "spore_pictures:make_four_body_plans"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

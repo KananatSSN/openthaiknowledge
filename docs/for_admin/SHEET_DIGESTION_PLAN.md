@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2564 bank — in progress, 30/100 (2026-12-30)
+### Biology POSN 2564 bank — in progress, 40/100 (2026-12-30)
 
 - Branch: `digest/posn2564-biology`, here and in the bank repository, started from `digest/posn2565-biology`.
-- Questions 1–30 are done; next is wave 4, questions 31–40.
+- Questions 1–40 are done; next is wave 5, questions 41–50.
 - `docs/for_admin/sheet_digestion_biology2564.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - The PDF is a scan of 26 pages with no text layer and no answer key; every question is read from rendered pages.
 - Plates come in 8 balanced orders, as for 2565.
@@ -4549,3 +4549,10 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten new plate families: `otk/pictures/husk_pictures.py` and `otk/pictures/tendril_pictures.py`.
 - Question 22 follows school books (ข); in the field takhian seeds do not need fire. Question 25: ข is arguable, ก is the expected key.
 - Targeted batch passed.
+
+### 2026-12-30 — POSN 2564 biology, wave 4 (questions 31–40)
+
+- Ten solvers, generators and knowledge units on synapses, white matter, the autonomic system, speech areas, head nerves, the hypothalamus and medulla, rod cells, viruses, fungi and animal body plans.
+- Ten new plate families: `otk/pictures/ganglion_pictures.py` and `otk/pictures/spore_pictures.py`.
+- Question 33: freezing uses both systems; ง is the expected key. Question 36: the medulla also holds the heart centre; ข is the expected key.
+- Targeted batch passed (now one pooled run).

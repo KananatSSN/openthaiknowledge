@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.shell_legs_and_blood.procedure",
+      "kind": "procedure",
+      "title": "ลักษณะของไฟลัมสัตว์",
+      "statement": "อาร์โทรพอดมีโครงร่างแข็งภายนอกที่มีไคทิน รยางค์เป็นข้อต่อ และระบบเลือดเปิด มอลลัสก์มีเท้ากล้ามเนื้อ แอนเนลิดมีระบบเลือดปิด เอไคโนเดิร์มมีระบบท่อน้ำ",
+      "steps": [
+        "ดูสิ่งปกคลุม",
+        "ดูรยางค์",
+        "ระบุไฟลัม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 40
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q40"
+      ],
+      "note": "Animals are not drawn to one scale."
+    }
+  ]
+}

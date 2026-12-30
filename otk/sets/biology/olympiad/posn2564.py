@@ -23,10 +23,17 @@ from otk.sets._support.husk_diagrams import (
 from otk.sets._support.tendril_diagrams import (
     CURVE_PLATES, MOVE_PANELS, NEURON_PLATES, SHOOT_PANELS, STRESS_PANELS,
 )
+from otk.sets._support.ganglion_diagrams import (
+    CORD_PLATES, NERVE_PANELS, PUPIL_PANELS, SYNAPSE_PANELS, TRACE_PANELS,
+)
+from otk.sets._support.spore_diagrams import (
+    CELL_PANELS, MIDLINE_PLATES, PLAN_PANELS, SPEECH_PLATES, SPORE_PANELS,
+)
 from otk.sheets.posn2564_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
     q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
+    q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -639,3 +646,193 @@ class NeuronParts(_Base):
             30, NEURON_STEMS[case], spec, q30.solve(case=case, parts=spec.parts),
             "สัญญาณเข้าทางเดนไดรต์ ผ่านตัวเซลล์ ไปตามแอกซอน แล้วถึงปลายแอกซอน",
             "ระบบประสาท", "ภาพเซลล์ประสาท มีหมายเลข 1 ถึง 4")
+
+
+SYNAPSE_STEMS = {
+    "stays": "ภาพแสดงไซแนปส์ระหว่างเซลล์ประสาทกับกล้ามเนื้อสี่แบบ ภาพใดคือผลของสารที่ยับยั้งเอนไซม์ อะซิติลโคลีนเอสเทอเรส",
+    "blocked": "ภาพแสดงไซแนปส์ระหว่างเซลล์ประสาทกับกล้ามเนื้อสี่แบบ ภาพใดคือผลของสารที่จับตัวรับแทนสารสื่อประสาท",
+    "silent": "ภาพแสดงไซแนปส์ระหว่างเซลล์ประสาทกับกล้ามเนื้อสี่แบบ ภาพใดคือผลของสารพิษที่ยับยั้งการหลั่งสารสื่อประสาท",
+    "normal": "ภาพแสดงไซแนปส์ระหว่างเซลล์ประสาทกับกล้ามเนื้อสี่แบบ ภาพใดคือไซแนปส์ที่ทำงานปกติ",
+}
+
+
+@question_type("biology.posn2564_q31", display_name={"th": "ความผิดปกติที่ไซแนปส์"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class SynapseFaults(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SYNAPSE_PANELS), rng.choice(tuple(SYNAPSE_STEMS))
+        return _panel(
+            31, SYNAPSE_STEMS[case], spec, q31.solve(case=case, parts=spec.parts),
+            "ดูว่ามีสารสื่อประสาท เอนไซม์ และไอออนไหลเข้าหรือไม่",
+            "ระบบประสาท", "ภาพไซแนปส์สี่แบบ A ถึง D")
+
+
+CORD_STEMS = {
+    "white": "ภาพแสดงไขสันหลังตัดขวางและเส้นประสาทไขสันหลัง หมายเลขใดคือเนื้อขาว (white matter)",
+    "grey": "ภาพแสดงไขสันหลังตัดขวางและเส้นประสาทไขสันหลัง หมายเลขใดคือเนื้อเทา (gray matter)",
+    "ganglion": "ภาพแสดงไขสันหลังตัดขวางและเส้นประสาทไขสันหลัง หมายเลขใดคือปมประสาทที่มีตัวเซลล์ประสาทรับความรู้สึก",
+    "nerve": "ภาพแสดงไขสันหลังตัดขวางและเส้นประสาทไขสันหลัง หมายเลขใดคือเส้นประสาทไขสันหลัง ที่มีทั้งใยรับความรู้สึกและใยสั่งการ",
+}
+
+
+@question_type("biology.posn2564_q32", display_name={"th": "เนื้อขาวและเนื้อเทา"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class SpinalCordCut(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CORD_PLATES), rng.choice(tuple(CORD_STEMS))
+        return _numbered(
+            32, CORD_STEMS[case], spec, q32.solve(case=case, parts=spec.parts),
+            "เนื้อเทารูปปีกผีเสื้ออยู่ด้านใน เนื้อขาวล้อมรอบ ปมประสาทอยู่นอกไขสันหลัง",
+            "ระบบประสาท", "ภาพไขสันหลังตัดขวาง มีหมายเลข 1 ถึง 4")
+
+
+PUPIL_STEMS = {
+    "rest": "ภาพแสดงขนาดรูม่านตาและคลื่นไฟฟ้าหัวใจของคนสี่คน ปกติรูม่านตากว้างประมาณ 5 มิลลิเมตร และหัวใจเต้น 5 ครั้งในช่วงเวลาที่แสดง ภาพใดแสดงผลของระบบประสาทพาราซิมพาเทติก",
+    "alarm": "ภาพแสดงขนาดรูม่านตาและคลื่นไฟฟ้าหัวใจของคนสี่คน ปกติรูม่านตากว้างประมาณ 5 มิลลิเมตร และหัวใจเต้น 5 ครั้งในช่วงเวลาที่แสดง ภาพใดแสดงผลของระบบประสาทซิมพาเทติก",
+    "drops": "ภาพแสดงขนาดรูม่านตาและคลื่นไฟฟ้าหัวใจของคนสี่คน ปกติรูม่านตากว้างประมาณ 5 มิลลิเมตร และหัวใจเต้น 5 ครั้งในช่วงเวลาที่แสดง ภาพใดคือคนที่หยอดยาขยายม่านตาเท่านั้น",
+    "torch": "ภาพแสดงขนาดรูม่านตาและคลื่นไฟฟ้าหัวใจของคนสี่คน ปกติรูม่านตากว้างประมาณ 5 มิลลิเมตร และหัวใจเต้น 5 ครั้งในช่วงเวลาที่แสดง ภาพใดคือคนที่ถูกส่องไฟเข้าตาเท่านั้น",
+}
+
+
+@question_type("biology.posn2564_q33", display_name={"th": "ผลของระบบประสาทอัตโนวัติ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class PupilAndPulse(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PUPIL_PANELS), rng.choice(tuple(PUPIL_STEMS))
+        return _panel(
+            33, PUPIL_STEMS[case], spec, q33.solve(case=case, parts=spec.parts),
+            "ดูทั้งขนาดรูม่านตาและจำนวนครั้งที่หัวใจเต้น เทียบกับค่าปกติ",
+            "ระบบประสาท", "ภาพดวงตาและคลื่นไฟฟ้าหัวใจสี่ภาพ A ถึง D")
+
+
+SPEECH_STEMS = {
+    "speak": "ภาพแสดงบริเวณต่าง ๆ ของสมองซีกซ้าย ผู้ป่วยเข้าใจคำพูดแต่เปล่งเสียงพูดไม่ได้ น่าจะบาดเจ็บที่หมายเลขใด",
+    "grasp": "ภาพแสดงบริเวณต่าง ๆ ของสมองซีกซ้าย ผู้ป่วยได้ยินเสียงแต่ไม่เข้าใจคำพูด น่าจะบาดเจ็บที่หมายเลขใด",
+    "see": "ภาพแสดงบริเวณต่าง ๆ ของสมองซีกซ้าย ผู้ป่วยตาปกติแต่มองไม่เห็นภาพ น่าจะบาดเจ็บที่หมายเลขใด",
+    "touch": "ภาพแสดงบริเวณต่าง ๆ ของสมองซีกซ้าย ผู้ป่วยไม่รับรู้การสัมผัสที่ผิวหนัง น่าจะบาดเจ็บที่หมายเลขใด",
+}
+
+
+@question_type("biology.posn2564_q34", display_name={"th": "บริเวณของสมองที่เกี่ยวกับการพูด"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class SpeechAreas(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SPEECH_PLATES), rng.choice(tuple(SPEECH_STEMS))
+        return _numbered(
+            34, SPEECH_STEMS[case], spec, q34.solve(case=case, parts=spec.parts),
+            "สมองส่วนหน้าควบคุมการพูด ส่วนข้างแปลเสียง ส่วนท้ายรับภาพ ส่วนบนรับสัมผัส",
+            "ระบบประสาท", "ภาพสมองซีกซ้าย มีหมายเลข 1 ถึง 4")
+
+
+NERVE_STEMS = {
+    "eight": "ภาพแสดงเส้นประสาทสมองสี่คู่ ภาพใดคือเส้นประสาทสมองคู่ที่ 8 (CN VIII)",
+    "two": "ภาพแสดงเส้นประสาทสมองสี่คู่ ภาพใดคือเส้นประสาทสมองคู่ที่ 2 (CN II)",
+    "three": "ภาพแสดงเส้นประสาทสมองสี่คู่ ภาพใดคือเส้นประสาทสมองคู่ที่ 3 (CN III)",
+    "five": "ภาพแสดงเส้นประสาทสมองสี่คู่ ภาพใดคือเส้นประสาทสมองคู่ที่ 5 (CN V)",
+}
+
+
+@question_type("biology.posn2564_q35", display_name={"th": "เส้นประสาทสมอง"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class FourHeadNerves(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(NERVE_PANELS), rng.choice(tuple(NERVE_STEMS))
+        return _panel(
+            35, NERVE_STEMS[case], spec, q35.solve(case=case, parts=spec.parts),
+            "คู่ที่ 2 รับภาพ คู่ที่ 3 กลอกตา คู่ที่ 5 รับความรู้สึกที่ใบหน้า คู่ที่ 8 ได้ยินและทรงตัว",
+            "ระบบประสาท", "ภาพเส้นประสาทสมองสี่คู่ A ถึง D")
+
+
+MIDLINE_STEMS = {
+    "breath": "ภาพแสดงสมองผ่ากลาง หมายเลขใดเป็นศูนย์ควบคุมจังหวะการหายใจ",
+    "heat": "ภาพแสดงสมองผ่ากลาง หมายเลขใดควบคุมอุณหภูมิของร่างกาย ความหิว และความกระหายน้ำ",
+    "balance": "ภาพแสดงสมองผ่ากลาง หมายเลขใดควบคุมการทรงตัว",
+    "gland": "ภาพแสดงสมองผ่ากลาง หมายเลขใดคือต่อมไร้ท่อที่หลั่งฮอร์โมนหลายชนิด",
+}
+
+
+@question_type("biology.posn2564_q36", display_name={"th": "ไฮโพทาลามัสและเมดัลลา"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาท")
+class BrainMidline(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MIDLINE_PLATES), rng.choice(tuple(MIDLINE_STEMS))
+        return _numbered(
+            36, MIDLINE_STEMS[case], spec, q36.solve(case=case, parts=spec.parts),
+            "ไฮโพทาลามัสอยู่ใต้ทาลามัสและมีต่อมใต้สมองห้อยอยู่ เมดัลลาอยู่ล่างสุดต่อกับไขสันหลัง",
+            "ระบบประสาท", "ภาพสมองผ่ากลาง มีหมายเลข 1 ถึง 4")
+
+
+TRACE_STEMS = {
+    "rod": "กราฟแสดงศักย์เยื่อเซลล์ของเซลล์สี่เซลล์ ภาพใดคือเซลล์รูปแท่งในเรตินาเมื่อได้รับแสง",
+    "impulse": "กราฟแสดงศักย์เยื่อเซลล์ของเซลล์สี่เซลล์ ภาพใดคือแอกชันโพเทนเชียล",
+    "excite": "กราฟแสดงศักย์เยื่อเซลล์ของเซลล์สี่เซลล์ ภาพใดคือเซลล์ประสาทที่ถูกกระตุ้น แต่ไม่ถึงระดับเทรชโฮลด์",
+    "hold": "กราฟแสดงศักย์เยื่อเซลล์ของเซลล์สี่เซลล์ ภาพใดคือเซลล์ประสาทที่ถูกยับยั้ง",
+}
+
+
+@question_type("biology.posn2564_q37", display_name={"th": "ศักย์เยื่อเซลล์รูปแท่งเมื่อได้รับแสง"},
+               level=LEVEL, subject=SUBJECT, topic="อวัยวะรับความรู้สึก")
+class FourVoltageTraces(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TRACE_PANELS), rng.choice(tuple(TRACE_STEMS))
+        return _panel(
+            37, TRACE_STEMS[case], spec, q37.solve(case=case, parts=spec.parts),
+            "ไฮเพอร์โพลาไรเซชันคือศักย์เป็นลบมากขึ้น เซลล์รูปแท่งในที่มืดมีศักย์ประมาณ −40 มิลลิโวลต์",
+            "อวัยวะรับความรู้สึก", "กราฟศักย์เยื่อเซลล์สี่กราฟ A ถึง D")
+
+
+GERM_STEMS = {
+    "phage": "ภาพแสดงเซลล์และไวรัสสี่ชนิด ภาพใดคือแบคเทอริโอเฟจซึ่งมีสารพันธุกรรมเป็น DNA",
+    "rna": "ภาพแสดงเซลล์และไวรัสสี่ชนิด ภาพใดคือไวรัสที่มีสารพันธุกรรมเป็น RNA",
+    "bare": "ภาพแสดงเซลล์และไวรัสสี่ชนิด ภาพใดคือเซลล์ที่ไม่มีเยื่อหุ้มนิวเคลียส",
+    "nucleus": "ภาพแสดงเซลล์และไวรัสสี่ชนิด ภาพใดคือเซลล์ยูแคริโอต",
+}
+
+
+@question_type("biology.posn2564_q38", display_name={"th": "เซลล์กับไวรัส"},
+               level=LEVEL, subject=SUBJECT, topic="อาณาจักรมอเนอรา")
+class CellsAndViruses(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CELL_PANELS), rng.choice(tuple(GERM_STEMS))
+        return _panel(
+            38, GERM_STEMS[case], spec, q38.solve(case=case, parts=spec.parts),
+            "ดูว่ามีไซโทพลาซึมหรือไม่ มีนิวเคลียสหรือไม่ และสีของสารพันธุกรรม",
+            "อาณาจักรมอเนอรา", "ภาพเซลล์และไวรัสสี่ชนิด A ถึง D")
+
+
+SPORE_STEMS = {
+    "zygo": "ภาพแสดงการสร้างสปอร์ของฟังไจสี่กลุ่ม ภาพใดคือราดำที่ไฮฟาไม่มีผนังกั้น",
+    "basidium": "ภาพแสดงการสร้างสปอร์ของฟังไจสี่กลุ่ม ภาพใดสร้างเบสิดิโอสปอร์",
+    "ascus": "ภาพแสดงการสร้างสปอร์ของฟังไจสี่กลุ่ม ภาพใดสร้างแอสโคสปอร์",
+    "swims": "ภาพแสดงการสร้างสปอร์ของฟังไจสี่กลุ่ม ภาพใดคือไคทริดที่มีสปอร์เคลื่อนที่ได้",
+}
+
+
+@question_type("biology.posn2564_q39", display_name={"th": "กลุ่มของฟังไจกับสปอร์"},
+               level=LEVEL, subject=SUBJECT, topic="อาณาจักรฟังไจ")
+class SporeMakers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SPORE_PANELS), rng.choice(tuple(SPORE_STEMS))
+        return _panel(
+            39, SPORE_STEMS[case], spec, q39.solve(case=case, parts=spec.parts),
+            "นับสปอร์และดูที่เกิด: บนฐาน ในถุง ในผนังหนา หรือว่ายน้ำได้",
+            "อาณาจักรฟังไจ", "ภาพการสร้างสปอร์ของฟังไจสี่กลุ่ม A ถึง D")
+
+
+PLAN_STEMS = {
+    "jointed": "ภาพแสดงสัตว์สี่ชนิด ภาพใดมีโครงร่างแข็งภายนอกที่มีไคทิน รยางค์เป็นข้อต่อ และระบบเลือดแบบเปิด",
+    "closed": "ภาพแสดงสัตว์สี่ชนิด ภาพใดมีลำตัวเป็นปล้องและมีระบบเลือดแบบปิด",
+    "foot": "ภาพแสดงสัตว์สี่ชนิด ภาพใดมีเปลือกหินปูน และใช้เท้ากล้ามเนื้อแผ่นเดียวเคลื่อนที่",
+    "water": "ภาพแสดงสัตว์สี่ชนิด ภาพใดใช้ระบบท่อน้ำและทิวบ์ฟีตในการเคลื่อนที่",
+}
+
+
+@question_type("biology.posn2564_q40", display_name={"th": "ลักษณะของไฟลัมสัตว์"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class FourBodyPlans(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PLAN_PANELS), rng.choice(tuple(PLAN_STEMS))
+        return _panel(
+            40, PLAN_STEMS[case], spec, q40.solve(case=case, parts=spec.parts),
+            "ดูสิ่งปกคลุมร่างกายและรยางค์ก่อน แล้วจึงนึกถึงระบบเลือด",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพสัตว์สี่ชนิด A ถึง D")

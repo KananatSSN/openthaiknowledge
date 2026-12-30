@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.read_the_pupil_and_the_pulse.procedure",
+      "kind": "procedure",
+      "title": "ผลของระบบประสาทอัตโนวัติ",
+      "statement": "ระบบซิมพาเทติกทำให้รูม่านตาขยายและหัวใจเต้นเร็ว ระบบพาราซิมพาเทติกทำให้รูม่านตาหดและหัวใจเต้นช้า ยาหยอดตาหรือแสงมีผลเฉพาะที่ตา",
+      "steps": [
+        "วัดรูม่านตา",
+        "นับการเต้นของหัวใจ",
+        "เทียบกับปกติ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 33
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q33"
+      ],
+      "note": "In a real freeze both systems are active; the slowed heart is the parasympathetic part and ง is the expected key."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.number_the_head_nerves.procedure",
+      "kind": "procedure",
+      "title": "เส้นประสาทสมอง",
+      "statement": "เส้นประสาทสมองคู่ที่ 8 นำความรู้สึกได้ยินและการทรงตัวจากหูชั้นใน คู่ที่ 2 นำภาพจากเรตินา คู่ที่ 3 ควบคุมกล้ามเนื้อลูกตา และคู่ที่ 5 รับความรู้สึกจากใบหน้า",
+      "steps": [
+        "ดูอวัยวะที่เส้นประสาทไปถึง",
+        "ระบุหน้าที่",
+        "จับคู่กับหมายเลข"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 35
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q35"
+      ],
+      "note": "Nerve V also moves the chewing muscles."
+    }
+  ]
+}

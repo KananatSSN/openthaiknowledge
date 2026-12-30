@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import ganglion_diagrams as ganglion
+from otk.sets._support import spore_diagrams as spore
 from otk.sets._support import husk_diagrams as husk
 from otk.sets._support import tendril_diagrams as tendril
 from otk.sets._support import canal_diagrams as canal
@@ -17,7 +19,7 @@ from otk.sets._support import assay_diagrams as assay
 from otk.sets._support import bristle_diagrams as bristle
 from otk.sets.biology.olympiad import posn2564 as sets
 
-NUMBERS = tuple(range(1, 31))
+NUMBERS = tuple(range(1, 41))
 FAMILIES = (assay.SORTED_PLATES, assay.TUBE_PANELS, assay.LANE_PLATES,
             assay.SPROUT_PANELS, assay.RESULT_PANELS, bristle.SECTION_PANELS,
             bristle.CHAIN_PANELS, bristle.GIANT_PANELS, bristle.KIND_PANELS,
@@ -29,7 +31,11 @@ FAMILIES = (assay.SORTED_PLATES, assay.TUBE_PANELS, assay.LANE_PLATES,
             husk.WAKER_PANELS, husk.SHOWY_PANELS, husk.STAGE_PANELS,
             husk.FRUIT_PANELS, husk.ANTHER_PLATES, tendril.CURVE_PLATES,
             tendril.MOVE_PANELS, tendril.SHOOT_PANELS, tendril.STRESS_PANELS,
-            tendril.NEURON_PLATES)
+            tendril.NEURON_PLATES,
+            ganglion.SYNAPSE_PANELS, ganglion.CORD_PLATES, ganglion.PUPIL_PANELS,
+            ganglion.NERVE_PANELS, ganglion.TRACE_PANELS, spore.SPEECH_PLATES,
+            spore.MIDLINE_PLATES, spore.CELL_PANELS, spore.SPORE_PANELS,
+            spore.PLAN_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.SORTED_STEMS, 2: sets.TUBE_STEMS, 3: sets.SECTION_STEMS,
@@ -43,7 +49,11 @@ PANEL_STEMS = {1: sets.SORTED_STEMS, 2: sets.TUBE_STEMS, 3: sets.SECTION_STEMS,
                21: sets.CURVE_STEMS, 22: sets.WAKER_STEMS, 23: sets.NASTIC_STEMS,
                24: sets.SHOOT_STEMS, 25: sets.SHOWY_STEMS, 26: sets.STRESS_STEMS,
                27: sets.STAGE_STEMS, 28: sets.FRUIT_STEMS, 29: sets.ANTHER_STEMS,
-               30: sets.NEURON_STEMS}
+               30: sets.NEURON_STEMS,
+               31: sets.SYNAPSE_STEMS, 32: sets.CORD_STEMS, 33: sets.PUPIL_STEMS,
+               34: sets.SPEECH_STEMS, 35: sets.NERVE_STEMS, 36: sets.MIDLINE_STEMS,
+               37: sets.TRACE_STEMS, 38: sets.GERM_STEMS, 39: sets.SPORE_STEMS,
+               40: sets.PLAN_STEMS}
 
 
 def solver(n):
@@ -201,3 +211,36 @@ def test_the_husk_and_tendril_plates_draw_what_the_solvers_say():
     assert solver(28).FACTS == husk.FRUITS
     assert solver(29).FACTS == husk.ANTHER
     assert solver(30).FACTS == tendril.NEURON
+    assert shown(31) == "no_enzyme"  # ค
+    assert shown(32) == "white"  # ข
+    assert shown(33) == "calm"  # ง
+    assert shown(34) == "front"  # ก
+    assert shown(35) == "hearing"  # ง
+    assert shown(36) == "medulla"  # ข
+    assert shown(37) == "rod"  # ค
+    assert shown(38) == "phage"  # ข
+    assert shown(39) == "mould"  # ค
+    assert shown(40) == "crab"  # ก
+    assert solver(31).paper() == ["ค"]
+    assert solver(32).paper() == ["ข"]
+    assert solver(33).paper() == ["ง"]
+    assert solver(34).paper() == ["ก"]
+    assert solver(35).paper() == ["ง"]
+    assert solver(36).paper() == ["ข"]
+    assert solver(37).paper() == ["ค"]
+    assert solver(38).paper() == ["ข"]
+    assert solver(39).paper() == ["ค"]
+    assert solver(40).paper() == ["ก"]
+
+
+def test_the_ganglion_and_spore_plates_draw_what_the_solvers_say():
+    assert solver(31).FACTS == ganglion.SYNAPSES
+    assert solver(32).FACTS == ganglion.CORD
+    assert solver(33).FACTS == ganglion.PUPILS
+    assert solver(34).FACTS == spore.SPEECH
+    assert solver(35).FACTS == ganglion.NERVES
+    assert solver(36).FACTS == spore.MIDLINE
+    assert solver(37).FACTS == ganglion.TRACES
+    assert solver(38).FACTS == spore.CELLS
+    assert solver(39).FACTS == spore.SPORES
+    assert solver(40).FACTS == spore.PLANS

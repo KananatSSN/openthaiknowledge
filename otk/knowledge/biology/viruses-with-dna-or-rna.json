@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "อาณาจักรมอเนอรา",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.viruses_with_dna_or_rna.procedure",
+      "kind": "procedure",
+      "title": "เซลล์กับไวรัส",
+      "statement": "ไวรัสไม่มีโครงสร้างเป็นเซลล์และมีสารพันธุกรรมเป็น DNA หรือ RNA อย่างใดอย่างหนึ่ง แบคทีเรียและอาร์เคียเป็นเซลล์ที่ไม่มีเยื่อหุ้มนิวเคลียส",
+      "steps": [
+        "ดูว่าเป็นเซลล์หรือไม่",
+        "หานิวเคลียส",
+        "ดูชนิดสารพันธุกรรม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 38
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q38"
+      ],
+      "note": "Not to one scale: a phage is far smaller than a bacterium."
+    }
+  ]
+}

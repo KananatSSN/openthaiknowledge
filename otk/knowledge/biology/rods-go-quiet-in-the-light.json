@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "อวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.rods_go_quiet_in_the_light.procedure",
+      "kind": "procedure",
+      "title": "ศักย์เยื่อเซลล์รูปแท่งเมื่อได้รับแสง",
+      "statement": "ในที่มืดเซลล์รูปแท่งมีช่องโซเดียมเปิดและศักย์ประมาณ −40 มิลลิโวลต์ เมื่อได้รับแสงช่องปิด ศักย์จึงเป็นลบมากขึ้น เรียกว่าไฮเพอร์โพลาไรเซชัน",
+      "steps": [
+        "อ่านศักย์เริ่มต้น",
+        "ดูทิศที่เปลี่ยน",
+        "ดูค่าสุดท้าย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 37
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q37"
+      ],
+      "note": "Voltages are typical round values; traces are schematic."
+    }
+  ]
+}

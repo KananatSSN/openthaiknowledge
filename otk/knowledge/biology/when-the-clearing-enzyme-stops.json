@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.when_the_clearing_enzyme_stops.procedure",
+      "kind": "procedure",
+      "title": "ความผิดปกติที่ไซแนปส์",
+      "statement": "เอนไซม์อะซิติลโคลีนเอสเทอเรสสลายอะซิติลโคลีนในช่องไซแนปส์ ถ้าถูกยับยั้ง สารสื่อประสาทจะค้างอยู่และกระตุ้นเซลล์ต่อเนื่อง",
+      "steps": [
+        "หาสารสื่อประสาท",
+        "หาเอนไซม์",
+        "ดูตัวรับและไอออน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 31
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q31"
+      ],
+      "note": "Continued exposure later makes receptors unresponsive; the plate shows the first effect."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.speaking_is_planned_in_front.procedure",
+      "kind": "procedure",
+      "title": "บริเวณของสมองที่เกี่ยวกับการพูด",
+      "statement": "บริเวณโบรคาในสมองส่วนหน้าควบคุมการเปล่งคำพูด บริเวณเวอร์นิเกในสมองส่วนขมับทำให้เข้าใจคำพูด สมองส่วนท้ายทอยรับภาพ และส่วนข้างรับสัมผัส",
+      "steps": [
+        "ระบุสิ่งที่ผู้ป่วยทำไม่ได้",
+        "หาบริเวณที่ทำหน้าที่นั้น",
+        "อ่านหมายเลข"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 34
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q34"
+      ],
+      "note": "Edges of the areas are approximate."
+    }
+  ]
+}

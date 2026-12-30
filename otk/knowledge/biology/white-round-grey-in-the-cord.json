@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาท",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.white_round_grey_in_the_cord.procedure",
+      "kind": "procedure",
+      "title": "เนื้อขาวและเนื้อเทา",
+      "statement": "เนื้อขาวคือกลุ่มแอกซอนที่มีไมอีลินในระบบประสาทส่วนกลาง ในไขสันหลังเนื้อขาวล้อมรอบเนื้อเทาซึ่งมีตัวเซลล์ประสาท นอกไขสันหลังเรียกว่าเส้นประสาทและปมประสาท",
+      "steps": [
+        "หาขอบไขสันหลัง",
+        "แยกด้านในกับด้านนอก",
+        "ดูตัวเซลล์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 32
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q32"
+      ],
+      "note": "Axons are drawn far larger than life."
+    }
+  ]
+}

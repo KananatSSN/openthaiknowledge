@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "อาณาจักรฟังไจ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.name_a_fungus_by_its_spores.procedure",
+      "kind": "procedure",
+      "title": "กลุ่มของฟังไจกับสปอร์",
+      "statement": "ราดำมีไฮฟาไม่มีผนังกั้นและสร้างไซโกสปอร์ เห็ดและราสนิมสร้างเบสิดิโอสปอร์บนเบสิเดียม ราถ้วยสร้างแอสโคสปอร์ในแอสคัส ไคทริดมีสปอร์ที่มีแฟลเจลลัม",
+      "steps": [
+        "ดูที่เกิดสปอร์",
+        "นับสปอร์",
+        "ระบุกลุ่ม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 39
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q39"
+      ],
+      "note": "Walls form only where reproductive parts are cut off from a mould's hypha."
+    }
+  ]
+}
