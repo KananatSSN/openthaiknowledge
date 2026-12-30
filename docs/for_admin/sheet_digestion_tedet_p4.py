@@ -135,6 +135,28 @@ OWN = {
         entrance.logic-deduction entrance.pigeonhole-basic entrance.wire-shapes-perimeter
         entrance.multiplier-pattern-terms entrance.map-directions entrance.range-count-multiples
         entrance.logic-deduction''',
+    '2566': '''
+        entrance.work-backwards-money entrance.capacity-compare entrance.integer-part-division
+        entrance.shape-names-sides entrance.unit-length-counting entrance.ceiling-division-units
+        entrance.best-buy-unit-price entrance.block-fraction-sum entrance.digit-condition-casework
+        entrance.pictograph-reading entrance.scale-reading entrance.clock-elapsed-time
+        entrance.composite-squares-area entrance.fraction-order-of-operations entrance.table-reading
+        entrance.pictograph-reading entrance.chart-two-series entrance.rate-over-time entrance.small-integer-system
+        entrance.unit-length-counting entrance.arithmetic-sum entrance.tile-shape-enumeration
+        entrance.digit-position-sequence entrance.magic-square entrance.remainder-conditions
+        entrance.arithmetic-pattern-term entrance.figure-pattern-count entrance.digit-condition-casework
+        entrance.clock-hands entrance.table-reading''',
+    '2567': '''
+        entrance.weight-relations entrance.row-pattern-position entrance.assign-names-permutation
+        entrance.inequality-bounds entrance.table-reading entrance.markup-then-discount entrance.scale-reading
+        entrance.shape-names-sides entrance.pictograph-reading entrance.paper-folding entrance.ratio-chain-parts
+        entrance.units-digit-power entrance.scale-reading entrance.digit-condition-casework
+        entrance.chart-two-series entrance.unit-length-counting entrance.digit-condition-casework
+        entrance.range-count-multiples entrance.calendar-weekday entrance.legs-count-equation
+        entrance.clock-elapsed-time entrance.pictograph-reading entrance.small-integer-system
+        entrance.defined-operation entrance.table-reading entrance.square-rectangle-area
+        entrance.digit-position-sequence entrance.digit-triple-count entrance.figure-pattern-count
+        entrance.program-flow-steps''',
 }
 
 if __name__ == '__main__':
