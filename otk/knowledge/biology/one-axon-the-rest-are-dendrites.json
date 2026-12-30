@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาทและอวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.one_axon_the_rest_are_dendrites.procedure",
+      "kind": "procedure",
+      "title": "แอกซอนและเดนไดรต์",
+      "statement": "เซลล์ประสาทมีแอกซอนหนึ่งแขนง ส่วนแขนงที่เหลือเป็นเดนไดรต์ จำนวนเดนไดรต์ใช้แบ่งชนิดเซลล์ประสาท",
+      "steps": [
+        "หาแอกซอน",
+        "นับเดนไดรต์",
+        "บอกชนิด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 33
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q33"
+      ],
+      "note": "A few neurons have no true axon; the paper ignores them."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาทและอวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.sodium_in_first_then_potassium_out.procedure",
+      "kind": "procedure",
+      "title": "ช่องไอออนระหว่างแอกชันโพเทนเชียล",
+      "statement": "ช่อง Na+ เปิดก่อนจึงเกิดดีโพลาไรเซชัน แล้วช่อง Na+ ถูกอุดและช่อง K+ เปิดจึงเกิดรีโพลาไรเซชัน",
+      "steps": [
+        "ดูช่อง Na+",
+        "ดูช่อง K+",
+        "อ่านศักย์ไฟฟ้า"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 34
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q34"
+      ],
+      "note": "Leak channels and the sodium-potassium pump are left out."
+    }
+  ]
+}

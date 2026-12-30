@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบขับถ่าย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.flame_coil_thread_or_gill.procedure",
+      "kind": "procedure",
+      "title": "อวัยวะรักษาสมดุลของสัตว์",
+      "statement": "พลานาเรียใช้เฟลมเซลล์ ไส้เดือนดินใช้เนฟริเดียม แมลงใช้ท่อมัลพิเกียน และปลาทะเลขับเกลือทางเหงือก",
+      "steps": [
+        "ดูรูปร่างอวัยวะ",
+        "ดูว่าต่อกับอะไร",
+        "จับคู่กับสัตว์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 32
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q32"
+      ],
+      "note": "A bird's cloaca is counted because it takes back water before the droppings leave."
+    }
+  ]
+}

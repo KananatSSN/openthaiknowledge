@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import oxalate_diagrams as oxalate
+from otk.sets._support import gateway_diagrams as gateway
 from otk.sets._support import letdown_diagrams as letdown
 from otk.sets._support import disguise_diagrams as disguise
 from otk.sets._support import cellophane_diagrams as cellophane
@@ -17,7 +19,7 @@ from otk.sets._support import cilium_diagrams as cilium
 from otk.sets._support import refuel_diagrams as refuel
 from otk.sets.biology.olympiad import posn2561 as sets
 
-NUMBERS = tuple(range(1, 31))
+NUMBERS = tuple(range(1, 41))
 FAMILIES = (cilium.AIRWAY_PLATES, cilium.EVENT_PANELS, cilium.PILE_PANELS,
             cilium.POLLEN_PANELS, cilium.LINE_PLATES, refuel.FUEL_PLATES,
             refuel.STEP_PANELS, refuel.ROAD_PLATES, refuel.BLOCK_PANELS,
@@ -29,7 +31,11 @@ FAMILIES = (cilium.AIRWAY_PLATES, cilium.EVENT_PANELS, cilium.PILE_PANELS,
             letdown.MILK_PLATES, letdown.ARM_PANELS, letdown.TISSUE_PANELS,
             letdown.SUGAR_PLATES, letdown.NEPHRON_PLATES, disguise.FRAME_PANELS,
             disguise.GUISE_PANELS, disguise.WALL_PANELS, disguise.ORIGIN_PANELS,
-            disguise.PORE_PANELS)
+            disguise.PORE_PANELS,
+            oxalate.STONE_PLATES, oxalate.KEEPER_PANELS, oxalate.SIGN_PANELS,
+            oxalate.EYE_PLATES, oxalate.TONGUE_PANELS, gateway.NEURON_PANELS,
+            gateway.MOMENT_PANELS, gateway.DRUG_PANELS, gateway.CHAIN_PLATES,
+            gateway.KEY_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.AIRWAY_STEMS, 2: sets.EVENT_STEMS, 3: sets.FUEL_STEMS,
@@ -43,7 +49,11 @@ PANEL_STEMS = {1: sets.AIRWAY_STEMS, 2: sets.EVENT_STEMS, 3: sets.FUEL_STEMS,
                21: sets.MILK_STEMS, 22: sets.FRAME_STEMS, 23: sets.ARM_STEMS,
                24: sets.TISSUE_STEMS, 25: sets.GUISE_STEMS, 26: sets.WALL_STEMS,
                27: sets.ORIGIN_STEMS, 28: sets.PORE_STEMS, 29: sets.SUGAR_STEMS,
-               30: sets.NEPHRON_STEMS}
+               30: sets.NEPHRON_STEMS,
+               31: sets.STONE_STEMS, 32: sets.KEEPER_STEMS, 33: sets.NEURON_STEMS,
+               34: sets.MOMENT_STEMS, 35: sets.DRUG_STEMS, 36: sets.SIGN_STEMS,
+               37: sets.CHAIN_STEMS, 38: sets.EYE_STEMS, 39: sets.KEY_STEMS,
+               40: sets.TONGUE_STEMS}
 
 
 def solver(n):
@@ -201,3 +211,36 @@ def test_the_letdown_and_disguise_plates_draw_what_the_solvers_say():
     assert solver(28).FACTS == disguise.PORES
     assert solver(29).FACTS == letdown.SUGAR
     assert solver(30).FACTS == letdown.NEPHRON
+    assert shown(31) == "leaf"  # ค
+    assert shown(32) == "coil"  # ง
+    assert shown(33) == "many"  # ข
+    assert shown(34) == "rise"  # ค
+    assert shown(35) == "less_sodium"  # ก
+    assert shown(36) == "pupil"  # ง
+    assert shown(37) == "s_second"  # ข
+    assert shown(38) == "exit"  # ง
+    assert shown(39) == "endorphin"  # ค
+    assert shown(40) == "whole"  # ง
+    assert solver(31).paper() == ["ค"]
+    assert solver(32).paper() == ["ง"]
+    assert solver(33).paper() == ["ข"]
+    assert solver(34).paper() == ["ค"]
+    assert solver(35).paper() == ["ก"]
+    assert solver(36).paper() == ["ง"]
+    assert solver(37).paper() == ["ข"]
+    assert solver(38).paper() == ["ง"]
+    assert solver(39).paper() == ["ค"]
+    assert solver(40).paper() == ["ง"]
+
+
+def test_the_oxalate_and_gateway_plates_draw_what_the_solvers_say():
+    assert solver(31).FACTS == oxalate.STONE
+    assert solver(32).FACTS == oxalate.KEEPERS
+    assert solver(33).FACTS == gateway.NEURONS
+    assert solver(34).FACTS == gateway.MOMENTS
+    assert solver(35).FACTS == gateway.DRUGS
+    assert solver(36).FACTS == oxalate.SIGNS
+    assert solver(37).FACTS == gateway.CHAIN
+    assert solver(38).FACTS == oxalate.EYE
+    assert solver(39).FACTS == gateway.KEYS
+    assert solver(40).FACTS == oxalate.TONGUES

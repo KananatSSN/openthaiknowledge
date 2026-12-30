@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาทและอวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.where_fibres_leave_nothing_is_seen.procedure",
+      "kind": "procedure",
+      "title": "จุดบอดและส่วนอื่นของตา",
+      "statement": "เส้นประสาทตาออกจากจอตาที่จุดบอด ซึ่งไม่มีเซลล์รับแสงจึงไม่เกิดภาพ",
+      "steps": [
+        "หาเส้นประสาทตา",
+        "หาจุดที่ออกจากลูกตา",
+        "เทียบกับโฟเวีย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 38
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q38"
+      ],
+      "note": "Layers of the eye wall are drawn thicker than life."
+    }
+  ]
+}

@@ -4911,6 +4911,16 @@ SCIENCE_POSN_BIOLOGY_KEYS = frozenset({
     "biology.posn2561_q28",
     "biology.posn2561_q29",
     "biology.posn2561_q30",
+    "biology.posn2561_q31",
+    "biology.posn2561_q32",
+    "biology.posn2561_q33",
+    "biology.posn2561_q34",
+    "biology.posn2561_q35",
+    "biology.posn2561_q36",
+    "biology.posn2561_q37",
+    "biology.posn2561_q38",
+    "biology.posn2561_q39",
+    "biology.posn2561_q40",
 })
 SCIENCE_PLACEMENTS.update({
     "biology.posn2560_q01": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "โครงสร้างของเซลล์", "outside_scope"),
@@ -5693,6 +5703,16 @@ SCIENCE_PLACEMENTS.update({
     "biology.posn2561_q28": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "โครงสร้างของพืชดอก", "outside_scope"),
     "biology.posn2561_q29": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบขับถ่าย", "outside_scope"),
     "biology.posn2561_q30": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบขับถ่าย", "outside_scope"),
+    "biology.posn2561_q31": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบขับถ่าย", "outside_scope"),
+    "biology.posn2561_q32": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบขับถ่าย", "outside_scope"),
+    "biology.posn2561_q33": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบประสาทและอวัยวะรับความรู้สึก", "outside_scope"),
+    "biology.posn2561_q34": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบประสาทและอวัยวะรับความรู้สึก", "outside_scope"),
+    "biology.posn2561_q35": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบประสาทและอวัยวะรับความรู้สึก", "outside_scope"),
+    "biology.posn2561_q36": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบประสาทและอวัยวะรับความรู้สึก", "outside_scope"),
+    "biology.posn2561_q37": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบประสาทและอวัยวะรับความรู้สึก", "outside_scope"),
+    "biology.posn2561_q38": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบประสาทและอวัยวะรับความรู้สึก", "outside_scope"),
+    "biology.posn2561_q39": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบประสาทและอวัยวะรับความรู้สึก", "outside_scope"),
+    "biology.posn2561_q40": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบประสาทและอวัยวะรับความรู้สึก", "outside_scope"),
 })
 
 # Reviewed waves of the POSN 2560–2562 chemistry papers; school indicators

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบขับถ่าย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.from_leaf_needles_to_a_kidney_stone.procedure",
+      "kind": "procedure",
+      "title": "ออกซาเลตกับนิ่วในไต",
+      "statement": "ผักบางชนิดมีออกซาเลตมาก ออกซาเลตที่ดูดซึมจะจับแคลเซียมในไตเป็นผลึกแคลเซียมออกซาเลต ซึ่งรวมเป็นนิ่วได้",
+      "steps": [
+        "หาแหล่งออกซาเลต",
+        "ตามการดูดซึม",
+        "หาที่ที่ผลึกรวมกัน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 31
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q31"
+      ],
+      "note": "Crystals and the stone are drawn far larger than life."
+    }
+  ]
+}

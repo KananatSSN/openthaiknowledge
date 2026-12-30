@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาทและอวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.the_last_neuron_touches_the_muscle.procedure",
+      "kind": "procedure",
+      "title": "เซลล์ประสาทของระบบอัตโนวัติ",
+      "statement": "เซลล์ประสาทซิมพาเทติกหลังปมประสาทเป็นตัวสั่งกล้ามเนื้อเรียบของหลอดเลือดแดง เซลล์ก่อนปมเพียงส่งต่อให้ในปมประสาท",
+      "steps": [
+        "แยกสองระบบ",
+        "หาปมประสาท",
+        "ดูว่าเซลล์ใดแตะอวัยวะ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 37
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q37"
+      ],
+      "note": "Most arteries have no parasympathetic supply."
+    }
+  ]
+}

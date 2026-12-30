@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาทและอวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.every_taste_all_over_the_tongue.procedure",
+      "kind": "procedure",
+      "title": "การรับรสบนลิ้น",
+      "statement": "ตุ่มรับรสทุกรสกระจายอยู่ทั่วลิ้น แผนที่ลิ้นที่แบ่งเขตรสเป็นความเข้าใจผิด",
+      "steps": [
+        "ดูสีของจุด",
+        "ดูว่ากระจายหรือแบ่งเขต",
+        "ดูบริเวณที่ไม่รับรส"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 40
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q40"
+      ],
+      "note": "Each real bud senses all five tastes; the plate colours one taste per dot. The middle of the tongue has few buds."
+    }
+  ]
+}

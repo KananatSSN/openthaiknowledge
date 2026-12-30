@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import oxalate_diagrams as oxalate
+from otk.sets._support import gateway_diagrams as gateway
 from otk.sets._support import letdown_diagrams as letdown
 from otk.sets._support import disguise_diagrams as disguise
 from otk.sets._support import cellophane_diagrams as cellophane
@@ -1233,6 +1235,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (disguise.WALL_PANELS, "disguise_pictures:make_four_walls_by_thickness"),
     (disguise.ORIGIN_PANELS, "disguise_pictures:make_where_roots_start"),
     (disguise.PORE_PANELS, "disguise_pictures:make_pores_above_and_below"),
+    # POSN 2561 biology Q31-Q40: oxalate_pictures.py
+    (oxalate.STONE_PLATES, "oxalate_pictures:make_oxalate_from_leaf_to_stone"),
+    (oxalate.KEEPER_PANELS, "oxalate_pictures:make_four_keepers_of_water_and_salt"),
+    (oxalate.SIGN_PANELS, "oxalate_pictures:make_four_signs_after_a_pill"),
+    (oxalate.EYE_PLATES, "oxalate_pictures:make_where_the_nerve_leaves_the_eye"),
+    (oxalate.TONGUE_PANELS, "oxalate_pictures:make_four_tongue_maps"),
+    # POSN 2561 biology Q33-Q39: gateway_pictures.py
+    (gateway.NEURON_PANELS, "gateway_pictures:make_count_the_arms_of_a_neuron"),
+    (gateway.MOMENT_PANELS, "gateway_pictures:make_gates_at_four_moments"),
+    (gateway.DRUG_PANELS, "gateway_pictures:make_spikes_under_four_drugs"),
+    (gateway.CHAIN_PLATES, "gateway_pictures:make_two_chains_from_the_cord"),
+    (gateway.KEY_PANELS, "gateway_pictures:make_four_messengers_on_their_locks"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

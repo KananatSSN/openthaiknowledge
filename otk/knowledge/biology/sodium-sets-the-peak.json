@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาทและอวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.sodium_sets_the_peak.procedure",
+      "kind": "procedure",
+      "title": "ผลของสารต่อช่องไอออน",
+      "statement": "การปิดช่อง Na+ ทำให้ยอดของแอกชันโพเทนเชียลต่ำลง การปิดช่อง K+ ทำให้ช่วงขาลงช้า และการเปิดช่อง K+ มากทำให้ศักย์ลงลึกกว่าเดิม",
+      "steps": [
+        "เทียบความสูงของยอด",
+        "เทียบช่วงขาลง",
+        "เทียบจุดต่ำสุด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 35
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q35"
+      ],
+      "note": "Closing sodium channels explains the lower peak; the deeper dip in the paper fits because less sodium leaks in against potassium."
+    }
+  ]
+}

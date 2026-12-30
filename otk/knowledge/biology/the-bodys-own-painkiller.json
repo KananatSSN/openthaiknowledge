@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาทและอวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.the_bodys_own_painkiller.procedure",
+      "kind": "procedure",
+      "title": "สารที่ลดความเจ็บปวด",
+      "statement": "ร่างกายสร้างเอนดอร์ฟินเพื่อลดความเจ็บปวด มอร์ฟีนจับตัวรับเดียวกันแต่เป็นยาจากฝิ่น",
+      "steps": [
+        "ดูแหล่งที่มา",
+        "ดูตัวรับ",
+        "ดูผล"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 39
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q39"
+      ],
+      "note": "Molecule shapes are symbols, not true structures."
+    }
+  ]
+}

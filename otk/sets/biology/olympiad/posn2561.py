@@ -23,10 +23,17 @@ from otk.sets._support.letdown_diagrams import (
 from otk.sets._support.disguise_diagrams import (
     FRAME_PANELS, GUISE_PANELS, ORIGIN_PANELS, PORE_PANELS, WALL_PANELS,
 )
+from otk.sets._support.oxalate_diagrams import (
+    EYE_PLATES, KEEPER_PANELS, SIGN_PANELS, STONE_PLATES, TONGUE_PANELS,
+)
+from otk.sets._support.gateway_diagrams import (
+    CHAIN_PLATES, DRUG_PANELS, KEY_PANELS, MOMENT_PANELS, NEURON_PANELS,
+)
 from otk.sheets.posn2561_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
     q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
+    q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -639,3 +646,193 @@ class NephronWithVessels(_Base):
             30, NEPHRON_STEMS[case], spec, q30.solve(case=case, parts=spec.parts),
             "ไล่ตามทางน้ำปัสสาวะ จากกระจุกหลอดเลือดฝอย ผ่านท่อขด ห่วง แล้วลงท่อรวม",
             "ระบบขับถ่าย", "ภาพหน่วยไตกับหลอดเลือด มีหมายเลข 1 ถึง 4")
+
+
+STONE_STEMS = {
+    "source": "ภาพแสดงเส้นทางของออกซาเลต จากผักจนกลายเป็นนิ่ว หมายเลขใดคือแหล่งของออกซาเลตในอาหาร",
+    "gather": "ภาพแสดงเส้นทางของออกซาเลต จากผักจนกลายเป็นนิ่ว หมายเลขใดคือที่ที่ผลึกเริ่มรวมกัน เพราะปัสสาวะเข้มข้นขึ้น",
+    "stuck": "ภาพแสดงเส้นทางของออกซาเลต จากผักจนกลายเป็นนิ่ว หมายเลขใดคือที่ที่ก้อนนิ่วอุดท่อแคบ จนปวดมาก",
+    "bind": "ภาพแสดงเส้นทางของออกซาเลต จากผักจนกลายเป็นนิ่ว หมายเลขใดคือที่ที่แคลเซียมในอาหาร จับออกซาเลตไว้ไม่ให้ถูกดูดซึม",
+}
+
+
+@question_type("biology.posn2561_q31", display_name={"th": "ออกซาเลตกับนิ่วในไต"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบขับถ่าย")
+class OxalateToStone(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(STONE_PLATES), rng.choice(tuple(STONE_STEMS))
+        return _numbered(
+            31, STONE_STEMS[case], spec, q31.solve(case=case, parts=spec.parts),
+            "ตามผลึกรูปข้าวหลามตัดตั้งแต่ใบผัก ลำไส้ เลือด ไต จนถึงท่อไต",
+            "ระบบขับถ่าย", "ภาพเส้นทางของออกซาเลต มีหมายเลข 1 ถึง 4")
+
+
+KEEPER_STEMS = {
+    "annelid": "ภาพแสดงอวัยวะที่รักษาสมดุลน้ำและเกลือ ของสัตว์สี่ชนิด ภาพใดคือเนฟริเดียมของไส้เดือนดิน",
+    "flat": "ภาพแสดงอวัยวะที่รักษาสมดุลน้ำและเกลือ ของสัตว์สี่ชนิด ภาพใดคือเฟลมเซลล์",
+    "insect": "ภาพแสดงอวัยวะที่รักษาสมดุลน้ำและเกลือ ของสัตว์สี่ชนิด ภาพใดคือท่อมัลพิเกียนของแมลง",
+    "fish": "ภาพแสดงอวัยวะที่รักษาสมดุลน้ำและเกลือ ของสัตว์สี่ชนิด ภาพใดขับเกลือส่วนเกินออกทางเหงือก",
+}
+
+
+@question_type("biology.posn2561_q32", display_name={"th": "อวัยวะรักษาสมดุลของสัตว์"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบขับถ่าย")
+class KeepersOfBalance(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(KEEPER_PANELS), rng.choice(tuple(KEEPER_STEMS))
+        return _panel(
+            32, KEEPER_STEMS[case], spec, q32.solve(case=case, parts=spec.parts),
+            "ดูว่าอวัยวะเป็นเซลล์ที่มีซิเลียโบก ท่อขดในปล้อง หรือท่อที่ต่อกับทางเดินอาหาร",
+            "ระบบขับถ่าย", "ภาพอวัยวะของสัตว์สี่ชนิด A ถึง D")
+
+
+NEURON_STEMS = {
+    "ten": "ภาพแสดงเซลล์ประสาทสี่เซลล์ ภาพใดมีแขนงทั้งหมด 10 แขนง",
+    "five": "ภาพแสดงเซลล์ประสาทสี่เซลล์ ภาพใดมีแอกซอน 1 แขนง และเดนไดรต์ 4 แขนง",
+    "two": "ภาพแสดงเซลล์ประสาทสี่เซลล์ ภาพใดคือเซลล์ประสาทสองขั้ว",
+    "stalk": "ภาพแสดงเซลล์ประสาทสี่เซลล์ ภาพใดคือเซลล์ประสาทขั้วเดียว",
+}
+
+
+@question_type("biology.posn2561_q33", display_name={"th": "แอกซอนและเดนไดรต์"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาทและอวัยวะรับความรู้สึก")
+class ArmsOfANeuron(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(NEURON_PANELS), rng.choice(tuple(NEURON_STEMS))
+        return _panel(
+            33, NEURON_STEMS[case], spec, q33.solve(case=case, parts=spec.parts),
+            "เซลล์ประสาทหนึ่งเซลล์มีแอกซอนเพียงแขนงเดียว ที่เหลือคือเดนไดรต์",
+            "ระบบประสาทและอวัยวะรับความรู้สึก", "ภาพเซลล์ประสาทสี่เซลล์ A ถึง D")
+
+
+MOMENT_STEMS = {
+    "depolarise": "ภาพแสดงช่องไอออนที่เยื่อหุ้มแอกซอน สี่ช่วงเวลา ภาพใดคือช่วงดีโพลาไรเซชัน",
+    "repolarise": "ภาพแสดงช่องไอออนที่เยื่อหุ้มแอกซอน สี่ช่วงเวลา ภาพใดคือช่วงรีโพลาไรเซชัน",
+    "rest": "ภาพแสดงช่องไอออนที่เยื่อหุ้มแอกซอน สี่ช่วงเวลา ภาพใดคือระยะพัก",
+    "dip": "ภาพแสดงช่องไอออนที่เยื่อหุ้มแอกซอน สี่ช่วงเวลา ภาพใดคือช่วงไฮเพอร์โพลาไรเซชัน",
+}
+
+
+@question_type("biology.posn2561_q34", display_name={"th": "ช่องไอออนระหว่างแอกชันโพเทนเชียล"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาทและอวัยวะรับความรู้สึก")
+class GatesThroughASpike(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MOMENT_PANELS), rng.choice(tuple(MOMENT_STEMS))
+        return _panel(
+            34, MOMENT_STEMS[case], spec, q34.solve(case=case, parts=spec.parts),
+            "ดูว่าช่องของไอออนใดเปิด และอ่านศักย์ไฟฟ้าเทียบกับ −70 mV",
+            "ระบบประสาทและอวัยวะรับความรู้สึก", "ภาพช่องไอออนสี่ช่วงเวลา A ถึง D")
+
+
+DRUG_STEMS = {
+    "lower": "กราฟแสดงศักย์ไฟฟ้าของเยื่อหุ้มแอกซอน ก่อนและหลังได้รับสารสี่ชนิด ภาพใดคือสารที่ปิดช่อง Na+ เพียงบางส่วน",
+    "longer": "กราฟแสดงศักย์ไฟฟ้าของเยื่อหุ้มแอกซอน ก่อนและหลังได้รับสารสี่ชนิด ภาพใดคือสารที่ปิดช่อง K+",
+    "deeper": "กราฟแสดงศักย์ไฟฟ้าของเยื่อหุ้มแอกซอน ก่อนและหลังได้รับสารสี่ชนิด ภาพใดคือสารที่ทำให้ช่อง K+ เปิดมากกว่าปกติ",
+    "none": "กราฟแสดงศักย์ไฟฟ้าของเยื่อหุ้มแอกซอน ก่อนและหลังได้รับสารสี่ชนิด ภาพใดคือสารที่ปิดช่อง Na+ ทุกช่อง",
+}
+
+
+@question_type("biology.posn2561_q35", display_name={"th": "ผลของสารต่อช่องไอออน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาทและอวัยวะรับความรู้สึก")
+class SpikesUnderDrugs(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(DRUG_PANELS), rng.choice(tuple(DRUG_STEMS))
+        return _panel(
+            35, DRUG_STEMS[case], spec, q35.solve(case=case, parts=spec.parts),
+            "Na+ ที่ไหลเข้ากำหนดความสูงของยอด K+ ที่ไหลออกกำหนดช่วงขาลง",
+            "ระบบประสาทและอวัยวะรับความรู้สึก", "กราฟศักย์ไฟฟ้าภายใต้สารสี่ชนิด A ถึง D")
+
+
+SIGN_STEMS = {
+    "other": "ภาพแสดงการเปลี่ยนแปลงของร่างกายสี่แบบ หลังได้รับยา ภาพใดไม่ใช่ผลของยา ที่กระตุ้นระบบประสาทซิมพาเทติก",
+    "sweat": "ภาพแสดงการเปลี่ยนแปลงของร่างกายสี่แบบ หลังได้รับยา ภาพใดคือผลต่อต่อมเหงื่อ",
+    "heart": "ภาพแสดงการเปลี่ยนแปลงของร่างกายสี่แบบ หลังได้รับยา ภาพใดคือผลต่ออัตราการเต้นของหัวใจ",
+    "gauge": "ภาพแสดงการเปลี่ยนแปลงของร่างกายสี่แบบ หลังได้รับยา ภาพใดคือผลจากหลอดเลือดแดงหดตัว",
+}
+
+
+@question_type("biology.posn2561_q36", display_name={"th": "ผลของระบบประสาทซิมพาเทติก"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาทและอวัยวะรับความรู้สึก")
+class SignsAfterAPill(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SIGN_PANELS), rng.choice(tuple(SIGN_STEMS))
+        return _panel(
+            36, SIGN_STEMS[case], spec, q36.solve(case=case, parts=spec.parts),
+            "เทียบก่อนกับหลัง แล้วนึกถึงร่างกายที่เตรียมสู้หรือหนี",
+            "ระบบประสาทและอวัยวะรับความรู้สึก", "ภาพก่อนและหลังได้รับยาสี่แบบ A ถึง D")
+
+
+CHAIN_STEMS = {
+    "artery": "ภาพแสดงเซลล์ประสาทของระบบประสาทอัตโนวัติ หมายเลขใดสั่งให้กล้ามเนื้อเรียบ ของหลอดเลือดแดงหดตัวโดยตรง",
+    "s_first": "ภาพแสดงเซลล์ประสาทของระบบประสาทอัตโนวัติ หมายเลขใดคือเซลล์ก่อนปมประสาท ของระบบซิมพาเทติก",
+    "p_first": "ภาพแสดงเซลล์ประสาทของระบบประสาทอัตโนวัติ หมายเลขใดคือเซลล์ก่อนปมประสาท ของระบบพาราซิมพาเทติก",
+    "p_second": "ภาพแสดงเซลล์ประสาทของระบบประสาทอัตโนวัติ หมายเลขใดส่งสัญญาณถึงผนังลำไส้โดยตรง",
+}
+
+
+@question_type("biology.posn2561_q37", display_name={"th": "เซลล์ประสาทของระบบอัตโนวัติ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาทและอวัยวะรับความรู้สึก")
+class ChainsFromTheCord(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CHAIN_PLATES), rng.choice(tuple(CHAIN_STEMS))
+        return _numbered(
+            37, CHAIN_STEMS[case], spec, q37.solve(case=case, parts=spec.parts),
+            "ดูสีเพื่อแยกระบบ แล้วดูว่าเส้นนั้นอยู่ก่อนหรือหลังปมประสาท",
+            "ระบบประสาทและอวัยวะรับความรู้สึก", "ภาพเซลล์ประสาทสองสาย มีหมายเลข 1 ถึง 4")
+
+
+EYE_STEMS = {
+    "blind": "ภาพแสดงตาคนที่ผ่าตามแนวนอน หมายเลขใดคือจุดบอด",
+    "fovea": "ภาพแสดงตาคนที่ผ่าตามแนวนอน หมายเลขใดมองเห็นได้ชัดที่สุด",
+    "sclera": "ภาพแสดงตาคนที่ผ่าตามแนวนอน หมายเลขใดคือสเคลอรา",
+    "retina": "ภาพแสดงตาคนที่ผ่าตามแนวนอน หมายเลขใดคือจอตา",
+}
+
+
+@question_type("biology.posn2561_q38", display_name={"th": "จุดบอดและส่วนอื่นของตา"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาทและอวัยวะรับความรู้สึก")
+class WhereTheNerveLeaves(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(EYE_PLATES), rng.choice(tuple(EYE_STEMS))
+        return _numbered(
+            38, EYE_STEMS[case], spec, q38.solve(case=case, parts=spec.parts),
+            "หาจุดที่เส้นประสาทออกจากลูกตา บริเวณนั้นไม่มีเซลล์รับแสง",
+            "ระบบประสาทและอวัยวะรับความรู้สึก", "ภาพตาผ่าตามแนวนอน มีหมายเลข 1 ถึง 4")
+
+
+KEY_STEMS = {
+    "own": "ภาพแสดงสารสี่ชนิด ที่จับกับตัวรับบนเซลล์เป้าหมาย ภาพใดคือสารลดปวดที่ร่างกายสร้างเอง",
+    "drug": "ภาพแสดงสารสี่ชนิด ที่จับกับตัวรับบนเซลล์เป้าหมาย ภาพใดคือยาที่จับกับตัวรับเดียวกับเอนดอร์ฟิน",
+    "muscle": "ภาพแสดงสารสี่ชนิด ที่จับกับตัวรับบนเซลล์เป้าหมาย ภาพใดคือแอซีทิลโคลีน",
+    "heart": "ภาพแสดงสารสี่ชนิด ที่จับกับตัวรับบนเซลล์เป้าหมาย ภาพใดคือนอร์เอพิเนฟริน",
+}
+
+
+@question_type("biology.posn2561_q39", display_name={"th": "สารที่ลดความเจ็บปวด"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาทและอวัยวะรับความรู้สึก")
+class MessengersOnLocks(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(KEY_PANELS), rng.choice(tuple(KEY_STEMS))
+        return _panel(
+            39, KEY_STEMS[case], spec, q39.solve(case=case, parts=spec.parts),
+            "ดูว่าสารมาจากปลายประสาทหรือจากเม็ดยา แล้วดูผลที่เซลล์เป้าหมาย",
+            "ระบบประสาทและอวัยวะรับความรู้สึก", "ภาพสารสี่ชนิดกับตัวรับ A ถึง D")
+
+
+TONGUE_STEMS = {
+    "true": "ภาพแสดงบริเวณที่รับรสได้ บนลิ้นสี่แบบ ภาพใดตรงกับลิ้นของคนปกติ",
+    "old": "ภาพแสดงบริเวณที่รับรสได้ บนลิ้นสี่แบบ ภาพใดคือแผนที่ลิ้นแบบเก่า ที่ปัจจุบันถือว่าผิด",
+    "front": "ภาพแสดงบริเวณที่รับรสได้ บนลิ้นสี่แบบ ภาพใดคือคนที่เส้นประสาทของลิ้นส่วนหน้าเสีย",
+    "back": "ภาพแสดงบริเวณที่รับรสได้ บนลิ้นสี่แบบ ภาพใดคือคนที่เส้นประสาทของลิ้นส่วนหลังเสีย",
+}
+
+
+@question_type("biology.posn2561_q40", display_name={"th": "การรับรสบนลิ้น"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบประสาทและอวัยวะรับความรู้สึก")
+class TongueMaps(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TONGUE_PANELS), rng.choice(tuple(TONGUE_STEMS))
+        return _panel(
+            40, TONGUE_STEMS[case], spec, q40.solve(case=case, parts=spec.parts),
+            "คนปกติรับรสได้ครบทุกรสในทุกบริเวณที่มีตุ่มรับรส",
+            "ระบบประสาทและอวัยวะรับความรู้สึก", "ภาพลิ้นสี่แบบ A ถึง D")

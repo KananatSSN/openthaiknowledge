@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบประสาทและอวัยวะรับความรู้สึก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.fight_or_flight_opens_the_pupil.procedure",
+      "kind": "procedure",
+      "title": "ผลของระบบประสาทซิมพาเทติก",
+      "statement": "ระบบซิมพาเทติกทำให้เหงื่อออก หัวใจเต้นเร็ว ความดันเลือดสูง และรูม่านตาขยาย ส่วนรูม่านตาหรี่เป็นผลของพาราซิมพาเทติก",
+      "steps": [
+        "เทียบก่อนกับหลัง",
+        "บอกว่าเพิ่มหรือลด",
+        "แยกสองระบบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 36
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q36"
+      ],
+      "note": "Pressures are examples. Light also narrows the pupil."
+    }
+  ]
+}
