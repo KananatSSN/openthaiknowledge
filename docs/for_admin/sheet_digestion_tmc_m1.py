@@ -47,6 +47,44 @@ OWN = {
         entrance.markup-then-discount entrance.calendar-weekday entrance.decode-from-examples entrance.decode-from-examples
         entrance.decode-from-examples entrance.integer-part-division entrance.pythagoras-figures entrance.next-palindrome
         entrance.integer-expression counting.permutation''',
+    (9, 2564): '''
+        real.rational-expressions power.laws entrance.arithmetic-sum secondary3.central-to-inscribed
+        entrance.right-triangle-two-heights entrance.coordinate-triangle-area entrance.rate-over-time
+        entrance.divisor-count-formula entrance.divisor-count-formula entrance.small-integer-system
+        entrance.digit-condition-casework entrance.pigeonhole-basic preolympiad.special-products
+        entrance.telescoping-product entrance.solve-linear-equation entrance.triangle-angle-sum
+        entrance.similar-triangles-ratio trig.right-triangle-ratios preolympiad.integer-facts
+        preolympiad.factorial-prime-power entrance.difference-of-squares-count probability.classical
+        linear.word-inequality entrance.subtraction-game entrance.powers-evaluate entrance.chord-angle-chase
+        entrance.number-base-codes preolympiad.integer-facts entrance.adjacent-colour-sequences entrance.chase-catch-up-time''',
+    (10, 2565): '''
+        preolympiad.special-products preolympiad.special-products power.compare preolympiad.cylinder-volume
+        entrance.triangle-angle-sum line.slope-equation entrance.number-base-codes preolympiad.factorial-prime-power
+        entrance.units-digit-power entrance.inequality-bounds entrance.powers-of-two-measuring
+        entrance.small-integer-system power.laws entrance.telescoping-fraction-sum real.rational-expressions
+        entrance.similar-triangles-ratio entrance.chord-angle-chase trig.right-triangle-ratios
+        entrance.congruence-arithmetic entrance.units-digit-power entrance.units-digit-power
+        entrance.digit-condition-casework entrance.data-conditions-statistics entrance.scoring-equation
+        radical.denest entrance.pythagoras-figures entrance.next-palindrome entrance.units-digit-power
+        preolympiad.factorial-prime-power entrance.powers-of-two-measuring''',
+    (11, 2566): '''
+        power.laws preolympiad.special-products entrance.powers-evaluate entrance.triangle-angle-sum
+        entrance.square-sector-shaded entrance.triangle-area-ratio entrance.number-base-codes entrance.units-digit-power
+        preolympiad.number-classes probability.random-experiment entrance.pigeonhole-basic entrance.calendar-weekday
+        abs.definition entrance.telescoping-fraction-sum entrance.cube-sum-identity entrance.similar-triangles-ratio
+        trig.figure-chasing entrance.square-rectangle-area entrance.integer-fraction-pairs entrance.congruence-arithmetic
+        entrance.distinct-prime-factors preolympiad.factorial-prime-power entrance.digit-condition-casework
+        entrance.round-robin-points entrance.cube-sum-identity entrance.pythagoras-figures entrance.similar-triangles-ratio
+        entrance.linear-diophantine-count counting.multiplication entrance.inequality-bounds''',
+    (13, 2568): '''
+        entrance.halving-sum abs.definition power.laws entrance.square-rectangle-area entrance.triangle-inequality
+        entrance.parallel-angle-chase preolympiad.number-classes entrance.congruence-arithmetic entrance.calendar-weekday
+        entrance.pigeonhole-basic entrance.arithmetic-sum preolympiad.integer-facts preolympiad.special-products
+        entrance.ratio-chain-parts entrance.telescoping-product entrance.triangle-angle-sum trig.figure-chasing
+        entrance.triangle-area-ratio entrance.integer-expression entrance.cost-profit-ratio entrance.divisor-count-formula
+        entrance.digit-condition-casework entrance.inequality-bounds counting.permutation entrance.arithmetic-sum
+        entrance.percent-change-count entrance.similar-triangles-ratio entrance.rate-over-time
+        entrance.cryptarithm-digits entrance.scoring-equation''',
 }
 
 if __name__ == '__main__':

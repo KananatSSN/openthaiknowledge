@@ -4482,9 +4482,10 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Flawed items of 2553: two options of item 6 say the same, item 18 has no right option, item 23 needs a fourth term that is not given, and the conditions of item 30 contradict each other. The sheet notes say how each is answered.
 - Knowledge: `sheet_digestion_tmc_m2.py` (claims) and `sheet_digestion_tmc_m2_sheets.py` (`sheet.json`).
 
-### Thailand Mathematics Contest (TMC) ม.1, `secondary-1/` (`8054`, `8038`, `8046`, `7978`; 120 questions, all green)
+### Thailand Mathematics Contest (TMC) ม.1, `secondary-1/` (8 papers; 240 questions, all green)
 
-- The contests of academic years 2553 (`tmc8054_math`), 2554 (`tmc8038_math`), 2555 (`tmc8046_math`) and 2563 (`tmc7978_math`), 30 items each: 24 with five options and 6 fill-in.
-- The files have no answers, so every answer rests on the solver and its independent check.
+- The contests of academic years 2553–2555 (`tmc8054_math`, `tmc8038_math`, `tmc8046_math`), 2563–2566 (`tmc7978_math`, `tmc7998_math`, `tmc7988_math`, `tmc8008_math`) and 2568 (`tmc8028_math`), 30 items each: 24 with five options and 6 fill-in.
+- Only 2564 and 2568 have a key. It is wrong for item 8 of 2564. In the other papers every answer rests on the solver and its independent check.
+- Two right options: item 24 of 2564 (the key gives one of them) and item 21 of 2566.
 - Flawed items of 2553: item 9 has no right option (3 : 7 is printed the other way round), item 12 has two, and the conditions of item 30 contradict each other. The sheet notes say how each is answered.
 - Knowledge: `sheet_digestion_tmc_m1.py` (claims) and `sheet_digestion_tmc_m1_sheets.py` (`sheet.json`).
