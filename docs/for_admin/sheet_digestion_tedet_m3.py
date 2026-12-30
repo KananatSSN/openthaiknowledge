@@ -9,6 +9,42 @@ from sheet_digestion_pat1_wave1 import apply
 NEW = {
     'entrance-geometry': [
         {
+            'id': 'math.entrance.rolling-cone-turns',
+            'kind': 'concept',
+            'title': 'กรวยกลิ้งรอบจุดยอด n รอบแล้วกลับที่เดิม สูงเอียงเป็น n เท่าของรัศมีฐาน',
+            'statement': 'เมื่อกรวยกลิ้งบนพื้นโดยมีจุดยอดเป็นจุดหมุน ขอบฐานวาดวงกลมที่มีรัศมีเท่ากับสูงเอียง ถ้ากลิ้ง n รอบแล้วกลับมาที่เดิม จะได้ 2πl = n × 2πr',
+            'steps': [
+                'เขียนเส้นรอบวงของวงกลมบนพื้นเป็น 2πl',
+                'ให้เท่ากับ n × 2πr แล้วหา l หรือ r',
+            ],
+            'sources': [],
+            'covered_by': [],
+        },
+        {
+            'id': 'math.entrance.cylinder-net-path',
+            'kind': 'concept',
+            'title': 'ระยะทางสั้นที่สุดบนผิวข้างของทรงกระบอกหาได้จากรูปคลี่',
+            'statement': 'เมื่อคลี่ผิวข้างของทรงกระบอกเป็นรูปสี่เหลี่ยมผืนผ้า เส้นทางที่สั้นที่สุดเป็นส่วนของเส้นตรง จึงใช้ทฤษฎีบทพีทาโกรัสกับความสูงและความยาวส่วนโค้งของฐาน',
+            'steps': [
+                'คลี่ผิวข้างแล้วระบุตำแหน่งของจุดทั้งสอง',
+                'ใช้ทฤษฎีบทพีทาโกรัสเชื่อมความสูง ส่วนโค้งของฐาน และระยะที่สั้นที่สุด',
+            ],
+            'sources': [],
+            'covered_by': [],
+        },
+        {
+            'id': 'math.entrance.rolling-circle-path',
+            'kind': 'concept',
+            'title': 'ทางเดินของจุดศูนย์กลางวงกลมที่กลิ้งรอบวงกลมหลายวง',
+            'statement': 'เมื่อวงกลมรัศมี r กลิ้งบนวงกลมรัศมี r จุดศูนย์กลางเคลื่อนที่บนส่วนโค้งรัศมี 2r จุดที่เปลี่ยนวงคือจุดที่สัมผัสสองวงพร้อมกัน ซึ่งจุดศูนย์กลางทั้งสามเป็นรูปสามเหลี่ยมด้านเท่า',
+            'steps': [
+                'หามุมที่จุดศูนย์กลางของส่วนโค้งบนวงกลมแต่ละวงจากรูปสามเหลี่ยมด้านเท่า',
+                'รวมความยาวส่วนโค้งรัศมี 2r ทุกส่วน',
+            ],
+            'sources': [],
+            'covered_by': [],
+        },
+        {
             'id': 'math.entrance.tilted-cylinder-half',
             'kind': 'concept',
             'title': 'น้ำในทรงกระบอกที่เอียงจนผิวน้ำผ่านขอบปากและขอบก้น',
@@ -155,6 +191,54 @@ NEW = {
     ],
     'entrance-counting': [
         {
+            'id': 'math.entrance.steps-of-one-or-two',
+            'kind': 'concept',
+            'title': 'นับวิธีขึ้นบันไดทีละหนึ่งหรือสองขั้น',
+            'statement': 'จำนวนวิธีขึ้นบันได n ขั้นเท่ากับจำนวนวิธีของ n − 1 ขั้นรวมกับของ n − 2 ขั้น เพราะก้าวสุดท้ายเป็นหนึ่งหรือสองขั้น',
+            'steps': [
+                'เริ่มจาก 1 ขั้นมี 1 วิธี และ 2 ขั้นมี 2 วิธี',
+                'บวกสองจำนวนก่อนหน้าไปเรื่อย ๆ จนถึงขั้นที่ต้องการ',
+            ],
+            'sources': [],
+            'covered_by': [],
+        },
+        {
+            'id': 'math.entrance.program-flow-steps',
+            'kind': 'concept',
+            'title': 'ทำตามผังการทำงานของโปรแกรมทีละขั้นจนได้ผลลัพธ์',
+            'statement': 'ผังการทำงานบอกลำดับการคำนวณ เงื่อนไข และการวนกลับ ผลลัพธ์ของแต่ละขั้นเป็นข้อมูลเข้าของขั้นถัดไป',
+            'steps': [
+                'คำนวณตามลูกศรทีละขั้นและจดค่าที่ได้',
+                'ตรวจเงื่อนไขทุกครั้งก่อนเลือกว่าจะวนกลับหรือแสดงผลลัพธ์',
+            ],
+            'sources': [],
+            'covered_by': [],
+        },
+        {
+            'id': 'math.entrance.parallel-tasks-time',
+            'kind': 'concept',
+            'title': 'เวลาน้อยที่สุดของงานที่บางส่วนทำพร้อมกันได้',
+            'statement': 'งานที่ทำพร้อมกันใช้เวลาเท่ากับงานที่นานที่สุด ส่วนงานที่ต้องรอกันให้นำเวลามาบวกกัน',
+            'steps': [
+                'แยกว่างานใดทำพร้อมกันและงานใดต้องทำต่อกัน',
+                'เลือกเวลาที่นานที่สุดในกลุ่มที่ทำพร้อมกัน แล้วบวกกับงานที่ทำต่อกัน',
+            ],
+            'sources': [],
+            'covered_by': [],
+        },
+        {
+            'id': 'math.entrance.lattice-points-lengths',
+            'kind': 'concept',
+            'title': 'นับจุดพิกัดจำนวนเต็มหรือความยาวระหว่างจุดบนตาราง',
+            'statement': 'จุดที่มีพิกัดเป็นจำนวนเต็มในบริเวณหนึ่งนับได้ทีละแนว และความยาวระหว่างจุดบนตารางคือ √(a² + b²) เมื่อ a และ b เป็นจำนวนเต็ม',
+            'steps': [
+                'ไล่ค่า x ทีละค่าแล้วนับ y ที่ใช้ได้ หรือไล่ค่า a และ b',
+                'ตัดจุดบนขอบหรือความยาวที่ซ้ำกันออก',
+            ],
+            'sources': [],
+            'covered_by': [],
+        },
+        {
             'id': 'math.entrance.flow-splitting',
             'kind': 'procedure',
             'title': 'การแบ่งจำนวนรถเท่า ๆ กันที่ทางแยก',
@@ -283,6 +367,61 @@ OWN = {
         entrance.painted-cube-faces entrance.polygon-diagonals-angle-sum entrance.equilateral-triangle-area
         entrance.mean-adjust-total entrance.centroid-area-ratios entrance.cryptarithm-digits
         entrance.rotation-point-triangle''',
+    '2565': '''
+        entrance.factor-theorem-conditions preolympiad.special-products preolympiad.special-products
+        secondary3.quadratic-number-relations entrance.parabola-parameters entrance.composite-solid-volume
+        entrance.rolling-cone-turns entrance.recast-volume-count quad.discriminant secondary3.exact-linear-system
+        entrance.similar-right-triangles-parallel entrance.number-triple-conditions entrance.polynomial-operations
+        quad.discriminant secondary3.quadratic-geometric-dimension entrance.pythagoras-figures
+        entrance.trapezoid-midline entrance.similar-right-triangles-parallel entrance.transformations-coordinates
+        secondary3.joint-worker-time entrance.grid-path-count entrance.parabola-from-vertex-point
+        entrance.stem-leaf-median entrance.tank-volume-fraction entrance.roots-arithmetic
+        entrance.integer-statements entrance.square-circle-radius entrance.transformations-coordinates
+        entrance.triangle-angle-sum entrance.steps-of-one-or-two''',
+    '2566': '''
+        entrance.program-flow-steps entrance.complete-the-square entrance.integer-bounds-inequalities
+        entrance.whole-from-percent entrance.factor-theorem-conditions entrance.stem-leaf-median
+        entrance.integer-and-fractional-part radical.simplify entrance.parabola-from-vertex-point
+        entrance.data-conditions-statistics entrance.rationalize-surds entrance.roots-arithmetic
+        entrance.chart-two-series entrance.angle-bisector-ratio entrance.rational-expression-monomial
+        probability.ordered-pairs secondary3.quadratic-number-relations entrance.rotation-point-triangle
+        entrance.similar-triangles-ratio entrance.similar-right-triangles-parallel entrance.polynomial-operations
+        entrance.weighted-average preolympiad.special-products entrance.constrained-extremum
+        entrance.quadratic-profit-max entrance.cylinder-net-path entrance.transformations-coordinates
+        entrance.parabola-from-vertex-point entrance.composite-solid-surface entrance.similar-triangles-ratio''',
+    '2567': '''
+        primary6.sector-amount entrance.exponent-laws-compare entrance.similar-right-triangles-parallel
+        entrance.solve-linear-equation entrance.polynomial-operations quad.discriminant
+        secondary3.quadratic-number-relations entrance.stem-leaf-median entrance.parabola-parameters
+        entrance.parabola-parameters radical.simplify entrance.exponent-laws-compare entrance.chart-two-series
+        entrance.factor-quadratic-conditions entrance.factor-product-extremes entrance.scoring-equation
+        entrance.similar-triangles-ratio entrance.trapezoid-midline entrance.quadratic-substitution-equation
+        entrance.composite-solid-volume entrance.integer-and-fractional-part entrance.pipe-fill-rates
+        entrance.composite-solid-surface entrance.mean-median-mode-conditions entrance.rolling-circle-path
+        entrance.shaded-area-circles entrance.box-scaling entrance.similar-right-triangles-parallel
+        entrance.lattice-points-lengths entrance.mirror-reflection-unfolding''',
+    '2568': '''
+        entrance.weight-relations entrance.line-through-point entrance.parallel-tasks-time
+        entrance.repeating-decimal-fraction entrance.solid-net-folding entrance.water-level-graph
+        entrance.table-reading entrance.arithmetic-pattern-term entrance.pythagoras-figures
+        entrance.congruence-reasoning primary4.train-timetable entrance.integer-and-fractional-part
+        entrance.composite-squares-area entrance.pyramid-plane-sections entrance.dilution
+        entrance.fraction-change-system entrance.meeting-speed-system entrance.mirror-reflection-unfolding
+        entrance.mean-median-mode-conditions entrance.triangle-area-ratio entrance.similar-right-triangles-parallel
+        entrance.figure-pattern-count entrance.logic-deduction entrance.constrained-extremum
+        entrance.cone-from-sector entrance.triangle-area-ratio entrance.pythagoras-figures
+        entrance.lattice-points-lengths entrance.triangle-area-ratio entrance.data-conditions-statistics''',
+    '2569': '''
+        entrance.box-plot-compare entrance.roots-arithmetic entrance.congruence-reasoning
+        entrance.polynomial-operations abs.inequality entrance.stem-leaf-median
+        entrance.consecutive-product-plus-one function.piecewise entrance.parabola-from-vertex-point
+        entrance.quadrilateral-properties secondary3.quadratic-number-relations entrance.integer-bounds-inequalities
+        entrance.constrained-extremum entrance.similar-right-triangles-parallel entrance.parabola-from-vertex-point
+        entrance.chart-two-series entrance.mean-median-mode-conditions entrance.shaded-area-circles
+        entrance.integer-bounds-inequalities entrance.congruence-reasoning entrance.hollow-cylinder
+        entrance.data-conditions-statistics entrance.savings-schedule entrance.similar-triangles-ratio
+        entrance.parabola-from-vertex-point entrance.transformations-coordinates entrance.triangle-inequality
+        entrance.weighted-average entrance.triangle-area-ratio entrance.parabola-line-tangency''',
 }
 
 if __name__ == '__main__':

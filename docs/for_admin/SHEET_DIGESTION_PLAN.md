@@ -4509,10 +4509,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Nets, wheels and grids are read from the drawings; the transcripts describe each drawing in words.
 - Knowledge: `sheet_digestion_onet_p6.py` (claims) and `sheet_digestion_onet_p6_sheets.py` (`sheet.json`).
 
-### TEDET ม.3, `secondary-3/` (9 papers; 270 questions, all green)
+### TEDET ม.3, `secondary-3/` (14 papers; 420 questions, all green)
 
 - The papers of 2557 (`tedet2607_math`), 2558 (`tedet2605_math`), 2559 (`tedet2603_math`) and 2560 (`tedet9889_math`), 30 items each: fill-in with whole numbers of at most three digits, and from 2559 on some items with five options. Transcribed by hand from the page images.
 - Then 2561 (`tedet9914_math`), 2562 (`tedet10823_math`, the All Thailand Evaluation Test), a second round of 2562 (`tedet2597_math`, the All Star Intelligent Contest), 2563 (`tedet9716_math`) and 2564 (`tedet10723_math`), 30 items each.
-- No paper prints its answers, so the answers rest on the solver and its independent check. Five items whose wording leaves room are read as the notes in `sheet.json` say (2557/28, 2559/5, 2559/14, 2561/8 and 2564/18).
+- Then 2565 (`tedet10088_math`), 2566 (`tedet9515_math`), 2567 (`tedet10571_math`), 2568 (`tedet2583_math`) and 2569 (`tedet2581_math`), 30 items each. This completes the ม.3 papers of 2557-2569.
+- No paper prints its answers, so the answers rest on the solver and its independent check. Eight items whose wording leaves room are read as the notes in `sheet.json` say (2557/28, 2559/5, 2559/14, 2561/8, 2564/18, 2569/20, 2569/23 and 2569/27); the lengths of 2566/14 make a flat triangle, which its note says.
 - `2638`, `2640`, `2654`, `2660`, `2662` and `2664` carry `.3` in the file name but are papers of ป.3.
 - Knowledge: `sheet_digestion_tedet_m3.py` (claims) and `sheet_digestion_tedet_m3_sheets.py` (`sheet.json`).
