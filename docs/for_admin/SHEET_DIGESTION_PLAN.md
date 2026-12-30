@@ -59,10 +59,11 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2561 bank — in progress, 100/100 (2026-12-31)
+### Biology POSN 2561 bank — complete, 2026-12-31
 
 - Branch: `digest/posn2561-biology`, here and in the bank repository, started from `digest/posn2562-biology`.
-- Questions 1–100 are done; the paper is complete.
+- **100/100 complete:** solvers, generators and knowledge units, each solver with an independent check. The paper has no printed key, so every answer is worked out here.
+- Full suite, 2026-12-31: 129,343 passed, 319 skipped, 1 failed (`tu3848_math` q29, the older maths solver that also failed in the 2562, 2564 and 2565 runs); Ruff clean.
 - `docs/for_admin/sheet_digestion_biology2561.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - The PDF has 24 pages, a text layer that drops some letters, and no answer key; every question is read from rendered pages.
 - Plates come in 8 balanced orders, as for 2562.
