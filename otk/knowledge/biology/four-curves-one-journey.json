@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหมุนเวียนเลือด",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.four_curves_one_journey.procedure",
+      "kind": "procedure",
+      "title": "ความดันและความเร็วเลือดในหลอดเลือด",
+      "statement": "หลอดเลือดแดงมีความดันและความเร็วเลือดสูง หลอดเลือดฝอยมีพื้นที่หน้าตัดรวมมากที่สุดและเลือดไหลช้าที่สุด หลอดเลือดดำเก็บเลือดไว้มากที่สุด",
+      "steps": [
+        "หาจุดสูงสุดและต่ำสุด",
+        "เทียบกับชนิดหลอดเลือด",
+        "ตั้งชื่อปริมาณ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 20
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q20"
+      ],
+      "note": "Points show the trend; each panel has its own scale."
+    }
+  ]
+}

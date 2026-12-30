@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบย่อยอาหาร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.cut_by_enzyme_or_just_broken_up.procedure",
+      "kind": "procedure",
+      "title": "การย่อยสารอาหารชนิดต่าง ๆ",
+      "statement": "แป้งส่วนใหญ่ถูกย่อยเป็นน้ำตาลโมเลกุลเดี่ยวที่ลำไส้เล็ก ไขมันถูกน้ำดีทำให้แตกตัวก่อนที่ไลเพสจากตับอ่อนจะย่อย วัวอาศัยเอนไซม์ของจุลินทรีย์ย่อยเซลลูโลส",
+      "steps": [
+        "ดูสารอาหาร",
+        "ดูตัวตัด",
+        "ดูแหล่งที่มา"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 17
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q17"
+      ],
+      "note": "Choice ค, that enzymes break bonds in food, also reads as true; ข is taken as the intended answer."
+    }
+  ]
+}

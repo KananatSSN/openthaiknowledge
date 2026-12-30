@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import patchwork_diagrams as patchwork
+from otk.sets._support import villus_diagrams as villus
 from otk.sets._support import lysosome_diagrams as lysosome
 from otk.sets._support import glycan_diagrams as glycan
 from otk.sets._support import sinew_diagrams as sinew
@@ -1065,6 +1067,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (glycan.CHAIN_PANELS, "glycan_pictures:make_four_sugar_chains"),
     (glycan.BEAKER_PANELS, "glycan_pictures:make_cells_in_two_beakers"),
     (glycan.LIPID_PANELS, "glycan_pictures:make_four_lipid_shapes"),
+    # four pedigrees, rabbit ears, patchy skin and three linked genes: patchwork_pictures.py
+    (patchwork.FAMILY_PANELS, "patchwork_pictures:make_who_has_it_in_four_families"),
+    (patchwork.EAR_PANELS, "patchwork_pictures:make_five_genes_for_ears"),
+    (patchwork.SKIN_PANELS, "patchwork_pictures:make_patchy_skin_children"),
+    (patchwork.SPOT_PANELS, "patchwork_pictures:make_spots_from_three_genes"),
+    # gut tubes, milk at a villus, food cutters, a jar of lungs, germ meetings and vessel curves: villus_pictures.py
+    (villus.TUBE_PANELS, "villus_pictures:make_work_of_four_tubes"),
+    (villus.VILLUS_PLATES, "villus_pictures:make_milk_at_the_villus"),
+    (villus.CUTTER_PANELS, "villus_pictures:make_cutters_of_food"),
+    (villus.JAR_PANELS, "villus_pictures:make_balloon_jar_lungs"),
+    (villus.MEETING_PANELS, "villus_pictures:make_two_meetings_with_a_germ"),
+    (villus.VESSEL_PANELS, "villus_pictures:make_curves_along_the_vessels"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

@@ -4791,6 +4791,16 @@ SCIENCE_POSN_BIOLOGY_KEYS = frozenset({
     "biology.posn2562_q08",
     "biology.posn2562_q09",
     "biology.posn2562_q10",
+    "biology.posn2562_q11",
+    "biology.posn2562_q12",
+    "biology.posn2562_q13",
+    "biology.posn2562_q14",
+    "biology.posn2562_q15",
+    "biology.posn2562_q16",
+    "biology.posn2562_q17",
+    "biology.posn2562_q18",
+    "biology.posn2562_q19",
+    "biology.posn2562_q20",
 })
 SCIENCE_PLACEMENTS.update({
     "biology.posn2560_q01": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "โครงสร้างของเซลล์", "outside_scope"),
@@ -5453,6 +5463,16 @@ SCIENCE_PLACEMENTS.update({
     "biology.posn2562_q08": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สารชีวโมเลกุล", "outside_scope"),
     "biology.posn2562_q09": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "การลำเลียงสารผ่านเซลล์", "outside_scope"),
     "biology.posn2562_q10": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "สารชีวโมเลกุล", "outside_scope"),
+    "biology.posn2562_q11": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ลักษณะที่นอกเหนือกฎของเมนเดล", "outside_scope"),
+    "biology.posn2562_q12": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ลักษณะที่นอกเหนือกฎของเมนเดล", "outside_scope"),
+    "biology.posn2562_q13": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ลักษณะที่นอกเหนือกฎของเมนเดล", "outside_scope"),
+    "biology.posn2562_q14": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ลักษณะที่นอกเหนือกฎของเมนเดล", "outside_scope"),
+    "biology.posn2562_q15": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบย่อยอาหาร", "outside_scope"),
+    "biology.posn2562_q16": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบย่อยอาหาร", "outside_scope"),
+    "biology.posn2562_q17": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบย่อยอาหาร", "outside_scope"),
+    "biology.posn2562_q18": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบหายใจ", "outside_scope"),
+    "biology.posn2562_q19": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบภูมิคุ้มกัน", "outside_scope"),
+    "biology.posn2562_q20": SciencePlacementSpec(SUPPLEMENTAL, "โอลิมปิก (สอวน.)", "", "", (), "ระบบหมุนเวียนเลือด", "outside_scope"),
 })
 
 # Reviewed waves of the POSN 2560–2562 chemistry papers; school indicators

@@ -11,8 +11,15 @@ from otk.sets._support.lysosome_diagrams import (
 from otk.sets._support.glycan_diagrams import (
     BEAKER_PANELS, CHAIN_PANELS, CHROMATID_PANELS, FATE_PANELS, LIPID_PANELS,
 )
+from otk.sets._support.patchwork_diagrams import (
+    EAR_PANELS, FAMILY_PANELS, SKIN_PANELS, SPOT_PANELS,
+)
+from otk.sets._support.villus_diagrams import (
+    CUTTER_PANELS, JAR_PANELS, MEETING_PANELS, TUBE_PANELS, VESSEL_PANELS, VILLUS_PLATES,
+)
 from otk.sheets.posn2562_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
+    q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -245,3 +252,193 @@ class FourLipidShapes(_Base):
             10, LIPID_STEMS[case], spec, q10.solve(case=case, parts=spec.parts),
             "นับหางกรดไขมัน แล้วดูว่าส่วนหัวเป็นอะไร",
             "สารชีวโมเลกุล", "ภาพลิพิดสี่ชนิด A ถึง D")
+
+
+FAMILY_STEMS = {
+    "limited": "ภาพแสดงพันธุประวัติของสี่ครอบครัว หญิงที่มีเลข 0 ไม่มีแอลลีลก่อโรค ภาพใดอธิบายได้ว่ายีนอยู่บนออโตโซม แต่แสดงอาการเฉพาะเพศชาย",
+    "y": "ภาพแสดงพันธุประวัติของสี่ครอบครัว หญิงที่มีเลข 0 ไม่มีแอลลีลก่อโรค ภาพใดเข้ากับยีนก่อโรคบนโครโมโซม Y",
+    "x": "ภาพแสดงพันธุประวัติของสี่ครอบครัว หญิงที่มีเลข 0 ไม่มีแอลลีลก่อโรค ภาพใดเข้ากับแอลลีลด้อยบนโครโมโซม X",
+    "both": "ภาพแสดงพันธุประวัติของสี่ครอบครัว หญิงที่มีเลข 0 ไม่มีแอลลีลก่อโรค ภาพใดเข้ากับแอลลีลเด่นบนออโตโซม ที่แสดงอาการได้ทั้งสองเพศ",
+}
+
+
+@question_type("biology.posn2562_q11", display_name={"th": "พันธุประวัติของสี่ครอบครัว"},
+               level=LEVEL, subject=SUBJECT, topic="ลักษณะที่นอกเหนือกฎของเมนเดล")
+class WhoHasItInFourFamilies(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FAMILY_PANELS), rng.choice(tuple(FAMILY_STEMS))
+        return _panel(
+            11, FAMILY_STEMS[case], spec, q11.solve(case=case, parts=spec.parts),
+            "ดูว่าหญิงเป็นโรคหรือไม่ พ่อส่งต่อให้ลูกชายได้หรือไม่ และส่งผ่านลูกสาวที่ปกติได้หรือไม่",
+            "ลักษณะที่นอกเหนือกฎของเมนเดล", "ภาพพันธุประวัติสี่ครอบครัว A ถึง D")
+
+
+EAR_STEMS = {
+    "three": "ความยาวหูกระต่ายควบคุมด้วยยีน 5 คู่ แอลลีลเด่นแต่ละแอลลีลทำให้หูยาวขึ้นเท่ากัน หูสั้นที่สุด 15 เซนติเมตร และยาวที่สุด 30 เซนติเมตร ภาพใดแสดงกระต่ายที่หูยาว 24 เซนติเมตร",
+    "half": "ความยาวหูกระต่ายควบคุมด้วยยีน 5 คู่ แอลลีลเด่นแต่ละแอลลีลทำให้หูยาวขึ้นเท่ากัน หูสั้นที่สุด 15 เซนติเมตร และยาวที่สุด 30 เซนติเมตร ภาพใดแสดงกระต่ายที่หูยาว 22.5 เซนติเมตร",
+    "none": "ความยาวหูกระต่ายควบคุมด้วยยีน 5 คู่ แอลลีลเด่นแต่ละแอลลีลทำให้หูยาวขึ้นเท่ากัน หูสั้นที่สุด 15 เซนติเมตร และยาวที่สุด 30 เซนติเมตร ภาพใดแสดงกระต่ายที่หูยาว 15 เซนติเมตร",
+    "all": "ความยาวหูกระต่ายควบคุมด้วยยีน 5 คู่ แอลลีลเด่นแต่ละแอลลีลทำให้หูยาวขึ้นเท่ากัน หูสั้นที่สุด 15 เซนติเมตร และยาวที่สุด 30 เซนติเมตร ภาพใดแสดงกระต่ายที่หูยาว 30 เซนติเมตร",
+}
+
+
+@question_type("biology.posn2562_q12", display_name={"th": "ยีนหลายคู่กับความยาวหูกระต่าย"},
+               level=LEVEL, subject=SUBJECT, topic="ลักษณะที่นอกเหนือกฎของเมนเดล")
+class FiveGenesForEars(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(EAR_PANELS), rng.choice(tuple(EAR_STEMS))
+        return _panel(
+            12, EAR_STEMS[case], spec, q12.solve(case=case, parts=spec.parts),
+            "แอลลีลเด่น 10 แอลลีลทำให้หูยาวขึ้น 15 เซนติเมตร จึงเพิ่มแอลลีลละ 1.5 เซนติเมตร",
+            "ลักษณะที่นอกเหนือกฎของเมนเดล", "ภาพกระต่ายและแอลลีลสี่แบบ A ถึง D")
+
+
+SKIN_STEMS = {
+    "marked": "แม่เป็นโรคผิวหนังที่เกิดจากแอลลีลเด่นบนโครโมโซม X ส่วนพ่อปกติ ภาพแสดงลูกที่เป็นไปได้ ภาพใดคือลูกสาวที่มีปานเป็นบางบริเวณ",
+    "lost": "แม่เป็นโรคผิวหนังที่เกิดจากแอลลีลเด่นบนโครโมโซม X ส่วนพ่อปกติ ภาพแสดงลูกที่เป็นไปได้ ภาพใดคือลูกชายที่มักแท้งก่อนคลอด",
+    "boy": "แม่เป็นโรคผิวหนังที่เกิดจากแอลลีลเด่นบนโครโมโซม X ส่วนพ่อปกติ ภาพแสดงลูกที่เป็นไปได้ ภาพใดคือลูกชายปกติ",
+    "girl": "แม่เป็นโรคผิวหนังที่เกิดจากแอลลีลเด่นบนโครโมโซม X ส่วนพ่อปกติ ภาพแสดงลูกที่เป็นไปได้ ภาพใดคือลูกสาวปกติ",
+}
+
+
+@question_type("biology.posn2562_q13", display_name={"th": "โรคที่เกิดจากแอลลีลเด่นบนโครโมโซม X"},
+               level=LEVEL, subject=SUBJECT, topic="ลักษณะที่นอกเหนือกฎของเมนเดล")
+class PatchySkinChildren(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SKIN_PANELS), rng.choice(tuple(SKIN_STEMS))
+        return _panel(
+            13, SKIN_STEMS[case], spec, q13.solve(case=case, parts=spec.parts),
+            "ดูว่ามีโครโมโซม Y หรือไม่ แล้วดูว่ามีแถบสีแดงหรือไม่",
+            "ลักษณะที่นอกเหนือกฎของเมนเดล", "ภาพโครโมโซมและเซลล์ผิวหนังของลูกสี่คน A ถึง D")
+
+
+SPOT_STEMS = {
+    "twice": "พืช ABC/abc ผสมกับพืช abc/abc ภาพแสดงโครโมโซมที่ลูกได้จากพืชต้นแรก และดอกของลูก ภาพใดเกิดจากครอสซิงโอเวอร์สองครั้ง จึงพบน้อยที่สุด",
+    "whole": "พืช ABC/abc ผสมกับพืช abc/abc ภาพแสดงโครโมโซมที่ลูกได้จากพืชต้นแรก และดอกของลูก ภาพใดไม่เกิดครอสซิงโอเวอร์",
+    "near": "พืช ABC/abc ผสมกับพืช abc/abc ภาพแสดงโครโมโซมที่ลูกได้จากพืชต้นแรก และดอกของลูก ภาพใดเกิดครอสซิงโอเวอร์ระหว่าง A กับ B เท่านั้น",
+    "far": "พืช ABC/abc ผสมกับพืช abc/abc ภาพแสดงโครโมโซมที่ลูกได้จากพืชต้นแรก และดอกของลูก ภาพใดเกิดครอสซิงโอเวอร์ระหว่าง B กับ C เท่านั้น",
+}
+
+
+@question_type("biology.posn2562_q14", display_name={"th": "ยีนสามตำแหน่งบนโครโมโซมเดียวกัน"},
+               level=LEVEL, subject=SUBJECT, topic="ลักษณะที่นอกเหนือกฎของเมนเดล")
+class SpotsFromThreeGenes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SPOT_PANELS), rng.choice(tuple(SPOT_STEMS))
+        return _panel(
+            14, SPOT_STEMS[case], spec, q14.solve(case=case, parts=spec.parts),
+            "นับจุดที่โครโมโซมเปลี่ยนสี จุดเปลี่ยนหนึ่งแห่งคือครอสซิงโอเวอร์หนึ่งครั้ง",
+            "ลักษณะที่นอกเหนือกฎของเมนเดล", "ภาพโครโมโซมและดอกไม้สี่ภาพ A ถึง D")
+
+
+TUBE_STEMS = {
+    "rumen": "ภาพแสดงส่วนของทางเดินอาหารสี่ภาพ ภาพใดคือกระเพาะของวัวส่วนที่เกิดการหมัก",
+    "gullet": "ภาพแสดงส่วนของทางเดินอาหารสี่ภาพ ภาพใดคือหลอดอาหารซึ่งเป็นเพียงทางผ่าน",
+    "small": "ภาพแสดงส่วนของทางเดินอาหารสี่ภาพ ภาพใดเป็นบริเวณที่ดูดซึมสารอาหารมากที่สุด",
+    "large": "ภาพแสดงส่วนของทางเดินอาหารสี่ภาพ ภาพใดคือลำไส้ใหญ่",
+}
+
+
+@question_type("biology.posn2562_q15", display_name={"th": "หน้าที่ของทางเดินอาหารแต่ละส่วน"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบย่อยอาหาร")
+class WorkOfFourTubes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TUBE_PANELS), rng.choice(tuple(TUBE_STEMS))
+        return _panel(
+            15, TUBE_STEMS[case], spec, q15.solve(case=case, parts=spec.parts),
+            "มองหาจุลินทรีย์ วิลลัส หรือลูกศรน้ำ",
+            "ระบบย่อยอาหาร", "ภาพส่วนของทางเดินอาหารสี่ภาพ A ถึง D")
+
+
+MILK_STEMS = {
+    "brush": "ภาพแสดงการย่อยและดูดซึมนมที่ผนังลำไส้เล็ก หมายเลขใดคือบริเวณที่เอนไซม์แล็กเทสย่อยแล็กโทส",
+    "lacteal": "ภาพแสดงการย่อยและดูดซึมนมที่ผนังลำไส้เล็ก หมายเลขใดรับไขมันที่ดูดซึมแล้ว",
+    "capillary": "ภาพแสดงการย่อยและดูดซึมนมที่ผนังลำไส้เล็ก หมายเลขใดรับกาแล็กโทสที่ดูดซึมแล้ว",
+    "droplet": "ภาพแสดงการย่อยและดูดซึมนมที่ผนังลำไส้เล็ก หมายเลขใดคือหยดไขมันที่มีน้ำดีหุ้ม",
+}
+
+
+@question_type("biology.posn2562_q16", display_name={"th": "การย่อยและดูดซึมนม"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบย่อยอาหาร")
+class MilkAtTheVillus(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(VILLUS_PLATES), rng.choice(tuple(MILK_STEMS))
+        return _numbered(
+            16, MILK_STEMS[case], spec, q16.solve(case=case, parts=spec.parts),
+            "ตามน้ำตาลสองสีและหยดไขมันสีเหลืองจากช่องลำไส้เข้าไปในวิลลัส",
+            "ระบบย่อยอาหาร", "ภาพวิลลัสในลำไส้เล็ก มีหมายเลข 1 ถึง 4")
+
+
+CUTTER_STEMS = {
+    "starch": "ภาพแสดงการทำให้อาหารมีขนาดเล็กลงสี่แบบ ภาพใดแสดงการย่อยแป้ง",
+    "fat": "ภาพแสดงการทำให้อาหารมีขนาดเล็กลงสี่แบบ ภาพใดไม่ได้ใช้เอนไซม์",
+    "grass": "ภาพแสดงการทำให้อาหารมีขนาดเล็กลงสี่แบบ ภาพใดอธิบายว่าวัวได้พลังงานจากหญ้าอย่างไร",
+    "protein": "ภาพแสดงการทำให้อาหารมีขนาดเล็กลงสี่แบบ ภาพใดแสดงการทำงานของโปรตีเอส",
+}
+
+
+@question_type("biology.posn2562_q17", display_name={"th": "การย่อยสารอาหารชนิดต่าง ๆ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบย่อยอาหาร")
+class CuttersOfFood(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CUTTER_PANELS), rng.choice(tuple(CUTTER_STEMS))
+        return _panel(
+            17, CUTTER_STEMS[case], spec, q17.solve(case=case, parts=spec.parts),
+            "ดูชนิดของสารที่ถูกตัด และดูว่าเอนไซม์มาจากที่ใด",
+            "ระบบย่อยอาหาร", "ภาพการย่อยอาหารสี่ภาพ A ถึง D")
+
+
+JAR_STEMS = {
+    "pulled": "ภาพแสดงแบบจำลองการหายใจ ลูกโป่งแทนปอด แผ่นยางแทนกะบังลม ภาพใดตรงกับการหายใจเข้า",
+    "pushed": "ภาพแสดงแบบจำลองการหายใจ ลูกโป่งแทนปอด แผ่นยางแทนกะบังลม ภาพใดตรงกับการหายใจออก",
+    "leak": "ภาพแสดงแบบจำลองการหายใจ ลูกโป่งแทนปอด แผ่นยางแทนกะบังลม ภาพใดตรงกับผนังทรวงอกที่ทะลุจนปอดแฟบ",
+    "rest": "ภาพแสดงแบบจำลองการหายใจ ลูกโป่งแทนปอด แผ่นยางแทนกะบังลม ภาพใดยังไม่มีแรงดึงหรือดันแผ่นยาง",
+}
+
+
+@question_type("biology.posn2562_q18", display_name={"th": "แบบจำลองการหายใจ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบหายใจ")
+class BalloonJarLungs(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(JAR_PANELS), rng.choice(tuple(JAR_STEMS))
+        return _panel(
+            18, JAR_STEMS[case], spec, q18.solve(case=case, parts=spec.parts),
+            "ดึงแผ่นยางลง ปริมาตรในขวดเพิ่ม ความดันลด อากาศจึงเข้าลูกโป่ง",
+            "ระบบหายใจ", "ภาพขวดแก้วกับลูกโป่งสี่ภาพ A ถึง D")
+
+
+MEETING_STEMS = {
+    "general": "ภาพแสดงการตอบสนองของร่างกายเมื่อพบเชื้อเดิมสองครั้ง ภาพใดตรงกับการอักเสบ ซึ่งเกิดทันทีและเท่ากันทุกครั้ง",
+    "specific": "ภาพแสดงการตอบสนองของร่างกายเมื่อพบเชื้อเดิมสองครั้ง ภาพใดแสดงผลของเซลล์ความจำ",
+    "forgetful": "ภาพแสดงการตอบสนองของร่างกายเมื่อพบเชื้อเดิมสองครั้ง ภาพใดเริ่มตอบสนองช้าทั้งสองครั้งเพราะไม่มีเซลล์ความจำ",
+    "absent": "ภาพแสดงการตอบสนองของร่างกายเมื่อพบเชื้อเดิมสองครั้ง ภาพใดร่างกายไม่ตอบสนองเลย",
+}
+
+
+@question_type("biology.posn2562_q19", display_name={"th": "ภูมิคุ้มกันแบบจำเพาะและไม่จำเพาะ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบภูมิคุ้มกัน")
+class TwoMeetingsWithAGerm(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MEETING_PANELS), rng.choice(tuple(MEETING_STEMS))
+        return _panel(
+            19, MEETING_STEMS[case], spec, q19.solve(case=case, parts=spec.parts),
+            "ดูว่าเริ่มตอบสนองเร็วเพียงใด และครั้งที่สองแรงกว่าครั้งแรกหรือไม่",
+            "ระบบภูมิคุ้มกัน", "ภาพกราฟการตอบสนองสี่ภาพ A ถึง D")
+
+
+VESSEL_STEMS = {
+    "speed": "ภาพแสดงค่าที่วัดได้ จากหลอดเลือดแดงใหญ่ จนถึงหลอดเลือดดำใหญ่ แต่ละภาพใช้มาตราส่วนของตนเอง ภาพใดคือความเร็วของเลือด",
+    "pressure": "ภาพแสดงค่าที่วัดได้ จากหลอดเลือดแดงใหญ่ จนถึงหลอดเลือดดำใหญ่ แต่ละภาพใช้มาตราส่วนของตนเอง ภาพใดคือความดันเลือด",
+    "area": "ภาพแสดงค่าที่วัดได้ จากหลอดเลือดแดงใหญ่ จนถึงหลอดเลือดดำใหญ่ แต่ละภาพใช้มาตราส่วนของตนเอง ภาพใดคือพื้นที่หน้าตัดรวม",
+    "volume": "ภาพแสดงค่าที่วัดได้ จากหลอดเลือดแดงใหญ่ จนถึงหลอดเลือดดำใหญ่ แต่ละภาพใช้มาตราส่วนของตนเอง ภาพใดคือปริมาณเลือดที่อยู่ในหลอดเลือดแต่ละชนิด",
+}
+
+
+@question_type("biology.posn2562_q20", display_name={"th": "ความดันและความเร็วเลือดในหลอดเลือด"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบหมุนเวียนเลือด")
+class CurvesAlongTheVessels(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(VESSEL_PANELS), rng.choice(tuple(VESSEL_STEMS))
+        return _panel(
+            20, VESSEL_STEMS[case], spec, q20.solve(case=case, parts=spec.parts),
+            "ความดันลดลงตลอดทาง ส่วนเลือดไหลช้าที่สุดที่หลอดเลือดฝอย",
+            "ระบบหมุนเวียนเลือด", "ภาพกราฟสี่ภาพ A ถึง D ตลอดหลอดเลือด")

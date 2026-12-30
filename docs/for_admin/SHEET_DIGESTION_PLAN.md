@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2562 bank — in progress, 10/100 (2026-12-30)
+### Biology POSN 2562 bank — in progress, 20/100 (2026-12-30)
 
 - Branch: `digest/posn2562-biology`, here and in the bank repository, started from `digest/posn2564-biology`.
-- Questions 1–10 are done; next is wave 2, questions 11–20.
+- Questions 1–20 are done; next is wave 3, questions 21–30.
 - `docs/for_admin/sheet_digestion_biology2562.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - The PDF has 21 pages, a text layer that drops some letters, and no answer key; every question is read from rendered pages.
 - Plates come in 8 balanced orders, as for 2564.
@@ -4607,3 +4607,9 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Wave 1, questions 1–10 (2026-12-30): new modules `lysosome` and `glycan` (10 picture families).
 - Answers: 1 ก, 2 ค, 3 ง, 4 ง, 5 ก, 6 ก, 7 ง, 8 ค, 9 ข, 10 ค.
 - Targeted batch passed (33,836 + 94 + 141), Ruff clean, no cue flags, no golden line removed.
+
+### 2026-12-30 — POSN 2562 biology, wave 2 (questions 11–20)
+
+- Wave 2, questions 11–20 (2026-12-30): new modules `patchwork` and `villus` (10 picture families).
+- Answers: 11 ง, 12 ก, 13 ค, 14 ง, 15 ง, 16 ก, 17 ข, 18 ข, 19 ข, 20 ค. Q12 names a 20 cm ear, which steps of 1.5 cm cannot give; Q17 ค also reads as true.
+- Targeted batch passed (33,919 + 144 + 151), Ruff clean, no cue flags, no golden line removed.

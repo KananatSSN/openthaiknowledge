@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบย่อยอาหาร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.sugar_to_blood_fat_to_lymph.procedure",
+      "kind": "procedure",
+      "title": "การย่อยและดูดซึมนม",
+      "statement": "แล็กโทสในนมถูกแล็กเทสที่ผนังลำไส้เล็กย่อยเป็นกลูโคสและกาแล็กโทส แล้วเข้าหลอดเลือดฝอย ส่วนไขมันเข้าหลอดน้ำเหลืองฝอย",
+      "steps": [
+        "หาเอนไซม์",
+        "ตามน้ำตาล",
+        "ตามไขมัน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 16
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q16"
+      ],
+      "note": "Short fatty acids, common in milk, can go straight to the blood."
+    }
+  ]
+}

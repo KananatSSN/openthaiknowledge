@@ -9,21 +9,31 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import patchwork_diagrams as patchwork
+from otk.sets._support import villus_diagrams as villus
 from otk.sets._support import glycan_diagrams as glycan
 from otk.sets._support import lysosome_diagrams as lysosome
 from otk.sets.biology.olympiad import posn2562 as sets
 
-NUMBERS = tuple(range(1, 11))
+NUMBERS = tuple(range(1, 21))
 FAMILIES = (lysosome.ROUTE_PLATES, lysosome.COAT_PLATES, lysosome.STAGE_PANELS,
             lysosome.CHAIN_PLATES, lysosome.JOB_PANELS, glycan.FATE_PANELS,
             glycan.CHROMATID_PANELS, glycan.CHAIN_PANELS, glycan.BEAKER_PANELS,
-            glycan.LIPID_PANELS)
+            glycan.LIPID_PANELS,
+            patchwork.FAMILY_PANELS, patchwork.EAR_PANELS, patchwork.SKIN_PANELS,
+            patchwork.SPOT_PANELS, villus.TUBE_PANELS, villus.VILLUS_PLATES,
+            villus.CUTTER_PANELS, villus.JAR_PANELS, villus.MEETING_PANELS,
+            villus.VESSEL_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.ROUTE_STEMS, 2: sets.COAT_STEMS, 3: sets.CARRIER_STEMS,
                4: sets.CHAIN_STEMS, 5: sets.JOB_STEMS, 6: sets.FATE_STEMS,
                7: sets.CHROMATID_STEMS, 8: sets.POLYSACCHARIDE_STEMS, 9: sets.BEAKER_STEMS,
-               10: sets.LIPID_STEMS}
+               10: sets.LIPID_STEMS,
+               11: sets.FAMILY_STEMS, 12: sets.EAR_STEMS, 13: sets.SKIN_STEMS,
+               14: sets.SPOT_STEMS, 15: sets.TUBE_STEMS, 16: sets.MILK_STEMS,
+               17: sets.CUTTER_STEMS, 18: sets.JAR_STEMS, 19: sets.MEETING_STEMS,
+               20: sets.VESSEL_STEMS}
 
 
 def solver(n):
@@ -115,3 +125,36 @@ def test_the_lysosome_and_glycan_plates_draw_what_the_solvers_say():
     assert solver(8).FACTS == glycan.CHAINS
     assert solver(9).FACTS == glycan.BEAKERS
     assert solver(10).FACTS == glycan.LIPIDS
+    assert shown(11) == "limited"  # ง
+    assert shown(12) == "three"  # ก
+    assert shown(13) == "marked"  # ค
+    assert shown(14) == "twice"  # ง
+    assert shown(15) == "rumen"  # ง
+    assert shown(16) == "brush"  # ก
+    assert shown(17) == "starch"  # ข
+    assert shown(18) == "pulled"  # ข
+    assert shown(19) == "general"  # ข
+    assert shown(20) == "speed"  # ค
+    assert solver(11).paper() == ["ง"]
+    assert solver(12).paper() == ["ก"]
+    assert solver(13).paper() == ["ค"]
+    assert solver(14).paper() == ["ง"]
+    assert solver(15).paper() == ["ง"]
+    assert solver(16).paper() == ["ก"]
+    assert solver(17).paper() == ["ข"]
+    assert solver(18).paper() == ["ข"]
+    assert solver(19).paper() == ["ข"]
+    assert solver(20).paper() == ["ค"]
+
+
+def test_the_patchwork_and_villus_plates_draw_what_the_solvers_say():
+    assert solver(11).FACTS == patchwork.FAMILIES
+    assert solver(12).FACTS == patchwork.RABBITS
+    assert solver(13).FACTS == patchwork.CHILDREN
+    assert solver(14).FACTS == patchwork.GAMETES
+    assert solver(15).FACTS == villus.TUBES
+    assert solver(16).FACTS == villus.VILLUS
+    assert solver(17).FACTS == villus.CUTTERS
+    assert solver(18).FACTS == villus.JARS
+    assert solver(19).FACTS == villus.MEETINGS
+    assert solver(20).FACTS == villus.CURVES

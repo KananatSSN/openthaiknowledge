@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่นอกเหนือกฎของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.count_the_colour_changes.procedure",
+      "kind": "procedure",
+      "title": "ยีนสามตำแหน่งบนโครโมโซมเดียวกัน",
+      "statement": "ยีนสามตำแหน่งบนโครโมโซมเดียวกันมักไปด้วยกัน เซลล์สืบพันธุ์ที่สลับเฉพาะยีนตรงกลางต้องเกิดครอสซิงโอเวอร์สองครั้ง จึงพบน้อยที่สุด",
+      "steps": [
+        "หาแบบเดิม",
+        "นับจุดเปลี่ยน",
+        "เรียงโอกาส"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 14
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q14"
+      ],
+      "note": "Each class has a mirror partner, such as aBc, that is just as rare."
+    }
+  ]
+}

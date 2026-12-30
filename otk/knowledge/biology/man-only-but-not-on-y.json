@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่นอกเหนือกฎของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.man_only_but_not_on_y.procedure",
+      "kind": "procedure",
+      "title": "พันธุประวัติของสี่ครอบครัว",
+      "statement": "โรคที่พ่อถ่ายทอดให้ลูกชายได้ และผ่านลูกสาวปกติไปยังหลานชายได้ โดยหญิงไม่แสดงอาการ เกิดจากยีนบนออโตโซมที่แสดงออกตามอิทธิพลของฮอร์โมนเพศ",
+      "steps": [
+        "ตรวจว่าพ่อส่งให้ลูกชายหรือไม่",
+        "ตรวจว่าผ่านลูกสาวหรือไม่",
+        "ดูว่าหญิงมีอาการหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 11
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q11"
+      ],
+      "note": "Every way of passing on is tried by listing all genotypes, taking the disease as fully showing."
+    }
+  ]
+}

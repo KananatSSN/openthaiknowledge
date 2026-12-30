@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบภูมิคุ้มกัน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.same_again_or_better_the_second_time.procedure",
+      "kind": "procedure",
+      "title": "ภูมิคุ้มกันแบบจำเพาะและไม่จำเพาะ",
+      "statement": "ภูมิคุ้มกันแบบไม่จำเพาะ เช่น การอักเสบ ตอบสนองเร็วและเท่าเดิมทุกครั้ง แบบจำเพาะเริ่มช้าในครั้งแรก แต่เซลล์ความจำทำให้ครั้งต่อไปเร็วและแรงกว่า",
+      "steps": [
+        "ดูเวลาเริ่ม",
+        "เทียบสองครั้ง",
+        "ตัดสินว่ามีความจำหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 19
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q19"
+      ],
+      "note": "Curves are schematic and share one scale."
+    }
+  ]
+}

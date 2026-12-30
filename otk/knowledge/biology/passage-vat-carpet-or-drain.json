@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบย่อยอาหาร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.passage_vat_carpet_or_drain.procedure",
+      "kind": "procedure",
+      "title": "หน้าที่ของทางเดินอาหารแต่ละส่วน",
+      "statement": "หลอดอาหารของคนเป็นทางผ่าน กระเพาะหมักของวัวเจริญจากหลอดอาหารและมีจุลินทรีย์หมักหญ้า ลำไส้เล็กดูดซึมสารอาหาร ลำไส้ใหญ่ดูดน้ำกลับ",
+      "steps": [
+        "ดูสิ่งที่อยู่ในท่อ",
+        "ดูผนัง",
+        "บอกหน้าที่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 15
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q15"
+      ],
+      "note": "Many books still count the first three chambers as gullet-derived, as the paper does."
+    }
+  ]
+}

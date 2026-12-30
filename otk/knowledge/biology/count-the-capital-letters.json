@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่นอกเหนือกฎของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.count_the_capital_letters.procedure",
+      "kind": "procedure",
+      "title": "ยีนหลายคู่กับความยาวหูกระต่าย",
+      "statement": "ลักษณะที่ควบคุมด้วยยีนหลายคู่คำนวณได้จากจำนวนแอลลีลเด่นทั้งหมด พ่อแม่ที่ยาวเท่ากันแต่มีแอลลีลเด่นคนละตำแหน่ง อาจมีลูกที่ยาวกว่าหรือสั้นกว่าทั้งคู่",
+      "steps": [
+        "หาค่าต่อหนึ่งแอลลีล",
+        "นับแอลลีลเด่น",
+        "คูณแล้วบวกค่าต่ำสุด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 12
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q12"
+      ],
+      "note": "Exactly 20 cm cannot occur with steps of 1.5 cm; 19.5 cm is used to test the paper's claim."
+    }
+  ]
+}

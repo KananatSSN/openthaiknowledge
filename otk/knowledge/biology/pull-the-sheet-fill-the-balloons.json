@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหายใจ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.pull_the_sheet_fill_the_balloons.procedure",
+      "kind": "procedure",
+      "title": "แบบจำลองการหายใจ",
+      "statement": "เมื่อหายใจเข้า กะบังลมหดตัวและกระดูกซี่โครงยกสูง ปริมาตรทรวงอกเพิ่ม ความดันลด อากาศจึงไหลเข้าปอด",
+      "steps": [
+        "ดูแผ่นยาง",
+        "คิดปริมาตรและความดัน",
+        "หาทิศของอากาศ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 18
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q18"
+      ],
+      "note": "The jar's glass wall does not move, so it leaves out the ribs."
+    }
+  ]
+}

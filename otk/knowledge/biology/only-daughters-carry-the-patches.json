@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่นอกเหนือกฎของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.only_daughters_carry_the_patches.procedure",
+      "kind": "procedure",
+      "title": "โรคที่เกิดจากแอลลีลเด่นบนโครโมโซม X",
+      "statement": "แอลลีลเด่นบนโครโมโซม X ที่ทำให้ลูกชายแท้ง จะพบโรคเฉพาะหญิงซึ่งเป็นเฮเทอโรไซกัสทุกคน รอยโรคเป็นหย่อมเพราะแต่ละเซลล์ปิดโครโมโซม X แบบสุ่ม",
+      "steps": [
+        "ดูโครโมโซมเพศ",
+        "ดูแอลลีล",
+        "ทำนายผล"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 13
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q13"
+      ],
+      "note": "The plate shows cells as a schematic mosaic, not real skin."
+    }
+  ]
+}
