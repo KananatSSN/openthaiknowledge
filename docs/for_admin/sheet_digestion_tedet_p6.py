@@ -42,6 +42,38 @@ OWN = {
         entrance.range-count-multiples entrance.angle-sum-straight-line entrance.figure-pattern-count
         entrance.table-reading entrance.views-surface-area entrance.ceiling-division-units entrance.chart-two-series
         entrance.views-surface-area''',
+    '2562 All Star': '''
+        entrance.defined-operation entrance.inequality-bounds entrance.stacked-blocks-volume entrance.gcd-spacing
+        entrance.cryptarithm-digits entrance.mean-total-parts entrance.composite-squares-area
+        entrance.cryptarithm-digits entrance.range-count-multiples entrance.small-integer-system
+        entrance.coin-change-count entrance.small-integer-system entrance.work-rate-people
+        entrance.ratio-chain-parts entrance.work-backwards-money entrance.fraction-order-of-operations
+        entrance.counting-arrangements entrance.magic-square entrance.pigeonhole-basic entrance.solid-net-folding
+        entrance.wire-shapes-perimeter entrance.flip-figures entrance.mean-total-parts
+        entrance.tile-shape-enumeration entrance.round-robin-points entrance.cryptarithm-digits
+        entrance.tile-shape-enumeration entrance.counting-arrangements entrance.unit-length-counting
+        entrance.shaded-area-circles''',
+    '2568': '''
+        entrance.ratio-chain-parts entrance.ceiling-division-units entrance.compare-large-numbers
+        entrance.fraction-of-whole-equation entrance.shape-names-sides entrance.rate-over-time
+        entrance.chart-two-series entrance.chart-two-series entrance.square-rectangle-area
+        entrance.solid-net-folding entrance.shape-names-sides entrance.arithmetic-pattern-term
+        entrance.ceiling-division-units entrance.fraction-of-whole-equation entrance.ratio-chain-parts
+        entrance.composite-squares-area entrance.angle-sum-straight-line entrance.triangle-angle-sum
+        entrance.figure-pattern-count entrance.remainder-conditions entrance.lcm-meeting-time
+        entrance.best-buy-unit-price entrance.taxicab-distance entrance.best-buy-unit-price
+        entrance.chart-two-series entrance.fraction-of-whole-equation entrance.solid-net-folding
+        entrance.lcm-meeting-time entrance.number-triple-conditions entrance.fraction-of-whole-equation''',
+    '2569': '''
+        entrance.stacked-blocks-volume entrance.ratio-chain-parts entrance.best-buy-unit-price
+        entrance.mean-total-parts entrance.mean-total-parts entrance.solid-net-folding entrance.solid-net-folding
+        entrance.rate-over-time entrance.gcd-spacing entrance.range-count-multiples entrance.shape-names-sides
+        entrance.work-backwards-money entrance.event-certainty entrance.chart-two-series entrance.mean-total-parts
+        entrance.chart-two-series entrance.ratio-chain-parts entrance.remainder-conditions
+        entrance.triangle-angle-sum entrance.wire-shapes-perimeter entrance.mean-total-parts entrance.table-reading
+        entrance.composite-squares-area entrance.inequality-bounds entrance.figure-pattern-count
+        entrance.stacked-blocks-volume entrance.figure-pattern-count entrance.range-count-multiples
+        entrance.pigeonhole-basic entrance.count-triangles-figure''',
 }
 
 if __name__ == '__main__':
