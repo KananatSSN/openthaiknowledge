@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พฤติกรรมของสัตว์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.the_smell_of_home.procedure",
+      "kind": "procedure",
+      "title": "การฝังใจของปลาแซลมอน",
+      "statement": "ลูกปลาแซลมอนฝังใจกับกลิ่นของลำธารที่เกิดในช่วงสั้นๆ ก่อนออกทะเล แล้วใช้กลิ่นนั้นหาทางกลับมาวางไข่",
+      "steps": [
+        "หาช่วงอายุน้อย",
+        "หาช่วงที่ใช้ความจำ",
+        "จับคู่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 78
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q78"
+      ],
+      "note": "In the open ocean salmon also steer by the Earth's magnetic field."
+    }
+  ]
+}

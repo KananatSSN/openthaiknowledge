@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.which_crown_sheds_the_snow.procedure",
+      "kind": "procedure",
+      "title": "ทรงพุ่มของไม้ในไบโอม",
+      "statement": "ไม้ในไทกามีทรงกรวยและกิ่งลาดลง หิมะจึงเลื่อนหลุดไม่ทำให้กิ่งหัก",
+      "steps": [
+        "ดูทรงพุ่ม",
+        "ดูพื้นดิน",
+        "จับคู่ไบโอม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 72
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q72"
+      ],
+      "note": "The cone also catches low sun, a lesser reason."
+    }
+  ]
+}

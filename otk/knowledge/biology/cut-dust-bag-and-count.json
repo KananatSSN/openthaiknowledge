@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.cut_dust_bag_and_count.procedure",
+      "kind": "procedure",
+      "title": "ขั้นตอนการทดลองของเมนเดล",
+      "statement": "เมนเดลผสมข้ามระหว่างสายพันธุ์แท้ได้ F1 แล้วปล่อยให้ F1 ผสมในดอกเดียวกันได้ F2 อัตราส่วน 3 ต่อ 1",
+      "steps": [
+        "หาดอกที่ถูกตัดอับเรณู",
+        "ตามเรณู",
+        "ดูถุงคลุมและผลที่นับ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 80
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q80"
+      ],
+      "note": "Pea flowers are drawn face on and simplified."
+    }
+  ]
+}

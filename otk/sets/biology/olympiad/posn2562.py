@@ -47,6 +47,12 @@ from otk.sets._support.guttation_diagrams import (
 from otk.sets._support.nursery_diagrams import (
     EARLY_PANELS, LIFETIME_PLATES, MEN_PANELS, PAINT_PANELS, STRIP_PLATES, SWIMMER_PANELS, WAITING_PANELS,
 )
+from otk.sets._support.taiga_diagrams import (
+    ALIVE_PANELS, GROWTH_PANELS, LAKE_PLATES, ROCK_PLATES, TREE_PANELS, YIELD_PANELS,
+)
+from otk.sets._support.trapline_diagrams import (
+    BENCH_PLATES, ROD_PANELS, SALMON_PLATES, TRAP_PANELS,
+)
 from otk.sheets.posn2562_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -55,6 +61,7 @@ from otk.sheets.posn2562_biology import (
     q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
     q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
     q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
+    q71, q72, q73, q74, q75, q76, q77, q78, q79, q80,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1427,3 +1434,193 @@ class EggWaitingInTheTube(_Base):
             70, WAITING_STEMS[case], spec, q70.solve(case=case, parts=spec.parts),
             "นับโครโมโซม ดูว่าแต่ละแท่งมีสองโครมาทิดหรือไม่ และนับโพลาร์บอดี",
             "การแบ่งเซลล์", "ภาพเซลล์ไข่สี่ภาพ A ถึง D")
+
+
+ROD_STEMS = {
+    "human": "ภาพแสดงตำแหน่งของโนโทคอร์ดในสัตว์สี่ชนิด ภาพใดโนโทคอร์ดเหลืออยู่เพียงแกนของหมอนรองกระดูก",
+    "lancelet": "ภาพแสดงตำแหน่งของโนโทคอร์ดในสัตว์สี่ชนิด ภาพใดคือแอมฟิออกซัส ซึ่งมีโนโทคอร์ดยาวถึงปลายหัว",
+    "squirt": "ภาพแสดงตำแหน่งของโนโทคอร์ดในสัตว์สี่ชนิด ภาพใดคือตัวอ่อนเพรียงหัวหอม ซึ่งเสียโนโทคอร์ดเมื่อโตเต็มวัย",
+    "lamprey": "ภาพแสดงตำแหน่งของโนโทคอร์ดในสัตว์สี่ชนิด ภาพใดมีโนโทคอร์ดร่วมกับกระดูกอ่อนชิ้นเล็กเรียงด้านบน",
+}
+
+
+@question_type("biology.posn2562_q71", display_name={"th": "โนโทคอร์ดในสัตว์มีแกนสันหลัง"},
+               level=LEVEL, subject=SUBJECT, topic="การเจริญของเอ็มบริโอ")
+class WhereTheRodLies(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ROD_PANELS), rng.choice(tuple(ROD_STEMS))
+        return _panel(
+            71, ROD_STEMS[case], spec, q71.solve(case=case, parts=spec.parts),
+            "ตามแท่งสีม่วง ดูว่ายาวตลอดตัว อยู่เฉพาะหาง หรือเหลือเป็นหย่อม",
+            "การเจริญของเอ็มบริโอ", "ภาพโนโทคอร์ดในสัตว์สี่ภาพ A ถึง D")
+
+
+TREE_STEMS = {
+    "spruce": "ภาพแสดงทรงพุ่มของไม้สี่แบบในไบโอมต่างกัน ภาพใดมีทรงพุ่มที่ช่วยให้หิมะเลื่อนหลุด",
+    "acacia": "ภาพแสดงทรงพุ่มของไม้สี่แบบในไบโอมต่างกัน ภาพใดคือไม้ในทุ่งหญ้าสะวันนา",
+    "kapok": "ภาพแสดงทรงพุ่มของไม้สี่แบบในไบโอมต่างกัน ภาพใดคือไม้ในป่าดิบชื้นที่มีรากค้ำจุน",
+    "willow": "ภาพแสดงทรงพุ่มของไม้สี่แบบในไบโอมต่างกัน ภาพใดคือไม้ในทุนดราที่เตี้ยติดดินเพื่อหลบลม",
+}
+
+
+@question_type("biology.posn2562_q72", display_name={"th": "ทรงพุ่มของไม้ในไบโอม"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class FourTreeShapes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TREE_PANELS), rng.choice(tuple(TREE_STEMS))
+        return _panel(
+            72, TREE_STEMS[case], spec, q72.solve(case=case, parts=spec.parts),
+            "ดูรูปทรงของเรือนยอด ความสูง และพื้นดินรอบต้น",
+            "ระบบนิเวศ", "ภาพทรงต้นไม้สี่ภาพ A ถึง D")
+
+
+LAKE_STEMS = {
+    "open": "ภาพแสดงทะเลสาบน้ำจืดผ่าให้เห็นภายใน หมายเลขใดคือเขตที่พบแพลงก์ตอนพืชมากที่สุด",
+    "shore": "ภาพแสดงทะเลสาบน้ำจืดผ่าให้เห็นภายใน หมายเลขใดคือเขตชายฝั่งซึ่งมีพืชมีรากยึดพื้น",
+    "deep": "ภาพแสดงทะเลสาบน้ำจืดผ่าให้เห็นภายใน หมายเลขใดคือเขตน้ำลึกที่แสงส่องไม่ถึง",
+    "bed": "ภาพแสดงทะเลสาบน้ำจืดผ่าให้เห็นภายใน หมายเลขใดคือเขตพื้นท้องน้ำ",
+}
+
+
+@question_type("biology.posn2562_q73", display_name={"th": "เขตของแหล่งน้ำนิ่ง"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class LakeCutOpen(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LAKE_PLATES), rng.choice(tuple(LAKE_STEMS))
+        return _numbered(
+            73, LAKE_STEMS[case], spec, q73.solve(case=case, parts=spec.parts),
+            "ดูเส้นที่แสงส่องถึง แล้วดูว่าอยู่ริมฝั่ง กลางน้ำ หรือที่พื้น",
+            "ระบบนิเวศ", "ภาพทะเลสาบผ่าตามขวาง มีหมายเลข 1 ถึง 4")
+
+
+GROWTH_STEMS = {
+    "doubling": "ภาพแสดงจำนวนสัตว์สี่ประชากรที่นับทุกช่วงเวลาเท่ากัน ภาพใดคือการเพิ่มแบบเอ็กโพเนนเชียล",
+    "levelling": "ภาพแสดงจำนวนสัตว์สี่ประชากรที่นับทุกช่วงเวลาเท่ากัน ภาพใดคือการเพิ่มที่คงตัวเมื่อถึงขีดจำกัดของสิ่งแวดล้อม",
+    "steady": "ภาพแสดงจำนวนสัตว์สี่ประชากรที่นับทุกช่วงเวลาเท่ากัน ภาพใดจำนวนที่เพิ่มในแต่ละช่วงเท่ากันทุกช่วง",
+    "crash": "ภาพแสดงจำนวนสัตว์สี่ประชากรที่นับทุกช่วงเวลาเท่ากัน ภาพใดประชากรเพิ่มเร็วเกินไปแล้วลดลงอย่างรวดเร็ว",
+}
+
+
+@question_type("biology.posn2562_q74", display_name={"th": "การเพิ่มประชากรแบบเอ็กโพเนนเชียล"},
+               level=LEVEL, subject=SUBJECT, topic="ประชากร")
+class FourGrowthCounts(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GROWTH_PANELS), rng.choice(tuple(GROWTH_STEMS))
+        return _panel(
+            74, GROWTH_STEMS[case], spec, q74.solve(case=case, parts=spec.parts),
+            "เทียบจำนวนของช่วงที่ติดกัน ดูว่าคูณด้วยค่าเดิมหรือบวกด้วยค่าเดิม",
+            "ประชากร", "ภาพกราฟจำนวนประชากรสี่ภาพ A ถึง D")
+
+
+ALIVE_STEMS = {
+    "cared": "ภาพแสดงลูกสัตว์ 10 ตัวที่ติดตามตั้งแต่เกิดจนแก่ของสัตว์สี่ชนิด ภาพใดมีกราฟการรอดชีวิตแบบที่ 1 เพราะพ่อแม่เลี้ยงดูลูกนาน",
+    "scattered": "ภาพแสดงลูกสัตว์ 10 ตัวที่ติดตามตั้งแต่เกิดจนแก่ของสัตว์สี่ชนิด ภาพใดมีกราฟการรอดชีวิตแบบที่ 3 เช่น หอยนางรม",
+    "even": "ภาพแสดงลูกสัตว์ 10 ตัวที่ติดตามตั้งแต่เกิดจนแก่ของสัตว์สี่ชนิด ภาพใดมีอัตราตายใกล้เคียงกันทุกช่วงอายุ",
+    "stepped": "ภาพแสดงลูกสัตว์ 10 ตัวที่ติดตามตั้งแต่เกิดจนแก่ของสัตว์สี่ชนิด ภาพใดไม่มีการตายในช่วงจากวัยอ่อนถึงโตเต็มวัย",
+}
+
+
+@question_type("biology.posn2562_q75", display_name={"th": "การรอดชีวิตของประชากร"},
+               level=LEVEL, subject=SUBJECT, topic="ประชากร")
+class TenYoungOverTime(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ALIVE_PANELS), rng.choice(tuple(ALIVE_STEMS))
+        return _panel(
+            75, ALIVE_STEMS[case], spec, q75.solve(case=case, parts=spec.parts),
+            "นับตัวที่ยังมีชีวิตในแต่ละแถว ดูว่าตายมากในช่วงใด",
+            "ประชากร", "ภาพลูกสัตว์สิบตัวสี่ภาพ A ถึง D")
+
+
+ROCK_STEMS = {
+    "crust": "ภาพแสดงการเปลี่ยนแปลงแทนที่จากหินเปล่าจนเป็นป่า หมายเลขใดคือกลุ่มผู้บุกเบิก",
+    "forest": "ภาพแสดงการเปลี่ยนแปลงแทนที่จากหินเปล่าจนเป็นป่า หมายเลขใดคือสังคมขั้นสุดซึ่งต้นอ่อนทนร่มได้",
+    "grass": "ภาพแสดงการเปลี่ยนแปลงแทนที่จากหินเปล่าจนเป็นป่า หมายเลขใดเข้ามาแทนที่ทันทีหลังจากเริ่มมีดินบางๆ",
+    "bush": "ภาพแสดงการเปลี่ยนแปลงแทนที่จากหินเปล่าจนเป็นป่า หมายเลขใดเข้ามาแทนที่ทุ่งหญ้า ก่อนจะเป็นป่า",
+}
+
+
+@question_type("biology.posn2562_q76", display_name={"th": "การเปลี่ยนแปลงแทนที่แบบปฐมภูมิ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class BareRockToForest(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ROCK_PLATES), rng.choice(tuple(ROCK_STEMS))
+        return _numbered(
+            76, ROCK_STEMS[case], spec, q76.solve(case=case, parts=spec.parts),
+            "ดูความหนาของดินจากซ้ายไปขวา",
+            "ระบบนิเวศ", "ภาพการเปลี่ยนแปลงแทนที่ มีหมายเลข 1 ถึง 4")
+
+
+TRAP_STEMS = {
+    "pitcher": "ภาพแสดงใบที่เปลี่ยนไปเป็นกับดักของพืชกินแมลงสี่ชนิด ภาพใดคือหม้อข้าวหม้อแกงลิง",
+    "snap": "ภาพแสดงใบที่เปลี่ยนไปเป็นกับดักของพืชกินแมลงสี่ชนิด ภาพใดคือกาบหอยแครง",
+    "sticky": "ภาพแสดงใบที่เปลี่ยนไปเป็นกับดักของพืชกินแมลงสี่ชนิด ภาพใดคือหยาดน้ำค้าง",
+    "bladder": "ภาพแสดงใบที่เปลี่ยนไปเป็นกับดักของพืชกินแมลงสี่ชนิด ภาพใดคือสาหร่ายข้าวเหนียวซึ่งดูดเหยื่อเข้าถุง",
+}
+
+
+@question_type("biology.posn2562_q77", display_name={"th": "กับดักของพืชกินแมลง"},
+               level=LEVEL, subject=SUBJECT, topic="โครงสร้างของพืช")
+class FourLeafTraps(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TRAP_PANELS), rng.choice(tuple(TRAP_STEMS))
+        return _panel(
+            77, TRAP_STEMS[case], spec, q77.solve(case=case, parts=spec.parts),
+            "ดูว่ากับดักเป็นหม้อ ฝาพับ ขนเหนียว หรือถุงใต้น้ำ",
+            "โครงสร้างของพืช", "ภาพกับดักของพืชกินแมลงสี่ภาพ A ถึง D")
+
+
+SALMON_STEMS = {
+    "hatch": "ภาพแสดงการเดินทางตลอดชีวิตของปลาแซลมอน หมายเลขใดคือช่วงที่เกิดการฝังใจกับกลิ่นของลำธาร",
+    "return": "ภาพแสดงการเดินทางตลอดชีวิตของปลาแซลมอน หมายเลขใดคือช่วงที่ปลาใช้กลิ่นที่จำได้หาทางไปวางไข่",
+    "leave": "ภาพแสดงการเดินทางตลอดชีวิตของปลาแซลมอน หมายเลขใดคือช่วงที่ปลาวัยอ่อนว่ายออกสู่ทะเล",
+    "feed": "ภาพแสดงการเดินทางตลอดชีวิตของปลาแซลมอน หมายเลขใดคือช่วงที่ปลาเจริญเติบโตนานที่สุด",
+}
+
+
+@question_type("biology.posn2562_q78", display_name={"th": "การฝังใจของปลาแซลมอน"},
+               level=LEVEL, subject=SUBJECT, topic="พฤติกรรมของสัตว์")
+class SalmonRoundTrip(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SALMON_PLATES), rng.choice(tuple(SALMON_STEMS))
+        return _numbered(
+            78, SALMON_STEMS[case], spec, q78.solve(case=case, parts=spec.parts),
+            "การฝังใจเกิดในช่วงสั้นๆ ตอนอายุน้อย",
+            "พฤติกรรมของสัตว์", "ภาพการเดินทางของปลาแซลมอน มีหมายเลข 1 ถึง 4")
+
+
+YIELD_STEMS = {
+    "ocean": "ภาพแสดงพื้นที่ และมวลสารอินทรีย์ที่สร้างต่อตารางเมตรต่อปี ของระบบนิเวศสี่แห่ง ภาพใดสร้างสารอินทรีย์รวมต่อปีมากที่สุด",
+    "reef": "ภาพแสดงพื้นที่ และมวลสารอินทรีย์ที่สร้างต่อตารางเมตรต่อปี ของระบบนิเวศสี่แห่ง ภาพใดสร้างสารอินทรีย์รวมต่อปีน้อยที่สุด",
+    "forest": "ภาพแสดงพื้นที่ และมวลสารอินทรีย์ที่สร้างต่อตารางเมตรต่อปี ของระบบนิเวศสี่แห่ง ภาพใดสร้างสารอินทรีย์รวมต่อปีมากเป็นอันดับสอง",
+    "savanna": "ภาพแสดงพื้นที่ และมวลสารอินทรีย์ที่สร้างต่อตารางเมตรต่อปี ของระบบนิเวศสี่แห่ง ภาพใดสร้างสารอินทรีย์รวม 13,500 ล้านตันต่อปี",
+}
+
+
+@question_type("biology.posn2562_q79", display_name={"th": "ผลผลิตปฐมภูมิของระบบนิเวศ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class AreaAndRateBars(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(YIELD_PANELS), rng.choice(tuple(YIELD_STEMS))
+        return _panel(
+            79, YIELD_STEMS[case], spec, q79.solve(case=case, parts=spec.parts),
+            "ผลผลิตรวมเท่ากับพื้นที่คูณมวลที่สร้างต่อตารางเมตร",
+            "ระบบนิเวศ", "ภาพกราฟแท่งพื้นที่และอัตราการสร้างสี่ภาพ A ถึง D")
+
+
+BENCH_STEMS = {
+    "cut": "ภาพแสดงขั้นตอนการผสมถั่วลันเตาของเมนเดล หมายเลขใดคือขั้นที่ป้องกันไม่ให้ดอกแม่ ผสมในดอกเดียวกัน",
+    "dust": "ภาพแสดงขั้นตอนการผสมถั่วลันเตาของเมนเดล หมายเลขใดคือการผสมข้ามต้น",
+    "self": "ภาพแสดงขั้นตอนการผสมถั่วลันเตาของเมนเดล หมายเลขใดคือการปล่อยให้รุ่น F1 ผสมในดอกเดียวกัน",
+    "count": "ภาพแสดงขั้นตอนการผสมถั่วลันเตาของเมนเดล หมายเลขใดคือขั้นที่ลักษณะด้อยปรากฏขึ้นอีกครั้ง",
+}
+
+
+@question_type("biology.posn2562_q80", display_name={"th": "ขั้นตอนการทดลองของเมนเดล"},
+               level=LEVEL, subject=SUBJECT, topic="พันธุศาสตร์ของเมนเดล")
+class MendelPeaBench(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BENCH_PLATES), rng.choice(tuple(BENCH_STEMS))
+        return _numbered(
+            80, BENCH_STEMS[case], spec, q80.solve(case=case, parts=spec.parts),
+            "รุ่นพ่อแม่ผสมข้ามต้น รุ่น F1 ผสมในดอกเดียวกัน",
+            "พันธุศาสตร์ของเมนเดล", "ภาพขั้นตอนการผสมถั่วลันเตา มีหมายเลข 1 ถึง 4")

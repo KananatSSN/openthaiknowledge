@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเจริญของเอ็มบริโอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_is_left_of_the_rod.procedure",
+      "kind": "procedure",
+      "title": "โนโทคอร์ดในสัตว์มีแกนสันหลัง",
+      "statement": "โนโทคอร์ดเป็นแกนพยุงตัวของคอร์เดต ในคนกระดูกสันหลังเจริญขึ้นรอบโนโทคอร์ด ซึ่งเหลือเป็นแกนของหมอนรองกระดูก",
+      "steps": [
+        "หาแท่งสีม่วง",
+        "ดูความยาว",
+        "จับคู่สัตว์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 71
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q71"
+      ],
+      "note": "The disc cores in grown people keep few true notochord cells."
+    }
+  ]
+}

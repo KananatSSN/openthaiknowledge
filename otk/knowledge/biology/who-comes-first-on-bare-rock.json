@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.who_comes_first_on_bare_rock.procedure",
+      "kind": "procedure",
+      "title": "การเปลี่ยนแปลงแทนที่แบบปฐมภูมิ",
+      "statement": "บนหินเปล่าไลเคนและมอสมาก่อน ทำให้เกิดดิน แล้วจึงเป็นหญ้า ไม้พุ่ม และป่า ผู้บุกเบิกโตเร็วและสืบพันธุ์ได้เร็ว",
+      "steps": [
+        "ดูความหนาดิน",
+        "ดูชนิดพืช",
+        "เรียงลำดับ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 76
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q76"
+      ],
+      "note": "Lichens themselves grow slowly; the paper's trait fits the first true plants."
+    }
+  ]
+}

@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import taiga_diagrams as taiga
+from otk.sets._support import trapline_diagrams as trapline
 from otk.sets._support import guttation_diagrams as guttation
 from otk.sets._support import nursery_diagrams as nursery
 from otk.sets._support import shuttle_diagrams as shuttle
@@ -1149,6 +1151,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (nursery.STRIP_PLATES, "nursery_pictures:make_follicle_over_lining"),
     (nursery.EARLY_PANELS, "nursery_pictures:make_cut_open_early_stages"),
     (nursery.WAITING_PANELS, "nursery_pictures:make_egg_waiting_in_the_tube"),
+    # tree shapes, a lake, growth counts, survivors, rock to forest, and yearly growth: taiga_pictures.py
+    (taiga.TREE_PANELS, "taiga_pictures:make_four_tree_shapes"),
+    (taiga.LAKE_PLATES, "taiga_pictures:make_lake_cut_open"),
+    (taiga.GROWTH_PANELS, "taiga_pictures:make_four_growth_counts"),
+    (taiga.ALIVE_PANELS, "taiga_pictures:make_ten_young_over_time"),
+    (taiga.ROCK_PLATES, "taiga_pictures:make_bare_rock_to_forest"),
+    (taiga.YIELD_PANELS, "taiga_pictures:make_area_and_rate_bars"),
+    # notochords, leaf traps, the salmon's trip and Mendel's bench: trapline_pictures.py
+    (trapline.ROD_PANELS, "trapline_pictures:make_where_the_rod_lies"),
+    (trapline.TRAP_PANELS, "trapline_pictures:make_four_leaf_traps"),
+    (trapline.SALMON_PLATES, "trapline_pictures:make_salmon_round_trip"),
+    (trapline.BENCH_PLATES, "trapline_pictures:make_mendel_pea_bench"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

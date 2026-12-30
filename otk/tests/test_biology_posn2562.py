@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import taiga_diagrams as taiga
+from otk.sets._support import trapline_diagrams as trapline
 from otk.sets._support import guttation_diagrams as guttation
 from otk.sets._support import nursery_diagrams as nursery
 from otk.sets._support import shuttle_diagrams as shuttle
@@ -25,7 +27,7 @@ from otk.sets._support import glycan_diagrams as glycan
 from otk.sets._support import lysosome_diagrams as lysosome
 from otk.sets.biology.olympiad import posn2562 as sets
 
-NUMBERS = tuple(range(1, 71))
+NUMBERS = tuple(range(1, 81))
 FAMILIES = (lysosome.ROUTE_PLATES, lysosome.COAT_PLATES, lysosome.STAGE_PANELS,
             lysosome.CHAIN_PLATES, lysosome.JOB_PANELS, glycan.FATE_PANELS,
             glycan.CHROMATID_PANELS, glycan.CHAIN_PANELS, glycan.BEAKER_PANELS,
@@ -53,7 +55,11 @@ FAMILIES = (lysosome.ROUTE_PLATES, lysosome.COAT_PLATES, lysosome.STAGE_PANELS,
             guttation.POT_PANELS, guttation.PORE_DAY_PANELS, guttation.JUICE_PANELS,
             nursery.SWIMMER_PANELS, nursery.PAINT_PANELS, nursery.LIFETIME_PLATES,
             nursery.MEN_PANELS, nursery.STRIP_PLATES, nursery.EARLY_PANELS,
-            nursery.WAITING_PANELS)
+            nursery.WAITING_PANELS,
+            taiga.TREE_PANELS, taiga.LAKE_PLATES, taiga.GROWTH_PANELS,
+            taiga.ALIVE_PANELS, taiga.ROCK_PLATES, taiga.YIELD_PANELS,
+            trapline.ROD_PANELS, trapline.TRAP_PANELS, trapline.SALMON_PLATES,
+            trapline.BENCH_PLATES)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.ROUTE_STEMS, 2: sets.COAT_STEMS, 3: sets.CARRIER_STEMS,
@@ -83,7 +89,11 @@ PANEL_STEMS = {1: sets.ROUTE_STEMS, 2: sets.COAT_STEMS, 3: sets.CARRIER_STEMS,
                61: sets.POT_STEMS, 62: sets.PORE_DAY_STEMS, 63: sets.JUICE_STEMS,
                64: sets.SWIMMER_STEMS, 65: sets.PAINT_STEMS, 66: sets.LIFETIME_STEMS,
                67: sets.MEN_STEMS, 68: sets.STRIP_STEMS, 69: sets.EARLY_STEMS,
-               70: sets.WAITING_STEMS}
+               70: sets.WAITING_STEMS,
+               71: sets.ROD_STEMS, 72: sets.TREE_STEMS, 73: sets.LAKE_STEMS,
+               74: sets.GROWTH_STEMS, 75: sets.ALIVE_STEMS, 76: sets.ROCK_STEMS,
+               77: sets.TRAP_STEMS, 78: sets.SALMON_STEMS, 79: sets.YIELD_STEMS,
+               80: sets.BENCH_STEMS}
 
 
 def solver(n):
@@ -373,3 +383,36 @@ def test_the_guttation_and_nursery_plates_draw_what_the_solvers_say():
     assert solver(68).FACTS == nursery.SIGNALS
     assert solver(69).FACTS == nursery.EARLY
     assert solver(70).FACTS == nursery.EGGS
+    assert shown(71) == "human"  # ข
+    assert shown(72) == "spruce"  # ก
+    assert shown(73) == "open"  # ค
+    assert shown(74) == "doubling"  # ข
+    assert shown(75) == "cared"  # ง
+    assert shown(76) == "crust"  # ค
+    assert shown(77) == "pitcher"  # ค
+    assert shown(78) == "hatch"  # ข
+    assert shown(79) == "ocean"  # ก
+    assert shown(80) == "cut"  # ค
+    assert solver(71).paper() == ["ข"]
+    assert solver(72).paper() == ["ก"]
+    assert solver(73).paper() == ["ค"]
+    assert solver(74).paper() == ["ข"]
+    assert solver(75).paper() == ["ง"]
+    assert solver(76).paper() == ["ค"]
+    assert solver(77).paper() == ["ค"]
+    assert solver(78).paper() == ["ข"]
+    assert solver(79).paper() == ["ก"]
+    assert solver(80).paper() == ["ค"]
+
+
+def test_the_taiga_and_trapline_plates_draw_what_the_solvers_say():
+    assert solver(71).FACTS == trapline.RODS
+    assert solver(72).FACTS == taiga.TREES
+    assert solver(73).FACTS == taiga.LAKE
+    assert solver(74).FACTS == taiga.GROWTH
+    assert solver(75).FACTS == taiga.ALIVE
+    assert solver(76).FACTS == taiga.STAGES
+    assert solver(77).FACTS == trapline.TRAPS
+    assert solver(78).FACTS == trapline.JOURNEY
+    assert solver(79).FACTS == taiga.YIELDS
+    assert solver(80).FACTS == trapline.BENCH

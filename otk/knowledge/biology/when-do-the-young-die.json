@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.when_do_the_young_die.procedure",
+      "kind": "procedure",
+      "title": "การรอดชีวิตของประชากร",
+      "statement": "กราฟแบบที่ 1 ตายน้อยตอนอ่อนเพราะมีการเลี้ยงดู แบบที่ 2 อัตราตายคงที่ แบบที่ 3 ตายมากตอนอ่อน",
+      "steps": [
+        "นับตัวที่รอด",
+        "เทียบแต่ละวัย",
+        "บอกแบบของกราฟ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 75
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q75"
+      ],
+      "note": "The chick stands for any animal; ten is too few for a real life table."
+    }
+  ]
+}

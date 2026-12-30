@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.shore_open_deep_or_bed.procedure",
+      "kind": "procedure",
+      "title": "เขตของแหล่งน้ำนิ่ง",
+      "statement": "เขตผิวน้ำกลางบึงได้รับแสงและมีแพลงก์ตอนพืชมาก เขตชายฝั่งมีพืชมีราก เขตน้ำลึกไม่มีแสง",
+      "steps": [
+        "หาแนวแสง",
+        "ดูระยะจากฝั่ง",
+        "บอกชื่อเขต"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 73
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q73"
+      ],
+      "note": "Depths and plankton sizes are not to scale."
+    }
+  ]
+}

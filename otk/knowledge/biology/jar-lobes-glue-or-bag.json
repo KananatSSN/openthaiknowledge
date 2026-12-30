@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.jar_lobes_glue_or_bag.procedure",
+      "kind": "procedure",
+      "title": "กับดักของพืชกินแมลง",
+      "statement": "พืชกินแมลงขึ้นในดินที่มีไนโตรเจนและฟอสฟอรัสต่ำ จึงเปลี่ยนใบเป็นกับดักเพื่อได้ธาตุอาหารจากเหยื่อ แต่ยังสังเคราะห์ด้วยแสงเอง",
+      "steps": [
+        "ดูรูปร่างกับดัก",
+        "ดูวิธีจับ",
+        "บอกชื่อพืช"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 77
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q77"
+      ],
+      "note": "Traps are drawn at different scales; a bladder is only a few millimetres wide."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.times_the_same_or_plus_the_same.procedure",
+      "kind": "procedure",
+      "title": "การเพิ่มประชากรแบบเอ็กโพเนนเชียล",
+      "statement": "การเพิ่มแบบเอ็กโพเนนเชียลคูณด้วยค่าคงที่ในแต่ละช่วงเวลา จำนวนที่เพิ่มจึงมากขึ้นเรื่อยๆ โดยไม่มีขีดจำกัด",
+      "steps": [
+        "อ่านค่าบนกราฟ",
+        "หาผลหารหรือผลต่าง",
+        "บอกแบบการเพิ่ม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 74
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q74"
+      ],
+      "note": "Choice ก is also right if it means the rate per head."
+    }
+  ]
+}

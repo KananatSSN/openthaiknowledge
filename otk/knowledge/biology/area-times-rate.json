@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.area_times_rate.procedure",
+      "kind": "procedure",
+      "title": "ผลผลิตปฐมภูมิของระบบนิเวศ",
+      "statement": "ผลผลิตรวมคือพื้นที่คูณอัตราต่อพื้นที่ ทะเลเปิดมีอัตราต่ำแต่กว้างมาก จึงมีผลผลิตรวมสูงที่สุด",
+      "steps": [
+        "อ่านพื้นที่",
+        "อ่านอัตรา",
+        "คูณกันแล้วเทียบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 79
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q79"
+      ],
+      "note": "Rounded classic figures by Whittaker and Likens; newer satellite counts differ."
+    }
+  ]
+}
