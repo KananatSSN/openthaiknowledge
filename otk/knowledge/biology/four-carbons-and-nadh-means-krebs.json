@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.four_carbons_and_nadh_means_krebs.procedure",
+      "kind": "procedure",
+      "title": "ปฏิกิริยาในไซโทซอลและไมโทคอนเดรีย",
+      "statement": "มาเลตเปลี่ยนเป็นออกซาโลแอซีเตตพร้อมสร้าง NADH ในเมทริกซ์ของไมโทคอนเดรีย ส่วนปฏิกิริยาที่สารมีหมู่ฟอสเฟตเป็นขั้นของไกลโคลิซิสในไซโทซอล",
+      "steps": [
+        "นับคาร์บอน",
+        "ดูหมู่ฟอสเฟต",
+        "ดูสารช่วยที่ใช้และได้"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 4
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q04"
+      ],
+      "note": "A form of the malate enzyme also works in the cytosol; the paper means the Krebs cycle."
+    }
+  ]
+}

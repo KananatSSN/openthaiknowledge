@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.four_fuels_join_one_road.procedure",
+      "kind": "procedure",
+      "title": "สารอาหารกับการหายใจระดับเซลล์",
+      "statement": "กลูโคส กลีเซอรอล กรดไขมัน และกรดอะมิโน เข้าสู่การหายใจระดับเซลล์ได้ แต่เข้าคนละจุด",
+      "steps": [
+        "นับคาร์บอนและดูไนโตรเจน",
+        "ตามลูกศร",
+        "บอกจุดที่เข้าร่วม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 3
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q03"
+      ],
+      "note": "Different amino acids enter at different places; the plate shows one of them. Isolated inner membranes can still make ATP if protons are supplied."
+    }
+  ]
+}

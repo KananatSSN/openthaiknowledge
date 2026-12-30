@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import cilium_diagrams as cilium
+from otk.sets._support import refuel_diagrams as refuel
 from otk.sets._support import crawler_diagrams as crawler
 from otk.sets._support import messenger_diagrams as messenger
 from otk.sets._support import punnett_diagrams as punnett
@@ -1191,6 +1193,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (messenger.EVENING_PANELS, "messenger_pictures:make_sugar_through_the_night"),
     (messenger.SUGAR_MAP_PLATES, "messenger_pictures:make_sugar_after_a_meal"),
     (messenger.ANSWER_PLATES, "messenger_pictures:make_thyroxine_in_one_tadpole"),
+    # POSN 2561 biology Q1-Q8: cilium_pictures.py
+    (cilium.AIRWAY_PLATES, "cilium_pictures:make_airway_cells_cut_open"),
+    (cilium.EVENT_PANELS, "cilium_pictures:make_four_events_in_a_cell"),
+    (cilium.PILE_PANELS, "cilium_pictures:make_four_proton_piles"),
+    (cilium.POLLEN_PANELS, "cilium_pictures:make_cells_that_make_pollen"),
+    (cilium.LINE_PLATES, "cilium_pictures:make_dna_line_through_mitosis"),
+    # POSN 2561 biology Q3-Q10: refuel_pictures.py
+    (refuel.FUEL_PLATES, "refuel_pictures:make_four_fuels_one_road"),
+    (refuel.STEP_PANELS, "refuel_pictures:make_four_carbon_reactions"),
+    (refuel.ROAD_PLATES, "refuel_pictures:make_steps_without_oxygen"),
+    (refuel.BLOCK_PANELS, "refuel_pictures:make_what_each_is_built_from"),
+    (refuel.DRINK_PANELS, "refuel_pictures:make_four_drinks_close_up"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

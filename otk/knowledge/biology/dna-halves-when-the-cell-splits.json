@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแบ่งเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.dna_halves_when_the_cell_splits.procedure",
+      "kind": "procedure",
+      "title": "ปริมาณ DNA ในวัฏจักรเซลล์",
+      "statement": "ปริมาณ DNA ต่อเซลล์เพิ่มเป็นสองเท่าในระยะ S คงที่จนถึงแอนาเฟส และลดลงครึ่งหนึ่งเมื่อแบ่งไซโทพลาซึม",
+      "steps": [
+        "หาช่วงที่เส้นชันขึ้น",
+        "หาช่วงที่เส้นคงที่",
+        "หาจุดที่เส้นตก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 8
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q08"
+      ],
+      "note": "In the last drawing the two cells are counted separately, as the paper intends."
+    }
+  ]
+}

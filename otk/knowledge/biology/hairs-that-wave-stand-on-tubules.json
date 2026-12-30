@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.hairs_that_wave_stand_on_tubules.procedure",
+      "kind": "procedure",
+      "title": "เซลล์ที่มีซิเลีย",
+      "statement": "ซิเลียมีไมโครทูบูลเป็นแกนจึงโบกพัดได้ ส่วนไมโครวิลไลมีแอกทินค้ำและโบกพัดเองไม่ได้",
+      "steps": [
+        "หาส่วนที่ยื่นจากผิวเซลล์",
+        "ดูว่ามีแกนยาวหรือไม่",
+        "บอกชนิดของเส้นใย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 1
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q01"
+      ],
+      "note": "Cilia are drawn with three lines; a real one has nine outer pairs and two central tubules."
+    }
+  ]
+}

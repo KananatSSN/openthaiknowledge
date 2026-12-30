@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.no_oxygen_shuts_the_mitochondrion_door.procedure",
+      "kind": "procedure",
+      "title": "เซลล์ที่ขาดออกซิเจน",
+      "statement": "เมื่อขาดออกซิเจน NADH ในไมโทคอนเดรียสะสมจนไพรูเวตไม่ถูกเปลี่ยนเป็นแอซีทิลโคเอ แต่ไกลโคลิซิสยังเดินได้เพราะการสร้างแลกเตตคืน NAD+",
+      "steps": [
+        "แยกไซโทซอลกับไมโทคอนเดรีย",
+        "ดูว่าใครคืน NAD+",
+        "หาขั้นที่หยุด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 5
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q05"
+      ],
+      "note": "The first arrow stands for five enzyme steps that use two ATP."
+    }
+  ]
+}

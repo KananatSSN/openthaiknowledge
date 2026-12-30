@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.protons_must_pile_up_outside_the_matrix.procedure",
+      "kind": "procedure",
+      "title": "ความต่างของ pH กับการสร้าง ATP",
+      "statement": "ไมโทคอนเดรียสร้าง ATP ได้เมื่อช่องระหว่างเยื่อหุ้มเป็นกรดกว่าเมทริกซ์ โปรตอนจึงไหลกลับผ่าน ATP synthase",
+      "steps": [
+        "เทียบ pH สองด้าน",
+        "บอกทิศที่โปรตอนไหล",
+        "ดูว่าเอนไซม์เปิดอยู่หรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 6
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q06"
+      ],
+      "note": "Dot counts show which side is more acid, not a true hundredfold ratio."
+    }
+  ]
+}

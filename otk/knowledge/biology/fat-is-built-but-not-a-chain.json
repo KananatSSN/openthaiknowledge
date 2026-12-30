@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารชีวโมเลกุล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.fat_is_built_but_not_a_chain.procedure",
+      "kind": "procedure",
+      "title": "หน่วยย่อยของสารชีวโมเลกุล",
+      "statement": "อะไมโลส โปรตีน และ RNA เป็นพอลิเมอร์ของกลูโคส กรดอะมิโน และนิวคลีโอไทด์ แต่ลิพิดไม่ใช่พอลิเมอร์",
+      "steps": [
+        "หาหน่วยที่ซ้ำกัน",
+        "ดูว่าต่อเป็นสายหรือไม่",
+        "บอกชื่อหน่วยย่อย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 9
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q09"
+      ],
+      "note": "Fat is one glycerol with three fatty acids; many lipids hold no fatty acid at all."
+    }
+  ]
+}

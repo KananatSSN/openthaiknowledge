@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.which_events_need_the_golgi_body.procedure",
+      "kind": "procedure",
+      "title": "เหตุการณ์ในเซลล์กับออร์แกเนลล์",
+      "statement": "กอลจิบอดีบรรจุเอนไซม์ลงในไลโซโซม และบรรจุโปรตีนที่จะส่งออกนอกเซลล์ ส่วนการถอดรหัสเกิดในนิวเคลียส",
+      "steps": [
+        "ดูว่าเกิดที่ใด",
+        "ดูทิศการเคลื่อนที่",
+        "จับคู่กับออร์แกเนลล์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 2
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q02"
+      ],
+      "note": "Proteins for export are made on the rough ER and pass through the Golgi body."
+    }
+  ]
+}

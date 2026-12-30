@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแบ่งเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.count_the_cells_then_look_for_pairs.procedure",
+      "kind": "procedure",
+      "title": "ไมโอซิสในการสร้างไมโครสปอร์",
+      "statement": "เมทาเฟส I มีคู่ฮอมอโลกัสเรียงกลางเซลล์เดียว เมทาเฟส II มีสองเซลล์และโครโมโซมเรียงเดี่ยว ซึ่งเป็นระยะที่โอโอไซต์ของคนหยุดรอสเปิร์ม",
+      "steps": [
+        "นับเซลล์",
+        "ดูว่าเรียงเป็นคู่หรือเดี่ยว",
+        "ตั้งชื่อระยะ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 7
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q07"
+      ],
+      "note": "Picture C is read as anaphase from its separated rows; the micrograph is not sharp."
+    }
+  ]
+}

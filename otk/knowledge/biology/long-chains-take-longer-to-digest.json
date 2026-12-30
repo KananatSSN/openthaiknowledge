@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารชีวโมเลกุล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.long_chains_take_longer_to_digest.procedure",
+      "kind": "procedure",
+      "title": "เครื่องดื่มโปรตีนกับการย่อย",
+      "statement": "เพปโทนและโปรตีนนมถั่วเหลืองย่อยแล้วได้กรดอะมิโนเหมือนกัน แต่โปรตีนสายยาวใช้เวลาย่อยนานกว่า",
+      "steps": [
+        "ดูชนิดของหน่วยย่อย",
+        "ดูความยาวของสาย",
+        "เทียบเวลาที่ใช้ย่อย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 10
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q10"
+      ],
+      "note": "Peptides of two or three amino acids can enter gut cells whole; real soy milk also holds fat and sugar."
+    }
+  ]
+}

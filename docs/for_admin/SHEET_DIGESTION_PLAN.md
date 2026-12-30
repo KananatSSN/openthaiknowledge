@@ -59,6 +59,14 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
+### Biology POSN 2561 bank — in progress, 10/100 (2026-12-31)
+
+- Branch: `digest/posn2561-biology`, here and in the bank repository, started from `digest/posn2562-biology`.
+- Questions 1–10 are done; next is wave 2, questions 11–20.
+- `docs/for_admin/sheet_digestion_biology2561.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
+- The PDF has 24 pages, a text layer that drops some letters, and no answer key; every question is read from rendered pages.
+- Plates come in 8 balanced orders, as for 2562.
+
 ### Biology POSN 2562 bank — complete, 2026-12-30
 
 - Branch: `digest/posn2562-biology`, here and in the bank repository, started from `digest/posn2564-biology`.
@@ -4660,3 +4668,9 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Questions 91-100: DNA of young plants, chromosome sets, glands and receptors, the gullet, blood sugar, arm muscles, thyroxine in a tadpole and a crawling worm. All 100 questions are done.
 - Answers that need a teacher: Q12 (length impossible), Q17, Q34 and Q46 (more than one choice fits), Q41 (no row fits exactly), Q90 (arguable), Q96 (unit misprint).
 - Tests: 34,583 + 544 + 231 passed; Ruff clean.
+
+### 2026-12-31 — POSN 2561 biology, wave 1 (questions 1–10)
+
+- Ten new picture families in the new modules `cilium` and `refuel`.
+- Answers: 1 ข, 2 ง, 3 ข, 4 ข, 5 ง, 6 ค, 7 ข, 8 ข, 9 ง, 10 ก. Q7 rests on reading picture C as anaphase; the micrograph is not sharp.
+- Tests: 34,358 + 94 + 145 passed; Ruff clean, no cue flags, no golden line removed.
