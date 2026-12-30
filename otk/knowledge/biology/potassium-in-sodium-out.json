@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงสารผ่านเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.potassium_in_sodium_out.procedure",
+      "kind": "procedure",
+      "title": "อิเล็กโทรไลต์ในเซลล์และนอกเซลล์",
+      "statement": "โพแทสเซียมเป็นไอออนบวกหลักในไซโทซอล โซเดียมเป็นไอออนบวกหลักและคลอไรด์เป็นไอออนลบหลักในของเหลวนอกเซลล์",
+      "steps": [
+        "ดูประจุ",
+        "นับในเซลล์",
+        "นับนอกเซลล์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 46
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q46"
+      ],
+      "note": "Each dot stands for about 10 mmol per litre."
+    }
+  ]
+}

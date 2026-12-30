@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.four_answers_to_the_cold.procedure",
+      "kind": "procedure",
+      "title": "การตอบสนองต่อความเย็น",
+      "statement": "เมื่อหนาว ระบบซิมพาเทติกทำให้หลอดเลือดที่ผิวหนังหดตัว ต่อมหมวกไตหลั่งเอพิเนฟริน ต่อมไทรอยด์หลั่งฮอร์โมนเพิ่มเมแทบอลิซึม และกล้ามเนื้อสั่น",
+      "steps": [
+        "ระบุอวัยวะ",
+        "ดูสิ่งที่หลั่งหรือหดตัว",
+        "บอกผลต่อความร้อน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 44
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q44"
+      ],
+      "note": "In adult people the thyroid's answer is slow and small."
+    }
+  ]
+}

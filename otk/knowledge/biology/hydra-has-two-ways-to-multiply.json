@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.hydra_has_two_ways_to_multiply.procedure",
+      "kind": "procedure",
+      "title": "การดำรงชีวิตของไฮดรา",
+      "statement": "ไฮดราสืบพันธุ์ได้ทั้งแบบแตกหน่อและแบบอาศัยเพศ ย่อยอาหารในช่องแกสโตรวาสคิวลาร์ซึ่งมีช่องเปิดทางเดียว และมีเนื้อเยื่อสองชั้น",
+      "steps": [
+        "ดูข้างลำตัว",
+        "ดูช่องปาก",
+        "ระบุกิจกรรม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 43
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q43"
+      ],
+      "note": "Digestion begins outside the cells and is finished inside them."
+    }
+  ]
+}

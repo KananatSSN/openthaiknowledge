@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.one_trna_one_amino_acid.procedure",
+      "kind": "procedure",
+      "title": "การแสดงออกของยีนในยูแคริโอต",
+      "statement": "tRNA หนึ่งชนิดนำกรดอะมิโนได้ชนิดเดียว แต่กรดอะมิโนหนึ่งชนิดอาจมีหลายโคดอน การแปลรหัสไปในทิศ 5′ ไป 3′ และ pre-mRNA ต้องผ่านการตัดแต่งก่อน",
+      "steps": [
+        "หาสารตั้งต้น",
+        "ดูสิ่งที่ได้",
+        "ระบุขั้นตอน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 49
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q49"
+      ],
+      "note": "Few yeast genes have introns, but every message is still capped and tailed."
+    }
+  ]
+}

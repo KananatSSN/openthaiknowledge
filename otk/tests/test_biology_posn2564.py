@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import chimera_diagrams as chimera
+from otk.sets._support import polyp_diagrams as polyp
 from otk.sets._support import ganglion_diagrams as ganglion
 from otk.sets._support import spore_diagrams as spore
 from otk.sets._support import husk_diagrams as husk
@@ -19,7 +21,7 @@ from otk.sets._support import assay_diagrams as assay
 from otk.sets._support import bristle_diagrams as bristle
 from otk.sets.biology.olympiad import posn2564 as sets
 
-NUMBERS = tuple(range(1, 41))
+NUMBERS = tuple(range(1, 51))
 FAMILIES = (assay.SORTED_PLATES, assay.TUBE_PANELS, assay.LANE_PLATES,
             assay.SPROUT_PANELS, assay.RESULT_PANELS, bristle.SECTION_PANELS,
             bristle.CHAIN_PANELS, bristle.GIANT_PANELS, bristle.KIND_PANELS,
@@ -35,7 +37,11 @@ FAMILIES = (assay.SORTED_PLATES, assay.TUBE_PANELS, assay.LANE_PLATES,
             ganglion.SYNAPSE_PANELS, ganglion.CORD_PLATES, ganglion.PUPIL_PANELS,
             ganglion.NERVE_PANELS, ganglion.TRACE_PANELS, spore.SPEECH_PLATES,
             spore.MIDLINE_PLATES, spore.CELL_PANELS, spore.SPORE_PANELS,
-            spore.PLAN_PANELS)
+            spore.PLAN_PANELS,
+            chimera.FILTER_PANELS, chimera.ION_PANELS, chimera.WATER_PANELS,
+            chimera.PHAGE_PANELS, chimera.MESSAGE_PANELS, polyp.PROTIST_PANELS,
+            polyp.PART_PANELS, polyp.HYDRA_PANELS, polyp.CHILL_PANELS,
+            polyp.PIPE_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.SORTED_STEMS, 2: sets.TUBE_STEMS, 3: sets.SECTION_STEMS,
@@ -53,7 +59,11 @@ PANEL_STEMS = {1: sets.SORTED_STEMS, 2: sets.TUBE_STEMS, 3: sets.SECTION_STEMS,
                31: sets.SYNAPSE_STEMS, 32: sets.CORD_STEMS, 33: sets.PUPIL_STEMS,
                34: sets.SPEECH_STEMS, 35: sets.NERVE_STEMS, 36: sets.MIDLINE_STEMS,
                37: sets.TRACE_STEMS, 38: sets.GERM_STEMS, 39: sets.SPORE_STEMS,
-               40: sets.PLAN_STEMS}
+               40: sets.PLAN_STEMS,
+               41: sets.PROTIST_STEMS, 42: sets.PART_STEMS, 43: sets.HYDRA_STEMS,
+               44: sets.CHILL_STEMS, 45: sets.FILTER_STEMS, 46: sets.ION_STEMS,
+               47: sets.WATER_STEMS, 48: sets.PHAGE_STEMS, 49: sets.MESSAGE_STEMS,
+               50: sets.PIPE_STEMS}
 
 
 def solver(n):
@@ -244,3 +254,36 @@ def test_the_ganglion_and_spore_plates_draw_what_the_solvers_say():
     assert solver(38).FACTS == spore.CELLS
     assert solver(39).FACTS == spore.SPORES
     assert solver(40).FACTS == spore.PLANS
+    assert shown(41) == "termite"  # ค
+    assert shown(42) == "shoot"  # ค
+    assert shown(43) == "sexual"  # ข
+    assert shown(44) == "skin"  # ง
+    assert shown(45) == "blocked"  # ก
+    assert shown(46) == "potassium"  # ง
+    assert shown(47) == "thirsty"  # ข
+    assert shown(48) == "pure_a"  # ข
+    assert shown(49) == "load"  # ง
+    assert shown(50) == "sieve"  # ก
+    assert solver(41).paper() == ["ค"]
+    assert solver(42).paper() == ["ค"]
+    assert solver(43).paper() == ["ข"]
+    assert solver(44).paper() == ["ง"]
+    assert solver(45).paper() == ["ก"]
+    assert solver(46).paper() == ["ง"]
+    assert solver(47).paper() == ["ข"]
+    assert solver(48).paper() == ["ข"]
+    assert solver(49).paper() == ["ง"]
+    assert solver(50).paper() == ["ก"]
+
+
+def test_the_chimera_and_polyp_plates_draw_what_the_solvers_say():
+    assert solver(41).FACTS == polyp.PROTISTS
+    assert solver(42).FACTS == polyp.PARTS
+    assert solver(43).FACTS == polyp.HYDRAS
+    assert solver(44).FACTS == polyp.CHILLS
+    assert solver(45).FACTS == chimera.FILTERS
+    assert solver(46).FACTS == chimera.IONS
+    assert solver(47).FACTS == chimera.WATERS
+    assert solver(48).FACTS == chimera.PHAGES
+    assert solver(49).FACTS == chimera.MESSAGES
+    assert solver(50).FACTS == polyp.PIPES

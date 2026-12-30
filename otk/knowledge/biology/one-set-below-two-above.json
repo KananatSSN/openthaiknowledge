@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.one_set_below_two_above.procedure",
+      "kind": "procedure",
+      "title": "วัฏจักรชีวิตของมอสและเมล็ดของพืช",
+      "statement": "ต้นมอสสีเขียวเป็นแกมีโทไฟต์มีโครโมโซมชุดเดียว ก้านและแคปซูลเป็นสปอโรไฟต์มีสองชุด มอสไม่มีเนื้อเยื่อลำเลียง แปะก๊วยมีเมล็ดเปลือยซึ่งดูคล้ายผล ส่วนลำไยมีเมล็ดอยู่ในผล",
+      "steps": [
+        "แยกพืชไม่มีเมล็ดกับมีเมล็ด",
+        "หาชุดโครโมโซม",
+        "ดูสิ่งที่หุ้มเมล็ด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 42
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q42"
+      ],
+      "note": "The food store inside a ginkgo seed has one set; its embryo and coats have two."
+    }
+  ]
+}

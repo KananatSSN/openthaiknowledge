@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เนื้อเยื่อพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.pipe_cells_side_by_side.procedure",
+      "kind": "procedure",
+      "title": "เซลล์ในเนื้อเยื่อลำเลียง",
+      "statement": "หลอดตะแกรงและเวสเซลที่เจริญเต็มที่ไม่มีนิวเคลียสและมีผนังปฐมภูมิเหมือนกัน แต่เวสเซลมีผนังทุติยภูมิและปลายเปิดทะลุ ส่วนหลอดตะแกรงมีแผ่นตะแกรงและยังมีชีวิต",
+      "steps": [
+        "หานิวเคลียส",
+        "ดูความหนาของผนัง",
+        "ดูปลายเซลล์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 50
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q50"
+      ],
+      "note": "Cells are not drawn to one scale."
+    }
+  ]
+}

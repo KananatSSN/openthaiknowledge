@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบขับถ่าย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_pushes_through_the_filter.procedure",
+      "kind": "procedure",
+      "title": "แรงดันกรองที่โกลเมอรูลัส",
+      "statement": "โกลเมอรูลัสไม่ยอมให้เม็ดเลือดและโปรตีนส่วนใหญ่ผ่าน โดยขึ้นกับขนาดและประจุ แรงดันกรองสุทธิเท่ากับแรงดันเลือดลบแรงดันในแคปซูลและแรงดึงของโปรตีน แรงดันในท่อไตที่เพิ่มขึ้นจึงลดการกรอง",
+      "steps": [
+        "อ่านแรงดันเลือด",
+        "ลบแรงที่ต้านทั้งสอง",
+        "เปรียบเทียบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 45
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q45"
+      ],
+      "note": "Pressures are round teaching values."
+    }
+  ]
+}

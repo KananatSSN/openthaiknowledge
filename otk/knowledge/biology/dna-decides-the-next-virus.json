@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "อาณาจักรมอเนอรา",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.dna_decides_the_next_virus.procedure",
+      "kind": "procedure",
+      "title": "ไวรัสที่มี DNA และโปรตีนต่างชนิดกัน",
+      "statement": "ไวรัสส่งสารพันธุกรรมเข้าสู่เซลล์ให้อาศัย สารพันธุกรรมนั้นกำหนดทั้ง DNA และโปรตีนหุ้มของไวรัสรุ่นถัดไป โปรตีนหุ้มเดิมจึงไม่มีผลต่อรุ่นลูก",
+      "steps": [
+        "ดูชนิดของ DNA",
+        "DNA กำหนดโปรตีนหุ้ม",
+        "ระบุรุ่นถัดไป"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 48
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q48"
+      ],
+      "note": "Colours mark the type only."
+    }
+  ]
+}

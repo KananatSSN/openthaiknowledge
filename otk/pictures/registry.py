@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import chimera_diagrams as chimera
+from otk.sets._support import polyp_diagrams as polyp
 from otk.sets._support import ganglion_diagrams as ganglion
 from otk.sets._support import spore_diagrams as spore
 from otk.sets._support import husk_diagrams as husk
@@ -967,6 +969,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (spore.CELL_PANELS, "spore_pictures:make_cells_and_viruses"),
     (spore.SPORE_PANELS, "spore_pictures:make_spore_makers"),
     (spore.PLAN_PANELS, "spore_pictures:make_four_body_plans"),
+    # filter pressures, ions, urine, mixed viruses and a yeast message: chimera_pictures.py
+    (chimera.FILTER_PANELS, "chimera_pictures:make_through_the_filter"),
+    (chimera.ION_PANELS, "chimera_pictures:make_salts_in_and_out"),
+    (chimera.WATER_PANELS, "chimera_pictures:make_water_and_urine"),
+    (chimera.PHAGE_PANELS, "chimera_pictures:make_mixed_phage"),
+    (chimera.MESSAGE_PANELS, "chimera_pictures:make_yeast_message"),
+    # protists, a moss and seeds, hydra, a body in the cold and pipe cells: polyp_pictures.py
+    (polyp.PROTIST_PANELS, "polyp_pictures:make_partner_or_thief"),
+    (polyp.PART_PANELS, "polyp_pictures:make_moss_and_seeds"),
+    (polyp.HYDRA_PANELS, "polyp_pictures:make_polyp_life"),
+    (polyp.CHILL_PANELS, "polyp_pictures:make_cold_body"),
+    (polyp.PIPE_PANELS, "polyp_pictures:make_two_pipe_cells"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

@@ -29,11 +29,18 @@ from otk.sets._support.ganglion_diagrams import (
 from otk.sets._support.spore_diagrams import (
     CELL_PANELS, MIDLINE_PLATES, PLAN_PANELS, SPEECH_PLATES, SPORE_PANELS,
 )
+from otk.sets._support.chimera_diagrams import (
+    FILTER_PANELS, ION_PANELS, MESSAGE_PANELS, PHAGE_PANELS, WATER_PANELS,
+)
+from otk.sets._support.polyp_diagrams import (
+    CHILL_PANELS, HYDRA_PANELS, PART_PANELS, PIPE_PANELS, PROTIST_PANELS,
+)
 from otk.sheets.posn2564_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
     q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
     q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
+    q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -836,3 +843,193 @@ class FourBodyPlans(_Base):
             40, PLAN_STEMS[case], spec, q40.solve(case=case, parts=spec.parts),
             "ดูสิ่งปกคลุมร่างกายและรยางค์ก่อน แล้วจึงนึกถึงระบบเลือด",
             "ความหลากหลายของสิ่งมีชีวิต", "ภาพสัตว์สี่ชนิด A ถึง D")
+
+
+PROTIST_STEMS = {
+    "partner": "ภาพแสดงโพรทิสต์สี่ชนิด ภาพใดมีการดำรงชีวิตแบบพึ่งพากับสัตว์",
+    "mass": "ภาพแสดงโพรทิสต์สี่ชนิด ภาพใดคือระยะพลาสโมเดียมของราเมือก",
+    "colony": "ภาพแสดงโพรทิสต์สี่ชนิด ภาพใดคือโพรทิสต์ที่อยู่รวมกันเป็นโคโลนี",
+    "glass": "ภาพแสดงโพรทิสต์สี่ชนิด ภาพใดคือไดอะตอมซึ่งมีผนังเซลล์เป็นซิลิกา",
+}
+
+
+@question_type("biology.posn2564_q41", display_name={"th": "ความหลากหลายของโพรทิสต์"},
+               level=LEVEL, subject=SUBJECT, topic="อาณาจักรโพรทิสตา")
+class PartnerOrThief(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PROTIST_PANELS), rng.choice(tuple(PROTIST_STEMS))
+        return _panel(
+            41, PROTIST_STEMS[case], spec, q41.solve(case=case, parts=spec.parts),
+            "ดูว่าเป็นเซลล์เดียว โคโลนี หรือมวลที่มีหลายนิวเคลียส และอาศัยอยู่ที่ใด",
+            "อาณาจักรโพรทิสตา", "ภาพโพรทิสต์สี่ชนิด A ถึง D")
+
+
+PART_STEMS = {
+    "one_set": "ภาพแสดงโครงสร้างของพืชสี่แบบ ส่วนที่สีจางไม่ใช่ส่วนที่ถาม ภาพใดคือแกมีโทไฟต์ที่มีโครโมโซมชุดเดียว",
+    "two_sets": "ภาพแสดงโครงสร้างของพืชสี่แบบ ส่วนที่สีจางไม่ใช่ส่วนที่ถาม ภาพใดคือสปอโรไฟต์ของมอส",
+    "naked": "ภาพแสดงโครงสร้างของพืชสี่แบบ ส่วนที่สีจางไม่ใช่ส่วนที่ถาม ภาพใดคือเมล็ดของแปะก๊วยที่ไม่มีรังไข่หุ้ม",
+    "fruit": "ภาพแสดงโครงสร้างของพืชสี่แบบ ส่วนที่สีจางไม่ใช่ส่วนที่ถาม ภาพใดคือผลของพืชดอก",
+}
+
+
+@question_type("biology.posn2564_q42", display_name={"th": "วัฏจักรชีวิตของมอสและเมล็ดของพืช"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class MossAndSeeds(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PART_PANELS), rng.choice(tuple(PART_STEMS))
+        return _panel(
+            42, PART_STEMS[case], spec, q42.solve(case=case, parts=spec.parts),
+            "ต้นมอสสีเขียวเป็นแกมีโทไฟต์ ก้านและแคปซูลเป็นสปอโรไฟต์ แปะก๊วยเป็นพืชเมล็ดเปลือย",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพโครงสร้างของพืชสี่แบบ A ถึง D")
+
+
+HYDRA_STEMS = {
+    "sexual": "ภาพแสดงไฮดราสี่ตัว ภาพใดคือการสืบพันธุ์แบบอาศัยเพศ",
+    "bud": "ภาพแสดงไฮดราสี่ตัว ภาพใดคือการแตกหน่อ",
+    "eating": "ภาพแสดงไฮดราสี่ตัว ภาพใดคือการจับเหยื่อเข้าสู่ช่องแกสโตรวาสคิวลาร์",
+    "emptying": "ภาพแสดงไฮดราสี่ตัว ภาพใดคือการขับกากอาหารออกทางช่องปาก",
+}
+
+
+@question_type("biology.posn2564_q43", display_name={"th": "การดำรงชีวิตของไฮดรา"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class PolypLife(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(HYDRA_PANELS), rng.choice(tuple(HYDRA_STEMS))
+        return _panel(
+            43, HYDRA_STEMS[case], spec, q43.solve(case=case, parts=spec.parts),
+            "ดูสิ่งที่งอกจากข้างลำตัว และดูทิศของสิ่งที่ผ่านช่องปาก",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพไฮดราสี่ตัว A ถึง D")
+
+
+CHILL_STEMS = {
+    "skin": "ภาพแสดงการตอบสนองต่อความเย็นของร่างกายสี่แบบ ภาพใดลดการสูญเสียความร้อนโดยให้เลือดไปที่ผิวน้อยลง",
+    "adrenal": "ภาพแสดงการตอบสนองต่อความเย็นของร่างกายสี่แบบ ภาพใดคือต่อมที่หลั่งเอพิเนฟริน",
+    "thyroid": "ภาพแสดงการตอบสนองต่อความเย็นของร่างกายสี่แบบ ภาพใดคือต่อมที่หลั่งไทรอกซินเพื่อเพิ่มเมแทบอลิซึม",
+    "shiver": "ภาพแสดงการตอบสนองต่อความเย็นของร่างกายสี่แบบ ภาพใดสร้างความร้อนโดยการหดตัวถี่ ๆ",
+}
+
+
+@question_type("biology.posn2564_q44", display_name={"th": "การตอบสนองต่อความเย็น"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class ColdBody(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CHILL_PANELS), rng.choice(tuple(CHILL_STEMS))
+        return _panel(
+            44, CHILL_STEMS[case], spec, q44.solve(case=case, parts=spec.parts),
+            "ต่อมหมวกไตอยู่บนไต ต่อมไทรอยด์อยู่หน้าหลอดลม",
+            "ระบบต่อมไร้ท่อ", "ภาพอวัยวะสี่แบบ A ถึง D")
+
+
+FILTER_STEMS = {
+    "stopped": "ภาพแสดงแรงดันที่โกลเมอรูลัสของคนสี่คน หน่วยเป็นมิลลิเมตรปรอท ภาพใดแรงดันกรองสุทธิเป็นศูนย์",
+    "most": "ภาพแสดงแรงดันที่โกลเมอรูลัสของคนสี่คน หน่วยเป็นมิลลิเมตรปรอท ภาพใดกรองได้เร็วที่สุด",
+    "ten": "ภาพแสดงแรงดันที่โกลเมอรูลัสของคนสี่คน หน่วยเป็นมิลลิเมตรปรอท ภาพใดมีแรงดันกรองสุทธิ 10 มิลลิเมตรปรอท",
+    "three": "ภาพแสดงแรงดันที่โกลเมอรูลัสของคนสี่คน หน่วยเป็นมิลลิเมตรปรอท ภาพใดมีแรงดันกรองสุทธิ 3 มิลลิเมตรปรอท",
+}
+
+
+@question_type("biology.posn2564_q45", display_name={"th": "แรงดันกรองที่โกลเมอรูลัส"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบขับถ่าย")
+class ThroughTheFilter(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FILTER_PANELS), rng.choice(tuple(FILTER_STEMS))
+        return _panel(
+            45, FILTER_STEMS[case], spec, q45.solve(case=case, parts=spec.parts),
+            "แรงดันกรองสุทธิ = แรงดันเลือด − แรงดันในโบว์แมนส์แคปซูล − แรงดึงของโปรตีนในเลือด",
+            "ระบบขับถ่าย", "ภาพโกลเมอรูลัสสี่ภาพ A ถึง D")
+
+
+ION_STEMS = {
+    "potassium": "ภาพแสดงสารสี่ชนิดในเซลล์และนอกเซลล์ ภาพใดคือโพแทสเซียม",
+    "sodium": "ภาพแสดงสารสี่ชนิดในเซลล์และนอกเซลล์ ภาพใดคือโซเดียม",
+    "chloride": "ภาพแสดงสารสี่ชนิดในเซลล์และนอกเซลล์ ภาพใดคือคลอไรด์",
+    "protein": "ภาพแสดงสารสี่ชนิดในเซลล์และนอกเซลล์ ภาพใดคือโปรตีนประจุลบในไซโทซอล",
+}
+
+
+@question_type("biology.posn2564_q46", display_name={"th": "อิเล็กโทรไลต์ในเซลล์และนอกเซลล์"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงสารผ่านเซลล์")
+class SaltsInAndOut(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ION_PANELS), rng.choice(tuple(ION_STEMS))
+        return _panel(
+            46, ION_STEMS[case], spec, q46.solve(case=case, parts=spec.parts),
+            "ดูประจุก่อน แล้วดูว่าอยู่ในเซลล์หรือนอกเซลล์มากกว่า",
+            "การลำเลียงสารผ่านเซลล์", "ภาพสารสี่ชนิดในและนอกเซลล์ A ถึง D")
+
+
+WATER_STEMS = {
+    "dry": "ภาพแสดงท่อรวมและปริมาณปัสสาวะของคนสี่คน ภาพใดคือคนที่ร่างกายขาดน้ำ",
+    "drank": "ภาพแสดงท่อรวมและปริมาณปัสสาวะของคนสี่คน ภาพใดคือคนที่เพิ่งดื่มน้ำมาก",
+    "deaf": "ภาพแสดงท่อรวมและปริมาณปัสสาวะของคนสี่คน ภาพใดคือคนที่ท่อรวมไม่ตอบสนองต่อ ADH",
+    "usual": "ภาพแสดงท่อรวมและปริมาณปัสสาวะของคนสี่คน ภาพใดคือคนที่ดื่มน้ำพอดีและท่อรวมทำงานปกติ",
+}
+
+
+@question_type("biology.posn2564_q47", display_name={"th": "ADH กับปริมาณปัสสาวะ"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบขับถ่าย")
+class WaterAndUrine(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WATER_PANELS), rng.choice(tuple(WATER_STEMS))
+        return _panel(
+            47, WATER_STEMS[case], spec, q47.solve(case=case, parts=spec.parts),
+            "ADH ทำให้ท่อรวมดูดน้ำกลับมากขึ้น ปัสสาวะจึงน้อยและเข้มข้น",
+            "ระบบขับถ่าย", "ภาพท่อรวมและปัสสาวะสี่ภาพ A ถึง D")
+
+
+PHAGE_STEMS = {
+    "young_a": "ภาพแสดงไวรัสสี่แบบ ไวรัสแต่ละตัวประกอบจาก DNA และโปรตีนหุ้ม ภาพใดคือไวรัสรุ่นถัดไป เมื่อไวรัสที่มี DNA ชนิด A และโปรตีนชนิด B เข้าสู่เซลล์",
+    "young_b": "ภาพแสดงไวรัสสี่แบบ ไวรัสแต่ละตัวประกอบจาก DNA และโปรตีนหุ้ม ภาพใดคือไวรัสรุ่นถัดไป เมื่อไวรัสที่มี DNA ชนิด B และโปรตีนชนิด A เข้าสู่เซลล์",
+    "mixed_a": "ภาพแสดงไวรัสสี่แบบ ไวรัสแต่ละตัวประกอบจาก DNA และโปรตีนหุ้ม ภาพใดคือไวรัสลูกผสมที่จะให้รุ่นถัดไปเป็นชนิด A ทั้งหมด",
+    "mixed_b": "ภาพแสดงไวรัสสี่แบบ ไวรัสแต่ละตัวประกอบจาก DNA และโปรตีนหุ้ม ภาพใดคือไวรัสลูกผสมที่จะให้รุ่นถัดไปเป็นชนิด B ทั้งหมด",
+}
+
+
+@question_type("biology.posn2564_q48", display_name={"th": "ไวรัสที่มี DNA และโปรตีนต่างชนิดกัน"},
+               level=LEVEL, subject=SUBJECT, topic="อาณาจักรมอเนอรา")
+class MixedPhage(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PHAGE_PANELS), rng.choice(tuple(PHAGE_STEMS))
+        return _panel(
+            48, PHAGE_STEMS[case], spec, q48.solve(case=case, parts=spec.parts),
+            "DNA เข้าสู่เซลล์และสั่งสร้างทั้ง DNA และโปรตีนของรุ่นถัดไป ส่วนโปรตีนหุ้มเดิมอยู่นอกเซลล์",
+            "อาณาจักรมอเนอรา", "ภาพไวรัสสี่แบบ A ถึง D")
+
+
+MESSAGE_STEMS = {
+    "load": "ภาพแสดงขั้นตอนการแสดงออกของยีนในยีสต์ ภาพใดคือการเติมกรดอะมิโนที่จำเพาะให้ tRNA",
+    "splice": "ภาพแสดงขั้นตอนการแสดงออกของยีนในยีสต์ ภาพใดคือการตัดแต่ง pre-mRNA",
+    "copy": "ภาพแสดงขั้นตอนการแสดงออกของยีนในยีสต์ ภาพใดคือการถอดรหัส",
+    "read": "ภาพแสดงขั้นตอนการแสดงออกของยีนในยีสต์ ภาพใดคือการแปลรหัส",
+}
+
+
+@question_type("biology.posn2564_q49", display_name={"th": "การแสดงออกของยีนในยูแคริโอต"},
+               level=LEVEL, subject=SUBJECT, topic="สารพันธุกรรม")
+class YeastMessage(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MESSAGE_PANELS), rng.choice(tuple(MESSAGE_STEMS))
+        return _panel(
+            49, MESSAGE_STEMS[case], spec, q49.solve(case=case, parts=spec.parts),
+            "มองหา DNA สองสาย ท่อนที่ถูกตัดออก tRNA หรือไรโบโซม",
+            "สารพันธุกรรม", "ภาพขั้นตอนการแสดงออกของยีนสี่ขั้น A ถึง D")
+
+
+PIPE_STEMS = {
+    "sieve": "ภาพแสดงเซลล์พืชสี่ชนิดเมื่อเจริญเต็มที่ ภาพใดไม่มีนิวเคลียสและไม่มีผนังเซลล์ทุติยภูมิ",
+    "vessel": "ภาพแสดงเซลล์พืชสี่ชนิดเมื่อเจริญเต็มที่ ภาพใดมีปลายเซลล์เปิดทะลุให้น้ำไหลต่อเนื่อง",
+    "tracheid": "ภาพแสดงเซลล์พืชสี่ชนิดเมื่อเจริญเต็มที่ ภาพใดปลายเรียวและส่งน้ำผ่านรูบนผนังเท่านั้น",
+    "nucleus": "ภาพแสดงเซลล์พืชสี่ชนิดเมื่อเจริญเต็มที่ ภาพใดยังมีนิวเคลียสของตนเอง",
+}
+
+
+@question_type("biology.posn2564_q50", display_name={"th": "เซลล์ในเนื้อเยื่อลำเลียง"},
+               level=LEVEL, subject=SUBJECT, topic="เนื้อเยื่อพืช")
+class TwoPipeCells(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PIPE_PANELS), rng.choice(tuple(PIPE_STEMS))
+        return _panel(
+            50, PIPE_STEMS[case], spec, q50.solve(case=case, parts=spec.parts),
+            "ผนังทุติยภูมิหนาเป็นสีน้ำตาล เซลล์หลอดตะแกรงมีเซลล์คอมพาเนียนอยู่ข้าง ๆ",
+            "เนื้อเยื่อพืช", "ภาพเซลล์พืชสี่ชนิด A ถึง D")

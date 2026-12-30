@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบขับถ่าย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.adh_saves_water.procedure",
+      "kind": "procedure",
+      "title": "ADH กับปริมาณปัสสาวะ",
+      "statement": "เมื่อร่างกายขาดน้ำ ต่อมใต้สมองส่วนหลังหลั่ง ADH มากขึ้น ท่อรวมดูดน้ำกลับมากขึ้น ปัสสาวะจึงน้อยและเข้มข้น ส่วนการได้รับโซเดียมมากทำให้แอลโดสเตอโรนลดลง",
+      "steps": [
+        "นับ ADH ในเลือด",
+        "ดูช่องน้ำที่ท่อรวม",
+        "อ่านปริมาณปัสสาวะ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 47
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q47"
+      ],
+      "note": "Urine rates are chosen for the plate."
+    }
+  ]
+}

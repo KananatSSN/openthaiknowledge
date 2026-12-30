@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "อาณาจักรโพรทิสตา",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.the_helper_inside_a_termite.procedure",
+      "kind": "procedure",
+      "title": "ความหลากหลายของโพรทิสต์",
+      "statement": "ไตรโคนิมฟาในลำไส้ปลวกช่วยย่อยเซลลูโลสและได้อาหารกับที่อยู่ จึงเป็นภาวะพึ่งพา ราเมือกมีระยะพลาสโมเดียม วอลวอกซ์เป็นโคโลนี ไดอะตอมและเคลป์มีคลอโรฟิลล์เอและแคโรทีนอยด์",
+      "steps": [
+        "ดูจำนวนเซลล์",
+        "ดูที่อยู่อาศัย",
+        "ระบุชนิด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 41
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q41"
+      ],
+      "note": "Protists are not drawn to one scale."
+    }
+  ]
+}
