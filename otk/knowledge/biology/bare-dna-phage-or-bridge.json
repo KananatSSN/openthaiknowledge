@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เทคโนโลยีทางดีเอ็นเอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.bare_dna_phage_or_bridge.procedure",
+      "kind": "procedure",
+      "title": "การนำยีนเข้าสู่แบคทีเรีย",
+      "statement": "ทรานส์ฟอร์เมชันคือการรับดีเอ็นเอเปล่า ทรานส์ดักชันใช้ไวรัส คอนจูเกชันส่งผ่านสะพานระหว่างเซลล์",
+      "steps": [
+        "หาดีเอ็นเอที่ส่งต่อ",
+        "ดูว่าใครพามา",
+        "บอกชื่อวิธี"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 51
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q51"
+      ],
+      "note": "The bridge is drawn as an open tube; the plasmid crosses as one strand."
+    }
+  ]
+}

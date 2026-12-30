@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import shuttle_diagrams as shuttle
+from otk.sets._support import lamella_diagrams as lamella
 from otk.sets._support import renal_diagrams as renal
 from otk.sets._support import codex_diagrams as codex
 from otk.sets._support import axon_diagrams as axon
@@ -21,7 +23,7 @@ from otk.sets._support import glycan_diagrams as glycan
 from otk.sets._support import lysosome_diagrams as lysosome
 from otk.sets.biology.olympiad import posn2562 as sets
 
-NUMBERS = tuple(range(1, 51))
+NUMBERS = tuple(range(1, 61))
 FAMILIES = (lysosome.ROUTE_PLATES, lysosome.COAT_PLATES, lysosome.STAGE_PANELS,
             lysosome.CHAIN_PLATES, lysosome.JOB_PANELS, glycan.FATE_PANELS,
             glycan.CHROMATID_PANELS, glycan.CHAIN_PANELS, glycan.BEAKER_PANELS,
@@ -41,7 +43,11 @@ FAMILIES = (lysosome.ROUTE_PLATES, lysosome.COAT_PLATES, lysosome.STAGE_PANELS,
             renal.PARTICLE_PANELS, renal.DUCT_PANELS, renal.BLOOD_PANELS,
             renal.SALT_PLATES, codex.CYCLE_PLATES, codex.YOUNG_PANELS,
             codex.SKIN_KIND_PANELS, codex.CODON_PLATES, codex.COPIER_PANELS,
-            codex.HEAT_PANELS)
+            codex.HEAT_PANELS,
+            shuttle.ENTRY_PANELS, shuttle.SLICE_PANELS, shuttle.CELERY_PLATES,
+            shuttle.ARM_PANELS, lamella.ADDRESS_PLATES, lamella.FLOW_PANELS,
+            lamella.SUGAR_PANELS, lamella.CLOCK_PANELS, lamella.DYE_PANELS,
+            lamella.CLIMB_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.ROUTE_STEMS, 2: sets.COAT_STEMS, 3: sets.CARRIER_STEMS,
@@ -63,7 +69,11 @@ PANEL_STEMS = {1: sets.ROUTE_STEMS, 2: sets.COAT_STEMS, 3: sets.CARRIER_STEMS,
                41: sets.CYCLE_STEMS, 42: sets.PARTICLE_STEMS, 43: sets.DUCT_STEMS,
                44: sets.BLOOD_STEMS, 45: sets.YOUNG_STEMS, 46: sets.SKIN_KIND_STEMS,
                47: sets.SALT_STEMS, 48: sets.WHEEL_STEMS, 49: sets.COPIER_STEMS,
-               50: sets.HEAT_STEMS}
+               50: sets.HEAT_STEMS,
+               51: sets.ENTRY_STEMS, 52: sets.SLICE_STEMS, 53: sets.CELERY_STEMS,
+               54: sets.ADDRESS_STEMS, 55: sets.FLOW_STEMS, 56: sets.SUGAR_STEMS,
+               57: sets.CLOCK_STEMS, 58: sets.ARM_STEMS, 59: sets.DYE_STEMS,
+               60: sets.CLIMB_STEMS}
 
 
 def solver(n):
@@ -287,3 +297,36 @@ def test_the_renal_and_codex_plates_draw_what_the_solvers_say():
     assert solver(48).FACTS == codex.CODONS
     assert solver(49).FACTS == codex.COPIERS
     assert solver(50).FACTS == codex.HEATS
+    assert shown(51) == "naked"  # ข
+    assert shown(52) == "two"  # ก
+    assert shown(53) == "skin"  # ก
+    assert shown(54) == "stack"  # ก
+    assert shown(55) == "ring"  # ข
+    assert shown(56) == "pgal"  # ข
+    assert shown(57) == "cam"  # ง
+    assert shown(58) == "four"  # ค
+    assert shown(59) == "split"  # ง
+    assert shown(60) == "leaves"  # ข
+    assert solver(51).paper() == ["ข"]
+    assert solver(52).paper() == ["ก"]
+    assert solver(53).paper() == ["ก"]
+    assert solver(54).paper() == ["ก"]
+    assert solver(55).paper() == ["ข"]
+    assert solver(56).paper() == ["ข"]
+    assert solver(57).paper() == ["ง"]
+    assert solver(58).paper() == ["ค"]
+    assert solver(59).paper() == ["ง"]
+    assert solver(60).paper() == ["ข"]
+
+
+def test_the_shuttle_and_lamella_plates_draw_what_the_solvers_say():
+    assert solver(51).FACTS == shuttle.ENTRIES
+    assert solver(52).FACTS == shuttle.SLICES
+    assert solver(53).FACTS == shuttle.CELERY
+    assert solver(54).FACTS == lamella.ADDRESS
+    assert solver(55).FACTS == lamella.FLOWS
+    assert solver(56).FACTS == lamella.LEAF_SUGARS
+    assert solver(57).FACTS == lamella.CLOCKS
+    assert solver(58).FACTS == shuttle.ARMS
+    assert solver(59).FACTS == lamella.FLOWERS
+    assert solver(60).FACTS == lamella.CLIMBS

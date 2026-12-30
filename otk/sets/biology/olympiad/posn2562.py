@@ -35,12 +35,19 @@ from otk.sets._support.renal_diagrams import (
 from otk.sets._support.codex_diagrams import (
     CODON_PLATES, COPIER_PANELS, CYCLE_PLATES, HEAT_PANELS, SKIN_KIND_PANELS, YOUNG_PANELS,
 )
+from otk.sets._support.shuttle_diagrams import (
+    ARM_PANELS, CELERY_PLATES, ENTRY_PANELS, SLICE_PANELS,
+)
+from otk.sets._support.lamella_diagrams import (
+    ADDRESS_PLATES, CLIMB_PANELS, CLOCK_PANELS, DYE_PANELS, FLOW_PANELS, SUGAR_PANELS,
+)
 from otk.sheets.posn2562_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
     q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
     q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
     q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
+    q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1033,3 +1040,193 @@ class BestHeatOfFourEnzymes(_Base):
             50, HEAT_STEMS[case], spec, q50.solve(case=case, parts=spec.parts),
             "อ่านอุณหภูมิที่ยอดของกราฟ พีซีอาร์ต่อสายที่ประมาณ 72 องศาเซลเซียส",
             "เทคโนโลยีทางดีเอ็นเอ", "ภาพกราฟเอนไซม์กับอุณหภูมิสี่ภาพ A ถึง D")
+
+
+ENTRY_STEMS = {
+    "naked": "ภาพแสดงวิธีที่แบคทีเรียได้รับดีเอ็นเอสี่แบบ ภาพใดคือทรานส์ฟอร์เมชันซึ่งใช้ในการโคลนยีน",
+    "virus": "ภาพแสดงวิธีที่แบคทีเรียได้รับดีเอ็นเอสี่แบบ ภาพใดคือทรานส์ดักชัน",
+    "bridge": "ภาพแสดงวิธีที่แบคทีเรียได้รับดีเอ็นเอสี่แบบ ภาพใดคือคอนจูเกชัน",
+    "split": "ภาพแสดงวิธีที่แบคทีเรียได้รับดีเอ็นเอสี่แบบ ภาพใดดีเอ็นเอส่งต่อจากเซลล์แม่ไปยังเซลล์ลูก",
+}
+
+
+@question_type("biology.posn2562_q51", display_name={"th": "การนำยีนเข้าสู่แบคทีเรีย"},
+               level=LEVEL, subject=SUBJECT, topic="เทคโนโลยีทางดีเอ็นเอ")
+class GenesIntoBacteria(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ENTRY_PANELS), rng.choice(tuple(ENTRY_STEMS))
+        return _panel(
+            51, ENTRY_STEMS[case], spec, q51.solve(case=case, parts=spec.parts),
+            "ดูว่าดีเอ็นเอมาจากนอกเซลล์โดยตรง จากไวรัส จากเซลล์ข้างเคียง หรือจากการแบ่งเซลล์",
+            "เทคโนโลยีทางดีเอ็นเอ", "ภาพแบคทีเรียสี่ภาพ A ถึง D")
+
+
+SLICE_STEMS = {
+    "two": "ภาพแสดงรังไข่ของดอกไม้สี่ชนิดเมื่อตัดขวาง ภาพใดมีสองคาร์เพลเชื่อมกัน",
+    "one": "ภาพแสดงรังไข่ของดอกไม้สี่ชนิดเมื่อตัดขวาง ภาพใดมีคาร์เพลเดียวเหมือนฝักถั่ว",
+    "three": "ภาพแสดงรังไข่ของดอกไม้สี่ชนิดเมื่อตัดขวาง ภาพใดมีสามคาร์เพล",
+    "five": "ภาพแสดงรังไข่ของดอกไม้สี่ชนิดเมื่อตัดขวาง ภาพใดเห็นออวุลจำนวนมากที่สุด",
+}
+
+
+@question_type("biology.posn2562_q52", display_name={"th": "คาร์เพลและออวุลในรังไข่"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืชดอก")
+class CarpelsInASlice(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SLICE_PANELS), rng.choice(tuple(SLICE_STEMS))
+        return _panel(
+            52, SLICE_STEMS[case], spec, q52.solve(case=case, parts=spec.parts),
+            "นับช่องในรังไข่ แต่ละช่องคือหนึ่งคาร์เพล แล้วนับออวุล",
+            "การสืบพันธุ์ของพืชดอก", "ภาพรังไข่ตัดขวางสี่ภาพ A ถึง D")
+
+
+CELERY_STEMS = {
+    "skin": "ภาพแสดงก้านใบขึ้นฉ่ายตัดขวางและภาพขยาย หมายเลขใดคือเอพิเดอร์มิส",
+    "corner": "ภาพแสดงก้านใบขึ้นฉ่ายตัดขวางและภาพขยาย หมายเลขใดคือคอลเลงคิมา",
+    "wood": "ภาพแสดงก้านใบขึ้นฉ่ายตัดขวางและภาพขยาย หมายเลขใดคือไซเล็ม",
+    "ground": "ภาพแสดงก้านใบขึ้นฉ่ายตัดขวางและภาพขยาย หมายเลขใดคือพาเรงคิมา",
+}
+
+
+@question_type("biology.posn2562_q53", display_name={"th": "เนื้อเยื่อของก้านใบขึ้นฉ่าย"},
+               level=LEVEL, subject=SUBJECT, topic="เนื้อเยื่อพืช")
+class CeleryStalkCut(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CELERY_PLATES), rng.choice(tuple(CELERY_STEMS))
+        return _numbered(
+            53, CELERY_STEMS[case], spec, q53.solve(case=case, parts=spec.parts),
+            "ดูตำแหน่งและความหนาของผนังเซลล์ คอลเลงคิมามีผนังหนาที่มุม",
+            "เนื้อเยื่อพืช", "ภาพก้านใบขึ้นฉ่าย มีหมายเลข 1 ถึง 4")
+
+
+ADDRESS_STEMS = {
+    "stack": "ภาพแสดงคลอโรพลาสต์ผ่าให้เห็นภายใน หมายเลขใดคือบริเวณที่พบระบบแสง II เป็นหลัก",
+    "bridge": "ภาพแสดงคลอโรพลาสต์ผ่าให้เห็นภายใน หมายเลขใดคือสโตรมาลาเมลลา",
+    "fluid": "ภาพแสดงคลอโรพลาสต์ผ่าให้เห็นภายใน หมายเลขใดเกิดวัฏจักรคัลวิน",
+    "inside": "ภาพแสดงคลอโรพลาสต์ผ่าให้เห็นภายใน หมายเลขใดคือช่องที่สะสมโปรตอน",
+}
+
+
+@question_type("biology.posn2562_q54", display_name={"th": "ตำแหน่งในคลอโรพลาสต์"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class ChloroplastAddress(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ADDRESS_PLATES), rng.choice(tuple(ADDRESS_STEMS))
+        return _numbered(
+            54, ADDRESS_STEMS[case], spec, q54.solve(case=case, parts=spec.parts),
+            "กรานาคือถุงแบนที่ซ้อนกัน สโตรมาลาเมลลาเชื่อมระหว่างกรานา สโตรมาคือของเหลวรอบนอก",
+            "การสังเคราะห์ด้วยแสง", "ภาพคลอโรพลาสต์ มีหมายเลข 1 ถึง 4")
+
+
+FLOW_STEMS = {
+    "ring": "ภาพแสดงปฏิกิริยาแสงบนเยื่อไทลาคอยด์สี่แบบ ภาพใดคือการถ่ายทอดอิเล็กตรอนแบบวัฏจักร",
+    "whole": "ภาพแสดงปฏิกิริยาแสงบนเยื่อไทลาคอยด์สี่แบบ ภาพใดคือการถ่ายทอดอิเล็กตรอน แบบไม่เป็นวัฏจักรที่สมบูรณ์",
+    "cut": "ภาพแสดงปฏิกิริยาแสงบนเยื่อไทลาคอยด์สี่แบบ ภาพใดไม่มีการถ่ายทอดอิเล็กตรอนเลย",
+    "leaky": "ภาพแสดงปฏิกิริยาแสงบนเยื่อไทลาคอยด์สี่แบบ ภาพใดได้ออกซิเจนแต่ไม่ได้ ATP",
+}
+
+
+@question_type("biology.posn2562_q55", display_name={"th": "การถ่ายทอดอิเล็กตรอนแบบวัฏจักร"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class LightFlowBlocked(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FLOW_PANELS), rng.choice(tuple(FLOW_STEMS))
+        return _panel(
+            55, FLOW_STEMS[case], spec, q55.solve(case=case, parts=spec.parts),
+            "ดูว่าระบบแสงใดถูกยับยั้ง ลูกศรอิเล็กตรอนวนกลับหรือไม่ และได้สารใดออกมา",
+            "การสังเคราะห์ด้วยแสง", "ภาพเยื่อไทลาคอยด์สี่ภาพ A ถึง D")
+
+
+SUGAR_STEMS = {
+    "pgal": "ภาพแสดงโครงคาร์บอนของสารสี่ชนิดที่พบในใบพืช ภาพใดคือ PGAL ซึ่งเป็นน้ำตาลที่ออกจากวัฏจักรคัลวิน",
+    "rubp": "ภาพแสดงโครงคาร์บอนของสารสี่ชนิดที่พบในใบพืช ภาพใดคือสารที่รับคาร์บอนไดออกไซด์ในวัฏจักรคัลวิน",
+    "glucose": "ภาพแสดงโครงคาร์บอนของสารสี่ชนิดที่พบในใบพืช ภาพใดคือกลูโคส",
+    "sucrose": "ภาพแสดงโครงคาร์บอนของสารสี่ชนิดที่พบในใบพืช ภาพใดคือน้ำตาลที่ลำเลียงในโฟลเอ็ม",
+}
+
+
+@question_type("biology.posn2562_q56", display_name={"th": "น้ำตาลจากวัฏจักรคัลวิน"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class SugarsOfTheLeaf(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SUGAR_PANELS), rng.choice(tuple(SUGAR_STEMS))
+        return _panel(
+            56, SUGAR_STEMS[case], spec, q56.solve(case=case, parts=spec.parts),
+            "นับอะตอมคาร์บอนและหมู่ฟอสเฟต",
+            "การสังเคราะห์ด้วยแสง", "ภาพโครงคาร์บอนสี่ภาพ A ถึง D")
+
+
+CLOCK_STEMS = {
+    "cam": "ภาพแสดงปากใบของพืชสี่ต้นในเวลากลางวัน และกลางคืน ภาพใดคือพืช CAM",
+    "c4": "ภาพแสดงปากใบของพืชสี่ต้นในเวลากลางวัน และกลางคืน ภาพใดคือพืช C4 เช่น ข้าวโพด",
+    "c3": "ภาพแสดงปากใบของพืชสี่ต้นในเวลากลางวัน และกลางคืน ภาพใดคือพืช C3 เช่น ข้าว",
+    "dry": "ภาพแสดงปากใบของพืชสี่ต้นในเวลากลางวัน และกลางคืน ภาพใดคือพืชที่ขาดน้ำรุนแรงจนปิดปากใบตลอดวัน",
+}
+
+
+@question_type("biology.posn2562_q57", display_name={"th": "ปากใบของพืช C3 C4 และ CAM"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class PoresByDayAndNight(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CLOCK_PANELS), rng.choice(tuple(CLOCK_STEMS))
+        return _panel(
+            57, CLOCK_STEMS[case], spec, q57.solve(case=case, parts=spec.parts),
+            "ดูว่าปากใบเปิดเวลาใด แล้วนับคาร์บอนของสารตัวแรก",
+            "การสังเคราะห์ด้วยแสง", "ภาพปากใบกลางวันและกลางคืนสี่ภาพ A ถึง D")
+
+
+ARM_STEMS = {
+    "four": "ภาพแสดงรากพืชสี่ชนิดตัดขวาง ภาพใดมีไซเล็มสี่แฉก",
+    "many": "ภาพแสดงรากพืชสี่ชนิดตัดขวาง ภาพใดคือรากพืชใบเลี้ยงเดี่ยว",
+    "three": "ภาพแสดงรากพืชสี่ชนิดตัดขวาง ภาพใดมีไซเล็มสามแฉก",
+    "two": "ภาพแสดงรากพืชสี่ชนิดตัดขวาง ภาพใดมีไซเล็มสองแฉก",
+}
+
+
+@question_type("biology.posn2562_q58", display_name={"th": "การเรียงไซเล็มในราก"},
+               level=LEVEL, subject=SUBJECT, topic="โครงสร้างของพืช")
+class ArmsOfTheXylem(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ARM_PANELS), rng.choice(tuple(ARM_STEMS))
+        return _panel(
+            58, ARM_STEMS[case], spec, q58.solve(case=case, parts=spec.parts),
+            "นับแฉกของไซเล็มจากกลางราก รากพืชใบเลี้ยงเดี่ยวมีหลายแฉกและมีไส้ไม้ตรงกลาง",
+            "โครงสร้างของพืช", "ภาพรากตัดขวางสี่ภาพ A ถึง D")
+
+
+DYE_STEMS = {
+    "split": "ภาพแสดงดอกไม้สีขาวที่แช่ก้านในน้ำสี่แบบ ภาพใดแสดงว่าไซเล็มแต่ละส่วนของก้าน ส่งน้ำไปยังกลีบคนละด้าน",
+    "red": "ภาพแสดงดอกไม้สีขาวที่แช่ก้านในน้ำสี่แบบ ภาพใดไซเล็มนำสีแดงขึ้นไปทั่วทั้งดอก",
+    "plain": "ภาพแสดงดอกไม้สีขาวที่แช่ก้านในน้ำสี่แบบ ภาพใดคือชุดควบคุมที่ใช้น้ำเปล่า",
+    "waxed": "ภาพแสดงดอกไม้สีขาวที่แช่ก้านในน้ำสี่แบบ ภาพใดไซเล็มถูกอุดด้วยขี้ผึ้ง น้ำสีจึงขึ้นไปไม่ได้",
+}
+
+
+@question_type("biology.posn2562_q59", display_name={"th": "ไซเล็มกับการลำเลียงน้ำสี"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงของพืช")
+class DyedWhiteFlowers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(DYE_PANELS), rng.choice(tuple(DYE_STEMS))
+        return _panel(
+            59, DYE_STEMS[case], spec, q59.solve(case=case, parts=spec.parts),
+            "ดูสีของน้ำในแก้ว แล้วดูว่าสีขึ้นไปถึงกลีบใด",
+            "การลำเลียงของพืช", "ภาพดอกไม้แช่น้ำสี่ภาพ A ถึง D")
+
+
+CLIMB_STEMS = {
+    "leaves": "ภาพแสดงแรงที่ทำให้น้ำขึ้นที่สูงสี่แบบ ภาพใดคือแรงหลักที่นำน้ำขึ้นสู่ยอดไม้สูง",
+    "roots": "ภาพแสดงแรงที่ทำให้น้ำขึ้นที่สูงสี่แบบ ภาพใดคือแรงดันราก",
+    "tubes": "ภาพแสดงแรงที่ทำให้น้ำขึ้นที่สูงสี่แบบ ภาพใดคือแรงแคพิลลารี",
+    "pump": "ภาพแสดงแรงที่ทำให้น้ำขึ้นที่สูงสี่แบบ ภาพใดน้ำขึ้นเพราะความดันอากาศ",
+}
+
+
+@question_type("biology.posn2562_q60", display_name={"th": "แรงที่ทำให้น้ำขึ้นที่สูง"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงของพืช")
+class FourWaysWaterClimbs(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CLIMB_PANELS), rng.choice(tuple(CLIMB_STEMS))
+        return _panel(
+            60, CLIMB_STEMS[case], spec, q60.solve(case=case, parts=spec.parts),
+            "ดูว่าน้ำถูกดึงจากด้านบน ถูกดันจากด้านล่าง หรือไต่ขึ้นเองในหลอดเล็ก",
+            "การลำเลียงของพืช", "ภาพน้ำขึ้นที่สูงสี่ภาพ A ถึง D")

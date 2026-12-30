@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import shuttle_diagrams as shuttle
+from otk.sets._support import lamella_diagrams as lamella
 from otk.sets._support import renal_diagrams as renal
 from otk.sets._support import codex_diagrams as codex
 from otk.sets._support import axon_diagrams as axon
@@ -1121,6 +1123,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (codex.CODON_PLATES, "codex_pictures:make_codon_wheel"),
     (codex.COPIER_PANELS, "codex_pictures:make_four_copying_enzymes"),
     (codex.HEAT_PANELS, "codex_pictures:make_best_heat_of_four_enzymes"),
+    # how DNA gets into bacteria, ovary slices, a celery stalk and root xylem: shuttle_pictures.py
+    (shuttle.ENTRY_PANELS, "shuttle_pictures:make_genes_into_bacteria"),
+    (shuttle.SLICE_PANELS, "shuttle_pictures:make_carpels_in_a_slice"),
+    (shuttle.CELERY_PLATES, "shuttle_pictures:make_celery_stalk_cut"),
+    (shuttle.ARM_PANELS, "shuttle_pictures:make_arms_of_the_xylem"),
+    # the chloroplast, blocked light flow, leaf sugars, pores by the clock and climbing water: lamella_pictures.py
+    (lamella.ADDRESS_PLATES, "lamella_pictures:make_chloroplast_address"),
+    (lamella.FLOW_PANELS, "lamella_pictures:make_light_flow_blocked"),
+    (lamella.SUGAR_PANELS, "lamella_pictures:make_sugars_of_the_leaf"),
+    (lamella.CLOCK_PANELS, "lamella_pictures:make_pores_by_day_and_night"),
+    (lamella.DYE_PANELS, "lamella_pictures:make_dyed_white_flowers"),
+    (lamella.CLIMB_PANELS, "lamella_pictures:make_four_ways_water_climbs"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.follow_the_coloured_water.procedure",
+      "kind": "procedure",
+      "title": "ไซเล็มกับการลำเลียงน้ำสี",
+      "statement": "ไซเล็มเป็นท่อเซลล์ตายกลวงที่ลำเลียงน้ำจากล่างขึ้นบน น้ำสีจึงย้อมกลีบดอกได้",
+      "steps": [
+        "ดูสีน้ำ",
+        "ตามก้าน",
+        "ดูสีกลีบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 59
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q59"
+      ],
+      "note": "Colours are stronger than in a real trial."
+    }
+  ]
+}

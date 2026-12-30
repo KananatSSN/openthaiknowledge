@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์ด้วยแสง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.when_do_the_pores_open.procedure",
+      "kind": "procedure",
+      "title": "ปากใบของพืช C3 C4 และ CAM",
+      "statement": "พืช C3 และ C4 เปิดปากใบกลางวัน พืช CAM เปิดกลางคืนและเก็บคาร์บอนเป็นกรดสี่คาร์บอน",
+      "steps": [
+        "ดูเวลาที่ปากใบเปิด",
+        "นับคาร์บอนสารแรก",
+        "บอกชนิดพืช"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 57
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q57"
+      ],
+      "note": "Some CAM plants also open late in the day when water is plentiful."
+    }
+  ]
+}

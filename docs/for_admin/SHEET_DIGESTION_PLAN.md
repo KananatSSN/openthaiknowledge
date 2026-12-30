@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2562 bank — in progress, 50/100 (2026-12-30)
+### Biology POSN 2562 bank — in progress, 60/100 (2026-12-30)
 
 - Branch: `digest/posn2562-biology`, here and in the bank repository, started from `digest/posn2564-biology`.
-- Questions 1–50 are done; next is wave 6, questions 51–60.
+- Questions 1–60 are done; next is wave 7, questions 61–70.
 - `docs/for_admin/sheet_digestion_biology2562.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - The PDF has 21 pages, a text layer that drops some letters, and no answer key; every question is read from rendered pages.
 - Plates come in 8 balanced orders, as for 2564.
@@ -4631,3 +4631,8 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Questions 41-50: the kidney sieve and duct, acid and base, saving salt, a plant life wheel, larvae, skins, the codon wheel, copying enzymes and heat.
 - Q41: no row fits all five statements exactly; ข fits if gametangia are denied to flowering plants. Q46: ค (cutin for keratin) and ง are both false.
 - Tests: 34,168 + 294 + 181 passed; Ruff clean.
+
+### 2026-12-30 — POSN 2562 biology, wave 6 (questions 51–60)
+
+- Questions 51-60: genes into bacteria, ovary slices, celery and root tissues, the chloroplast, light flow, leaf sugars, pores by day and night, and how water climbs.
+- Tests: 34,251 + 344 + 191 passed; Ruff clean.

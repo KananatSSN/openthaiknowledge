@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.count_the_rooms_of_the_ovary.procedure",
+      "kind": "procedure",
+      "title": "คาร์เพลและออวุลในรังไข่",
+      "statement": "ดอกที่มีเกสรเพศเมียหนึ่งอันให้ผลเดี่ยว แม้มีหลายคาร์เพลเชื่อมกัน และออวุลหนึ่งอันเจริญเป็นเมล็ดได้หนึ่งเมล็ด",
+      "steps": [
+        "นับช่อง",
+        "นับออวุล",
+        "เทียบกับโจทย์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 52
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q52"
+      ],
+      "note": "Rooms equal carpels in these four; some joined ovaries have a single room."
+    }
+  ]
+}

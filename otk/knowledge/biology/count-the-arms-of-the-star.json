@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.count_the_arms_of_the_star.procedure",
+      "kind": "procedure",
+      "title": "การเรียงไซเล็มในราก",
+      "statement": "รากพืชใบเลี้ยงคู่มีไซเล็มเป็นแฉกตรงกลางจำนวนน้อย มักมี 2 ถึง 5 แฉก รากพืชใบเลี้ยงเดี่ยวมีหลายแฉกล้อมไส้ไม้",
+      "steps": [
+        "หาไซเล็ม",
+        "นับแฉก",
+        "ดูตรงกลางราก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 58
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q58"
+      ],
+      "note": "Arm numbers vary within a species."
+    }
+  ]
+}

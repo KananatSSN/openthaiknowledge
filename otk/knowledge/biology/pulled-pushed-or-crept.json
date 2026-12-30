@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.pulled_pushed_or_crept.procedure",
+      "kind": "procedure",
+      "title": "แรงที่ทำให้น้ำขึ้นที่สูง",
+      "statement": "การคายน้ำที่ใบดึงสายน้ำที่ต่อเนื่องขึ้นยอดไม้สูงได้ แรงดันรากและแรงแคพิลลารียกน้ำได้ไม่สูงพอ",
+      "steps": [
+        "หาทิศของแรง",
+        "ดูว่าแรงเกิดที่ใด",
+        "เทียบความสูง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 60
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q60"
+      ],
+      "note": "Heights are round numbers; root pressure is often much weaker."
+    }
+  ]
+}
