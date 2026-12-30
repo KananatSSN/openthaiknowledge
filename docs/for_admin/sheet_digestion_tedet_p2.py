@@ -133,6 +133,58 @@ OWN = {
         entrance.age-ratio-system entrance.capacity-compare entrance.ratio-chain-parts
         entrance.number-triple-conditions entrance.arithmetic-table-entry entrance.board-move-count
         entrance.scale-reading entrance.arithmetic-table-entry entrance.powers-evaluate''',
+    '2562 All Star': '''
+        entrance.distinct-digit-numbers entrance.ratio-chain-parts entrance.place-value-digit-values
+        entrance.units-digit-power entrance.solve-linear-equation entrance.unit-length-counting
+        entrance.mixed-operations entrance.unit-length-counting entrance.arithmetic-pattern-term
+        entrance.stacked-blocks-volume entrance.digit-condition-casework entrance.cryptarithm-digits
+        entrance.range-count-multiples entrance.digit-condition-casework entrance.arithmetic-table-entry
+        entrance.small-integer-system entrance.workers-length-days entrance.decode-from-examples
+        entrance.count-squares-figure entrance.figure-pattern-count entrance.digit-condition-casework
+        entrance.digit-position-sequence entrance.counting-arrangements entrance.counting-arrangements
+        entrance.age-ratio-system entrance.round-robin-points entrance.clock-elapsed-time
+        entrance.count-triangles-figure entrance.lcm-meeting-time entrance.route-count-bridges''',
+    '2562': '''
+        entrance.scale-reading entrance.mixed-operations entrance.defined-operation entrance.capacity-compare
+        entrance.shape-names-sides entrance.stacked-blocks-volume entrance.figure-pattern-count
+        entrance.solve-linear-equation entrance.large-add-sub entrance.unit-length-counting
+        entrance.place-value-digit-values entrance.ratio-chain-parts entrance.arithmetic-pattern-term
+        entrance.decode-from-examples entrance.row-pattern-position entrance.table-reading
+        entrance.queue-position-count entrance.distinct-digit-numbers entrance.symbol-grid-equations
+        entrance.calendar-weekday entrance.coin-change-count entrance.small-integer-system entrance.weight-relations
+        entrance.digit-condition-casework entrance.calendar-weekday entrance.tile-shape-enumeration
+        entrance.unit-length-counting entrance.counting-arrangements entrance.number-triple-conditions
+        entrance.coin-count-system''',
+    '2563': '''
+        entrance.solve-linear-equation entrance.large-add-sub entrance.arithmetic-pattern-term
+        entrance.symbol-grid-equations entrance.mixed-operations entrance.solve-linear-equation
+        entrance.large-add-sub entrance.table-reading entrance.count-squares-figure entrance.arithmetic-pattern-term
+        entrance.inequality-bounds entrance.calendar-weekday entrance.legs-count-equation entrance.logic-deduction
+        entrance.range-count-multiples entrance.digit-condition-casework entrance.counting-arrangements
+        entrance.pictograph-reading entrance.counting-arrangements entrance.mixed-operations
+        entrance.logic-deduction entrance.cryptarithm-digits entrance.venn-region-counts entrance.inequality-bounds
+        entrance.digit-condition-casework entrance.weight-relations entrance.number-triple-conditions
+        entrance.pictograph-reading entrance.coin-change-count entrance.figure-pattern-count''',
+    '2564': '''
+        entrance.shape-names-sides entrance.shape-names-sides entrance.shape-names-sides entrance.shape-names-sides
+        entrance.mixed-operations entrance.small-integer-system entrance.unit-length-counting
+        entrance.solve-linear-equation entrance.unit-length-counting entrance.large-add-sub entrance.scale-reading
+        entrance.pictograph-reading entrance.mixed-operations entrance.arithmetic-pattern-term
+        entrance.legs-count-equation entrance.unit-length-counting entrance.program-flow-steps
+        entrance.logic-deduction entrance.digit-condition-casework entrance.digit-condition-casework
+        entrance.mean-total-parts entrance.scoring-equation entrance.row-pattern-position entrance.ratio-chain-parts
+        entrance.table-reading entrance.coin-change-count entrance.distinct-digit-numbers
+        entrance.cryptarithm-digits entrance.digit-position-sequence entrance.periodic-schedule-total''',
+    '2565': '''
+        entrance.shape-names-sides entrance.capacity-compare entrance.mixed-operations entrance.map-directions
+        entrance.row-pattern-position entrance.shape-names-sides entrance.cryptarithm-digits
+        entrance.mixed-operations entrance.decode-from-examples entrance.pictograph-reading entrance.paper-folding
+        entrance.arithmetic-pattern-term entrance.large-add-sub entrance.scale-reading entrance.calendar-weekday
+        entrance.digit-condition-casework entrance.symbol-grid-equations entrance.count-squares-figure
+        entrance.table-reading entrance.table-reading entrance.overlap-outline entrance.figure-pattern-count
+        entrance.defined-operation entrance.symbol-grid-equations entrance.count-squares-figure
+        entrance.compare-large-numbers entrance.small-integer-system entrance.pictograph-reading
+        entrance.digit-position-sequence entrance.coin-change-count''',
 }
 
 if __name__ == '__main__':
