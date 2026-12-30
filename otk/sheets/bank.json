@@ -40522,6 +40522,9 @@
    "pages": 146,
    "layout": "no-text",
    "scan_pages": 146,
+   "items": 166,
+   "sheet_id": "samakhom10089_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -40562,7 +40565,8 @@
    "pages": 11,
    "layout": "no-text",
    "scan_pages": 11,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 20001."
   },
   {
    "path": "mathematics/level/upper-secondary/103190-1-2561.pdf",
@@ -40572,7 +40576,8 @@
    "pages": 22,
    "text_chars": 1386,
    "layout": "no-text",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 19999."
   },
   {
    "path": "mathematics/level/upper-secondary/103199-1-2555.pdf",
@@ -40582,7 +40587,8 @@
    "pages": 20,
    "layout": "no-text",
    "scan_pages": 20,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 20008."
   },
   {
    "path": "mathematics/level/upper-secondary/1032-Fermat-2021.pdf",
@@ -40602,7 +40608,8 @@
    "pages": 15,
    "text_chars": 22551,
    "layout": "numbered",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 20007."
   },
   {
    "path": "mathematics/level/upper-secondary/103211-1-2557.pdf",
@@ -40612,7 +40619,8 @@
    "pages": 17,
    "text_chars": 850,
    "layout": "no-text",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 20006."
   },
   {
    "path": "mathematics/level/upper-secondary/103214-1-2558.pdf",
@@ -40622,7 +40630,8 @@
    "pages": 22,
    "layout": "no-text",
    "scan_pages": 22,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 20005."
   },
   {
    "path": "mathematics/level/upper-secondary/1036-Galois-2021.pdf",
@@ -54938,7 +54947,8 @@
    "pages": 18,
    "text_chars": 9782,
    "layout": "numbered",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 3783."
   },
   {
    "path": "mathematics/level/upper-secondary/1940294-OCR-AS-Level-Mathematics-A-H230-01-Pure-Mathematics-and-Statistics-16-.-.pdf",
@@ -55048,7 +55058,8 @@
    "pages": 32,
    "text_chars": 11081,
    "layout": "numbered",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 20003."
   },
   {
    "path": "mathematics/level/upper-secondary/19976-2559-1-PDF-30.pdf",
@@ -55058,7 +55069,8 @@
    "pages": 32,
    "text_chars": 11252,
    "layout": "numbered",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 20001."
   },
   {
    "path": "mathematics/level/upper-secondary/19977-2561-1-PDF-30.pdf",
@@ -55068,7 +55080,8 @@
    "pages": 32,
    "text_chars": 11131,
    "layout": "numbered",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 19999."
   },
   {
    "path": "mathematics/level/upper-secondary/19978-2562-1-PDF-30.pdf",
@@ -55078,7 +55091,8 @@
    "pages": 32,
    "text_chars": 11082,
    "layout": "numbered",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 19997."
   },
   {
    "path": "mathematics/level/upper-secondary/19979-2563-1-PDF-30.pdf",
@@ -55088,7 +55102,8 @@
    "pages": 32,
    "text_chars": 11527,
    "layout": "numbered",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 19995."
   },
   {
    "path": "mathematics/level/upper-secondary/19980-2564-1-PDF-30.pdf",
@@ -55124,7 +55139,8 @@
    "pages": 32,
    "text_chars": 12615,
    "layout": "numbered",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 20004."
   },
   {
    "path": "mathematics/level/upper-secondary/19987-2559-2-PDF-30.pdf",
@@ -55134,7 +55150,8 @@
    "pages": 32,
    "text_chars": 12367,
    "layout": "numbered",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 20002."
   },
   {
    "path": "mathematics/level/upper-secondary/19988-2561-2-PDF-30.pdf",
@@ -55144,7 +55161,8 @@
    "pages": 33,
    "text_chars": 12127,
    "layout": "numbered",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 20000."
   },
   {
    "path": "mathematics/level/upper-secondary/19989-2562-2-PDF-30.pdf",
@@ -55154,7 +55172,8 @@
    "pages": 32,
    "text_chars": 11533,
    "layout": "numbered",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 19998."
   },
   {
    "path": "mathematics/level/upper-secondary/19990-2563-2-PDF-30.pdf",
@@ -55164,7 +55183,8 @@
    "pages": 32,
    "text_chars": 11187,
    "layout": "numbered",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 19996."
   },
   {
    "path": "mathematics/level/upper-secondary/19991-2565-2-PDF-30.pdf",
@@ -56012,7 +56032,8 @@
    "pages": 28,
    "layout": "no-text",
    "scan_pages": 28,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 87."
   },
   {
    "path": "mathematics/level/upper-secondary/30518-59-2.pdf",
@@ -56022,7 +56043,8 @@
    "pages": 29,
    "layout": "no-text",
    "scan_pages": 29,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 88."
   },
   {
    "path": "mathematics/level/upper-secondary/30519-60-1.pdf",
@@ -56032,7 +56054,8 @@
    "pages": 30,
    "layout": "no-text",
    "scan_pages": 30,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 89."
   },
   {
    "path": "mathematics/level/upper-secondary/30583-59.pdf",
@@ -56042,7 +56065,8 @@
    "pages": 10,
    "layout": "no-text",
    "scan_pages": 2,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 20001."
   },
   {
    "path": "mathematics/level/upper-secondary/30886-2567-6.pdf",
@@ -56267,7 +56291,8 @@
    "text_chars": 9317,
    "layout": "numbered",
    "scan_pages": 4,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 19980."
   },
   {
    "path": "mathematics/level/upper-secondary/4318404-PAT1-2562-PAT.pdf",
@@ -56277,7 +56302,8 @@
    "pages": 16,
    "layout": "no-text",
    "scan_pages": 16,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 91."
   },
   {
    "path": "mathematics/level/upper-secondary/4318415-1-9-61.pdf",
@@ -56287,7 +56313,8 @@
    "pages": 30,
    "layout": "no-text",
    "scan_pages": 30,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 19999."
   },
   {
    "path": "mathematics/level/upper-secondary/4318498-2562.pdf",
@@ -56297,7 +56324,8 @@
    "pages": 7,
    "layout": "no-text",
    "scan_pages": 7,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 3789."
   },
   {
    "path": "mathematics/level/upper-secondary/440-APMO-1989.pdf",
@@ -56687,7 +56715,8 @@
    "pages": 16,
    "text_chars": 12360,
    "layout": "numbered",
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 3784."
   },
   {
    "path": "mathematics/level/upper-secondary/5384-2566.pdf",
@@ -56698,7 +56727,8 @@
    "text_chars": 6565,
    "layout": "numbered",
    "glyph_damage": 6,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 3785."
   },
   {
    "path": "mathematics/level/upper-secondary/5566-Cambridge-O-Level-4024-2567-June-2024-Question-Paper-11.pdf",
@@ -63233,7 +63263,8 @@
    "text_chars": 14453,
    "layout": "numbered",
    "glyph_damage": 191,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Another copy of the sitting digested as 3786."
   },
   {
    "path": "mathematics/level/upper-secondary/74-PAT1-.-.-53.pdf",
