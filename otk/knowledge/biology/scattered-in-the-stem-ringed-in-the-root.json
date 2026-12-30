@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.scattered_in_the_stem_ringed_in_the_root.procedure",
+      "kind": "procedure",
+      "title": "ท่อลำเลียงในลำต้นและราก",
+      "statement": "ลำต้นใบเลี้ยงเดี่ยวมีมัดท่อลำเลียงกระจาย แต่รากใบเลี้ยงเดี่ยวมีท่อลำเลียงเรียงเป็นวงรอบพิธ",
+      "steps": [
+        "แยกรากกับลำต้น",
+        "ดูการเรียงของท่อ",
+        "บอกจำนวนใบเลี้ยง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 50
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q50"
+      ],
+      "note": "Young organs, before any thickening."
+    }
+  ]
+}

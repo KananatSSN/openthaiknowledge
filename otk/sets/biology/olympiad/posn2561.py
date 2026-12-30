@@ -29,11 +29,18 @@ from otk.sets._support.oxalate_diagrams import (
 from otk.sets._support.gateway_diagrams import (
     CHAIN_PLATES, DRUG_PANELS, KEY_PANELS, MOMENT_PANELS, NEURON_PANELS,
 )
+from otk.sets._support.zoospore_diagrams import (
+    ANIMAL_PANELS, CELL_PANELS, HOME_PANELS, SLICE_PANELS, SPORE_PANELS,
+)
+from otk.sets._support.conifer_diagrams import (
+    KEY_PLATES, ORGAN_PANELS, PLANT_PANELS, TREE_PLATES, TWIG_PLATES,
+)
 from otk.sheets.posn2561_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
     q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
     q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
+    q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -836,3 +843,193 @@ class TongueMaps(_Base):
             40, TONGUE_STEMS[case], spec, q40.solve(case=case, parts=spec.parts),
             "คนปกติรับรสได้ครบทุกรสในทุกบริเวณที่มีตุ่มรับรส",
             "ระบบประสาทและอวัยวะรับความรู้สึก", "ภาพลิ้นสี่แบบ A ถึง D")
+
+
+CELL_STEMS = {
+    "eukaryote": "ภาพแสดงเซลล์ของสิ่งมีชีวิตเซลล์เดียวสี่ชนิด ภาพใดไม่ใช่สิ่งมีชีวิตในอาณาจักรมอเนอรา",
+    "no_wall": "ภาพแสดงเซลล์ของสิ่งมีชีวิตเซลล์เดียวสี่ชนิด ภาพใดคือแบคทีเรียที่ไม่มีผนังเซลล์",
+    "green": "ภาพแสดงเซลล์ของสิ่งมีชีวิตเซลล์เดียวสี่ชนิด ภาพใดคือไซยาโนแบคทีเรีย",
+    "rod": "ภาพแสดงเซลล์ของสิ่งมีชีวิตเซลล์เดียวสี่ชนิด ภาพใดคือแบคทีเรียที่มีผนังเซลล์ แต่ไม่มีเยื่อสำหรับสังเคราะห์ด้วยแสง",
+}
+
+
+@question_type("biology.posn2561_q41", display_name={"th": "ลักษณะของมอเนอรา"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class WhoHasANucleus(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CELL_PANELS), rng.choice(tuple(CELL_STEMS))
+        return _panel(
+            41, CELL_STEMS[case], spec, q41.solve(case=case, parts=spec.parts),
+            "หานิวเคลียสที่มีเยื่อหุ้มก่อน แล้วดูผนังเซลล์และเยื่อสีเขียว",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพเซลล์สี่ชนิด A ถึง D")
+
+
+HOME_STEMS = {
+    "free": "ภาพแสดงโพรทิสต์สี่ชนิดในที่ที่มันอยู่ ภาพใดดำรงชีวิตเป็นอิสระได้",
+    "malaria": "ภาพแสดงโพรทิสต์สี่ชนิดในที่ที่มันอยู่ ภาพใดคือพลาสโมเดียมที่ทำให้เกิดโรคมาลาเรีย",
+    "sleep": "ภาพแสดงโพรทิสต์สี่ชนิดในที่ที่มันอยู่ ภาพใดคือทริพาโนโซมา",
+    "gut": "ภาพแสดงโพรทิสต์สี่ชนิดในที่ที่มันอยู่ ภาพใดคือไกอาร์เดียที่ทำให้ท้องเสีย",
+}
+
+
+@question_type("biology.posn2561_q42", display_name={"th": "โพรทิสต์ที่ดำรงชีวิตอิสระ"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class WhereProtistsLive(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(HOME_PANELS), rng.choice(tuple(HOME_STEMS))
+        return _panel(
+            42, HOME_STEMS[case], spec, q42.solve(case=case, parts=spec.parts),
+            "ดูว่ารอบตัวมันเป็นน้ำในบ่อ เม็ดเลือดแดง หรือผนังลำไส้",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพโพรทิสต์สี่ชนิด A ถึง D")
+
+
+SPORE_STEMS = {
+    "swims": "ภาพแสดงการสร้างสปอร์ของราสี่กลุ่ม ภาพใดมีเซลล์สืบพันธุ์ที่เคลื่อนที่ได้",
+    "zygo": "ภาพแสดงการสร้างสปอร์ของราสี่กลุ่ม ภาพใดคือราในไฟลัมไซโกไมโคตา",
+    "asco": "ภาพแสดงการสร้างสปอร์ของราสี่กลุ่ม ภาพใดคือราในไฟลัมแอสโคไมโคตา",
+    "basidio": "ภาพแสดงการสร้างสปอร์ของราสี่กลุ่ม ภาพใดคือราในไฟลัมเบสิดิโอไมโคตา",
+}
+
+
+@question_type("biology.posn2561_q43", display_name={"th": "สปอร์ของราแต่ละไฟลัม"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class SporesThatSwim(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SPORE_PANELS), rng.choice(tuple(SPORE_STEMS))
+        return _panel(
+            43, SPORE_STEMS[case], spec, q43.solve(case=case, parts=spec.parts),
+            "ดูว่าสปอร์มีหาง อยู่ในถุงกลม เรียงในถุงยาว หรือติดบนก้านรูปกระบอง",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพสปอร์ของราสี่กลุ่ม A ถึง D")
+
+
+PLANT_STEMS = {
+    "naked": "ภาพแสดงอวัยวะที่ใช้สืบพันธุ์ของพืชสี่กลุ่ม ภาพใดคือพืชเมล็ดเปลือย",
+    "sorus": "ภาพแสดงอวัยวะที่ใช้สืบพันธุ์ของพืชสี่กลุ่ม ภาพใดมีซอรัสสำหรับสร้างสปอร์",
+    "fruit": "ภาพแสดงอวัยวะที่ใช้สืบพันธุ์ของพืชสี่กลุ่ม ภาพใดมีผนังรังไข่ที่เจริญเป็นผล",
+    "false_leaf": "ภาพแสดงอวัยวะที่ใช้สืบพันธุ์ของพืชสี่กลุ่ม ภาพใดมีเพียงส่วนคล้ายราก ส่วนคล้ายลำต้น และส่วนคล้ายใบ",
+}
+
+
+@question_type("biology.posn2561_q44", display_name={"th": "ลักษณะของพืชเมล็ดเปลือย"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class SignsOfPlantGroups(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PLANT_PANELS), rng.choice(tuple(PLANT_STEMS))
+        return _panel(
+            44, PLANT_STEMS[case], spec, q44.solve(case=case, parts=spec.parts),
+            "ดูว่ามีเมล็ดหรือไม่ และเมล็ดมีผลห่อหุ้มหรือไม่",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพพืชสี่กลุ่ม A ถึง D")
+
+
+PATH_STEMS = {
+    "moss": "ภาพแสดงไดโคโตมัสคีย์ของพืช หมายเลขใดคือพืชที่ไม่มีท่อลำเลียง",
+    "whisk": "ภาพแสดงไดโคโตมัสคีย์ของพืช หมายเลขใดมีท่อลำเลียงเฉพาะในลำต้น",
+    "pine": "ภาพแสดงไดโคโตมัสคีย์ของพืช หมายเลขใดมีเมล็ดแต่ไม่มีดอก",
+    "bloom": "ภาพแสดงไดโคโตมัสคีย์ของพืช หมายเลขใดมีเมล็ดอยู่ในผล",
+}
+
+
+@question_type("biology.posn2561_q45", display_name={"th": "ไดโคโตมัสคีย์ของพืช"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class WalkThroughTheKey(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(KEY_PLATES), rng.choice(tuple(PATH_STEMS))
+        return _numbered(
+            45, PATH_STEMS[case], spec, q45.solve(case=case, parts=spec.parts),
+            "เริ่มจากคำถามบนสุด แล้วตอบใช่หรือไม่ใช่ทีละข้อ",
+            "ความหลากหลายของสิ่งมีชีวิต", "แผนผังไดโคโตมัสคีย์ มีหมายเลข 1 ถึง 4")
+
+
+SLICE_STEMS = {
+    "false": "ภาพแสดงลำตัวสัตว์สี่แบบที่ตัดตามขวาง ภาพใดมีโพรงลำตัวเทียม",
+    "true": "ภาพแสดงลำตัวสัตว์สี่แบบที่ตัดตามขวาง ภาพใดมีโพรงลำตัวที่แท้จริง",
+    "none": "ภาพแสดงลำตัวสัตว์สี่แบบที่ตัดตามขวาง ภาพใดมีเนื้อเยื่อสามชั้น แต่ไม่มีโพรงลำตัว",
+    "two": "ภาพแสดงลำตัวสัตว์สี่แบบที่ตัดตามขวาง ภาพใดมีเนื้อเยื่อเพียงสองชั้น",
+}
+
+
+@question_type("biology.posn2561_q46", display_name={"th": "โพรงลำตัวของสัตว์"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class BodiesCutAcross(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SLICE_PANELS), rng.choice(tuple(SLICE_STEMS))
+        return _panel(
+            46, SLICE_STEMS[case], spec, q46.solve(case=case, parts=spec.parts),
+            "ดูว่าเนื้อเยื่อชั้นกลางสีแดง บุรอบโพรงทุกด้านหรือเพียงด้านนอก",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพตัดขวางลำตัวสัตว์สี่แบบ A ถึง D")
+
+
+ANIMAL_STEMS = {
+    "cnidaria": "ภาพแสดงสัตว์ทะเลและสัตว์ในทรายสี่ชนิด ภาพใดอยู่ในไฟลัมไนดาเรีย",
+    "annelida": "ภาพแสดงสัตว์ทะเลและสัตว์ในทรายสี่ชนิด ภาพใดอยู่ในไฟลัมแอนเนลิดา",
+    "nematoda": "ภาพแสดงสัตว์ทะเลและสัตว์ในทรายสี่ชนิด ภาพใดอยู่ในไฟลัมนีมาโทดา",
+    "echino": "ภาพแสดงสัตว์ทะเลและสัตว์ในทรายสี่ชนิด ภาพใดอยู่ในไฟลัมเอไคโนเดอร์มาตา",
+}
+
+
+@question_type("biology.posn2561_q47", display_name={"th": "ไฟลัมของสัตว์"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class AnimalsOfTheShore(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ANIMAL_PANELS), rng.choice(tuple(ANIMAL_STEMS))
+        return _panel(
+            47, ANIMAL_STEMS[case], spec, q47.solve(case=case, parts=spec.parts),
+            "ดูว่าลำตัวเป็นปล้อง เรียบ มีหนวดห้อย หรือมีหนามและสมมาตรห้าแฉก",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพสัตว์สี่ชนิด A ถึง D")
+
+
+TREE_STEMS = {
+    "kin": "ภาพแสดงแผนภาพสายวิวัฒนาการของสัตว์ หมายเลขใดเป็นญาติใกล้ชิดที่สุด กับสัตว์มีกระดูกสันหลัง",
+    "moult": "ภาพแสดงแผนภาพสายวิวัฒนาการของสัตว์ หมายเลขใดต้องลอกคราบเพื่อเติบโต",
+    "shell": "ภาพแสดงแผนภาพสายวิวัฒนาการของสัตว์ หมายเลขใดมีเนื้อเยื่อสามชั้น บลาสโทพอร์เจริญเป็นปาก และไม่ลอกคราบ",
+    "early": "ภาพแสดงแผนภาพสายวิวัฒนาการของสัตว์ หมายเลขใดแยกสายออกไปก่อนกลุ่มอื่น",
+}
+
+
+@question_type("biology.posn2561_q48", display_name={"th": "สายวิวัฒนาการของสัตว์"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class AnimalTree(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TREE_PLATES), rng.choice(tuple(TREE_STEMS))
+        return _numbered(
+            48, TREE_STEMS[case], spec, q48.solve(case=case, parts=spec.parts),
+            "ลากเส้นจากสัตว์สองชนิดลงมาจนพบกัน จุดที่พบกันยิ่งสูงยิ่งใกล้ชิด",
+            "ความหลากหลายของสิ่งมีชีวิต", "แผนภาพสายวิวัฒนาการของสัตว์ มีหมายเลข 1 ถึง 4")
+
+
+TWIG_STEMS = {
+    "longer": "ภาพแสดงกิ่งไม้ที่ผ่าตามยาว หมายเลขใดทำให้กิ่งยาวขึ้น",
+    "thicker": "ภาพแสดงกิ่งไม้ที่ผ่าตามยาว หมายเลขใดสร้างเนื้อไม้เข้าด้านใน และสร้างท่ออาหารออกด้านนอก",
+    "wood": "ภาพแสดงกิ่งไม้ที่ผ่าตามยาว หมายเลขใดคือเนื้อไม้ที่ลำเลียงน้ำ",
+    "cork": "ภาพแสดงกิ่งไม้ที่ผ่าตามยาว หมายเลขใดสร้างคอร์กให้เปลือกไม้",
+}
+
+
+@question_type("biology.posn2561_q49", display_name={"th": "การเติบโตของกิ่งไม้"},
+               level=LEVEL, subject=SUBJECT, topic="โครงสร้างของพืชดอก")
+class TwigCutLengthways(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TWIG_PLATES), rng.choice(tuple(TWIG_STEMS))
+        return _numbered(
+            49, TWIG_STEMS[case], spec, q49.solve(case=case, parts=spec.parts),
+            "ปลายยอดทำให้ยาวขึ้น ชั้นบางระหว่างเนื้อไม้กับท่ออาหารทำให้หนาขึ้น",
+            "โครงสร้างของพืชดอก", "ภาพกิ่งไม้ผ่าตามยาว มีหมายเลข 1 ถึง 4")
+
+
+ORGAN_STEMS = {
+    "ring": "ภาพแสดงลำต้นและรากของพืชดอกที่ตัดตามขวาง ภาพใดคือลำต้นพืชใบเลี้ยงคู่",
+    "scatter": "ภาพแสดงลำต้นและรากของพืชดอกที่ตัดตามขวาง ภาพใดคือลำต้นพืชใบเลี้ยงเดี่ยว",
+    "star": "ภาพแสดงลำต้นและรากของพืชดอกที่ตัดตามขวาง ภาพใดคือรากพืชใบเลี้ยงคู่",
+    "circle": "ภาพแสดงลำต้นและรากของพืชดอกที่ตัดตามขวาง ภาพใดคือรากพืชใบเลี้ยงเดี่ยว",
+}
+
+
+@question_type("biology.posn2561_q50", display_name={"th": "ท่อลำเลียงในลำต้นและราก"},
+               level=LEVEL, subject=SUBJECT, topic="โครงสร้างของพืชดอก")
+class StemsAndRootsCutAcross(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ORGAN_PANELS), rng.choice(tuple(ORGAN_STEMS))
+        return _panel(
+            50, ORGAN_STEMS[case], spec, q50.solve(case=case, parts=spec.parts),
+            "ดูขนรากเพื่อแยกรากกับลำต้น แล้วดูการเรียงของท่อลำเลียง",
+            "โครงสร้างของพืชดอก", "ภาพตัดขวางลำต้นและราก A ถึง D")

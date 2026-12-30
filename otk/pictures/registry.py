@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import zoospore_diagrams as zoospore
+from otk.sets._support import conifer_diagrams as conifer
 from otk.sets._support import oxalate_diagrams as oxalate
 from otk.sets._support import gateway_diagrams as gateway
 from otk.sets._support import letdown_diagrams as letdown
@@ -1247,6 +1249,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (gateway.DRUG_PANELS, "gateway_pictures:make_spikes_under_four_drugs"),
     (gateway.CHAIN_PLATES, "gateway_pictures:make_two_chains_from_the_cord"),
     (gateway.KEY_PANELS, "gateway_pictures:make_four_messengers_on_their_locks"),
+    # POSN 2561 biology Q41-Q47: zoospore_pictures.py
+    (zoospore.CELL_PANELS, "zoospore_pictures:make_who_has_a_nucleus"),
+    (zoospore.HOME_PANELS, "zoospore_pictures:make_where_four_protists_live"),
+    (zoospore.SPORE_PANELS, "zoospore_pictures:make_spores_that_swim_or_drift"),
+    (zoospore.SLICE_PANELS, "zoospore_pictures:make_four_bodies_cut_across"),
+    (zoospore.ANIMAL_PANELS, "zoospore_pictures:make_four_animals_of_the_shore"),
+    # POSN 2561 biology Q44-Q50: conifer_pictures.py
+    (conifer.PLANT_PANELS, "conifer_pictures:make_four_plant_signs"),
+    (conifer.KEY_PLATES, "conifer_pictures:make_walk_through_the_key"),
+    (conifer.TREE_PLATES, "conifer_pictures:make_animal_tree_with_numbers"),
+    (conifer.TWIG_PLATES, "conifer_pictures:make_twig_cut_lengthways"),
+    (conifer.ORGAN_PANELS, "conifer_pictures:make_stems_and_roots_cut_across"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

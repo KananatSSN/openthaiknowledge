@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.muscle_on_one_side_only.procedure",
+      "kind": "procedure",
+      "title": "โพรงลำตัวของสัตว์",
+      "statement": "โพรงลำตัวเทียมมีเนื้อเยื่อชั้นกลางบุเฉพาะด้านผนังลำตัว พบในหนอนตัวกลม ส่วนโพรงที่แท้จริงมีเนื้อเยื่อชั้นกลางบุรอบ",
+      "steps": [
+        "หาเนื้อเยื่อชั้นกลาง",
+        "หาโพรง",
+        "ดูว่าบุรอบหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 46
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q46"
+      ],
+      "note": "The muscle layer stands for all tissue from the middle layer."
+    }
+  ]
+}

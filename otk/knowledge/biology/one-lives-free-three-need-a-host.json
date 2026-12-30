@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.one_lives_free_three_need_a_host.procedure",
+      "kind": "procedure",
+      "title": "โพรทิสต์ที่ดำรงชีวิตอิสระ",
+      "statement": "คลอเรลลาสังเคราะห์ด้วยแสงและอยู่อิสระในน้ำ ส่วนพลาสโมเดียม ทริพาโนโซมา และไกอาร์เดียเป็นปรสิต",
+      "steps": [
+        "ดูที่อยู่",
+        "ดูว่ามีคลอโรพลาสต์หรือไม่",
+        "แยกปรสิตออก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 42
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q42"
+      ],
+      "note": "Panels are not drawn to one scale."
+    }
+  ]
+}

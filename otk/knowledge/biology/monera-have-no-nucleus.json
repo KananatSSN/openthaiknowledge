@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.monera_have_no_nucleus.procedure",
+      "kind": "procedure",
+      "title": "ลักษณะของมอเนอรา",
+      "statement": "สิ่งมีชีวิตในอาณาจักรมอเนอราเป็นโพรคาริโอต ไม่มีเยื่อหุ้มนิวเคลียส บางชนิดไม่มีผนังเซลล์",
+      "steps": [
+        "หาเยื่อหุ้มนิวเคลียส",
+        "ดูผนังเซลล์",
+        "ดูเยื่อสีเขียว"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 41
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q41"
+      ],
+      "note": "Cells are not drawn to one scale; the yeast is many times larger than the bacteria."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.the_sea_star_is_our_kin.procedure",
+      "kind": "procedure",
+      "title": "สายวิวัฒนาการของสัตว์",
+      "statement": "เอไคโนเดิร์มและสัตว์มีกระดูกสันหลังเป็นดิวเทอโรสโตม บลาสโทพอร์เจริญเป็นทวารหนัก จึงเป็นญาติใกล้ชิดกัน",
+      "steps": [
+        "หาสัตว์มีกระดูกสันหลัง",
+        "ลากลงถึงจุดร่วม",
+        "ดูว่าใครใช้จุดร่วมนั้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 48
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q48"
+      ],
+      "note": "Lengths of the branches do not show time."
+    }
+  ]
+}

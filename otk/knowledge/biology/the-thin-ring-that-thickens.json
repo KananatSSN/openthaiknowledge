@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.the_thin_ring_that_thickens.procedure",
+      "kind": "procedure",
+      "title": "การเติบโตของกิ่งไม้",
+      "statement": "การเติบโตทุติยภูมิเกิดจากการแบ่งเซลล์ของแคมเบียมท่อลำเลียงและแคมเบียมคอร์ก ส่วนปลายยอดทำให้ยาวขึ้น",
+      "steps": [
+        "หาปลายยอด",
+        "หาชั้นแบ่งเซลล์ด้านข้าง",
+        "บอกสิ่งที่แต่ละชั้นสร้าง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 49
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q49"
+      ],
+      "note": "ก is arguable: secondary xylem is wood by definition, but soft-stemmed plants make too little to call it that. Layers are drawn much thicker than life."
+    }
+  ]
+}

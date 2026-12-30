@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.naked_seeds_on_a_scale.procedure",
+      "kind": "procedure",
+      "title": "ลักษณะของพืชเมล็ดเปลือย",
+      "statement": "พืชเมล็ดเปลือยมีราก ลำต้น และใบที่แท้จริง ออวุลมีผนังหุ้มแต่ไม่มีรังไข่ และไม่สร้างซอรัส",
+      "steps": [
+        "หาเมล็ด",
+        "ดูว่ามีผลหรือไม่",
+        "แยกซอรัสของเฟิร์น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 44
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q44"
+      ],
+      "note": "An ovule's coat (integument) becomes the seed coat, so naked seeds still have one."
+    }
+  ]
+}

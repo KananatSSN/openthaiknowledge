@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.answer_yes_or_no_down_the_key.procedure",
+      "kind": "procedure",
+      "title": "ไดโคโตมัสคีย์ของพืช",
+      "statement": "ไดโคโตมัสคีย์แยกสิ่งมีชีวิตด้วยคำถามที่มีสองคำตอบ พืชที่มีท่อลำเลียงครบทุกส่วนและมีโคนหรือดอกเป็นพืชมีเมล็ด",
+      "steps": [
+        "ตอบเรื่องท่อลำเลียง",
+        "ตอบเรื่องรากและใบ",
+        "ตอบเรื่องโคน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 45
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q45"
+      ],
+      "note": "Ferns and club mosses, which also have pipes throughout, are missing from the paper's key."
+    }
+  ]
+}

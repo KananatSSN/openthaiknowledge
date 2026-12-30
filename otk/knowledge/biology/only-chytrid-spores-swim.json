@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.only_chytrid_spores_swim.procedure",
+      "kind": "procedure",
+      "title": "สปอร์ของราแต่ละไฟลัม",
+      "statement": "ราในไฟลัมไคทริดิโอไมโคตามีเซลล์สืบพันธุ์และสปอร์ที่มีแฟลเจลลัมจึงว่ายน้ำได้ ราไฟลัมอื่นไม่มี",
+      "steps": [
+        "หาแฟลเจลลัม",
+        "ดูที่เกิดสปอร์",
+        "นับสปอร์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 43
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q43"
+      ],
+      "note": "The chytrid's spores stand in for its gametes, which also have one tail."
+    }
+  ]
+}

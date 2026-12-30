@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.rings_spines_or_stings.procedure",
+      "kind": "procedure",
+      "title": "ไฟลัมของสัตว์",
+      "statement": "แมงกะพรุนและซีแอนีโมนีอยู่ในไฟลัมไนดาเรีย ไส้เดือนทะเลเป็นแอนเนลิดา ไส้เดือนฝอยเป็นนีมาโทดา เม่นทะเลเป็นเอไคโนเดอร์มาตา",
+      "steps": [
+        "ดูปล้อง",
+        "ดูสมมาตร",
+        "จับคู่ไฟลัม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 47
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q47"
+      ],
+      "note": "The roundworm is drawn far larger than the others."
+    }
+  ]
+}

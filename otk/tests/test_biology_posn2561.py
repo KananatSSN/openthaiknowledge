@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import zoospore_diagrams as zoospore
+from otk.sets._support import conifer_diagrams as conifer
 from otk.sets._support import oxalate_diagrams as oxalate
 from otk.sets._support import gateway_diagrams as gateway
 from otk.sets._support import letdown_diagrams as letdown
@@ -19,7 +21,7 @@ from otk.sets._support import cilium_diagrams as cilium
 from otk.sets._support import refuel_diagrams as refuel
 from otk.sets.biology.olympiad import posn2561 as sets
 
-NUMBERS = tuple(range(1, 41))
+NUMBERS = tuple(range(1, 51))
 FAMILIES = (cilium.AIRWAY_PLATES, cilium.EVENT_PANELS, cilium.PILE_PANELS,
             cilium.POLLEN_PANELS, cilium.LINE_PLATES, refuel.FUEL_PLATES,
             refuel.STEP_PANELS, refuel.ROAD_PLATES, refuel.BLOCK_PANELS,
@@ -35,7 +37,11 @@ FAMILIES = (cilium.AIRWAY_PLATES, cilium.EVENT_PANELS, cilium.PILE_PANELS,
             oxalate.STONE_PLATES, oxalate.KEEPER_PANELS, oxalate.SIGN_PANELS,
             oxalate.EYE_PLATES, oxalate.TONGUE_PANELS, gateway.NEURON_PANELS,
             gateway.MOMENT_PANELS, gateway.DRUG_PANELS, gateway.CHAIN_PLATES,
-            gateway.KEY_PANELS)
+            gateway.KEY_PANELS,
+            zoospore.CELL_PANELS, zoospore.HOME_PANELS, zoospore.SPORE_PANELS,
+            zoospore.SLICE_PANELS, zoospore.ANIMAL_PANELS, conifer.PLANT_PANELS,
+            conifer.KEY_PLATES, conifer.TREE_PLATES, conifer.TWIG_PLATES,
+            conifer.ORGAN_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.AIRWAY_STEMS, 2: sets.EVENT_STEMS, 3: sets.FUEL_STEMS,
@@ -53,7 +59,11 @@ PANEL_STEMS = {1: sets.AIRWAY_STEMS, 2: sets.EVENT_STEMS, 3: sets.FUEL_STEMS,
                31: sets.STONE_STEMS, 32: sets.KEEPER_STEMS, 33: sets.NEURON_STEMS,
                34: sets.MOMENT_STEMS, 35: sets.DRUG_STEMS, 36: sets.SIGN_STEMS,
                37: sets.CHAIN_STEMS, 38: sets.EYE_STEMS, 39: sets.KEY_STEMS,
-               40: sets.TONGUE_STEMS}
+               40: sets.TONGUE_STEMS,
+               41: sets.CELL_STEMS, 42: sets.HOME_STEMS, 43: sets.SPORE_STEMS,
+               44: sets.PLANT_STEMS, 45: sets.PATH_STEMS, 46: sets.SLICE_STEMS,
+               47: sets.ANIMAL_STEMS, 48: sets.TREE_STEMS, 49: sets.TWIG_STEMS,
+               50: sets.ORGAN_STEMS}
 
 
 def solver(n):
@@ -244,3 +254,36 @@ def test_the_oxalate_and_gateway_plates_draw_what_the_solvers_say():
     assert solver(38).FACTS == oxalate.EYE
     assert solver(39).FACTS == gateway.KEYS
     assert solver(40).FACTS == oxalate.TONGUES
+    assert shown(41) == "yeast"  # ค
+    assert shown(42) == "pond"  # ค
+    assert shown(43) == "swim"  # ก
+    assert shown(44) == "cone"  # ค
+    assert shown(45) == "moss"  # ข
+    assert shown(46) == "half"  # ค
+    assert shown(47) == "jelly"  # ง
+    assert shown(48) == "star"  # ข
+    assert shown(49) == "tip"  # ค
+    assert shown(50) == "ring"  # ค
+    assert solver(41).paper() == ["ค"]
+    assert solver(42).paper() == ["ค"]
+    assert solver(43).paper() == ["ก"]
+    assert solver(44).paper() == ["ค"]
+    assert solver(45).paper() == ["ข"]
+    assert solver(46).paper() == ["ค"]
+    assert solver(47).paper() == ["ง"]
+    assert solver(48).paper() == ["ข"]
+    assert solver(49).paper() == ["ค"]
+    assert solver(50).paper() == ["ค"]
+
+
+def test_the_zoospore_and_conifer_plates_draw_what_the_solvers_say():
+    assert solver(41).FACTS == zoospore.CELLS
+    assert solver(42).FACTS == zoospore.HOMES
+    assert solver(43).FACTS == zoospore.SPORES
+    assert solver(44).FACTS == conifer.PLANTS
+    assert solver(45).FACTS == conifer.KEY
+    assert solver(46).FACTS == zoospore.SLICES
+    assert solver(47).FACTS == zoospore.ANIMALS
+    assert solver(48).FACTS == conifer.TREE
+    assert solver(49).FACTS == conifer.TWIG
+    assert solver(50).FACTS == conifer.ORGANS
