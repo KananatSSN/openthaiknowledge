@@ -17,9 +17,16 @@ from otk.sets._support.cellophane_diagrams import (
 from otk.sets._support.thirst_diagrams import (
     AXIS_PANELS, LOBE_PLATES, WATER_PANELS, WORK_PANELS,
 )
+from otk.sets._support.letdown_diagrams import (
+    ARM_PANELS, MILK_PLATES, NEPHRON_PLATES, SUGAR_PLATES, TISSUE_PANELS,
+)
+from otk.sets._support.disguise_diagrams import (
+    FRAME_PANELS, GUISE_PANELS, ORIGIN_PANELS, PORE_PANELS, WALL_PANELS,
+)
 from otk.sheets.posn2561_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
+    q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -442,3 +449,193 @@ class BackLobeTargets(_Base):
             20, LOBE_STEMS[case], spec, q20.solve(case=case, parts=spec.parts),
             "ตามสีของลูกศรไปว่ามาจากส่วนหน้าหรือส่วนหลัง แล้วดูชนิดของอวัยวะ",
             "ระบบต่อมไร้ท่อ", "ภาพต่อมใต้สมองกับอวัยวะสี่แห่ง มีหมายเลข 1 ถึง 4")
+
+
+MILK_STEMS = {
+    "nerve": "ภาพแสดงการหลั่งน้ำนม เมื่อทารกดูดนม หมายเลขใดส่งข่าวด้วยกระแสประสาท ไปยังไฮโพทาลามัส",
+    "axon": "ภาพแสดงการหลั่งน้ำนม เมื่อทารกดูดนม หมายเลขใดคือการลำเลียงออกซิโทซิน ในเซลล์ประสาท",
+    "blood": "ภาพแสดงการหลั่งน้ำนม เมื่อทารกดูดนม หมายเลขใดคือออกซิโทซิน ที่ทำหน้าที่เป็นฮอร์โมนในเลือด",
+    "squeeze": "ภาพแสดงการหลั่งน้ำนม เมื่อทารกดูดนม หมายเลขใดหดตัวแล้วบีบน้ำนมออกมา",
+}
+
+
+@question_type("biology.posn2561_q21", display_name={"th": "การหลั่งน้ำนมเมื่อทารกดูดนม"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบต่อมไร้ท่อ")
+class MilkLetdownSteps(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MILK_PLATES), rng.choice(tuple(MILK_STEMS))
+        return _numbered(
+            21, MILK_STEMS[case], spec, q21.solve(case=case, parts=spec.parts),
+            "แยกสามเส้นทาง คือเส้นประสาทขาเข้า ใยประสาทลงสู่ต่อมใต้สมอง และหลอดเลือด",
+            "ระบบต่อมไร้ท่อ", "ภาพวงจรการหลั่งน้ำนม มีหมายเลข 1 ถึง 4")
+
+
+FRAME_STEMS = {
+    "inner": "ภาพแสดงโครงสร้างค้ำจุนของสัตว์สี่ชนิด ภาพใดมีโครงร่างแข็งภายใน แต่ไม่มีกระดูกสันหลัง",
+    "moult": "ภาพแสดงโครงสร้างค้ำจุนของสัตว์สี่ชนิด ภาพใดต้องลอกคราบเมื่อเติบโต",
+    "fluid": "ภาพแสดงโครงสร้างค้ำจุนของสัตว์สี่ชนิด ภาพใดใช้แรงดันของของเหลว ค้ำจุนร่างกาย",
+    "backbone": "ภาพแสดงโครงสร้างค้ำจุนของสัตว์สี่ชนิด ภาพใดมีกระดูกสันหลัง",
+}
+
+
+@question_type("biology.posn2561_q22", display_name={"th": "โครงร่างค้ำจุนของสัตว์"},
+               level=LEVEL, subject=SUBJECT, topic="การเคลื่อนที่ของสิ่งมีชีวิต")
+class BodySupports(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FRAME_PANELS), rng.choice(tuple(FRAME_STEMS))
+        return _panel(
+            22, FRAME_STEMS[case], spec, q22.solve(case=case, parts=spec.parts),
+            "ดูว่าส่วนแข็งอยู่ใต้ผิว หุ้มอยู่ข้างนอก หรือไม่มีเลย",
+            "การเคลื่อนที่ของสิ่งมีชีวิต", "ภาพสัตว์สี่ชนิด A ถึง D")
+
+
+ARM_STEMS = {
+    "bend": "ภาพแสดงแบบจำลองแขน ลูกโป่งที่สั้นและป่องแทนกล้ามเนื้อที่หดตัว ภาพใดถูกต้องขณะงอแขน",
+    "straight": "ภาพแสดงแบบจำลองแขน ลูกโป่งที่สั้นและป่องแทนกล้ามเนื้อที่หดตัว ภาพใดถูกต้องขณะเหยียดแขน",
+    "false_bend": "ภาพแสดงแบบจำลองแขน ลูกโป่งที่สั้นและป่องแทนกล้ามเนื้อที่หดตัว ภาพใดผิด เพราะแขนงอทั้งที่ไบเซพคลายตัว",
+    "false_straight": "ภาพแสดงแบบจำลองแขน ลูกโป่งที่สั้นและป่องแทนกล้ามเนื้อที่หดตัว ภาพใดผิด เพราะแขนเหยียดทั้งที่ไบเซพหดตัว",
+}
+
+
+@question_type("biology.posn2561_q23", display_name={"th": "ไบเซพและไตรเซพ"},
+               level=LEVEL, subject=SUBJECT, topic="การเคลื่อนที่ของสิ่งมีชีวิต")
+class BalloonArms(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ARM_PANELS), rng.choice(tuple(ARM_STEMS))
+        return _panel(
+            23, ARM_STEMS[case], spec, q23.solve(case=case, parts=spec.parts),
+            "ดูท่าของแขนก่อน แล้วดูว่าลูกโป่งสีใดสั้นและป่อง",
+            "การเคลื่อนที่ของสิ่งมีชีวิต", "ภาพแบบจำลองแขนสี่แบบ A ถึง D")
+
+
+TISSUE_STEMS = {
+    "will": "ภาพแสดงเนื้อเยื่อสี่ชนิด จากกล้องจุลทรรศน์ ภาพใดคือกล้ามเนื้อที่สั่งให้ทำงานได้ตามใจ",
+    "gut": "ภาพแสดงเนื้อเยื่อสี่ชนิด จากกล้องจุลทรรศน์ ภาพใดคือกล้ามเนื้อที่พบในผนังลำไส้",
+    "heart": "ภาพแสดงเนื้อเยื่อสี่ชนิด จากกล้องจุลทรรศน์ ภาพใดคือกล้ามเนื้อหัวใจ",
+    "tendon": "ภาพแสดงเนื้อเยื่อสี่ชนิด จากกล้องจุลทรรศน์ ภาพใดไม่ใช่กล้ามเนื้อ แต่เป็นเอ็นยึดกล้ามเนื้อกับกระดูก",
+}
+
+
+@question_type("biology.posn2561_q24", display_name={"th": "กล้ามเนื้อสามชนิด"},
+               level=LEVEL, subject=SUBJECT, topic="การเคลื่อนที่ของสิ่งมีชีวิต")
+class MuscleTissuesCompared(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TISSUE_PANELS), rng.choice(tuple(TISSUE_STEMS))
+        return _panel(
+            24, TISSUE_STEMS[case], spec, q24.solve(case=case, parts=spec.parts),
+            "ดูลายตามขวาง จำนวนนิวเคลียสต่อเซลล์ และการแตกแขนง",
+            "การเคลื่อนที่ของสิ่งมีชีวิต", "ภาพเนื้อเยื่อสี่ชนิด A ถึง D")
+
+
+GUISE_STEMS = {
+    "root": "ภาพแสดงส่วนของพืชสี่ชนิด ที่เปลี่ยนไปทำหน้าที่พิเศษ ภาพใดเป็นส่วนของราก ไม่ใช่ลำต้น",
+    "float": "ภาพแสดงส่วนของพืชสี่ชนิด ที่เปลี่ยนไปทำหน้าที่พิเศษ ภาพใดมีลำต้นที่ช่วยให้ลอยน้ำ",
+    "thorn": "ภาพแสดงส่วนของพืชสี่ชนิด ที่เปลี่ยนไปทำหน้าที่พิเศษ ภาพใดมีลำต้นที่กลายเป็นหนาม",
+    "hook": "ภาพแสดงส่วนของพืชสี่ชนิด ที่เปลี่ยนไปทำหน้าที่พิเศษ ภาพใดมีลำต้นที่กลายเป็นมือเกาะ",
+}
+
+
+@question_type("biology.posn2561_q25", display_name={"th": "ลำต้นที่เปลี่ยนไปทำหน้าที่พิเศษ"},
+               level=LEVEL, subject=SUBJECT, topic="โครงสร้างของพืชดอก")
+class StemsInDisguise(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(GUISE_PANELS), rng.choice(tuple(GUISE_STEMS))
+        return _panel(
+            25, GUISE_STEMS[case], spec, q25.solve(case=case, parts=spec.parts),
+            "ดูว่าส่วนนั้นมีข้อ มีใบ หรืองอกจากซอกใบหรือไม่ ถ้าไม่มีเลยอาจเป็นราก",
+            "โครงสร้างของพืชดอก", "ภาพส่วนของพืชสี่ชนิด A ถึง D")
+
+
+WALL_STEMS = {
+    "thin": "ภาพแสดงเซลล์พืชสี่ชนิด ภาพใดมีผนังเซลล์บางที่สุด",
+    "cork": "ภาพแสดงเซลล์พืชสี่ชนิด ภาพใดคือเซลล์คอร์ก ซึ่งตายแล้วและเรียงเป็นแถว",
+    "fibre": "ภาพแสดงเซลล์พืชสี่ชนิด ภาพใดคือไฟเบอร์",
+    "stone": "ภาพแสดงเซลล์พืชสี่ชนิด ภาพใดมีผนังเซลล์หนาที่สุด",
+}
+
+
+@question_type("biology.posn2561_q26", display_name={"th": "ความหนาของผนังเซลล์พืช"},
+               level=LEVEL, subject=SUBJECT, topic="โครงสร้างของพืชดอก")
+class WallsByThickness(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(WALL_PANELS), rng.choice(tuple(WALL_STEMS))
+        return _panel(
+            26, WALL_STEMS[case], spec, q26.solve(case=case, parts=spec.parts),
+            "เทียบความหนาของผนังกับช่องว่างตรงกลางของเซลล์",
+            "โครงสร้างของพืชดอก", "ภาพเซลล์พืชสี่ชนิด A ถึง D")
+
+
+ORIGIN_STEMS = {
+    "side": "ภาพแสดงจุดกำเนิดของโครงสร้างสี่แบบ ภาพใดคือรากแขนงที่เกิดจากเพริไซเคิล",
+    "prop": "ภาพแสดงจุดกำเนิดของโครงสร้างสี่แบบ ภาพใดคือรากค้ำจุนที่แตกจากข้อ",
+    "bundle": "ภาพแสดงจุดกำเนิดของโครงสร้างสี่แบบ ภาพใดคือรากฝอยขนาดเท่า ๆ กัน จากโคนต้น",
+    "hair": "ภาพแสดงจุดกำเนิดของโครงสร้างสี่แบบ ภาพใดคือขนราก ซึ่งเป็นส่วนของเซลล์ผิว",
+}
+
+
+@question_type("biology.posn2561_q27", display_name={"th": "จุดกำเนิดของราก"},
+               level=LEVEL, subject=SUBJECT, topic="โครงสร้างของพืชดอก")
+class WhereRootsStart(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(ORIGIN_PANELS), rng.choice(tuple(ORIGIN_STEMS))
+        return _panel(
+            27, ORIGIN_STEMS[case], spec, q27.solve(case=case, parts=spec.parts),
+            "ตามโครงสร้างย้อนกลับไปว่าเริ่มจากชั้นใด หรือจากส่วนใดของต้น",
+            "โครงสร้างของพืชดอก", "ภาพจุดกำเนิดของโครงสร้างสี่แบบ A ถึง D")
+
+
+PORE_STEMS = {
+    "mangrove": "ภาพแสดงระดับของปากใบ ในใบพืชสี่ชนิด ภาพใดมีปากใบระดับ − โดยไม่มีขนปกคลุม",
+    "usual": "ภาพแสดงระดับของปากใบ ในใบพืชสี่ชนิด ภาพใดมีปากใบระดับ 0 แบบพืชทั่วไป",
+    "wet": "ภาพแสดงระดับของปากใบ ในใบพืชสี่ชนิด ภาพใดมีปากใบระดับ + แบบพืชในที่ชื้นมาก",
+    "pit": "ภาพแสดงระดับของปากใบ ในใบพืชสี่ชนิด ภาพใดมีปากใบในหลุมลึกที่มีขน ช่วยกักไอน้ำ",
+}
+
+
+@question_type("biology.posn2561_q28", display_name={"th": "ระดับของปากใบ"},
+               level=LEVEL, subject=SUBJECT, topic="โครงสร้างของพืชดอก")
+class PoreHeights(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PORE_PANELS), rng.choice(tuple(PORE_STEMS))
+        return _panel(
+            28, PORE_STEMS[case], spec, q28.solve(case=case, parts=spec.parts),
+            "เทียบเซลล์คุมกับเส้นประสีแดงซึ่งเป็นระดับของผิวใบ",
+            "โครงสร้างของพืชดอก", "ภาพระดับปากใบสี่แบบ A ถึง D")
+
+
+SUGAR_STEMS = {
+    "urine": "ภาพแสดงร่างกายของผู้ป่วยเบาหวาน ที่มีน้ำตาลในเลือดสูงเป็นเวลานาน หมายเลขใดคือสาเหตุที่ปัสสาวะบ่อย",
+    "thirst": "ภาพแสดงร่างกายของผู้ป่วยเบาหวาน ที่มีน้ำตาลในเลือดสูงเป็นเวลานาน หมายเลขใดทำให้รู้สึกกระหายน้ำ",
+    "pressure": "ภาพแสดงร่างกายของผู้ป่วยเบาหวาน ที่มีน้ำตาลในเลือดสูงเป็นเวลานาน หมายเลขใดเกี่ยวข้องกับความดันเลือดสูง",
+    "insulin": "ภาพแสดงร่างกายของผู้ป่วยเบาหวาน ที่มีน้ำตาลในเลือดสูงเป็นเวลานาน หมายเลขใดมีเซลล์ที่สร้างอินซูลิน",
+}
+
+
+@question_type("biology.posn2561_q29", display_name={"th": "ผลของน้ำตาลในเลือดสูง"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบขับถ่าย")
+class HighSugarHarms(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SUGAR_PLATES), rng.choice(tuple(SUGAR_STEMS))
+        return _numbered(
+            29, SUGAR_STEMS[case], spec, q29.solve(case=case, parts=spec.parts),
+            "น้ำตาลที่เหลือในท่อไตดึงน้ำไว้ ร่างกายเสียน้ำจึงกระหาย ส่วนผนังหลอดเลือดค่อย ๆ แข็งขึ้น",
+            "ระบบขับถ่าย", "ภาพร่างกายคน มีหมายเลข 1 ถึง 4")
+
+
+NEPHRON_STEMS = {
+    "adh": "ภาพแสดงหน่วยไตกับหลอดเลือด หมายเลขใดดูดน้ำกลับได้มากขึ้นเมื่อมี ADH",
+    "thick": "ภาพแสดงหน่วยไตกับหลอดเลือด หมายเลขใดปั๊มเกลือออก แต่ไม่ยอมให้น้ำผ่าน",
+    "glucose": "ภาพแสดงหน่วยไตกับหลอดเลือด หมายเลขใดดูดกลูโคสกลับจนหมดในคนปกติ",
+    "filter": "ภาพแสดงหน่วยไตกับหลอดเลือด หมายเลขใดกรองเลือด",
+}
+
+
+@question_type("biology.posn2561_q30", display_name={"th": "หน้าที่ของส่วนต่าง ๆ ในหน่วยไต"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบขับถ่าย")
+class NephronWithVessels(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(NEPHRON_PLATES), rng.choice(tuple(NEPHRON_STEMS))
+        return _numbered(
+            30, NEPHRON_STEMS[case], spec, q30.solve(case=case, parts=spec.parts),
+            "ไล่ตามทางน้ำปัสสาวะ จากกระจุกหลอดเลือดฝอย ผ่านท่อขด ห่วง แล้วลงท่อรวม",
+            "ระบบขับถ่าย", "ภาพหน่วยไตกับหลอดเลือด มีหมายเลข 1 ถึง 4")

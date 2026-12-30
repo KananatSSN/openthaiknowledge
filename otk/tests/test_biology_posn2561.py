@@ -9,13 +9,15 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import letdown_diagrams as letdown
+from otk.sets._support import disguise_diagrams as disguise
 from otk.sets._support import cellophane_diagrams as cellophane
 from otk.sets._support import thirst_diagrams as thirst
 from otk.sets._support import cilium_diagrams as cilium
 from otk.sets._support import refuel_diagrams as refuel
 from otk.sets.biology.olympiad import posn2561 as sets
 
-NUMBERS = tuple(range(1, 21))
+NUMBERS = tuple(range(1, 31))
 FAMILIES = (cilium.AIRWAY_PLATES, cilium.EVENT_PANELS, cilium.PILE_PANELS,
             cilium.POLLEN_PANELS, cilium.LINE_PLATES, refuel.FUEL_PLATES,
             refuel.STEP_PANELS, refuel.ROAD_PLATES, refuel.BLOCK_PANELS,
@@ -23,7 +25,11 @@ FAMILIES = (cilium.AIRWAY_PLATES, cilium.EVENT_PANELS, cilium.PILE_PANELS,
             cellophane.BAG_PANELS, cellophane.HAIR_PANELS, cellophane.SEX_PANELS,
             cellophane.CHART_PANELS, cellophane.HEAD_PANELS, cellophane.COUPLE_PANELS,
             thirst.WATER_PANELS, thirst.AXIS_PANELS, thirst.WORK_PANELS,
-            thirst.LOBE_PLATES)
+            thirst.LOBE_PLATES,
+            letdown.MILK_PLATES, letdown.ARM_PANELS, letdown.TISSUE_PANELS,
+            letdown.SUGAR_PLATES, letdown.NEPHRON_PLATES, disguise.FRAME_PANELS,
+            disguise.GUISE_PANELS, disguise.WALL_PANELS, disguise.ORIGIN_PANELS,
+            disguise.PORE_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.AIRWAY_STEMS, 2: sets.EVENT_STEMS, 3: sets.FUEL_STEMS,
@@ -33,7 +39,11 @@ PANEL_STEMS = {1: sets.AIRWAY_STEMS, 2: sets.EVENT_STEMS, 3: sets.FUEL_STEMS,
                11: sets.BAG_STEMS, 12: sets.HAIR_STEMS, 13: sets.SEX_STEMS,
                14: sets.CHART_STEMS, 15: sets.HEAD_STEMS, 16: sets.COUPLE_STEMS,
                17: sets.WATER_STEMS, 18: sets.AXIS_STEMS, 19: sets.WORK_STEMS,
-               20: sets.LOBE_STEMS}
+               20: sets.LOBE_STEMS,
+               21: sets.MILK_STEMS, 22: sets.FRAME_STEMS, 23: sets.ARM_STEMS,
+               24: sets.TISSUE_STEMS, 25: sets.GUISE_STEMS, 26: sets.WALL_STEMS,
+               27: sets.ORIGIN_STEMS, 28: sets.PORE_STEMS, 29: sets.SUGAR_STEMS,
+               30: sets.NEPHRON_STEMS}
 
 
 def solver(n):
@@ -158,3 +168,36 @@ def test_the_cellophane_and_thirst_plates_draw_what_the_solvers_say():
     assert solver(18).FACTS == thirst.AXES
     assert solver(19).FACTS == thirst.WORK
     assert solver(20).FACTS == thirst.LOBE
+    assert shown(21) == "nerve"  # ง
+    assert shown(22) == "star"  # ก
+    assert shown(23) == "bend"  # ก
+    assert shown(24) == "skeletal"  # ค
+    assert shown(25) == "tuber"  # ข
+    assert shown(26) == "green"  # ข
+    assert shown(27) == "side"  # ข
+    assert shown(28) == "sunk"  # ก
+    assert shown(29) == "kidney"  # ก
+    assert shown(30) == "collecting"  # ง
+    assert solver(21).paper() == ["ง"]
+    assert solver(22).paper() == ["ก"]
+    assert solver(23).paper() == ["ก"]
+    assert solver(24).paper() == ["ค"]
+    assert solver(25).paper() == ["ข"]
+    assert solver(26).paper() == ["ข"]
+    assert solver(27).paper() == ["ข"]
+    assert solver(28).paper() == ["ก"]
+    assert solver(29).paper() == ["ก"]
+    assert solver(30).paper() == ["ง"]
+
+
+def test_the_letdown_and_disguise_plates_draw_what_the_solvers_say():
+    assert solver(21).FACTS == letdown.MILK
+    assert solver(22).FACTS == disguise.FRAMES
+    assert solver(23).FACTS == letdown.ARMS
+    assert solver(24).FACTS == letdown.TISSUES
+    assert solver(25).FACTS == disguise.GUISES
+    assert solver(26).FACTS == disguise.WALLS
+    assert solver(27).FACTS == disguise.ORIGINS
+    assert solver(28).FACTS == disguise.PORES
+    assert solver(29).FACTS == letdown.SUGAR
+    assert solver(30).FACTS == letdown.NEPHRON

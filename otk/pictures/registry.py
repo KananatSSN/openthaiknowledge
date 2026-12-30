@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import letdown_diagrams as letdown
+from otk.sets._support import disguise_diagrams as disguise
 from otk.sets._support import cellophane_diagrams as cellophane
 from otk.sets._support import thirst_diagrams as thirst
 from otk.sets._support import cilium_diagrams as cilium
@@ -1219,6 +1221,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (thirst.AXIS_PANELS, "thirst_pictures:make_four_thyroid_axes"),
     (thirst.WORK_PANELS, "thirst_pictures:make_four_hormones_at_work"),
     (thirst.LOBE_PLATES, "thirst_pictures:make_organs_around_the_pituitary"),
+    # POSN 2561 biology Q21-Q30: letdown_pictures.py
+    (letdown.MILK_PLATES, "letdown_pictures:make_milk_on_request"),
+    (letdown.ARM_PANELS, "letdown_pictures:make_balloon_arm_models"),
+    (letdown.TISSUE_PANELS, "letdown_pictures:make_three_muscles_and_a_tendon"),
+    (letdown.SUGAR_PLATES, "letdown_pictures:make_where_high_sugar_hurts"),
+    (letdown.NEPHRON_PLATES, "letdown_pictures:make_nephron_with_its_vessels"),
+    # POSN 2561 biology Q22-Q28: disguise_pictures.py
+    (disguise.FRAME_PANELS, "disguise_pictures:make_four_ways_to_hold_a_body"),
+    (disguise.GUISE_PANELS, "disguise_pictures:make_stems_in_disguise"),
+    (disguise.WALL_PANELS, "disguise_pictures:make_four_walls_by_thickness"),
+    (disguise.ORIGIN_PANELS, "disguise_pictures:make_where_roots_start"),
+    (disguise.PORE_PANELS, "disguise_pictures:make_pores_above_and_below"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

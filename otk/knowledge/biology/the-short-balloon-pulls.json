@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเคลื่อนที่ของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.the_short_balloon_pulls.procedure",
+      "kind": "procedure",
+      "title": "ไบเซพและไตรเซพ",
+      "statement": "ขณะงอแขนไบเซพหดตัวและไตรเซพคลายตัว ขณะเหยียดแขนสลับกัน",
+      "steps": [
+        "ดูท่าแขน",
+        "หากล้ามเนื้อที่สั้น",
+        "ตรวจว่าเข้ากันหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 23
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q23"
+      ],
+      "note": "A straight arm hanging down needs little triceps force; the model shows active straightening."
+    }
+  ]
+}

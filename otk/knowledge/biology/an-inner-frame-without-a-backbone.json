@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเคลื่อนที่ของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.an_inner_frame_without_a_backbone.procedure",
+      "kind": "procedure",
+      "title": "โครงร่างค้ำจุนของสัตว์",
+      "statement": "เอโคโนเดิร์มเช่นดาวทะเลมีโครงร่างแข็งภายใน แม้ไม่มีกระดูกสันหลัง แมลงมีโครงร่างภายนอก และไส้เดือนดินใช้ของเหลวค้ำจุน",
+      "steps": [
+        "หาส่วนแข็ง",
+        "ดูว่าอยู่ข้างในหรือข้างนอก",
+        "ดูว่ามีกระดูกสันหลังหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 22
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q22"
+      ],
+      "note": "The sea star's plates are drawn larger and fewer than life."
+    }
+  ]
+}

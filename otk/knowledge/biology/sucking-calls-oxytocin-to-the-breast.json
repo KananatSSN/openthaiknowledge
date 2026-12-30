@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบต่อมไร้ท่อ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.sucking_calls_oxytocin_to_the_breast.procedure",
+      "kind": "procedure",
+      "title": "การหลั่งน้ำนมเมื่อทารกดูดนม",
+      "statement": "การดูดนมส่งกระแสประสาทไปไฮโพทาลามัส ซึ่งสร้างออกซิโทซิน ส่งลงต่อมใต้สมองส่วนหลังและปล่อยสู่เลือดไปบีบน้ำนม",
+      "steps": [
+        "ตามเส้นประสาทขาเข้า",
+        "ตามใยประสาทลงต่อมใต้สมอง",
+        "ตามเลือดไปเต้านม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 21
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q21"
+      ],
+      "note": "Prolactin makes the milk; oxytocin squeezes it out, which is what the diagram shows."
+    }
+  ]
+}

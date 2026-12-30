@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2561 bank — in progress, 20/100 (2026-12-31)
+### Biology POSN 2561 bank — in progress, 30/100 (2026-12-31)
 
 - Branch: `digest/posn2561-biology`, here and in the bank repository, started from `digest/posn2562-biology`.
-- Questions 1–20 are done; next is wave 3, questions 21–30.
+- Questions 1–30 are done; next is wave 4, questions 31–40.
 - `docs/for_admin/sheet_digestion_biology2561.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - The PDF has 24 pages, a text layer that drops some letters, and no answer key; every question is read from rendered pages.
 - Plates come in 8 balanced orders, as for 2562.
@@ -4680,3 +4680,9 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Ten new picture families in the new modules `cellophane` and `thirst`.
 - Answers: 11 none fits, 12 ง, 13 ค, 14 ง, 15 ข, 16 ง, 17 ก, 18 ค, 19 ง, 20 ค. Q11: free amino acids give no biuret colour, so no printed row is right. Q16 is ค if only sons are counted.
 - Tests: 34,441 + 144 + 155 passed; Ruff clean, no cue flags, no golden line removed.
+
+### 2026-12-31 — POSN 2561 biology, wave 3 (questions 21–30)
+
+- Ten new picture families in the new modules `letdown` and `disguise`.
+- Answers: 21 ง, 22 ก, 23 ก, 24 ค, 25 ข, 26 ข, 27 ข, 28 ก, 29 ก, 30 ง.
+- Tests: 34,524 + 194 + 165 passed; Ruff clean, no cue flags, no golden line removed.

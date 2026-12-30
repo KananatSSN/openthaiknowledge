@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.from_thin_walls_to_stone.procedure",
+      "kind": "procedure",
+      "title": "ความหนาของผนังเซลล์พืช",
+      "statement": "คลอเรงคิมามีผนังบางที่สุด คอร์กหนาขึ้นเล็กน้อย ไฟเบอร์มีผนังหนา และสเกลอรีดหรือเซลล์หินหนาที่สุด",
+      "steps": [
+        "ดูช่องกลางเซลล์",
+        "เทียบกับผนัง",
+        "เรียงลำดับ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 26
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q26"
+      ],
+      "note": "Wall shares are typical teaching values, not measurements; fibres and sclereids overlap in nature."
+    }
+  ]
+}

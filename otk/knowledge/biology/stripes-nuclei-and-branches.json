@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเคลื่อนที่ของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.stripes_nuclei_and_branches.procedure",
+      "kind": "procedure",
+      "title": "กล้ามเนื้อสามชนิด",
+      "statement": "กล้ามเนื้อโครงร่างมีลาย หลายนิวเคลียส และอยู่ในอำนาจจิตใจ กล้ามเนื้อเรียบไม่มีลายและอยู่นอกอำนาจจิตใจ กล้ามเนื้อหัวใจมีลายและแตกแขนง",
+      "steps": [
+        "ดูลาย",
+        "นับนิวเคลียส",
+        "ดูการแตกแขนง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 24
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q24"
+      ],
+      "note": "Some heart muscle cells hold two nuclei."
+    }
+  ]
+}

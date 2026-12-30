@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.plus_zero_or_minus_pores.procedure",
+      "kind": "procedure",
+      "title": "ระดับของปากใบ",
+      "statement": "พืชชายเลนและพืชทะเลทรายมีปากใบจมต่ำกว่าผิวเพื่อลดการเสียน้ำ พืชทั่วไปมีปากใบเสมอผิว พืชที่ชื้นมากมีปากใบยกสูง",
+      "steps": [
+        "หาเซลล์คุม",
+        "เทียบกับผิวใบ",
+        "ใส่เครื่องหมาย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 28
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q28"
+      ],
+      "note": "How deep the pores lie varies between mangrove species; the paper uses the general rule."
+    }
+  ]
+}

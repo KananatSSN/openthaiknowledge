@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.side_roots_start_at_the_core.procedure",
+      "kind": "procedure",
+      "title": "จุดกำเนิดของราก",
+      "statement": "รากแขนงเกิดจากเพริไซเคิลของรากแก้วซึ่งเจริญจากแรดิเคิล ส่วนรากค้ำจุนและรากฝอยแตกจากลำต้น",
+      "steps": [
+        "หาจุดที่งอก",
+        "ดูว่าเป็นรากหรือลำต้น",
+        "ตั้งชื่อราก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 27
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q27"
+      ],
+      "note": "Fibrous and prop roots also bear side roots from their own pericycle."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบขับถ่าย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.adh_opens_the_last_duct.procedure",
+      "kind": "procedure",
+      "title": "หน้าที่ของส่วนต่าง ๆ ในหน่วยไต",
+      "statement": "ท่อรวมเป็นเป้าหมายของ ADH ห่วงเฮนเลขาขึ้นปั๊มเกลือแต่น้ำผ่านไม่ได้ ท่อขดส่วนต้นดูดกลูโคสกลับ และโกลเมอรูลัสกรองเลือด",
+      "steps": [
+        "หาจุดที่กรอง",
+        "ตามท่อไปเรื่อย ๆ",
+        "บอกหน้าที่แต่ละช่วง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 30
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q30"
+      ],
+      "note": "ADH also acts on the last part of the second coiled tubule."
+    }
+  ]
+}

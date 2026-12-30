@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบขับถ่าย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.sugar_pulls_water_into_the_urine.procedure",
+      "kind": "procedure",
+      "title": "ผลของน้ำตาลในเลือดสูง",
+      "statement": "เบาหวานชนิดที่ 2 เกิดจากเซลล์ตอบสนองต่ออินซูลินน้อยลง น้ำตาลในท่อไตดึงน้ำไว้จึงปัสสาวะบ่อยและกระหายน้ำ และมักพบความดันเลือดสูงร่วมด้วย",
+      "steps": [
+        "ตามน้ำตาลไปที่ไต",
+        "ตามการเสียน้ำ",
+        "ดูผลต่อหลอดเลือด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 29
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q29"
+      ],
+      "note": "High blood pressure often goes with type 2 diabetes but has other causes too."
+    }
+  ]
+}

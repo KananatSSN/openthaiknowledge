@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของพืชดอก",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.the_sweet_potato_is_a_root.procedure",
+      "kind": "procedure",
+      "title": "ลำต้นที่เปลี่ยนไปทำหน้าที่พิเศษ",
+      "statement": "ผักกระเฉดมีลำต้นหุ้มนวมช่วยลอยน้ำ เฟื่องฟ้ามีหนาม พวงชมพูมีมือเกาะ ซึ่งเปลี่ยนมาจากลำต้น แต่หัวมันเทศเป็นรากสะสมอาหาร",
+      "steps": [
+        "หาข้อและใบ",
+        "ดูตำแหน่งที่งอก",
+        "แยกรากกับลำต้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 25
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q25"
+      ],
+      "note": "The tendril of coral vine grows from the tip of its flower stalk, which counts as stem."
+    }
+  ]
+}
