@@ -140,6 +140,27 @@ OWN = {
         entrance.table-reading entrance.best-buy-unit-price entrance.triangle-angle-sum
         entrance.successive-percent-increase entrance.work-rate-people entrance.mean-total-parts
         entrance.periodic-schedule-total entrance.number-triple-conditions entrance.paper-folding''',
+    '2566': '''
+        entrance.compare-large-numbers entrance.composite-squares-area entrance.pictograph-reading
+        entrance.fraction-order-of-operations entrance.ratio-chain-parts entrance.lcm-meeting-time
+        entrance.triangle-angle-sum entrance.solid-net-folding entrance.mean-total-parts entrance.percent-categories
+        entrance.rate-over-time entrance.scale-reading entrance.percent-categories
+        entrance.fraction-order-of-operations entrance.successive-percent-increase entrance.figure-pattern-count
+        entrance.composite-squares-area entrance.mirror-completed-figure entrance.percent-categories
+        entrance.chart-two-series entrance.stacked-blocks-volume entrance.fraction-of-remainder entrance.gcd-spacing
+        entrance.digit-position-sequence entrance.views-surface-area entrance.composite-squares-area
+        entrance.logic-deduction entrance.weight-relations entrance.shaded-area-circles entrance.shaded-area-circles''',
+    '2567': '''
+        entrance.weight-relations entrance.compare-large-numbers entrance.mean-total-parts primary6.discount-rate
+        entrance.solid-lines-planes entrance.solid-lines-planes entrance.percent-categories entrance.arithmetic-sum
+        entrance.paper-folding entrance.triangle-angle-sum entrance.percent-change-count
+        primary5.find-percent-from-part entrance.percent-categories entrance.program-flow-steps
+        entrance.inequality-bounds entrance.decode-from-examples entrance.angle-sum-straight-line
+        entrance.ratio-chain-parts entrance.meeting-speed-system entrance.square-rectangle-area
+        entrance.pie-angle-share entrance.grid-path-count entrance.digit-condition-casework
+        entrance.calendar-weekday entrance.percent-categories entrance.number-triple-conditions
+        entrance.best-buy-unit-price entrance.counting-arrangements entrance.board-invariant
+        entrance.assign-names-permutation''',
 }
 
 if __name__ == '__main__':
