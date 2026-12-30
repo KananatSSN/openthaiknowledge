@@ -42,6 +42,35 @@ OWN = {
         entrance.ceiling-division-units entrance.paper-folding entrance.ceiling-division-units
         entrance.board-invariant entrance.meeting-speed-system entrance.flip-figures entrance.shortest-route-network
         entrance.parallel-tasks-time entrance.program-flow-steps''',
+    '2562 All Star': '''
+        entrance.integer-part-division entrance.remainder-conditions entrance.train-passing
+        entrance.composite-squares-area entrance.stacked-blocks-volume entrance.square-rectangle-area
+        entrance.clock-elapsed-time entrance.weight-relations entrance.work-rate-people entrance.cryptarithm-digits
+        entrance.calendar-weekday entrance.round-robin-points entrance.distinct-digit-numbers
+        entrance.scoring-equation entrance.small-integer-system entrance.views-surface-area
+        entrance.tile-shape-enumeration entrance.figure-pattern-count entrance.digit-condition-casework
+        entrance.calendar-weekday entrance.pipe-fill-rates entrance.defined-operation entrance.units-digit-power
+        entrance.small-integer-system entrance.row-pattern-position entrance.tile-shape-enumeration
+        entrance.clock-hands entrance.arithmetic-table-entry entrance.coin-change-count entrance.pigeonhole-basic''',
+    '2568': '''
+        entrance.overlap-outline entrance.stacked-blocks-volume entrance.chart-two-series entrance.mixed-operations
+        entrance.clock-elapsed-time entrance.mixed-operations entrance.flip-figures entrance.weight-relations
+        entrance.compare-large-numbers entrance.large-add-sub entrance.clock-elapsed-time entrance.weight-relations
+        entrance.mixed-operations entrance.rate-over-time entrance.clock-elapsed-time entrance.chart-two-series
+        entrance.chart-two-series entrance.defined-operation entrance.ceiling-division-units entrance.arithmetic-sum
+        entrance.pictograph-reading entrance.place-value-digit-values entrance.place-value-digit-values
+        entrance.overlap-outline entrance.coin-change-count entrance.paper-folding entrance.logic-deduction
+        entrance.wire-shapes-perimeter entrance.coin-change-count entrance.distinct-digit-numbers''',
+    '2569': '''
+        entrance.mixed-operations entrance.capacity-compare entrance.unit-length-counting
+        entrance.ceiling-division-units entrance.arithmetic-pattern-term entrance.clock-elapsed-time
+        entrance.pictograph-reading entrance.table-reading entrance.mixed-operations entrance.stacked-blocks-volume
+        entrance.clock-elapsed-time entrance.clock-elapsed-time entrance.ceiling-division-units
+        entrance.venn-region-counts entrance.fraction-of-whole-equation entrance.small-integer-system
+        entrance.board-move-count entrance.flow-splitting entrance.coin-change-count entrance.logic-deduction
+        entrance.inequality-bounds entrance.calendar-weekday entrance.scoring-equation entrance.latin-square-fill
+        entrance.digit-condition-casework entrance.figure-pattern-count entrance.coin-change-count
+        entrance.table-reading entrance.small-integer-system entrance.counting-arrangements''',
 }
 
 if __name__ == '__main__':
