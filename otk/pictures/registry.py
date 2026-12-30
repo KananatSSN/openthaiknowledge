@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import canal_diagrams as canal
+from otk.sets._support import carrier_diagrams as carrier
 from otk.sets._support import assay_diagrams as assay
 from otk.sets._support import bristle_diagrams as bristle
 from otk.sets._support import envoy_diagrams as envoy
@@ -925,6 +927,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (bristle.GIANT_PANELS, "bristle_pictures:make_chains_and_brushes"),
     (bristle.KIND_PANELS, "bristle_pictures:make_cell_or_not"),
     (bristle.ENDOSPERM_PANELS, "bristle_pictures:make_endosperm_alleles"),
+    # the gut, a cow's stomach, digestion steps, breathing and vessels at the heart: canal_pictures.py
+    (canal.GUT_PLATES, "canal_pictures:make_numbered_gut"),
+    (canal.CHAMBER_PLATES, "canal_pictures:make_cow_stomach_chambers"),
+    (canal.STEP_PANELS, "canal_pictures:make_digesting_steps"),
+    (canal.BREATH_PANELS, "canal_pictures:make_how_air_gets_in"),
+    (canal.VESSEL_PLATES, "canal_pictures:make_vessels_at_the_heart"),
+    # uptake bars, leaf stalks, X chromosomes, hair and sight genes, and defending cells: carrier_pictures.py
+    (carrier.UPTAKE_PANELS, "carrier_pictures:make_uptake_with_poison"),
+    (carrier.STALK_PANELS, "carrier_pictures:make_leaf_stalk_lengths"),
+    (carrier.SON_PANELS, "carrier_pictures:make_sons_with_two_genes"),
+    (carrier.PEOPLE_PANELS, "carrier_pictures:make_hair_and_sight_genes"),
+    (carrier.DEFENDER_PANELS, "carrier_pictures:make_four_defenders"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

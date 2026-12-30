@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบภูมิคุ้มกัน",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_each_defending_cell_does.procedure",
+      "kind": "procedure",
+      "title": "เซลล์ในระบบภูมิคุ้มกัน",
+      "statement": "เซลล์ทีผู้ช่วยมี CD4 และหลั่งไซโตไคน์กระตุ้นเซลล์บีและเซลล์ทีอื่น เซลล์ทีที่ทำลายเซลล์ติดเชื้อมี CD8 แมโครฟาจนำเสนอแอนติเจน และเซลล์พลาสมาสร้างแอนติบอดี",
+      "steps": [
+        "ดูสิ่งที่ปล่อยออกมา",
+        "ดูเซลล์เป้าหมาย",
+        "ระบุชนิด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 20
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q20"
+      ],
+      "note": "Cells and antibodies are not to one scale."
+    }
+  ]
+}

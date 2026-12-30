@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่นอกเหนือกฎของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.five_centimetres_for_each_allele.procedure",
+      "kind": "procedure",
+      "title": "ความยาวก้านใบแบบพอลิยีน",
+      "statement": "ลักษณะที่ควบคุมด้วยยีน 3 คู่แบบบวกสะสมมีฟีโนไทป์ 7 แบบ ลูกของเฮเทอโรไซกัส 3 คู่ไม่มีแอลลีลเด่นเลยด้วยโอกาส 1/64 และมีความยาวตรงกลางด้วยโอกาส 20/64",
+      "steps": [
+        "นับแอลลีลเด่น",
+        "คูณด้วย 5",
+        "บวก 30"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 12
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q12"
+      ],
+      "note": "Seven genotypes give 45 cm, not four."
+    }
+  ]
+}

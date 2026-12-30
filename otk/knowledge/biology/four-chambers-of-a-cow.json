@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบย่อยอาหาร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.four_chambers_of_a_cow.procedure",
+      "kind": "procedure",
+      "title": "กระเพาะของสัตว์เคี้ยวเอื้อง",
+      "statement": "ในรูเมนมีจุลินทรีย์ย่อยเซลลูโลสเป็นส่วนใหญ่ เรติคูลัมมีผนังคล้ายรวงผึ้ง โอมาซัมดูดน้ำ และอะโบมาซัมเป็นกระเพาะจริงที่สร้างเพปซิน",
+      "steps": [
+        "หาส่วนที่ใหญ่ที่สุด",
+        "ดูลายผนัง",
+        "ไล่ไปทางลำไส้"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 15
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q15"
+      ],
+      "note": "The reticulum shares microbes with the rumen; the rumen is the expected answer."
+    }
+  ]
+}

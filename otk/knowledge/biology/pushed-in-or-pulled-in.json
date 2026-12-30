@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหายใจ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.pushed_in_or_pulled_in.procedure",
+      "kind": "procedure",
+      "title": "การหายใจของสัตว์",
+      "statement": "สัตว์สะเทินน้ำสะเทินบกดันอากาศเข้าปอดด้วยความดันบวก สัตว์เลี้ยงลูกด้วยนมดึงอากาศเข้าโดยกะบังลมและกล้ามเนื้อซี่โครงหดตัว นกมีถุงลม และแมลงใช้ท่อลม",
+      "steps": [
+        "หาทางเข้าของอากาศ",
+        "ดูแรงที่ใช้",
+        "ดูอวัยวะแลกเปลี่ยนแก๊ส"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 18
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q18"
+      ],
+      "note": "Animals are not drawn to one scale."
+    }
+  ]
+}

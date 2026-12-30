@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบหมุนเวียนเลือด",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.the_vein_with_the_most_oxygen.procedure",
+      "kind": "procedure",
+      "title": "หลอดเลือดที่ต่อกับหัวใจ",
+      "statement": "หลอดเลือดพัลโมนารีเวนนำเลือดจากปอดเข้าหัวใจ จึงมีออกซิเจนสูงที่สุด ส่วนพัลโมนารีอาร์เทอรีนำเลือดที่มีออกซิเจนต่ำไปปอด",
+      "steps": [
+        "หาปอดและหัวใจ",
+        "ดูทิศของลูกศร",
+        "ดูสีของเลือด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 19
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q19"
+      ],
+      "note": "Oxygen values are typical saturations, rounded."
+    }
+  ]
+}

@@ -9,21 +9,31 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import canal_diagrams as canal
+from otk.sets._support import carrier_diagrams as carrier
 from otk.sets._support import assay_diagrams as assay
 from otk.sets._support import bristle_diagrams as bristle
 from otk.sets.biology.olympiad import posn2564 as sets
 
-NUMBERS = tuple(range(1, 11))
+NUMBERS = tuple(range(1, 21))
 FAMILIES = (assay.SORTED_PLATES, assay.TUBE_PANELS, assay.LANE_PLATES,
             assay.SPROUT_PANELS, assay.RESULT_PANELS, bristle.SECTION_PANELS,
             bristle.CHAIN_PANELS, bristle.GIANT_PANELS, bristle.KIND_PANELS,
-            bristle.ENDOSPERM_PANELS)
+            bristle.ENDOSPERM_PANELS,
+            canal.GUT_PLATES, canal.CHAMBER_PLATES, canal.STEP_PANELS,
+            canal.BREATH_PANELS, canal.VESSEL_PLATES, carrier.UPTAKE_PANELS,
+            carrier.STALK_PANELS, carrier.SON_PANELS, carrier.PEOPLE_PANELS,
+            carrier.DEFENDER_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.SORTED_STEMS, 2: sets.TUBE_STEMS, 3: sets.SECTION_STEMS,
                4: sets.STOPPER_STEMS, 5: sets.BLOT_STEMS, 6: sets.SPROUT_STEMS,
                7: sets.GIANT_STEMS, 8: sets.KIND_STEMS, 9: sets.ENDOSPERM_STEMS,
-               10: sets.RESULT_STEMS}
+               10: sets.RESULT_STEMS,
+               11: sets.UPTAKE_STEMS, 12: sets.STALK_STEMS, 13: sets.SON_STEMS,
+               14: sets.GUT_STEMS, 15: sets.CHAMBER_STEMS, 16: sets.PEOPLE_STEMS,
+               17: sets.STEP_STEMS, 18: sets.BREATH_STEMS, 19: sets.VESSEL_STEMS,
+               20: sets.DEFENDER_STEMS}
 
 
 def solver(n):
@@ -115,3 +125,36 @@ def test_the_assay_and_bristle_plates_draw_what_the_solvers_say():
     assert solver(8).FACTS == bristle.KINDS
     assert solver(9).FACTS == bristle.ENDOSPERMS
     assert solver(10).FACTS == assay.RESULTS
+    assert shown(11) == "active"  # ข
+    assert shown(12) == "three"  # ค
+    assert shown(13) == "together"  # ง
+    assert shown(14) == "small"  # ง
+    assert shown(15) == "rumen"  # ก
+    assert shown(16) == "bald_man"  # ข
+    assert shown(17) == "starch"  # ก
+    assert shown(18) == "frog"  # ก
+    assert shown(19) == "lung_vein"  # ค
+    assert shown(20) == "helper"  # ค
+    assert solver(11).paper() == ["ข"]
+    assert solver(12).paper() == ["ค"]
+    assert solver(13).paper() == ["ง"]
+    assert solver(14).paper() == ["ง"]
+    assert solver(15).paper() == ["ก"]
+    assert solver(16).paper() == ["ข"]
+    assert solver(17).paper() == ["ก"]
+    assert solver(18).paper() == ["ก"]
+    assert solver(19).paper() == ["ค"]
+    assert solver(20).paper() == ["ค"]
+
+
+def test_the_canal_and_carrier_plates_draw_what_the_solvers_say():
+    assert solver(11).FACTS == carrier.UPTAKES
+    assert solver(12).FACTS == carrier.STALKS
+    assert solver(13).FACTS == carrier.SONS
+    assert solver(14).FACTS == canal.GUT
+    assert solver(15).FACTS == canal.CHAMBERS
+    assert solver(16).FACTS == carrier.PEOPLE
+    assert solver(17).FACTS == canal.STEPS
+    assert solver(18).FACTS == canal.BREATHS
+    assert solver(19).FACTS == canal.VESSELS
+    assert solver(20).FACTS == carrier.DEFENDERS

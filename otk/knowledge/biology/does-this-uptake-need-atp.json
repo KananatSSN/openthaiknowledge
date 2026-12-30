@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงสารผ่านเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.does_this_uptake_need_atp.procedure",
+      "kind": "procedure",
+      "title": "การลำเลียงสารเมื่อขาด ATP",
+      "statement": "สารมีประจุผ่านชั้นไขมันโดยตรงไม่ได้ ต้องใช้โปรตีนที่เยื่อหุ้ม ถ้าหยุดเมื่อขาด ATP เป็นการลำเลียงแบบใช้พลังงาน ถ้าไม่หยุดเป็นการแพร่แบบฟาซิลิเทต",
+      "steps": [
+        "ดูกราฟเมื่อไม่มีสารยับยั้ง",
+        "ดูกราฟเมื่อมีสารยับยั้ง",
+        "เปรียบเทียบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 11
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q11"
+      ],
+      "note": "Percentages are chosen for the plate."
+    }
+  ]
+}

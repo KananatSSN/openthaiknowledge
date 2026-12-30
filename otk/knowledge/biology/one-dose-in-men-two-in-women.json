@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่นอกเหนือกฎของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.one_dose_in_men_two_in_women.procedure",
+      "kind": "procedure",
+      "title": "ศีรษะล้านและตาบอดสี",
+      "statement": "ศีรษะล้านขึ้นกับเพศ ชายที่เป็นเฮเทอโรไซกัสศีรษะล้านแต่หญิงไม่ล้าน ตาบอดสีเป็นแอลลีลด้อยบนโครโมโซม X ชายจึงแสดงออกเมื่อมีเพียงแอลลีลเดียว",
+      "steps": [
+        "ดูโครโมโซมเพศ",
+        "นับ B₁",
+        "อ่านแอลลีลบน X"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 16
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q16"
+      ],
+      "note": "The two genes are on different chromosomes, so their chances multiply."
+    }
+  ]
+}

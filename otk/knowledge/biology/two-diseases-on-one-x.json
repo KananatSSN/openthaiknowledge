@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่นอกเหนือกฎของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.two_diseases_on_one_x.procedure",
+      "kind": "procedure",
+      "title": "ยีนสองตำแหน่งบนโครโมโซม X",
+      "statement": "ยีนที่อยู่ชิดกันบนโครโมโซม X ถ่ายทอดไปด้วยกัน ลูกชายได้รับ X จากแม่แท่งเดียว จึงเป็นโรคตามแอลลีลบนแท่งนั้น พ่อที่เป็นโรคจากแอลลีลเด่นบน X ส่งโรคให้ลูกสาวทุกคน",
+      "steps": [
+        "ดูโครโมโซม X",
+        "อ่านแอลลีลแต่ละตำแหน่ง",
+        "ระบุโรค"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 13
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q13"
+      ],
+      "note": "Real fragile X inheritance depends on repeat number and is not always shown; the paper's simple rule is used."
+    }
+  ]
+}

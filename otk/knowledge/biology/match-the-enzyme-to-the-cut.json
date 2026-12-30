@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบย่อยอาหาร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.match_the_enzyme_to_the_cut.procedure",
+      "kind": "procedure",
+      "title": "เอนไซม์กับสารที่ย่อย",
+      "statement": "อะไมเลสจากตับอ่อนย่อยแป้งเป็นมอลโทสในดูโอดีนัม มอลเทสที่ผนังลำไส้เล็กย่อยมอลโทสเป็นกลูโคส ทริปซินจากตับอ่อนย่อยโปรตีน และไลเพสย่อยไขมัน ส่วนน้ำดีไม่ใช่เอนไซม์",
+      "steps": [
+        "ระบุสารตั้งต้น",
+        "ระบุสารที่ได้",
+        "จับคู่เอนไซม์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 17
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q17"
+      ],
+      "note": "Pancreatic lipase leaves some monoglycerides; the plate shows full breakdown as in the paper."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบย่อยอาหาร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.waves_along_the_whole_gut.procedure",
+      "kind": "procedure",
+      "title": "ส่วนต่าง ๆ ของทางเดินอาหาร",
+      "statement": "เพอริสทัลซิสเกิดตลอดทางเดินอาหารตั้งแต่หลอดอาหาร กระเพาะอาหาร ลำไส้เล็ก ถึงลำไส้ใหญ่ การดูดซึมสารอาหารส่วนใหญ่เกิดที่ลำไส้เล็ก",
+      "steps": [
+        "ไล่ตามทางเดินอาหาร",
+        "ดูรูปร่าง",
+        "จับคู่กับหน้าที่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 14
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q14"
+      ],
+      "note": "The pancreas and gall bladder are left out."
+    }
+  ]
+}
