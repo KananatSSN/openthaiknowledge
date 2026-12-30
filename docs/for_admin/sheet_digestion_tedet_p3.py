@@ -106,6 +106,38 @@ OWN = {
         entrance.flip-figures entrance.route-count-bridges entrance.digit-triple-count entrance.table-reading
         entrance.arithmetic-sum entrance.program-flow-steps entrance.logic-deduction entrance.venn-region-counts
         entrance.digit-condition-casework entrance.decode-from-examples''',
+    '2563': '''
+        entrance.solve-linear-equation entrance.pictograph-reading entrance.small-integer-system
+        entrance.clock-elapsed-time entrance.shape-names-sides entrance.queue-position-count
+        entrance.range-count-multiples entrance.large-add-sub entrance.coin-change-count
+        entrance.remainder-conditions entrance.arithmetic-sum entrance.legs-count-equation
+        entrance.clock-elapsed-time entrance.scoring-equation entrance.calendar-weekday entrance.table-reading
+        entrance.best-buy-unit-price entrance.paper-folding entrance.count-triangles-figure
+        entrance.cryptarithm-digits entrance.arithmetic-pattern-term entrance.magic-square
+        entrance.counting-arrangements entrance.small-integer-system entrance.logic-deduction
+        entrance.digit-condition-casework entrance.calendar-weekday entrance.shortest-route-network
+        entrance.clock-hands entrance.digit-triple-count''',
+    '2564': '''
+        entrance.compare-large-numbers entrance.mirror-completed-figure entrance.unit-length-counting
+        entrance.table-reading entrance.inequality-bounds entrance.mixed-operations entrance.rate-over-time
+        entrance.clock-elapsed-time entrance.range-count-multiples entrance.table-reading
+        entrance.cryptarithm-digits entrance.fraction-of-whole-equation entrance.digit-condition-casework
+        entrance.inequality-bounds entrance.clock-elapsed-time entrance.overlap-outline entrance.large-add-sub
+        entrance.inequality-bounds entrance.unit-length-counting entrance.place-value-digit-values
+        entrance.pictograph-reading entrance.arithmetic-pattern-term entrance.clock-elapsed-time
+        entrance.scoring-equation entrance.tile-shape-enumeration entrance.coin-change-count
+        entrance.digit-condition-casework entrance.small-integer-system entrance.figure-pattern-count
+        entrance.calendar-weekday''',
+    '2565': '''
+        entrance.weight-relations entrance.mirrored-clock-time entrance.table-reading entrance.unit-length-counting
+        entrance.chart-two-series entrance.row-pattern-position entrance.fraction-of-whole-equation
+        entrance.legs-count-equation entrance.clock-elapsed-time entrance.chart-two-series
+        entrance.stacked-blocks-volume entrance.flip-figures entrance.rate-over-time entrance.capacity-compare
+        entrance.number-triple-conditions entrance.clock-elapsed-time entrance.square-rectangle-area
+        entrance.cryptarithm-digits entrance.arithmetic-pattern-term entrance.distinct-digit-numbers
+        entrance.count-squares-figure entrance.tile-shape-enumeration entrance.rate-over-time
+        entrance.weight-relations entrance.flip-figures entrance.decode-from-examples entrance.wire-shapes-perimeter
+        entrance.scoring-equation entrance.work-backwards-money entrance.program-flow-steps''',
 }
 
 if __name__ == '__main__':
