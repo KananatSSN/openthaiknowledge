@@ -107,6 +107,39 @@ OWN = {
         entrance.work-rate-people entrance.fraction-of-whole-equation entrance.assign-names-permutation
         entrance.figure-pattern-count entrance.digit-condition-casework entrance.triangle-angle-sum
         entrance.tile-shape-enumeration entrance.task-scheduling''',
+    '2563': '''
+        entrance.block-fraction-sum entrance.fraction-of-whole-equation entrance.fraction-order-of-operations
+        entrance.large-add-sub entrance.place-value-digit-values entrance.inequality-bounds
+        entrance.angle-sum-straight-line entrance.square-rectangle-area entrance.chart-two-series
+        entrance.table-reading entrance.fraction-order-of-operations entrance.digit-condition-casework
+        entrance.work-backwards-money entrance.rate-over-time entrance.gcd-spacing entrance.table-reading
+        entrance.weight-relations entrance.chart-two-series entrance.unit-length-counting
+        entrance.digit-position-sequence entrance.range-count-multiples entrance.composite-squares-area
+        entrance.count-triangles-figure entrance.wire-shapes-perimeter entrance.wire-shapes-perimeter
+        entrance.fraction-of-remainder entrance.digit-condition-casework entrance.arithmetic-pattern-term
+        entrance.remainder-conditions entrance.calendar-weekday''',
+    '2564': '''
+        entrance.place-value-digit-values entrance.chart-two-series entrance.integer-part-division
+        entrance.inequality-bounds entrance.square-rectangle-area entrance.fraction-order-of-operations
+        entrance.composite-squares-area entrance.fraction-of-whole-equation entrance.block-fraction-sum
+        entrance.composite-squares-area entrance.wire-shapes-perimeter entrance.rate-over-time
+        entrance.scale-reading primary5.profit-loss-price entrance.gcd-spacing entrance.range-count-multiples
+        entrance.place-value-digit-values entrance.cryptarithm-digits entrance.wire-shapes-perimeter
+        entrance.wire-shapes-perimeter entrance.decode-from-examples entrance.figure-pattern-count
+        entrance.arithmetic-table-entry entrance.digit-position-sequence entrance.arithmetic-pattern-term
+        entrance.small-integer-system entrance.count-squares-figure entrance.mean-total-parts
+        entrance.row-pattern-position entrance.arithmetic-table-entry''',
+    '2565': '''
+        entrance.inequality-bounds entrance.unit-length-counting entrance.clock-hands entrance.chart-two-series
+        entrance.program-flow-steps entrance.angle-sum-straight-line entrance.fraction-of-whole-equation
+        entrance.fraction-order-of-operations entrance.solid-lines-planes entrance.pictograph-reading
+        entrance.paper-folding entrance.angle-sum-straight-line entrance.chart-two-series
+        entrance.fraction-order-of-operations entrance.square-rectangle-area entrance.chart-two-series
+        entrance.unit-fraction-sum entrance.angle-sum-straight-line entrance.venn-region-counts
+        entrance.route-count-bridges entrance.paper-folding entrance.board-move-count entrance.weight-relations
+        entrance.remainder-conditions entrance.best-buy-unit-price entrance.pictograph-reading
+        entrance.small-integer-system entrance.mirrored-clock-time entrance.wire-shapes-perimeter
+        entrance.digit-position-sequence''',
 }
 
 if __name__ == '__main__':
