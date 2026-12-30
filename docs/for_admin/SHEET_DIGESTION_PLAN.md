@@ -4489,3 +4489,10 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Two right options: item 24 of 2564 (the key gives one of them) and item 21 of 2566.
 - Flawed items of 2553: item 9 has no right option (3 : 7 is printed the other way round), item 12 has two, and the conditions of item 30 contradict each other. The sheet notes say how each is answered.
 - Knowledge: `sheet_digestion_tmc_m1.py` (claims) and `sheet_digestion_tmc_m1_sheets.py` (`sheet.json`).
+
+### O-NET ม.3, `secondary-3/` (`928428`, `103109`, `103091`, `27072`; 110 questions, all green)
+
+- The papers of school years 2558 (`onet928428_math`) and 2559 (`onet103109_math`), 30 items each, and 2560 (`onet103091_math`) and 2562 (`onet27072_math`), 25 items each: four options, and 5 to 7 fill-in items at the end. All are scans, transcribed by hand.
+- The papers of 2559, 2560 and 2562 have a filled-in answer sheet, and it agrees with every solver. The paper of 2558 has no answers, so its answers rest on the solver and its independent check.
+- Views of solids are read from the drawings into cube heights; the transcripts describe each drawing in words.
+- Knowledge: `sheet_digestion_onet_m3.py` (claims) and `sheet_digestion_onet_m3_sheets.py` (`sheet.json`).
