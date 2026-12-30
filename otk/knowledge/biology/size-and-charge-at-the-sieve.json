@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบขับถ่าย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.size_and_charge_at_the_sieve.procedure",
+      "kind": "procedure",
+      "title": "การกรองที่โกลเมอรูลัส",
+      "statement": "โกลเมอรูลัสกรองตามขนาดและประจุ โมเลกุลเล็กผ่านได้หมด โมเลกุลใหญ่ที่มีประจุลบอย่างแอลบูมินผ่านแทบไม่ได้",
+      "steps": [
+        "ดูขนาด",
+        "ดูประจุ",
+        "นับอนุภาคที่ผ่าน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 42
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q42"
+      ],
+      "note": "Counts are rounded from classic dextran experiments."
+    }
+  ]
+}

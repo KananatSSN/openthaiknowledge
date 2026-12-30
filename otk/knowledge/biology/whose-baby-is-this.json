@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.whose_baby_is_this.procedure",
+      "kind": "procedure",
+      "title": "ตัวอ่อนของสัตว์ต่างไฟลัม",
+      "statement": "มอลลัสก์และแอนเนลิดมีตัวอ่อนโทรโคฟอร์ อาร์โทรพอดและนีมาโทดลอกคราบ เอไคโนเดิร์มและคอร์เดตเป็นดิวเทอโรสโตม",
+      "steps": [
+        "ดูขนหรือขา",
+        "บอกชื่อตัวอ่อน",
+        "โยงกับไฟลัม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 45
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q45"
+      ],
+      "note": "Not every mollusc or ringed worm still passes through a free trochophore."
+    }
+  ]
+}

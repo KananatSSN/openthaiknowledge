@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.which_arrow_halves_the_chromosomes.procedure",
+      "kind": "procedure",
+      "title": "วัฏจักรชีวิตแบบสลับ",
+      "statement": "ในพืช ไมโอซิสให้สปอร์ ส่วนเซลล์สืบพันธุ์เกิดจากแกมีโทไฟต์ซึ่งเป็น n โดยไมโทซิส การปฏิสนธิทำให้กลับเป็น 2n",
+      "steps": [
+        "หาแถบ 2n และ n",
+        "หาลูกศรที่ข้ามแถบ",
+        "ตั้งชื่อขั้นตอน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 41
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q41"
+      ],
+      "note": "Statement B is loose: mosses to conifers do make gametangia; flowering plants do not."
+    }
+  ]
+}

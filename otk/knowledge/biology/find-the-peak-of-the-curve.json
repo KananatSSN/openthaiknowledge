@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "เทคโนโลยีทางดีเอ็นเอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.find_the_peak_of_the_curve.procedure",
+      "kind": "procedure",
+      "title": "เอนไซม์ทนความร้อนกับพีซีอาร์",
+      "statement": "พีซีอาร์ใช้ดีเอ็นเอพอลิเมอเรสจากแบคทีเรียในน้ำพุร้อน ซึ่งทำงานดีที่สุดประมาณ 72 องศาเซลเซียสและทนการต้มแยกสายได้",
+      "steps": [
+        "หายอดกราฟ",
+        "อ่านอุณหภูมิ",
+        "เทียบกับงานที่ใช้"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 50
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q50"
+      ],
+      "note": "Curves are schematic; real heat-loving polymerases also stand short spells at 95 degrees."
+    }
+  ]
+}

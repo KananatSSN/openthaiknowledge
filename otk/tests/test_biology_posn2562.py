@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import renal_diagrams as renal
+from otk.sets._support import codex_diagrams as codex
 from otk.sets._support import axon_diagrams as axon
 from otk.sets._support import spawn_diagrams as spawn
 from otk.sets._support import orchard_diagrams as orchard
@@ -19,7 +21,7 @@ from otk.sets._support import glycan_diagrams as glycan
 from otk.sets._support import lysosome_diagrams as lysosome
 from otk.sets.biology.olympiad import posn2562 as sets
 
-NUMBERS = tuple(range(1, 41))
+NUMBERS = tuple(range(1, 51))
 FAMILIES = (lysosome.ROUTE_PLATES, lysosome.COAT_PLATES, lysosome.STAGE_PANELS,
             lysosome.CHAIN_PLATES, lysosome.JOB_PANELS, glycan.FATE_PANELS,
             glycan.CHROMATID_PANELS, glycan.CHAIN_PANELS, glycan.BEAKER_PANELS,
@@ -35,7 +37,11 @@ FAMILIES = (lysosome.ROUTE_PLATES, lysosome.COAT_PLATES, lysosome.STAGE_PANELS,
             axon.CHAIN_ROUTE_PANELS, axon.AXON_PANELS, axon.GAP_PANELS,
             axon.CORD_PANELS, axon.SENSE_PANELS, axon.DARK_PANELS,
             spawn.EAR_PLATES, spawn.GENOME_PANELS, spawn.FLASK_PANELS,
-            spawn.MUSHROOM_PLATES)
+            spawn.MUSHROOM_PLATES,
+            renal.PARTICLE_PANELS, renal.DUCT_PANELS, renal.BLOOD_PANELS,
+            renal.SALT_PLATES, codex.CYCLE_PLATES, codex.YOUNG_PANELS,
+            codex.SKIN_KIND_PANELS, codex.CODON_PLATES, codex.COPIER_PANELS,
+            codex.HEAT_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.ROUTE_STEMS, 2: sets.COAT_STEMS, 3: sets.CARRIER_STEMS,
@@ -53,7 +59,11 @@ PANEL_STEMS = {1: sets.ROUTE_STEMS, 2: sets.COAT_STEMS, 3: sets.CARRIER_STEMS,
                31: sets.CHAIN_ROUTE_STEMS, 32: sets.AXON_STEMS, 33: sets.GAP_STEMS,
                34: sets.CORD_STEMS, 35: sets.SENSE_STEMS, 36: sets.DARK_STEMS,
                37: sets.EAR_PART_STEMS, 38: sets.GENOME_STEMS, 39: sets.FLASK_STEMS,
-               40: sets.MUSHROOM_STEMS}
+               40: sets.MUSHROOM_STEMS,
+               41: sets.CYCLE_STEMS, 42: sets.PARTICLE_STEMS, 43: sets.DUCT_STEMS,
+               44: sets.BLOOD_STEMS, 45: sets.YOUNG_STEMS, 46: sets.SKIN_KIND_STEMS,
+               47: sets.SALT_STEMS, 48: sets.WHEEL_STEMS, 49: sets.COPIER_STEMS,
+               50: sets.HEAT_STEMS}
 
 
 def solver(n):
@@ -244,3 +254,36 @@ def test_the_axon_and_spawn_plates_draw_what_the_solvers_say():
     assert solver(38).FACTS == spawn.GENOMES
     assert solver(39).FACTS == spawn.FLASKS
     assert solver(40).FACTS == spawn.MUSHROOM
+    assert shown(41) == "meiosis"  # ข
+    assert shown(42) == "minus"  # ง
+    assert shown(43) == "thirsty"  # ก
+    assert shown(44) == "slow_breath"  # ข
+    assert shown(45) == "trochophore"  # ค
+    assert shown(46) == "lizard"  # ค, ง
+    assert shown(47) == "adrenal"  # ค
+    assert shown(48) == "start"  # ก
+    assert shown(49) == "rna_maker"  # ค
+    assert shown(50) == "spring"  # ข
+    assert solver(41).paper() == ["ข"]
+    assert solver(42).paper() == ["ง"]
+    assert solver(43).paper() == ["ก"]
+    assert solver(44).paper() == ["ข"]
+    assert solver(45).paper() == ["ค"]
+    assert solver(46).paper() == ["ค", "ง"]
+    assert solver(47).paper() == ["ค"]
+    assert solver(48).paper() == ["ก"]
+    assert solver(49).paper() == ["ค"]
+    assert solver(50).paper() == ["ข"]
+
+
+def test_the_renal_and_codex_plates_draw_what_the_solvers_say():
+    assert solver(41).FACTS == codex.CYCLE
+    assert solver(42).FACTS == renal.PARTICLES
+    assert solver(43).FACTS == renal.DUCTS
+    assert solver(44).FACTS == renal.BLOODS
+    assert solver(45).FACTS == codex.YOUNG
+    assert solver(46).FACTS == codex.SKINS
+    assert solver(47).FACTS == renal.CHAIN_ORGANS
+    assert solver(48).FACTS == codex.CODONS
+    assert solver(49).FACTS == codex.COPIERS
+    assert solver(50).FACTS == codex.HEATS

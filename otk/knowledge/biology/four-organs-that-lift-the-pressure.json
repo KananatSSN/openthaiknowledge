@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบขับถ่าย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.four_organs_that_lift_the_pressure.procedure",
+      "kind": "procedure",
+      "title": "การปรับความดันเลือดด้วยโซเดียม",
+      "statement": "เมื่อความดันเลือดต่ำ ไตหลั่งเรนิน ทำให้เกิดแองจิโอเทนซินซึ่งทำให้หลอดเลือดหดตัว และกระตุ้นต่อมหมวกไตให้หลั่งแอลโดสเตอโรนเพื่อเก็บโซเดียมและน้ำ",
+      "steps": [
+        "หาไต",
+        "ตามเรนิน",
+        "ตามแองจิโอเทนซิน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 47
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q47"
+      ],
+      "note": "The enzyme step in the lungs is left out."
+    }
+  ]
+}

@@ -29,11 +29,18 @@ from otk.sets._support.axon_diagrams import (
 from otk.sets._support.spawn_diagrams import (
     EAR_PLATES, FLASK_PANELS, GENOME_PANELS, MUSHROOM_PLATES,
 )
+from otk.sets._support.renal_diagrams import (
+    BLOOD_PANELS, DUCT_PANELS, PARTICLE_PANELS, SALT_PLATES,
+)
+from otk.sets._support.codex_diagrams import (
+    CODON_PLATES, COPIER_PANELS, CYCLE_PLATES, HEAT_PANELS, SKIN_KIND_PANELS, YOUNG_PANELS,
+)
 from otk.sheets.posn2562_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
     q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
     q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
+    q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -836,3 +843,193 @@ class MushroomParts(_Base):
             40, MUSHROOM_STEMS[case], spec, q40.solve(case=case, parts=spec.parts),
             "สปอร์ร่วงจากครีบใต้หมวก เส้นใยใต้ดินดูดซึมอาหาร",
             "อาณาจักรฟังไจ", "ภาพเห็ดเหนือดินและใต้ดิน มีหมายเลข 1 ถึง 4")
+
+
+CYCLE_STEMS = {
+    "meiosis": "ภาพแสดงวัฏจักรชีวิตของเฟิน หมายเลขใดเกิดการแบ่งเซลล์แบบไมโอซิส",
+    "gametes": "ภาพแสดงวัฏจักรชีวิตของเฟิน หมายเลขใดคือการสร้างเซลล์สืบพันธุ์",
+    "join": "ภาพแสดงวัฏจักรชีวิตของเฟิน หมายเลขใดคือการปฏิสนธิ",
+    "spore": "ภาพแสดงวัฏจักรชีวิตของเฟิน หมายเลขใดคือการเจริญของสปอร์เป็นแกมีโทไฟต์",
+}
+
+
+@question_type("biology.posn2562_q41", display_name={"th": "วัฏจักรชีวิตแบบสลับ"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class PlantLifeWheel(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CYCLE_PLATES), rng.choice(tuple(CYCLE_STEMS))
+        return _numbered(
+            41, CYCLE_STEMS[case], spec, q41.solve(case=case, parts=spec.parts),
+            "แถบบนมีโครโมโซมสองชุด แถบล่างมีชุดเดียว ดูว่าลูกศรใดข้ามแถบ",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพวัฏจักรชีวิตของเฟิน มีหมายเลข 1 ถึง 4")
+
+
+PARTICLE_STEMS = {
+    "minus": "ภาพแสดงการกรองอนุภาคสี่ชนิดที่โกลเมอรูลัส แต่ละภาพเริ่มด้วยอนุภาค 10 อนุภาค ภาพใดตรงกับแอลบูมินซึ่งมีประจุลบ",
+    "small": "ภาพแสดงการกรองอนุภาคสี่ชนิดที่โกลเมอรูลัส แต่ละภาพเริ่มด้วยอนุภาค 10 อนุภาค ภาพใดตรงกับกลูโคสหรือโซเดียมไอออน",
+    "plus": "ภาพแสดงการกรองอนุภาคสี่ชนิดที่โกลเมอรูลัส แต่ละภาพเริ่มด้วยอนุภาค 10 อนุภาค ภาพใดประจุของอนุภาคช่วยให้ผ่านได้มากขึ้น",
+    "plain": "ภาพแสดงการกรองอนุภาคสี่ชนิดที่โกลเมอรูลัส แต่ละภาพเริ่มด้วยอนุภาค 10 อนุภาค ภาพใดเป็นอนุภาคใหญ่ที่ไม่มีประจุ",
+}
+
+
+@question_type("biology.posn2562_q42", display_name={"th": "การกรองที่โกลเมอรูลัส"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบขับถ่าย")
+class SieveInTheKidney(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PARTICLE_PANELS), rng.choice(tuple(PARTICLE_STEMS))
+        return _panel(
+            42, PARTICLE_STEMS[case], spec, q42.solve(case=case, parts=spec.parts),
+            "ผนังกรองมีประจุลบ จึงผลักประจุลบและดึงดูดประจุบวก",
+            "ระบบขับถ่าย", "ภาพการกรองอนุภาคสี่ภาพ A ถึง D")
+
+
+DUCT_STEMS = {
+    "thirsty": "ภาพแสดงเซลล์ผนังท่อรวมสี่แบบ ภาพใดดูดน้ำกลับได้มากและได้ปัสสาวะเข้มข้น",
+    "full": "ภาพแสดงเซลล์ผนังท่อรวมสี่แบบ ภาพใดคือคนที่เพิ่งดื่มน้ำมากจนไม่มีฮอร์โมนแอนติไดยูเรติก",
+    "deaf": "ภาพแสดงเซลล์ผนังท่อรวมสี่แบบ ภาพใดคือเบาจืดที่เกิดจากตัวรับฮอร์โมนเสีย",
+    "washed": "ภาพแสดงเซลล์ผนังท่อรวมสี่แบบ ภาพใดมีช่องน้ำที่ผิวเซลล์ แต่น้ำไม่ถูกดูดกลับเพราะเนื้อไตไม่เค็ม",
+}
+
+
+@question_type("biology.posn2562_q43", display_name={"th": "ฮอร์โมนแอนติไดยูเรติกกับท่อรวม"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบขับถ่าย")
+class PoresInTheDuctWall(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(DUCT_PANELS), rng.choice(tuple(DUCT_STEMS))
+        return _panel(
+            43, DUCT_STEMS[case], spec, q43.solve(case=case, parts=spec.parts),
+            "ดูว่ามีฮอร์โมนหรือไม่ ช่องน้ำอยู่ที่ผิวเซลล์หรือไม่ และเนื้อเยื่อรอบท่อเค็มหรือไม่",
+            "ระบบขับถ่าย", "ภาพเซลล์ท่อรวมสี่ภาพ A ถึง D")
+
+
+BLOOD_STEMS = {
+    "slow_breath": "ภาพแสดงเลือดของคนสี่คนบนตาชั่ง ค่าปกติคือ CO2 40 mmHg, HCO3- 24 mmol/L และ pH 7.40 ภาพใดคือภาวะเลือดเป็นกรดเพราะหายใจช้าเกินไป",
+    "acid_made": "ภาพแสดงเลือดของคนสี่คนบนตาชั่ง ค่าปกติคือ CO2 40 mmHg, HCO3- 24 mmol/L และ pH 7.40 ภาพใดคือภาวะเลือดเป็นกรดเพราะไตขับกรดไม่ได้",
+    "fast_breath": "ภาพแสดงเลือดของคนสี่คนบนตาชั่ง ค่าปกติคือ CO2 40 mmHg, HCO3- 24 mmol/L และ pH 7.40 ภาพใดคือภาวะเลือดเป็นเบสเพราะหายใจเร็วเกินไป",
+    "acid_lost": "ภาพแสดงเลือดของคนสี่คนบนตาชั่ง ค่าปกติคือ CO2 40 mmHg, HCO3- 24 mmol/L และ pH 7.40 ภาพใดคือภาวะเลือดเป็นเบสเพราะอาเจียนจนเสียกรด",
+}
+
+
+@question_type("biology.posn2562_q44", display_name={"th": "สมดุลกรดเบสของเลือด"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบขับถ่าย")
+class AcidBaseScales(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BLOOD_PANELS), rng.choice(tuple(BLOOD_STEMS))
+        return _panel(
+            44, BLOOD_STEMS[case], spec, q44.solve(case=case, parts=spec.parts),
+            "ดูก่อนว่า pH ต่ำหรือสูงกว่า 7.40 แล้วดูว่า CO2 หรือ HCO3- ผิดจากปกติ",
+            "ระบบขับถ่าย", "ภาพตาชั่งสี่ภาพ A ถึง D")
+
+
+YOUNG_STEMS = {
+    "trochophore": "ภาพแสดงตัวอ่อนของสัตว์สี่ไฟลัม ภาพใดคือโทรโคฟอร์ซึ่งพบทั้งในมอลลัสก์และแอนเนลิด",
+    "nauplius": "ภาพแสดงตัวอ่อนของสัตว์สี่ไฟลัม ภาพใดคือตัวอ่อนของสัตว์ที่ลอกคราบ",
+    "pluteus": "ภาพแสดงตัวอ่อนของสัตว์สี่ไฟลัม ภาพใดคือตัวอ่อนของเม่นทะเลซึ่งเป็นดิวเทอโรสโตม",
+    "planula": "ภาพแสดงตัวอ่อนของสัตว์สี่ไฟลัม ภาพใดคือพลานูลาของไนดาเรีย",
+}
+
+
+@question_type("biology.posn2562_q45", display_name={"th": "ตัวอ่อนของสัตว์ต่างไฟลัม"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class YoungOfFourPhyla(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(YOUNG_PANELS), rng.choice(tuple(YOUNG_STEMS))
+        return _panel(
+            45, YOUNG_STEMS[case], spec, q45.solve(case=case, parts=spec.parts),
+            "มองหาแถบขนรอบกลางลำตัว ขาเป็นข้อ แขนยาว หรือขนทั่วตัว",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพตัวอ่อนสัตว์สี่ภาพ A ถึง D")
+
+
+SKIN_KIND_STEMS = {
+    "lizard": "ภาพแสดงผิวหนังตัดขวางของสัตว์มีกระดูกสันหลังสี่กลุ่ม ภาพใดคือผิวหนังของสัตว์เลื้อยคลาน",
+    "frog": "ภาพแสดงผิวหนังตัดขวางของสัตว์มีกระดูกสันหลังสี่กลุ่ม ภาพใดคือผิวหนังที่ใช้แลกเปลี่ยนแก๊สได้",
+    "bird": "ภาพแสดงผิวหนังตัดขวางของสัตว์มีกระดูกสันหลังสี่กลุ่ม ภาพใดคือผิวหนังของสัตว์ปีก",
+    "mammal": "ภาพแสดงผิวหนังตัดขวางของสัตว์มีกระดูกสันหลังสี่กลุ่ม ภาพใดคือผิวหนังของสัตว์เลี้ยงลูกด้วยน้ำนม",
+}
+
+
+@question_type("biology.posn2562_q46", display_name={"th": "ผิวหนังของสัตว์มีกระดูกสันหลัง"},
+               level=LEVEL, subject=SUBJECT, topic="ความหลากหลายของสิ่งมีชีวิต")
+class FourAnimalSkins(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SKIN_KIND_PANELS), rng.choice(tuple(SKIN_KIND_STEMS))
+        return _panel(
+            46, SKIN_KIND_STEMS[case], spec, q46.solve(case=case, parts=spec.parts),
+            "ดูสิ่งที่งอกจากผิวและต่อมที่อยู่ใต้ผิว",
+            "ความหลากหลายของสิ่งมีชีวิต", "ภาพผิวหนังตัดขวางสี่ภาพ A ถึง D")
+
+
+SALT_STEMS = {
+    "adrenal": "ภาพแสดงการปรับตัวของร่างกายเมื่อความดันเลือดต่ำ หมายเลขใดหลั่งแอลโดสเตอโรนเพื่อเก็บโซเดียม",
+    "kidney": "ภาพแสดงการปรับตัวของร่างกายเมื่อความดันเลือดต่ำ หมายเลขใดหลั่งเรนิน",
+    "liver": "ภาพแสดงการปรับตัวของร่างกายเมื่อความดันเลือดต่ำ หมายเลขใดสร้างแองจิโอเทนซิโนเจน",
+    "vessel": "ภาพแสดงการปรับตัวของร่างกายเมื่อความดันเลือดต่ำ หมายเลขใดหดตัวเมื่อได้รับแองจิโอเทนซิน",
+}
+
+
+@question_type("biology.posn2562_q47", display_name={"th": "การปรับความดันเลือดด้วยโซเดียม"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบขับถ่าย")
+class SaltSavingChain(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SALT_PLATES), rng.choice(tuple(SALT_STEMS))
+        return _numbered(
+            47, SALT_STEMS[case], spec, q47.solve(case=case, parts=spec.parts),
+            "เริ่มจากไตที่หลั่งเรนิน แล้วตามลูกศรไปต่อมหมวกไตและหลอดเลือด",
+            "ระบบขับถ่าย", "ภาพตับ ไต ต่อมหมวกไต และหลอดเลือด มีหมายเลข 1 ถึง 4")
+
+
+WHEEL_STEMS = {
+    "start": "ภาพแสดงวงล้อรหัสพันธุกรรม อ่านรหัสบน mRNA จากวงในออกไปวงนอก หมายเลขใดตรงกับรหัสเริ่มต้น AUG",
+    "stop": "ภาพแสดงวงล้อรหัสพันธุกรรม อ่านรหัสบน mRNA จากวงในออกไปวงนอก หมายเลขใดเป็นรหัสที่ไม่กำหนดกรดอะมิโน",
+    "single": "ภาพแสดงวงล้อรหัสพันธุกรรม อ่านรหัสบน mRNA จากวงในออกไปวงนอก หมายเลขใดตรงกับรหัส UGG",
+    "four": "ภาพแสดงวงล้อรหัสพันธุกรรม อ่านรหัสบน mRNA จากวงในออกไปวงนอก หมายเลขใดคือกรดอะมิโนที่มีรหัสขึ้นต้นด้วย GG ทั้งสี่รหัส",
+}
+
+
+@question_type("biology.posn2562_q48", display_name={"th": "รหัสพันธุกรรม"},
+               level=LEVEL, subject=SUBJECT, topic="สารพันธุกรรม")
+class CodonWheel(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CODON_PLATES), rng.choice(tuple(WHEEL_STEMS))
+        return _numbered(
+            48, WHEEL_STEMS[case], spec, q48.solve(case=case, parts=spec.parts),
+            "เริ่มที่ตัวอักษรวงในสุด แล้วขยับออกทีละวง",
+            "สารพันธุกรรม", "ภาพวงล้อรหัสพันธุกรรม มีหมายเลข 1 ถึง 4")
+
+
+COPIER_STEMS = {
+    "rna_maker": "ภาพแสดงเอนไซม์สี่ชนิดที่สร้างสายใหม่จากแม่แบบ ภาพใดคือการถอดรหัส",
+    "dna_maker": "ภาพแสดงเอนไซม์สี่ชนิดที่สร้างสายใหม่จากแม่แบบ ภาพใดคือการจำลองดีเอ็นเอ",
+    "back_copier": "ภาพแสดงเอนไซม์สี่ชนิดที่สร้างสายใหม่จากแม่แบบ ภาพใดคือการทำงานของรีเวิร์สทรานสคริปเทส",
+    "rna_copier": "ภาพแสดงเอนไซม์สี่ชนิดที่สร้างสายใหม่จากแม่แบบ ภาพใดพบในไวรัสที่จำลองอาร์เอ็นเอจากอาร์เอ็นเอ",
+}
+
+
+@question_type("biology.posn2562_q49", display_name={"th": "เอนไซม์สร้างสายพอลินิวคลีโอไทด์"},
+               level=LEVEL, subject=SUBJECT, topic="สารพันธุกรรม")
+class FourCopyingEnzymes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(COPIER_PANELS), rng.choice(tuple(COPIER_STEMS))
+        return _panel(
+            49, COPIER_STEMS[case], spec, q49.solve(case=case, parts=spec.parts),
+            "ดูสีของแม่แบบและสีของสายใหม่ แล้วดูว่ามีไพรเมอร์หรือไม่",
+            "สารพันธุกรรม", "ภาพเอนไซม์สี่ภาพ A ถึง D")
+
+
+HEAT_STEMS = {
+    "spring": "ภาพแสดงอัตราการทำงานของเอนไซม์สี่ชนิด ที่อุณหภูมิต่างกัน ภาพใดเหมาะกับดีเอ็นเอพอลิเมอเรสที่ใช้ทำพีซีอาร์",
+    "human": "ภาพแสดงอัตราการทำงานของเอนไซม์สี่ชนิด ที่อุณหภูมิต่างกัน ภาพใดคือเอนไซม์ในร่างกายคน",
+    "polar": "ภาพแสดงอัตราการทำงานของเอนไซม์สี่ชนิด ที่อุณหภูมิต่างกัน ภาพใดคือเอนไซม์ของแบคทีเรียในทะเลขั้วโลก",
+    "compost": "ภาพแสดงอัตราการทำงานของเอนไซม์สี่ชนิด ที่อุณหภูมิต่างกัน ภาพใดคือเอนไซม์ที่ทำงานได้ดีที่สุดที่ 55 องศาเซลเซียส",
+}
+
+
+@question_type("biology.posn2562_q50", display_name={"th": "เอนไซม์ทนความร้อนกับพีซีอาร์"},
+               level=LEVEL, subject=SUBJECT, topic="เทคโนโลยีทางดีเอ็นเอ")
+class BestHeatOfFourEnzymes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(HEAT_PANELS), rng.choice(tuple(HEAT_STEMS))
+        return _panel(
+            50, HEAT_STEMS[case], spec, q50.solve(case=case, parts=spec.parts),
+            "อ่านอุณหภูมิที่ยอดของกราฟ พีซีอาร์ต่อสายที่ประมาณ 72 องศาเซลเซียส",
+            "เทคโนโลยีทางดีเอ็นเอ", "ภาพกราฟเอนไซม์กับอุณหภูมิสี่ภาพ A ถึง D")

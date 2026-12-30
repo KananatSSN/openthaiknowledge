@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.template_product_primer.procedure",
+      "kind": "procedure",
+      "title": "เอนไซม์สร้างสายพอลินิวคลีโอไทด์",
+      "statement": "อาร์เอ็นเอพอลิเมอเรสสร้างอาร์เอ็นเอจากแม่แบบดีเอ็นเอสายเดียวโดยไม่ต้องใช้ไพรเมอร์ ส่วนดีเอ็นเอพอลิเมอเรสต้องใช้ไพรเมอร์",
+      "steps": [
+        "ดูแม่แบบ",
+        "ดูสายใหม่",
+        "ดูไพรเมอร์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 49
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q49"
+      ],
+      "note": "A few viral RNA copiers do use a primer; most start afresh."
+    }
+  ]
+}

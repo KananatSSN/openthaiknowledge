@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ความหลากหลายของสิ่งมีชีวิต",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.slime_scales_feathers_or_hair.procedure",
+      "kind": "procedure",
+      "title": "ผิวหนังของสัตว์มีกระดูกสันหลัง",
+      "statement": "สัตว์สะเทินน้ำสะเทินบกมีผิวเปียกและต่อมเมือก สัตว์เลื้อยคลานมีเกล็ดเคราทิน นกมีขนนก สัตว์เลี้ยงลูกด้วยน้ำนมมีเส้นขนและต่อมเหงื่อ",
+      "steps": [
+        "ดูผิวด้านนอก",
+        "ดูต่อมใต้ผิว",
+        "บอกกลุ่มสัตว์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 46
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q46"
+      ],
+      "note": "Choices ค and ง of the paper are both false; ง was probably the one meant."
+    }
+  ]
+}

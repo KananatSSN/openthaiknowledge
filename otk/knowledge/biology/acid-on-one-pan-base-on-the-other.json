@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบขับถ่าย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.acid_on_one_pan_base_on_the_other.procedure",
+      "kind": "procedure",
+      "title": "สมดุลกรดเบสของเลือด",
+      "statement": "ระบบไฮโดรเจนคาร์บอเนตเป็นบัฟเฟอร์หลักของน้ำนอกเซลล์ ปอดปรับ CO2 และไตปรับ HCO3- ค่า pH ขึ้นกับอัตราส่วนของทั้งสอง",
+      "steps": [
+        "อ่าน pH",
+        "หาค่าที่ผิดปกติ",
+        "บอกว่าต้นเหตุอยู่ที่ปอดหรือไม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 44
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q44"
+      ],
+      "note": "Each case is shown before the body has made up for it."
+    }
+  ]
+}

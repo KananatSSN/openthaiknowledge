@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบขับถ่าย",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.hormone_channel_and_salt.procedure",
+      "kind": "procedure",
+      "title": "ฮอร์โมนแอนติไดยูเรติกกับท่อรวม",
+      "statement": "ฮอร์โมนแอนติไดยูเรติกหลั่งจากต่อมใต้สมองส่วนหลัง จับตัวรับที่ท่อรวม ทำให้ช่องน้ำมาอยู่ที่ผิวเซลล์ น้ำจึงไหลไปยังเนื้อไตที่เค็มกว่า",
+      "steps": [
+        "หาฮอร์โมน",
+        "หาช่องน้ำ",
+        "ดูความเค็มรอบท่อ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 43
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q43"
+      ],
+      "note": "Channels on the blood side, always open, are left out."
+    }
+  ]
+}

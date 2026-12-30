@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.read_the_wheel_from_the_middle.procedure",
+      "kind": "procedure",
+      "title": "รหัสพันธุกรรม",
+      "statement": "รหัสพันธุกรรมมี 64 รหัส กำหนดกรดอะมิโน 61 รหัส อีก 3 รหัสเป็นรหัสหยุด AUG เป็นรหัสเริ่มต้นและกำหนดเมไทโอนีน",
+      "steps": [
+        "อ่านตัวแรกที่วงใน",
+        "อ่านตัวที่สองและสาม",
+        "ดูชื่อที่วงนอก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 48
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q48"
+      ],
+      "note": "The wheel shows the standard code; a few genomes differ."
+    }
+  ]
+}

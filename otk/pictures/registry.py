@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import renal_diagrams as renal
+from otk.sets._support import codex_diagrams as codex
 from otk.sets._support import axon_diagrams as axon
 from otk.sets._support import spawn_diagrams as spawn
 from otk.sets._support import orchard_diagrams as orchard
@@ -1107,6 +1109,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (spawn.GENOME_PANELS, "spawn_pictures:make_dna_of_four_kinds"),
     (spawn.FLASK_PANELS, "spawn_pictures:make_broth_with_and_without_cells"),
     (spawn.MUSHROOM_PLATES, "spawn_pictures:make_mushroom_parts"),
+    # the kidney's sieve, duct pores, acid and base, and saving salt: renal_pictures.py
+    (renal.PARTICLE_PANELS, "renal_pictures:make_sieve_in_the_kidney"),
+    (renal.DUCT_PANELS, "renal_pictures:make_pores_in_the_duct_wall"),
+    (renal.BLOOD_PANELS, "renal_pictures:make_acid_base_scales"),
+    (renal.SALT_PLATES, "renal_pictures:make_salt_saving_chain"),
+    # a plant's life wheel, larvae, skins, the codon wheel, copying enzymes and heat: codex_pictures.py
+    (codex.CYCLE_PLATES, "codex_pictures:make_plant_life_wheel"),
+    (codex.YOUNG_PANELS, "codex_pictures:make_young_of_four_phyla"),
+    (codex.SKIN_KIND_PANELS, "codex_pictures:make_four_animal_skins"),
+    (codex.CODON_PLATES, "codex_pictures:make_codon_wheel"),
+    (codex.COPIER_PANELS, "codex_pictures:make_four_copying_enzymes"),
+    (codex.HEAT_PANELS, "codex_pictures:make_best_heat_of_four_enzymes"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each
