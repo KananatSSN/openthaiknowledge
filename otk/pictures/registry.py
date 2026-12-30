@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import carpel_diagrams as carpel
+from otk.sets._support import waterweed_diagrams as waterweed
 from otk.sets._support import zoospore_diagrams as zoospore
 from otk.sets._support import conifer_diagrams as conifer
 from otk.sets._support import oxalate_diagrams as oxalate
@@ -1261,6 +1263,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (conifer.TREE_PLATES, "conifer_pictures:make_animal_tree_with_numbers"),
     (conifer.TWIG_PLATES, "conifer_pictures:make_twig_cut_lengthways"),
     (conifer.ORGAN_PANELS, "conifer_pictures:make_stems_and_roots_cut_across"),
+    # POSN 2561 biology Q51-Q55: carpel_pictures.py
+    (carpel.CYCLE_PLATES, "carpel_pictures:make_round_the_plant_life_cycle"),
+    (carpel.OVULE_PLATES, "carpel_pictures:make_ovule_as_the_tube_arrives"),
+    (carpel.FRUIT_PANELS, "carpel_pictures:make_from_flower_to_four_fruits"),
+    (carpel.HORMONE_PANELS, "carpel_pictures:make_plain_and_treated_plants"),
+    (carpel.MOVE_PANELS, "carpel_pictures:make_what_makes_plants_move"),
+    # POSN 2561 biology Q56-Q60: waterweed_pictures.py
+    (waterweed.LAMP_PANELS, "waterweed_pictures:make_one_leaf_under_four_lamps"),
+    (waterweed.TRADE_PLATES, "waterweed_pictures:make_what_a_leaf_takes_and_gives"),
+    (waterweed.FIELD_PANELS, "waterweed_pictures:make_which_plant_works_hardest"),
+    (waterweed.JAR_PANELS, "waterweed_pictures:make_counting_waterweed_bubbles"),
+    (waterweed.PIPE_PLATES, "waterweed_pictures:make_living_and_dead_pipe_cells"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์ด้วยแสง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.sugar_and_oxygen_go_out.procedure",
+      "kind": "procedure",
+      "title": "สารที่เข้าและออกจากใบ",
+      "statement": "การสังเคราะห์ด้วยแสงใช้คาร์บอนไดออกไซด์และน้ำ ได้น้ำตาลและออกซิเจน",
+      "steps": [
+        "ดูทิศลูกศร",
+        "อ่านโมเลกุล",
+        "แยกสิ่งที่ใช้กับสิ่งที่ได้"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 57
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q57"
+      ],
+      "note": "ค is arguable, since the full equation also makes some water. Water vapour leaving the pore is not drawn."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การลำเลียงของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.water_pipes_are_dead_sugar_pipes_live.procedure",
+      "kind": "procedure",
+      "title": "เซลล์ของเนื้อเยื่อลำเลียง",
+      "statement": "เซลล์ที่ลำเลียงน้ำตายแล้วจึงไม่มีไมโทคอนเดรีย เซลล์ที่ลำเลียงอาหารยังมีชีวิต แต่เนื้อเยื่อทั้งสองมีเซลล์หลายชนิดปนกัน",
+      "steps": [
+        "หานิวเคลียส",
+        "หาไมโทคอนเดรีย",
+        "ดูสิ่งที่ลำเลียง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 60
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q60"
+      ],
+      "note": "Cells are shortened; real vessels are much longer."
+    }
+  ]
+}

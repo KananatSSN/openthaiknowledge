@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.one_flower_ten_ovaries.procedure",
+      "kind": "procedure",
+      "title": "ชนิดของผล",
+      "statement": "ผลกลุ่มเกิดจากดอกหนึ่งดอกที่มีหลายรังไข่ ผลรวมเกิดจากหลายดอก ผลเดี่ยวเกิดจากดอกหนึ่งดอกที่มีหนึ่งรังไข่",
+      "steps": [
+        "นับดอก",
+        "นับรังไข่ต่อดอก",
+        "บอกชนิดของผล"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 53
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q53"
+      ],
+      "note": "Only some of the flowers of the multiple fruit are drawn."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การตอบสนองของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.tendrils_feel_their_way.procedure",
+      "kind": "procedure",
+      "title": "การเคลื่อนไหวของพืช",
+      "statement": "มือเกาะของกะทกรกพันหลักเพราะการสัมผัส กาบหอยแครงหุบเพราะการสัมผัส ยอดเอนหาแสง และรากงอลงตามแรงโน้มถ่วง",
+      "steps": [
+        "หาสิ่งเร้า",
+        "ดูทิศการเคลื่อนไหว",
+        "แยกการเจริญกับการหุบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 55
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q55"
+      ],
+      "note": "Winding is slow growth on one side; the trap closes in under a second."
+    }
+  ]
+}

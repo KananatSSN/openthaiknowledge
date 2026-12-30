@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การตอบสนองของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.side_buds_wake_and_leaves_stay_green.procedure",
+      "kind": "procedure",
+      "title": "ผลของฮอร์โมนพืช",
+      "statement": "ไซโทไคนินกระตุ้นการแบ่งเซลล์ ทำให้ตาข้างแตกและชะลอการเหลืองของใบ",
+      "steps": [
+        "เทียบสองต้น",
+        "หาสิ่งที่เปลี่ยน",
+        "จับคู่กับฮอร์โมน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 54
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q54"
+      ],
+      "note": "Each hormone has other effects that are not drawn."
+    }
+  ]
+}

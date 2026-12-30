@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์ด้วยแสง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.more_light_more_bubbles.procedure",
+      "kind": "procedure",
+      "title": "ความเข้มแสงกับฟองแก๊ส",
+      "statement": "เมื่อความเข้มแสงเพิ่มขึ้น สาหร่ายสังเคราะห์ด้วยแสงเร็วขึ้น ฟองออกซิเจนจึงออกมากขึ้น",
+      "steps": [
+        "ดูระยะหลอดไฟ",
+        "ดูสารที่เติม",
+        "เทียบจำนวนฟอง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 59
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q59"
+      ],
+      "note": "Warmth in the sun also helps a little; the paper asks for the main cause."
+    }
+  ]
+}

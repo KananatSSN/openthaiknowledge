@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import carpel_diagrams as carpel
+from otk.sets._support import waterweed_diagrams as waterweed
 from otk.sets._support import zoospore_diagrams as zoospore
 from otk.sets._support import conifer_diagrams as conifer
 from otk.sets._support import oxalate_diagrams as oxalate
@@ -21,7 +23,7 @@ from otk.sets._support import cilium_diagrams as cilium
 from otk.sets._support import refuel_diagrams as refuel
 from otk.sets.biology.olympiad import posn2561 as sets
 
-NUMBERS = tuple(range(1, 51))
+NUMBERS = tuple(range(1, 61))
 FAMILIES = (cilium.AIRWAY_PLATES, cilium.EVENT_PANELS, cilium.PILE_PANELS,
             cilium.POLLEN_PANELS, cilium.LINE_PLATES, refuel.FUEL_PLATES,
             refuel.STEP_PANELS, refuel.ROAD_PLATES, refuel.BLOCK_PANELS,
@@ -41,7 +43,11 @@ FAMILIES = (cilium.AIRWAY_PLATES, cilium.EVENT_PANELS, cilium.PILE_PANELS,
             zoospore.CELL_PANELS, zoospore.HOME_PANELS, zoospore.SPORE_PANELS,
             zoospore.SLICE_PANELS, zoospore.ANIMAL_PANELS, conifer.PLANT_PANELS,
             conifer.KEY_PLATES, conifer.TREE_PLATES, conifer.TWIG_PLATES,
-            conifer.ORGAN_PANELS)
+            conifer.ORGAN_PANELS,
+            carpel.CYCLE_PLATES, carpel.OVULE_PLATES, carpel.FRUIT_PANELS,
+            carpel.HORMONE_PANELS, carpel.MOVE_PANELS, waterweed.LAMP_PANELS,
+            waterweed.TRADE_PLATES, waterweed.FIELD_PANELS, waterweed.JAR_PANELS,
+            waterweed.PIPE_PLATES)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.AIRWAY_STEMS, 2: sets.EVENT_STEMS, 3: sets.FUEL_STEMS,
@@ -63,7 +69,11 @@ PANEL_STEMS = {1: sets.AIRWAY_STEMS, 2: sets.EVENT_STEMS, 3: sets.FUEL_STEMS,
                41: sets.CELL_STEMS, 42: sets.HOME_STEMS, 43: sets.SPORE_STEMS,
                44: sets.PLANT_STEMS, 45: sets.PATH_STEMS, 46: sets.SLICE_STEMS,
                47: sets.ANIMAL_STEMS, 48: sets.TREE_STEMS, 49: sets.TWIG_STEMS,
-               50: sets.ORGAN_STEMS}
+               50: sets.ORGAN_STEMS,
+               51: sets.CYCLE_STEMS, 52: sets.OVULE_STEMS, 53: sets.FRUIT_STEMS,
+               54: sets.HORMONE_STEMS, 55: sets.MOVE_STEMS, 56: sets.LAMP_STEMS,
+               57: sets.TRADE_STEMS, 58: sets.FIELD_STEMS, 59: sets.JAR_STEMS,
+               60: sets.PIPE_STEMS}
 
 
 def solver(n):
@@ -287,3 +297,36 @@ def test_the_zoospore_and_conifer_plates_draw_what_the_solvers_say():
     assert solver(48).FACTS == conifer.TREE
     assert solver(49).FACTS == conifer.TWIG
     assert solver(50).FACTS == conifer.ORGANS
+    assert shown(51) == "join"  # ง
+    assert shown(52) == "egg"  # ค
+    assert shown(53) == "aggregate"  # ข
+    assert shown(54) == "cytokinin"  # ค
+    assert shown(55) == "tendril"  # ข
+    assert shown(56) == "green"  # ค
+    assert shown(57) == "gas_in"  # ข
+    assert shown(58) == "drip"  # ข
+    assert shown(59) == "near"  # ง
+    assert shown(60) == "vessel"  # ค
+    assert solver(51).paper() == ["ง"]
+    assert solver(52).paper() == ["ค"]
+    assert solver(53).paper() == ["ข"]
+    assert solver(54).paper() == ["ค"]
+    assert solver(55).paper() == ["ข"]
+    assert solver(56).paper() == ["ค"]
+    assert solver(57).paper() == ["ข"]
+    assert solver(58).paper() == ["ข"]
+    assert solver(59).paper() == ["ง"]
+    assert solver(60).paper() == ["ค"]
+
+
+def test_the_carpel_and_waterweed_plates_draw_what_the_solvers_say():
+    assert solver(51).FACTS == carpel.CYCLE
+    assert solver(52).FACTS == carpel.OVULE
+    assert solver(53).FACTS == carpel.FRUITS
+    assert solver(54).FACTS == carpel.HORMONES
+    assert solver(55).FACTS == carpel.MOVES
+    assert solver(56).FACTS == waterweed.LAMPS
+    assert solver(57).FACTS == waterweed.TRADE
+    assert solver(58).FACTS == waterweed.FIELDS
+    assert solver(59).FACTS == waterweed.JARS
+    assert solver(60).FACTS == waterweed.PIPES

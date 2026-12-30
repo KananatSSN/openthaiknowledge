@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.inside_the_embryo_sac.procedure",
+      "kind": "procedure",
+      "title": "ที่เกิดการปฏิสนธิในพืชดอก",
+      "statement": "ในพืชดอก สเปิร์มตัวหนึ่งผสมกับไข่ อีกตัวผสมกับโพลาร์นิวคลีไอ ทั้งหมดเกิดภายในถุงเอ็มบริโอ",
+      "steps": [
+        "ตามหลอดละอองเรณู",
+        "หาไข่และโพลาร์นิวคลีไอ",
+        "บอกสิ่งที่แต่ละส่วนเจริญไปเป็น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 52
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q52"
+      ],
+      "note": "The two coats of a real ovule are drawn as one."
+    }
+  ]
+}

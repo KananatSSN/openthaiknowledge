@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์ด้วยแสง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.light_water_and_leaves_together.procedure",
+      "kind": "procedure",
+      "title": "ปัจจัยของการสังเคราะห์ด้วยแสง",
+      "statement": "พืชสังเคราะห์ด้วยแสงได้มากเมื่อมีน้ำ แสง และใบที่ทำงานได้พร้อมกัน ขาดอย่างใดอย่างหนึ่งอัตราจะลดลง",
+      "steps": [
+        "ดูน้ำในดิน",
+        "ดูแสง",
+        "ดูใบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 58
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q58"
+      ],
+      "note": "Rates per leaf area are compared, not per plant."
+    }
+  ]
+}

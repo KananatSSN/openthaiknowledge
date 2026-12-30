@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสังเคราะห์ด้วยแสง",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.light_must_be_taken_in_to_work.procedure",
+      "kind": "procedure",
+      "title": "สีของแสงกับการสังเคราะห์ด้วยแสง",
+      "statement": "คลอโรฟิลล์ดูดกลืนแสงเขียวได้น้อย จึงสังเคราะห์ด้วยแสงได้น้อยกว่าแสงแดง แม้โฟตอนสีเขียวมีพลังงานสูงกว่า",
+      "steps": [
+        "อ่านความยาวคลื่น",
+        "อ่านส่วนที่ถูกดูดกลืน",
+        "เทียบกัน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 56
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q56"
+      ],
+      "note": "Shares are examples for a thin leaf; thick leaves take in much more green light."
+    }
+  ]
+}

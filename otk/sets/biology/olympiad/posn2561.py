@@ -35,12 +35,19 @@ from otk.sets._support.zoospore_diagrams import (
 from otk.sets._support.conifer_diagrams import (
     KEY_PLATES, ORGAN_PANELS, PLANT_PANELS, TREE_PLATES, TWIG_PLATES,
 )
+from otk.sets._support.carpel_diagrams import (
+    CYCLE_PLATES, FRUIT_PANELS, HORMONE_PANELS, MOVE_PANELS, OVULE_PLATES,
+)
+from otk.sets._support.waterweed_diagrams import (
+    FIELD_PANELS, JAR_PANELS, LAMP_PANELS, PIPE_PLATES, TRADE_PLATES,
+)
 from otk.sheets.posn2561_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
     q21, q22, q23, q24, q25, q26, q27, q28, q29, q30,
     q31, q32, q33, q34, q35, q36, q37, q38, q39, q40,
     q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
+    q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1033,3 +1040,193 @@ class StemsAndRootsCutAcross(_Base):
             50, ORGAN_STEMS[case], spec, q50.solve(case=case, parts=spec.parts),
             "ดูขนรากเพื่อแยกรากกับลำต้น แล้วดูการเรียงของท่อลำเลียง",
             "โครงสร้างของพืชดอก", "ภาพตัดขวางลำต้นและราก A ถึง D")
+
+
+CYCLE_STEMS = {
+    "join": "ภาพแสดงวัฏจักรชีวิตของพืช หมายเลขใดคือการปฏิสนธิ",
+    "halve": "ภาพแสดงวัฏจักรชีวิตของพืช หมายเลขใดคือไมโอซิส",
+    "sprout": "ภาพแสดงวัฏจักรชีวิตของพืช หมายเลขใดคือการที่สปอร์แบ่งไมโทซิส จนเป็นแกมีโทไฟต์",
+    "make": "ภาพแสดงวัฏจักรชีวิตของพืช หมายเลขใดคือการสร้างเซลล์สืบพันธุ์ ด้วยไมโทซิส",
+}
+
+
+@question_type("biology.posn2561_q51", display_name={"th": "วัฏจักรชีวิตของพืช"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืช")
+class RoundTheLifeCycle(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CYCLE_PLATES), rng.choice(tuple(CYCLE_STEMS))
+        return _numbered(
+            51, CYCLE_STEMS[case], spec, q51.solve(case=case, parts=spec.parts),
+            "ดูว่าลูกศรข้ามจากฝั่ง 2n ไป n หรือจาก n กลับไป 2n",
+            "การสืบพันธุ์ของพืช", "แผนภาพวัฏจักรชีวิตของพืช มีหมายเลข 1 ถึง 4")
+
+
+OVULE_STEMS = {
+    "embryo": "ภาพแสดงออวุลขณะที่หลอดละอองเรณูมาถึง หมายเลขใดผสมกับสเปิร์ม แล้วเจริญเป็นเอ็มบริโอ",
+    "store": "ภาพแสดงออวุลขณะที่หลอดละอองเรณูมาถึง หมายเลขใดผสมกับสเปิร์ม แล้วเจริญเป็นเอนโดสเปิร์ม",
+    "coat": "ภาพแสดงออวุลขณะที่หลอดละอองเรณูมาถึง หมายเลขใดเจริญเป็นเปลือกเมล็ด",
+    "tube": "ภาพแสดงออวุลขณะที่หลอดละอองเรณูมาถึง หมายเลขใดนำสเปิร์มเข้าสู่ถุงเอ็มบริโอ",
+}
+
+
+@question_type("biology.posn2561_q52", display_name={"th": "ที่เกิดการปฏิสนธิในพืชดอก"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืช")
+class OvuleAsTheTubeArrives(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(OVULE_PLATES), rng.choice(tuple(OVULE_STEMS))
+        return _numbered(
+            52, OVULE_STEMS[case], spec, q52.solve(case=case, parts=spec.parts),
+            "เซลล์ไข่อยู่ใกล้รูที่หลอดละอองเรณูเข้า โพลาร์นิวคลีไออยู่กลางถุง",
+            "การสืบพันธุ์ของพืช", "ภาพออวุลผ่าซีก มีหมายเลข 1 ถึง 4")
+
+
+FRUIT_STEMS = {
+    "group": "ภาพแสดงดอกและผลของพืชสี่ชนิด ภาพใดคือผลกลุ่ม",
+    "many": "ภาพแสดงดอกและผลของพืชสี่ชนิด ภาพใดคือผลรวม",
+    "one_seed": "ภาพแสดงดอกและผลของพืชสี่ชนิด ภาพใดคือผลเดี่ยวที่มีเมล็ดเดียว",
+    "pod": "ภาพแสดงดอกและผลของพืชสี่ชนิด ภาพใดคือผลเดี่ยวที่มีหลายเมล็ด",
+}
+
+
+@question_type("biology.posn2561_q53", display_name={"th": "ชนิดของผล"},
+               level=LEVEL, subject=SUBJECT, topic="การสืบพันธุ์ของพืช")
+class FromFlowerToFruit(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FRUIT_PANELS), rng.choice(tuple(FRUIT_STEMS))
+        return _panel(
+            53, FRUIT_STEMS[case], spec, q53.solve(case=case, parts=spec.parts),
+            "นับจำนวนดอกก่อน แล้วนับจำนวนรังไข่ในดอกหนึ่งดอก",
+            "การสืบพันธุ์ของพืช", "ภาพดอกและผลสี่ชนิด A ถึง D")
+
+
+HORMONE_STEMS = {
+    "cytokinin": "ภาพแสดงพืชปกติเทียบกับพืช ที่ได้รับสารควบคุมการเจริญเติบโต ภาพใดคือผลของไซโทไคนิน",
+    "auxin": "ภาพแสดงพืชปกติเทียบกับพืช ที่ได้รับสารควบคุมการเจริญเติบโต ภาพใดคือผลของออกซินในการปักชำ",
+    "gibberellin": "ภาพแสดงพืชปกติเทียบกับพืช ที่ได้รับสารควบคุมการเจริญเติบโต ภาพใดคือผลของจิบเบอเรลลิน",
+    "ethylene": "ภาพแสดงพืชปกติเทียบกับพืช ที่ได้รับสารควบคุมการเจริญเติบโต ภาพใดคือผลของเอทิลีน",
+}
+
+
+@question_type("biology.posn2561_q54", display_name={"th": "ผลของฮอร์โมนพืช"},
+               level=LEVEL, subject=SUBJECT, topic="การตอบสนองของพืช")
+class PlainAndTreated(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(HORMONE_PANELS), rng.choice(tuple(HORMONE_STEMS))
+        return _panel(
+            54, HORMONE_STEMS[case], spec, q54.solve(case=case, parts=spec.parts),
+            "เทียบต้นปกติกับต้นที่ได้รับสาร ว่าต่างกันที่ตาข้าง ราก ความสูง หรือผล",
+            "การตอบสนองของพืช", "ภาพพืชปกติและพืชที่ได้รับสาร A ถึง D")
+
+
+MOVE_STEMS = {
+    "wind": "ภาพแสดงการเคลื่อนไหวของพืชสี่แบบ ภาพใดคือการเจริญที่ตอบสนองต่อการสัมผัส",
+    "snap": "ภาพแสดงการเคลื่อนไหวของพืชสี่แบบ ภาพใดคือการหุบอย่างรวดเร็วเมื่อถูกสัมผัส",
+    "light": "ภาพแสดงการเคลื่อนไหวของพืชสี่แบบ ภาพใดตอบสนองต่อแสง",
+    "down": "ภาพแสดงการเคลื่อนไหวของพืชสี่แบบ ภาพใดตอบสนองต่อแรงโน้มถ่วงของโลก",
+}
+
+
+@question_type("biology.posn2561_q55", display_name={"th": "การเคลื่อนไหวของพืช"},
+               level=LEVEL, subject=SUBJECT, topic="การตอบสนองของพืช")
+class WhatMakesPlantsMove(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MOVE_PANELS), rng.choice(tuple(MOVE_STEMS))
+        return _panel(
+            55, MOVE_STEMS[case], spec, q55.solve(case=case, parts=spec.parts),
+            "ดูว่าสิ่งใดอยู่รอบพืช เช่น หลัก แมลง หน้าต่าง หรือดิน",
+            "การตอบสนองของพืช", "ภาพการเคลื่อนไหวของพืชสี่แบบ A ถึง D")
+
+
+LAMP_STEMS = {
+    "least_seen": "ภาพแสดงใบไม้ใต้หลอดไฟสี่สี ที่มีความเข้มแสงเท่ากัน ภาพใดคือแสงที่ทำให้เห็นใบเป็นสีเขียว",
+    "energy": "ภาพแสดงใบไม้ใต้หลอดไฟสี่สี ที่มีความเข้มแสงเท่ากัน ภาพใดโฟตอนมีพลังงานสูงที่สุด",
+    "red": "ภาพแสดงใบไม้ใต้หลอดไฟสี่สี ที่มีความเข้มแสงเท่ากัน ภาพใดคือแสงสีแดง ที่ใบดูดกลืนได้ดี",
+    "none": "ภาพแสดงใบไม้ใต้หลอดไฟสี่สี ที่มีความเข้มแสงเท่ากัน ภาพใดทำให้เกิดการสังเคราะห์ด้วยแสงน้อยที่สุด",
+}
+
+
+@question_type("biology.posn2561_q56", display_name={"th": "สีของแสงกับการสังเคราะห์ด้วยแสง"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class OneLeafFourLamps(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LAMP_PANELS), rng.choice(tuple(LAMP_STEMS))
+        return _panel(
+            56, LAMP_STEMS[case], spec, q56.solve(case=case, parts=spec.parts),
+            "ความยาวคลื่นสั้นมีพลังงานสูง และใบต้องดูดกลืนแสงก่อนจึงจะใช้ได้",
+            "การสังเคราะห์ด้วยแสง", "ภาพใบไม้ใต้แสงสี่สี A ถึง D")
+
+
+TRADE_STEMS = {
+    "carbon": "ภาพแสดงสารที่เข้าและออกจากใบไม้ ขณะได้รับแสงแดด หมายเลขใดคือคาร์บอนไดออกไซด์",
+    "oxygen": "ภาพแสดงสารที่เข้าและออกจากใบไม้ ขณะได้รับแสงแดด หมายเลขใดคือออกซิเจนที่เกิดขึ้น",
+    "water": "ภาพแสดงสารที่เข้าและออกจากใบไม้ ขณะได้รับแสงแดด หมายเลขใดคือน้ำที่ลำเลียงมายังใบ",
+    "sugar": "ภาพแสดงสารที่เข้าและออกจากใบไม้ ขณะได้รับแสงแดด หมายเลขใดคือน้ำตาลที่ส่งออกจากใบ",
+}
+
+
+@question_type("biology.posn2561_q57", display_name={"th": "สารที่เข้าและออกจากใบ"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class LeafTakesAndGives(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(TRADE_PLATES), rng.choice(tuple(TRADE_STEMS))
+        return _numbered(
+            57, TRADE_STEMS[case], spec, q57.solve(case=case, parts=spec.parts),
+            "ดูทิศของลูกศร และรูปโมเลกุลที่อยู่ใกล้ลูกศร",
+            "การสังเคราะห์ด้วยแสง", "ภาพใบไม้กลางแดด มีหมายเลข 1 ถึง 4")
+
+
+FIELD_STEMS = {
+    "most": "ภาพแสดงพืชในสี่พื้นที่ ภาพใดสังเคราะห์ด้วยแสงได้มากที่สุด",
+    "dry": "ภาพแสดงพืชในสี่พื้นที่ ภาพใดปากใบปิดเพราะขาดน้ำ",
+    "bare": "ภาพแสดงพืชในสี่พื้นที่ ภาพใดทิ้งใบเพื่อลดการเสียน้ำ",
+    "shade": "ภาพแสดงพืชในสี่พื้นที่ ภาพใดมีน้ำพอแต่ขาดแสง",
+}
+
+
+@question_type("biology.posn2561_q58", display_name={"th": "ปัจจัยของการสังเคราะห์ด้วยแสง"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class WhichPlantWorksHardest(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(FIELD_PANELS), rng.choice(tuple(FIELD_STEMS))
+        return _panel(
+            58, FIELD_STEMS[case], spec, q58.solve(case=case, parts=spec.parts),
+            "ตรวจสามอย่าง คือ น้ำในดิน แสงที่ถึงใบ และใบที่ทำงานได้",
+            "การสังเคราะห์ด้วยแสง", "ภาพพืชในสี่พื้นที่ A ถึง D")
+
+
+JAR_STEMS = {
+    "most": "ภาพแสดงการทดลองกับสาหร่ายหางกระรอก ภาพใดปล่อยออกซิเจนได้มากที่สุด",
+    "light": "ภาพแสดงการทดลองกับสาหร่ายหางกระรอก ภาพใดถูกจำกัดด้วยความเข้มแสงที่น้อย",
+    "dark": "ภาพแสดงการทดลองกับสาหร่ายหางกระรอก ภาพใดมีแต่การหายใจ ไม่มีการสังเคราะห์ด้วยแสง",
+    "carbon": "ภาพแสดงการทดลองกับสาหร่ายหางกระรอก ภาพใดถูกจำกัดด้วยคาร์บอนไดออกไซด์",
+}
+
+
+@question_type("biology.posn2561_q59", display_name={"th": "ความเข้มแสงกับฟองแก๊ส"},
+               level=LEVEL, subject=SUBJECT, topic="การสังเคราะห์ด้วยแสง")
+class WaterweedBubbles(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(JAR_PANELS), rng.choice(tuple(JAR_STEMS))
+        return _panel(
+            59, JAR_STEMS[case], spec, q59.solve(case=case, parts=spec.parts),
+            "ดูระยะของหลอดไฟ สารที่เติมในน้ำ และจำนวนฟอง",
+            "การสังเคราะห์ด้วยแสง", "ภาพโถสาหร่ายสี่โถ A ถึง D")
+
+
+PIPE_STEMS = {
+    "water": "ภาพแสดงเซลล์ในเนื้อเยื่อลำเลียงของพืช หมายเลขใดลำเลียงน้ำ และไม่มีไมโทคอนเดรีย",
+    "sugar": "ภาพแสดงเซลล์ในเนื้อเยื่อลำเลียงของพืช หมายเลขใดลำเลียงน้ำตาล มีชีวิตแต่ไม่มีนิวเคลียส",
+    "helper": "ภาพแสดงเซลล์ในเนื้อเยื่อลำเลียงของพืช หมายเลขใดมีนิวเคลียส และช่วยการทำงานของเซลล์ข้างเคียง",
+    "prop": "ภาพแสดงเซลล์ในเนื้อเยื่อลำเลียงของพืช หมายเลขใดมีผนังหนา ทำหน้าที่ให้ความแข็งแรงเท่านั้น",
+}
+
+
+@question_type("biology.posn2561_q60", display_name={"th": "เซลล์ของเนื้อเยื่อลำเลียง"},
+               level=LEVEL, subject=SUBJECT, topic="การลำเลียงของพืช")
+class LivingAndDeadPipes(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PIPE_PLATES), rng.choice(tuple(PIPE_STEMS))
+        return _numbered(
+            60, PIPE_STEMS[case], spec, q60.solve(case=case, parts=spec.parts),
+            "หานิวเคลียสและไมโทคอนเดรียก่อน แล้วดูความหนาของผนัง",
+            "การลำเลียงของพืช", "ภาพเซลล์ของเนื้อเยื่อลำเลียง มีหมายเลข 1 ถึง 4")

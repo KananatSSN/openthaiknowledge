@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การสืบพันธุ์ของพืช",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.two_cells_join_into_a_zygote.procedure",
+      "kind": "procedure",
+      "title": "วัฏจักรชีวิตของพืช",
+      "statement": "การปฏิสนธิรวมเซลล์สืบพันธุ์ n สองเซลล์เป็นไซโกต 2n ส่วนไมโอซิสลดจาก 2n เป็น n เพื่อสร้างสปอร์",
+      "steps": [
+        "หาฝั่ง 2n และ n",
+        "ดูทิศของลูกศร",
+        "บอกชื่อกระบวนการ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-61-biology.pdf",
+          "item": 51
+        }
+      ],
+      "covered_by": [
+        "biology.posn2561_q51"
+      ],
+      "note": "A fern is drawn; in flowering plants the small plant is hidden inside the flower."
+    }
+  ]
+}
