@@ -4500,10 +4500,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Views of solids are read from the drawings into cube heights; the transcripts describe each drawing in words.
 - Knowledge: `sheet_digestion_onet_m3.py` (claims) and `sheet_digestion_onet_m3_sheets.py` (`sheet.json`).
 
-### O-NET ป.6, `primary-6/` (5 papers; 100 questions, all green)
+### O-NET ป.6, `primary-6/` (11 papers; 195 questions, all green)
 
 - The papers of school years 2558 (`onet928372_math`), 2559 (`onet103102_math`), 2560 (`onet103087_math`), 2561 (`onet103077_math`) and 2562 (`onet103064_math`), 20 items each: 15 or 16 with four options, the rest fill-in. All are scans, transcribed by hand.
-- Not digested: `27052` is the same scan as `103064`.
+- Then the papers of 2563 (`onet3910_math`, 20 items; the file name says 2564, the year it was sat) and 2564 (`onet3906_math`), 2565 (`onet13103_math`), 2566 (`onet3902_math`), 2567 (`onet3898_math`) and 2568 (`onet3895_math`), 15 items each: 11 with four options and 4 fill-in.
+- Not digested: `27052` is the same scan as `103064`; `27056` is a broken copy of the paper of 2563 (`3910`) with blank pages.
 - All papers except that of 2558 have a filled-in answer sheet, and it agrees with every solver. The paper of 2558 has no answers, so its answers rest on the solver and its independent check.
 - Nets, wheels and grids are read from the drawings; the transcripts describe each drawing in words.
 - Knowledge: `sheet_digestion_onet_p6.py` (claims) and `sheet_digestion_onet_p6_sheets.py` (`sheet.json`).

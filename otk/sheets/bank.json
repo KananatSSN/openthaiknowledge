@@ -25804,6 +25804,9 @@
    "pages": 14,
    "layout": "no-text",
    "scan_pages": 14,
+   "items": 15,
+   "sheet_id": "onet13103_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -26053,7 +26056,8 @@
    "pages": 21,
    "layout": "no-text",
    "scan_pages": 1,
-   "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
+   "stage": "ignored",
+   "note": "Broken copy of 3910 (O-NET P.6, school year 2563): question pages are blank"
   },
   {
    "path": "mathematics/level/primary-6/2797-TME-2555-.6.pdf",
@@ -26321,6 +26325,9 @@
    "pages": 15,
    "layout": "no-text",
    "scan_pages": 15,
+   "items": 15,
+   "sheet_id": "onet3895_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -26331,6 +26338,9 @@
    "pages": 15,
    "layout": "no-text",
    "scan_pages": 15,
+   "items": 15,
+   "sheet_id": "onet3898_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -26341,6 +26351,9 @@
    "pages": 13,
    "layout": "no-text",
    "scan_pages": 13,
+   "items": 15,
+   "sheet_id": "onet3902_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -26353,6 +26366,9 @@
    "layout": "no-text",
    "glyph_damage": 1,
    "scan_pages": 13,
+   "items": 15,
+   "sheet_id": "onet3906_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {
@@ -26363,6 +26379,9 @@
    "pages": 21,
    "layout": "no-text",
    "scan_pages": 21,
+   "items": 20,
+   "sheet_id": "onet3910_math",
+   "stage": "green",
    "note": "Downloaded from Roonpii; original listing and URL are in openthaiknowledge-bank/_notes/roonpii/MANIFEST.json."
   },
   {

@@ -9,6 +9,30 @@ from sheet_digestion_pat1_wave1 import apply
 NEW = {
     'entrance-primary-shapes': [
         {
+            'id': 'math.entrance.staircase-perimeter',
+            'kind': 'concept',
+            'title': 'ความยาวรอบรูปของรูปที่ตัดมุมเป็นขั้นบันได',
+            'statement': 'เมื่อตัดมุมของรูปสี่เหลี่ยมผืนผ้าเป็นขั้นบันไดที่ทุกมุมเป็นมุมฉาก ความยาวรอบรูปไม่เปลี่ยน เพราะขั้นในแนวนอนรวมกันเท่ากับด้านที่หายไป และขั้นในแนวตั้งก็เช่นกัน',
+            'steps': [
+                'เลื่อนขั้นในแนวนอนและแนวตั้งออกไปที่ขอบของรูปสี่เหลี่ยมผืนผ้า',
+                'หาความยาวรอบรูปจาก 2 × (กว้าง + ยาว)',
+            ],
+            'sources': [],
+            'covered_by': [],
+        },
+        {
+            'id': 'math.entrance.overlap-outline',
+            'kind': 'concept',
+            'title': 'ความยาวรอบรูปของรูปที่วางซ้อนกันหรือชิดกัน',
+            'statement': 'ความยาวรอบรูปรวมเท่ากับผลบวกของความยาวรอบรูปแต่ละรูป ลบด้วยสองเท่าของด้านที่ใช้ร่วมกัน และลบด้วยความยาวรอบรูปของส่วนที่ซ้อนกัน',
+            'steps': [
+                'หาความยาวรอบรูปของแต่ละรูปแล้วรวมกัน',
+                'ลบสองเท่าของด้านที่ชิดกัน และลบความยาวรอบรูปของส่วนที่ซ้อนทับ',
+            ],
+            'sources': [],
+            'covered_by': [],
+        },
+        {
             'id': 'math.entrance.mirror-completed-figure',
             'kind': 'procedure',
             'title': 'ต่อรูปให้สมมาตรรอบแกน แล้วหาความยาวรอบรูปหรือพื้นที่',
@@ -16,6 +40,20 @@ NEW = {
             'steps': [
                 'หาแกนสมมาตรและสะท้อนทุกจุดไปยังอีกข้างในระยะที่เท่ากัน',
                 'นับความยาวรอบรูปของครึ่งรูปโดยไม่นับส่วนที่อยู่บนแกน แล้วคูณสอง',
+            ],
+            'sources': [],
+            'covered_by': [],
+        },
+    ],
+    'entrance-primary-volume': [
+        {
+            'id': 'math.entrance.box-scaling',
+            'kind': 'concept',
+            'title': 'ขยายทุกมิติของทรงสี่เหลี่ยมมุมฉาก k เท่า ปริมาตรเป็น k³ เท่า',
+            'statement': 'ถ้าความกว้าง ความยาว และความสูงเป็น k เท่าของเดิม ปริมาตรเป็น k × k × k เท่าของเดิม และพื้นที่ผิวเป็น k × k เท่า',
+            'steps': [
+                'เขียนปริมาตรใหม่เป็น (k × กว้าง) × (k × ยาว) × (k × สูง)',
+                'คูณปริมาตรเดิมด้วย k³',
             ],
             'sources': [],
             'covered_by': [],
@@ -92,6 +130,44 @@ OWN = {
         entrance.arithmetic-pattern-term entrance.event-certainty entrance.chart-two-series
         entrance.solve-linear-equation primary6.right-triangle-area entrance.tank-volume-fraction
         primary6.sector-amount''',
+    'มี.ค. 2564': '''
+        entrance.multi-step-money entrance.order-of-operations-nested entrance.fraction-order-of-operations
+        primary4.compare-order-fractions entrance.decimal-expression entrance.weight-relations
+        entrance.figure-pattern-count primary6.equivalent-ratio primary5.original-from-discount
+        entrance.clock-elapsed-time entrance.solid-net-folding entrance.quadrilateral-properties
+        entrance.composite-solid-volume entrance.composite-squares-area primary6.semicircle-area
+        primary5.line-graph-read entrance.ceiling-division-units entrance.fraction-of-remainder
+        primary6.sector-amount entrance.map-scale-ratio''',
+    'ก.พ. 2565': '''
+        entrance.order-of-operations-nested entrance.decimal-expression primary4.compare-order-fractions
+        entrance.cost-profit-ratio entrance.arithmetic-pattern-term entrance.clock-elapsed-time
+        primary5.length-equivalence-statement primary6.decimal-bag-count entrance.box-scaling
+        entrance.overlap-outline primary5.line-graph-read entrance.ratio-chain-parts primary6.profit-loss-percent
+        entrance.wire-shapes-perimeter primary6.sector-difference''',
+    'ก.พ. 2566': '''
+        entrance.order-of-operations-nested entrance.multi-step-money primary4.compare-order-fractions
+        entrance.whole-from-percent entrance.arithmetic-pattern-term entrance.clock-elapsed-time
+        entrance.ceiling-division-units entrance.staircase-perimeter entrance.shaded-area-circles
+        entrance.quadrilateral-properties primary5.line-graph-read primary6.decimal-bag-count
+        entrance.ratio-chain-parts entrance.tank-volume-fraction primary6.missing-sector''',
+    'ก.พ. 2567': '''
+        entrance.order-of-operations-nested entrance.multi-step-money primary4.compare-order-fractions
+        entrance.whole-from-percent entrance.arithmetic-pattern-term entrance.clock-elapsed-time
+        entrance.ceiling-division-units entrance.staircase-perimeter entrance.shaded-area-circles
+        entrance.quadrilateral-properties primary5.line-graph-read primary6.decimal-bag-count
+        entrance.ratio-chain-parts entrance.tank-volume-fraction primary6.missing-sector''',
+    'ก.พ. 2568': '''
+        primary5.direct-proportion entrance.decimal-expression primary4.compare-order-fractions
+        primary6.equivalent-ratio entrance.arithmetic-pattern-term entrance.clock-elapsed-time
+        primary5.length-equivalence-statement entrance.composite-solid-volume entrance.arc-perimeter
+        entrance.quadrilateral-properties primary6.sector-difference entrance.multi-step-money
+        primary6.profit-loss-percent primary6.radius-from-circumference primary5.line-graph-read''',
+    'ม.ค. 2569': '''
+        entrance.order-of-operations-nested entrance.multi-step-money primary4.compare-order-fractions
+        entrance.ratio-chain-parts entrance.arithmetic-pattern-term primary4.mixed-unit-duration-statement
+        entrance.capacity-units-word primary5.box-volume primary6.right-triangle-area
+        entrance.quadrilateral-properties primary5.line-graph-read entrance.decimal-money-word primary6.resale-chain
+        entrance.decimal-expression primary6.sector-difference''',
 }
 
 if __name__ == '__main__':
