@@ -102,6 +102,39 @@ OWN = {
         entrance.weight-relations entrance.counting-arrangements entrance.max-intersections
         entrance.assign-names-permutation entrance.unit-length-counting entrance.arithmetic-sum
         entrance.program-flow-steps''',
+    '2563': '''
+        entrance.solve-linear-equation entrance.capacity-compare entrance.weight-relations
+        entrance.best-buy-unit-price entrance.mirror-completed-figure entrance.weight-relations
+        entrance.pipe-fill-rates entrance.clock-elapsed-time entrance.chart-two-series entrance.calendar-weekday
+        entrance.wire-shapes-perimeter entrance.count-squares-figure entrance.fraction-order-of-operations
+        entrance.inequality-bounds entrance.cryptarithm-digits entrance.integer-part-division
+        entrance.weight-relations entrance.meeting-speed-system entrance.pictograph-reading
+        entrance.digit-condition-casework entrance.figure-pattern-count entrance.digit-condition-casework
+        entrance.small-integer-system entrance.fraction-of-whole-equation entrance.clock-hands
+        entrance.units-digit-power entrance.venn-region-counts entrance.board-move-count
+        entrance.arithmetic-pattern-term entrance.counting-arrangements''',
+    '2564': '''
+        entrance.order-of-operations-nested entrance.row-pattern-position entrance.pictograph-reading
+        entrance.integer-part-division entrance.weight-relations entrance.integer-part-division
+        entrance.unit-length-counting entrance.age-ratio-system entrance.scale-reading entrance.rate-over-time
+        entrance.remainder-conditions entrance.remainder-conditions entrance.arithmetic-pattern-term
+        entrance.clock-elapsed-time entrance.round-robin-points entrance.remainder-conditions
+        entrance.small-integer-system entrance.digit-condition-casework entrance.capacity-compare
+        entrance.ceiling-division-units entrance.best-buy-unit-price entrance.clock-elapsed-time
+        entrance.weight-relations entrance.figure-pattern-count entrance.calendar-weekday entrance.age-ratio-system
+        entrance.compare-large-numbers entrance.pipe-fill-rates entrance.place-value-digit-values
+        entrance.coin-change-count''',
+    '2565': '''
+        entrance.compare-large-numbers entrance.weight-relations entrance.pictograph-reading
+        entrance.compare-large-numbers entrance.table-reading entrance.flip-figures entrance.pictograph-reading
+        entrance.chart-two-series entrance.capacity-compare entrance.tile-shape-enumeration
+        entrance.decode-from-examples entrance.magic-square entrance.cryptarithm-digits entrance.pictograph-reading
+        entrance.unit-length-counting entrance.fraction-order-of-operations entrance.flip-figures
+        entrance.meeting-speed-system entrance.clock-elapsed-time entrance.clock-elapsed-time
+        entrance.digit-condition-casework entrance.integer-part-division entrance.coin-count-system
+        entrance.logic-deduction entrance.pigeonhole-basic entrance.wire-shapes-perimeter
+        entrance.multiplier-pattern-terms entrance.map-directions entrance.range-count-multiples
+        entrance.logic-deduction''',
 }
 
 if __name__ == '__main__':
