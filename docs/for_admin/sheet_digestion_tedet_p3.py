@@ -75,6 +75,37 @@ OWN = {
         entrance.clock-elapsed-time entrance.weight-relations entrance.logic-deduction entrance.unit-length-counting
         entrance.scoring-equation entrance.figure-pattern-count entrance.symbol-grid-equations
         entrance.tile-shape-enumeration''',
+    '2560': '''
+        entrance.remainder-conditions entrance.row-pattern-position entrance.digit-condition-casework
+        entrance.capacity-compare entrance.chart-two-series entrance.work-backwards-money
+        entrance.row-pattern-position entrance.flip-figures entrance.stacked-blocks-volume
+        entrance.coin-change-count entrance.digit-condition-casework entrance.shape-names-sides
+        entrance.magic-square entrance.weight-relations entrance.clock-hands entrance.calendar-weekday
+        entrance.count-squares-figure entrance.mirrored-clock-time entrance.mirror-completed-figure
+        entrance.large-add-sub entrance.small-integer-system entrance.weight-relations entrance.figure-pattern-count
+        entrance.overlap-outline entrance.range-count-multiples entrance.digit-condition-casework
+        entrance.paper-folding entrance.board-move-count entrance.small-integer-system
+        entrance.counting-arrangements''',
+    '2561': '''
+        entrance.rate-over-time entrance.weight-relations entrance.views-surface-area entrance.integer-part-division
+        entrance.magic-square entrance.pictograph-reading entrance.calendar-weekday entrance.clock-elapsed-time
+        entrance.inequality-bounds entrance.map-directions entrance.capacity-compare entrance.markup-then-discount
+        entrance.digit-condition-casework entrance.unit-length-counting entrance.logic-deduction
+        entrance.large-add-sub entrance.tile-shape-enumeration entrance.small-integer-system
+        entrance.digit-condition-casework entrance.chart-two-series entrance.work-backwards-money
+        entrance.remainder-conditions entrance.tile-shape-enumeration entrance.figure-pattern-count
+        entrance.calendar-weekday entrance.coin-change-count entrance.unit-length-counting entrance.logic-deduction
+        entrance.weight-relations entrance.overlap-outline''',
+    '2562 All Thailand': '''
+        entrance.order-of-operations-nested entrance.clock-elapsed-time entrance.solve-linear-equation
+        entrance.clock-elapsed-time entrance.large-add-sub entrance.scale-reading entrance.rate-over-time
+        entrance.wire-shapes-perimeter entrance.small-integer-system entrance.unit-length-counting
+        entrance.capacity-compare entrance.row-pattern-position entrance.pictograph-reading entrance.table-reading
+        entrance.chart-two-series entrance.row-pattern-position entrance.unit-length-counting
+        entrance.digit-condition-casework entrance.arithmetic-pattern-term entrance.overlap-outline
+        entrance.flip-figures entrance.route-count-bridges entrance.digit-triple-count entrance.table-reading
+        entrance.arithmetic-sum entrance.program-flow-steps entrance.logic-deduction entrance.venn-region-counts
+        entrance.digit-condition-casework entrance.decode-from-examples''',
 }
 
 if __name__ == '__main__':

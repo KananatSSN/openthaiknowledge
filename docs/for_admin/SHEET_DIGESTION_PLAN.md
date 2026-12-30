@@ -4537,10 +4537,10 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - No paper prints its answers, so the answers rest on the solver and its independent check. Items whose wording or figure leaves room are read as the notes in `sheet.json` say (2557/28, 2559/13 and 29, 2561/9, All Star 2562/19 and 30, 2562/4, 2563/29, 2567/12 and 23, 2568/5 and 30).
 - Knowledge: `sheet_digestion_tedet_p2.py` (claims) and `sheet_digestion_tedet_p2_sheets.py` (`sheet.json`).
 
-### TEDET ป.3, `secondary-3/` (6 papers; 180 questions, all green)
+### TEDET ป.3, `secondary-3/` (9 papers; 270 questions, all green)
 
-- The papers of 2557 (`tedet2664_math`), 2558 (`tedet2662_math`), 2559 (`tedet2660_math`), the All Star round of 2562 (`tedet2654_math`), 2568 (`tedet2640_math`) and 2569 (`tedet2638_math`), 30 items each: fill-in with whole numbers of at most three digits, and some items with five options.
-- No paper prints its answers, so the answers rest on the solver and its independent check. Items whose wording or figure leaves room are read as the notes in `sheet.json` say (2557/26, 2559/19, 25 and 29, All Star 2562/24, 2568/17, 2569/3 and 22).
+- The papers of 2557 (`tedet2664_math`), 2558 (`tedet2662_math`), 2559 (`tedet2660_math`), 2560 (`tedet10629_math`), 2561 (`tedet11368_math`), the All Thailand and All Star rounds of 2562 (`tedet10801_math`, `tedet2654_math`), 2568 (`tedet2640_math`) and 2569 (`tedet2638_math`), 30 items each: fill-in with whole numbers of at most three digits, and some items with five options.
+- No paper prints its answers, so the answers rest on the solver and its independent check. Items whose wording or figure leaves room are read as the notes in `sheet.json` say (2557/26, 2559/19, 25 and 29, 2560/12 and 29, 2561/7 and 17, All Thailand 2562/21, All Star 2562/24, 2568/17, 2569/3 and 22).
 - Knowledge: `sheet_digestion_tedet_p3.py` (claims) and `sheet_digestion_tedet_p3_sheets.py` (`sheet.json`).
 
 ### TEDET ป.4, `secondary-3/` (14 papers; 420 questions, all green)
