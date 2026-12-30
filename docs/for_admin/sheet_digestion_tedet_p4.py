@@ -71,6 +71,37 @@ OWN = {
         entrance.inequality-bounds entrance.calendar-weekday entrance.scoring-equation entrance.latin-square-fill
         entrance.digit-condition-casework entrance.figure-pattern-count entrance.coin-change-count
         entrance.table-reading entrance.small-integer-system entrance.counting-arrangements''',
+    '2560': '''
+        entrance.solve-linear-equation entrance.digit-condition-casework entrance.clock-hands entrance.gcd-spacing
+        entrance.grid-pattern-relation entrance.wire-shapes-perimeter entrance.scale-reading entrance.table-reading
+        entrance.pictograph-reading entrance.unit-length-counting entrance.inequality-bounds
+        entrance.cryptarithm-digits entrance.clock-elapsed-time entrance.counting-arrangements
+        entrance.arithmetic-pattern-term entrance.flip-figures entrance.views-surface-area
+        entrance.row-pattern-position entrance.paper-folding entrance.flip-figures entrance.venn-region-counts
+        entrance.row-pattern-position entrance.stacked-blocks-volume entrance.decode-from-examples
+        entrance.assign-names-permutation entrance.compass-arc-centres entrance.digit-condition-casework
+        entrance.capacity-compare entrance.paper-folding entrance.arithmetic-pattern-term''',
+    '2561': '''
+        entrance.shape-names-sides entrance.mirror-completed-figure entrance.inequality-bounds
+        entrance.chart-two-series entrance.compass-arc-centres entrance.views-surface-area
+        entrance.decode-from-examples entrance.angle-sum-straight-line entrance.compare-large-numbers
+        entrance.large-add-sub entrance.compare-large-numbers entrance.arithmetic-pattern-term
+        entrance.range-count-multiples entrance.integer-part-division entrance.best-buy-unit-price
+        entrance.clock-elapsed-time entrance.latin-square-fill entrance.mean-total-parts entrance.grid-path-count
+        entrance.table-reading entrance.round-robin-points entrance.rate-over-time entrance.grid-pattern-relation
+        entrance.task-scheduling entrance.tile-shape-enumeration entrance.number-triple-conditions
+        entrance.gcd-spacing entrance.angle-sum-straight-line entrance.calendar-weekday entrance.weight-relations''',
+    '2562 All Thailand': '''
+        entrance.legs-count-equation entrance.compare-large-numbers entrance.large-add-sub entrance.rate-over-time
+        entrance.clock-hands entrance.capacity-compare entrance.clock-elapsed-time entrance.place-value-digit-values
+        entrance.fraction-of-whole-equation entrance.pictograph-reading entrance.place-value-digit-values
+        entrance.arithmetic-pattern-term entrance.scale-reading entrance.inequality-bounds
+        entrance.compass-arc-centres entrance.shape-names-sides entrance.weight-relations
+        entrance.fraction-of-remainder entrance.mean-total-parts entrance.calendar-weekday
+        entrance.count-squares-figure entrance.composite-squares-area entrance.wire-shapes-perimeter
+        entrance.weight-relations entrance.counting-arrangements entrance.max-intersections
+        entrance.assign-names-permutation entrance.unit-length-counting entrance.arithmetic-sum
+        entrance.program-flow-steps''',
 }
 
 if __name__ == '__main__':
