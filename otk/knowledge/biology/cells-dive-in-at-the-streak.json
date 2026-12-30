@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การเจริญของเอ็มบริโอ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.cells_dive_in_at_the_streak.procedure",
+      "kind": "procedure",
+      "title": "เอ็มบริโอระยะแกสตรูลา",
+      "statement": "เอ็มบริโอของสัตว์เลื้อยคลาน นก และสัตว์เลี้ยงลูกด้วยน้ำนมมีพริมิทีฟสตรีกในระยะแกสตรูลา เซลล์เคลื่อนลงทางร่องนี้แล้วแทรกเป็นมีโซเดิร์มระหว่างชั้นบนกับชั้นล่าง",
+      "steps": [
+        "หาร่องกลาง",
+        "ตามเซลล์ที่เคลื่อนลง",
+        "ระบุชั้น"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 71
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q71"
+      ],
+      "note": "The lowest sheet starts as hypoblast and is replaced by cells that dive in."
+    }
+  ]
+}

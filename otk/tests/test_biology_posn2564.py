@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import streak_diagrams as streak
+from otk.sets._support import detritus_diagrams as detritus
 from otk.sets._support import sieve_diagrams as sieve
 from otk.sets._support import zona_diagrams as zona
 from otk.sets._support import phloem_diagrams as phloem
@@ -25,7 +27,7 @@ from otk.sets._support import assay_diagrams as assay
 from otk.sets._support import bristle_diagrams as bristle
 from otk.sets.biology.olympiad import posn2564 as sets
 
-NUMBERS = tuple(range(1, 71))
+NUMBERS = tuple(range(1, 81))
 FAMILIES = (assay.SORTED_PLATES, assay.TUBE_PANELS, assay.LANE_PLATES,
             assay.SPROUT_PANELS, assay.RESULT_PANELS, bristle.SECTION_PANELS,
             bristle.CHAIN_PANELS, bristle.GIANT_PANELS, bristle.KIND_PANELS,
@@ -53,7 +55,11 @@ FAMILIES = (assay.SORTED_PLATES, assay.TUBE_PANELS, assay.LANE_PLATES,
             sieve.BAST_PLATES, sieve.FLOW_PANELS, sieve.PSI_PANELS,
             sieve.LANE_PANELS, sieve.SIGNAL_PANELS, zona.AGE_PANELS,
             zona.SPERM_PLATES, zona.COAT_PLATES, zona.LAYER_PLATES,
-            zona.SAC_PLATES)
+            zona.SAC_PLATES,
+            streak.STREAK_PLATES, streak.CATCH_PANELS, streak.SURVIVAL_PANELS,
+            streak.LOGISTIC_PLATES, streak.LICK_PANELS, detritus.EATER_PANELS,
+            detritus.PARTNER_PANELS, detritus.BARRIER_PANELS, detritus.LEARNING_PANELS,
+            detritus.MIX_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.SORTED_STEMS, 2: sets.TUBE_STEMS, 3: sets.SECTION_STEMS,
@@ -83,7 +89,11 @@ PANEL_STEMS = {1: sets.SORTED_STEMS, 2: sets.TUBE_STEMS, 3: sets.SECTION_STEMS,
                61: sets.BAST_STEMS, 62: sets.FLOW_STEMS, 63: sets.PSI_STEMS,
                64: sets.LANE_STEMS, 65: sets.SIGNAL_STEMS, 66: sets.AGE_STEMS,
                67: sets.PART_OF_SPERM_STEMS, 68: sets.COAT_STEMS, 69: sets.LAYER_STEMS,
-               70: sets.SAC_STEMS}
+               70: sets.SAC_STEMS,
+               71: sets.STREAK_STEMS, 72: sets.CATCH_STEMS, 73: sets.SURVIVAL_STEMS,
+               74: sets.LOGISTIC_STEMS, 75: sets.LICK_STEMS, 76: sets.EATER_STEMS,
+               77: sets.PARTNER_STEMS, 78: sets.BARRIER_STEMS, 79: sets.LEARNING_STEMS,
+               80: sets.MIX_STEMS}
 
 
 def solver(n):
@@ -373,3 +383,36 @@ def test_the_sieve_and_zona_plates_draw_what_the_solvers_say():
     assert solver(68).FACTS == zona.COATS
     assert solver(69).FACTS == zona.LAYERS
     assert solver(70).FACTS == zona.SACS
+    assert shown(71) == "middle"  # ง
+    assert shown(72) == "hundred"  # ข
+    assert shown(73) == "early"  # ค
+    assert shown(74) == "slowing"  # ก
+    assert shown(75) == "more"  # ก
+    assert shown(76) == "worm"  # ข
+    assert shown(77) == "bee"  # ข
+    assert shown(78) == "sea"  # ค
+    assert shown(79) == "pair"  # ง
+    assert shown(80) == "mixed"  # ก
+    assert solver(71).paper() == ["ง"]
+    assert solver(72).paper() == ["ข"]
+    assert solver(73).paper() == ["ค"]
+    assert solver(74).paper() == ["ก"]
+    assert solver(75).paper() == ["ก"]
+    assert solver(76).paper() == ["ข"]
+    assert solver(77).paper() == ["ข"]
+    assert solver(78).paper() == ["ค"]
+    assert solver(79).paper() == ["ง"]
+    assert solver(80).paper() == ["ก"]
+
+
+def test_the_streak_and_detritus_plates_draw_what_the_solvers_say():
+    assert solver(71).FACTS == streak.STREAK
+    assert solver(72).FACTS == streak.CATCHES
+    assert solver(73).FACTS == streak.SURVIVAL
+    assert solver(74).FACTS == streak.LOGISTIC
+    assert solver(75).FACTS == streak.LICKS
+    assert solver(76).FACTS == detritus.EATERS
+    assert solver(77).FACTS == detritus.PARTNERS
+    assert solver(78).FACTS == detritus.BARRIERS
+    assert solver(79).FACTS == detritus.LEARNINGS
+    assert solver(80).FACTS == detritus.MIXES

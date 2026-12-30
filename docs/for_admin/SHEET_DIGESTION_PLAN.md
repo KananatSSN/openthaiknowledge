@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2564 bank — in progress, 70/100 (2026-12-30)
+### Biology POSN 2564 bank — in progress, 80/100 (2026-12-30)
 
 - Branch: `digest/posn2564-biology`, here and in the bank repository, started from `digest/posn2565-biology`.
-- Questions 1–70 are done; next is wave 8, questions 71–80.
+- Questions 1–80 are done; next is wave 9, questions 81–90.
 - `docs/for_admin/sheet_digestion_biology2564.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - The PDF is a scan of 26 pages with no text layer and no answer key; every question is read from rendered pages.
 - Plates come in 8 balanced orders, as for 2565.
@@ -4573,4 +4573,10 @@ Renamed subject, venue, level and collection folders to English and updated inde
 
 - Ten solvers, generators and knowledge units on phloem cells, sap flow, water potential, gels of sperm cells, hCG, implantation, sperm parts, the zona pellucida, germ layers and embryonic membranes.
 - Ten new plate families: `otk/pictures/sieve_pictures.py` and `otk/pictures/zona_pictures.py`.
+- Targeted batch passed.
+
+### 2026-12-30 — POSN 2564 biology, wave 8 (questions 71–80)
+
+- Ten solvers, generators and knowledge units on gastrulation, mark and recapture, survival curves, logistic growth, carrying capacity, detritivores, mutualism, invasive snails, learning and independent assortment.
+- Ten new plate families: `otk/pictures/streak_pictures.py` and `otk/pictures/detritus_pictures.py`.
 - Targeted batch passed.

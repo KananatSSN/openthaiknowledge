@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.it_thrived_once_carried_over.procedure",
+      "kind": "procedure",
+      "title": "ปัจจัยที่จำกัดการแพร่กระจาย",
+      "statement": "หอยเชอรี่ที่คนนำเข้ามาขยายพันธุ์ได้ดี แสดงว่าอาหาร ผู้ล่า และสภาพแวดล้อมไม่ใช่ตัวจำกัด สิ่งที่เคยจำกัดคือการเดินทางมาเองไม่ได้",
+      "steps": [
+        "ดูว่าอยู่รอดหลังย้ายหรือไม่",
+        "ตัดปัจจัยที่ไม่ใช่",
+        "ระบุตัวจำกัด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 78
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q78"
+      ],
+      "note": "The snail came from South America in the 1980s."
+    }
+  ]
+}

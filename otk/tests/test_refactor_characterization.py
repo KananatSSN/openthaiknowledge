@@ -72,7 +72,7 @@ def test_sheet_publication_manifest_is_frozen():
         "posn2568_biology": (100, 100, 100, 0),
         "posn2567_biology": (100, 100, 100, 0),
         "posn2565_biology": (100, 100, 100, 0),
-        "posn2564_biology": (70, 70, 70, 0),
+        "posn2564_biology": (80, 80, 80, 0),
         "posn2569_biology": (120, 120, 120, 0),
         "anet_2549_math": (35, 35, 0, 0),
         "anet_2550_math": (35, 35, 0, 0),
@@ -597,5 +597,5 @@ def test_sheet_publication_manifest_is_frozen():
     # POSN 2568 biology waves 1 to 10 add ten each.
     # POSN 2567 biology waves 1 to 10 add ten each.
     # POSN 2565 biology waves 1 to 10 add ten each.
-    # POSN 2564 biology waves 1 to 7 add ten each.
-    assert len(REGISTRY) == 6800
+    # POSN 2564 biology waves 1 to 8 add ten each.
+    assert len(REGISTRY) == 6810

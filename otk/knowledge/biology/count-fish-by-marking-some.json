@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.count_fish_by_marking_some.procedure",
+      "kind": "procedure",
+      "title": "การทำเครื่องหมายและจับซ้ำ",
+      "statement": "วิธีทำเครื่องหมายและจับซ้ำใช้ได้ดีเมื่อประชากรไม่มีการอพยพเข้าออกระหว่างการจับสองครั้ง จำนวนทั้งหมดประมาณจาก M × C ÷ R",
+      "steps": [
+        "อ่านจำนวนที่ทำเครื่องหมาย",
+        "นับปลาที่จับได้และที่มีเครื่องหมาย",
+        "คำนวณ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 72
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q72"
+      ],
+      "note": "It also assumes the marks do not fall off or change how easily an animal is caught."
+    }
+  ]
+}

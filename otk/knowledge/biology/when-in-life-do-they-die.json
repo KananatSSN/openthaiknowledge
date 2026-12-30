@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.when_in_life_do_they_die.procedure",
+      "kind": "procedure",
+      "title": "กราฟการรอดชีวิต",
+      "statement": "แบบที่ 1 ตายมากเมื่ออายุมาก แบบที่ 2 อัตราการตายคงที่ทุกช่วงอายุ แบบที่ 3 ตายมากในช่วงแรกของชีวิต เช่น หอย ปลา และไม้ยืนต้นที่มีเมล็ดมาก",
+      "steps": [
+        "ดูช่วงแรก",
+        "ดูช่วงกลาง",
+        "จัดแบบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 73
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q73"
+      ],
+      "note": "Curves are idealised."
+    }
+  ]
+}

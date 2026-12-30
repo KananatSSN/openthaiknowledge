@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.a_salt_lick_lifts_the_limit.procedure",
+      "kind": "procedure",
+      "title": "ขีดจำกัดของพื้นที่",
+      "statement": "โป่งเทียมเพิ่มแร่ธาตุที่ขาดแคลน จึงเพิ่มขีดจำกัดของพื้นที่ ส่วนภัยธรรมชาติลดจำนวนสัตว์โดยไม่ขึ้นกับความหนาแน่น แต่ขีดจำกัดเดิมยังอยู่",
+      "steps": [
+        "ดูเส้นประก่อนและหลัง",
+        "ดูจำนวนสัตว์",
+        "จับคู่เหตุการณ์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 75
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q75"
+      ],
+      "note": "Numbers are made up."
+    }
+  ]
+}

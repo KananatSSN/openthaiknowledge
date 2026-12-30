@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import streak_diagrams as streak
+from otk.sets._support import detritus_diagrams as detritus
 from otk.sets._support import sieve_diagrams as sieve
 from otk.sets._support import zona_diagrams as zona
 from otk.sets._support import phloem_diagrams as phloem
@@ -1009,6 +1011,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (zona.COAT_PLATES, "zona_pictures:make_egg_coats"),
     (zona.LAYER_PLATES, "zona_pictures:make_frog_layers"),
     (zona.SAC_PLATES, "zona_pictures:make_four_chick_sacs"),
+    # an early chick, marked fish, survival, logistic growth and salt licks: streak_pictures.py
+    (streak.STREAK_PLATES, "streak_pictures:make_primitive_streak"),
+    (streak.CATCH_PANELS, "streak_pictures:make_mark_and_recapture"),
+    (streak.SURVIVAL_PANELS, "streak_pictures:make_three_survival_curves"),
+    (streak.LOGISTIC_PLATES, "streak_pictures:make_logistic_places"),
+    (streak.LICK_PANELS, "streak_pictures:make_salt_lick_changes"),
+    # feeding, partners, barriers, learning and mixed chromosomes: detritus_pictures.py
+    (detritus.EATER_PANELS, "detritus_pictures:make_detritus_eaters"),
+    (detritus.PARTNER_PANELS, "detritus_pictures:make_forest_partners"),
+    (detritus.BARRIER_PANELS, "detritus_pictures:make_snail_barriers"),
+    (detritus.LEARNING_PANELS, "detritus_pictures:make_four_learnings"),
+    (detritus.MIX_PANELS, "detritus_pictures:make_mixing_or_not"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

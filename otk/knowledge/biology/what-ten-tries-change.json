@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พฤติกรรมของสัตว์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_ten_tries_change.procedure",
+      "kind": "procedure",
+      "title": "การเรียนรู้ของสัตว์",
+      "statement": "รีเฟล็กซ์มีมาแต่กำเนิดและคงที่ ความเคยชินคือตอบสนองลดลงเมื่อสิ่งเร้าไม่มีผล การมีเงื่อนไขเชื่อมสิ่งเร้าใหม่กับการตอบสนอง การลองผิดลองถูกลดความผิดพลาดลง",
+      "steps": [
+        "อ่านว่าวัดอะไร",
+        "เทียบครั้งแรกกับครั้งสุดท้าย",
+        "ระบุแบบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 79
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q79"
+      ],
+      "note": "Answering politely also has rewards, so the paper's label is a simplification."
+    }
+  ]
+}

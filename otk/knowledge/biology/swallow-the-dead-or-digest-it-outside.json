@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.swallow_the_dead_or_digest_it_outside.procedure",
+      "kind": "procedure",
+      "title": "ผู้บริโภคซากอินทรีย์",
+      "statement": "ผู้บริโภคซากอินทรีย์เป็นสัตว์ที่กินซากแล้วย่อยภายในร่างกาย เช่น ไส้เดือนดิน ส่วนแบคทีเรียและเห็ดราเป็นผู้สลายสารอินทรีย์ที่ปล่อยเอนไซม์ออกไปย่อยภายนอก",
+      "steps": [
+        "ดูอาหาร",
+        "ดูวิธีกิน",
+        "จัดกลุ่ม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 76
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q76"
+      ],
+      "note": "Some books use one word for both groups; the paper separates them."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ระบบนิเวศ",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.who_gains_when_two_live_together.procedure",
+      "kind": "procedure",
+      "title": "ความสัมพันธ์ระหว่างสิ่งมีชีวิต",
+      "statement": "ภาวะได้ประโยชน์ร่วมกันทั้งสองฝ่ายได้ (+,+) ภาวะอิงอาศัย (+,0) ภาวะปรสิต (+,−) และการแก่งแย่งแข่งขัน (−,−)",
+      "steps": [
+        "ดูฝ่ายแรก",
+        "ดูฝ่ายที่สอง",
+        "จับคู่เครื่องหมาย"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 77
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q77"
+      ],
+      "note": "The civet spreads the fig's seeds in its droppings."
+    }
+  ]
+}

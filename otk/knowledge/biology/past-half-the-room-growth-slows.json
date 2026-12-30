@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.past_half_the_room_growth_slows.procedure",
+      "kind": "procedure",
+      "title": "การเติบโตแบบลอจิสติก",
+      "statement": "การเติบโตแบบลอจิสติก dN/dt = rN(K − N)/K มีอัตราสูงสุดเมื่อ N = K/2 หลังจากนั้นจำนวนยังเพิ่มขึ้นแต่อัตราลดลงจนเป็นศูนย์ที่ N = K",
+      "steps": [
+        "หา K",
+        "หา K/2",
+        "ดูความชัน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 74
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q74"
+      ],
+      "note": "Growth rate here is of the whole population, not per animal."
+    }
+  ]
+}

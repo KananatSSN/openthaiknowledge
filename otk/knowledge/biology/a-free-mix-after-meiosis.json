@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การถ่ายทอดลักษณะทางพันธุกรรม",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.a_free_mix_after_meiosis.procedure",
+      "kind": "procedure",
+      "title": "การรวมกลุ่มอย่างอิสระของโครโมโซม",
+      "statement": "ในไมโอซิส I ฮอมอโลกัสแต่ละคู่แยกกันอย่างอิสระ เซลล์ที่ได้จึงมีโครโมโซมจากพ่อและแม่คละกันได้ 2 ยกกำลัง n แบบ แอสโคสปอร์ของยีสต์เกิดจากไมโอซิส",
+      "steps": [
+        "นับแท่งแต่ละขนาด",
+        "ดูสี",
+        "ระบุที่มา"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 80
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q80"
+      ],
+      "note": "Crossing over is left out of the picture."
+    }
+  ]
+}

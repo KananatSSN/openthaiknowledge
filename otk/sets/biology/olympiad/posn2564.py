@@ -47,6 +47,12 @@ from otk.sets._support.sieve_diagrams import (
 from otk.sets._support.zona_diagrams import (
     AGE_PANELS, COAT_PLATES, LAYER_PLATES, SAC_PLATES, SPERM_PLATES,
 )
+from otk.sets._support.streak_diagrams import (
+    CATCH_PANELS, LICK_PANELS, LOGISTIC_PLATES, STREAK_PLATES, SURVIVAL_PANELS,
+)
+from otk.sets._support.detritus_diagrams import (
+    BARRIER_PANELS, EATER_PANELS, LEARNING_PANELS, MIX_PANELS, PARTNER_PANELS,
+)
 from otk.sheets.posn2564_biology import (
     q01, q02, q03, q04, q05, q06, q07, q08, q09, q10,
     q11, q12, q13, q14, q15, q16, q17, q18, q19, q20,
@@ -55,6 +61,7 @@ from otk.sheets.posn2564_biology import (
     q41, q42, q43, q44, q45, q46, q47, q48, q49, q50,
     q51, q52, q53, q54, q55, q56, q57, q58, q59, q60,
     q61, q62, q63, q64, q65, q66, q67, q68, q69, q70,
+    q71, q72, q73, q74, q75, q76, q77, q78, q79, q80,
 )
 
 LEVEL = {"th": "โอลิมปิก (สอวน.)"}
@@ -1427,3 +1434,193 @@ class FourChickSacs(_Base):
             70, SAC_STEMS[case], spec, q70.solve(case=case, parts=spec.parts),
             "ถุงน้ำคร่ำล้อมตัวเอ็มบริโอ คอเรียนอยู่นอกสุดใต้เปลือกไข่",
             "การเจริญของเอ็มบริโอ", "ภาพเอ็มบริโอไก่ มีหมายเลข 1 ถึง 4")
+
+
+STREAK_STEMS = {
+    "middle": "ภาพแสดงเอ็มบริโอไก่ตัดขวางขณะเซลล์เคลื่อนเข้าด้านใน หมายเลขใดคือมีโซเดิร์ม",
+    "groove": "ภาพแสดงเอ็มบริโอไก่ตัดขวางขณะเซลล์เคลื่อนเข้าด้านใน หมายเลขใดคือพริมิทีฟสตรีก",
+    "top": "ภาพแสดงเอ็มบริโอไก่ตัดขวางขณะเซลล์เคลื่อนเข้าด้านใน หมายเลขใดจะเจริญเป็นผิวหนังและระบบประสาท",
+    "floor": "ภาพแสดงเอ็มบริโอไก่ตัดขวางขณะเซลล์เคลื่อนเข้าด้านใน หมายเลขใดคือชั้นที่จะเป็นเอนโดเดิร์ม",
+}
+
+
+@question_type("biology.posn2564_q71", display_name={"th": "เอ็มบริโอระยะแกสตรูลา"},
+               level=LEVEL, subject=SUBJECT, topic="การเจริญของเอ็มบริโอ")
+class PrimitiveStreak(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(STREAK_PLATES), rng.choice(tuple(STREAK_STEMS))
+        return _numbered(
+            71, STREAK_STEMS[case], spec, q71.solve(case=case, parts=spec.parts),
+            "เซลล์จากชั้นบนเคลื่อนลงทางร่องกลาง แล้วแทรกอยู่ระหว่างชั้นบนกับชั้นล่าง",
+            "การเจริญของเอ็มบริโอ", "ภาพเอ็มบริโอไก่ตัดขวาง มีหมายเลข 1 ถึง 4")
+
+
+CATCH_STEMS = {
+    "hundred": "จับปลาในบ่อมาทำเครื่องหมายสีแดงแล้วปล่อยคืน ภาพแสดงปลาที่จับได้ครั้งที่สองจากบ่อสี่บ่อ ภาพใดประมาณได้ว่าบ่อมีปลา 100 ตัว",
+    "fifty": "จับปลาในบ่อมาทำเครื่องหมายสีแดงแล้วปล่อยคืน ภาพแสดงปลาที่จับได้ครั้งที่สองจากบ่อสี่บ่อ ภาพใดประมาณได้ว่าบ่อมีปลา 50 ตัว",
+    "many": "จับปลาในบ่อมาทำเครื่องหมายสีแดงแล้วปล่อยคืน ภาพแสดงปลาที่จับได้ครั้งที่สองจากบ่อสี่บ่อ ภาพใดประมาณได้ว่าบ่อมีปลามากที่สุด",
+    "seventy": "จับปลาในบ่อมาทำเครื่องหมายสีแดงแล้วปล่อยคืน ภาพแสดงปลาที่จับได้ครั้งที่สองจากบ่อสี่บ่อ ภาพใดประมาณได้ว่าบ่อมีปลา 72 ตัว",
+}
+
+
+@question_type("biology.posn2564_q72", display_name={"th": "การทำเครื่องหมายและจับซ้ำ"},
+               level=LEVEL, subject=SUBJECT, topic="ประชากร")
+class MarkAndRecapture(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(CATCH_PANELS), rng.choice(tuple(CATCH_STEMS))
+        return _panel(
+            72, CATCH_STEMS[case], spec, q72.solve(case=case, parts=spec.parts),
+            "จำนวนทั้งหมด = จำนวนที่ทำเครื่องหมาย × จำนวนที่จับได้ครั้งที่สอง ÷ จำนวนที่มีเครื่องหมาย",
+            "ประชากร", "ภาพปลาที่จับได้สี่บ่อ A ถึง D")
+
+
+SURVIVAL_STEMS = {
+    "early": "กราฟแสดงการรอดชีวิตของสิ่งมีชีวิตสี่ชนิด แกนตั้งเป็นสเกลลอการิทึม ภาพใดคือการรอดชีวิตแบบที่ 3 เช่น หอยแครง",
+    "late": "กราฟแสดงการรอดชีวิตของสิ่งมีชีวิตสี่ชนิด แกนตั้งเป็นสเกลลอการิทึม ภาพใดคือการรอดชีวิตแบบที่ 1 เช่น มนุษย์",
+    "steady": "กราฟแสดงการรอดชีวิตของสิ่งมีชีวิตสี่ชนิด แกนตั้งเป็นสเกลลอการิทึม ภาพใดคือการรอดชีวิตแบบที่ 2 เช่น ไฮดรา",
+    "stage": "กราฟแสดงการรอดชีวิตของสิ่งมีชีวิตสี่ชนิด แกนตั้งเป็นสเกลลอการิทึม ภาพใดมีการตายมากเป็นช่วง ๆ เช่น ผีเสื้อที่ตายมากในบางระยะ",
+}
+
+
+@question_type("biology.posn2564_q73", display_name={"th": "กราฟการรอดชีวิต"},
+               level=LEVEL, subject=SUBJECT, topic="ประชากร")
+class ThreeSurvivalCurves(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(SURVIVAL_PANELS), rng.choice(tuple(SURVIVAL_STEMS))
+        return _panel(
+            73, SURVIVAL_STEMS[case], spec, q73.solve(case=case, parts=spec.parts),
+            "แบบที่ 3 ตายมากตั้งแต่อายุน้อย แบบที่ 2 มีอัตราการตายคงที่ จึงเป็นเส้นตรงบนสเกลลอการิทึม",
+            "ประชากร", "กราฟการรอดชีวิตสี่ภาพ A ถึง D")
+
+
+LOGISTIC_STEMS = {
+    "slowing": "กราฟแสดงการเติบโตของประชากรแบบลอจิสติก หมายเลขใดที่ประชากรยังเพิ่มขึ้น แต่อัตราการเติบโตกำลังลดลง",
+    "half": "กราฟแสดงการเติบโตของประชากรแบบลอจิสติก หมายเลขใดมีอัตราการเติบโตของประชากรสูงที่สุด",
+    "full": "กราฟแสดงการเติบโตของประชากรแบบลอจิสติก หมายเลขใดมีอัตราการเติบโตเป็นศูนย์",
+    "start": "กราฟแสดงการเติบโตของประชากรแบบลอจิสติก หมายเลขใดที่อัตราการเติบโตกำลังเพิ่มขึ้น",
+}
+
+
+@question_type("biology.posn2564_q74", display_name={"th": "การเติบโตแบบลอจิสติก"},
+               level=LEVEL, subject=SUBJECT, topic="ประชากร")
+class LogisticPlaces(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LOGISTIC_PLATES), rng.choice(tuple(LOGISTIC_STEMS))
+        return _numbered(
+            74, LOGISTIC_STEMS[case], spec, q74.solve(case=case, parts=spec.parts),
+            "ความชันของกราฟคืออัตราการเติบโต ความชันสูงที่สุดเมื่อประชากรเท่ากับ K/2",
+            "ประชากร", "กราฟลอจิสติก มีหมายเลข 1 ถึง 4")
+
+
+LICK_STEMS = {
+    "lick": "กราฟแสดงประชากรสัตว์ป่าในพื้นที่สี่แห่ง ภาพใดคือผลของการสร้างโป่งเทียม ที่ช่วยให้พื้นที่รองรับสัตว์ได้มากขึ้น",
+    "less": "กราฟแสดงประชากรสัตว์ป่าในพื้นที่สี่แห่ง ภาพใดคือผลเมื่อแหล่งอาหารในพื้นที่ลดลงถาวร",
+    "storm": "กราฟแสดงประชากรสัตว์ป่าในพื้นที่สี่แห่ง ภาพใดคือผลของน้ำท่วมฉับพลัน ที่ขีดจำกัดของพื้นที่ไม่เปลี่ยน",
+    "same": "กราฟแสดงประชากรสัตว์ป่าในพื้นที่สี่แห่ง ภาพใดคือพื้นที่ที่ไม่มีการเปลี่ยนแปลง",
+}
+
+
+@question_type("biology.posn2564_q75", display_name={"th": "ขีดจำกัดของพื้นที่"},
+               level=LEVEL, subject=SUBJECT, topic="ประชากร")
+class SaltLickChanges(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LICK_PANELS), rng.choice(tuple(LICK_STEMS))
+        return _panel(
+            75, LICK_STEMS[case], spec, q75.solve(case=case, parts=spec.parts),
+            "เส้นประคือจำนวนที่พื้นที่รองรับได้ ดูว่าเส้นประเลื่อนหรือไม่",
+            "ประชากร", "กราฟประชากรสัตว์สี่ภาพ A ถึง D")
+
+
+EATER_STEMS = {
+    "worm": "ภาพแสดงสิ่งมีชีวิตสี่ชนิดกำลังได้อาหาร ภาพใดคือผู้บริโภคซากอินทรีย์ (detritivore)",
+    "rot": "ภาพแสดงสิ่งมีชีวิตสี่ชนิดกำลังได้อาหาร ภาพใดคือผู้สลายสารอินทรีย์ (decomposer)",
+    "green": "ภาพแสดงสิ่งมีชีวิตสี่ชนิดกำลังได้อาหาร ภาพใดคือผู้บริโภคพืช",
+    "hunter": "ภาพแสดงสิ่งมีชีวิตสี่ชนิดกำลังได้อาหาร ภาพใดคือผู้ล่า",
+}
+
+
+@question_type("biology.posn2564_q76", display_name={"th": "ผู้บริโภคซากอินทรีย์"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class DetritusEaters(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(EATER_PANELS), rng.choice(tuple(EATER_STEMS))
+        return _panel(
+            76, EATER_STEMS[case], spec, q76.solve(case=case, parts=spec.parts),
+            "ดูว่าอาหารยังมีชีวิตหรือไม่ และย่อยภายในหรือภายนอกร่างกาย",
+            "ระบบนิเวศ", "ภาพสิ่งมีชีวิตสี่ชนิด A ถึง D")
+
+
+PARTNER_STEMS = {
+    "both": "ภาพแสดงสิ่งมีชีวิตที่อยู่ร่วมกันสี่แบบ ภาพใดเป็นภาวะพึ่งพากันหรือได้ประโยชน์ร่วมกันทั้งสองฝ่าย",
+    "one": "ภาพแสดงสิ่งมีชีวิตที่อยู่ร่วมกันสี่แบบ ภาพใดเป็นภาวะอิงอาศัย",
+    "steal": "ภาพแสดงสิ่งมีชีวิตที่อยู่ร่วมกันสี่แบบ ภาพใดเป็นภาวะปรสิต",
+    "rival": "ภาพแสดงสิ่งมีชีวิตที่อยู่ร่วมกันสี่แบบ ภาพใดเป็นภาวะแก่งแย่งแข่งขัน",
+}
+
+
+@question_type("biology.posn2564_q77", display_name={"th": "ความสัมพันธ์ระหว่างสิ่งมีชีวิต"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class ForestPartners(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(PARTNER_PANELS), rng.choice(tuple(PARTNER_STEMS))
+        return _panel(
+            77, PARTNER_STEMS[case], spec, q77.solve(case=case, parts=spec.parts),
+            "ถามทีละฝ่ายว่าได้ เสีย หรือไม่ได้ไม่เสียประโยชน์",
+            "ระบบนิเวศ", "ภาพสิ่งมีชีวิตอยู่ร่วมกันสี่ภาพ A ถึง D")
+
+
+BARRIER_STEMS = {
+    "travel": "ภาพแสดงสาเหตุสี่แบบที่หอยไม่แพร่ไปถึงที่ใหม่ ภาพใดคือถูกจำกัดด้วยความสามารถในการอพยพ",
+    "eaten": "ภาพแสดงสาเหตุสี่แบบที่หอยไม่แพร่ไปถึงที่ใหม่ ภาพใดคือถูกจำกัดด้วยผู้ล่า",
+    "cold": "ภาพแสดงสาเหตุสี่แบบที่หอยไม่แพร่ไปถึงที่ใหม่ ภาพใดคือถูกจำกัดด้วยปัจจัยทางกายภาพของแหล่งที่อยู่",
+    "food": "ภาพแสดงสาเหตุสี่แบบที่หอยไม่แพร่ไปถึงที่ใหม่ ภาพใดคือถูกจำกัดด้วยอาหาร",
+}
+
+
+@question_type("biology.posn2564_q78", display_name={"th": "ปัจจัยที่จำกัดการแพร่กระจาย"},
+               level=LEVEL, subject=SUBJECT, topic="ระบบนิเวศ")
+class SnailBarriers(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(BARRIER_PANELS), rng.choice(tuple(BARRIER_STEMS))
+        return _panel(
+            78, BARRIER_STEMS[case], spec, q78.solve(case=case, parts=spec.parts),
+            "ถ้าย้ายไปแล้วอยู่ได้ดี สิ่งที่เคยจำกัดคือการเดินทาง",
+            "ระบบนิเวศ", "ภาพหอยกับสิ่งกีดขวางสี่ภาพ A ถึง D")
+
+
+LEARNING_STEMS = {
+    "pair": "กราฟแสดงพฤติกรรมของสัตว์เมื่อถูกกระตุ้นซ้ำ 10 ครั้ง ภาพใดคือการเรียนรู้แบบมีเงื่อนไข (classical conditioning)",
+    "fade": "กราฟแสดงพฤติกรรมของสัตว์เมื่อถูกกระตุ้นซ้ำ 10 ครั้ง ภาพใดคือความเคยชิน (habituation)",
+    "maze": "กราฟแสดงพฤติกรรมของสัตว์เมื่อถูกกระตุ้นซ้ำ 10 ครั้ง ภาพใดคือการลองผิดลองถูก (trial and error)",
+    "reflex": "กราฟแสดงพฤติกรรมของสัตว์เมื่อถูกกระตุ้นซ้ำ 10 ครั้ง ภาพใดคือรีเฟล็กซ์ที่มีมาแต่กำเนิด",
+}
+
+
+@question_type("biology.posn2564_q79", display_name={"th": "การเรียนรู้ของสัตว์"},
+               level=LEVEL, subject=SUBJECT, topic="พฤติกรรมของสัตว์")
+class FourLearnings(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(LEARNING_PANELS), rng.choice(tuple(LEARNING_STEMS))
+        return _panel(
+            79, LEARNING_STEMS[case], spec, q79.solve(case=case, parts=spec.parts),
+            "รีเฟล็กซ์ไม่เปลี่ยนตามการฝึก ความเคยชินตอบสนองน้อยลง การมีเงื่อนไขตอบสนองต่อสิ่งเร้าใหม่มากขึ้น",
+            "พฤติกรรมของสัตว์", "กราฟพฤติกรรมสี่ภาพ A ถึง D")
+
+
+MIX_STEMS = {
+    "mixed": "ภาพแสดงโครโมโซมในเซลล์สี่เซลล์ของสิ่งมีชีวิตที่มี 2n = 4 ภาพใดคือเซลล์จากไมโอซิส ที่มีโครโมโซมคละกันจากพ่อและแม่",
+    "alike": "ภาพแสดงโครโมโซมในเซลล์สี่เซลล์ของสิ่งมีชีวิตที่มี 2n = 4 ภาพใดคือเซลล์จากไมโอซิสที่โครโมโซมทุกแท่งมาจากแม่",
+    "body": "ภาพแสดงโครโมโซมในเซลล์สี่เซลล์ของสิ่งมีชีวิตที่มี 2n = 4 ภาพใดคือเซลล์ร่างกายที่มีโครโมโซมครบสองชุด",
+    "faulty": "ภาพแสดงโครโมโซมในเซลล์สี่เซลล์ของสิ่งมีชีวิตที่มี 2n = 4 ภาพใดคือเซลล์ที่ฮอมอโลกัสโครโมโซมคู่ยาวไม่แยกจากกัน",
+}
+
+
+@question_type("biology.posn2564_q80", display_name={"th": "การรวมกลุ่มอย่างอิสระของโครโมโซม"},
+               level=LEVEL, subject=SUBJECT, topic="การถ่ายทอดลักษณะทางพันธุกรรม")
+class MixingOrNot(_Base):
+    def build(self, rng, **params):
+        spec, case = rng.choice(MIX_PANELS), rng.choice(tuple(MIX_STEMS))
+        return _panel(
+            80, MIX_STEMS[case], spec, q80.solve(case=case, parts=spec.parts),
+            "สีบอกว่ามาจากพ่อหรือแม่ เซลล์จากไมโอซิสมีโครโมโซมขนาดละหนึ่งแท่ง",
+            "การถ่ายทอดลักษณะทางพันธุกรรม", "ภาพโครโมโซมในเซลล์สี่ภาพ A ถึง D")
