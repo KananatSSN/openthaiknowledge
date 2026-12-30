@@ -77,6 +77,36 @@ NEW = {
             'covered_by': [],
         },
     ],
+    'entrance-number-theory': [
+        {
+            'id': 'math.entrance.repunit-products',
+            'kind': 'concept',
+            'title': 'ผลคูณกับจำนวนที่ทุกหลักเป็น 1',
+            'statement': 'คูณจำนวนที่ทุกหลักเป็น 1 ด้วยจำนวนที่ใกล้ 10 หรือ 200 ได้ง่ายเมื่อเขียนตัวคูณเป็นผลต่าง เช่น 199 = 200 − 1 และ 9 = 10 − 1 แล้วลบกันทีละหลัก',
+            'steps': [
+                'เขียนตัวคูณเป็นผลต่างของจำนวนที่คูณง่าย',
+                'ลบกันแล้วดูแบบรูปของเลขโดดจากกรณีที่มีหลักน้อย ๆ',
+                'นับเลขโดดแต่ละชนิดหรือหาผลบวกของเลขโดด',
+            ],
+            'sources': [],
+            'covered_by': [],
+        },
+    ],
+    'entrance-counting': [
+        {
+            'id': 'math.entrance.dictionary-order-rank',
+            'kind': 'concept',
+            'title': 'ลำดับที่ของคำเมื่อเรียงแบบพจนานุกรม',
+            'statement': 'ลำดับที่ของคำเท่ากับจำนวนคำที่มาก่อนบวก 1 โดยนับคำที่มาก่อนทีละตำแหน่งจากซ้ายไปขวา',
+            'steps': [
+                'ที่แต่ละตำแหน่งนับตัวอักษรที่ยังไม่ใช้ซึ่งมาก่อนตัวที่อยู่ตรงนั้น',
+                'คูณด้วยจำนวนวิธีเรียงตัวอักษรที่เหลือ',
+                'รวมทุกตำแหน่งแล้วบวก 1',
+            ],
+            'sources': [],
+            'covered_by': [],
+        },
+    ],
 }
 
 # year of the test -> unit(s) of the items in order, without ``math.``
@@ -135,6 +165,60 @@ OWN = {
         entrance.periodic-schedule-total entrance.map-colouring entrance.angle-bisection-construction
         entrance.views-surface-area entrance.number-base-codes entrance.cryptarithm-digits
         entrance.units-digit-power entrance.telescoping-fraction-sum''',
+    '2562 All Star': '''
+        entrance.cryptarithm-digits entrance.repunit-products entrance.dilution entrance.painted-cube-faces
+        entrance.line-through-point entrance.trailing-zeros entrance.lcm-meeting-time entrance.triangle-angle-sum
+        entrance.paper-folding entrance.polyhedron-euler-count entrance.congruence-reasoning
+        entrance.remainder-conditions entrance.figure-pattern-count entrance.table-reading entrance.rate-over-time
+        entrance.mean-adjust-total entrance.distinct-digit-numbers entrance.percent-change-count
+        entrance.legs-count-equation entrance.rate-over-time entrance.defined-operation
+        entrance.congruence-reasoning entrance.scoring-equation entrance.gcd-spacing entrance.shaded-area-circles
+        entrance.grid-pattern-relation entrance.polygon-diagonals-angle-sum entrance.two-event-union
+        entrance.triangle-area-ratio entrance.arc-perimeter''',
+    '2562': '''
+        entrance.solve-linear-equation entrance.angle-sum-straight-line entrance.percent-categories
+        entrance.volume-proportion-materials entrance.dilution entrance.parallel-angle-chase
+        entrance.count-squares-figure entrance.gcd-lcm-statements entrance.shaded-area-circles
+        entrance.powers-evaluate entrance.compare-fraction-expressions entrance.painted-cube-faces
+        entrance.parallel-angle-chase entrance.percent-categories entrance.fraction-of-whole-equation
+        entrance.compound-deposits entrance.arc-perimeter entrance.stacked-blocks-volume entrance.heading-turns
+        entrance.shaded-area-circles entrance.figure-pattern-count entrance.venn-region-counts
+        entrance.percent-change-count entrance.exponent-laws-m2 entrance.absolute-value-statements
+        entrance.toggle-divisor-cards entrance.fraction-array-pattern entrance.cryptarithm-digits
+        entrance.defined-operation entrance.primes-in-range''',
+    '2563': '''
+        entrance.magic-square entrance.arithmetic-pattern-term entrance.order-of-operations-nested
+        entrance.compare-fraction-expressions entrance.composite-squares-area entrance.views-surface-area
+        entrance.polygon-diagonals-angle-sum entrance.exponent-expression-square entrance.mixed-operations
+        entrance.counting-arrangements entrance.right-triangle-two-heights entrance.paper-folding
+        entrance.views-surface-area entrance.table-reading entrance.percent-categories entrance.chart-two-series
+        entrance.percent-change-count entrance.small-integer-system entrance.exponent-expression-square
+        entrance.trailing-zeros entrance.divisor-count-formula entrance.composite-solid-volume
+        entrance.figure-pattern-count entrance.magic-square entrance.exponent-laws-m2
+        entrance.periodic-schedule-total entrance.nested-tangent-circles entrance.rolling-circle-path
+        entrance.dictionary-order-rank entrance.repunit-products''',
+    '2564': '''
+        entrance.order-of-operations-nested entrance.solve-linear-equation entrance.exponent-laws-statements
+        entrance.circle-scale-area entrance.pie-angle-share entrance.ratio-chain-parts
+        entrance.wire-shapes-perimeter entrance.composite-solid-volume entrance.table-reading
+        entrance.views-surface-area entrance.staircase-perimeter entrance.paper-folding entrance.scoring-equation
+        entrance.polygon-diagonals-angle-sum entrance.triangle-inequality entrance.views-surface-area
+        entrance.factor-product-extremes entrance.units-digit-power entrance.painted-cube-faces
+        entrance.counting-arrangements entrance.triangle-area-ratio entrance.solids-of-revolution
+        entrance.polygon-diagonals-angle-sum entrance.solid-net-folding entrance.figure-pattern-count
+        entrance.exponent-laws-compare entrance.range-count-multiples entrance.small-integer-system
+        entrance.chord-angle-chase entrance.calendar-weekday''',
+    '2565': '''
+        entrance.arithmetic-sum entrance.divisor-count-formula entrance.table-reading
+        entrance.similar-triangles-ratio entrance.mean-total-parts entrance.polygon-diagonals-angle-sum
+        entrance.arc-perimeter entrance.dilution entrance.composite-solid-surface entrance.digit-condition-casework
+        entrance.defined-operation entrance.shaded-area-circles entrance.pictograph-reading
+        entrance.percent-categories entrance.primes-in-range entrance.fraction-of-whole-equation
+        entrance.calendar-weekday entrance.chart-two-series entrance.difference-of-squares-count
+        entrance.ratio-chain-parts entrance.fibonacci-like-sum entrance.distinct-prime-factors
+        entrance.program-flow-steps entrance.figure-pattern-count entrance.alloy-percent entrance.views-surface-area
+        entrance.successive-percent-increase entrance.parallel-angle-chase entrance.triangle-angle-sum
+        entrance.shaded-area-circles''',
 }
 
 if __name__ == '__main__':
