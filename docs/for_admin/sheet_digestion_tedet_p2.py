@@ -185,6 +185,49 @@ OWN = {
         entrance.defined-operation entrance.symbol-grid-equations entrance.count-squares-figure
         entrance.compare-large-numbers entrance.small-integer-system entrance.pictograph-reading
         entrance.digit-position-sequence entrance.coin-change-count''',
+    '2566': '''
+        entrance.row-pattern-position entrance.mixed-operations entrance.arithmetic-table-entry
+        entrance.shape-names-sides entrance.shape-names-sides entrance.shape-names-sides entrance.mixed-operations
+        entrance.mixed-operations entrance.logic-deduction entrance.pictograph-reading entrance.overlap-outline
+        entrance.unit-length-counting entrance.logic-deduction entrance.unit-length-counting entrance.table-reading
+        entrance.pictograph-reading entrance.mixed-operations entrance.scale-reading entrance.table-reading
+        entrance.table-reading entrance.digit-condition-casework entrance.digit-condition-casework
+        entrance.figure-pattern-count entrance.row-pattern-position entrance.coin-change-count
+        entrance.wire-shapes-perimeter entrance.counting-arrangements entrance.defined-operation
+        entrance.legs-count-equation entrance.decode-from-examples''',
+    '2567': '''
+        entrance.shape-names-sides entrance.number-triple-conditions entrance.arithmetic-table-entry
+        entrance.mixed-operations entrance.overlap-outline entrance.mixed-operations entrance.mixed-operations
+        entrance.large-add-sub entrance.table-reading entrance.tile-shape-enumeration entrance.scale-reading
+        entrance.stacked-blocks-volume entrance.unit-length-counting entrance.decode-from-examples
+        entrance.tile-shape-enumeration entrance.row-pattern-position entrance.map-directions
+        entrance.compare-large-numbers entrance.pictograph-reading entrance.ceiling-division-units
+        entrance.row-pattern-position entrance.small-integer-system entrance.round-robin-points
+        entrance.number-triple-conditions entrance.decode-from-examples entrance.table-reading
+        entrance.distinct-digit-numbers entrance.unit-length-counting entrance.legs-count-equation
+        entrance.coin-count-system''',
+    '2568': '''
+        entrance.large-add-sub entrance.taxicab-distance entrance.mixed-operations entrance.mixed-operations
+        entrance.capacity-compare entrance.mixed-operations entrance.ceiling-division-units
+        entrance.venn-region-counts entrance.count-triangles-figure entrance.table-reading
+        entrance.square-rectangle-area entrance.compare-large-numbers entrance.pictograph-reading
+        entrance.pictograph-reading entrance.queue-position-count entrance.inequality-bounds
+        entrance.venn-region-counts entrance.tile-shape-enumeration entrance.weight-relations
+        entrance.symbol-grid-equations entrance.row-pattern-position entrance.table-reading
+        entrance.board-move-count entrance.capacity-compare entrance.solve-linear-equation
+        entrance.coin-change-count entrance.row-pattern-position entrance.counting-arrangements
+        entrance.scoring-equation entrance.decode-from-examples''',
+    '2569': '''
+        entrance.large-add-sub entrance.solve-linear-equation entrance.arithmetic-table-entry
+        entrance.row-pattern-position entrance.table-reading entrance.scale-reading entrance.capacity-compare
+        entrance.square-rectangle-area entrance.unit-length-counting entrance.stacked-blocks-volume
+        entrance.row-pattern-position entrance.pouring-shares entrance.digit-condition-casework
+        entrance.arithmetic-pattern-term entrance.inequality-bounds entrance.pictograph-reading
+        entrance.ceiling-division-units entrance.stacked-blocks-volume entrance.number-triple-conditions
+        entrance.ceiling-division-units entrance.logic-deduction entrance.unit-length-counting
+        entrance.logic-deduction entrance.pictograph-reading entrance.figure-pattern-count
+        entrance.symbol-grid-equations entrance.venn-region-counts entrance.count-squares-figure
+        entrance.counting-arrangements entrance.unit-length-counting''',
 }
 
 if __name__ == '__main__':
