@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารชีวโมเลกุล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.one_sample_three_tests.procedure",
+      "kind": "procedure",
+      "title": "การทดสอบสารชีวโมเลกุล",
+      "statement": "สารที่ให้ผลบวกกับเบเนดิกต์และไบยูเรตมีทั้งน้ำตาลรีดิวซ์และพันธะเพปไทด์ กลูตาไทโอนมีกรดแอมิโนสามหน่วยต่อกันด้วยพันธะแบบเพปไทด์สองพันธะ และสร้างโดยเอนไซม์ ไม่ได้แปลรหัสจากยีน",
+      "steps": [
+        "อ่านผลเบเนดิกต์",
+        "อ่านผลไบยูเรต",
+        "อ่านผลกระดาษ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 10
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q10"
+      ],
+      "note": "One bond of glutathione uses the side chain of glutamate, so strictly it is a gamma-peptide bond."
+    }
+  ]
+}

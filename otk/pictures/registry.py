@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import assay_diagrams as assay
+from otk.sets._support import bristle_diagrams as bristle
 from otk.sets._support import envoy_diagrams as envoy
 from otk.sets._support import wingbeat_diagrams as wingbeat
 from otk.sets._support import burrow_diagrams as burrow
@@ -911,6 +913,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (wingbeat.LENGTH_PANELS, "wingbeat_pictures:make_sarcomere_lengths"),
     (wingbeat.MOVER_PANELS, "wingbeat_pictures:make_moving_by_what"),
     (wingbeat.STROKE_PANELS, "wingbeat_pictures:make_bee_wing_strokes"),
+    # sorted cells, glucose tubes, a protein blot, sprouting beans and food tests: assay_pictures.py
+    (assay.SORTED_PLATES, "assay_pictures:make_sorted_fish_cells"),
+    (assay.TUBE_PANELS, "assay_pictures:make_glucose_tube_curves"),
+    (assay.LANE_PLATES, "assay_pictures:make_blot_of_cell_parts"),
+    (assay.SPROUT_PANELS, "assay_pictures:make_sprouting_bean_tubes"),
+    (assay.RESULT_PANELS, "assay_pictures:make_three_food_tests"),
+    # sperm cuts, a stopped chain, giant molecules, kinds of cells and endosperm: bristle_pictures.py
+    (bristle.SECTION_PANELS, "bristle_pictures:make_sperm_cross_cuts"),
+    (bristle.CHAIN_PANELS, "bristle_pictures:make_chain_stoppers"),
+    (bristle.GIANT_PANELS, "bristle_pictures:make_chains_and_brushes"),
+    (bristle.KIND_PANELS, "bristle_pictures:make_cell_or_not"),
+    (bristle.ENDOSPERM_PANELS, "bristle_pictures:make_endosperm_alleles"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

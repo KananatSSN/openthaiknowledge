@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.where_the_electron_line_stops.procedure",
+      "kind": "procedure",
+      "title": "การยับยั้งการถ่ายทอดอิเล็กตรอน",
+      "statement": "เมื่อโคเอนไซม์ Q หรือไซโทโครม c ถูกยับยั้ง อิเล็กตรอนไหลต่อไม่ได้ จึงไม่เกิดความต่างของโปรตอน ถ้าเยื่อหุ้มรั่ว โปรตอนไหลกลับโดยไม่ผ่านเอนไซม์สร้าง ATP",
+      "steps": [
+        "ไล่เส้นทางอิเล็กตรอน",
+        "ดูโปรตอน",
+        "ดูเอนไซม์สร้าง ATP"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 4
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q04"
+      ],
+      "note": "For ง, complex I and III can pump only until the carriers before the block are full; the solver treats the steady state."
+    }
+  ]
+}

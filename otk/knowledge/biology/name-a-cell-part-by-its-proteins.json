@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.name_a_cell_part_by_its_proteins.procedure",
+      "kind": "procedure",
+      "title": "แถบโปรตีนกับส่วนของเซลล์",
+      "statement": "ส่วนของเซลล์ระบุได้จากโปรตีนที่พบมาก ฮิสโทนอยู่กับดีเอ็นเอในนิวเคลียส เคราทินอยู่ในไซโทสเกเลตัน HSP90 อยู่ในไซโทซอล และโปรตีนปั๊มอยู่ที่เยื่อหุ้ม",
+      "steps": [
+        "หาแถบเข้มที่สุด",
+        "อ่านชื่อโปรตีน",
+        "ระบุส่วนของเซลล์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 5
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q05"
+      ],
+      "note": "The paper lists calreticulin as a membrane protein; it is mainly dissolved inside the ER, so the plate uses the Na/K pump."
+    }
+  ]
+}

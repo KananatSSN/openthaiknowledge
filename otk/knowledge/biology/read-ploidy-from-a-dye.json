@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การแบ่งเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.read_ploidy_from_a_dye.procedure",
+      "kind": "procedure",
+      "title": "ปริมาณดีเอ็นเอในเซลล์อัณฑะ",
+      "statement": "ในอัณฑะ เซลล์แฮพลอยด์มีดีเอ็นเอหนึ่งส่วน เซลล์ก่อนจำลองดีเอ็นเอมีสองส่วน และเซลล์ในระยะโพรเฟส I มีสี่ส่วน ครอสซิงโอเวอร์จึงศึกษาจากเซลล์กลุ่มที่มีสี่ส่วน",
+      "steps": [
+        "หาค่าของเซลล์แฮพลอยด์",
+        "หารค่าอื่นด้วยค่านั้น",
+        "ระบุระยะ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 1
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q01"
+      ],
+      "note": "The graph is redrawn; the peak heights are not the paper's data."
+    }
+  ]
+}

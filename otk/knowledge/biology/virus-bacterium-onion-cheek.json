@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.virus_bacterium_onion_cheek.procedure",
+      "kind": "procedure",
+      "title": "ไวรัส โพรแคริโอต และยูแคริโอต",
+      "statement": "ไวรัสไม่ใช่เซลล์ แบคทีเรียเป็นเซลล์ที่ไม่มีเยื่อหุ้มนิวเคลียสและมีผนังเพปทิโดไกลแคน เซลล์พืชมีนิวเคลียสและผนังเซลลูโลส เซลล์สัตว์มีนิวเคลียสแต่ไม่มีผนัง",
+      "steps": [
+        "ดูว่าเป็นเซลล์หรือไม่",
+        "หานิวเคลียส",
+        "หาผนังเซลล์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 8
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q08"
+      ],
+      "note": "Sizes are not to one scale; a virus is far smaller than any cell."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "โครงสร้างของเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.what_a_cut_through_a_sperm_shows.procedure",
+      "kind": "procedure",
+      "title": "ภาพตัดขวางของสเปิร์ม",
+      "statement": "เซนทริโอลมีไมโครทูบูลเก้าชุดโดยไม่มีคู่กลาง (9+0) ส่วนหางทุกช่วงมีแบบ 9+2 ไมโทคอนเดรียอยู่เฉพาะส่วนกลาง และไดนีนทำให้หางโบก",
+      "steps": [
+        "นับชุดของไมโครทูบูล",
+        "ดูคู่กลาง",
+        "ดูสิ่งที่หุ้ม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 3
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q03"
+      ],
+      "note": "In some mammals the sperm's distal centriole loses the regular pattern; the paper means the textbook one."
+    }
+  ]
+}

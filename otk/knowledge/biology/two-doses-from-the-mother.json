@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.two_doses_from_the_mother.procedure",
+      "kind": "procedure",
+      "title": "แอลลีลในเอนโดสเปิร์ม",
+      "statement": "เอนโดสเปิร์มมีโครโมโซมสามชุด โพลาร์นิวเคลียสสองอันมีแอลลีลเหมือนไข่ จึงได้จากแม่สองชุดที่เหมือนกัน และจากพ่อหนึ่งชุด",
+      "steps": [
+        "แยกแอลลีลจากแม่",
+        "หาแอลลีลจากพ่อ",
+        "เทียบกับเอ็มบริโอ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 9
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q09"
+      ],
+      "note": "The usual seven-celled embryo sac is assumed."
+    }
+  ]
+}

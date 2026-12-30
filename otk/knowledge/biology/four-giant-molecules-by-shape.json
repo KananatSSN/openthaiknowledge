@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "สารชีวโมเลกุล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.four_giant_molecules_by_shape.procedure",
+      "kind": "procedure",
+      "title": "สารโมเลกุลใหญ่ในสิ่งมีชีวิต",
+      "statement": "ไกลโคเจนเป็นกลูโคสแตกแขนงในสัตว์ เซลลูโลสเป็นกลูโคสสายตรงในพืช ดีเอ็นเอพบในทั้งพืชและสัตว์ ส่วนโปรทีโอไกลแคนมีแกนโปรตีนกับสายคาร์โบไฮเดรตในกระดูกอ่อน",
+      "steps": [
+        "ดูหน่วยย่อย",
+        "ดูการแตกแขนง",
+        "ระบุแหล่งที่พบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 7
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q07"
+      ],
+      "note": "Option ง is arguable: some books class proteoglycans among the glycoproteins. Sea squirts, animals that make cellulose, are left out."
+    }
+  ]
+}

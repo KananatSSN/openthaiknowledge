@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.shorter_time_means_faster_breathing.procedure",
+      "kind": "procedure",
+      "title": "อุณหภูมิกับการหายใจของเมล็ด",
+      "statement": "อัตราการหายใจของเมล็ดแปรผกผันกับเวลาที่สารละลายเปลี่ยนสี สูงที่สุดใกล้อุณหภูมิที่เหมาะสมของเอนไซม์ และลดลงเมื่อร้อนเกินไป",
+      "steps": [
+        "อ่านเวลา",
+        "กลับเป็นอัตรา",
+        "เทียบกับอุณหภูมิ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 6
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q06"
+      ],
+      "note": "Option ง holds if all tubes end at the same time. If each ends when its own dye changes, equal CO2 has been made and the oxygen left would be the same; the other options are still wrong."
+    }
+  ]
+}

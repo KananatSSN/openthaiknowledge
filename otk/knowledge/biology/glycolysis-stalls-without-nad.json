@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "การหายใจระดับเซลล์",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.glycolysis_stalls_without_nad.procedure",
+      "kind": "procedure",
+      "title": "ไกลโคลิซิสต้องใช้ NAD⁺",
+      "statement": "ไกลโคลิซิสในไซโทพลาซึมที่แยกออกมาหยุดเมื่อ NAD⁺ หมด แลกเทตดีไฮโดรจีเนสเปลี่ยน NADH กลับเป็น NAD⁺ จึงสร้าง ATP ต่อได้",
+      "steps": [
+        "ดูว่ากลูโคสเหลือหรือไม่",
+        "ดูไพรูเวต",
+        "ดูแลกเทต"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-64-biology.pdf",
+          "item": 2
+        }
+      ],
+      "covered_by": [
+        "biology.posn2564_q02"
+      ],
+      "note": "Curves are schematic, not measured. Two lactates form from each glucose."
+    }
+  ]
+}

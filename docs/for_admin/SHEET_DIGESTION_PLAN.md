@@ -59,6 +59,14 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
+### Biology POSN 2564 bank — in progress, 10/100 (2026-12-30)
+
+- Branch: `digest/posn2564-biology`, here and in the bank repository, started from `digest/posn2565-biology`.
+- Questions 1–10 are done; next is wave 2, questions 11–20.
+- `docs/for_admin/sheet_digestion_biology2564.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
+- The PDF is a scan of 26 pages with no text layer and no answer key; every question is read from rendered pages.
+- Plates come in 8 balanced orders, as for 2565.
+
 ### Biology POSN 2565 bank — complete, 2026-12-30
 
 - Branch: `digest/posn2565-biology`, here and in the bank repository, started from `digest/posn2567-biology`.
@@ -4519,4 +4527,11 @@ Renamed subject, venue, level and collection folders to English and updated inde
 
 - Ten solvers, generators and knowledge units on reproductive isolation, genetic drift, hormones and other signals, hormone formulas, growth hormone, sarcomeres, toxic goitre, hormone triggers, the cytoskeleton and insect flight.
 - Ten new plate families: `otk/pictures/envoy_pictures.py` and `otk/pictures/wingbeat_pictures.py`; the formulas are drawn from atom-and-bond lists whose atom and ring counts a test compares with the solver's.
+- Targeted batch passed.
+
+### 2026-12-30 — POSN 2564 biology, wave 1 (questions 1–10)
+
+- Ten solvers, generators and knowledge units on DNA content and ploidy, NAD+ in glycolysis, sperm structure, the electron transport chain, protein blots, respiration of beans, macromolecules, cells and viruses, endosperm genetics and food tests.
+- Ten new plate families: `otk/pictures/assay_pictures.py` and `otk/pictures/bristle_pictures.py`.
+- Judgement calls: question 4 (ง would hold briefly), question 6 (ง needs equal running times) and question 7 (ง is arguable).
 - Targeted batch passed.
