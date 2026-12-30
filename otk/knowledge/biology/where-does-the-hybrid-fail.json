@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "วิวัฒนาการของประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.where_does_the_hybrid_fail.procedure",
+      "kind": "procedure",
+      "title": "กลไกแยกทางการสืบพันธุ์หลังระยะไซโกต",
+      "statement": "กลไกหลังระยะไซโกตมีสามแบบ ลูกผสมตายก่อนวัยเจริญพันธุ์ ลูกผสมเป็นหมัน และลูกผสมล้มเหลวในรุ่น F2",
+      "steps": [
+        "ดูต้น F1",
+        "ดูเมล็ด",
+        "ดูต้น F2"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 90
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q90"
+      ],
+      "note": "Choice ง (sterile hybrids too) can be argued; many plant hybrids are sterile."
+    }
+  ]
+}

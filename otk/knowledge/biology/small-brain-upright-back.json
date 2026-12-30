@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "วิวัฒนาการของประชากร",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.small_brain_upright_back.procedure",
+      "kind": "procedure",
+      "title": "ลูซีกับการเดินสองขา",
+      "statement": "Australopithecus afarensis เดินสองขาแล้ว แต่สมองยังใกล้เคียงกับชิมแปนซี การเดินสองขาจึงเกิดก่อนสมองใหญ่",
+      "steps": [
+        "ดูจุดต่อกระดูกสันหลัง",
+        "อ่านปริมาตรสมอง",
+        "จับคู่ชนิด"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 82
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q82"
+      ],
+      "note": "Lucy's own skull is mostly missing; the shape follows others of the species."
+    }
+  ]
+}

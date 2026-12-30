@@ -59,10 +59,10 @@ openthaiknowledge-bank/  ──1 scan────▶ otk/sheets/bank.json  (path
 
 Phases in build order. Check an item only when its tests pass.
 
-### Biology POSN 2562 bank — in progress, 80/100 (2026-12-30)
+### Biology POSN 2562 bank — in progress, 90/100 (2026-12-30)
 
 - Branch: `digest/posn2562-biology`, here and in the bank repository, started from `digest/posn2564-biology`.
-- Questions 1–80 are done; next is wave 9, questions 81–90.
+- Questions 1–90 are done; next is wave 10, questions 91–100.
 - `docs/for_admin/sheet_digestion_biology2562.py` writes the sheet record, knowledge units and private digest; add a wave by adding rows to its `ITEMS`.
 - The PDF has 21 pages, a text layer that drops some letters, and no answer key; every question is read from rendered pages.
 - Plates come in 8 balanced orders, as for 2564.
@@ -4647,3 +4647,9 @@ Renamed subject, venue, level and collection folders to English and updated inde
 - Questions 71-80: notochords, tree shapes, lake zones, growth counts, survivors, bare rock to forest, leaf traps, the salmon trip, yearly growth and Mendel at the bench.
 - Q74: ก is arguable if it means the rate per head.
 - Tests: 34,417 + 444 + 211 passed; Ruff clean.
+
+### 2026-12-30 — POSN 2562 biology, wave 9 (questions 81–90)
+
+- Questions 81-90: chances of eggs and pollen, four skulls, crosses worked gene by gene, children of two flowers, allele slots, spike lengths and hybrid fates.
+- Q90: ง is arguable (sterile hybrids are common in plants too). Q88 assumes diploids.
+- Tests: 34,500 + 494 + 221 passed; Ruff clean.

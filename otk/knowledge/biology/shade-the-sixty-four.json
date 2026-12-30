@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.shade_the_sixty_four.procedure",
+      "kind": "procedure",
+      "title": "ความน่าจะเป็นของสามยีน",
+      "statement": "ในการผสม TtPpRr กับ TtPpRr โอกาสเป็นโฮโมไซกัสทุกยีนคือ 8 ใน 64 หนึ่งในนั้นเหมือนพ่อแม่ อีกเจ็ดต่างจากพ่อแม่",
+      "steps": [
+        "หาแนวทแยง",
+        "แยกช่องที่เหมือนพ่อแม่",
+        "นับช่อง"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 85
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q85"
+      ],
+      "note": "Assumes the three genes sort freely."
+    }
+  ]
+}

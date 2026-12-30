@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.how_many_kinds_of_pollen.procedure",
+      "kind": "procedure",
+      "title": "การสร้างเรณูแบบแยกอิสระ",
+      "statement": "ต้น TtRr ที่ยีนแยกกันอิสระสร้างเซลล์สืบพันธุ์สี่แบบ แบบละหนึ่งในสี่",
+      "steps": [
+        "นับแบบ",
+        "ดูโครโมโซม",
+        "หาจีโนไทป์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 86
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q86"
+      ],
+      "note": "Genes drawn on one chromosome are taken as never crossing over."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.which_plant_filled_the_bag.procedure",
+      "kind": "procedure",
+      "title": "ความน่าจะเป็นของเซลล์สืบพันธุ์",
+      "statement": "ต้นพันธุ์แท้สร้างเซลล์สืบพันธุ์แบบเดียว ต้น Tt สร้างสองแบบเท่ากัน แบบละหนึ่งในสอง",
+      "steps": [
+        "นับ T และ t",
+        "หาอัตราส่วน",
+        "หาจีโนไทป์ของต้นแม่"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 81
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q81"
+      ],
+      "note": "Twelve eggs shown at the exact ratio; real samples vary by chance."
+    }
+  ]
+}

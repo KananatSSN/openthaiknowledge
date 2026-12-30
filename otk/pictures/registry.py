@@ -49,6 +49,8 @@ from otk.sets._support import inheritance_diagrams as inheritance
 from otk.sets._support import mendel_diagrams as mendel
 from otk.sets._support import movement_diagrams as movement
 from otk.sets._support import microscope_diagrams as microscope
+from otk.sets._support import punnett_diagrams as punnett
+from otk.sets._support import hybrid_diagrams as hybrid
 from otk.sets._support import taiga_diagrams as taiga
 from otk.sets._support import trapline_diagrams as trapline
 from otk.sets._support import guttation_diagrams as guttation
@@ -1163,6 +1165,18 @@ FAMILIES: tuple[tuple[tuple, str], ...] = (
     (trapline.TRAP_PANELS, "trapline_pictures:make_four_leaf_traps"),
     (trapline.SALMON_PLATES, "trapline_pictures:make_salmon_round_trip"),
     (trapline.BENCH_PLATES, "trapline_pictures:make_mendel_pea_bench"),
+    # bags of eggs, one-gene squares, trays of peas, sixty-four squares and pollen: punnett_pictures.py
+    (punnett.BAG_PANELS, "punnett_pictures:make_gamete_marble_bags"),
+    (punnett.SQUARE_PANELS, "punnett_pictures:make_one_gene_squares"),
+    (punnett.TRAY_PANELS, "punnett_pictures:make_trays_of_sixteen_peas"),
+    (punnett.MARKED_PANELS, "punnett_pictures:make_sixty_four_squares"),
+    (punnett.GRAIN_PANELS, "punnett_pictures:make_pollen_grain_types"),
+    # skulls, children of two flowers, allele slots, flower spikes and hybrid fates: hybrid_pictures.py
+    (hybrid.SKULL_PANELS, "hybrid_pictures:make_four_skulls_side"),
+    (hybrid.CHILD_PANELS, "hybrid_pictures:make_child_of_red_and_white"),
+    (hybrid.SLOT_PANELS, "hybrid_pictures:make_allele_slots_in_a_cell"),
+    (hybrid.SPIKE_PANELS, "hybrid_pictures:make_flower_spike_families"),
+    (hybrid.HYBRID_PANELS, "hybrid_pictures:make_fate_of_a_hybrid_plant"),
 )
 
 # pyplot keeps global state; one drawing at a time. Drawing is rare — each

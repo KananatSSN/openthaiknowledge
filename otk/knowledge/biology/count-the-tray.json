@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.count_the_tray.procedure",
+      "kind": "procedure",
+      "title": "อัตราส่วนฟีโนไทป์สองลักษณะ",
+      "statement": "การผสมตัวเองของ YyRr ได้ 9 ต่อ 3 ต่อ 3 ต่อ 1 ลูกที่เหมือนรุ่นพ่อแม่ YYRR และ yyrr รวมกันเป็น 10 ใน 16",
+      "steps": [
+        "นับแต่ละแบบ",
+        "หาอัตราส่วน",
+        "จับคู่การผสม"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 84
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q84"
+      ],
+      "note": "Trays show the exact expected ratio."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่นอกเหนือกฎของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.pink_patched_or_plain.procedure",
+      "kind": "procedure",
+      "title": "ความเด่นไม่สมบูรณ์",
+      "statement": "ความเด่นไม่สมบูรณ์ให้ลูกมีลักษณะกึ่งกลาง ความเด่นร่วมให้เห็นลักษณะของทั้งสองแอลลีล",
+      "steps": [
+        "ดูสีพ่อแม่",
+        "ดูสีลูก",
+        "บอกแบบ"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 87
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q87"
+      ],
+      "note": "Pigments blend in the flower, but the alleles stay separate."
+    }
+  ]
+}

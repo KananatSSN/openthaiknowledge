@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่นอกเหนือกฎของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.short_middle_or_long.procedure",
+      "kind": "procedure",
+      "title": "ความยาวช่อดอกแบบเด่นไม่สมบูรณ์",
+      "statement": "เมื่อความเด่นไม่สมบูรณ์ เฮเทอโรไซกัสมีลักษณะกึ่งกลาง พ่อแม่ที่ยาวต่างกันจึงไม่ให้ลูกทั้งหมดเหมือนต้นใดต้นหนึ่ง",
+      "steps": [
+        "ดูความยาวพ่อแม่",
+        "เขียนจีโนไทป์",
+        "ดูความยาวของลูก"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 89
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q89"
+      ],
+      "note": "Four children are drawn at the expected ratio."
+    }
+  ]
+}

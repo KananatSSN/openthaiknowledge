@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "พันธุศาสตร์ของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.one_gene_at_a_time.procedure",
+      "kind": "procedure",
+      "title": "การผสมหลายยีนทีละคู่",
+      "statement": "ยีนที่แยกกันอิสระคิดทีละคู่ได้ แล้วนำจำนวนแบบของแต่ละคู่มาคูณกัน",
+      "steps": [
+        "เขียนตารางของแต่ละยีน",
+        "นับแบบ",
+        "คูณกัน"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 83
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q83"
+      ],
+      "note": "Assumes the seven genes sort freely."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "subject": "ชีวะ",
+  "topic": "ลักษณะที่นอกเหนือกฎของเมนเดล",
+  "level": "โอลิมปิก (สอวน.)",
+  "units": [
+    {
+      "id": "biology.how_many_alleles_fit.procedure",
+      "kind": "procedure",
+      "title": "มัลติเพิลแอลลีลในสิ่งมีชีวิตหนึ่งตัว",
+      "statement": "ประชากรอาจมีแอลลีลของยีนหนึ่งหลายแบบ แต่สิ่งมีชีวิตดิพลอยด์หนึ่งตัวมีได้ไม่เกินสองแบบ",
+      "steps": [
+        "นับสำเนายีน",
+        "นับแบบแอลลีล",
+        "บอกจีโนไทป์"
+      ],
+      "sources": [
+        {
+          "sheet": "biology/level/upper-secondary/posn-biology/posn1-62-biology.pdf",
+          "item": 88
+        }
+      ],
+      "covered_by": [
+        "biology.posn2562_q88"
+      ],
+      "note": "The paper means diploids; a plant with three chromosome sets can hold three."
+    }
+  ]
+}

@@ -9,6 +9,8 @@ from PIL import Image
 
 from otk.core import generate
 from otk.pictures.registry import diagram_path
+from otk.sets._support import punnett_diagrams as punnett
+from otk.sets._support import hybrid_diagrams as hybrid
 from otk.sets._support import taiga_diagrams as taiga
 from otk.sets._support import trapline_diagrams as trapline
 from otk.sets._support import guttation_diagrams as guttation
@@ -27,7 +29,7 @@ from otk.sets._support import glycan_diagrams as glycan
 from otk.sets._support import lysosome_diagrams as lysosome
 from otk.sets.biology.olympiad import posn2562 as sets
 
-NUMBERS = tuple(range(1, 81))
+NUMBERS = tuple(range(1, 91))
 FAMILIES = (lysosome.ROUTE_PLATES, lysosome.COAT_PLATES, lysosome.STAGE_PANELS,
             lysosome.CHAIN_PLATES, lysosome.JOB_PANELS, glycan.FATE_PANELS,
             glycan.CHROMATID_PANELS, glycan.CHAIN_PANELS, glycan.BEAKER_PANELS,
@@ -59,7 +61,11 @@ FAMILIES = (lysosome.ROUTE_PLATES, lysosome.COAT_PLATES, lysosome.STAGE_PANELS,
             taiga.TREE_PANELS, taiga.LAKE_PLATES, taiga.GROWTH_PANELS,
             taiga.ALIVE_PANELS, taiga.ROCK_PLATES, taiga.YIELD_PANELS,
             trapline.ROD_PANELS, trapline.TRAP_PANELS, trapline.SALMON_PLATES,
-            trapline.BENCH_PLATES)
+            trapline.BENCH_PLATES,
+            punnett.BAG_PANELS, punnett.SQUARE_PANELS, punnett.TRAY_PANELS,
+            punnett.MARKED_PANELS, punnett.GRAIN_PANELS, hybrid.SKULL_PANELS,
+            hybrid.CHILD_PANELS, hybrid.SLOT_PANELS, hybrid.SPIKE_PANELS,
+            hybrid.HYBRID_PANELS)
 SPECS = {spec.asset_id: spec for family in FAMILIES for spec in family}
 #: The stems each question's cases use.
 PANEL_STEMS = {1: sets.ROUTE_STEMS, 2: sets.COAT_STEMS, 3: sets.CARRIER_STEMS,
@@ -93,7 +99,11 @@ PANEL_STEMS = {1: sets.ROUTE_STEMS, 2: sets.COAT_STEMS, 3: sets.CARRIER_STEMS,
                71: sets.ROD_STEMS, 72: sets.TREE_STEMS, 73: sets.LAKE_STEMS,
                74: sets.GROWTH_STEMS, 75: sets.ALIVE_STEMS, 76: sets.ROCK_STEMS,
                77: sets.TRAP_STEMS, 78: sets.SALMON_STEMS, 79: sets.YIELD_STEMS,
-               80: sets.BENCH_STEMS}
+               80: sets.BENCH_STEMS,
+               81: sets.BAG_STEMS, 82: sets.SKULL_STEMS, 83: sets.SQUARE_STEMS,
+               84: sets.TRAY_STEMS, 85: sets.MARKED_STEMS, 86: sets.GRAIN_STEMS,
+               87: sets.CHILD_STEMS, 88: sets.SLOT_STEMS, 89: sets.SPIKE_STEMS,
+               90: sets.HYBRID_STEMS}
 
 
 def solver(n):
@@ -416,3 +426,36 @@ def test_the_taiga_and_trapline_plates_draw_what_the_solvers_say():
     assert solver(78).FACTS == trapline.JOURNEY
     assert solver(79).FACTS == taiga.YIELDS
     assert solver(80).FACTS == trapline.BENCH
+    assert shown(81) == "mixed"  # ข
+    assert shown(82) == "lucy"  # ข
+    assert shown(83) == "three"  # ค
+    assert shown(84) == "selfed"  # ง
+    assert shown(85) == "new_pure"  # ก
+    assert shown(86) == "free"  # ข
+    assert shown(87) == "blend"  # ก
+    assert shown(88) == "unlike"  # ก
+    assert shown(89) == "meet"  # ค
+    assert shown(90) == "breakdown"  # ค
+    assert solver(81).paper() == ["ข"]
+    assert solver(82).paper() == ["ข"]
+    assert solver(83).paper() == ["ค"]
+    assert solver(84).paper() == ["ง"]
+    assert solver(85).paper() == ["ก"]
+    assert solver(86).paper() == ["ข"]
+    assert solver(87).paper() == ["ก"]
+    assert solver(88).paper() == ["ก"]
+    assert solver(89).paper() == ["ค"]
+    assert solver(90).paper() == ["ค"]
+
+
+def test_the_punnett_and_hybrid_plates_draw_what_the_solvers_say():
+    assert solver(81).FACTS == punnett.BAGS
+    assert solver(82).FACTS == hybrid.SKULLS
+    assert solver(83).FACTS == punnett.SQUARES
+    assert solver(84).FACTS == punnett.TRAYS
+    assert solver(85).FACTS == punnett.MARKED
+    assert solver(86).FACTS == punnett.GRAINS
+    assert solver(87).FACTS == hybrid.CHILDREN
+    assert solver(88).FACTS == hybrid.SLOTS
+    assert solver(89).FACTS == hybrid.SPIKES
+    assert solver(90).FACTS == hybrid.FATES
